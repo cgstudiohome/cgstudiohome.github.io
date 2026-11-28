@@ -6,6 +6,11 @@
     <title>Marinext 2100 — Resmi Telefon &amp; Tablet TV Oyun Kolu</title>
     <meta name="description" content="Android TV üzerindeki Marinext 2100 oyununu telefon veya tabletinizle gecikmesiz LAN P2P oyun kolu olarak oynayın. Kurulum yok, güvenlik uyarısı yok.">
     <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#050711">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
     <link rel="canonical" href="https://cgstudiohome.com/kumanda/">
     <link rel="icon" type="image/png" href="https://cgstudiohome.com/assets/icon-192.png">
     <link rel="apple-touch-icon" href="https://cgstudiohome.com/assets/icon-192.png">
@@ -171,12 +176,81 @@
         /* Fullscreen Touch Gamepad Deck */
         #deck-screen {
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            height: var(--vvh, 100dvh);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: max(10px, env(safe-area-inset-top)) max(18px, calc(env(safe-area-inset-right) + 12px)) max(18px, calc(env(safe-area-inset-bottom) + 12px)) max(18px, calc(env(safe-area-inset-left) + 12px));
+            padding-top: max(10px, env(safe-area-inset-top));
+            padding-right: max(18px, calc(env(safe-area-inset-right) + 14px));
+            padding-left: max(18px, calc(env(safe-area-inset-left) + 14px));
+            padding-bottom: max(54px, calc(env(safe-area-inset-bottom) + 46px));
             background: radial-gradient(circle at center, #0e1633 0%, #04060f 100%);
+            transition: padding-bottom 0.2s ease;
+        }
+        #deck-screen.is-fullscreen {
+            padding-bottom: max(22px, calc(env(safe-area-inset-bottom) + 16px));
+        }
+        .deck-bottom-guard {
+            width: 100%;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: rgba(148, 163, 184, 0.85);
+            letter-spacing: 0.2px;
+            pointer-events: none;
+            touch-action: none;
+            padding-top: 6px;
+        }
+        #deck-screen.is-fullscreen .deck-bottom-guard {
+            display: none;
+        }
+        #fs-curtain {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 24px;
+            background: rgba(4, 6, 15, 0.86);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            text-align: center;
+        }
+        .fs-curtain-btn {
+            padding: 16px 26px;
+            border: 2px solid rgba(110, 231, 183, 0.8);
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--emerald), #059669);
+            color: #02131d;
+            font-size: 17px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 10px 32px rgba(6, 214, 160, 0.45);
+        }
+        .fs-curtain-skip {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 8px 14px;
+        }
+        .setup-native-tip {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 11.5px;
+            color: var(--muted);
+            line-height: 1.4;
         }
         .deck-topbar {
             display: flex;
@@ -261,6 +335,12 @@
             width: 100%;
             flex: 1;
             padding-top: 8px;
+        }
+        @media (orientation: landscape) {
+            #deck-screen.not-fullscreen .pad-area {
+                align-items: center;
+                padding-bottom: 10px;
+            }
         }
         .dpad-cluster {
             display: flex;
@@ -351,13 +431,15 @@
             <input id="pin-input" class="pin-input" type="tel" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off">
             <button id="btn-connect" class="connect-btn" type="button">🎮 TV'YE BAĞLAN</button>
             <div id="setup-status" class="status-text"></div>
+            <div id="setup-native-tip" class="setup-native-tip">💡 Telefonunuzda Marinext 2100 yüklüyse <strong>Ayarlar → TV Oyun Kolu</strong> üzerinden de tam ekran bağlanabilirsiniz.</div>
         </div>
     </div>
 
-    <div id="deck-screen" class="hidden">
+    <div id="deck-screen" class="hidden not-fullscreen">
         <div class="deck-topbar">
             <span id="deck-conn-pill" class="conn-pill">🟢 Bağlı • LAN P2P</span>
             <div class="top-actions">
+                <button id="btn-fullscreen" class="mini-btn hidden" type="button">⛶ Tam Ekran</button>
                 <button id="btn-toggle-menu-pad" class="mini-btn" type="button">🧭 Menü Tuşları</button>
                 <button id="pad-pause" class="mini-btn" type="button">⏸ Duraklat</button>
                 <button id="btn-disconnect" class="mini-btn danger" type="button">✕ Kes</button>
@@ -392,6 +474,15 @@
                 </div>
             </div>
         </div>
+        <div id="deck-bottom-guard" class="deck-bottom-guard">🛡️ Alt gezinme çubuğu koruma boşluğu (Yanlış dokunmaları önler)</div>
+    </div>
+
+    <div id="fs-curtain" class="hidden">
+        <div style="font-size:44px; line-height:1;">🎮</div>
+        <div id="fs-curtain-title" style="font-size:20px; font-weight:900; color:#fff;">TV Bağlantısı Hazır!</div>
+        <div id="fs-curtain-sub" style="font-size:13.5px; color:#cbd5e1; max-width:360px; line-height:1.45;">Tarayıcı alt çubuğunun elinize takılmaması için kumandayı çubuksuz tam ekranda başlatın.</div>
+        <button id="btn-fs-launch" class="fs-curtain-btn" type="button">⛶ TAM EKRAN KUMANDAYI BAŞLAT</button>
+        <button id="btn-fs-skip" class="fs-curtain-skip" type="button">Tarayıcıda devam et</button>
     </div>
 
     <script>
@@ -413,7 +504,15 @@
                 back: "↩ Geri",
                 tip: "💡 En rahat kontrol için telefonu yan çevirin",
                 lan: "🟢 LAN P2P",
-                cloud: "🟡 Bulut Yedek"
+                cloud: "🟡 Bulut Yedek",
+                fsBtn: "⛶ Tam Ekran",
+                fsExitBtn: "🗗 Küçült",
+                guardText: "🛡️ Tarayıcı çubuğu koruma boşluğu — yanlış basmayı önler",
+                fsCurtainTitle: "📺 TV Bağlantısı Hazır!",
+                fsCurtainSub: "Tarayıcı alt/üst çubuklarının elinize değmemesi için kumandayı tam ekran açın.",
+                fsCurtainBtn: "⛶ TAM EKRAN KUMANDAYI BAŞLAT",
+                fsCurtainSkip: "Tarayıcıda devam et",
+                nativeTip: "💡 Telefonunuzda Marinext 2100 yüklüyse Ayarlar → TV Oyun Kolu üzerinden de çubuksuz tam ekran bağlanabilirsiniz."
             },
             en: {
                 title: "📺 TV Phone Gamepad",
@@ -428,7 +527,15 @@
                 back: "↩ Back",
                 tip: "💡 Rotate phone horizontally for best console feel",
                 lan: "🟢 LAN P2P",
-                cloud: "🟡 Cloud Relay"
+                cloud: "🟡 Cloud Relay",
+                fsBtn: "⛶ Fullscreen",
+                fsExitBtn: "🗗 Exit Fullscreen",
+                guardText: "🛡️ Safe thumb cushion above browser bar",
+                fsCurtainTitle: "📺 TV Gamepad Ready!",
+                fsCurtainSub: "Launch edge-to-edge fullscreen so browser bars never get in the way of your thumbs.",
+                fsCurtainBtn: "⛶ START FULLSCREEN GAMEPAD",
+                fsCurtainSkip: "Continue in browser window",
+                nativeTip: "💡 Already have Marinext 2100 installed on your phone? Open Settings → TV Gamepad in the app for native fullscreen."
             }
         };
 
@@ -447,8 +554,78 @@
         const touchMap = new Map();
         let wakeLock = null;
         let manualMenuOpen = false;
+        let fsCurtainDismissed = false;
+        let launchedViaUrlCode = false;
 
         const $ = (id) => document.getElementById(id);
+
+        function canUseFullscreen() {
+            const el = document.documentElement;
+            return Boolean(el && (el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen));
+        }
+
+        function isFullscreenOrStandalone() {
+            const fsEl = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+            let standalone = false;
+            try {
+                standalone = Boolean(
+                    (window.matchMedia && (window.matchMedia("(display-mode: fullscreen)").matches || window.matchMedia("(display-mode: standalone)").matches)) ||
+                    window.navigator.standalone
+                );
+            } catch (e) {}
+            return Boolean(fsEl || standalone);
+        }
+
+        function syncViewportAndFullscreenUI() {
+            const vvH = window.visualViewport ? Math.round(window.visualViewport.height) : window.innerHeight;
+            if (vvH > 120) {
+                document.documentElement.style.setProperty("--vvh", vvH + "px");
+            }
+            const isFs = isFullscreenOrStandalone();
+            const deck = $("deck-screen");
+            if (deck) {
+                deck.classList.toggle("is-fullscreen", isFs);
+                deck.classList.toggle("not-fullscreen", !isFs);
+            }
+            const btnFs = $("btn-fullscreen");
+            const d = I18N[lang];
+            if (btnFs) {
+                const showFsBtn = canUseFullscreen();
+                btnFs.classList.toggle("hidden", !showFsBtn);
+                btnFs.textContent = isFs ? d.fsExitBtn : d.fsBtn;
+            }
+            if (isFs && $("fs-curtain")) {
+                $("fs-curtain").classList.add("hidden");
+            }
+        }
+
+        async function enterFullscreenAndLandscape() {
+            const el = document.documentElement;
+            try {
+                if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                    if (el.requestFullscreen) {
+                        await el.requestFullscreen({ navigationUI: "hide" });
+                    } else if (el.webkitRequestFullscreen) {
+                        el.webkitRequestFullscreen();
+                    }
+                }
+            } catch (e) {}
+            try {
+                if (screen.orientation && screen.orientation.lock) {
+                    await screen.orientation.lock("landscape");
+                }
+            } catch (e) {}
+            acquireWakeLock();
+            syncViewportAndFullscreenUI();
+        }
+
+        function exitFullscreenMode() {
+            try {
+                if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+                else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+            } catch (e) {}
+            syncViewportAndFullscreenUI();
+        }
 
         function applyLang() {
             const d = I18N[lang];
@@ -460,6 +637,13 @@
             $("btn-disconnect").textContent = d.disconnect;
             $("pad-nav-back").textContent = d.back;
             $("portrait-tip").textContent = d.tip;
+            if ($("deck-bottom-guard")) $("deck-bottom-guard").textContent = d.guardText;
+            if ($("fs-curtain-title")) $("fs-curtain-title").textContent = d.fsCurtainTitle;
+            if ($("fs-curtain-sub")) $("fs-curtain-sub").textContent = d.fsCurtainSub;
+            if ($("btn-fs-launch")) $("btn-fs-launch").textContent = d.fsCurtainBtn;
+            if ($("btn-fs-skip")) $("btn-fs-skip").textContent = d.fsCurtainSkip;
+            if ($("setup-native-tip")) $("setup-native-tip").textContent = d.nativeTip;
+            syncViewportAndFullscreenUI();
             updateConnPill();
         }
 
@@ -512,6 +696,7 @@
             held = { l: 0, r: 0, j: 0 };
             touchMap.clear();
             $("deck-screen").classList.add("hidden");
+            if ($("fs-curtain")) $("fs-curtain").classList.add("hidden");
             $("setup-screen").classList.remove("hidden");
             $("btn-connect").disabled = false;
         }
@@ -544,8 +729,13 @@
                     latencyMs = trMode === "webrtc_lan" ? 10 : 45;
                     $("setup-screen").classList.add("hidden");
                     $("deck-screen").classList.remove("hidden");
+                    syncViewportAndFullscreenUI();
                     updateConnPill();
                     acquireWakeLock();
+                    if ($("fs-curtain")) {
+                        const needCurtain = launchedViaUrlCode && canUseFullscreen() && !isFullscreenOrStandalone() && !fsCurtainDismissed;
+                        $("fs-curtain").classList.toggle("hidden", !needCurtain);
+                    }
                     if (typeof gtag === "function") {
                         gtag("event", "tv_pad_connected", {
                             device_form_factor: "web",
@@ -750,24 +940,64 @@
             lang = (lang === "tr") ? "en" : "tr";
             applyLang();
         });
-        $("btn-connect").addEventListener("click", () => connect($("pin-input").value));
-        $("btn-disconnect").addEventListener("click", disconnect);
+        $("btn-connect").addEventListener("click", () => {
+            launchedViaUrlCode = false;
+            enterFullscreenAndLandscape();
+            connect($("pin-input").value);
+        });
+        $("btn-disconnect").addEventListener("click", () => {
+            exitFullscreenMode();
+            disconnect();
+        });
+        if ($("btn-fullscreen")) {
+            $("btn-fullscreen").addEventListener("click", () => {
+                if (isFullscreenOrStandalone()) exitFullscreenMode();
+                else enterFullscreenAndLandscape();
+            });
+        }
+        if ($("btn-fs-launch")) {
+            $("btn-fs-launch").addEventListener("click", () => {
+                fsCurtainDismissed = true;
+                $("fs-curtain").classList.add("hidden");
+                enterFullscreenAndLandscape();
+            });
+        }
+        if ($("btn-fs-skip")) {
+            $("btn-fs-skip").addEventListener("click", () => {
+                fsCurtainDismissed = true;
+                $("fs-curtain").classList.add("hidden");
+                syncViewportAndFullscreenUI();
+            });
+        }
         $("btn-toggle-menu-pad").addEventListener("click", () => {
             manualMenuOpen = !$("menu-strip").classList.toggle("hidden");
             $("btn-toggle-menu-pad").classList.toggle("active", manualMenuOpen);
         });
         $("pin-input").addEventListener("keydown", (e) => {
-            if (e.key === "Enter") connect($("pin-input").value);
+            if (e.key === "Enter") {
+                launchedViaUrlCode = false;
+                enterFullscreenAndLandscape();
+                connect($("pin-input").value);
+            }
         });
+        window.addEventListener("resize", syncViewportAndFullscreenUI);
+        window.addEventListener("orientationchange", syncViewportAndFullscreenUI);
+        document.addEventListener("fullscreenchange", syncViewportAndFullscreenUI);
+        document.addEventListener("webkitfullscreenchange", syncViewportAndFullscreenUI);
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener("resize", syncViewportAndFullscreenUI);
+        }
         window.addEventListener("beforeunload", disconnect);
 
         applyLang();
+        syncViewportAndFullscreenUI();
         if (typeof gtag === "function") {
             gtag("event", "tv_pad_page_view", { device_form_factor: "web" });
         }
         try {
             const urlCode = new URLSearchParams(window.location.search).get("code");
             if (urlCode && /^[0-9]{4}$/.test(urlCode)) {
+                launchedViaUrlCode = true;
                 $("pin-input").value = urlCode;
                 connect(urlCode);
             }
