@@ -10,7 +10,6 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="manifest" href="manifest.json">
     <link rel="canonical" href="https://cgstudiohome.com/kumanda/">
     <link rel="icon" type="image/png" href="https://cgstudiohome.com/assets/icon-192.png">
     <link rel="apple-touch-icon" href="https://cgstudiohome.com/assets/icon-192.png">
@@ -293,37 +292,77 @@
             color: #fda4af;
         }
 
-        /* Menu Nav Overlay Strip */
+        /* Centered PC-Keyboard Style Menu Nav Cluster */
         #menu-strip {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(54px, 64px));
+            grid-template-rows: repeat(2, 46px);
+            gap: 8px;
+            padding: 10px;
+            border-radius: 18px;
+            background: rgba(12, 18, 38, 0.92);
+            border: 1.5px solid rgba(56, 189, 248, 0.48);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(0, 242, 254, 0.16);
+            backdrop-filter: blur(8px);
+            align-self: center;
+            margin: auto 6px;
+            flex: 0 0 auto;
+        }
+        .nav-key {
+            width: 100%;
+            height: 100%;
+            padding: 0 6px;
+            border-radius: 12px;
+            border: 2px solid rgba(56, 189, 248, 0.55);
+            background: rgba(10, 14, 30, 0.92);
+            color: var(--cyan);
+            font-size: 17px;
+            font-weight: 900;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            padding: 10px 14px;
-            border-radius: 16px;
-            background: rgba(15, 23, 42, 0.88);
-            border: 1.5px solid rgba(56, 189, 248, 0.4);
-            flex-wrap: wrap;
-        }
-        .nav-key {
-            min-width: 52px;
-            height: 46px;
-            padding: 0 12px;
-            border-radius: 12px;
-            border: 2px solid rgba(56, 189, 248, 0.55);
-            background: rgba(10, 14, 30, 0.9);
-            color: var(--cyan);
-            font-size: 16px;
-            font-weight: 900;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            touch-action: manipulation;
         }
         .nav-key.ok {
+            font-size: 13px;
             border-color: var(--emerald);
             color: #02131d;
             background: linear-gradient(135deg, var(--emerald), #10b981);
         }
         .nav-key.back {
+            font-size: 11.5px;
             border-color: rgba(248, 113, 113, 0.65);
             color: #fca5a5;
+        }
+        @media (max-width: 780px), (max-height: 440px) {
+            #menu-strip {
+                grid-template-columns: repeat(3, minmax(46px, 56px));
+                grid-template-rows: repeat(2, 38px);
+                gap: 6px;
+                padding: 8px;
+            }
+            .nav-key { font-size: 15px; border-radius: 10px; }
+            .nav-key.ok { font-size: 12px; }
+            .nav-key.back { font-size: 10.5px; }
+            .pad-btn { width: 72px; height: 72px; font-size: 28px; }
+            .pad-btn.sm { width: 52px; height: 52px; font-size: 19px; }
+            .pad-btn.jump { width: 80px; height: 80px; font-size: 28px; }
+            .dpad-cluster { gap: 12px; }
+            .ability-row, .main-action-row { gap: 10px; }
+        }
+        @media (max-width: 580px) and (orientation: portrait) {
+            .pad-area {
+                flex-wrap: wrap;
+                align-content: space-between;
+            }
+            #menu-strip {
+                order: -1;
+                flex-basis: auto;
+                margin: 4px auto 12px;
+            }
         }
 
         /* Ergonomic Thumb Clusters matching Marinext 2100 Mobile HUD */
@@ -331,7 +370,7 @@
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
-            gap: 16px;
+            gap: 12px;
             width: 100%;
             flex: 1;
             padding-top: 8px;
@@ -392,6 +431,15 @@
             background: rgba(45, 16, 12, 0.8);
             box-shadow: 0 0 22px rgba(255, 109, 0, 0.36);
         }
+        .pad-btn.ability-locked {
+            opacity: 0.25;
+            filter: grayscale(0.85);
+            pointer-events: none;
+            box-shadow: none !important;
+        }
+        .pad-btn.cooldown-active {
+            opacity: 0.45;
+        }
         .pad-btn.dash { border-color: #38bdf8; color: #38bdf8; }
         .pad-btn.slam { border-color: #f43f5e; color: #fda4af; }
         .pad-btn.slow { border-color: #a855f7; color: #e9d5ff; }
@@ -446,15 +494,6 @@
             </div>
         </div>
 
-        <div id="menu-strip" class="hidden">
-            <button id="pad-nav-left" class="nav-key" type="button">◀</button>
-            <button id="pad-nav-up" class="nav-key" type="button">▲</button>
-            <button id="pad-nav-down" class="nav-key" type="button">▼</button>
-            <button id="pad-nav-right" class="nav-key" type="button">▶</button>
-            <button id="pad-nav-ok" class="nav-key ok" type="button">OK ✓</button>
-            <button id="pad-nav-back" class="nav-key back" type="button">↩ Geri</button>
-        </div>
-
         <div id="portrait-tip" class="portrait-tip">💡 En rahat kontrol için telefonu yan çevirin</div>
 
         <div class="pad-area">
@@ -462,14 +501,22 @@
                 <button id="pad-left" class="pad-btn" aria-label="Sol">◀</button>
                 <button id="pad-right" class="pad-btn" aria-label="Sağ">▶</button>
             </div>
+            <div id="menu-strip" class="hidden" role="group" aria-label="Menü Tuş Takımı">
+                <button id="pad-nav-back" class="nav-key back" type="button">↩ Geri</button>
+                <button id="pad-nav-up" class="nav-key" type="button">▲</button>
+                <button id="pad-nav-ok" class="nav-key ok" type="button">OK ✓</button>
+                <button id="pad-nav-left" class="nav-key" type="button">◀</button>
+                <button id="pad-nav-down" class="nav-key" type="button">▼</button>
+                <button id="pad-nav-right" class="nav-key" type="button">▶</button>
+            </div>
             <div class="right-cluster">
                 <div class="ability-row">
-                    <button id="pad-dash" class="pad-btn sm dash" aria-label="Atılma">⚡</button>
-                    <button id="pad-slam" class="pad-btn sm slam" aria-label="Zemin Darbesi">💥</button>
-                    <button id="pad-slow" class="pad-btn sm slow" aria-label="Krono">⏱️</button>
+                    <button id="pad-dash" class="pad-btn sm dash hidden" disabled aria-disabled="true" aria-label="Atılma">⚡</button>
+                    <button id="pad-slam" class="pad-btn sm slam hidden" disabled aria-disabled="true" aria-label="Zemin Darbesi">💥</button>
+                    <button id="pad-slow" class="pad-btn sm slow hidden" disabled aria-disabled="true" aria-label="Krono">⏱️</button>
                 </div>
                 <div class="main-action-row">
-                    <button id="pad-fire" class="pad-btn fire" aria-label="Ateş Topu">🔥</button>
+                    <button id="pad-fire" class="pad-btn fire ability-locked" disabled aria-disabled="true" aria-label="Ateş Topu">🔥</button>
                     <button id="pad-jump" class="pad-btn jump" aria-label="Zıpla">▲</button>
                 </div>
             </div>
@@ -490,6 +537,7 @@
         "use strict";
         const RTDB_BASE = "https://marinext-2100-default-rtdb.europe-west1.firebasedatabase.app/tv_pad_sessions";
 
+        const LANG_ORDER = ["tr", "en", "ko", "ja", "zh", "ru", "it", "es", "fr"];
         const I18N = {
             tr: {
                 title: "📺 TV Telefon Oyun Kolu",
@@ -536,10 +584,185 @@
                 fsCurtainBtn: "⛶ START FULLSCREEN GAMEPAD",
                 fsCurtainSkip: "Continue in browser window",
                 nativeTip: "💡 Already have Marinext 2100 installed on your phone? Open Settings → TV Gamepad in the app for native fullscreen."
+            },
+            ko: {
+                title: "📺 TV 모바일 게임패드",
+                sub: "Android TV 화면의 4자리 코드를 입력하세요. 앱 설치 없이 암호화된 HTTPS 및 LAN P2P로 초저지연 연결됩니다.",
+                connect: "🎮 TV에 연결",
+                connecting: "🔄 TV 세션 검색 중...",
+                badCode: "⚠️ 4자리 TV 코드를 입력하세요.",
+                notFound: "⚠️ 해당 코드의 활성 TV 세션을 찾을 수 없습니다.",
+                menuToggle: "🧭 메뉴 키",
+                pause: "⏸ 일시정지",
+                disconnect: "✕ 연결 해제",
+                back: "↩ 뒤로",
+                tip: "💡 가로 화면으로 돌리면 더욱 편합니다",
+                lan: "🟢 LAN P2P",
+                cloud: "🟡 클라우드 릴레이",
+                fsBtn: "⛶ 전체 화면",
+                fsExitBtn: "🗗 창 모드",
+                guardText: "🛡️ 브라우저 하단 바 오작동 방지 안전 영역",
+                fsCurtainTitle: "📺 TV 게임패드 준비 완료!",
+                fsCurtainSub: "브라우저 바가 손에 닿지 않도록 전체 화면으로 시작하세요.",
+                fsCurtainBtn: "⛶ 전체 화면 게임패드 시작",
+                fsCurtainSkip: "브라우저 창에서 계속",
+                nativeTip: "💡 휴대폰에 Marinext 2100이 설치되어 있다면 설정 → TV 게임패드에서도 연결할 수 있습니다."
+            },
+            ja: {
+                title: "📺 TV スマホゲームパッド",
+                sub: "Android TVに表示された4桁のコードを入力してください。アプリ不要・暗号化HTTPSとLAN P2Pで低遅延接続します。",
+                connect: "🎮 TVに接続",
+                connecting: "🔄 TVセッションを検索中...",
+                badCode: "⚠️ 4桁のTVコードを入力してください。",
+                notFound: "⚠️ 有効なTVセッションが見つかりません。",
+                menuToggle: "🧭 メニューキー",
+                pause: "⏸ ポーズ",
+                disconnect: "✕ 切断",
+                back: "↩ 戻る",
+                tip: "💡 横向きにすると操作しやすくなります",
+                lan: "🟢 LAN P2P",
+                cloud: "🟡 クラウド中継",
+                fsBtn: "⛶ フルスクリーン",
+                fsExitBtn: "🗗 通常表示",
+                guardText: "🛡️ ブラウザバー誤タップ防止クッション",
+                fsCurtainTitle: "📺 TVゲームパッド準備完了！",
+                fsCurtainSub: "ブラウザのバーが指に当たらないよう全画面で起動できます。",
+                fsCurtainBtn: "⛶ 全画面ゲームパッドを開始",
+                fsCurtainSkip: "ブラウザのまま続ける",
+                nativeTip: "💡 スマホにMarinext 2100が入っている場合は 設定 → TVゲームパッドからも接続できます。"
+            },
+            zh: {
+                title: "📺 电视手机游戏手柄",
+                sub: "输入 Android TV 上的 4 位配对码。无需安装应用，通过加密 HTTPS 与局域网 P2P 直连操控。",
+                connect: "🎮 连接电视",
+                connecting: "🔄 正在连接电视...",
+                badCode: "⚠️ 请输入 4 位电视配对码。",
+                notFound: "⚠️ 未找到该配对码对应的电视会话。",
+                menuToggle: "🧭 菜单键",
+                pause: "⏸ 暂停",
+                disconnect: "✕ 断开",
+                back: "↩ 返回",
+                tip: "💡 横屏握持可获得最佳手柄手感",
+                lan: "🟢 局域网 P2P",
+                cloud: "🟡 云端中继",
+                fsBtn: "⛶ 全屏",
+                fsExitBtn: "🗗 退出全屏",
+                guardText: "🛡️ 底部防误触安全间距",
+                fsCurtainTitle: "📺 电视手柄已就绪！",
+                fsCurtainSub: "一键全屏开启手柄，避免误触浏览器导航栏。",
+                fsCurtainBtn: "⛶ 全屏启动手柄",
+                fsCurtainSkip: "在浏览器窗口中继续",
+                nativeTip: "💡 如果手机已安装 Marinext 2100，也可在 设置 → 电视手柄 中原生全屏连接。"
+            },
+            ru: {
+                title: "📺 Смартфон-геймпад для ТВ",
+                sub: "Введите 4-значный код с экрана Android TV. Установка не требуется — прямое соединение LAN P2P по HTTPS.",
+                connect: "🎮 ПОДКЛЮЧИТЬ К ТВ",
+                connecting: "🔄 Поиск сеанса ТВ...",
+                badCode: "⚠️ Введите 4-значный код с ТВ.",
+                notFound: "⚠️ Активный сеанс ТВ с этим кодом не найден.",
+                menuToggle: "🧭 Кнопки меню",
+                pause: "⏸ Пауза",
+                disconnect: "✕ Откл.",
+                back: "↩ Назад",
+                tip: "💡 Поверните телефон горизонтально для удобства",
+                lan: "🟢 LAN P2P",
+                cloud: "🟡 Облако",
+                fsBtn: "⛶ Во весь экран",
+                fsExitBtn: "🗗 Свернуть",
+                guardText: "🛡️ Защитный отступ от панели браузера",
+                fsCurtainTitle: "📺 Геймпад ТВ готов!",
+                fsCurtainSub: "Запустите полноэкранный режим, чтобы панели браузера не мешали игре.",
+                fsCurtainBtn: "⛶ ЗАПУСТИТЬ ВО ВЕСЬ ЭКРАН",
+                fsCurtainSkip: "Продолжить в браузере",
+                nativeTip: "💡 Если на телефоне установлен Marinext 2100, можно подключиться через Настройки → Геймпад ТВ."
+            },
+            it: {
+                title: "📺 Gamepad Mobile per TV",
+                sub: "Inserisci il codice a 4 cifre mostrato su Android TV. Nessuna app da installare: connessione diretta LAN P2P su HTTPS.",
+                connect: "🎮 CONNETTI ALLA TV",
+                connecting: "🔄 Ricerca sessione TV...",
+                badCode: "⚠️ Inserisci il codice TV a 4 cifre.",
+                notFound: "⚠️ Nessuna sessione TV attiva trovata.",
+                menuToggle: "🧭 Tasti Menu",
+                pause: "⏸ Pausa",
+                disconnect: "✕ Disconnetti",
+                back: "↩ Indietro",
+                tip: "💡 Ruota il telefono in orizzontale",
+                lan: "🟢 LAN P2P",
+                cloud: "🟡 Cloud Relay",
+                fsBtn: "⛶ Schermo intero",
+                fsExitBtn: "🗗 Riduci",
+                guardText: "🛡️ Spazio di sicurezza sopra la barra del browser",
+                fsCurtainTitle: "📺 Gamepad TV pronto!",
+                fsCurtainSub: "Avvia a schermo intero per evitare tocchi accidentali sulle barre del browser.",
+                fsCurtainBtn: "⛶ AVVIA A SCHERMO INTERO",
+                fsCurtainSkip: "Continua nel browser",
+                nativeTip: "💡 Hai già Marinext 2100 sul telefono? Puoi collegarti anche da Impostazioni → Gamepad TV."
+            },
+            es: {
+                title: "📺 Mando Móvil para TV",
+                sub: "Introduce el código de 4 dígitos de tu Android TV. Sin instalar nada — conexión directa LAN P2P por HTTPS.",
+                connect: "🎮 CONECTAR A LA TV",
+                connecting: "🔄 Buscando sesión TV...",
+                badCode: "⚠️ Introduce el código de 4 dígitos.",
+                notFound: "⚠️ No se encontró una sesión de TV activa.",
+                menuToggle: "🧭 Teclas Menú",
+                pause: "⏸ Pausa",
+                disconnect: "✕ Cortar",
+                back: "↩ Atrás",
+                tip: "💡 Gira el móvil en horizontal para jugar mejor",
+                lan: "🟢 LAN P2P",
+                cloud: "🟡 Nube Relay",
+                fsBtn: "⛶ Pantalla completa",
+                fsExitBtn: "🗗 Ventana",
+                guardText: "🛡️ Margen seguro sobre la barra del navegador",
+                fsCurtainTitle: "📺 ¡Mando TV listo!",
+                fsCurtainSub: "Inicia en pantalla completa para que las barras del navegador no estorben.",
+                fsCurtainBtn: "⛶ INICIAR PANTALLA COMPLETA",
+                fsCurtainSkip: "Continuar en el navegador",
+                nativeTip: "💡 ¿Ya tienes Marinext 2100 en tu móvil? También puedes conectar desde Ajustes → Mando TV."
+            },
+            fr: {
+                title: "📺 Manette Mobile pour TV",
+                sub: "Entrez le code à 4 chiffres affiché sur Android TV. Sans installation — connexion directe LAN P2P sur HTTPS.",
+                connect: "🎮 CONNECTER À LA TV",
+                connecting: "🔄 Recherche de session TV...",
+                badCode: "⚠️ Saisissez le code TV à 4 chiffres.",
+                notFound: "⚠️ Aucune session TV active trouvée.",
+                menuToggle: "🧭 Touches Menu",
+                pause: "⏸ Pause",
+                disconnect: "✕ Quitter",
+                back: "↩ Retour",
+                tip: "💡 Tournez votre téléphone à l'horizontale",
+                lan: "🟢 LAN P2P",
+                cloud: "🟡 Relais Cloud",
+                fsBtn: "⛶ Plein écran",
+                fsExitBtn: "🗗 Réduire",
+                guardText: "🛡️ Zone tampon au-dessus de la barre du navigateur",
+                fsCurtainTitle: "📺 Manette TV prête !",
+                fsCurtainSub: "Lancez en plein écran pour éviter tout appui involontaire sur la barre du navigateur.",
+                fsCurtainBtn: "⛶ LANCER EN PLEIN ÉCRAN",
+                fsCurtainSkip: "Continuer dans le navigateur",
+                nativeTip: "💡 Vous avez Marinext 2100 sur mobile ? Connectez-vous aussi via Paramètres → Manette TV."
             }
         };
 
-        let lang = ((navigator.language || "tr").toLowerCase().startsWith("tr")) ? "tr" : "en";
+        // Block any unintended Chrome web-app/extension install banner on user phones
+        window.addEventListener("beforeinstallprompt", (e) => {
+            e.preventDefault();
+        });
+
+        function resolveInitialLang() {
+            try {
+                const qLang = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase().slice(0, 2);
+                if (LANG_ORDER.includes(qLang)) return qLang;
+            } catch (e) {}
+            const navPrefix = (navigator.language || "en").toLowerCase().slice(0, 2);
+            return LANG_ORDER.includes(navPrefix) ? navPrefix : "en";
+        }
+
+        let lang = resolveInitialLang();
         let state = "idle"; // idle | connecting | connected
         let transport = "";
         let sessionCode = "";
@@ -548,12 +771,15 @@
         let chPad = null;
         let chCmd = null;
         let pingTimer = null;
+        let relayCtxTimer = null;
+        let lastAppliedCtxRaw = "";
         let seq = 0;
         let eventId = 0;
         let held = { l: 0, r: 0, j: 0 };
         const touchMap = new Map();
         let wakeLock = null;
-        let manualMenuOpen = false;
+        let menuPadUserPref = "auto"; // "auto" | "open" | "closed"
+        let lastHostMode = "";
         let fsCurtainDismissed = false;
         let launchedViaUrlCode = false;
 
@@ -628,7 +854,8 @@
         }
 
         function applyLang() {
-            const d = I18N[lang];
+            const d = I18N[lang] || I18N.en;
+            if ($("btn-toggle-lang")) $("btn-toggle-lang").textContent = "🌐 " + lang.toUpperCase();
             $("ui-title").textContent = d.title;
             $("ui-sub").textContent = d.sub;
             $("btn-connect").textContent = d.connect;
@@ -645,6 +872,40 @@
             if ($("setup-native-tip")) $("setup-native-tip").textContent = d.nativeTip;
             syncViewportAndFullscreenUI();
             updateConnPill();
+        }
+
+        function applyHostContext(ctx) {
+            if (!ctx || typeof ctx !== "object") return;
+            const fireBtn = $("pad-fire");
+            if (fireBtn) {
+                const canFire = Boolean(ctx.fire);
+                fireBtn.classList.toggle("ability-locked", !canFire);
+                fireBtn.disabled = !canFire;
+                fireBtn.setAttribute("aria-disabled", canFire ? "false" : "true");
+                if (!canFire) fireBtn.classList.remove("pressed");
+            }
+            const syncSkillBtn = (id, unlocked, onCd) => {
+                const el = $(id);
+                if (!el) return;
+                const ok = Boolean(unlocked);
+                el.classList.toggle("hidden", !ok);
+                el.disabled = !ok;
+                el.setAttribute("aria-disabled", ok ? "false" : "true");
+                el.classList.toggle("cooldown-active", Boolean(onCd));
+                if (!ok) el.classList.remove("pressed");
+            };
+            syncSkillBtn("pad-dash", ctx.dash, ctx.dashCd);
+            syncSkillBtn("pad-slam", ctx.slam, ctx.slamCd);
+            syncSkillBtn("pad-slow", ctx.slow, ctx.slowCd);
+
+            const nextMode = (ctx.mode === "playing") ? "playing" : "menu";
+            if (nextMode !== lastHostMode) {
+                lastHostMode = nextMode;
+                menuPadUserPref = "auto";
+            }
+            const shouldOpen = menuPadUserPref === "open" || (menuPadUserPref === "auto" && nextMode !== "playing");
+            $("menu-strip").classList.toggle("hidden", !shouldOpen);
+            $("btn-toggle-menu-pad").classList.toggle("active", shouldOpen);
         }
 
         function updateConnPill() {
@@ -685,6 +946,10 @@
 
         function disconnect() {
             if (pingTimer) { clearInterval(pingTimer); pingTimer = null; }
+            if (relayCtxTimer) { clearInterval(relayCtxTimer); relayCtxTimer = null; }
+            lastAppliedCtxRaw = "";
+            menuPadUserPref = "auto";
+            lastHostMode = "";
             if (chCmd && chCmd.readyState === "open") {
                 try { chCmd.send(JSON.stringify({ t: "bye" })); } catch (e) {}
             }
@@ -695,6 +960,7 @@
             transport = "";
             held = { l: 0, r: 0, j: 0 };
             touchMap.clear();
+            applyHostContext({ mode: "menu", fire: false, dash: false, slam: false, slow: false });
             $("deck-screen").classList.add("hidden");
             if ($("fs-curtain")) $("fs-curtain").classList.add("hidden");
             $("setup-screen").classList.remove("hidden");
@@ -703,7 +969,7 @@
 
         async function connect(codeRaw) {
             const code = String(codeRaw || "").replace(/\D/g, "").slice(0, 4);
-            const d = I18N[lang];
+            const d = I18N[lang] || I18N.en;
             if (code.length !== 4) {
                 $("setup-status").textContent = d.badCode;
                 return;
@@ -719,6 +985,10 @@
                 if (!res.ok) throw new Error("http");
                 const session = await res.json();
                 if (!session || !session.offer) throw new Error("missing");
+
+                if (session.hostCtx && typeof session.hostCtx === "string") {
+                    try { applyHostContext(JSON.parse(session.hostCtx)); } catch (e) {}
+                }
 
                 let done = false;
                 const finish = (trMode) => {
@@ -743,6 +1013,24 @@
                             pad_transport: trMode,
                             pad_latency_ms: latencyMs
                         });
+                    }
+                    if (trMode === "webrtc_lan" && relayCtxTimer) {
+                        clearInterval(relayCtxTimer);
+                        relayCtxTimer = null;
+                    }
+                    if (trMode === "firebase_relay" && !relayCtxTimer) {
+                        relayCtxTimer = setInterval(async () => {
+                            if (state !== "connected" || transport !== "firebase_relay" || !sessionCode) return;
+                            try {
+                                const cr = await fetch(`${RTDB_BASE}/${sessionCode}/hostCtx.json`, { cache: "no-store" });
+                                if (!cr.ok) return;
+                                const rawCtx = await cr.json();
+                                if (typeof rawCtx === "string" && rawCtx !== lastAppliedCtxRaw) {
+                                    lastAppliedCtxRaw = rawCtx;
+                                    applyHostContext(JSON.parse(rawCtx));
+                                }
+                            } catch (e) {}
+                        }, 900);
                     }
                     if (!pingTimer) {
                         pingTimer = setInterval(() => {
@@ -781,9 +1069,8 @@
                                     if (chCmd && chCmd.readyState === "open") {
                                         chCmd.send(JSON.stringify({ t: "rtt", ms: latencyMs }));
                                     }
-                                } else if (msg.t === "ctx" && !manualMenuOpen) {
-                                    $("menu-strip").classList.toggle("hidden", msg.mode === "playing");
-                                    $("btn-toggle-menu-pad").classList.toggle("active", msg.mode !== "playing");
+                                } else if (msg.t === "ctx") {
+                                    applyHostContext(msg);
                                 }
                             } catch (e) {}
                         };
@@ -860,9 +1147,14 @@
             else if (changed) sendPayload(null);
         }
 
+        function isBtnBlocked(el) {
+            return Boolean(!el || el.disabled || el.classList.contains("ability-locked") || el.classList.contains("hidden"));
+        }
+
         function bindBtn(id, role, edgeAction) {
             const el = $(id);
             el.addEventListener("touchstart", (e) => {
+                if (isBtnBlocked(el)) return;
                 if (e.cancelable) e.preventDefault();
                 if (navigator.vibrate) try { navigator.vibrate(10); } catch (er) {}
                 if (role) {
@@ -875,7 +1167,7 @@
             }, { passive: false });
             el.addEventListener("touchend", () => { if (!role) el.classList.remove("pressed"); }, { passive: true });
             el.addEventListener("mousedown", (e) => {
-                if (e.button !== 0) return;
+                if (e.button !== 0 || isBtnBlocked(el)) return;
                 el.classList.add("pressed");
                 if (role === "left") { held.l = 1; sendPayload(null); }
                 else if (role === "right") { held.r = 1; sendPayload(null); }
@@ -937,7 +1229,8 @@
         bindBtn("pad-nav-back", null, "back");
 
         $("btn-toggle-lang").addEventListener("click", () => {
-            lang = (lang === "tr") ? "en" : "tr";
+            const idx = LANG_ORDER.indexOf(lang);
+            lang = LANG_ORDER[(idx + 1) % LANG_ORDER.length];
             applyLang();
         });
         $("btn-connect").addEventListener("click", () => {
@@ -970,9 +1263,16 @@
             });
         }
         $("btn-toggle-menu-pad").addEventListener("click", () => {
-            manualMenuOpen = !$("menu-strip").classList.toggle("hidden");
-            $("btn-toggle-menu-pad").classList.toggle("active", manualMenuOpen);
+            const nowHidden = $("menu-strip").classList.toggle("hidden");
+            menuPadUserPref = nowHidden ? "closed" : "open";
+            $("btn-toggle-menu-pad").classList.toggle("active", !nowHidden);
         });
+        window.__kumandaCtrl = {
+            applyHostContext,
+            getSeq: () => seq,
+            getLang: () => lang,
+            getMenuPref: () => menuPadUserPref
+        };
         $("pin-input").addEventListener("keydown", (e) => {
             if (e.key === "Enter") {
                 launchedViaUrlCode = false;
