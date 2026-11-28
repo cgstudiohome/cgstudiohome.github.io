@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 64;
-const MARINEXT_APP_VERSION_NAME = "1.6.5";
+const MARINEXT_APP_VERSION_CODE = 65;
+const MARINEXT_APP_VERSION_NAME = "1.6.6";
 
 const HERO_CHARACTERS_CATALOG = [
     {
@@ -3983,6 +3983,9 @@ class Game {
             tsBtn.classList.toggle("hidden", !hasTs);
             tsBtn.classList.toggle("cooldown-active", Boolean((this.timeSlowCooldown || 0) > 0 || (this.timeSlowTimer || 0) > 0));
         }
+        if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
+            window.MarinextTvPad.pushHostContextIfChanged(false);
+        }
     }
 
     clearAdPauseState() {
@@ -4869,8 +4872,12 @@ class Game {
         const btnMpadMenuToggle = document.getElementById("btn-mpad-menu-toggle");
         if (btnMpadMenuToggle) {
             btnMpadMenuToggle.addEventListener("click", () => {
-                const strip = document.getElementById("mpad-menu-strip");
-                if (strip) strip.classList.toggle("hidden");
+                if (window.MarinextTvPad && typeof window.MarinextTvPad.toggleMobileMenuPad === "function") {
+                    window.MarinextTvPad.toggleMobileMenuPad();
+                } else {
+                    const strip = document.getElementById("mpad-menu-strip");
+                    if (strip) strip.classList.toggle("hidden");
+                }
             });
         }
 
@@ -6730,6 +6737,13 @@ class Game {
             const tierTag = ((this.perfConfig && this.perfConfig.tier) || "balanced").toUpperCase();
             versionBadgeEl.textContent = `v${vName} (${vCode}) • ${tierTag}`;
         }
+        const tvAssistBtn = document.getElementById("btn-toggle-tv-assist");
+        if (tvAssistBtn && window.MarinextTV) {
+            tvAssistBtn.title = bt("settingsTvAssistLabel") || tvAssistBtn.title;
+        }
+        if (window.MarinextTvPad && window.MarinextTvPad.clientState !== "connected" && typeof window.MarinextTvPad.renderMobileClientUI === "function") {
+            window.MarinextTvPad.setMobileStatus(bt("mobilePadStatusEnterCode") || "");
+        }
         const muteBtn = document.getElementById("btn-mute");
         if (muteBtn) {
             muteBtn.textContent = (window.sfx.sfxMuted && window.sfx.musicMuted) ? "🔇" : "🔊";
@@ -8129,6 +8143,9 @@ class Game {
         this.state = "playing";
         this._lastFrozenDrawKey = "";
         this.updateGuideToggleUI();
+        if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
+            window.MarinextTvPad.pushHostContextIfChanged(false);
+        }
         if (window.MarinextTV && typeof window.MarinextTV.ensurePollActive === "function") {
             window.MarinextTV.ensurePollActive();
         }
@@ -8823,6 +8840,9 @@ class Game {
             const trollEl = document.getElementById("screen-troll");
             if (trollEl) trollEl.classList.remove("hidden");
         }
+        if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
+            window.MarinextTvPad.pushHostContextIfChanged(false);
+        }
     }
 
     pauseGame() {
@@ -8853,6 +8873,9 @@ class Game {
         if (vipNudge) vipNudge.classList.add("hidden");
 
         modal.classList.remove("hidden");
+        if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
+            window.MarinextTvPad.pushHostContextIfChanged(false);
+        }
     }
 
     resumeGame() {
@@ -8867,6 +8890,9 @@ class Game {
             window.MarinextTV.ensurePollActive();
         }
         document.getElementById("screen-modal").classList.add("hidden");
+        if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
+            window.MarinextTvPad.pushHostContextIfChanged(false);
+        }
     }
 
     triggerGameOver() {
@@ -8960,6 +8986,9 @@ class Game {
         }
 
         modal.classList.remove("hidden");
+        if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
+            window.MarinextTvPad.pushHostContextIfChanged(false);
+        }
     }
 
     
@@ -9288,10 +9317,16 @@ class Game {
             modal.classList.add("hidden");
             this._pendingLevel100VictoryModal = true;
             this.openAct2CelebrationModal(true, { fromLevel100Victory: true });
+            if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
+                window.MarinextTvPad.pushHostContextIfChanged(false);
+            }
             return;
         }
 
         modal.classList.remove("hidden");
+        if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
+            window.MarinextTvPad.pushHostContextIfChanged(false);
+        }
         // Check Smart Non-Intrusive Interstitial (Only every 3 victories & never after a recent Rewarded Ad)
         this.checkSmartInterstitialOnVictory();
 
@@ -14987,7 +15022,7 @@ class Game {
         const activeBanner = document.getElementById("vip-active-banner");
         const activeBannerTxt = document.getElementById("vip-active-banner-text");
         if (activeBanner && activeBannerTxt) {
-            if (isTv && this.billingEntitlements.tvVipLifetime) {
+            if (this.billingEntitlements && this.billingEntitlements.tvVipLifetime) {
                 activeBannerTxt.textContent = bt("tvActiveBannerVipLifetime") || "💎 Ömür Boyu VIP & Tam Sürüm Aktif";
                 activeBanner.classList.remove("hidden");
             } else if (this.hasVipPass()) {
@@ -15035,9 +15070,12 @@ class Game {
         if (grid) {
             const vipActive = this.hasVipPass();
             const activeBase = this.billingEntitlements.activeBasePlanId || "";
-            const lifetimeOwned = Boolean(this.billingEntitlements.removeAdsLifetime);
+            const lifetimeOwned = Boolean(this.billingEntitlements.removeAdsLifetime || this.billingEntitlements.tvVipLifetime);
             const tvFullOwned = this.hasTvFullAccess();
             const tvVipLifeOwned = Boolean(this.billingEntitlements.tvVipLifetime);
+            const canUpgradeToVip = Boolean((tvFullOwned || lifetimeOwned) && !vipActive);
+            const vipPassBullets = bt("vipPassBullets");
+            const vipScope = bt("deviceScopeAll") || "📺 TV • 📱 Telefon • 📲 Tablet";
 
             const commonVipPlans = [
                 {
@@ -15047,12 +15085,16 @@ class Game {
                     basePlanId: "vip-monthly-1m",
                     cls: "plan-monthly",
                     tag: bt("tagFlexible"),
+                    deviceScope: vipScope,
                     title: bt("planMonthlyTitle"),
                     period: bt("planMonthlyPeriod"),
                     desc: bt("planMonthlyDesc"),
+                    bullets: vipPassBullets,
                     owned: (vipActive && activeBase === "vip-monthly-1m") || tvVipLifeOwned,
                     disabled: (vipActive && activeBase === "vip-monthly-1m") || tvVipLifeOwned,
-                    cta: ((vipActive && activeBase === "vip-monthly-1m") || tvVipLifeOwned) ? bt("btnActivePlan") : bt("btnSubscribe")
+                    cta: ((vipActive && activeBase === "vip-monthly-1m") || tvVipLifeOwned)
+                        ? bt("btnActivePlan")
+                        : (canUpgradeToVip ? (bt("btnUpgradeToVip") || bt("btnSubscribe")) : bt("btnSubscribe"))
                 },
                 {
                     key: "vip-quarterly-3m",
@@ -15061,12 +15103,16 @@ class Game {
                     basePlanId: "vip-quarterly-3m",
                     cls: "plan-quarterly",
                     tag: bt("tagPopular"),
+                    deviceScope: vipScope,
                     title: bt("planQuarterlyTitle"),
                     period: bt("planQuarterlyPeriod"),
                     desc: bt("planQuarterlyDesc"),
+                    bullets: vipPassBullets,
                     owned: (vipActive && activeBase === "vip-quarterly-3m") || tvVipLifeOwned,
                     disabled: (vipActive && activeBase === "vip-quarterly-3m") || tvVipLifeOwned,
-                    cta: ((vipActive && activeBase === "vip-quarterly-3m") || tvVipLifeOwned) ? bt("btnActivePlan") : bt("btnSubscribe")
+                    cta: ((vipActive && activeBase === "vip-quarterly-3m") || tvVipLifeOwned)
+                        ? bt("btnActivePlan")
+                        : (canUpgradeToVip ? (bt("btnUpgradeToVip") || bt("btnSubscribe")) : bt("btnSubscribe"))
                 },
                 {
                     key: "vip-yearly-12m",
@@ -15075,12 +15121,16 @@ class Game {
                     basePlanId: "vip-yearly-12m",
                     cls: "plan-yearly",
                     tag: bt("tagBestValue"),
+                    deviceScope: vipScope,
                     title: bt("planYearlyTitle"),
                     period: bt("planYearlyPeriod"),
                     desc: bt("planYearlyDesc"),
+                    bullets: vipPassBullets,
                     owned: (vipActive && activeBase === "vip-yearly-12m") || tvVipLifeOwned,
                     disabled: (vipActive && activeBase === "vip-yearly-12m") || tvVipLifeOwned,
-                    cta: ((vipActive && activeBase === "vip-yearly-12m") || tvVipLifeOwned) ? bt("btnActivePlan") : bt("btnSubscribe")
+                    cta: ((vipActive && activeBase === "vip-yearly-12m") || tvVipLifeOwned)
+                        ? bt("btnActivePlan")
+                        : (canUpgradeToVip ? (bt("btnUpgradeToVip") || bt("btnSubscribe")) : bt("btnSubscribe"))
                 }
             ];
 
@@ -15093,9 +15143,11 @@ class Game {
                         basePlanId: "",
                         cls: "plan-tv-full",
                         tag: bt("tvTagFullUnlock"),
+                        deviceScope: bt("deviceScopeTv") || "📺 Android TV",
                         title: bt("tvPlanFullTitle"),
                         period: bt("tvPlanFullPeriod"),
                         desc: bt("tvPlanFullDesc"),
+                        bullets: bt("tvFullBullets"),
                         owned: tvFullOwned,
                         disabled: tvFullOwned,
                         cta: tvFullOwned ? bt("btnOwned") : bt("btnBuyOnce")
@@ -15108,12 +15160,16 @@ class Game {
                         basePlanId: "",
                         cls: "plan-tv-vip-life",
                         tag: bt("tvTagVipLifetime"),
+                        deviceScope: vipScope,
                         title: bt("tvPlanVipLifetimeTitle"),
                         period: bt("tvPlanVipLifetimePeriod"),
                         desc: bt("tvPlanVipLifetimeDesc"),
+                        bullets: bt("tvVipLifeBullets"),
                         owned: tvVipLifeOwned,
                         disabled: tvVipLifeOwned,
-                        cta: tvVipLifeOwned ? bt("btnOwned") : bt("btnBuyOnce")
+                        cta: tvVipLifeOwned
+                            ? bt("btnOwned")
+                            : (canUpgradeToVip ? (bt("btnUpgradeToVip") || bt("btnBuyOnce")) : bt("btnBuyOnce"))
                     }
                 ]
                 : [
@@ -15125,9 +15181,11 @@ class Game {
                         basePlanId: "",
                         cls: "plan-lifetime",
                         tag: bt("tagNoSub"),
+                        deviceScope: bt("deviceScopeMobTv") || "📱 Telefon • 📲 Tablet • 📺 TV",
                         title: bt("planLifetimeTitle"),
                         period: bt("planLifetimePeriod"),
                         desc: bt("planLifetimeDesc"),
+                        bullets: bt("lifetimeNoAdsBullets"),
                         owned: lifetimeOwned,
                         disabled: lifetimeOwned,
                         cta: lifetimeOwned ? bt("btnOwned") : bt("btnBuyOnce")
@@ -15139,15 +15197,21 @@ class Game {
                 const card = document.createElement("div");
                 card.className = `vip-plan-card ${plan.cls} ${plan.owned ? "plan-owned" : ""}`;
                 const priceText = this.getVipPriceDisplay(plan.key);
+                const bulletsHtml = (Array.isArray(plan.bullets) && plan.bullets.length > 0)
+                    ? `<ul class="vip-plan-bullets">${plan.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>`
+                    : `<p class="vip-plan-desc">${plan.desc}</p>`;
                 card.innerHTML = `
                     <div>
-                        <span class="vip-plan-tag">${plan.tag}</span>
+                        <div class="vip-card-badges">
+                            <span class="vip-plan-tag">${plan.tag}</span>
+                            ${plan.deviceScope ? `<span class="vip-device-scope">${plan.deviceScope}</span>` : ""}
+                        </div>
                         <h3 class="vip-plan-title">${plan.title}</h3>
                         <div class="vip-plan-price-row">
                             <span class="vip-plan-price">${priceText}</span>
                             <span class="vip-plan-period">${plan.period}</span>
                         </div>
-                        <p class="vip-plan-desc">${plan.desc}</p>
+                        ${bulletsHtml}
                     </div>
                     <button type="button" class="vip-plan-cta" ${plan.disabled ? "disabled" : ""}>${plan.cta}</button>
                 `;
