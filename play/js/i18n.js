@@ -7098,123 +7098,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.6.5" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.6.6" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🎮 v1.6.5 Çubuksuz Tam Ekran Kumanda & Kolay TV Kanal Geçişi",
-        "subtitle": "Telefonunuzu QR kodla TV oyun koluna çevirdiğinizde tarayıcı alt çubuğunun elinize takılmasını önleyen Tam Ekran Modu + Koruma Boşluğu ve Android TV kumandasıyla Ayarlar içinden test kanalı açma özelliği eklendi!",
+        "title": "🎮 v1.6.6 Akıllı Telefon Kumandası & TV / Mobil Ortak Paket Netliği",
+        "subtitle": "Telefonunuzdaki TV kumandası artık yalnızca kazandığınız güçleri aktif gösterir, ortalı klavye oklarıyla kolayca yönetilir ve Chrome yükleme uyarısı çıkarmadan temiz tam ekran açılır!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "⛶", "title": "Çubuksuz Tam Ekran Telefon Oyun Kolu (cgstudiohome.com/kumanda)", "desc": "QR kodu okuttuğunuzda tek dokunuşla tarayıcı üst ve alt çubuklarını gizleyen Tam Ekran Modu açılır; tam ekran olmayan telefonlarda alt koruma boşluğu yanlış dokunmaları engeller." },
-            { "icon": "📺", "title": "Android TV Kumandasıyla Sürüm Rozetine 5× OK", "desc": "Artık Android TV Ayarlar ekranında sol üstteki sürüm rozetine TV kumandasıyla 5 kez basarak Test / Dağıtım Kanalı ve Tanılama araçlarını açabilirsiniz." },
-            { "icon": "🦘", "title": "19. Bölüm & Yüksek Trambolin Koruması", "desc": "Yüksek platformlardaki zıplama yaylarıyla gökyüzüne fırladığınızda yukarı sınır yüzünden can kaybı yaşanmaz." },
-            { "icon": "🔔", "title": "Otomatik TV Güncelleme Algılaması", "desc": "Android TV ve erken erişim cihazları yeni sürümleri açılışta otomatik algılayarak doğrudan güncelleme penceresini açar." },
-            { "icon": "🎯", "title": "Tek Başparmak Akıllı Yay & Mobil Çoklu Dokunmatik", "desc": "TV kumandasında tek parmakla engelleri aşan Akıllı Yaylı Zıplama ve telefon/tabletlerde akıcı çoklu dokunmatik kontroller bir arada!" }
+            { "icon": "🛡️", "title": "Kurulum Uyarısız Temiz Web Oyun Kolu", "desc": "cgstudiohome.com/kumanda açıldığında Chrome'da rahatsız edici uygulama/eklenti yükleme uyarısı çıkmaz; tam ekranda sıfır kurulumla oynanır." },
+            { "icon": "🧭", "title": "Ekran Ortasında Klavye Düzeni Menü Tuşları", "desc": "Menü yön tuşları, OK ve Geri artık ekranın tam ortasında düzenli klavye diziliminde açılır ve tek tuşla gizlenip açılabilir." },
+            { "icon": "🔥", "title": "Kazanılan Güçlerle Eşzamanlı Yetenek Tuşları", "desc": "Ateş Topu, Faz Atılması, Zemin Darbesi ve Krono tuşları telefon kumandasında da yalnızca oyun içinde kazandığınızda aktifleşir." },
+            { "icon": "📺", "title": "TV + Telefon + Tablet İçin Açık Paket Kapsamı", "desc": "16+ bölüm veya VIP mağazasında her paketin TV, telefon ve tablette tam olarak neleri açtığı madde madde gösterilir." },
+            { "icon": "👑", "title": "TV Tam Sürüm Sonrası Esnek VIP Yükseltmesi", "desc": "Önce TV Tam Sürüm alan oyuncular, diledikleri zaman sonradan VIP özelliklerine ve tüm 9 dilde eksiksiz desteğe yükseltebilir." }
         ]
     },
     "en": {
-        "title": "🎮 v1.6.5 Bar-Free Fullscreen Gamepad & Easy TV Channel Switch",
-        "subtitle": "New 1-tap Fullscreen Mode & Bottom Thumb Cushion on cgstudiohome.com/kumanda prevent accidental Chrome bar taps—plus Android TV remotes can now focus and press OK 5× on the version badge in Settings!",
+        "title": "🎮 v1.6.6 Smart Phone Gamepad & Crystal-Clear TV / Mobile Access",
+        "subtitle": "Your phone TV gamepad now cleanly mirrors your active in-game abilities, puts a compact PC-style menu pad right in the center, runs without Chrome install popups, and details every cross-platform perk!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "⛶", "title": "Edge-to-Edge Bar-Free Web Gamepad (cgstudiohome.com/kumanda)", "desc": "Scanning the TV QR code now offers a 1-tap Fullscreen launch that hides Chrome's top/bottom bars, with a lifted safe thumb cushion whenever running in a normal browser window." },
-            { "icon": "📺", "title": "Android TV Remote 5× OK on Settings Version Badge", "desc": "TV remote users can now move focus to the version pill in Settings and press OK 5 times to toggle Test Channel & Diagnostics without touching a mouse." },
-            { "icon": "🦘", "title": "Level 19 & High Jump-Pad Sky Protection", "desc": "Soaring skyward off super jump pads from elevated platforms keeps your hero safe while the camera tracks cleanly." },
-            { "icon": "🔔", "title": "Automatic Android TV Update Alerts", "desc": "Pre-release and Android TV builds automatically detect newer versions at launch and focus the Update button for D-Pad remotes." },
-            { "icon": "🎯", "title": "Single-Thumb Smart Arc & Mobile Multi-Touch", "desc": "Smooth TV D-Pad gap clearing via Smart Arc Jump / Auto-Run alongside ultra-responsive mobile & tablet touch controls." }
+            { "icon": "🛡️", "title": "Clean Web Gamepad With Zero Install Prompts", "desc": "cgstudiohome.com/kumanda launches straight in browser fullscreen with zero Chrome install banners or unwanted shortcuts." },
+            { "icon": "🧭", "title": "Centered PC-Style Menu Keypad With Quick Toggle", "desc": "Arrow keys, OK and Back now group neatly in the middle like a keyboard and stay hidden or open exactly as you set them." },
+            { "icon": "🔥", "title": "Ability-Synced Gamepad Buttons", "desc": "Fireball, Phase Dash, Ground Slam and Chrono buttons unlock on your phone gamepad in real time right as you earn them in-game." },
+            { "icon": "📺", "title": "Transparent TV + Phone + Tablet Coverage", "desc": "Every unlock card now lists exact device badges and bulleted perks across Android TV, mobile phone and tablet." },
+            { "icon": "👑", "title": "Upgrade to VIP Anytime + Full 9-Language Web Pad", "desc": "TV Full Unlock players can upgrade to VIP anytime for VIP Heroes and mobile perks, while cgstudiohome.com/kumanda now speaks all 9 game languages." }
         ]
     },
     "ko": {
-        "title": "🎮 v1.6.5 전체 화면 폰 게임패드 & TV 리모컨 설정 전환",
-        "subtitle": "QR로 연결할 때 브라우저 하단 바 오작동을 막는 전체 화면 모드 + 하단 안전 여백과 TV 리모컨으로 설정 버전 배지를 5번 눌러 테스트 채널을 여는 기능이 추가되었습니다!",
+        "title": "🎮 v1.6.6 스마트 폰 게임패드 & TV·모바일 통합 안내 개선",
+        "subtitle": "웹 게임패드 설치 안내 배너 제거, 화면 중앙 키보드형 메뉴 패드, 능력치 실시간 동기화, 그리고 TV·휴대폰·태블릿 혜택을 한눈에 볼 수 있는 상점 개편이 적용되었습니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "⛶", "title": "브라우저 바 없는 전체 화면 폰 게임패드", "desc": "QR 스캔 후 원터치 전체 화면으로 상·하단 바를 숨기며, 일반 창에서도 하단 안전 여백으로 오작동을 방지합니다." },
-            { "icon": "📺", "title": "TV 리모컨 버전 배지 5회 OK 전환", "desc": "Android TV 설정의 버전 배지에 리모컨 포커스를 맞춰 5번 누르면 배포 채널 전환 메뉴를 쉽게 열 수 있습니다." },
-            { "icon": "🦘", "title": "19스테이지 고공 점프대 안전 보호", "desc": "슈퍼 트램펄린으로 높이 도약해도 상단 경계로 즉사하지 않습니다." },
-            { "icon": "🔔", "title": "Android TV 자동 업데이트 알림", "desc": "TV 및 테스트 기기에서 새 버전을 자동으로 감지해 업데이트 안내를 띄웁니다." },
-            { "icon": "🎯", "title": "스마트 아크 점프 & 모바일 멀티터치", "desc": "TV 리모컨 한 손 조작과 스마트폰 멀티터치 모두 지연 없이 작동합니다." }
+            { "icon": "🛡️", "title": "설치 팝업 없는 깔끔한 웹 게임패드", "desc": "웹 게임패드 접속 시 Chrome 설치 안내가 뜨지 않고 전체 화면으로 즉시 작동합니다." },
+            { "icon": "🧭", "title": "화면 중앙 키보드 배열 메뉴 키", "desc": "방향키·OK·뒤로 버튼이 화면 중앙에 깔끔하게 배치되며 버튼으로 자유롭게 열고 닫을 수 있습니다." },
+            { "icon": "🔥", "title": "획득 스킬에 맞춘 실시간 버튼 활성화", "desc": "화염구, 대시, 내려찍기, 크로노 버튼이 실제 스테이지에서 능력을 얻을 때만 활성화됩니다." },
+            { "icon": "📺", "title": "TV + 휴대폰 + 태블릿 지원 범위 명확화", "desc": "각 상품 카드에서 어떤 기기(TV/모바일/태블릿)와 기능을 여는지 항목별로 명확히 확인할 수 있습니다." },
+            { "icon": "👑", "title": "TV 정식판 이후 VIP 업그레이드 & 9개 국어 완성", "desc": "TV 정식판을 먼저 구매한 뒤에도 언제든 VIP로 업그레이드할 수 있으며 웹 게임패드도 9개 언어를 지원합니다." }
         ]
     },
     "ja": {
-        "title": "🎮 v1.6.5 フルスクリーン無線パッド＆TVリモコン設定切替",
-        "subtitle": "QRコード接続時にブラウザ下部バーの誤タップを防ぐフルスクリーン＆セーフクッション機能、さらにTVリモコンで設定バージョン表示を5回OKしてチャンネル切替できる機能を追加！",
+        "title": "🎮 v1.6.6 スマート連動パッド＆TV・モバイル特典の明確化",
+        "subtitle": "Webパッドのインストール通知を廃止し、画面中央に十字キー配列のメニューパッドを配置。さらにスキル同期とTV・スマホ・タブレット対応範囲の明確な表示を追加しました！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "⛶", "title": "バーなしのフルスクリーン・スマホパッド", "desc": "QR起動時にワンタップで上下バーを隠すフルスクリーンに対応し、通常ウィンドウ時も下部に安全クッションを確保しました。" },
-            { "icon": "📺", "title": "TVリモコンで設定バージョンに5回OK", "desc": "設定左上のバージョンバッジにリモコンでフォーカスを合わせて5回押すだけでテスト配信設定を開けます。" },
-            { "icon": "🦘", "title": "ステージ19 ハイジャンプ台上空保護", "desc": "高台トランポリンで大きく跳ねても上空判定でミスになりません。" },
-            { "icon": "🔔", "title": "Android TV自動アップデート検出", "desc": "テスト版やTV版でも起動時に最新バージョンを自動検知します。" },
-            { "icon": "🎯", "title": "スマートジャンプ＆スマホ快適タッチ", "desc": "TVリモコン1本での障害物突破とモバイルの軽快マルチタッチを両立しています。" }
+            { "icon": "🛡️", "title": "インストール通知なしの清潔なWebパッド", "desc": "cgstudiohome.com/kumanda 接続時にChromeのアプリ追加通知を出さず、そのまま快適フルスクリーンで遊べます。" },
+            { "icon": "🧭", "title": "画面中央のキーボード配列メニューパッド", "desc": "十字キー・決定(OK)・戻るが画面中央にコンパクト配置され、いつでもワンタップで開閉できます。" },
+            { "icon": "🔥", "title": "ゲーム内スキルと完全同期するアクションボタン", "desc": "ファイアやダッシュなどのスキルボタンは、ゲーム内で能力を獲得したタイミングに合わせて有効になります。" },
+            { "icon": "📺", "title": "TV・スマホ・タブレット別の特典を箇条書き表示", "desc": "各プランがAndroid TV・スマホ・タブレットのどこで何が解放されるか一目で分かります。" },
+            { "icon": "👑", "title": "TV完全版からのVIPアップグレード＆9言語完全対応", "desc": "TV完全版を購入後でも後からVIPへアップグレードでき、Webゲームパッドも全9言語に対応しました。" }
         ]
     },
     "zh": {
-        "title": "🎮 v1.6.5 全屏防误触手机手柄 & TV 遥控切换频道",
-        "subtitle": "扫码启动手机手柄新增一键无边框全屏模式与底部防误触留白，避免误触 Chrome 底部栏！同时支持在 Android TV 设置中用遥控器连续按 5 次版本徽章开启测试渠道切换！",
+        "title": "🎮 v1.6.6 智能同步手机手柄与跨端权益说明升级",
+        "subtitle": "移除浏览器安装提示、在屏幕中央新增键盘式菜单按键区、实时同步关卡能力按钮，并清晰展示 TV / 手机 / 平板的每项解锁权益！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "⛶", "title": "无工具栏全屏手机手柄与底部安全留白", "desc": "扫码连接后一键隐藏浏览器上下导航栏，非全屏模式下按钮自动上移并增加底部防误触保护区。" },
-            { "icon": "📺", "title": "TV 遥控器 5 次 OK 解锁分发渠道", "desc": "在 Android TV 设置界面可将焦点移至左上角版本徽章并连按 5 次 OK 切换测试版本渠道。" },
-            { "icon": "🦘", "title": "第 19 关超级跳板高空安全保护", "desc": "高台弹跳至屏幕上方时不会再误判出界扣命。" },
-            { "icon": "🔔", "title": "Android TV 自动更新提醒", "desc": "启动游戏即自动检测当前测试或正式渠道的最新版并提示更新。" },
-            { "icon": "🎯", "title": "单指智能抛物跳与流畅多点触控", "desc": "兼顾电视遥控器轻松通关与手机平板零延迟触控。" }
+            { "icon": "🛡️", "title": "无安装弹窗的纯净网页手柄", "desc": "打开 cgstudiohome.com/kumanda 不再弹出浏览器安装应用提示，全屏直接畅玩。" },
+            { "icon": "🧭", "title": "居中键盘排布的菜单方向键", "desc": "方向键、确认与返回集中在屏幕中央，并可随时通过顶部按钮开关且保持记忆。" },
+            { "icon": "🔥", "title": "与关卡能力同步的技能按键", "desc": "火球、相位冲刺、重击和时空减速仅在角色真实获得后才会在手机手柄上亮起启用。" },
+            { "icon": "📺", "title": "TV + 手机 + 平板权益一目了然", "desc": "每张解锁卡片均标明适用设备与逐条特权清单，购买无任何疑虑。" },
+            { "icon": "👑", "title": "TV 完整版可随时升级 VIP 且全面支持 9 种语言", "desc": "先买 TV 完整版之后仍可随时升级 VIP，网页手柄现已全面支持游戏内全部 9 种语言。" }
         ]
     },
     "ru": {
-        "title": "🎮 v1.6.5 Полноэкранный геймпад без панели и меню на ТВ-пульте",
-        "subtitle": "Добавлен полноэкранный запуск веб-геймпада без нижней панели Chrome (+ безопасный отступ снизу) и выбор тестового канала с пульта Android TV по 5 нажатиям OK на значке версии!",
+        "title": "🎮 v1.6.6 Умный веб-геймпад и понятные бонусы TV + Смартфон",
+        "subtitle": "Убрано назойливое окно установки Chrome, навигация вынесена в центр в стиле клавиатуры, кнопки способностей открываются синхронно с игрой, а карточки покупок чётко показывают плюсы для ТВ, телефонов и планшетов!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "⛶", "title": "Веб-геймпад на весь экран без нижней панели браузера", "desc": "Запуск по QR-коду скрывает панели Chrome в один тап, а в обычном окне кнопки приподняты над нижним краем от случайных нажатий." },
-            { "icon": "📺", "title": "5× OK по значку версии в Настройках на Android TV", "desc": "Фокус пульта теперь переходит на плашку версии слева вверху — 5 нажатий OK открывают переключатель каналов тестирования." },
-            { "icon": "🦘", "title": "Защита от гибели вверху экрана на 19-м уровне", "desc": "Высокий прыжок с батута на верхних платформах полностью безопасен." },
-            { "icon": "🔔", "title": "Автоматическое определение обновлений на Android TV", "desc": "Тестовые и ТВ-устройства сразу видят новые сборки при запуске." },
-            { "icon": "🎯", "title": "Умный прыжок с пульта и отзывчивый мультитач", "desc": "Лёгкие прыжки с пульта и мгновенное сенсорное управление на телефонах." }
+            { "icon": "🛡️", "title": "Никаких всплывающих запросов установки Chrome", "desc": "На cgstudiohome.com/kumanda больше не появляется запрос на установку веб-приложения — всё работает чисто в полноэкранном браузере." },
+            { "icon": "🧭", "title": "Центральный блок меню в стиле клавиш ПК", "desc": "Стрелки, OK и Назад аккуратно сгруппированы по центру экрана и свободно скрываются кнопкой меню." },
+            { "icon": "🔥", "title": "Синхронизация кнопок со способностями в игре", "desc": "Огненный шар, рывок, удар и хроно на телефоне активируются только после получения этих способностей героем." },
+            { "icon": "📺", "title": "Прозрачный список преимуществ для ТВ, телефона и планшета", "desc": "Каждая карточка показывает поддерживаемые устройства и подробный список возможностей без скрытых деталей." },
+            { "icon": "👑", "title": "Улучшение до VIP в любой момент и все 9 языков", "desc": "После покупки полной версии для ТВ можно легко перейти на VIP позже; веб-геймпад теперь переведён на все 9 языков." }
         ]
     },
     "it": {
-        "title": "🎮 v1.6.5 Gamepad a Schermo Intero & Canale Test da Telecomando",
-        "subtitle": "Avvio fullscreen senza barra inferiore di Chrome (+ margine di sicurezza) per il gamepad QR e focus telecomando sullo stemma versione in Impostazioni (5× OK)!",
+        "title": "🎮 v1.6.6 Gamepad Smart & Chiarezza Piani TV + Mobile",
+        "subtitle": "Addio avvisi di installazione Chrome sul gamepad QR, tasti menu centrati stile tastiera, abilità sincronizzate dal vivo e schede negozio chiare su TV, telefono e tablet!",
         "btnOk": "🎮 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "⛶", "title": "Gamepad Web a Schermo Intero senza Barre Browser", "desc": "Avvia a tutto schermo con un tocco dopo la scansione QR oppure gioca protetto dal nuovo cuscinetto inferiore anti-tocco accidentale." },
-            { "icon": "📺", "title": "5× OK sullo Stemma Versione da Telecomando Android TV", "desc": "Sposta la selezione sullo stemma versione nelle Impostazioni TV e premi OK 5 volte per cambiare canale di test." },
-            { "icon": "🦘", "title": "Protezione Quota Massima al Livello 19", "desc": "I super trampolini in alto non causano più sconfitte ingiuste." },
-            { "icon": "🔔", "title": "Avvisi Automatici di Aggiornamento su TV", "desc": "Le build Android TV e di test rilevano automaticamente ogni nuovo rilascio." },
-            { "icon": "🎯", "title": "Salto Smart TV & Multi-Touch Fluido Mobile", "desc": "Controllo confortevole su qualsiasi schermo, dal telecomando allo smartphone." }
+            { "icon": "🛡️", "title": "Gamepad Web Pulito Senza Avvisi di Installazione", "desc": "cgstudiohome.com/kumanda non mostra più richieste di installazione di Chrome ma resta fluido a schermo intero nel browser." },
+            { "icon": "🧭", "title": "Tastierino Menu Centrato Stile PC con Toggle Rapido", "desc": "Frecce, OK e Indietro sono ora al centro in formato compatto tipo tastiera e restano aperti o chiusi come preferisci." },
+            { "icon": "🔥", "title": "Pulsanti Abilità Sincronizzati in Tempo Reale", "desc": "Sfera di fuoco, Scatto, Schianto e Crono si attivano sul gamepad solo quando li ottieni davvero nella partita." },
+            { "icon": "📺", "title": "Copertura Chiarissima TV + Telefono + Tablet", "desc": "Ogni pacchetto mostra subito su quali dispositivi funziona ed elenca ogni vantaggio punto per punto." },
+            { "icon": "👑", "title": "Passa a VIP Quando Vuoi + 9 Lingue Complete", "desc": "Chi sblocca la versione completa TV può passare a VIP in seguito senza ostacoli, e il gamepad web supporta tutte le 9 lingue." }
         ]
     },
     "es": {
-        "title": "🎮 v1.6.5 Mando a Pantalla Completa y Canal de Prueba en TV",
-        "subtitle": "¡Nuevo modo Pantalla Completa sin barra inferior de Chrome (+ margen de seguridad inferior) al escanear el QR, y desbloqueo de canal de prueba en TV pulsando 5× OK sobre la versión!",
+        "title": "🎮 v1.6.6 Mando Web Inteligente y Ventajas Claras TV + Móvil",
+        "subtitle": "Sin avisos de instalación en Chrome, teclado de menú centrado estilo PC, botones sincronizados con tus poderes reales y tarjetas transparentes para TV, móvil y tablet.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "⛶", "title": "Mando Web a Pantalla Completa sin Barras del Navegador", "desc": "Oculta la barra inferior de Chrome con un toque tras escanear el QR y añade un margen seguro en la parte baja para evitar toques accidentales." },
-            { "icon": "📺", "title": "5× OK en la Insignia de Versión con Mando de TV", "desc": "Ahora puedes mover el foco a la insignia de versión en Ajustes de Android TV y pulsar OK 5 veces para abrir el selector de canal." },
-            { "icon": "🦘", "title": "Protección de Salto Alto en el Nivel 19", "desc": "Impulsarte muy alto con los trampolines ya no provoca derrotas injustas arriba." },
-            { "icon": "🔔", "title": "Actualizaciones Automáticas en Android TV", "desc": "Detección automática de nuevas versiones de prueba y producción al abrir el juego." },
-            { "icon": "🎯", "title": "Salto Inteligente en TV y Multitáctil Fluido", "desc": "Saltos cómodos con un solo pulgar en TV y respuesta instantánea en móviles." }
+            { "icon": "🛡️", "title": "Mando Web Limpio sin Ventanas de Instalación", "desc": "Al abrir cgstudiohome.com/kumanda ya no sale el aviso de instalar aplicación en Chrome: juega directo en pantalla completa." },
+            { "icon": "🧭", "title": "Teclado de Menú Centrado Estilo PC", "desc": "Las flechas, OK y Atrás ahora aparecen agrupadas en el centro como un teclado y puedes mostrarlas u ocultarlas al instante." },
+            { "icon": "🔥", "title": "Botones de Poderes Sincronizados en Vivo", "desc": "Fuego, Impulso, Golpe y Crono solo se activan en el mando móvil cuando ya los desbloqueaste dentro del nivel." },
+            { "icon": "📺", "title": "Cobertura Detallada para TV + Teléfono + Tablet", "desc": "Cada plan indica con claridad los dispositivos compatibles y cada beneficio en una lista directa." },
+            { "icon": "👑", "title": "Sube a VIP Cuando Quieras + 9 Idiomas Completos", "desc": "Quienes compren el Juego Completo TV pueden pasar a VIP más adelante; además el mando web ahora funciona en los 9 idiomas." }
         ]
     },
     "fr": {
-        "title": "🎮 v1.6.5 Manette Plein Écran & Canal Test sur Télécommande TV",
-        "subtitle": "Nouveau mode Plein Écran sans barre Chrome (+ marge de sécurité en bas) pour la manette QR, et accès facile au canal de test sur Android TV par 5× OK sur le badge de version !",
+        "title": "🎮 v1.6.6 Manette Web Intelligente & Avantages Clairs TV + Mobile",
+        "subtitle": "Zéro invite d'installation Chrome, pavé de menu centré façon clavier PC, boutons synchronisés avec vos vrais pouvoirs et fiches boutique limpides sur TV, téléphone et tablette !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "⛶", "title": "Manette Web Plein Écran Sans Barre du Navigateur", "desc": "Masquez les barres Chrome en un toucher après le scan du QR code et profitez d'une zone tampon basse anti-fausse-touche en fenêtre normale." },
-            { "icon": "📺", "title": "5× OK sur le Badge Version depuis la Télécommande TV", "desc": "Atteignez facilement le badge de version dans les Paramètres Android TV et appuyez 5 fois sur OK pour changer de canal de test." },
-            { "icon": "🦘", "title": "Protection Haute Altitude (Niveau 19)", "desc": "Les bonds géants sur super tremplins restent 100 % sûrs." },
-            { "icon": "🔔", "title": "Détection Auto des Mises à Jour Android TV", "desc": "Les versions TV et bêta détectent automatiquement les nouvelles publications." },
-            { "icon": "🎯", "title": "Saut Intelligent TV & Multi-Touch Mobile", "desc": "Contrôle précis aussi bien à la télécommande qu'au tactile." }
+            { "icon": "🛡️", "title": "Manette Web Épurée Sans Invite d'Installation", "desc": "cgstudiohome.com/kumanda ne déclenche plus d'invite d'installation Chrome et reste fluide en plein écran." },
+            { "icon": "🧭", "title": "Pavé de Menu Centré Style Clavier PC", "desc": "Flèches, OK et Retour sont regroupés au centre comme sur clavier et s'ouvrent ou se masquent à la demande." },
+            { "icon": "🔥", "title": "Boutons de Pouvoirs Synchronisés en Direct", "desc": "Feu, Dash, Frappe et Chrono ne s'activent sur la manette mobile qu'une fois réellement débloqués en partie." },
+            { "icon": "📺", "title": "Couverture Claire TV + Téléphone + Tablette", "desc": "Chaque formule affiche clairement les appareils inclus et liste chaque avantage concret point par point." },
+            { "icon": "👑", "title": "Passez VIP Plus Tard à Tout Moment + 9 Langues", "desc": "Même après le déblocage TV complet, vous pouvez passer au VIP à tout moment, et la manette web parle désormais les 9 langues." }
         ]
     }
 };
