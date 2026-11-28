@@ -355,6 +355,8 @@
         _hostAppliedPadIceCount: 0,
         _hostLastEventId: 0,
         _hostLastRelaySeq: 0,
+        _hostLastCtxJson: "",
+        _hostLastRelayCtxKey: "",
         _hostChannels: [],
         _hostHeartbeatTimer: null,
 
@@ -402,6 +404,8 @@
             this._hostAppliedPadIceCount = 0;
             this._hostLastEventId = 0;
             this._hostLastRelaySeq = 0;
+            this._hostLastCtxJson = "";
+            this._hostLastRelayCtxKey = "";
 
             if (window.MarinextTV && typeof window.MarinextTV.setPhonePadConnected === "function") {
                 window.MarinextTV.setPhonePadConnected(false, prevName, prevTransport, this.hostSourceKind);
@@ -451,6 +455,8 @@
             this._hostAppliedPadIceCount = 0;
             this._hostLastEventId = 0;
             this._hostLastRelaySeq = 0;
+            this._hostLastCtxJson = "";
+            this._hostLastRelayCtxKey = "";
             this.renderHostModalUI();
 
             if (window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
@@ -523,6 +529,7 @@
                     body: JSON.stringify({
                         offer: offerPayload || "relay-only",
                         tvIce: JSON.stringify(localCandidates).slice(0, 15500),
+                        hostCtx: JSON.stringify(this.getHostContextObj()),
                         state: "waiting",
                         updatedAt: Date.now()
                     })
@@ -530,7 +537,7 @@
             } catch (e) {}
 
             this._hostPollTimer = setInterval(() => this.pollHostSignaling(code), 550);
-            this._hostHeartbeatTimer = setInterval(() => this.sendHostContext(), 1200);
+            this._hostHeartbeatTimer = setInterval(() => this.pushHostContextIfChanged(false), 1200);
         },
 
         bindHostDataChannel(ch) {
@@ -540,7 +547,7 @@
                 if (this.hostState !== "connected" || this.hostTransport !== "webrtc_lan") {
                     this.activateConnectedPad("webrtc_lan", this.hostPadName || "Phone Gamepad", this.hostSourceKind);
                 }
-                this.sendHostContext();
+                this.pushHostContextIfChanged(true);
             };
             ch.onmessage = (ev) => {
                 try {
@@ -556,21 +563,49 @@
             };
         },
 
-        sendHostContext() {
+        getHostContextObj() {
             const game = window.game;
-            const payload = JSON.stringify({
+            const p = game && game.player;
+            return {
                 t: "ctx",
                 mode: (window.MarinextTV && window.MarinextTV.isGameplayActive()) ? "playing" : "menu",
-                fire: Boolean(game && game.player && game.player.hasFire),
+                fire: Boolean(p && p.hasFire),
                 dash: Boolean(game && typeof game.isAbilityUnlocked === "function" && game.isAbilityUnlocked("dash")),
                 slam: Boolean(game && typeof game.isAbilityUnlocked === "function" && game.isAbilityUnlocked("slam")),
-                slow: Boolean(game && typeof game.isAbilityUnlocked === "function" && game.isAbilityUnlocked("timeSlow"))
-            });
-            for (const ch of this._hostChannels) {
-                if (ch && ch.readyState === "open") {
-                    try { ch.send(payload); } catch (e) {}
+                slow: Boolean(game && typeof game.isAbilityUnlocked === "function" && game.isAbilityUnlocked("timeSlow")),
+                dashCd: Boolean(p && p.dashCooldown > 0),
+                slamCd: Boolean(!p || p.onGround || p.inReverseGravity),
+                slowCd: Boolean(game && ((game.timeSlowCooldown || 0) > 0 || (game.timeSlowTimer || 0) > 0))
+            };
+        },
+
+        pushHostContextIfChanged(force = false) {
+            const obj = this.getHostContextObj();
+            const payload = JSON.stringify(obj);
+            if (force || payload !== this._hostLastCtxJson) {
+                this._hostLastCtxJson = payload;
+                for (const ch of this._hostChannels) {
+                    if (ch && ch.readyState === "open") {
+                        try { ch.send(payload); } catch (e) {}
+                    }
                 }
             }
+            const relayKey = `${obj.mode}|${obj.fire ? 1 : 0}|${obj.dash ? 1 : 0}|${obj.slam ? 1 : 0}|${obj.slow ? 1 : 0}`;
+            if (this.hostCode && (force || relayKey !== this._hostLastRelayCtxKey) &&
+                (this.hostTransport === "firebase_relay" || this.hostState === "connected" || force)) {
+                this._hostLastRelayCtxKey = relayKey;
+                try {
+                    fetch(`${RTDB_PAD_BASE}/${this.hostCode}.json`, {
+                        method: "PATCH",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ hostCtx: payload, updatedAt: Date.now() })
+                    }).catch(() => {});
+                } catch (e) {}
+            }
+        },
+
+        sendHostContext(force = false) {
+            this.pushHostContextIfChanged(force);
         },
 
         async pollHostSignaling(code) {
@@ -652,6 +687,7 @@
                 });
             }
             this.renderHostModalUI();
+            this.pushHostContextIfChanged(true);
             if (window.game && typeof window.game.showQuickToast === "function") {
                 const modeLbl = transport === "webrtc_lan" ? "LAN P2P" : "Cloud Relay";
                 window.game.showQuickToast(txt("tvPadConnectedToast", { mode: modeLbl }), "#06d6a0", 3600);
@@ -733,15 +769,11 @@
                 if (game) {
                     if (ev === "jump") game.input.jumpPressed = true;
                     else if (ev === "fire" && game.player && game.player.hasFire) game.input.firePressed = true;
-                    else if (ev === "dash") {
-                        if (game.player && typeof game.isAbilityUnlocked === "function" && game.isAbilityUnlocked("dash")) {
-                            game.player.tryDash(game);
-                        } else if (game.player && game.player.hasFire) {
-                            game.input.firePressed = true;
-                        }
-                    } else if (ev === "slam" && game.player && typeof game.player.tryGroundSlam === "function") {
+                    else if (ev === "dash" && game.player && typeof game.isAbilityUnlocked === "function" && game.isAbilityUnlocked("dash")) {
+                        game.player.tryDash(game);
+                    } else if (ev === "slam" && game.player && typeof game.isAbilityUnlocked === "function" && game.isAbilityUnlocked("slam") && typeof game.player.tryGroundSlam === "function") {
                         game.player.tryGroundSlam(game);
-                    } else if (ev === "slow" && typeof game.activateTimeSlow === "function") {
+                    } else if (ev === "slow" && typeof game.isAbilityUnlocked === "function" && game.isAbilityUnlocked("timeSlow") && typeof game.activateTimeSlow === "function") {
                         game.activateTimeSlow();
                     }
                 }
@@ -755,11 +787,13 @@
             const statusEl = document.getElementById("tv-pad-status-pill");
             const btnDisconnect = document.getElementById("btn-tv-pad-disconnect");
 
+            const langCode = (window.game && window.game.lang) || "tr";
+            const qrUrl = `${KUMANDA_BASE_URL}?code=${this.hostCode || "0000"}&lang=${langCode}`;
             if (codeEl) codeEl.textContent = this.hostCode || "----";
             if (urlEl) urlEl.textContent = `${KUMANDA_BASE_URL}?code=${this.hostCode || "0000"}`;
-            if (qrWrap && this.hostCode && qrWrap.dataset.qrCode !== this.hostCode) {
-                qrWrap.dataset.qrCode = this.hostCode;
-                qrWrap.innerHTML = renderQrSvg(`${KUMANDA_BASE_URL}?code=${this.hostCode}`, 184);
+            if (qrWrap && this.hostCode && qrWrap.dataset.qrKey !== qrUrl) {
+                qrWrap.dataset.qrKey = qrUrl;
+                qrWrap.innerHTML = renderQrSvg(qrUrl, 184);
             }
             if (statusEl) {
                 if (this.hostState === "connected") {
@@ -793,15 +827,65 @@
         _clientCmdCh: null,
         _clientTimer: null,
         _clientPingTimer: null,
+        _clientRelayCtxTimer: null,
+        _clientLastRelayCtxRaw: "",
+        _clientMenuPref: "auto", // "auto" | "open" | "closed"
+        _clientLastMode: "",
         _clientHeld: { l: 0, r: 0, j: 0 },
         _clientSeq: 0,
         _clientEventId: 0,
         _clientTouchMap: new Map(),
 
+        applyMobileClientContext(ctx) {
+            if (!ctx || typeof ctx !== "object") return;
+            const fireBtn = document.getElementById("mpad-fire");
+            if (fireBtn) {
+                const canFire = Boolean(ctx.fire);
+                fireBtn.classList.toggle("fire-passive", !canFire);
+                fireBtn.disabled = !canFire;
+                fireBtn.setAttribute("aria-disabled", canFire ? "false" : "true");
+                if (!canFire) fireBtn.classList.remove("pressed");
+            }
+            const syncSkill = (id, unlocked, onCd) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const ok = Boolean(unlocked);
+                el.classList.toggle("hidden", !ok);
+                el.disabled = !ok;
+                el.setAttribute("aria-disabled", ok ? "false" : "true");
+                el.classList.toggle("cooldown-active", Boolean(onCd));
+                if (!ok) el.classList.remove("pressed");
+            };
+            syncSkill("mpad-dash", ctx.dash, ctx.dashCd);
+            syncSkill("mpad-slam", ctx.slam, ctx.slamCd);
+            syncSkill("mpad-slow", ctx.slow, ctx.slowCd);
+
+            const nextMode = (ctx.mode === "playing") ? "playing" : "menu";
+            if (nextMode !== this._clientLastMode) {
+                this._clientLastMode = nextMode;
+                this._clientMenuPref = "auto";
+            }
+            const shouldOpen = this._clientMenuPref === "open" || (this._clientMenuPref === "auto" && nextMode !== "playing");
+            const strip = document.getElementById("mpad-menu-strip");
+            if (strip) strip.classList.toggle("hidden", !shouldOpen);
+            const tgl = document.getElementById("btn-mpad-menu-toggle");
+            if (tgl) tgl.classList.toggle("active", shouldOpen);
+        },
+
+        toggleMobileMenuPad() {
+            const strip = document.getElementById("mpad-menu-strip");
+            if (!strip) return;
+            const nowHidden = strip.classList.toggle("hidden");
+            this._clientMenuPref = nowHidden ? "closed" : "open";
+            const tgl = document.getElementById("btn-mpad-menu-toggle");
+            if (tgl) tgl.classList.toggle("active", !nowHidden);
+        },
+
         openMobileControllerModal() {
             const modal = document.getElementById("screen-mobile-pad");
             if (!modal) return;
             this.initMobilePadControls();
+            this.applyMobileClientContext({ mode: "menu", fire: false, dash: false, slam: false, slow: false });
             modal.classList.remove("hidden");
             this.renderMobileClientUI();
         },
@@ -815,6 +899,10 @@
         disconnectMobileClient() {
             if (this._clientTimer) { clearInterval(this._clientTimer); this._clientTimer = null; }
             if (this._clientPingTimer) { clearInterval(this._clientPingTimer); this._clientPingTimer = null; }
+            if (this._clientRelayCtxTimer) { clearInterval(this._clientRelayCtxTimer); this._clientRelayCtxTimer = null; }
+            this._clientLastRelayCtxRaw = "";
+            this._clientMenuPref = "auto";
+            this._clientLastMode = "";
             if (this._clientCmdCh && this._clientCmdCh.readyState === "open") {
                 try { this._clientCmdCh.send(JSON.stringify({ t: "bye" })); } catch (e) {}
             }
@@ -826,6 +914,7 @@
             this.clientLatencyMs = 0;
             this._clientHeld = { l: 0, r: 0, j: 0 };
             this._clientTouchMap.clear();
+            this.applyMobileClientContext({ mode: "menu", fire: false, dash: false, slam: false, slow: false });
             this.renderMobileClientUI();
         },
 
@@ -847,6 +936,10 @@
                 const session = await res.json();
                 if (!session || !session.offer) throw new Error("not_found");
 
+                if (session.hostCtx && typeof session.hostCtx === "string") {
+                    try { this.applyMobileClientContext(JSON.parse(session.hostCtx)); } catch (e) {}
+                }
+
                 const hasRtc = typeof RTCPeerConnection === "function" && session.offer !== "relay-only";
                 let connectedDone = false;
 
@@ -856,6 +949,24 @@
                     this.clientState = "connected";
                     this.clientTransport = transport;
                     this.renderMobileClientUI();
+                    if (transport === "webrtc_lan" && this._clientRelayCtxTimer) {
+                        clearInterval(this._clientRelayCtxTimer);
+                        this._clientRelayCtxTimer = null;
+                    }
+                    if (transport === "firebase_relay" && !this._clientRelayCtxTimer) {
+                        this._clientRelayCtxTimer = setInterval(async () => {
+                            if (this.clientState !== "connected" || this.clientTransport !== "firebase_relay" || !this.clientCode) return;
+                            try {
+                                const cr = await fetch(`${RTDB_PAD_BASE}/${this.clientCode}/hostCtx.json`, { cache: "no-store" });
+                                if (!cr.ok) return;
+                                const rawCtx = await cr.json();
+                                if (typeof rawCtx === "string" && rawCtx !== this._clientLastRelayCtxRaw) {
+                                    this._clientLastRelayCtxRaw = rawCtx;
+                                    this.applyMobileClientContext(JSON.parse(rawCtx));
+                                }
+                            } catch (e) {}
+                        }, 900);
+                    }
                     if (!this._clientPingTimer) {
                         this._clientPingTimer = setInterval(() => {
                             if (this._clientCmdCh && this._clientCmdCh.readyState === "open") {
@@ -900,6 +1011,8 @@
                                     if (this._clientCmdCh && this._clientCmdCh.readyState === "open") {
                                         this._clientCmdCh.send(JSON.stringify({ t: "rtt", ms }));
                                     }
+                                } else if (msg.t === "ctx") {
+                                    this.applyMobileClientContext(msg);
                                 }
                             } catch (e) {}
                         };
@@ -1034,10 +1147,13 @@
                 else if (changed) this.sendMobilePadState(null);
             };
 
+            const isBtnBlocked = (el) => Boolean(!el || el.disabled || el.classList.contains("hidden") || el.classList.contains("fire-passive"));
+
             const bindHold = (id, role, edgeAction) => {
                 const btn = document.getElementById(id);
                 if (!btn) return;
                 btn.addEventListener("touchstart", (e) => {
+                    if (isBtnBlocked(btn)) return;
                     if (e.cancelable) e.preventDefault();
                     if (navigator.vibrate) try { navigator.vibrate(10); } catch (er) {}
                     if (role) {
@@ -1054,7 +1170,7 @@
                     if (!role) btn.classList.remove("pressed");
                 }, { passive: true });
                 btn.addEventListener("mousedown", (e) => {
-                    if (e.button !== 0) return;
+                    if (e.button !== 0 || isBtnBlocked(btn)) return;
                     btn.classList.add("pressed");
                     if (role === "left") { this._clientHeld.l = 1; this.sendMobilePadState(null); }
                     else if (role === "right") { this._clientHeld.r = 1; this.sendMobilePadState(null); }
