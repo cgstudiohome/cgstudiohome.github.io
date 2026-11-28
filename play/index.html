@@ -1215,27 +1215,27 @@
                         <button id="btn-mpad-disconnect" class="secondary-btn" type="button" style="border-color:#f43f5e;color:#fda4af;">✕ Bağlantıyı Kes</button>
                     </div>
                 </div>
-                <div id="mpad-menu-strip" class="mpad-menu-strip hidden">
-                    <button id="mpad-nav-left" class="mpad-nav-btn" type="button">◀</button>
-                    <button id="mpad-nav-up" class="mpad-nav-btn" type="button">▲</button>
-                    <button id="mpad-nav-down" class="mpad-nav-btn" type="button">▼</button>
-                    <button id="mpad-nav-right" class="mpad-nav-btn" type="button">▶</button>
-                    <button id="mpad-nav-ok" class="mpad-nav-btn ok" type="button">OK ✓</button>
-                    <button id="mpad-nav-back" class="mpad-nav-btn back" type="button">↩ Geri</button>
-                </div>
                 <div class="mpad-controls-row">
                     <div class="dpad-group">
                         <button id="mpad-left" class="touch-btn" type="button" aria-label="Sol">◀</button>
                         <button id="mpad-right" class="touch-btn" type="button" aria-label="Sağ">▶</button>
                     </div>
+                    <div id="mpad-menu-strip" class="mpad-menu-strip hidden" role="group" aria-label="Menü Tuş Takımı">
+                        <button id="mpad-nav-back" class="mpad-nav-btn back" type="button">↩ Geri</button>
+                        <button id="mpad-nav-up" class="mpad-nav-btn" type="button">▲</button>
+                        <button id="mpad-nav-ok" class="mpad-nav-btn ok" type="button">OK ✓</button>
+                        <button id="mpad-nav-left" class="mpad-nav-btn" type="button">◀</button>
+                        <button id="mpad-nav-down" class="mpad-nav-btn" type="button">▼</button>
+                        <button id="mpad-nav-right" class="mpad-nav-btn" type="button">▶</button>
+                    </div>
                     <div class="right-touch-cluster">
                         <div class="ability-subrow">
-                            <button id="mpad-dash" class="touch-btn btn-ability btn-dash" type="button" aria-label="Atılma">⚡</button>
-                            <button id="mpad-slam" class="touch-btn btn-ability btn-slam" type="button" aria-label="Zemin Darbesi">💥</button>
-                            <button id="mpad-slow" class="touch-btn btn-ability btn-timeslow" type="button" aria-label="Krono">⏱️</button>
+                            <button id="mpad-dash" class="touch-btn btn-ability btn-dash hidden" disabled aria-disabled="true" type="button" aria-label="Atılma">⚡</button>
+                            <button id="mpad-slam" class="touch-btn btn-ability btn-slam hidden" disabled aria-disabled="true" type="button" aria-label="Zemin Darbesi">💥</button>
+                            <button id="mpad-slow" class="touch-btn btn-ability btn-timeslow hidden" disabled aria-disabled="true" type="button" aria-label="Krono">⏱️</button>
                         </div>
                         <div class="action-group">
-                            <button id="mpad-fire" class="touch-btn btn-fire" type="button" aria-label="Ateş Topu">🔥</button>
+                            <button id="mpad-fire" class="touch-btn btn-fire fire-passive" disabled aria-disabled="true" type="button" aria-label="Ateş Topu">🔥</button>
                             <button id="mpad-jump" class="touch-btn btn-jump" type="button" aria-label="Zıpla">▲</button>
                         </div>
                     </div>
