@@ -7098,123 +7098,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.6.4" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.6.5" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🚀 v1.6.4 Yüksek Zıplama Koruması, TV Güncelleme & Akıllı Kumanda Sürümü",
-        "subtitle": "19. Bölüm ve yüksek trambolinlerde gökyüzü sınırı koruma hatası düzeltildi! Android TV otomatik güncelleme algılama, tek parmakla Akıllı Yaylı Zıplama ve Telefon Oyun Kolu desteği artık sorunsuz yayında!",
+        "title": "🎮 v1.6.5 Çubuksuz Tam Ekran Kumanda & Kolay TV Kanal Geçişi",
+        "subtitle": "Telefonunuzu QR kodla TV oyun koluna çevirdiğinizde tarayıcı alt çubuğunun elinize takılmasını önleyen Tam Ekran Modu + Koruma Boşluğu ve Android TV kumandasıyla Ayarlar içinden test kanalı açma özelliği eklendi!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🦘", "title": "19. Bölüm & Yüksek Trambolin Koruması Düzeltildi", "desc": "Süper trambolin ve yüksek zıplama platformlarıyla gökyüzüne fırladığınızda artık yukarı sınır yüzünden haksız yere can kaybetmezsiniz; kamera sizi güvenle takip eder." },
-            { "icon": "📺", "title": "Android TV Otomatik Güncelleme Algılaması", "desc": "Android TV ve erken erişim test cihazlarında da yeni sürümler otomatik olarak algılanır; tek tıkla mağaza güncelleme sayfasına ve kumanda odağına ulaşabilirsiniz." },
-            { "icon": "📱", "title": "Telefon & Tablet Dokunmatik Kontrolleri Akıcı", "desc": "Android telefon ve tabletlerde sol/sağ hareket ve çoklu dokunmatik zıplama tuşları sıfır gecikmeyle ve sade arayüzle çalışır." },
-            { "icon": "🎯", "title": "TV Kumandası Akıllı Yaylı Zıplama & Telefon Oyun Kolu", "desc": "Tek başparmakla engelleri aşan Akıllı Yay ve Otomatik Koşu modlarının yanında, QR koduyla (cgstudiohome.com/kumanda) telefonunuzu anında TV oyun koluna dönüştürebilirsiniz." },
-            { "icon": "🕹️", "title": "Xbox, PlayStation & Harici Kol Güvencesi", "desc": "Analog çubukla kazara zıplama engellendi, L2/R2 tetikleri eklendi ve kol bağlantısı kesildiğinde oyun otomatik duraklatılır." }
+            { "icon": "⛶", "title": "Çubuksuz Tam Ekran Telefon Oyun Kolu (cgstudiohome.com/kumanda)", "desc": "QR kodu okuttuğunuzda tek dokunuşla tarayıcı üst ve alt çubuklarını gizleyen Tam Ekran Modu açılır; tam ekran olmayan telefonlarda alt koruma boşluğu yanlış dokunmaları engeller." },
+            { "icon": "📺", "title": "Android TV Kumandasıyla Sürüm Rozetine 5× OK", "desc": "Artık Android TV Ayarlar ekranında sol üstteki sürüm rozetine TV kumandasıyla 5 kez basarak Test / Dağıtım Kanalı ve Tanılama araçlarını açabilirsiniz." },
+            { "icon": "🦘", "title": "19. Bölüm & Yüksek Trambolin Koruması", "desc": "Yüksek platformlardaki zıplama yaylarıyla gökyüzüne fırladığınızda yukarı sınır yüzünden can kaybı yaşanmaz." },
+            { "icon": "🔔", "title": "Otomatik TV Güncelleme Algılaması", "desc": "Android TV ve erken erişim cihazları yeni sürümleri açılışta otomatik algılayarak doğrudan güncelleme penceresini açar." },
+            { "icon": "🎯", "title": "Tek Başparmak Akıllı Yay & Mobil Çoklu Dokunmatik", "desc": "TV kumandasında tek parmakla engelleri aşan Akıllı Yaylı Zıplama ve telefon/tabletlerde akıcı çoklu dokunmatik kontroller bir arada!" }
         ]
     },
     "en": {
-        "title": "🚀 v1.6.4 High-Jump Sky Fix, Auto TV Update & Smart Remote",
-        "subtitle": "Fixed the high-altitude boundary bug on Level 19 super jump pads! Plus automatic Android TV update detection, single-thumb Smart Arc Jump, zero-warning Phone Gamepad, and restored mobile touch controls!",
+        "title": "🎮 v1.6.5 Bar-Free Fullscreen Gamepad & Easy TV Channel Switch",
+        "subtitle": "New 1-tap Fullscreen Mode & Bottom Thumb Cushion on cgstudiohome.com/kumanda prevent accidental Chrome bar taps—plus Android TV remotes can now focus and press OK 5× on the version badge in Settings!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🦘", "title": "Level 19 & High Jump-Pad Sky Protection Fixed", "desc": "Launching skyward off super trampolines and high bounce pads in Level 19 and beyond will no longer trigger an unfair out-of-bounds defeat—the camera tracks high arcs smoothly." },
-            { "icon": "📺", "title": "Automatic Android TV & Test Channel Update Alerts", "desc": "Pre-release and Android TV devices now detect newer updates automatically on launch and highlight the Update button directly for TV D-Pad remotes." },
-            { "icon": "📱", "title": "Mobile & Tablet Multi-Touch Controls Restored", "desc": "Movement and jump touch buttons on Android phones and tablets respond instantaneously with zero compositor freeze and clean, uncluttered menus." },
-            { "icon": "🎯", "title": "TV Remote Smart Arc & QR Phone Gamepad", "desc": "Clear lava gaps with a single thumb via Smart Arc Jump or Kids Auto-Run, or scan the QR code (cgstudiohome.com/kumanda) to use any phone as a zero-warning LAN gamepad." },
-            { "icon": "🕹️", "title": "Pro Xbox, PlayStation & Bluetooth Gamepad Polish", "desc": "Removed accidental analog-stick jumps and duplicate inputs, added L2/R2 triggers, and added auto-pause safety if your controller disconnects." }
+            { "icon": "⛶", "title": "Edge-to-Edge Bar-Free Web Gamepad (cgstudiohome.com/kumanda)", "desc": "Scanning the TV QR code now offers a 1-tap Fullscreen launch that hides Chrome's top/bottom bars, with a lifted safe thumb cushion whenever running in a normal browser window." },
+            { "icon": "📺", "title": "Android TV Remote 5× OK on Settings Version Badge", "desc": "TV remote users can now move focus to the version pill in Settings and press OK 5 times to toggle Test Channel & Diagnostics without touching a mouse." },
+            { "icon": "🦘", "title": "Level 19 & High Jump-Pad Sky Protection", "desc": "Soaring skyward off super jump pads from elevated platforms keeps your hero safe while the camera tracks cleanly." },
+            { "icon": "🔔", "title": "Automatic Android TV Update Alerts", "desc": "Pre-release and Android TV builds automatically detect newer versions at launch and focus the Update button for D-Pad remotes." },
+            { "icon": "🎯", "title": "Single-Thumb Smart Arc & Mobile Multi-Touch", "desc": "Smooth TV D-Pad gap clearing via Smart Arc Jump / Auto-Run alongside ultra-responsive mobile & tablet touch controls." }
         ]
     },
     "ko": {
-        "title": "🚀 v1.6.4 고공 점프 보호, TV 자동 업데이트 & 스마트 리모컨",
-        "subtitle": "19스테이지 슈퍼 트램펄린 고공 점프 중 상단 경계로 즉사하던 문제를 해결했습니다! Android TV 자동 업데이트 감지, 리모컨 스마트 아크 점프, 폰 게임패드까지 한 번에 만나보세요!",
+        "title": "🎮 v1.6.5 전체 화면 폰 게임패드 & TV 리모컨 설정 전환",
+        "subtitle": "QR로 연결할 때 브라우저 하단 바 오작동을 막는 전체 화면 모드 + 하단 안전 여백과 TV 리모컨으로 설정 버전 배지를 5번 눌러 테스트 채널을 여는 기능이 추가되었습니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🦘", "title": "19스테이지 & 고공 점프대 사망 오류 수정", "desc": "슈퍼 트램펄린을 타고 높이 도약해도 상단 화면 밖 판정으로 억울하게 죽지 않으며 카메라가 안전하게 추적합니다." },
-            { "icon": "📺", "title": "Android TV & 테스트 채널 자동 업데이트 알림", "desc": "TV와 테스트 기기에서도 새 버전이 출시되면 실행 시 자동으로 감지해 리모컨으로 바로 업데이트할 수 있습니다." },
-            { "icon": "📱", "title": "모바일·태블릿 멀티터치 조작 완벽 유지", "desc": "스마트폰과 태블릿의 좌우 이동 및 점프 버튼이 지연 없이 깔끔하게 동작합니다." },
-            { "icon": "🎯", "title": "TV 리모컨 스마트 아크 점프 & 무선 폰 게임패드", "desc": "한 손가락 점프 보정 및 오토런 모드와 더불어 QR 코드(cgstudiohome.com/kumanda)로 폰을 즉시 무선 게임패드로 연결할 수 있습니다." },
-            { "icon": "🕹️", "title": "Xbox · PS · 블루투스 게임패드 안정성 강화", "desc": "스틱 오작동 및 중복 입력을 제거하고 L2/R2 트리거와 연결 해제 시 자동 일시정지를 지원합니다." }
+            { "icon": "⛶", "title": "브라우저 바 없는 전체 화면 폰 게임패드", "desc": "QR 스캔 후 원터치 전체 화면으로 상·하단 바를 숨기며, 일반 창에서도 하단 안전 여백으로 오작동을 방지합니다." },
+            { "icon": "📺", "title": "TV 리모컨 버전 배지 5회 OK 전환", "desc": "Android TV 설정의 버전 배지에 리모컨 포커스를 맞춰 5번 누르면 배포 채널 전환 메뉴를 쉽게 열 수 있습니다." },
+            { "icon": "🦘", "title": "19스테이지 고공 점프대 안전 보호", "desc": "슈퍼 트램펄린으로 높이 도약해도 상단 경계로 즉사하지 않습니다." },
+            { "icon": "🔔", "title": "Android TV 자동 업데이트 알림", "desc": "TV 및 테스트 기기에서 새 버전을 자동으로 감지해 업데이트 안내를 띄웁니다." },
+            { "icon": "🎯", "title": "스마트 아크 점프 & 모바일 멀티터치", "desc": "TV 리모컨 한 손 조작과 스마트폰 멀티터치 모두 지연 없이 작동합니다." }
         ]
     },
     "ja": {
-        "title": "🚀 v1.6.4 ハイジャンプ上空保護・TV自動更新＆スマート操作",
-        "subtitle": "ステージ19のハイジャンプ台で上空に飛ぶとミスになる不具合を修正！Android TVでの自動アップデート通知、親指1本のスマートジャンプ、スマホ無線ゲームパッドも搭載！",
+        "title": "🎮 v1.6.5 フルスクリーン無線パッド＆TVリモコン設定切替",
+        "subtitle": "QRコード接続時にブラウザ下部バーの誤タップを防ぐフルスクリーン＆セーフクッション機能、さらにTVリモコンで設定バージョン表示を5回OKしてチャンネル切替できる機能を追加！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🦘", "title": "ステージ19＆スーパージャンプ台上空ミスの修正", "desc": "高反発トランポリンで大きく上空へ跳ねても画面上部判定で即死しなくなり、カメラが滑らかに追従します。" },
-            { "icon": "📺", "title": "Android TV＆テスト版アップデート自動検出", "desc": "TV端末やテスト配信版でも起動時に最新バージョンを自動検出し、リモコン操作ですぐ更新画面へ進めます。" },
-            { "icon": "📱", "title": "スマホ・タブレットのタッチ操作が軽快＆安定", "desc": "Androidスマホやタブレットでの移動・ジャンプの同時押しがゼロ遅延で快適に反応します。" },
-            { "icon": "🎯", "title": "TVスマートジャンプ＆QRスマホゲームパッド", "desc": "十字キーだけの簡単ジャンプ補正・オートランに加え、QR(cgstudiohome.com/kumanda)でスマホを低遅延ゲームパッドにできます。" },
-            { "icon": "🕹️", "title": "Xbox・PlayStation・Bluetoothパッド最適化", "desc": "スティック誤ジャンプや二重判定を修正し、L2/R2トリガーと切断時の自動ポーズを追加しました。" }
+            { "icon": "⛶", "title": "バーなしのフルスクリーン・スマホパッド", "desc": "QR起動時にワンタップで上下バーを隠すフルスクリーンに対応し、通常ウィンドウ時も下部に安全クッションを確保しました。" },
+            { "icon": "📺", "title": "TVリモコンで設定バージョンに5回OK", "desc": "設定左上のバージョンバッジにリモコンでフォーカスを合わせて5回押すだけでテスト配信設定を開けます。" },
+            { "icon": "🦘", "title": "ステージ19 ハイジャンプ台上空保護", "desc": "高台トランポリンで大きく跳ねても上空判定でミスになりません。" },
+            { "icon": "🔔", "title": "Android TV自動アップデート検出", "desc": "テスト版やTV版でも起動時に最新バージョンを自動検知します。" },
+            { "icon": "🎯", "title": "スマートジャンプ＆スマホ快適タッチ", "desc": "TVリモコン1本での障害物突破とモバイルの軽快マルチタッチを両立しています。" }
         ]
     },
     "zh": {
-        "title": "🚀 v1.6.4 高空弹跳保护、TV自动更新与智能遥控版",
-        "subtitle": "全面修复第19关超级跳板飞高后触发顶部出界死亡的问题！同时支持 Android TV 自动更新提醒、单指智能抛物跳跃及零警告手机手柄！",
+        "title": "🎮 v1.6.5 全屏防误触手机手柄 & TV 遥控切换频道",
+        "subtitle": "扫码启动手机手柄新增一键无边框全屏模式与底部防误触留白，避免误触 Chrome 底部栏！同时支持在 Android TV 设置中用遥控器连续按 5 次版本徽章开启测试渠道切换！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🦘", "title": "修复第19关及超级跳板高空误判死亡", "desc": "踩上独立高台与超级弹簧直冲高空时，不再因超出上方边界而无故扣命，镜头将全程平滑跟随。" },
-            { "icon": "📺", "title": "Android TV 与测试通道自动更新检测", "desc": "电视与内测设备启动时会自动识别新版本并弹出更新提示，遥控器一键直达更新。" },
-            { "icon": "📱", "title": "手机与平板多点触控畅快稳定", "desc": "方向与跳跃触控按钮保持零延迟精准响应，移动端界面简洁纯粹。" },
-            { "icon": "🎯", "title": "电视智能抛物跳与二维码手机手柄", "desc": "单指遥控器可轻松跨越鸿沟并支持儿童自动奔跑；扫码即可把手机变成局域网低延迟手柄。" },
-            { "icon": "🕹️", "title": "Xbox / PS / 蓝牙手柄专业加固", "desc": "消除摇杆误跳与重复触发，完整支持 L2/R2 扳机与断连自动暂停保护。" }
+            { "icon": "⛶", "title": "无工具栏全屏手机手柄与底部安全留白", "desc": "扫码连接后一键隐藏浏览器上下导航栏，非全屏模式下按钮自动上移并增加底部防误触保护区。" },
+            { "icon": "📺", "title": "TV 遥控器 5 次 OK 解锁分发渠道", "desc": "在 Android TV 设置界面可将焦点移至左上角版本徽章并连按 5 次 OK 切换测试版本渠道。" },
+            { "icon": "🦘", "title": "第 19 关超级跳板高空安全保护", "desc": "高台弹跳至屏幕上方时不会再误判出界扣命。" },
+            { "icon": "🔔", "title": "Android TV 自动更新提醒", "desc": "启动游戏即自动检测当前测试或正式渠道的最新版并提示更新。" },
+            { "icon": "🎯", "title": "单指智能抛物跳与流畅多点触控", "desc": "兼顾电视遥控器轻松通关与手机平板零延迟触控。" }
         ]
     },
     "ru": {
-        "title": "🚀 v1.6.4 Защита высоких прыжков, авто-обновление ТВ и пульт",
-        "subtitle": "Исправлена ошибка на 19-м уровне при высоком прыжке с батута! Также добавлено авто-определение обновлений на Android TV, умный прыжок с пульта и телефон-геймпад без предупреждений!",
+        "title": "🎮 v1.6.5 Полноэкранный геймпад без панели и меню на ТВ-пульте",
+        "subtitle": "Добавлен полноэкранный запуск веб-геймпада без нижней панели Chrome (+ безопасный отступ снизу) и выбор тестового канала с пульта Android TV по 5 нажатиям OK на значке версии!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🦘", "title": "Исправлена гибель вверху экрана на 19-м уровне", "desc": "Высокий взлёт с супер-батута и верхних платформ больше не засчитывается как падение за пределы карты — камера плавно следует вверх." },
-            { "icon": "📺", "title": "Автоматическое уведомление об обновлении на Android TV", "desc": "ТВ-приставки и тестовые каналы теперь автоматически видят свежую версию при запуске с готовым фокусом для пульта." },
-            { "icon": "📱", "title": "Плавный мультитач на телефонах и планшетах", "desc": "Кнопки движения и прыжка работают мгновенно и без сбоев, а интерфейс на мобильных экранах остаётся чистым." },
-            { "icon": "🎯", "title": "Умный прыжок с пульта ТВ и Телефон-геймпад по QR", "desc": "Лёгкое прохождение препятствий одним пальцем, режим автобега и подключение смартфона по QR (cgstudiohome.com/kumanda)." },
-            { "icon": "🕹️", "title": "Надёжная поддержка Xbox, PlayStation и Bluetooth-геймпадов", "desc": "Убраны ложные прыжки стиком и двойные нажатия, добавлены L2/R2 и авто-пауза при отключении геймпада." }
+            { "icon": "⛶", "title": "Веб-геймпад на весь экран без нижней панели браузера", "desc": "Запуск по QR-коду скрывает панели Chrome в один тап, а в обычном окне кнопки приподняты над нижним краем от случайных нажатий." },
+            { "icon": "📺", "title": "5× OK по значку версии в Настройках на Android TV", "desc": "Фокус пульта теперь переходит на плашку версии слева вверху — 5 нажатий OK открывают переключатель каналов тестирования." },
+            { "icon": "🦘", "title": "Защита от гибели вверху экрана на 19-м уровне", "desc": "Высокий прыжок с батута на верхних платформах полностью безопасен." },
+            { "icon": "🔔", "title": "Автоматическое определение обновлений на Android TV", "desc": "Тестовые и ТВ-устройства сразу видят новые сборки при запуске." },
+            { "icon": "🎯", "title": "Умный прыжок с пульта и отзывчивый мультитач", "desc": "Лёгкие прыжки с пульта и мгновенное сенсорное управление на телефонах." }
         ]
     },
     "it": {
-        "title": "🚀 v1.6.4 Fix Salto Alto Liv. 19, Aggiornamento TV & Telecomando",
-        "subtitle": "Risolto il bug del salto verso l'alto sul trampolino del Livello 19! Ora rileva automaticamente gli aggiornamenti su Android TV, con Salto Smart e Gamepad da telefono senza avvisi!",
+        "title": "🎮 v1.6.5 Gamepad a Schermo Intero & Canale Test da Telecomando",
+        "subtitle": "Avvio fullscreen senza barra inferiore di Chrome (+ margine di sicurezza) per il gamepad QR e focus telecomando sullo stemma versione in Impostazioni (5× OK)!",
         "btnOk": "🎮 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🦘", "title": "Risolta Sconfitta in Quota nel Livello 19", "desc": "Saltando in alto dai super trampolini non si perde più una vita toccando il limite superiore: la visuale segue il salto in totale sicurezza." },
-            { "icon": "📺", "title": "Rilevamento Automatico Aggiornamenti su Android TV", "desc": "I dispositivi Android TV e i canali di test rilevano subito le nuove versioni all'avvio con focus diretto sul pulsante Aggiorna." },
-            { "icon": "📱", "title": "Controlli Touch Mobile & Tablet Fluido-Reattivi", "desc": "Spostamento e salto multi-touch su telefoni e tablet rispondono all'istante senza alcun blocco grafico." },
-            { "icon": "🎯", "title": "Salto Smart con Telecomando & Gamepad QR sul Telefono", "desc": "Supera i baratri con un pollice grazie a Salto Smart e Corsa Auto, oppure usa lo smartphone come controller LAN tramite QR (cgstudiohome.com/kumanda)." },
-            { "icon": "🕹️", "title": "Controller Xbox, PlayStation e Bluetooth Perfezionati", "desc": "Nessun salto involontario con lo stick analogico, grilletti L2/R2 attivi e pausa automatica in caso di disconnessione." }
+            { "icon": "⛶", "title": "Gamepad Web a Schermo Intero senza Barre Browser", "desc": "Avvia a tutto schermo con un tocco dopo la scansione QR oppure gioca protetto dal nuovo cuscinetto inferiore anti-tocco accidentale." },
+            { "icon": "📺", "title": "5× OK sullo Stemma Versione da Telecomando Android TV", "desc": "Sposta la selezione sullo stemma versione nelle Impostazioni TV e premi OK 5 volte per cambiare canale di test." },
+            { "icon": "🦘", "title": "Protezione Quota Massima al Livello 19", "desc": "I super trampolini in alto non causano più sconfitte ingiuste." },
+            { "icon": "🔔", "title": "Avvisi Automatici di Aggiornamento su TV", "desc": "Le build Android TV e di test rilevano automaticamente ogni nuovo rilascio." },
+            { "icon": "🎯", "title": "Salto Smart TV & Multi-Touch Fluido Mobile", "desc": "Controllo confortevole su qualsiasi schermo, dal telecomando allo smartphone." }
         ]
     },
     "es": {
-        "title": "🚀 v1.6.4 Protección de Salto Alto Niv. 19, Auto-Update TV y Mando",
-        "subtitle": "¡Corregido el fallo mortal al saltar muy alto desde el trampolín del Nivel 19! Añade detección automática de actualizaciones en Android TV, Salto Inteligente y Móvil como Mando.",
+        "title": "🎮 v1.6.5 Mando a Pantalla Completa y Canal de Prueba en TV",
+        "subtitle": "¡Nuevo modo Pantalla Completa sin barra inferior de Chrome (+ margen de seguridad inferior) al escanear el QR, y desbloqueo de canal de prueba en TV pulsando 5× OK sobre la versión!",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🦘", "title": "Corregida la Derrota Aérea en el Nivel 19", "desc": "Al impulsarte bien alto con trampolines de salto ya no pierdes una vida por el borde superior: la cámara te sigue con suavidad." },
-            { "icon": "📺", "title": "Detección Automática de Actualizaciones en Android TV", "desc": "Los televisores Android TV y versiones de prueba detectan automáticamente nuevas compilaciones al iniciar con foco listo para el mando." },
-            { "icon": "📱", "title": "Controles Multitáctiles Fluidos en Móvil y Tablet", "desc": "Los botones táctiles de dirección y salto responden al instante manteniendo la interfaz móvil limpia y veloz." },
-            { "icon": "🎯", "title": "Salto Inteligente en TV y Móvil como Mando por QR", "desc": "Supera obstáculos con un solo pulgar usando Salto Inteligente o Carrera Auto, o escanea el QR (cgstudiohome.com/kumanda) para jugar desde el móvil." },
-            { "icon": "🕹️", "title": "Soporte Pro Xbox, PlayStation y Mandos Bluetooth", "desc": "Sin saltos accidentales con el joystick, gatillos L2/R2 listos y pausa automática si se desconecta el mando." }
+            { "icon": "⛶", "title": "Mando Web a Pantalla Completa sin Barras del Navegador", "desc": "Oculta la barra inferior de Chrome con un toque tras escanear el QR y añade un margen seguro en la parte baja para evitar toques accidentales." },
+            { "icon": "📺", "title": "5× OK en la Insignia de Versión con Mando de TV", "desc": "Ahora puedes mover el foco a la insignia de versión en Ajustes de Android TV y pulsar OK 5 veces para abrir el selector de canal." },
+            { "icon": "🦘", "title": "Protección de Salto Alto en el Nivel 19", "desc": "Impulsarte muy alto con los trampolines ya no provoca derrotas injustas arriba." },
+            { "icon": "🔔", "title": "Actualizaciones Automáticas en Android TV", "desc": "Detección automática de nuevas versiones de prueba y producción al abrir el juego." },
+            { "icon": "🎯", "title": "Salto Inteligente en TV y Multitáctil Fluido", "desc": "Saltos cómodos con un solo pulgar en TV y respuesta instantánea en móviles." }
         ]
     },
     "fr": {
-        "title": "🚀 v1.6.4 Sauts Hauts Niv. 19, MAJ Auto TV & Manette Intelligente",
-        "subtitle": "Correction du bug mortel en haute altitude sur le tremplin du Niveau 19 ! Détection auto des mises à jour sur Android TV, Saut Intelligent, Manette Mobile QR et support tactile parfait.",
+        "title": "🎮 v1.6.5 Manette Plein Écran & Canal Test sur Télécommande TV",
+        "subtitle": "Nouveau mode Plein Écran sans barre Chrome (+ marge de sécurité en bas) pour la manette QR, et accès facile au canal de test sur Android TV par 5× OK sur le badge de version !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🦘", "title": "Protection Haute Altitude Corrigée (Niveau 19)", "desc": "Sauter très haut sur un super tremplin ne déclenche plus de défaite injuste en haut de l'écran : la caméra suit chaque bond avec fluidité." },
-            { "icon": "📺", "title": "Détection Auto des Mises à Jour sur Android TV", "desc": "Les appareils Android TV et canaux de test détectent automatiquement chaque nouvelle version dès le lancement avec focus prêt pour la télécommande." },
-            { "icon": "📱", "title": "Contrôles Tactiles Mobiles & Tablettes Fluides", "desc": "Les boutons directionnels et le multi-touch de saut répondent sans aucune latence dans une interface mobile épurée." },
-            { "icon": "🎯", "title": "Saut Intelligent TV & Manette Mobile par QR Code", "desc": "Franchissez chaque obstacle d'un seul pouce avec Saut Intelligent ou Course Auto, ou scannez le QR (cgstudiohome.com/kumanda) pour jouer au tactile sur TV." },
-            { "icon": "🕹️", "title": "Manettes Xbox, PlayStation & Bluetooth Pro", "desc": "Plus de sauts accidentels au stick analogique, gâchettes L2/R2 intégrées et pause automatique en cas de déconnexion." }
+            { "icon": "⛶", "title": "Manette Web Plein Écran Sans Barre du Navigateur", "desc": "Masquez les barres Chrome en un toucher après le scan du QR code et profitez d'une zone tampon basse anti-fausse-touche en fenêtre normale." },
+            { "icon": "📺", "title": "5× OK sur le Badge Version depuis la Télécommande TV", "desc": "Atteignez facilement le badge de version dans les Paramètres Android TV et appuyez 5 fois sur OK pour changer de canal de test." },
+            { "icon": "🦘", "title": "Protection Haute Altitude (Niveau 19)", "desc": "Les bonds géants sur super tremplins restent 100 % sûrs." },
+            { "icon": "🔔", "title": "Détection Auto des Mises à Jour Android TV", "desc": "Les versions TV et bêta détectent automatiquement les nouvelles publications." },
+            { "icon": "🎯", "title": "Saut Intelligent TV & Multi-Touch Mobile", "desc": "Contrôle précis aussi bien à la télécommande qu'au tactile." }
         ]
     }
 };
