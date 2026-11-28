@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 63;
-const MARINEXT_APP_VERSION_NAME = "1.6.4";
+const MARINEXT_APP_VERSION_CODE = 64;
+const MARINEXT_APP_VERSION_NAME = "1.6.5";
 
 const HERO_CHARACTERS_CATALOG = [
     {
@@ -4913,37 +4913,45 @@ class Game {
             });
         }
 
-        // 🤫 Gizli Geliştirici & Testçi Modu: Başlığa 5 kez hızlıca dokunulduğunda Dağıtım Kanalı butonunu açar/kapatır
+        // 🤫 Gizli Geliştirici & Testçi Modu: Başlığa veya TV kumandasında sürüm rozetine 5 kez hızlıca basıldığında Dağıtım Kanalı butonunu açar/kapatır
         let devTapCount = 0;
         let devTapTimer = null;
+        const handleDevUnlockTap = () => {
+            devTapCount++;
+            if (devTapTimer) clearTimeout(devTapTimer);
+            devTapTimer = setTimeout(() => { devTapCount = 0; }, 3500);
+
+            if (devTapCount >= 5) {
+                devTapCount = 0;
+                window.sfx.emerald();
+                const isDev = localStorage.getItem("marinext_dev_mode") === "1";
+                const newDev = isDev ? "0" : "1";
+                try {
+                    localStorage.setItem("marinext_dev_mode", newDev);
+                } catch (e) {}
+                const tDev = (k) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k) : "");
+                this.showQuickToast(
+                    newDev === "1"
+                        ? (tDev("devMenuOpened") || "🔓 Geliştirici Test Menüsü AÇILDI")
+                        : (tDev("devMenuHidden") || "🔒 Geliştirici Test Menüsü GİZLENDİ"),
+                    newDev === "1" ? "#06d6a0" : "#ffd166",
+                    2800
+                );
+                this.reinitAdMobForCurrentTrack();
+                this.updateSettingsUI();
+                if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                    window.MarinextTV.scheduleFocusSync(80);
+                }
+            }
+        };
         const settingsTitle = document.getElementById("settings-modal-title");
         if (settingsTitle) {
             settingsTitle.style.cursor = "pointer";
-            settingsTitle.addEventListener("click", () => {
-                devTapCount++;
-                if (devTapTimer) clearTimeout(devTapTimer);
-                devTapTimer = setTimeout(() => { devTapCount = 0; }, 2500);
-
-                if (devTapCount >= 5) {
-                    devTapCount = 0;
-                    window.sfx.emerald();
-                    const isDev = localStorage.getItem("marinext_dev_mode") === "1";
-                    const newDev = isDev ? "0" : "1";
-                    try {
-                        localStorage.setItem("marinext_dev_mode", newDev);
-                    } catch (e) {}
-                    const tDev = (k) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k) : "");
-                    this.showQuickToast(
-                        newDev === "1"
-                            ? (tDev("devMenuOpened") || "🔓 Geliştirici Test Menüsü AÇILDI")
-                            : (tDev("devMenuHidden") || "🔒 Geliştirici Test Menüsü GİZLENDİ"),
-                        newDev === "1" ? "#06d6a0" : "#ffd166",
-                        2800
-                    );
-                    this.reinitAdMobForCurrentTrack();
-                    this.updateSettingsUI();
-                }
-            });
+            settingsTitle.addEventListener("click", handleDevUnlockTap);
+        }
+        const settingsVersionBadge = document.getElementById("settings-version-badge");
+        if (settingsVersionBadge) {
+            settingsVersionBadge.addEventListener("click", handleDevUnlockTap);
         }
 
         const btnTestAd = document.getElementById("btn-test-ad");
