@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 67;
-const MARINEXT_APP_VERSION_NAME = "1.6.8";
+const MARINEXT_APP_VERSION_CODE = 68;
+const MARINEXT_APP_VERSION_NAME = "1.6.9";
 
 const HERO_CHARACTERS_CATALOG = [
     {
@@ -3723,6 +3723,19 @@ class Game {
         }
     }
 
+    isControllerNavMode() {
+        if (this.isAndroidTvMode()) return true;
+        const tv = window.MarinextTV;
+        return Boolean(tv && (
+            tv.isTvMode ||
+            tv._phonePadActive ||
+            tv.inputMode === "gamepad" ||
+            tv.inputMode === "tv_remote" ||
+            tv.inputMode === "phone_pad" ||
+            tv.inputMode === "app_pad"
+        ));
+    }
+
     buildMapNodes() {
         this.buildWorldFilterTabs();
         const container = document.getElementById("level-nodes-container");
@@ -3749,8 +3762,19 @@ class Game {
                     return;
                 }
                 if (idx < this.getEffectiveUnlockedLevels()) {
+                    const wasAlreadySelected = (!this.isAct2Mode && this.selectedLevel === idx);
+                    const nowTs = Date.now();
+                    const isRapidSecondClick = (this._lastMapNodeClickKey === `c_${idx}` && (nowTs - (this._lastMapNodeClickAt || 0)) < 2500);
+                    if (wasAlreadySelected && (this.isControllerNavMode() || isRapidSecondClick)) {
+                        window.sfx.init();
+                        this.isTrollMode = false;
+                        this.startLevel(idx, false, false);
+                        return;
+                    }
                     this.isAct2Mode = false;
                     this.selectedLevel = idx;
+                    this._lastMapNodeClickKey = `c_${idx}`;
+                    this._lastMapNodeClickAt = nowTs;
                     this._pendingResumeAfterVictoryMode = "";
                     if (this.selectedWorldFilter >= 10) {
                         this.selectedWorldFilter = Math.floor(idx / 10);
@@ -3759,6 +3783,9 @@ class Game {
                     if (!this._devAct2Override) this.saveProgress(false);
                     this.buildWorldFilterTabs();
                     this.updateMapUI();
+                    if (window.MarinextTV && this.isControllerNavMode()) {
+                        window.MarinextTV.setFocus(node, false);
+                    }
                 }
             });
             container.appendChild(node);
@@ -3788,8 +3815,19 @@ class Game {
                         return;
                     }
                     if (idx < this.getEffectiveUnlockedAct2Levels()) {
+                        const wasAlreadySelected = (this.isAct2Mode && this.selectedAct2Level === idx);
+                        const nowTs = Date.now();
+                        const isRapidSecondClick = (this._lastMapNodeClickKey === `a2_${idx}` && (nowTs - (this._lastMapNodeClickAt || 0)) < 2500);
+                        if (wasAlreadySelected && (this.isControllerNavMode() || isRapidSecondClick)) {
+                            window.sfx.init();
+                            this.isTrollMode = false;
+                            this.startLevel(idx, false, true);
+                            return;
+                        }
                         this.isAct2Mode = true;
                         this.selectedAct2Level = idx;
+                        this._lastMapNodeClickKey = `a2_${idx}`;
+                        this._lastMapNodeClickAt = nowTs;
                         this._pendingResumeAfterVictoryMode = "";
                         this.selectedAct2WorldFilter = Math.floor(idx / 10);
                         if (this.selectedWorldFilter >= 0 && this.selectedWorldFilter < 10) {
@@ -3799,6 +3837,9 @@ class Game {
                         if (!this._devAct2Override) this.saveProgress(false);
                         this.buildWorldFilterTabs();
                         this.updateMapUI();
+                        if (window.MarinextTV && this.isControllerNavMode()) {
+                            window.MarinextTV.setFocus(node, false);
+                        }
                     }
                 });
                 container.appendChild(node);
@@ -3864,10 +3905,30 @@ class Game {
                 <div class="node-stars" id="troll-stars-${idx}">☆☆☆</div>
             `;
             node.addEventListener("click", () => {
+                if (this.isLevelLockedByTvDemo(idx, true, false)) {
+                    window.sfx.coin();
+                    this.openVipStore("tv_troll_gate");
+                    return;
+                }
                 if (idx < this.unlockedTrollLevels) {
+                    const wasAlreadySelected = (this.selectedTrollLevel === idx);
+                    const nowTs = Date.now();
+                    const isRapidSecondClick = (this._lastTrollNodeClickIdx === idx && (nowTs - (this._lastTrollNodeClickAt || 0)) < 2500);
+                    if (wasAlreadySelected && (this.isControllerNavMode() || isRapidSecondClick)) {
+                        window.sfx.init();
+                        this.isTrollMode = true;
+                        document.getElementById("screen-troll").classList.add("hidden");
+                        this.startLevel(idx, true, false);
+                        return;
+                    }
                     this.selectedTrollLevel = idx;
+                    this._lastTrollNodeClickIdx = idx;
+                    this._lastTrollNodeClickAt = nowTs;
                     window.sfx.coin();
                     this.updateTrollMapUI();
+                    if (window.MarinextTV && this.isControllerNavMode()) {
+                        window.MarinextTV.setFocus(node, false);
+                    }
                 }
             });
             node.addEventListener("dblclick", () => {
@@ -6812,6 +6873,9 @@ class Game {
         if (window.MarinextTvPad && window.MarinextTvPad.clientState !== "connected" && typeof window.MarinextTvPad.renderMobileClientUI === "function") {
             window.MarinextTvPad.setMobileStatus(bt("mobilePadStatusEnterCode") || "");
         }
+        if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
+            window.MarinextTvPad.pushHostContextIfChanged(true);
+        }
         const muteBtn = document.getElementById("btn-mute");
         if (muteBtn) {
             muteBtn.textContent = (window.sfx.sfxMuted && window.sfx.musicMuted) ? "🔇" : "🔊";
@@ -8948,6 +9012,9 @@ class Game {
         if (vipNudge) vipNudge.classList.add("hidden");
 
         modal.classList.remove("hidden");
+        if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+            window.MarinextTV.scheduleFocusSync(35);
+        }
         if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
             window.MarinextTvPad.pushHostContextIfChanged(false);
         }
@@ -9061,6 +9128,9 @@ class Game {
         }
 
         modal.classList.remove("hidden");
+        if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+            window.MarinextTV.scheduleFocusSync(35);
+        }
         if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
             window.MarinextTvPad.pushHostContextIfChanged(false);
         }
@@ -9399,6 +9469,9 @@ class Game {
         }
 
         modal.classList.remove("hidden");
+        if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+            window.MarinextTV.scheduleFocusSync(35);
+        }
         if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
             window.MarinextTvPad.pushHostContextIfChanged(false);
         }
