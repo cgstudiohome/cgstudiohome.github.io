@@ -4530,6 +4530,7 @@ body.tv-mode .mobile-only-row {
 .mobile-pad-deck {
     position: fixed;
     inset: 0;
+    overflow: hidden;
     background: radial-gradient(circle at center, #0e1633 0%, #04060f 100%);
     display: flex;
     flex-direction: column;
@@ -4537,7 +4538,79 @@ body.tv-mode .mobile-only-row {
     padding: max(12px, env(safe-area-inset-top)) max(20px, calc(env(safe-area-inset-right) + 12px)) max(18px, calc(env(safe-area-inset-bottom) + 12px)) max(20px, calc(env(safe-area-inset-left) + 12px));
 }
 
+.mpad-bg-art {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.mpad-bg-art::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    background: url('../assets/store/feature-graphic-1024x500.jpg') center/cover no-repeat;
+    opacity: 0.16;
+    filter: saturate(1.1) blur(1px);
+}
+
+.mpad-bg-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(6, 10, 26, 0.25) 0%, rgba(4, 6, 15, 0.88) 84%);
+}
+
+.mpad-center-brand {
+    position: absolute;
+    left: 50%;
+    top: 54%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.mpad-center-brand.brand-hidden {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.92);
+}
+
+.mpad-brand-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(0, 242, 254, 0.48);
+    box-shadow: 0 0 26px rgba(0, 242, 254, 0.22), 0 8px 20px rgba(0, 0, 0, 0.55);
+    opacity: 0.9;
+}
+
+.mpad-brand-title {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1.6px;
+    color: rgba(248, 250, 252, 0.86);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+.mpad-brand-sub {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(0, 242, 254, 0.78);
+}
+
 .mpad-topbar {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -4553,11 +4626,11 @@ body.tv-mode .mobile-only-row {
 
 .mpad-menu-strip {
     display: grid;
-    grid-template-columns: repeat(3, minmax(46px, 56px));
-    grid-template-rows: repeat(2, 40px);
-    gap: 6px;
-    padding: 8px;
-    border-radius: 16px;
+    grid-template-columns: repeat(3, minmax(60px, 73px));
+    grid-template-rows: repeat(2, 52px);
+    gap: 8px;
+    padding: 10px;
+    border-radius: 18px;
     background: rgba(12, 18, 38, 0.92);
     border: 1.5px solid rgba(56, 189, 248, 0.48);
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(0, 242, 254, 0.16);
@@ -4570,12 +4643,12 @@ body.tv-mode .mobile-only-row {
     width: 100%;
     height: 100%;
     padding: 0 6px;
-    border-radius: 10px;
+    border-radius: 12px;
     border: 1.5px solid rgba(56, 189, 248, 0.55);
     background: rgba(10, 14, 30, 0.92);
     color: #00f2fe;
     font-weight: 900;
-    font-size: 15px;
+    font-size: 19.5px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -4585,23 +4658,36 @@ body.tv-mode .mobile-only-row {
 }
 
 .mpad-nav-btn.ok {
-    font-size: 12px;
+    font-size: 15.5px;
     background: linear-gradient(135deg, #06d6a0, #10b981);
     color: #031524;
     border-color: #6ee7b7;
 }
 
 .mpad-nav-btn.back {
-    font-size: 11px;
+    font-size: 14px;
     border-color: rgba(248, 113, 113, 0.65);
     color: #fca5a5;
 }
 
 .mpad-controls-row {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     gap: 12px;
     width: 100%;
     flex: 1;
+}
+
+@media (max-width: 660px) and (orientation: landscape) {
+    .mpad-menu-strip {
+        grid-template-columns: repeat(3, minmax(54px, 64px));
+        grid-template-rows: repeat(2, 46px);
+        gap: 6px;
+        padding: 8px;
+    }
+    .mpad-brand-icon { width: 52px; height: 52px; }
+    .mpad-brand-title { font-size: 11.5px; }
 }
