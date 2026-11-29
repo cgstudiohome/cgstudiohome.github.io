@@ -1481,10 +1481,11 @@
                 const el = document.getElementById(id);
                 if (!el) return;
                 const ok = Boolean(unlocked);
-                el.classList.toggle("hidden", !ok);
+                el.classList.remove("hidden");
+                el.classList.toggle("ability-locked", !ok);
                 el.disabled = !ok;
                 el.setAttribute("aria-disabled", ok ? "false" : "true");
-                el.classList.toggle("cooldown-active", Boolean(onCd));
+                el.classList.toggle("cooldown-active", ok && Boolean(onCd));
                 if (!ok) el.classList.remove("pressed");
             };
             syncSkill("mpad-dash", ctx.dash, ctx.dashCd);
@@ -1994,7 +1995,7 @@
                 else if (changed) this.sendMobilePadState(null);
             };
 
-            const isBtnBlocked = (el) => Boolean(!el || el.disabled || el.classList.contains("hidden") || el.classList.contains("fire-passive"));
+            const isBtnBlocked = (el) => Boolean(!el || el.disabled || el.classList.contains("hidden") || el.classList.contains("fire-passive") || el.classList.contains("ability-locked"));
 
             const bindHold = (id, role, edgeAction) => {
                 const btn = document.getElementById(id);
