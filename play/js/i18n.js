@@ -7098,123 +7098,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.6.10" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.6.11" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🎛️ v1.6.10 Özelleştirilebilir Yön Tuşu & Dokunma Alanı Ölçeği",
-        "subtitle": "Telefon kumandası üzerinden Sol/Sağ yön tuşlarını ve çevrelerindeki dokunma hassasiyet halkasını sürgülü ayar çubuğuyla tam elinize göre büyütüp küçültebilirsiniz!",
+        "title": "🎮 v1.6.11 Tam Kumanda Ölçeği, Ekran Kilidi & Android TV İyileştirmeleri",
+        "subtitle": "Telefon kumandası artık tüm aksiyon tuşlarını büyütür, yanlışlıkla yakınlaştırmaya karşı kendini kilitler ve Android TV mağaza ile Wi-Fi deneyimi çok daha kusursuz!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🎛️", "title": "Canlı Sürükleme Çubuğuyla Yön Tuşu Boyutlandırma", "desc": "Kumanda üst çubuğundaki '🎛️ Boyut' düğmesine dokunup sürgüyü %80 ile %155 arasında kaydırarak Sol/Sağ tuşlarını anında büyütüp küçültebilirsiniz." },
-            { "icon": "🎯", "title": "Canlı Dokunma Etki Alanı Önizlemesi", "desc": "Ayar çubuğu açıkken butonların etrafındaki genişletilmiş dokunma etki halkası kesikli çizgiyle canlı gösterilir; parmak kaydırmaları çok daha rahat algılanır." },
-            { "icon": "💾", "title": "Cihaz Hafızasında Kalıcı Kayıt & Tek Tuşla Sıfırlama", "desc": "Seçtiğiniz boyut aynı telefonda sonraki bağlantılarda da korunur; dilediğinizde 'Sıfırla' ile %100 varsayılana dönebilirsiniz." },
-            { "icon": "🔄", "title": "Yeniden Bağlantı, TV Harita OK & Hızlı Bölüm Sonu Tuşları", "desc": "Sorunsuz QR yeniden bağlantısı, haritada ikinci OK ile anında başlama ve bölüm sonu sol/sağ hızlı tuşlarıyla birlikte çalışır." },
-            { "icon": "🌍", "title": "9 Dilde Tam Yerelleştirme", "desc": "Web ve uygulama içi telefon kumandalarının boyut ayar paneli dahil tüm arayüzü 9 dilde eksiksiz sunulur." }
+            { "icon": "🎛️", "title": "Tüm Aksiyon & Yön Tuşlarında Canlı Boyutlandırma (%80–%155)", "desc": "Telefon kumandasındaki Boyut sürgüsü artık Sol/Sağ oklarının yanı sıra Zıplama, Ateş ve tüm özel yetenek tuşlarını dokunma halkalarıyla birlikte orantılı büyütüp küçültür." },
+            { "icon": "🔒", "title": "Telefon Kumandası Ekran & Yakınlaştırma Koruması", "desc": "Yanlışlıkla çift dokunma veya parmakla yakınlaştırma yüzünden tuş düzeninin bozulması ve ekranın kayması tamamen engellendi; arayüz her zaman kilitli ve net kalır." },
+            { "icon": "📺", "title": "Android TV Mağaza & Liste Gezintisinde Hassas Odak", "desc": "Karakter kişiselleştirme, güçlendirme ve kahraman mağazalarında aşağı indikten sonra yukarı çıkarken imleç tüm satırları sırayla gezer, kategori başlıklarına erken atlamaz." },
+            { "icon": "📶", "title": "Aynı Wi-Fi Uyarısı & Tek Dokunuşla Yeniden Bağlan", "desc": "Telefon ve TV aynı Wi-Fi ağına bağlı olmadığında net yönlendirme uyarısı gösterilir; web kumandada son TV koduna tek dokunuşla bağlanabilirsiniz." },
+            { "icon": "💎", "title": "VIP Avantajları, Kullanım Şartları & Oyun Güvencesi", "desc": "Ömür Boyu TV VIP ayrıcalıkları, TV ekranından okunabilen Kullanım Şartları ve güçlendirilmiş satın alma geçişleriyle kesintisiz keyif." }
         ]
     },
     "en": {
-        "title": "🎛️ v1.6.10 Custom Direction Key & Touch Zone Slider",
-        "subtitle": "Resize the Left/Right directional buttons and their surrounding touch hit-area directly on your phone gamepad with a smooth live slider!",
+        "title": "🎮 v1.6.11 Full-Pad Scaling, Zoom Lock & Android TV Polish",
+        "subtitle": "Scale every action and direction key on your phone gamepad, enjoy rock-solid anti-zoom protection, and browse Android TV shops with pinpoint D-Pad navigation!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🎛️", "title": "Live Drag Slider for Direction Buttons (80% – 155%)", "desc": "Tap the '🎛️ Size' button on the phone gamepad top bar and drag the slider to shrink or enlarge the Left/Right controls smoothly in real time." },
-            { "icon": "🎯", "title": "Visual Touch Hit-Area Preview Ring", "desc": "While the slider is open, dashed rings highlight the expanded touch zone around each arrow button, helping thumb slides catch seamlessly." },
-            { "icon": "💾", "title": "Saved Automatically & One-Tap Reset", "desc": "Your chosen size stays saved across reconnects on your phone, and Reset restores the 100% default scale anytime." },
-            { "icon": "🔄", "title": "Built on v1.6.9 Reconnect & Modal Quick Actions", "desc": "Works alongside instant QR reconnect recovery, TV map double-OK launch, and left/right death & victory quick buttons." },
-            { "icon": "🌍", "title": "Synchronized in All 9 Languages", "desc": "Both web and in-app phone gamepads display every sizing label and control in all 9 game languages." }
+            { "icon": "🎛️", "title": "Full-Pad Live Resizing (80% – 155%)", "desc": "The Size slider now scales Left/Right arrows PLUS Jump, Fire, and all special ability buttons together with their expanded preview touch rings." },
+            { "icon": "🔒", "title": "Phone Gamepad Anti-Zoom & Layout Lock", "desc": "Blocks accidental pinch-zoom, double-tap zoom, and viewport shifts so your wireless gamepad buttons always stay crisp, centered, and ready." },
+            { "icon": "📺", "title": "Precision Android TV Shop & Hero Grid Scrolling", "desc": "Moving upward inside Customize, Power-Up, or Hero lists now steps cleanly back through every row before returning to category tabs." },
+            { "icon": "📶", "title": "Same-Wi-Fi Pairing Tips & One-Tap Reconnect", "desc": "Clear active-language Wi-Fi guidance appears before and during TV pairing, plus a handy Reconnect shortcut for your last TV session." },
+            { "icon": "💎", "title": "Refined VIP Perks & TV-Safe Terms Viewer", "desc": "Complete TV Lifetime VIP rewards, seamless plan upgrades, and an in-app Terms & Conditions viewer readable right on your TV." }
         ]
     },
     "ko": {
-        "title": "🎛️ v1.6.10 방향키 크기 & 터치 영역 조절 슬라이더",
-        "subtitle": "이제 스마트폰 게임패드에서 슬라이더를 드래그해 좌/우 방향키와 주변 터치 반응 영역을 내 손 크기에 맞게 실시간으로 조절할 수 있습니다!",
+        "title": "🎮 v1.6.11 전체 패드 크기 조절, 화면 확대 잠금 & TV 개선",
+        "subtitle": "스마트폰 게임패드의 모든 조작 버튼 크기를 한 번에 조절하고, 실수로 화면이 확대되는 현상을 원천 차단했습니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🎛️", "title": "80%–155% 방향키 크기 조절 슬라이더", "desc": "상단 '🎛️ 크기' 버튼을 누르고 바를 움직이면 좌/우 방향 버튼과 간격이 즉시 커지거나 작아집니다." },
-            { "icon": "🎯", "title": "터치 유효 영역 실시간 미리보기", "desc": "조절 중 버튼 주변의 확장된 터치 영역이 점선 원으로 표시되어 엄지 슬라이드 조작이 한결 정교해집니다." },
-            { "icon": "💾", "title": "자동 저장 및 원터치 초기화", "desc": "설정한 크기는 휴대폰에 저장되어 다음 연결 때도 유지되며, 언제든 100% 기본값으로 초기화할 수 있습니다." },
-            { "icon": "🔄", "title": "재연결·지도 더블 OK·결과 빠른 버튼 완비", "desc": "끊김 없는 QR 재연결과 결과 화면 좌우 빠른 조작 버튼과 완벽히 어우러집니다." },
-            { "icon": "🌍", "title": "9개 국어 완벽 지원", "desc": "웹 및 앱 내 게임패드 모두 9개 언어로 크기를 조절할 수 있습니다." }
+            { "icon": "🎛️", "title": "전체 액션 & 방향 버튼 실시간 크기 조절 (80%–155%)", "desc": "좌/우 방향키뿐만 아니라 점프, 발사 및 모든 특수 스킬 버튼과 터치 영역이 슬라이더에 맞춰 함께 조절됩니다." },
+            { "icon": "🔒", "title": "모바일 게임패드 확대/밀림 방지 잠금", "desc": "플레이 중 실수로 두 번 탭하거나 화면을 확대해도 버튼 배치가 절대 흐트러지지 않습니다." },
+            { "icon": "📺", "title": "Android TV 상점 & 영웅 목록 정밀 포커스", "desc": "상점 목록 아래쪽에서 위로 올라갈 때 첫 번째 줄까지 빠짐없이 거친 뒤 상단 탭으로 이동합니다." },
+            { "icon": "📶", "title": "동일 Wi-Fi 안내 & 원터치 재연결", "desc": "TV와 휴대폰의 같은 Wi-Fi 연결 안내와 마지막 TV 코드 원터치 재연결 버튼을 지원합니다." },
+            { "icon": "💎", "title": "VIP 혜택 & TV 전용 이용약관 보기", "desc": "TV 평생 VIP 보상 적용과 TV 리모컨으로 바로 읽을 수 있는 이용약관 창이 추가되었습니다." }
         ]
     },
     "ja": {
-        "title": "🎛️ v1.6.10 方向キーサイズ＆タッチ範囲調整スライダー",
-        "subtitle": "スマホゲームパッド上のスライダーを動かして、左右方向キーの大きさと周囲のタッチ判定エリアを好みのサイズに調整できるようになりました！",
+        "title": "🎮 v1.6.11 全ボタンサイズ調整・ズーム固定＆Android TV改善",
+        "subtitle": "スマホゲームパッドの全アクションボタンも拡大縮小に対応！誤操作による画面ズームを防ぎ、TVショップ操作もさらに快適になりました。",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🎛️", "title": "リアルタイム方向キーサイズ調整 (80%〜155%)", "desc": "上部の「🎛️ サイズ」を押してバーをスライドするだけで、左右ボタンと判定エリアが瞬時に拡大・縮小します。" },
-            { "icon": "🎯", "title": "タッチ有効エリアの点線プレビュー表示", "desc": "調整パネル表示中はボタン外側の広いタッチ範囲が点線で可視化され、指を滑らせた時の反応も滑らかです。" },
-            { "icon": "💾", "title": "自動保存＆ワンタップリセット", "desc": "お好みのサイズは端末に保存され次回接続時も維持。リセットボタンですぐ100%に戻せます。" },
-            { "icon": "🔄", "title": "再接続＆クイック結果ボタンと完全連動", "desc": "v1.6.9の安定再接続やTVマップ2回OK起動、結果画面クイックボタンともシームレスに連携します。" },
-            { "icon": "🌍", "title": "全9言語フル対応", "desc": "Web・アプリ内ゲームパッドともに9言語すべてで表示されます。" }
+            { "icon": "🎛️", "title": "全ゲームボタン一括サイズ調整 (80%〜155%)", "desc": "左右キーだけでなくジャンプ・射撃・全特殊アビリティボタンもタッチ判定リングごと滑らかに拡大・縮小できます。" },
+            { "icon": "🔒", "title": "スマホパッド誤ズーム＆レイアウト崩れ防止", "desc": "連打やピンチ操作による不意の拡大・画面ズレをブロックし、常に安定した操作画面を維持します。" },
+            { "icon": "📺", "title": "Android TV ショップの正確な上下フォーカス", "desc": "カスタマイズやショップの下段から上へ移動する際、最上段のアイテムまで順番に戻ってからカテゴリータブへ移動します。" },
+            { "icon": "📶", "title": "同一Wi-Fi接続ガイド＆ワンタップ再接続", "desc": "接続前に同じWi-Fiネットワーク利用の案内を表示し、前回のTVセッションへの再接続ボタンも追加しました。" },
+            { "icon": "💎", "title": "VIP特典＆TV向け利用規約ビューア", "desc": "TV永久VIPのボーナス付与や、TV大画面で見やすいアプリ内利用規約モーダルを搭載しました。" }
         ]
     },
     "zh": {
-        "title": "🎛️ v1.6.10 方向键与触控区域大小滑动调节",
-        "subtitle": "现在可以在手机手柄界面直接拖动滑动条，自由放大或缩小左/右方向键及其周围的触控感应范围！",
+        "title": "🎮 v1.6.11 全键位缩放、防误触锁屏与 Android TV 体验升级",
+        "subtitle": "手机手柄现已支持所有方向与技能按键同步缩放，全面锁定防误放大并精准优化 TV 商店列表导航！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🎛️", "title": "80%–155% 方向键实时缩放滑块", "desc": "点击顶部“🎛️ 大小”并拖动滑块，即可实时放大或缩小左右方向按钮。" },
-            { "icon": "🎯", "title": "触控有效区域虚线预览圈", "desc": "开启大小调节时，按钮四周扩大的触控感应圈会以虚线高亮显示，拇指滑动切换更跟手。" },
-            { "icon": "💾", "title": "自动记忆与一键重置", "desc": "调整后的尺寸会自动保存在手机中，随时可一键恢复 100% 默认比例。" },
-            { "icon": "🔄", "title": "结合无缝重连与弹窗快捷按钮", "desc": "与无重启重连、TV地图连按确认开局及胜负快捷按键协同工作。" },
-            { "icon": "🌍", "title": "全 9 种语言完整同步", "desc": "网页与内置手机手柄均支持 9 种游戏语言。" }
+            { "icon": "🎛️", "title": "全部动作与方向键实时缩放 (80%–155%)", "desc": "拖动滑块可同步放大或缩小左右键、跳跃、开火及全部特殊技能按钮及其触控预览圈。" },
+            { "icon": "🔒", "title": "手机手柄防误缩放与布局锁定", "desc": "彻底屏蔽连击时的双指/双击放大与视口偏移，激战中按键始终稳固不乱。" },
+            { "icon": "📺", "title": "Android TV 商店列表精准返回焦距", "desc": "在装扮、强化与英雄列表向下浏览后向上返回时，光标会逐行经过顶部物品后再切回分类标签。" },
+            { "icon": "📶", "title": "同 Wi-Fi 连接提示与一键重连", "desc": "清晰提示需在同一 Wi-Fi 下配对以获得低延迟，并支持一键快速重连上次配对的电视。" },
+            { "icon": "💎", "title": "VIP 权益完善与内置条款页面", "desc": "完善 TV 终身 VIP 礼遇，并在游戏内新增适配遥控器阅读的服务条款窗口。" }
         ]
     },
     "ru": {
-        "title": "🎛️ v1.6.10 Регулировка размера кнопок и зоны касания",
-        "subtitle": "Теперь прямо на экране смартфона-геймпада можно плавно изменять размер стрелок Влево/Вправо и их активную зону касания ползунком от 80% до 155%!",
+        "title": "🎮 v1.6.11 Масштаб всех кнопок, защита от зума и улучшение TV",
+        "subtitle": "Ползунок размера теперь регулирует все игровые кнопки геймпада, экран защищён от случайного зума, а навигация в магазинах на ТВ стала максимально точной!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🎛️", "title": "Плавный ползунок размера стрелок (80% – 155%)", "desc": "Нажмите «🎛️ Размер» в верхней панели и перетащите ползунок, чтобы подобрать удобный масштаб кнопок движения." },
-            { "icon": "🎯", "title": "Наглядный контур зоны касания", "desc": "При открытом ползунке вокруг стрелок отображается пунктирный круг увеличенной сенсорной области для точных движений." },
-            { "icon": "💾", "title": "Сохранение на устройстве и быстрый сброс", "desc": "Выбранный размер запоминается между сеансами, а кнопка сброса мгновенно возвращает 100%." },
-            { "icon": "🔄", "title": "Совместимо с переподключением и кнопками итогов", "desc": "Работает вместе с мгновенным переподключением, двойным OK на карте ТВ и контекстными кнопками экрана итогов." },
-            { "icon": "🌍", "title": "Поддержка всех 9 языков", "desc": "Панель размера переведена на все 9 языков в веб-версии и приложении." }
+            { "icon": "🎛️", "title": "Масштабирование всех кнопок действия и стрелок (80%–155%)", "desc": "Вместе со стрелками теперь плавно увеличиваются Прыжок, Огонь и все особые способности с контуром зоны касания." },
+            { "icon": "🔒", "title": "Защита от случайного масштабирования на телефоне", "desc": "Полная блокировка случайного зума щипком и двойным нажатием защищает раскладку геймпада от смещения." },
+            { "icon": "📺", "title": "Точный фокус в магазинах Android TV", "desc": "При подъёме вверх из нижних строк списка предметов курсор сначала доходит до верхнего ряда и лишь затем переходит к вкладкам." },
+            { "icon": "📶", "title": "Подсказка про общую сеть Wi-Fi и быстрый возврат", "desc": "Понятные предупреждения о работе в одной сети Wi-Fi и кнопка быстрого переподключения к последнему ТВ." },
+            { "icon": "💎", "title": "Улучшенный VIP-доступ и просмотр условий в игре", "desc": "Полные бонусы TV VIP Навсегда, плавный переход между планами и удобное окно Условий для пульта ТВ." }
         ]
     },
     "it": {
-        "title": "🎛️ v1.6.10 Regolazione Dimensioni Tasti & Area Tocco",
-        "subtitle": "Ingrandisci o riduci dal vivo i tasti Sinistra/Destra e la rispettiva area tattile con un pratico cursore direttamente sul gamepad del telefono!",
+        "title": "🎮 v1.6.11 Scala Completa Tasti, Blocco Zoom & Migliorie TV",
+        "subtitle": "Ridimensiona tutti i tasti azione del gamepad mobile, dimentica gli zoom accidentali e naviga nei negozi Android TV con precisione assoluta!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🎛️", "title": "Cursore Dimensioni Direzione (80% – 155%)", "desc": "Tocca '🎛️ Dim.' in alto sul gamepad e trascina la barra per adattare i tasti alle tue dita in tempo reale." },
-            { "icon": "🎯", "title": "Anteprima Visiva dell'Area Tattile", "desc": "Durante la regolazione un cerchio tratteggiato mostra la zona sensibile espansa attorno ai pulsanti." },
-            { "icon": "💾", "title": "Salvataggio Automatico & Ripristino Rapido", "desc": "La scala scelta resta salvata tra le sessioni e può essere ripristinata al 100% in un tocco." },
-            { "icon": "🔄", "title": "Piena Sinergia con Riconnessione & Tasti Rapidi", "desc": "Si unisce alla riconnessione QR istantanea, doppio OK su mappa TV e tasti di fine livello." },
-            { "icon": "🌍", "title": "Sincronizzazione in Tutte le 9 Lingue", "desc": "Disponibile in 9 lingue sia su web che nell'app mobile." }
+            { "icon": "🎛️", "title": "Scala Live di Tutti i Pulsanti di Gioco (80%–155%)", "desc": "Oltre alle frecce, ora si ridimensionano anche Salto, Fuoco e tutte le abilità speciali con i relativi anelli tattili." },
+            { "icon": "🔒", "title": "Protezione Anti-Zoom sul Gamepad Mobile", "desc": "Blocca pizzichi, doppi tocchi e spostamenti indesiderati dello schermo mantenendo i controlli sempre fermi e centrati." },
+            { "icon": "📺", "title": "Navigazione Precisa nei Negozi Android TV", "desc": "Risalendo nelle liste di personalizzazione, potenziamento ed eroi, il cursore percorre tutte le righe fino in cima prima di passare alle schede." },
+            { "icon": "📶", "title": "Avvisi Stesso Wi-Fi & Riconnessione Rapida", "desc": "Istruzioni chiare sulla rete Wi-Fi condivisa prima dell'abbinamento e pulsante rapido per riconnettersi all'ultima TV." },
+            { "icon": "💎", "title": "Vantaggi VIP Ottimizzati & Termini su TV", "desc": "Ricompense VIP a Vita TV complete e schermata Termini di Servizio leggibile direttamente con il telecomando TV." }
         ]
     },
     "es": {
-        "title": "🎛️ v1.6.10 Tamaño Ajustable de Dirección y Zona Táctil",
-        "subtitle": "Ajusta al instante el tamaño de los botones Izquierda/Derecha y su área sensible al tacto con la barra deslizante del mando móvil.",
+        "title": "🎮 v1.6.11 Escala Completa, Bloqueo de Zoom y Mejoras TV",
+        "subtitle": "¡Escala todos los botones de acción del mando móvil, olvídate del zoom accidental y disfruta de una navegación exacta en las tiendas de Android TV!",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🎛️", "title": "Barra Deslizante de Tamaño (80% – 155%)", "desc": "Pulsa '🎛️ Tamaño' arriba y desliza para ampliar o reducir los botones direccionales a tu gusto." },
-            { "icon": "🎯", "title": "Vista Previa de la Zona Táctil", "desc": "Al ajustar se muestra un anillo discontinuo con el área táctil ampliada para que deslizar el pulgar sea súper cómodo." },
-            { "icon": "💾", "title": "Guardado Persistente y Reinicio en un Toque", "desc": "Tu escala elegida se conserva entre conexiones y puedes volver al 100% cuando quieras." },
-            { "icon": "🔄", "title": "Reconexión Sin Reinicios y Botones de Fin de Nivel", "desc": "Todo integrado con el mapa TV de doble OK y accesos rápidos contextuales." },
-            { "icon": "🌍", "title": "Disponible en los 9 Idiomas", "desc": "Tanto el mando web como el de la app se traducen a los 9 idiomas del juego." }
+            { "icon": "🎛️", "title": "Tamaño Ajustable en Todos los Botones (80%–155%)", "desc": "Ahora el deslizador escala las flechas junto con Salto, Disparo y todas las habilidades especiales con sus anillos táctiles." },
+            { "icon": "🔒", "title": "Bloqueo Anti-Zoom en el Mando Móvil", "desc": "Evita pellizcos o dobles toques accidentales para que la disposición de tus controles nunca se mueva ni se deforme." },
+            { "icon": "📺", "title": "Foco Preciso en Listas de Android TV", "desc": "Al subir dentro de Personalización, Mejoras o Héroes, el cursor recorre cada fila hasta arriba antes de saltar a las pestañas." },
+            { "icon": "📶", "title": "Guía Mismo Wi-Fi y Reconexión en 1 Toque", "desc": "Avisos claros sobre el uso del mismo Wi-Fi entre móvil y TV, además de acceso rápido al último televisor conectado." },
+            { "icon": "💎", "title": "Ventajas VIP Perfeccionadas y Términos en TV", "desc": "Beneficios completos de VIP Vitalicio TV, cambios de plan fluidos y visor integrado de Términos para pantalla grande." }
         ]
     },
     "fr": {
-        "title": "🎛️ v1.6.10 Taille Réglable des Flèches & Zone Tactile",
-        "subtitle": "Agrandissez ou réduisez en direct les boutons Gauche/Droite et leur zone de détection tactile grâce au curseur sur la manette mobile !",
+        "title": "🎮 v1.6.11 Échelle Totale, Verrou Zoom & Confort Android TV",
+        "subtitle": "Redimensionnez chaque bouton d'action de la manette mobile, verrouillez l'écran contre tout zoom involontaire et parcourez les boutiques TV avec précision !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🎛️", "title": "Curseur de Taille en Direct (80% – 155%)", "desc": "Appuyez sur « 🎛️ Taille » en haut et faites glisser la barre pour adapter la taille des flèches à votre main." },
-            { "icon": "🎯", "title": "Aperçu Visuel de la Zone Tactile", "desc": "Pendant le réglage, un cercle en pointillés révèle la zone tactile élargie autour des boutons pour des glissements fluides." },
-            { "icon": "💾", "title": "Mémoire Persistante & Réinitialisation", "desc": "Votre réglage est conservé sur le téléphone et réinitialisable à 100% en un seul geste." },
-            { "icon": "🔄", "title": "Reconnexion Fluide & Boutons de Fin de Niveau", "desc": "Complète la reconnexion QR instantanée, le double OK carte TV et les actions rapides victoire/défaite." },
-            { "icon": "🌍", "title": "Traduction Complète en 9 Langues", "desc": "Manette web et manette intégrée synchronisées dans les 9 langues." }
+            { "icon": "🎛️", "title": "Réglage Global des Boutons de Jeu (80%–155%)", "desc": "En plus des flèches, les boutons Saut, Tir et tous les pouvoirs spéciaux s'agrandissent ensemble avec leur zone tactile." },
+            { "icon": "🔒", "title": "Verrouillage Anti-Zoom sur Manette Mobile", "desc": "Bloque les pincements et doubles appuis accidentels afin que vos boutons restent toujours parfaitement alignés en pleine partie." },
+            { "icon": "📺", "title": "Navigation D-Pad Précise dans les Boutiques TV", "desc": "En remontant dans Personnalisation, Améliorations ou Héros, le curseur revient rangée par rangée jusqu'en haut avant de quitter la liste." },
+            { "icon": "📶", "title": "Alerte Même Wi-Fi & Reconnexion Directe", "desc": "Indications claires sur la connexion au même réseau Wi-Fi et raccourci instantané vers le dernier code TV utilisé." },
+            { "icon": "💎", "title": "Avantages VIP & Conditions Lisibles sur TV", "desc": "Bonus VIP à Vie TV complets, changements de formule fluides et affichage intégré des Conditions d'utilisation sur TV." }
         ]
     }
 };
