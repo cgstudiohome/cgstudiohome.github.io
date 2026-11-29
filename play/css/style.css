@@ -88,8 +88,8 @@ html, body {
 }
 
 .hud-stat {
-    background: rgba(10, 12, 26, 0.85);
-    border: 1px solid rgba(0, 242, 254, 0.3);
+    background: rgba(10, 12, 26, 0.90);
+    border: 1px solid rgba(0, 242, 254, 0.34);
     padding: 6px 13px;
     border-radius: 999px;
     font-weight: 700;
@@ -97,8 +97,7 @@ html, body {
     display: flex;
     align-items: center;
     gap: 6px;
-    box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
-    backdrop-filter: blur(6px);
+    box-shadow: 0 0 12px rgba(0, 242, 254, 0.14);
 }
 
 .emerald-stat {
@@ -321,7 +320,7 @@ html, body {
     width: min(calc(var(--touch-base) * var(--touch-scale)), 17vw, 23vh);
     height: min(calc(var(--touch-base) * var(--touch-scale)), 17vw, 23vh);
     border-radius: 50%;
-    background: rgba(15, 20, 42, 0.68);
+    background: rgba(15, 20, 42, 0.80);
     border: 2.5px solid rgba(0, 242, 254, 0.55);
     color: var(--neon-cyan);
     font-size: calc(var(--touch-font-base) * (0.7 + 0.3 * var(--touch-scale)));
@@ -329,8 +328,7 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 18px rgba(0, 242, 254, 0.25);
-    backdrop-filter: blur(4px);
+    box-shadow: 0 0 12px rgba(0, 242, 254, 0.22);
     cursor: pointer;
     touch-action: none;
     -webkit-touch-callout: none;
@@ -368,10 +366,9 @@ html, body {
 .btn-fire.fire-passive:active,
 .btn-fire.fire-passive.pressed {
     opacity: 0.28;
-    filter: grayscale(100%);
     border-color: rgba(148, 163, 184, 0.35);
-    background: rgba(15, 23, 42, 0.45);
-    color: rgba(148, 163, 184, 0.5);
+    background: rgba(15, 23, 42, 0.55);
+    color: rgba(148, 163, 184, 0.52);
     box-shadow: none;
     transform: none;
     cursor: default;
@@ -434,11 +431,10 @@ html, body {
 .touch-btn.btn-ability.ability-locked,
 .touch-btn.btn-ability.ability-locked:active,
 .touch-btn.btn-ability.ability-locked.pressed {
-    opacity: 0.26;
-    filter: grayscale(100%);
+    opacity: 0.28;
     border-color: rgba(148, 163, 184, 0.35);
-    background: rgba(15, 23, 42, 0.46);
-    color: rgba(148, 163, 184, 0.52);
+    background: rgba(15, 23, 42, 0.52);
+    color: rgba(148, 163, 184, 0.54);
     box-shadow: none;
     transform: none;
     cursor: default;
@@ -447,7 +443,15 @@ html, body {
 
 .touch-btn.btn-ability.cooldown-active {
     opacity: 0.42;
-    filter: grayscale(65%);
+    border-color: rgba(148, 163, 184, 0.45);
+    box-shadow: none;
+}
+
+body.perf-lite .touch-btn,
+body.perf-balanced .touch-btn,
+body.perf-lite .hud-stat,
+body.perf-balanced .hud-stat {
+    box-shadow: none;
 }
 
 /* Overlay Screens */
