@@ -1167,6 +1167,11 @@ class AbyssBoss {
     }
 
     pushAfterimage(color) {
+        const isLightOrTv = Boolean(window.game && (window.game.isAndroidTvMode() || (window.game.perfConfig && window.game.perfConfig.tier === "lite")));
+        const maxAfter = isLightOrTv ? 3 : 6;
+        if (this.afterimages.length >= maxAfter) {
+            this.afterimages.shift();
+        }
         this.afterimages.push({
             x: this.x,
             y: this.y,
@@ -1174,8 +1179,8 @@ class AbyssBoss {
             h: this.h,
             facing: this.facing,
             color: color || this.getProfile().glow,
-            life: 18,
-            maxLife: 18
+            life: isLightOrTv ? 14 : 18,
+            maxLife: isLightOrTv ? 14 : 18
         });
     }
 
@@ -1919,45 +1924,40 @@ class AbyssBoss {
             ctx.restore();
         }
 
-        // 1. Draw Telegraphed Warnings (Lightning Sightlines, Solar Disks, Meteor Reticles, Void Rifts)
-        for (const w of this.warnings) {
-            ctx.save();
+        // 1. Draw Telegraphed Warnings (GPU-fast dashed laser rects instead of CPU setLineDash)
+        if (this.warnings.length > 0) {
             const pulse = 0.45 + 0.35 * Math.sin(this.anim * 5);
-            ctx.strokeStyle = w.color || "#ffd166";
-            ctx.fillStyle = w.color || "#ffd166";
+            const prevAlpha = ctx.globalAlpha;
             ctx.globalAlpha = pulse;
+            for (const w of this.warnings) {
+                const col = w.color || "#ffd166";
+                ctx.strokeStyle = col;
+                ctx.fillStyle = col;
 
-            if (w.kind === 'solar_disk') {
-                // Floating Egyptian Sun Disk + vertical target beam
-                ctx.beginPath();
-                ctx.arc(w.x + w.w / 2, w.y + 24, 18, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.setLineDash([8, 6]);
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w.x + w.w / 2, w.y + 42);
-                ctx.lineTo(w.x + w.w / 2, w.groundY);
-                ctx.stroke();
-            } else if (w.kind === 'void_pillar_warn') {
-                ctx.fillRect(w.x, w.groundY - 10, w.w, 10);
-                ctx.setLineDash([6, 6]);
-                ctx.lineWidth = 2.5;
-                ctx.strokeRect(w.x, w.groundY - w.h, w.w, w.h);
-            } else {
-                // Sky Lightning / Meteor / Crystal vertical warning line + floor target ring
-                ctx.setLineDash([10, 8]);
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w.x + w.w / 2, w.y);
-                ctx.lineTo(w.x + w.w / 2, w.groundY);
-                ctx.stroke();
-
-                ctx.setLineDash([]);
-                ctx.beginPath();
-                ctx.ellipse(w.x + w.w / 2, w.groundY - 4, 20, 6, 0, 0, Math.PI * 2);
-                ctx.stroke();
+                if (w.kind === 'solar_disk') {
+                    ctx.beginPath();
+                    ctx.arc(w.x + w.w / 2, w.y + 24, 18, 0, Math.PI * 2);
+                    ctx.fill();
+                    const bx = w.x + w.w / 2 - 1.5;
+                    for (let sy = w.y + 42; sy < w.groundY; sy += 16) {
+                        ctx.fillRect(bx, sy, 3, Math.min(9, w.groundY - sy));
+                    }
+                } else if (w.kind === 'void_pillar_warn') {
+                    ctx.fillRect(w.x, w.groundY - 10, w.w, 10);
+                    ctx.lineWidth = 2.5;
+                    ctx.strokeRect(w.x, w.groundY - w.h, w.w, w.h);
+                } else {
+                    const bx = w.x + w.w / 2 - 1.5;
+                    for (let sy = w.y; sy < w.groundY; sy += 18) {
+                        ctx.fillRect(bx, sy, 3, Math.min(10, w.groundY - sy));
+                    }
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.ellipse(w.x + w.w / 2, w.groundY - 4, 20, 6, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
             }
-            ctx.restore();
+            ctx.globalAlpha = prevAlpha;
         }
 
         // 2. Draw Active Boss Hazards & Shockwaves
@@ -2058,17 +2058,14 @@ class AbyssBoss {
         const isVulnerable = !this.shieldActive;
         const isTelegraph = this.state === 'telegraph_slam' || this.state === 'telegraph_dash';
 
-        // Dash Laser Sight
+        // Dash Laser Sight (GPU-fast solid dash segments)
         if (this.state === 'telegraph_dash') {
-            ctx.save();
-            ctx.strokeStyle = "rgba(255, 42, 133, 0.65)";
-            ctx.setLineDash([12, 8]);
-            ctx.lineWidth = 4;
-            ctx.beginPath();
-            ctx.moveTo(cx, this.y + 52);
-            ctx.lineTo(cx + this.facing * 520, this.y + 52);
-            ctx.stroke();
-            ctx.restore();
+            ctx.fillStyle = "rgba(255, 42, 133, 0.72)";
+            const ly = this.y + 50;
+            for (let step = 0; step < 520; step += 22) {
+                const segX = this.facing >= 0 ? (cx + step) : (cx - step - 12);
+                ctx.fillRect(segX, ly, 12, 4);
+            }
         }
 
         if (this.invuln > 0 && Math.floor(this.invuln / 2) % 2 === 0) {
@@ -2273,12 +2270,22 @@ class AbyssBoss {
         ctx.fill();
         ctx.stroke();
 
-        // C. HULKING ARMORED CHEST & TORSO
-        const torsoGrad = ctx.createLinearGradient(-38, -96 + crouch, 38, -30);
-        torsoGrad.addColorStop(0, prof.armorTop);
-        torsoGrad.addColorStop(0.5, prof.armorMid);
-        torsoGrad.addColorStop(1, prof.armorBot);
-        ctx.fillStyle = torsoGrad;
+        // C. HULKING ARMORED CHEST & TORSO (Cached gradient on fast-gradient/TV tiers)
+        const fastGrad = Boolean(window.game && window.game.perfConfig && window.game.perfConfig.fastGradients);
+        if (fastGrad) {
+            ctx.fillStyle = prof.armorMid;
+        } else {
+            const torsoKey = `${prof.armorTop}_${prof.armorMid}_${prof.armorBot}_${crouch}`;
+            if (!this._torsoGrad || this._torsoGradKey !== torsoKey) {
+                const tg = ctx.createLinearGradient(-38, -96 + crouch, 38, -30);
+                tg.addColorStop(0, prof.armorTop);
+                tg.addColorStop(0.5, prof.armorMid);
+                tg.addColorStop(1, prof.armorBot);
+                this._torsoGrad = tg;
+                this._torsoGradKey = torsoKey;
+            }
+            ctx.fillStyle = this._torsoGrad;
+        }
         ctx.beginPath();
         ctx.moveTo(-26, -32 + crouch * 0.5);
         ctx.lineTo(-42, -84 + crouch);
