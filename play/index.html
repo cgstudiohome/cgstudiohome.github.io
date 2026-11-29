@@ -124,9 +124,9 @@
             </div>
             <div class="right-touch-cluster">
                 <div class="ability-subrow" id="touch-ability-row">
-                    <button id="touch-dash" class="touch-btn btn-ability btn-dash hidden" aria-label="Faz Atılması">⚡</button>
-                    <button id="touch-slam" class="touch-btn btn-ability btn-slam hidden" aria-label="Zemin Darbesi">💥</button>
-                    <button id="touch-timeslow" class="touch-btn btn-ability btn-timeslow hidden" aria-label="Krono-Fren">⏱️</button>
+                    <button id="touch-dash" class="touch-btn btn-ability btn-dash ability-locked" disabled aria-disabled="true" aria-label="Faz Atılması">⚡</button>
+                    <button id="touch-slam" class="touch-btn btn-ability btn-slam ability-locked" disabled aria-disabled="true" aria-label="Zemin Darbesi">💥</button>
+                    <button id="touch-timeslow" class="touch-btn btn-ability btn-timeslow ability-locked" disabled aria-disabled="true" aria-label="Krono-Fren">⏱️</button>
                 </div>
                 <div class="action-group">
                     <button id="touch-fire" class="touch-btn btn-fire fire-passive" aria-label="Ateş Topu" aria-disabled="true">🔥</button>
@@ -257,6 +257,7 @@
                     <!-- Left: Live Zoomed-In Character & Face Preview -->
                     <div class="preview-stage" style="border-color: rgba(255, 209, 102, 0.4);">
                         <div class="preview-stage-title" id="char-preview-title" style="color: #ffd166;">CANLI KIYAFET & YÜZ TİPİ ÖNİZLEME</div>
+                        <div id="char-preview-status" class="preview-status-pill is-equipped">✓ AKTİF DONANIM</div>
                         <canvas id="charPreviewCanvas" width="250" height="245"></canvas>
                         <div class="preview-equipped-summary" id="char-preview-summary" style="color: #ffd166; font-weight: 700;">
                             Yavuz Sultan Selim • Tac-ı Selimi & Uzun Pala Bıyık + İnci Küpe
@@ -268,17 +269,19 @@
 
                     <!-- Right: Character Outfit & Face Cards + Ownership Filter Tabs -->
                     <div class="customize-options-panel">
-                        <div class="cust-tabs" id="char-filter-tabs" style="margin-bottom: 4px;">
-                            <button type="button" class="cust-tab char-filter-tab active" data-char-filter="all" id="char-tab-all">🌟 Tüm Karakterler (19)</button>
-                            <button type="button" class="cust-tab char-filter-tab vip-filter-tab" data-char-filter="vip" id="char-tab-vip">👑 VIP Özel (8)</button>
-                            <button type="button" class="cust-tab char-filter-tab" data-char-filter="owned" id="char-tab-owned">✅ Satın Alınanlar</button>
-                            <button type="button" class="cust-tab char-filter-tab" data-char-filter="locked" id="char-tab-locked">🔒 Satın Alınabilir</button>
+                        <div class="cust-tabs-bar">
+                            <div class="cust-tabs" id="char-filter-tabs" style="margin-bottom: 0; flex: 1;">
+                                <button type="button" class="cust-tab char-filter-tab active" data-char-filter="all" id="char-tab-all">🌟 Tüm Karakterler (19)</button>
+                                <button type="button" class="cust-tab char-filter-tab vip-filter-tab" data-char-filter="vip" id="char-tab-vip">👑 VIP Özel (8)</button>
+                                <button type="button" class="cust-tab char-filter-tab" data-char-filter="owned" id="char-tab-owned">✅ Satın Alınanlar</button>
+                                <button type="button" class="cust-tab char-filter-tab" data-char-filter="locked" id="char-tab-locked">🔒 Satın Alınabilir</button>
+                            </div>
+                            <button type="button" class="scroll-more-hint scroll-status-pill hidden" id="char-scroll-hint">⬇ Daha fazla seçenek için aşağı kaydır</button>
                         </div>
                         <div class="scroll-grid-wrap">
                             <div class="cust-grid" id="char-items-container" style="grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px;">
                                 <!-- Populated dynamically by game.js -->
                             </div>
-                            <button type="button" class="scroll-more-hint hidden" id="char-scroll-hint">⬇ Daha fazla seçenek için aşağı kaydır</button>
                         </div>
                     </div>
                 </div>
@@ -313,6 +316,7 @@
                     <!-- Left: Live Animated Character Preview -->
                     <div class="preview-stage">
                         <div class="preview-stage-title" id="cust-preview-title">CANLI AKTİF KARAKTER & DONANIM ÖNİZLEME</div>
+                        <div id="cust-preview-status" class="preview-status-pill is-equipped">✓ AKTİF DONANIM</div>
                         <canvas id="customizePreviewCanvas" width="240" height="235"></canvas>
                         <div class="preview-equipped-summary" id="preview-summary-text">
                             Gölge Mavisi • Şövalye Miğferi • Plazma Katana
@@ -324,20 +328,22 @@
 
                     <!-- Right: Customization Categories & Options -->
                     <div class="customize-options-panel">
-                        <div class="cust-tabs">
-                            <button class="cust-tab active" data-tab="helmet">👑 Miğfer (14)</button>
-                            <button class="cust-tab" data-tab="backGear">⚔️ Silah & Kanat (14)</button>
-                            <button class="cust-tab" data-tab="skin">🛡 Zırh (14)</button>
-                            <button class="cust-tab" data-tab="visor">👁 Göz & Vizör (12)</button>
-                            <button class="cust-tab" data-tab="aura">✨ Aura & Efekt (12)</button>
-                            <button class="cust-tab" data-tab="cape">🧣 Pelerin (12)</button>
-                            <button class="cust-tab" data-tab="upgrade">⚡ Güçlendirme (10)</button>
+                        <div class="cust-tabs-bar">
+                            <div class="cust-tabs" style="margin-bottom: 0; flex: 1;">
+                                <button class="cust-tab active" data-tab="helmet">👑 Miğfer (14)</button>
+                                <button class="cust-tab" data-tab="backGear">⚔️ Silah & Kanat (14)</button>
+                                <button class="cust-tab" data-tab="skin">🛡 Zırh (14)</button>
+                                <button class="cust-tab" data-tab="visor">👁 Göz & Vizör (12)</button>
+                                <button class="cust-tab" data-tab="aura">✨ Aura & Efekt (12)</button>
+                                <button class="cust-tab" data-tab="cape">🧣 Pelerin (12)</button>
+                                <button class="cust-tab" data-tab="upgrade">⚡ Güçlendirme (10)</button>
+                            </div>
+                            <button type="button" class="scroll-more-hint scroll-status-pill hidden" id="cust-scroll-hint">⬇ Daha fazla seçenek için aşağı kaydır</button>
                         </div>
                         <div class="scroll-grid-wrap">
                             <div class="cust-grid" id="cust-items-container">
                                 <!-- Populated dynamically -->
                             </div>
-                            <button type="button" class="scroll-more-hint hidden" id="cust-scroll-hint">⬇ Daha fazla seçenek için aşağı kaydır</button>
                         </div>
                     </div>
                 </div>
@@ -373,11 +379,17 @@
                     <button id="btn-shop-vip" type="button" class="vip-shop-banner-btn">Seçenekleri Gör</button>
                 </div>
 
+                <div class="shop-top-meta">
+                    <div id="shop-preview-bar" class="shop-preview-bar">
+                        <span id="shop-preview-label">⚡ Seçili Güçlendirme Önizlemesi:</span>
+                        <strong id="shop-preview-text" class="shop-preview-text">👁️ Satın almadan denemek için bir karta dokun</strong>
+                    </div>
+                    <button type="button" class="scroll-more-hint scroll-status-pill hidden" id="shop-scroll-hint">⬇ Daha fazla seçenek için aşağı kaydır</button>
+                </div>
                 <div class="scroll-grid-wrap shop-scroll-wrap">
                     <div class="shop-grid" id="shop-items-container">
                         <!-- Populated dynamically by game.js -->
                     </div>
-                    <button type="button" class="scroll-more-hint hidden" id="shop-scroll-hint">⬇ Daha fazla seçenek için aşağı kaydır</button>
                 </div>
 
                 <div class="shop-footer">
@@ -475,6 +487,16 @@
                             <span id="settings-quality-label">🎛️ Grafik &amp; Performans</span>
                             <strong id="settings-quality-text" class="settings-badge-status status-fps">OTOMATİK ↻</strong>
                         </button>
+                        <div id="settings-touch-scale-row" class="settings-scale-box mobile-only-row">
+                            <div class="settings-scale-head">
+                                <span id="settings-touch-scale-label">🎛️ Oyun Tuşları Boyutu</span>
+                                <strong id="settings-touch-scale-val" class="mpad-size-badge">100%</strong>
+                            </div>
+                            <div class="settings-scale-controls">
+                                <input id="settings-touch-scale-slider" class="mpad-size-slider" type="range" min="80" max="155" step="5" value="100" aria-label="Oyun Tuşları Boyutu">
+                                <button id="btn-settings-touch-scale-reset" class="settings-scale-reset-btn" type="button">↺ Sıfırla</button>
+                            </div>
+                        </div>
                         <button id="btn-toggle-tv-assist" class="settings-row-btn tv-only-row" type="button" title="Akıllı Yaylı Zıplama / Otomatik Koşu / Klasik">
                             <span id="settings-tv-assist-label">🎯 TV Kumanda Modu</span>
                             <strong id="settings-tv-assist-text" class="settings-badge-status status-fps">AKILLI YAYLI ZIPLAMA ↻</strong>
@@ -540,7 +562,7 @@
                         AYARLARI KAYDET VE DÖN ✓
                     </button>
                 </div>
-                <button id="settings-version-badge" type="button" class="settings-version-badge" title="Yüklü Sürüm & Profil">v1.6.11 (70)</button>
+                <button id="settings-version-badge" type="button" class="settings-version-badge" title="Yüklü Sürüm & Profil">v1.7.0 (71)</button>
             </div>
         </div>
 
@@ -1220,7 +1242,7 @@
                 </div>
                 <div id="tv-pad-wifi-notice" class="tv-wifi-notice" role="note">
                     <span class="tv-wifi-badge">📺 ⇄ 📶 Wi-Fi ⇄ 📱</span>
-                    <span id="tv-pad-wifi-text">Telefonunuz ve Android TV aynı Wi-Fi ağına bağlı olmalıdır. Mobil veride (4G/5G) veya farklı ağda bağlantı kurulmaz.</span>
+                    <span id="tv-pad-wifi-text">En hızlı ve gecikmesiz kontrol için TV ile telefonun aynı Wi-Fi ağında olması önerilir (farklı ağ veya mobil veride yedek bağlantı çalışabilir, hafif gecikme olabilir).</span>
                 </div>
             </div>
         </div>
@@ -1231,7 +1253,7 @@
                 <div class="tv-intro-badge" id="tv-intro-badge">📺 ANDROID TV KURULUMSUZ OYUN KOLU</div>
                 <h2 id="tv-intro-title" class="tv-intro-title">📱 TELEFONUNU HEMEN OYUN KOLUNA DÖNÜŞTÜR!</h2>
                 <p id="tv-intro-sub" class="tv-intro-sub">Harici oyun konsolun yoksa dert etme! Uygulama indirmeden telefonunla anında kablosuz LAN P2P oyun kolu ve klavye olarak oyna.</p>
-                <div id="tv-intro-wifi-pill" class="tv-intro-wifi-pill">📶 TV ve Telefon aynı Wi-Fi ağında olmalıdır</div>
+                <div id="tv-intro-wifi-pill" class="tv-intro-wifi-pill">📶 Gecikmesiz oyun için aynı Wi-Fi önerilir (diğer ağlarda da çalışabilir)</div>
 
                 <div id="tv-intro-stage" class="tv-intro-stage" data-stage="1">
                     <!-- Stage 1: Portrait Phone Scanning QR on Mini TV -->
@@ -1331,7 +1353,7 @@
                 <p id="mobile-pad-sub" class="tv-pad-sub">Android TV ekranındaki 4 haneli kodu gir. Doğrudan düşük gecikmeli LAN P2P bağlantısıyla TV'yi yönet.</p>
                 <div id="mpad-wifi-warning" class="mpad-wifi-warning" role="note">
                     <span class="tv-wifi-badge">📺 ⇄ 📶 Wi-Fi ⇄ 📱</span>
-                    <span id="mpad-wifi-text">Telefonunuz ve Android TV aynı Wi-Fi ağında olmalıdır. Farklı ağda veya mobil veride bağlantı kurulmaz.</span>
+                    <span id="mpad-wifi-text">En hızlı ve gecikmesiz kontrol için TV ile aynı Wi-Fi ağı önerilir (farklı ağ veya mobil veride yedek bağlantı çalışabilir, hafif gecikme olabilir).</span>
                 </div>
                 <input id="mpad-pin-input" class="mpad-pin-input" type="tel" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off">
                 <button id="btn-mpad-connect" class="primary-btn" type="button" style="width:100%;max-width:260px;">🎮 TV'YE BAĞLAN</button>
@@ -1396,9 +1418,9 @@
                     </div>
                     <div class="right-touch-cluster">
                         <div class="ability-subrow">
-                            <button id="mpad-dash" class="touch-btn btn-ability btn-dash hidden" disabled aria-disabled="true" type="button" aria-label="Atılma">⚡</button>
-                            <button id="mpad-slam" class="touch-btn btn-ability btn-slam hidden" disabled aria-disabled="true" type="button" aria-label="Zemin Darbesi">💥</button>
-                            <button id="mpad-slow" class="touch-btn btn-ability btn-timeslow hidden" disabled aria-disabled="true" type="button" aria-label="Krono">⏱️</button>
+                            <button id="mpad-dash" class="touch-btn btn-ability btn-dash ability-locked" disabled aria-disabled="true" type="button" aria-label="Atılma">⚡</button>
+                            <button id="mpad-slam" class="touch-btn btn-ability btn-slam ability-locked" disabled aria-disabled="true" type="button" aria-label="Zemin Darbesi">💥</button>
+                            <button id="mpad-slow" class="touch-btn btn-ability btn-timeslow ability-locked" disabled aria-disabled="true" type="button" aria-label="Krono">⏱️</button>
                         </div>
                         <div class="action-group">
                             <button id="mpad-fire" class="touch-btn btn-fire fire-passive" disabled aria-disabled="true" type="button" aria-label="Ateş Topu">🔥</button>
