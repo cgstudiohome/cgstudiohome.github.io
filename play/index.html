@@ -540,7 +540,7 @@
                         AYARLARI KAYDET VE DÖN ✓
                     </button>
                 </div>
-                <button id="settings-version-badge" type="button" class="settings-version-badge" title="Yüklü Sürüm & Profil">v1.6.9 (68)</button>
+                <button id="settings-version-badge" type="button" class="settings-version-badge" title="Yüklü Sürüm & Profil">v1.6.10 (69)</button>
             </div>
         </div>
 
@@ -1320,8 +1320,20 @@
                     </div>
                     <div class="mpad-top-actions">
                         <button id="btn-mpad-open-kb" class="secondary-btn mpad-kb-btn hidden" type="button">⌨️ Klavyeyi Aç</button>
+                        <button id="btn-mpad-size-toggle" class="secondary-btn" type="button">🎛️ Boyut</button>
                         <button id="btn-mpad-menu-toggle" class="secondary-btn" type="button">🧭 Menü Tuşları</button>
                         <button id="mpad-pause" class="secondary-btn" type="button">⏸ Duraklat</button>
+                    </div>
+                </div>
+                <div id="mpad-size-panel" class="mpad-size-panel hidden" role="region" aria-label="Yön Tuşları Boyut Ayarı">
+                    <div class="mpad-size-head">
+                        <span id="mpad-size-title">◀ ▶ Yön Tuşları &amp; Dokunma Alanı</span>
+                        <strong id="mpad-size-val" class="mpad-size-badge">100%</strong>
+                    </div>
+                    <input id="mpad-size-slider" class="mpad-size-slider" type="range" min="80" max="155" step="5" value="100" aria-label="Yön Tuşu Boyutu">
+                    <div class="mpad-size-actions">
+                        <button id="btn-mpad-size-reset" class="secondary-btn" type="button">↺ Sıfırla</button>
+                        <button id="btn-mpad-size-done" class="primary-btn" type="button">✓ Tamam</button>
                     </div>
                 </div>
                 <div class="mpad-controls-row">
