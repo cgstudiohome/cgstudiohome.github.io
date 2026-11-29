@@ -258,7 +258,8 @@
                 "screen-rate-app": ["#btn-action-rate-now", "#btn-action-rate-feedback", "#btn-action-rate-later", "#btn-close-rate-x"],
                 "screen-update": ["#btn-do-update", "#btn-later-update", "#btn-close-update-x"],
                 "screen-tv-pad": ["#btn-tv-pad-disconnect:not(.hidden)", "#btn-tv-pad-newcode", "#btn-close-tv-pad-x"],
-                "screen-tv-pad-intro": ["#btn-tv-intro-connect", "#btn-tv-intro-skip", "#btn-tv-intro-hide"]
+                "screen-tv-pad-intro": ["#btn-tv-intro-connect", "#btn-tv-intro-skip", "#btn-tv-intro-hide"],
+                "screen-terms": ["#btn-close-terms", "#btn-close-terms-x"]
             };
 
             const prefs = preferredSelectors[cid] || [];
@@ -289,11 +290,27 @@
             }
             this.focusedEl = el;
             el.classList.add("tv-focused");
-            if (shouldScroll !== false && typeof el.scrollIntoView === "function") {
-                try {
-                    el.scrollIntoView({ behavior: this.isTvMode ? "auto" : "smooth", block: "nearest", inline: "nearest" });
-                } catch (e) {
-                    try { el.scrollIntoView(false); } catch (e2) {}
+            if (shouldScroll !== false) {
+                const container = el.closest ? el.closest(".overlay-screen") : null;
+                const region = this.getScrollRegion ? this.getScrollRegion(el, container) : null;
+                if (region && region.scrollHeight > region.clientHeight + 8) {
+                    try {
+                        const rr = region.getBoundingClientRect();
+                        const er = el.getBoundingClientRect();
+                        const pad = 16;
+                        if (er.top < rr.top + pad) {
+                            region.scrollTop = Math.max(0, region.scrollTop + (er.top - rr.top) - pad);
+                        } else if (er.bottom > rr.bottom - pad) {
+                            region.scrollTop += (er.bottom - rr.bottom) + pad;
+                        }
+                    } catch (e) {}
+                }
+                if (typeof el.scrollIntoView === "function") {
+                    try {
+                        el.scrollIntoView({ behavior: this.isTvMode ? "auto" : "smooth", block: "nearest", inline: "nearest" });
+                    } catch (e) {
+                        try { el.scrollIntoView(false); } catch (e2) {}
+                    }
                 }
             }
             if (window.MarinextTvPad) {
@@ -402,26 +419,32 @@
             }, delayMs || 50);
         },
 
-        findNextFocus(dir) {
-            const container = this.getActiveScreenContainer();
-            if (!container) return null;
-            const list = this.getFocusableElements(container);
-            if (list.length === 0) return null;
-
-            if (!this.focusedEl || list.indexOf(this.focusedEl) === -1) {
-                return this.pickDefaultFocus(container, list);
+        getScrollRegion(el, rootContainer) {
+            if (!el) return null;
+            let cur = el.parentElement;
+            while (cur && cur !== document.body && cur !== rootContainer) {
+                if (cur.matches && cur.matches("#cust-items-container, #shop-items-container, #char-items-container, #troll-nodes-container, .cust-grid, .shop-grid, .vip-plans-grid, .troll-map-grid")) {
+                    if (cur.scrollHeight > cur.clientHeight + 8) return cur;
+                }
+                const st = window.getComputedStyle(cur);
+                if (st && (st.overflowY === "auto" || st.overflowY === "scroll") && cur.scrollHeight > cur.clientHeight + 8) {
+                    return cur;
+                }
+                cur = cur.parentElement;
             }
+            return null;
+        },
 
-            const curRect = this.focusedEl.getBoundingClientRect();
+        pickBestFocusCandidate(pool, curRect, dir, excludeEl) {
+            if (!pool || pool.length === 0) return null;
             const cx = curRect.left + curRect.width / 2;
             const cy = curRect.top + curRect.height / 2;
-
             let bestEl = null;
             let bestScore = Infinity;
 
-            for (let i = 0; i < list.length; i++) {
-                const el = list[i];
-                if (el === this.focusedEl) continue;
+            for (let i = 0; i < pool.length; i++) {
+                const el = pool[i];
+                if (el === excludeEl) continue;
                 const r = el.getBoundingClientRect();
                 const tx = r.left + r.width / 2;
                 const ty = r.top + r.height / 2;
@@ -464,10 +487,41 @@
                     bestEl = el;
                 }
             }
+            return bestEl;
+        },
+
+        findNextFocus(dir) {
+            const container = this.getActiveScreenContainer();
+            if (!container) return null;
+            const list = this.getFocusableElements(container);
+            if (list.length === 0) return null;
+
+            if (!this.focusedEl || list.indexOf(this.focusedEl) === -1) {
+                return this.pickDefaultFocus(container, list);
+            }
+
+            const curRect = this.focusedEl.getBoundingClientRect();
+            const scrollRegion = this.getScrollRegion(this.focusedEl, container);
+            let bestEl = null;
+
+            if (scrollRegion) {
+                const insidePool = [];
+                const outsidePool = [];
+                for (let i = 0; i < list.length; i++) {
+                    if (scrollRegion.contains(list[i])) insidePool.push(list[i]);
+                    else outsidePool.push(list[i]);
+                }
+                // Exhaust all items inside the scrolled list before allowing focus to escape to tabs or close buttons
+                bestEl = this.pickBestFocusCandidate(insidePool, curRect, dir, this.focusedEl);
+                if (bestEl) return bestEl;
+                bestEl = this.pickBestFocusCandidate(outsidePool, curRect, dir, this.focusedEl);
+            } else {
+                bestEl = this.pickBestFocusCandidate(list, curRect, dir, this.focusedEl);
+            }
 
             // If no element found in direction, try scrolling the modal container vertically
             if (!bestEl && (dir === "down" || dir === "up")) {
-                const scroller = this.focusedEl.closest(".modal-card, .vip-modal-card, .troll-modal-card, .map-container, .world-map-grid, .shop-grid") || container;
+                const scroller = scrollRegion || this.focusedEl.closest(".modal-card, .vip-modal-card, .troll-modal-card, .map-container, .world-map-grid, .shop-grid") || container;
                 if (scroller && scroller.scrollHeight > scroller.clientHeight + 8) {
                     scroller.scrollBy({ top: dir === "down" ? 160 : -160, behavior: this.isTvMode ? "auto" : "smooth" });
                 }
