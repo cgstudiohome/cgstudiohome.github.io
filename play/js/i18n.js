@@ -7098,123 +7098,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.6.11" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.7.0" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🎮 v1.6.11 Tam Kumanda Ölçeği, Ekran Kilidi & Android TV İyileştirmeleri",
-        "subtitle": "Telefon kumandası artık tüm aksiyon tuşlarını büyütür, yanlışlıkla yakınlaştırmaya karşı kendini kilitler ve Android TV mağaza ile Wi-Fi deneyimi çok daha kusursuz!",
+        "title": "🚀 v1.7.0 — 200 Benzersiz Bölüm, Canlı Mağaza Önizleme & TV Performans Devrimi",
+        "subtitle": "Her bölüm adına özel yeni mekanikler, satın almadan canlı kahraman önizleme, Android TV Boss akıcılığı, mobil tuş boyut ayarı ve çok daha hafif indirme paketi!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🎛️", "title": "Tüm Aksiyon & Yön Tuşlarında Canlı Boyutlandırma (%80–%155)", "desc": "Telefon kumandasındaki Boyut sürgüsü artık Sol/Sağ oklarının yanı sıra Zıplama, Ateş ve tüm özel yetenek tuşlarını dokunma halkalarıyla birlikte orantılı büyütüp küçültür." },
-            { "icon": "🔒", "title": "Telefon Kumandası Ekran & Yakınlaştırma Koruması", "desc": "Yanlışlıkla çift dokunma veya parmakla yakınlaştırma yüzünden tuş düzeninin bozulması ve ekranın kayması tamamen engellendi; arayüz her zaman kilitli ve net kalır." },
-            { "icon": "📺", "title": "Android TV Mağaza & Liste Gezintisinde Hassas Odak", "desc": "Karakter kişiselleştirme, güçlendirme ve kahraman mağazalarında aşağı indikten sonra yukarı çıkarken imleç tüm satırları sırayla gezer, kategori başlıklarına erken atlamaz." },
-            { "icon": "📶", "title": "Aynı Wi-Fi Uyarısı & Tek Dokunuşla Yeniden Bağlan", "desc": "Telefon ve TV aynı Wi-Fi ağına bağlı olmadığında net yönlendirme uyarısı gösterilir; web kumandada son TV koduna tek dokunuşla bağlanabilirsiniz." },
-            { "icon": "💎", "title": "VIP Avantajları, Kullanım Şartları & Oyun Güvencesi", "desc": "Ömür Boyu TV VIP ayrıcalıkları, TV ekranından okunabilen Kullanım Şartları ve güçlendirilmiş satın alma geçişleriyle kesintisiz keyif." }
+            { "icon": "🗺️", "title": "200 Tamamen Özgün Bölüm & Tematik Yeraltı Odaları", "desc": "100 Ana, 50 Öte Evren, 50 Trol etabı ve tüm gizli yeraltı asansör odaları haritadaki isimlerine göre özel tuzaklar, Boss arenaları ve benzersiz parkurlarla yenilendi." },
+            { "icon": "👁️", "title": "Satın Almadan Canlı Karakter Önizleme & Akıllı Liste Gezintisi", "desc": "Mağaza, Kişiselleştirme ve Kahramanlar ekranında her ürünü tek dokunuşla önizleyin; üste taşınan temiz kaydırma uyarısı ve TV ile en üst sıraya tam dönüş!" },
+            { "icon": "⚡", "title": "Hep Görünür Yetenek Tuşları & Mobil Ekran Tuş Boyutu (%80–%155)", "desc": "Faz Atılışı, Yere Vurma ve Zaman Yavaşlatma tuşları kilitliyken de yerini gösterir; Ayarlar menüsündeki sürgüyle telefon ve tablet oyun tuşlarını büyütüp küçültün." },
+            { "icon": "📺", "title": "Android TV Boss Sahnelerinde Yüksek FPS & Kumandasız İndirme", "desc": "Büyük Boss savaşları TV ekranında çok daha akıcı! Ayrıca oyun TV kumandasıyla da rahatça oynandığı için oyun kolu zorunluluğu kaldırıldı." },
+            { "icon": "📦", "title": "Ultra Hafif Paket Boyutu & Esnek Telefon Kumandası Bağlantısı", "desc": "Oyun boyutu gereksiz mağaza görsellerinden arındırılarak dramatik biçimde küçültüldü; telefon kumandası artık aynı Wi-Fi önerisi ve bulut yedekleme ile çok daha esnek." }
         ]
     },
     "en": {
-        "title": "🎮 v1.6.11 Full-Pad Scaling, Zoom Lock & Android TV Polish",
-        "subtitle": "Scale every action and direction key on your phone gamepad, enjoy rock-solid anti-zoom protection, and browse Android TV shops with pinpoint D-Pad navigation!",
+        "title": "🚀 v1.7.0 — 200 Distinct Stages, Live Shop Preview & TV Performance Overhaul",
+        "subtitle": "Map-matched unique mechanics across all 200 stages, try-before-buying Hero & Gear previews, silky Android TV Boss battles, touch size slider & ultra-compact download!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🎛️", "title": "Full-Pad Live Resizing (80% – 155%)", "desc": "The Size slider now scales Left/Right arrows PLUS Jump, Fire, and all special ability buttons together with their expanded preview touch rings." },
-            { "icon": "🔒", "title": "Phone Gamepad Anti-Zoom & Layout Lock", "desc": "Blocks accidental pinch-zoom, double-tap zoom, and viewport shifts so your wireless gamepad buttons always stay crisp, centered, and ready." },
-            { "icon": "📺", "title": "Precision Android TV Shop & Hero Grid Scrolling", "desc": "Moving upward inside Customize, Power-Up, or Hero lists now steps cleanly back through every row before returning to category tabs." },
-            { "icon": "📶", "title": "Same-Wi-Fi Pairing Tips & One-Tap Reconnect", "desc": "Clear active-language Wi-Fi guidance appears before and during TV pairing, plus a handy Reconnect shortcut for your last TV session." },
-            { "icon": "💎", "title": "Refined VIP Perks & TV-Safe Terms Viewer", "desc": "Complete TV Lifetime VIP rewards, seamless plan upgrades, and an in-app Terms & Conditions viewer readable right on your TV." }
+            { "icon": "🗺️", "title": "200 Handcrafted-Feel Stages & Secret Sub-Chambers", "desc": "Every Campaign, Beyondverse, Troll level, and underground elevator chamber now mirrors its title with bespoke traps, Boss arenas, and zero repeated layouts." },
+            { "icon": "👁️", "title": "Live Try-Before-You-Buy Previews & Top Scroll Pill", "desc": "Preview skins, trails, auras, and upgrades right on your Hero before spending coins; non-blocking top scroll indicator hides automatically at list bottom." },
+            { "icon": "⚡", "title": "Always-Visible Power Buttons & Touch Controls Slider (80%–155%)", "desc": "Dash, Slam, and Time Slow stay visible in a sleek locked state before unlocking; customize phone/tablet on-screen button sizes right inside Settings." },
+            { "icon": "📺", "title": "Smooth Android TV Boss FPS & No Mandatory Gamepad Badge", "desc": "High-speed Boss fights run noticeably smoother on Android TV, and removing the gamepad requirement lets TV remote players download effortlessly." },
+            { "icon": "📦", "title": "Ultra-Compact App Size & Smarter Same-Wi-Fi Pairing Tips", "desc": "Streamlined package slashes download size dramatically, while wireless phone gamepad copy highlights automatic cloud fallback alongside same-Wi-Fi tips." }
         ]
     },
     "ko": {
-        "title": "🎮 v1.6.11 전체 패드 크기 조절, 화면 확대 잠금 & TV 개선",
-        "subtitle": "스마트폰 게임패드의 모든 조작 버튼 크기를 한 번에 조절하고, 실수로 화면이 확대되는 현상을 원천 차단했습니다!",
+        "title": "🚀 v1.7.0 — 200개 고유 스테이지, 실시간 미리보기 & TV 성능 혁신",
+        "subtitle": "스테이지 이름에 맞춘 전용 기믹, 구매 전 미리보기, 매끄러운 Android TV 보스전, 모바일 버튼 크기 조절 및 초경량 설치 용량!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🎛️", "title": "전체 액션 & 방향 버튼 실시간 크기 조절 (80%–155%)", "desc": "좌/우 방향키뿐만 아니라 점프, 발사 및 모든 특수 스킬 버튼과 터치 영역이 슬라이더에 맞춰 함께 조절됩니다." },
-            { "icon": "🔒", "title": "모바일 게임패드 확대/밀림 방지 잠금", "desc": "플레이 중 실수로 두 번 탭하거나 화면을 확대해도 버튼 배치가 절대 흐트러지지 않습니다." },
-            { "icon": "📺", "title": "Android TV 상점 & 영웅 목록 정밀 포커스", "desc": "상점 목록 아래쪽에서 위로 올라갈 때 첫 번째 줄까지 빠짐없이 거친 뒤 상단 탭으로 이동합니다." },
-            { "icon": "📶", "title": "동일 Wi-Fi 안내 & 원터치 재연결", "desc": "TV와 휴대폰의 같은 Wi-Fi 연결 안내와 마지막 TV 코드 원터치 재연결 버튼을 지원합니다." },
-            { "icon": "💎", "title": "VIP 혜택 & TV 전용 이용약관 보기", "desc": "TV 평생 VIP 보상 적용과 TV 리모컨으로 바로 읽을 수 있는 이용약관 창이 추가되었습니다." }
+            { "icon": "🗺️", "title": "200개 전 스테이지 & 지하 비밀방 완전 차별화", "desc": "캠페인 100, 이세계 50, 트롤 50 스테이지와 모든 지하 엘리베이터 방이 지도 제목에 맞는 독창적인 퍼즐과 보스 아레나로 재탄생했습니다." },
+            { "icon": "👁️", "title": "상점 구매 전 실시간 장착 미리보기 & 상단 스크롤 안내", "desc": "구매 전 카드에 포커스하거나 터치하면 캐릭터 모습이 즉시 변합니다. 상단 스크롤 알약으로 가림 현상과 TV 상단 잘림을 해결했습니다." },
+            { "icon": "⚡", "title": "스킬 버튼 상시 표시 & 화면 터치 버튼 크기 설정 (80%–155%)", "desc": "대시, 지면 강타, 시간 감속 버튼이 잠금 상태에서도 표시되며, 설정의 새 슬라이더로 모바일 조작 버튼 크기를 조절할 수 있습니다." },
+            { "icon": "📺", "title": "Android TV 보스전 고프레임 최적화 & 리모컨 플레이 지원", "desc": "TV 보스 전투가 한층 부드러워졌으며, 일반 TV 리모컨으로도 완벽히 플레이할 수 있어 게임패드 필수 제한이 제거되었습니다." },
+            { "icon": "📦", "title": "초경량 앱 용량 & 유연한 무선 스마트폰 패드 안내", "desc": "불필요한 매장용 이미지를 제외해 다운로드 용량을 대폭 줄였고, 같은 Wi-Fi 권장 및 클라우드 릴레이 폴백 안내가 적용되었습니다." }
         ]
     },
     "ja": {
-        "title": "🎮 v1.6.11 全ボタンサイズ調整・ズーム固定＆Android TV改善",
-        "subtitle": "スマホゲームパッドの全アクションボタンも拡大縮小に対応！誤操作による画面ズームを防ぎ、TVショップ操作もさらに快適になりました。",
+        "title": "🚀 v1.7.0 — 全200ステージ刷新・購入前プレビュー＆TV快適化",
+        "subtitle": "ステージ名と一致した多彩なギミック、試着プレビュー、Android TVのボス戦高速化、タッチ操作サイズ調整＆大幅軽量化を実現！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🎛️", "title": "全ゲームボタン一括サイズ調整 (80%〜155%)", "desc": "左右キーだけでなくジャンプ・射撃・全特殊アビリティボタンもタッチ判定リングごと滑らかに拡大・縮小できます。" },
-            { "icon": "🔒", "title": "スマホパッド誤ズーム＆レイアウト崩れ防止", "desc": "連打やピンチ操作による不意の拡大・画面ズレをブロックし、常に安定した操作画面を維持します。" },
-            { "icon": "📺", "title": "Android TV ショップの正確な上下フォーカス", "desc": "カスタマイズやショップの下段から上へ移動する際、最上段のアイテムまで順番に戻ってからカテゴリータブへ移動します。" },
-            { "icon": "📶", "title": "同一Wi-Fi接続ガイド＆ワンタップ再接続", "desc": "接続前に同じWi-Fiネットワーク利用の案内を表示し、前回のTVセッションへの再接続ボタンも追加しました。" },
-            { "icon": "💎", "title": "VIP特典＆TV向け利用規約ビューア", "desc": "TV永久VIPのボーナス付与や、TV大画面で見やすいアプリ内利用規約モーダルを搭載しました。" }
+            { "icon": "🗺️", "title": "全200ステージ＆地下エレベーター部屋を個性豊かに刷新", "desc": "通常100・異世界50・トロール50ステージと地下部屋が、マップ名通りの専用ギミックや独自ボスアリーナで毎回新鮮に楽しめます。" },
+            { "icon": "👁️", "title": "ショップ購入前ライブ試着＆上部スクロール表示", "desc": "コインを使う前にスキンや強化をヒーローに試着可能！上部のスッキリした案内とTVリモコンでの最上段フル表示に対応しました。" },
+            { "icon": "⚡", "title": "スキルボタン常時表示＆モバイル操作サイズ設定 (80%–155%)", "desc": "ダッシュ・叩きつけ・時間スローが解放前もロック表示で確認でき、設定画面のスライダーでスマホ・タブレットのボタンを拡大縮小できます。" },
+            { "icon": "📺", "title": "Android TV ボス戦の高速FPS＆リモコン対応インストール", "desc": "ボス戦の描画を徹底最適化してTVでも滑らか！テレビ付属リモコンで遊べるため、ゲームパッド必須表示を撤廃しました。" },
+            { "icon": "📦", "title": "超軽量ダウンロード＆柔軟なスマホコントローラー接続", "desc": "アプリ容量を劇的にスリム化し、同一Wi-Fi推奨とクラウドリレー切替のやさしい接続案内へアップデートしました。" }
         ]
     },
     "zh": {
-        "title": "🎮 v1.6.11 全键位缩放、防误触锁屏与 Android TV 体验升级",
-        "subtitle": "手机手柄现已支持所有方向与技能按键同步缩放，全面锁定防误放大并精准优化 TV 商店列表导航！",
+        "title": "🚀 v1.7.0 — 200道独特关卡、商店实时预览与 TV 性能飞跃",
+        "subtitle": "每关紧扣地图名称的专属机制、买前实时试穿、Android TV 首领战超高帧率、移动端按键缩放及极致瘦身！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🎛️", "title": "全部动作与方向键实时缩放 (80%–155%)", "desc": "拖动滑块可同步放大或缩小左右键、跳跃、开火及全部特殊技能按钮及其触控预览圈。" },
-            { "icon": "🔒", "title": "手机手柄防误缩放与布局锁定", "desc": "彻底屏蔽连击时的双指/双击放大与视口偏移，激战中按键始终稳固不乱。" },
-            { "icon": "📺", "title": "Android TV 商店列表精准返回焦距", "desc": "在装扮、强化与英雄列表向下浏览后向上返回时，光标会逐行经过顶部物品后再切回分类标签。" },
-            { "icon": "📶", "title": "同 Wi-Fi 连接提示与一键重连", "desc": "清晰提示需在同一 Wi-Fi 下配对以获得低延迟，并支持一键快速重连上次配对的电视。" },
-            { "icon": "💎", "title": "VIP 权益完善与内置条款页面", "desc": "完善 TV 终身 VIP 礼遇，并在游戏内新增适配遥控器阅读的服务条款窗口。" }
+            { "icon": "🗺️", "title": "200 道全异关卡与地下电梯密室", "desc": "100 主线、50 彼岸宇宙、50 整蛊关及全部地下密室现均根据关卡标题定制独特机关与专属 Boss 擂台，告别重复感。" },
+            { "icon": "👁️", "title": "商店买前实时试穿与顶部滚动提示", "desc": "无需购买即可在角色预览窗实时查看装扮与升级效果；滚动提示移至顶部不遮挡按钮，TV 向上返回必完整显示首行。" },
+            { "icon": "⚡", "title": "技能键常驻显示与移动端按键大小调节 (80%–155%)", "desc": "冲刺、震地、时缓按钮在解锁前即以锁定样式优雅呈现；可在设置中自由拖动滑块调整手机与平板触控按键大小。" },
+            { "icon": "📺", "title": "Android TV 首领战流畅满帧与纯遥控器畅玩", "desc": "大幅优化 TV 端 Boss 战渲染帧率，且无需外接手柄仅用电视遥控器即可下载并轻松畅玩全部关卡。" },
+            { "icon": "📦", "title": "安装包极致瘦身与云端中继连线优化", "desc": "剔除冗余商店图资源大幅缩小体积，无线手柄配对提供温和的同 Wi-Fi 建议及自动云端中继备选方案。" }
         ]
     },
     "ru": {
-        "title": "🎮 v1.6.11 Масштаб всех кнопок, защита от зума и улучшение TV",
-        "subtitle": "Ползунок размера теперь регулирует все игровые кнопки геймпада, экран защищён от случайного зума, а навигация в магазинах на ТВ стала максимально точной!",
+        "title": "🚀 v1.7.0 — 200 уникальных уровней, живой превью и скорость на ТВ",
+        "subtitle": "Индивидуальная механика под название каждого уровня, примерка в магазине до покупки, плавные боссы на Android TV и ультракомпактный вес!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🎛️", "title": "Масштабирование всех кнопок действия и стрелок (80%–155%)", "desc": "Вместе со стрелками теперь плавно увеличиваются Прыжок, Огонь и все особые способности с контуром зоны касания." },
-            { "icon": "🔒", "title": "Защита от случайного масштабирования на телефоне", "desc": "Полная блокировка случайного зума щипком и двойным нажатием защищает раскладку геймпада от смещения." },
-            { "icon": "📺", "title": "Точный фокус в магазинах Android TV", "desc": "При подъёме вверх из нижних строк списка предметов курсор сначала доходит до верхнего ряда и лишь затем переходит к вкладкам." },
-            { "icon": "📶", "title": "Подсказка про общую сеть Wi-Fi и быстрый возврат", "desc": "Понятные предупреждения о работе в одной сети Wi-Fi и кнопка быстрого переподключения к последнему ТВ." },
-            { "icon": "💎", "title": "Улучшенный VIP-доступ и просмотр условий в игре", "desc": "Полные бонусы TV VIP Навсегда, плавный переход между планами и удобное окно Условий для пульта ТВ." }
+            { "icon": "🗺️", "title": "200 неповторимых уровней и подземных комнат", "desc": "Все 100 основных, 50 Иномирных, 50 Тролль-этапов и подземные лифты переработаны с уникальными аренами и ловушками под свои названия." },
+            { "icon": "👁️", "title": "Примерка до покупки и аккуратная верхняя подсказка", "desc": "Наведите или нажмите на любой скин или апгрейд, чтобы сразу увидеть его на герое. Подсказка скролла вверху не мешает и исчезает внизу списка." },
+            { "icon": "⚡", "title": "Видимые кнопки умений и масштаб кнопок в Настройках (80%–155%)", "desc": "Рывок, удар о землю и замедление времени видны над прыжком ещё до открытия, а ползунок в Настройках меняет размер кнопок на телефоне." },
+            { "icon": "📺", "title": "Плавный FPS в битвах с Боссами на ТВ без обязательного геймпада", "desc": "Глубокая оптимизация убрала просадки FPS в боях с боссами на Android TV и сняла требование геймпада в Play Маркете." },
+            { "icon": "📦", "title": "Облегчённый размер игры и мягкие советы по Wi-Fi", "desc": "Удаление лишних витринных файлов резко уменьшило размер загрузки, а подсказки беспроводного пада дополнены облачным каналом." }
         ]
     },
     "it": {
-        "title": "🎮 v1.6.11 Scala Completa Tasti, Blocco Zoom & Migliorie TV",
-        "subtitle": "Ridimensiona tutti i tasti azione del gamepad mobile, dimentica gli zoom accidentali e naviga nei negozi Android TV con precisione assoluta!",
+        "title": "🚀 v1.7.0 — 200 Livelli Unici, Anteprima Live & Boost FPS su TV",
+        "subtitle": "Meccaniche fedeli al titolo in tutti i 200 livelli, anteprima prima dell'acquisto, Boss super fluidi su Android TV, scala tasti mobile e peso piuma!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🎛️", "title": "Scala Live di Tutti i Pulsanti di Gioco (80%–155%)", "desc": "Oltre alle frecce, ora si ridimensionano anche Salto, Fuoco e tutte le abilità speciali con i relativi anelli tattili." },
-            { "icon": "🔒", "title": "Protezione Anti-Zoom sul Gamepad Mobile", "desc": "Blocca pizzichi, doppi tocchi e spostamenti indesiderati dello schermo mantenendo i controlli sempre fermi e centrati." },
-            { "icon": "📺", "title": "Navigazione Precisa nei Negozi Android TV", "desc": "Risalendo nelle liste di personalizzazione, potenziamento ed eroi, il cursore percorre tutte le righe fino in cima prima di passare alle schede." },
-            { "icon": "📶", "title": "Avvisi Stesso Wi-Fi & Riconnessione Rapida", "desc": "Istruzioni chiare sulla rete Wi-Fi condivisa prima dell'abbinamento e pulsante rapido per riconnettersi all'ultima TV." },
-            { "icon": "💎", "title": "Vantaggi VIP Ottimizzati & Termini su TV", "desc": "Ricompense VIP a Vita TV complete e schermata Termini di Servizio leggibile direttamente con il telecomando TV." }
+            { "icon": "🗺️", "title": "200 Livelli & Stanze Sotterranee Unici al 100%", "desc": "Campagna, Oltremondo, Modalità Troll e ascensori sotterranei offrono ora trappole e arene Boss originali coerenti con ogni singolo nome." },
+            { "icon": "👁️", "title": "Anteprima Live Prima dell'Acquisto & Indicatore Pulito", "desc": "Prova skin e potenziamenti sull'eroe prima di comprare; avviso di scorrimento spostato in alto e rientro perfetto alla prima riga su TV." },
+            { "icon": "⚡", "title": "Abilità Sempre Visibili & Scala Tasti Touch (80%–155%)", "desc": "Scatto, Schianto e Rallentamento restano visibili in stile bloccato sopra il salto; regola la grandezza dei tasti mobili dalle Impostazioni." },
+            { "icon": "📺", "title": "FPS Fluidi contro i Boss Android TV & Niente Gamepad Obbligatorio", "desc": "Ottimizzazioni mirate per combattimenti Boss reattivi su TV e via libera al download anche solo con il telecomando TV." },
+            { "icon": "📦", "title": "App Molto Più Leggera & Guida Wi-Fi Flessibile", "desc": "Pacchetto snellito con riduzione drastica del peso e consigli amichevoli per connessione sulla stessa Wi-Fi o tramite cloud." }
         ]
     },
     "es": {
-        "title": "🎮 v1.6.11 Escala Completa, Bloqueo de Zoom y Mejoras TV",
-        "subtitle": "¡Escala todos los botones de acción del mando móvil, olvídate del zoom accidental y disfruta de una navegación exacta en las tiendas de Android TV!",
+        "title": "🚀 v1.7.0 — 200 Niveles Únicos, Vista Previa en Vivo y Fluidez TV",
+        "subtitle": "Mecánicas fieles al nombre en los 200 niveles, prueba objetos antes de comprar, jefes súper fluidos en Android TV, tamaño táctil y descarga ligera.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🎛️", "title": "Tamaño Ajustable en Todos los Botones (80%–155%)", "desc": "Ahora el deslizador escala las flechas junto con Salto, Disparo y todas las habilidades especiales con sus anillos táctiles." },
-            { "icon": "🔒", "title": "Bloqueo Anti-Zoom en el Mando Móvil", "desc": "Evita pellizcos o dobles toques accidentales para que la disposición de tus controles nunca se mueva ni se deforme." },
-            { "icon": "📺", "title": "Foco Preciso en Listas de Android TV", "desc": "Al subir dentro de Personalización, Mejoras o Héroes, el cursor recorre cada fila hasta arriba antes de saltar a las pestañas." },
-            { "icon": "📶", "title": "Guía Mismo Wi-Fi y Reconexión en 1 Toque", "desc": "Avisos claros sobre el uso del mismo Wi-Fi entre móvil y TV, además de acceso rápido al último televisor conectado." },
-            { "icon": "💎", "title": "Ventajas VIP Perfeccionadas y Términos en TV", "desc": "Beneficios completos de VIP Vitalicio TV, cambios de plan fluidos y visor integrado de Términos para pantalla grande." }
+            { "icon": "🗺️", "title": "200 Fases y Cámaras Subterráneas Irrepetibles", "desc": "Campaña, Ultramundo, Modo Troll y salas de ascensor ahora presentan arenas de Jefes y trampas exclusivas acordes a cada título." },
+            { "icon": "👁️", "title": "Vista Previa antes de Comprar y Desplazamiento Limpio", "desc": "Toca o enfoca cualquier mejora o aspecto para verlo al instante en tu héroe; aviso superior sin solapes y retorno completo arriba en TV." },
+            { "icon": "⚡", "title": "Poderes Siempre Visibles y Tamaño Táctil en Ajustes (80%–155%)", "desc": "Deslizamiento, Impacto y Cámara Lenta se muestran bloqueados antes de desbloquearse; ajusta el tamaño de los botones móviles en Ajustes." },
+            { "icon": "📺", "title": "Jefes de Android TV más Fluidos y Sin Mando Obligatorio", "desc": "Combates contra jefes mucho más suaves en pantalla grande y descarga disponible directamente para jugadores con mando de TV." },
+            { "icon": "📦", "title": "Descarga Ultraligera y Consejos Flexibles de Wi-Fi", "desc": "Eliminamos archivos innecesarios para reducir drásticamente el peso del juego, con avisos suaves de Wi-Fi y respaldo en la nube." }
         ]
     },
     "fr": {
-        "title": "🎮 v1.6.11 Échelle Totale, Verrou Zoom & Confort Android TV",
-        "subtitle": "Redimensionnez chaque bouton d'action de la manette mobile, verrouillez l'écran contre tout zoom involontaire et parcourez les boutiques TV avec précision !",
+        "title": "🚀 v1.7.0 — 200 Niveaux Uniques, Aperçu Live & Fluidité TV",
+        "subtitle": "Chaque niveau reflète son nom, essai des objets avant achat, combats de Boss ultra fluides sur Android TV, taille tactile réglable et poids plume !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🎛️", "title": "Réglage Global des Boutons de Jeu (80%–155%)", "desc": "En plus des flèches, les boutons Saut, Tir et tous les pouvoirs spéciaux s'agrandissent ensemble avec leur zone tactile." },
-            { "icon": "🔒", "title": "Verrouillage Anti-Zoom sur Manette Mobile", "desc": "Bloque les pincements et doubles appuis accidentels afin que vos boutons restent toujours parfaitement alignés en pleine partie." },
-            { "icon": "📺", "title": "Navigation D-Pad Précise dans les Boutiques TV", "desc": "En remontant dans Personnalisation, Améliorations ou Héros, le curseur revient rangée par rangée jusqu'en haut avant de quitter la liste." },
-            { "icon": "📶", "title": "Alerte Même Wi-Fi & Reconnexion Directe", "desc": "Indications claires sur la connexion au même réseau Wi-Fi et raccourci instantané vers le dernier code TV utilisé." },
-            { "icon": "💎", "title": "Avantages VIP & Conditions Lisibles sur TV", "desc": "Bonus VIP à Vie TV complets, changements de formule fluides et affichage intégré des Conditions d'utilisation sur TV." }
+            { "icon": "🗺️", "title": "200 Niveaux & Salles Souterraines 100 % Uniques", "desc": "Campagne, Au-delà, Mode Troll et ascenseurs secrets proposent désormais des pièges et arènes de Boss fidèles à chaque titre." },
+            { "icon": "👁️", "title": "Aperçu en Direct Avant Achat & Défilement Épuré", "desc": "Testez chaque tenue ou amélioration sur le héros avant de payer ; indicateur placé en haut sans chevauchement et retour net sur TV." },
+            { "icon": "⚡", "title": "Pouvoirs Toujours Visibles & Taille Tactile (80%–155%)", "desc": "Dash, Frappe au sol et Ralenti restent visibles verrouillés au-dessus du Saut ; réglez vos boutons mobiles depuis les Paramètres." },
+            { "icon": "📺", "title": "Boss Fluides sur Android TV & Jeu à la Télécommande", "desc": "Rendu optimisé pour des combats de Boss à haut FPS sur TV, tout en retirant l'exigence de manette physique sur le Store." },
+            { "icon": "📦", "title": "Téléchargement Ultra Léger & Connexion Wi-Fi Souple", "desc": "Taille du jeu considérablement allégée et messages Wi-Fi adoucis mettant en avant la solution de secours cloud." }
         ]
     }
 };
