@@ -359,6 +359,201 @@
         _hostLastRelayCtxKey: "",
         _hostChannels: [],
         _hostHeartbeatTimer: null,
+        _introStageTimer: null,
+        _introStage: 1,
+        _introShownThisRun: false,
+        _remoteEditingEl: null,
+
+        syncTvPadMapButtonUI() {
+            const btnMap = document.getElementById("btn-map-tv-pad");
+            const connected = Boolean(
+                this.hostState === "connected" ||
+                (window.MarinextTV && window.MarinextTV._phonePadActive)
+            );
+            if (btnMap) {
+                btnMap.classList.toggle("tv-pad-btn-connected", connected);
+                const lbl = connected
+                    ? (txt("btnMapTvPadConnected") || "🟢 TELEFON BAĞLANDI")
+                    : (txt("btnMapTvPad") || "📱 TELEFON KUMANDASI");
+                if (lbl && lbl !== "btnMapTvPadConnected" && lbl !== "btnMapTvPad") {
+                    btnMap.textContent = lbl;
+                }
+            }
+            const settingsLbl = document.getElementById("settings-tv-pad-label");
+            if (settingsLbl) {
+                const sTxt = connected
+                    ? (txt("settingsTvPadConnectedLabel") || "🟢 Telefon Oyun Kolu Bağlı (Yönet)")
+                    : (txt("settingsTvPadLabel") || "📱 Telefonu Oyun Kolu Yap (QR / PIN)");
+                if (sTxt && sTxt !== "settingsTvPadConnectedLabel" && sTxt !== "settingsTvPadLabel") {
+                    settingsLbl.textContent = sTxt;
+                }
+            }
+        },
+
+        setIntroStage(stageNum) {
+            const n = Math.max(1, Math.min(3, Number(stageNum) || 1));
+            this._introStage = n;
+            const stageEl = document.getElementById("tv-intro-stage");
+            if (stageEl) stageEl.setAttribute("data-stage", String(n));
+            const capEl = document.getElementById("tv-intro-stage-caption");
+            if (capEl) {
+                capEl.textContent = txt(`tvPadIntroStep${n}`);
+            }
+            document.querySelectorAll(".tv-intro-dot").forEach((dot) => {
+                dot.classList.toggle("active", Number(dot.getAttribute("data-intro-step")) === n);
+            });
+        },
+
+        renderIntroShowcaseTexts() {
+            const setText = (id, key) => {
+                const el = document.getElementById(id);
+                const val = txt(key);
+                if (el && val && val !== key) el.textContent = val;
+            };
+            setText("tv-intro-badge", "tvPadIntroBadge");
+            setText("tv-intro-title", "tvPadIntroTitle");
+            setText("tv-intro-sub", "tvPadIntroSub");
+            setText("btn-tv-intro-connect", "tvPadIntroConnectBtn");
+            setText("btn-tv-intro-skip", "tvPadIntroSkipBtn");
+            setText("btn-tv-intro-hide", "tvPadIntroHideBtn");
+            setText("btn-tv-pad-show-guide", "tvPadReplayGuideBtn");
+            this.setIntroStage(this._introStage || 1);
+        },
+
+        openIntroShowcase() {
+            const modal = document.getElementById("screen-tv-pad-intro");
+            if (!modal) return;
+            this._introShownThisRun = true;
+            this.renderIntroShowcaseTexts();
+            this.setIntroStage(1);
+            modal.classList.remove("hidden");
+            if (this._introStageTimer) clearInterval(this._introStageTimer);
+            this._introStageTimer = setInterval(() => {
+                const m = document.getElementById("screen-tv-pad-intro");
+                if (!m || m.classList.contains("hidden")) {
+                    if (this._introStageTimer) { clearInterval(this._introStageTimer); this._introStageTimer = null; }
+                    return;
+                }
+                this.setIntroStage((this._introStage % 3) + 1);
+            }, 3200);
+            if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                window.MarinextTV.scheduleFocusSync(70);
+            }
+        },
+
+        closeIntroShowcase(permanentlyHide = false) {
+            if (this._introStageTimer) {
+                clearInterval(this._introStageTimer);
+                this._introStageTimer = null;
+            }
+            if (permanentlyHide) {
+                try { localStorage.setItem("marinext_tv_pad_intro_hide", "1"); } catch (e) {}
+            }
+            const modal = document.getElementById("screen-tv-pad-intro");
+            if (modal) modal.classList.add("hidden");
+            if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                window.MarinextTV.scheduleFocusSync(60);
+            }
+        },
+
+        maybeShowStartupIntro() {
+            if (this._introShownThisRun) return false;
+            const tv = window.MarinextTV;
+            if (!tv || !tv.isTvMode) return false;
+            try {
+                if (localStorage.getItem("marinext_tv_pad_intro_hide") === "1") return false;
+            } catch (e) {}
+            if (this.hostState === "connected" || tv._phonePadActive) return false;
+            if (tv.inputMode === "gamepad" || (typeof tv.hasConnectedHtml5Gamepad === "function" && tv.hasConnectedHtml5Gamepad())) return false;
+            if (tv._lastNativeGamepadAt && (Date.now() - tv._lastNativeGamepadAt) < 60000) return false;
+            if (window.game && window.game.state === "playing") return false;
+
+            const blockingIds = ["screen-splash-intro", "screen-first-consent", "screen-update", "screen-whats-new", "screen-tutorial", "screen-tv-pad"];
+            for (let i = 0; i < blockingIds.length; i++) {
+                const el = document.getElementById(blockingIds[i]);
+                if (el && !el.classList.contains("hidden")) return false;
+            }
+            this.openIntroShowcase();
+            return true;
+        },
+
+        isEditableField(el) {
+            if (!el || !el.isConnected) return false;
+            if (el.disabled || el.readOnly) return false;
+            if (el.tagName === "TEXTAREA") return true;
+            if (el.tagName === "INPUT") {
+                const t = String(el.type || "text").toLowerCase();
+                return ["text", "search", "email", "url", "tel", "number"].includes(t);
+            }
+            return false;
+        },
+
+        getFieldLabel(el) {
+            if (!el) return "";
+            try {
+                if (el.id) {
+                    const lbl = document.querySelector(`label[for="${el.id}"]`);
+                    if (lbl && lbl.textContent) return lbl.textContent.replace(/\s+/g, " ").trim().slice(0, 64);
+                }
+            } catch (e) {}
+            return String(el.getAttribute("aria-label") || el.getAttribute("placeholder") || el.id || "Metin").slice(0, 64);
+        },
+
+        positionTypingPill(el) {
+            const pill = document.getElementById("tv-remote-typing-pill");
+            if (!pill) return;
+            if (!el || !el.isConnected || !this.isEditableField(el)) {
+                pill.classList.add("hidden");
+                return;
+            }
+            pill.textContent = txt("tvRemoteTypingBadge") || "📱 Telefondan yazılıyor...";
+            const r = el.getBoundingClientRect();
+            const top = Math.max(8, r.top - 30);
+            const left = Math.min(Math.max(10, r.left), Math.max(10, (window.innerWidth || 1280) - 240));
+            pill.style.top = top + "px";
+            pill.style.left = left + "px";
+            pill.classList.remove("hidden");
+        },
+
+        startRemoteTextEdit(el) {
+            if (!el || !this.isEditableField(el)) return false;
+            if (this._remoteEditingEl && this._remoteEditingEl !== el) {
+                this._remoteEditingEl.classList.remove("tv-remote-typing-active");
+            }
+            this._remoteEditingEl = el;
+            el.classList.add("tv-remote-typing-active");
+            if (typeof el.scrollIntoView === "function") {
+                try { el.scrollIntoView({ behavior: "auto", block: "center" }); } catch (e) {}
+            }
+            // Keep Android TV's giant Leanback soft keyboard suppressed while typing from phone
+            try {
+                if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.setTextInputActive === "function") {
+                    window.MarinextCloudBridge.setTextInputActive(false);
+                }
+            } catch (e) {}
+            this.positionTypingPill(el);
+            this.pushHostContextIfChanged(true);
+            return true;
+        },
+
+        stopRemoteTextEdit(moveNextFocus = false) {
+            const prevEl = this._remoteEditingEl;
+            if (prevEl && prevEl.classList) {
+                prevEl.classList.remove("tv-remote-typing-active");
+            }
+            this._remoteEditingEl = null;
+            const pill = document.getElementById("tv-remote-typing-pill");
+            if (pill) pill.classList.add("hidden");
+            this.pushHostContextIfChanged(true);
+            if (moveNextFocus && window.MarinextTV && prevEl) {
+                if (prevEl.id === "feedback-message-input") {
+                    const submitBtn = document.getElementById("btn-submit-feedback-playconsole");
+                    if (submitBtn && window.MarinextTV.isVisibleElement(submitBtn)) {
+                        window.MarinextTV.setFocus(submitBtn, true);
+                    }
+                }
+            }
+        },
 
         openHostModal() {
             const modal = document.getElementById("screen-tv-pad");
@@ -406,10 +601,12 @@
             this._hostLastRelaySeq = 0;
             this._hostLastCtxJson = "";
             this._hostLastRelayCtxKey = "";
+            this.stopRemoteTextEdit(false);
 
             if (window.MarinextTV && typeof window.MarinextTV.setPhonePadConnected === "function") {
                 window.MarinextTV.setPhonePadConnected(false, prevName, prevTransport, this.hostSourceKind);
             }
+            this.syncTvPadMapButtonUI();
             if (wasConnected && window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
                 window.MarinextAnalytics.logEvent("tv_pad_disconnected", {
                     gamepad_name: prevName || "Phone Gamepad",
@@ -566,16 +763,39 @@
         getHostContextObj() {
             const game = window.game;
             const p = game && game.player;
+            const tv = window.MarinextTV;
+            if (this._remoteEditingEl && (!this._remoteEditingEl.isConnected || !tv || !tv.isVisibleElement(this._remoteEditingEl))) {
+                this._remoteEditingEl.classList.remove("tv-remote-typing-active");
+                this._remoteEditingEl = null;
+                const pill = document.getElementById("tv-remote-typing-pill");
+                if (pill) pill.classList.add("hidden");
+            }
+            const focused = tv ? tv.focusedEl : null;
+            const editTarget = (this._remoteEditingEl && this.isEditableField(this._remoteEditingEl))
+                ? this._remoteEditingEl
+                : ((focused && this.isEditableField(focused)) ? focused : null);
+            const textInput = editTarget ? {
+                active: true,
+                editing: Boolean(this._remoteEditingEl && this._remoteEditingEl === editTarget),
+                fieldId: editTarget.id || "",
+                label: this.getFieldLabel(editTarget),
+                placeholder: String(editTarget.getAttribute("placeholder") || "").slice(0, 100),
+                value: String(editTarget.value || "").slice(0, 600),
+                maxLength: Number(editTarget.maxLength) > 0 ? Number(editTarget.maxLength) : 600,
+                multiline: editTarget.tagName === "TEXTAREA"
+            } : null;
+
             return {
                 t: "ctx",
-                mode: (window.MarinextTV && window.MarinextTV.isGameplayActive()) ? "playing" : "menu",
+                mode: (tv && tv.isGameplayActive()) ? "playing" : "menu",
                 fire: Boolean(p && p.hasFire),
                 dash: Boolean(game && typeof game.isAbilityUnlocked === "function" && game.isAbilityUnlocked("dash")),
                 slam: Boolean(game && typeof game.isAbilityUnlocked === "function" && game.isAbilityUnlocked("slam")),
                 slow: Boolean(game && typeof game.isAbilityUnlocked === "function" && game.isAbilityUnlocked("timeSlow")),
                 dashCd: Boolean(p && p.dashCooldown > 0),
                 slamCd: Boolean(!p || p.onGround || p.inReverseGravity),
-                slowCd: Boolean(game && ((game.timeSlowCooldown || 0) > 0 || (game.timeSlowTimer || 0) > 0))
+                slowCd: Boolean(game && ((game.timeSlowCooldown || 0) > 0 || (game.timeSlowTimer || 0) > 0)),
+                textInput
             };
         },
 
@@ -590,7 +810,10 @@
                     }
                 }
             }
-            const relayKey = `${obj.mode}|${obj.fire ? 1 : 0}|${obj.dash ? 1 : 0}|${obj.slam ? 1 : 0}|${obj.slow ? 1 : 0}`;
+            const tiKey = obj.textInput
+                ? `1:${obj.textInput.editing ? 1 : 0}:${obj.textInput.fieldId}:${obj.textInput.value.length}`
+                : "0";
+            const relayKey = `${obj.mode}|${obj.fire ? 1 : 0}|${obj.dash ? 1 : 0}|${obj.slam ? 1 : 0}|${obj.slow ? 1 : 0}|${tiKey}`;
             if (this.hostCode && (force || relayKey !== this._hostLastRelayCtxKey) &&
                 (this.hostTransport === "firebase_relay" || this.hostState === "connected" || force)) {
                 this._hostLastRelayCtxKey = relayKey;
@@ -677,6 +900,8 @@
             if (window.MarinextTV && typeof window.MarinextTV.setPhonePadConnected === "function") {
                 window.MarinextTV.setPhonePadConnected(true, this.hostPadName, transport, this.hostSourceKind);
             }
+            this.closeIntroShowcase(false);
+            this.syncTvPadMapButtonUI();
             if (window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
                 window.MarinextAnalytics.logEvent("tv_pad_connected", {
                     gamepad_name: this.hostPadName,
@@ -732,6 +957,48 @@
             }
             const tv = window.MarinextTV;
             const game = window.game;
+
+            // Live Phone Remote Keyboard -> TV Text Input Sync
+            if (msg.t === "txt_open" || msg.t === "txt" || msg.t === "txt_done" || msg.t === "txt_cancel") {
+                const candidate = (msg.fieldId ? document.getElementById(msg.fieldId) : null) ||
+                    this._remoteEditingEl ||
+                    (tv ? tv.focusedEl : null);
+                if (msg.t === "txt_open") {
+                    if (candidate && this.isEditableField(candidate) && (!tv || tv.isVisibleElement(candidate))) {
+                        this.startRemoteTextEdit(candidate);
+                    }
+                    return;
+                }
+                if (msg.t === "txt_cancel") {
+                    this.stopRemoteTextEdit(false);
+                    return;
+                }
+                if (candidate && this.isEditableField(candidate)) {
+                    const maxLen = Number(candidate.maxLength) > 0 ? Number(candidate.maxLength) : 600;
+                    const cleanVal = String(msg.val !== undefined ? msg.val : "").slice(0, maxLen);
+                    if (candidate.value !== cleanVal) {
+                        candidate.value = cleanVal;
+                        try {
+                            candidate.dispatchEvent(new Event("input", { bubbles: true }));
+                            candidate.dispatchEvent(new Event("change", { bubbles: true }));
+                        } catch (e) {}
+                    }
+                    if (candidate.tagName === "TEXTAREA") {
+                        candidate.scrollTop = candidate.scrollHeight;
+                    }
+                    if (msg.t === "txt_done") {
+                        this.stopRemoteTextEdit(true);
+                    } else if (this._remoteEditingEl !== candidate) {
+                        this.startRemoteTextEdit(candidate);
+                    } else {
+                        this.positionTypingPill(candidate);
+                    }
+                } else if (msg.t === "txt_done") {
+                    this.stopRemoteTextEdit(false);
+                }
+                return;
+            }
+
             if (!tv) return;
 
             if (typeof msg.l !== "undefined" || typeof msg.r !== "undefined" || typeof msg.j !== "undefined") {
@@ -831,10 +1098,99 @@
         _clientLastRelayCtxRaw: "",
         _clientMenuPref: "auto", // "auto" | "open" | "closed"
         _clientLastMode: "",
+        _clientTextInputCtx: null,
+        _clientKbOpen: false,
+        _clientKbLastSentAt: 0,
+        _clientKbThrottleTimer: null,
+        _clientKbLastVal: "",
         _clientHeld: { l: 0, r: 0, j: 0 },
         _clientSeq: 0,
         _clientEventId: 0,
         _clientTouchMap: new Map(),
+
+        sendMobileRemoteText(msgType, valStr) {
+            if (this.clientState !== "connected") return;
+            const fieldId = (this._clientTextInputCtx && this._clientTextInputCtx.fieldId) || "";
+            const obj = { t: msgType, fieldId, seq: ++this._clientSeq };
+            if (typeof valStr === "string") obj.val = valStr;
+            const raw = JSON.stringify(obj);
+            if (this.clientTransport === "webrtc_lan") {
+                const targetCh = this._clientCmdCh || this._clientPadCh;
+                if (targetCh && targetCh.readyState === "open") {
+                    try { targetCh.send(raw); } catch (e) {}
+                }
+            } else if (this.clientCode) {
+                fetch(`${RTDB_PAD_BASE}/${this.clientCode}.json`, {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ relay: raw, updatedAt: Date.now() })
+                }).catch(() => {});
+            }
+        },
+
+        updateMobileKbCounter() {
+            const inp = document.getElementById("mpad-remote-kb-input");
+            const cnt = document.getElementById("mpad-kb-char-count");
+            if (!inp || !cnt) return;
+            const maxL = (this._clientTextInputCtx && Number(this._clientTextInputCtx.maxLength) > 0)
+                ? Number(this._clientTextInputCtx.maxLength)
+                : 600;
+            cnt.textContent = `${inp.value.length}/${maxL}`;
+        },
+
+        openMobileRemoteKb(ctxOverride) {
+            const ctx = ctxOverride || this._clientTextInputCtx;
+            const overlay = document.getElementById("mpad-remote-kb-overlay");
+            const inp = document.getElementById("mpad-remote-kb-input");
+            const lbl = document.getElementById("mpad-kb-field-label");
+            if (!overlay || !inp || !ctx || !ctx.active) return;
+
+            const maxL = Number(ctx.maxLength) > 0 ? Number(ctx.maxLength) : 600;
+            inp.maxLength = maxL;
+            inp.rows = ctx.multiline ? 3 : 1;
+            if (!this._clientKbOpen) {
+                inp.value = String(ctx.value || "").slice(0, maxL);
+                this._clientKbLastVal = inp.value;
+            }
+            if (lbl) lbl.textContent = `⌨️ ${ctx.label || "TV Text"}`;
+            const btnOpen = document.getElementById("btn-mpad-open-kb");
+            if (btnOpen) btnOpen.textContent = txt("mpadKbOpenBtn") || "⌨️ Klavyeyi Aç";
+            const btnClear = document.getElementById("btn-mpad-kb-clear");
+            if (btnClear) btnClear.textContent = txt("mpadKbClearBtn") || "🗑️ Temizle";
+            const btnCancel = document.getElementById("btn-mpad-kb-cancel");
+            if (btnCancel) btnCancel.textContent = txt("mpadKbCancelBtn") || "✕ İptal";
+            const btnDone = document.getElementById("btn-mpad-kb-done");
+            if (btnDone) btnDone.textContent = txt("mpadKbDoneBtn") || "✓ TAMAM";
+            inp.placeholder = txt("mpadKbPlaceholder") || "";
+
+            this._clientKbOpen = true;
+            overlay.classList.remove("hidden");
+            this.updateMobileKbCounter();
+            this.sendMobileRemoteText("txt_open");
+            try {
+                inp.focus();
+                if (typeof inp.setSelectionRange === "function") {
+                    const len = inp.value.length;
+                    inp.setSelectionRange(len, len);
+                }
+            } catch (e) {}
+        },
+
+        closeMobileRemoteKb(sendCancel) {
+            const overlay = document.getElementById("mpad-remote-kb-overlay");
+            const inp = document.getElementById("mpad-remote-kb-input");
+            if (this._clientKbThrottleTimer) {
+                clearTimeout(this._clientKbThrottleTimer);
+                this._clientKbThrottleTimer = null;
+            }
+            const wasOpen = this._clientKbOpen;
+            this._clientKbOpen = false;
+            if (overlay) overlay.classList.add("hidden");
+            if (inp) { try { inp.blur(); } catch (e) {} }
+            if (wasOpen && sendCancel) {
+                this.sendMobileRemoteText("txt_cancel");
+            }
+        },
 
         applyMobileClientContext(ctx) {
             if (!ctx || typeof ctx !== "object") return;
@@ -872,6 +1228,20 @@
             if (brand) brand.classList.toggle("brand-hidden", shouldOpen);
             const tgl = document.getElementById("btn-mpad-menu-toggle");
             if (tgl) tgl.classList.toggle("active", shouldOpen);
+
+            const prevTi = this._clientTextInputCtx;
+            const ti = (ctx.textInput && ctx.textInput.active) ? ctx.textInput : null;
+            this._clientTextInputCtx = ti;
+            const kbBtn = document.getElementById("btn-mpad-open-kb");
+            if (kbBtn) {
+                kbBtn.textContent = txt("mpadKbOpenBtn") || "⌨️ Klavyeyi Aç";
+                kbBtn.classList.toggle("hidden", !ti);
+            }
+            if (!ti) {
+                if (this._clientKbOpen) this.closeMobileRemoteKb(false);
+            } else if (ti.editing && (!this._clientKbOpen || !prevTi || prevTi.fieldId !== ti.fieldId)) {
+                this.openMobileRemoteKb(ti);
+            }
         },
 
         toggleMobileMenuPad() {
@@ -907,6 +1277,8 @@
             this._clientLastRelayCtxRaw = "";
             this._clientMenuPref = "auto";
             this._clientLastMode = "";
+            this._clientTextInputCtx = null;
+            this.closeMobileRemoteKb(false);
             if (this._clientCmdCh && this._clientCmdCh.readyState === "open") {
                 try { this._clientCmdCh.send(JSON.stringify({ t: "bye" })); } catch (e) {}
             }
@@ -1201,8 +1573,95 @@
             bindHold("mpad-nav-down", null, "nav_down");
             bindHold("mpad-nav-left", null, "nav_left");
             bindHold("mpad-nav-right", null, "nav_right");
-            bindHold("mpad-nav-ok", null, "ok");
             bindHold("mpad-nav-back", null, "back");
+
+            const okBtn = document.getElementById("mpad-nav-ok");
+            if (okBtn) {
+                const triggerOk = () => {
+                    if (this._clientTextInputCtx && this._clientTextInputCtx.active) {
+                        this.openMobileRemoteKb(this._clientTextInputCtx);
+                    } else {
+                        this.sendMobilePadState("ok");
+                    }
+                };
+                okBtn.addEventListener("touchstart", (e) => {
+                    if (isBtnBlocked(okBtn)) return;
+                    if (e.cancelable) e.preventDefault();
+                    if (navigator.vibrate) try { navigator.vibrate(10); } catch (er) {}
+                    okBtn.classList.add("pressed");
+                    triggerOk();
+                }, { passive: false });
+                okBtn.addEventListener("touchend", () => okBtn.classList.remove("pressed"), { passive: true });
+                okBtn.addEventListener("mousedown", (e) => {
+                    if (e.button !== 0 || isBtnBlocked(okBtn)) return;
+                    okBtn.classList.add("pressed");
+                    triggerOk();
+                });
+                okBtn.addEventListener("mouseup", () => okBtn.classList.remove("pressed"));
+            }
+
+            const kbOpenBtn = document.getElementById("btn-mpad-open-kb");
+            if (kbOpenBtn) {
+                kbOpenBtn.addEventListener("click", () => {
+                    if (this._clientTextInputCtx && this._clientTextInputCtx.active) {
+                        this.openMobileRemoteKb(this._clientTextInputCtx);
+                    }
+                });
+            }
+            const kbInp = document.getElementById("mpad-remote-kb-input");
+            if (kbInp) {
+                const flushTxt = () => {
+                    this._clientKbThrottleTimer = null;
+                    this._clientKbLastSentAt = Date.now();
+                    this._clientKbLastVal = kbInp.value;
+                    this.sendMobileRemoteText("txt", kbInp.value);
+                };
+                kbInp.addEventListener("input", () => {
+                    this.updateMobileKbCounter();
+                    const gap = this.clientTransport === "webrtc_lan" ? 60 : 220;
+                    const elapsed = Date.now() - this._clientKbLastSentAt;
+                    if (elapsed >= gap) {
+                        if (this._clientKbThrottleTimer) {
+                            clearTimeout(this._clientKbThrottleTimer);
+                            this._clientKbThrottleTimer = null;
+                        }
+                        flushTxt();
+                    } else if (!this._clientKbThrottleTimer) {
+                        this._clientKbThrottleTimer = setTimeout(flushTxt, gap - elapsed);
+                    }
+                });
+                kbInp.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" && this._clientTextInputCtx && !this._clientTextInputCtx.multiline) {
+                        e.preventDefault();
+                        const doneBtn = document.getElementById("btn-mpad-kb-done");
+                        if (doneBtn) doneBtn.click();
+                    }
+                });
+            }
+            const kbClear = document.getElementById("btn-mpad-kb-clear");
+            if (kbClear && kbInp) {
+                kbClear.addEventListener("click", () => {
+                    kbInp.value = "";
+                    this.updateMobileKbCounter();
+                    this.sendMobileRemoteText("txt", "");
+                    try { kbInp.focus(); } catch (e) {}
+                });
+            }
+            const kbCancel = document.getElementById("btn-mpad-kb-cancel");
+            if (kbCancel) {
+                kbCancel.addEventListener("click", () => this.closeMobileRemoteKb(true));
+            }
+            const kbDone = document.getElementById("btn-mpad-kb-done");
+            if (kbDone && kbInp) {
+                kbDone.addEventListener("click", () => {
+                    if (this._clientKbThrottleTimer) {
+                        clearTimeout(this._clientKbThrottleTimer);
+                        this._clientKbThrottleTimer = null;
+                    }
+                    this.sendMobileRemoteText("txt_done", kbInp.value);
+                    this.closeMobileRemoteKb(false);
+                });
+            }
 
             window.addEventListener("touchmove", (e) => {
                 if (this._clientTouchMap.size === 0) return;
