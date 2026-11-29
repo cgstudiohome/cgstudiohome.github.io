@@ -868,6 +868,8 @@
             const shouldOpen = this._clientMenuPref === "open" || (this._clientMenuPref === "auto" && nextMode !== "playing");
             const strip = document.getElementById("mpad-menu-strip");
             if (strip) strip.classList.toggle("hidden", !shouldOpen);
+            const brand = document.getElementById("mpad-center-brand");
+            if (brand) brand.classList.toggle("brand-hidden", shouldOpen);
             const tgl = document.getElementById("btn-mpad-menu-toggle");
             if (tgl) tgl.classList.toggle("active", shouldOpen);
         },
@@ -877,6 +879,8 @@
             if (!strip) return;
             const nowHidden = strip.classList.toggle("hidden");
             this._clientMenuPref = nowHidden ? "closed" : "open";
+            const brand = document.getElementById("mpad-center-brand");
+            if (brand) brand.classList.toggle("brand-hidden", !nowHidden);
             const tgl = document.getElementById("btn-mpad-menu-toggle");
             if (tgl) tgl.classList.toggle("active", !nowHidden);
         },
