@@ -420,6 +420,7 @@
             setText("btn-tv-intro-skip", "tvPadIntroSkipBtn");
             setText("btn-tv-intro-hide", "tvPadIntroHideBtn");
             setText("btn-tv-pad-show-guide", "tvPadReplayGuideBtn");
+            setText("tv-intro-wifi-pill", "tvIntroWifiPill");
             this.setIntroStage(this._introStage || 1);
         },
 
@@ -1290,6 +1291,11 @@
             if (btnDisconnect) {
                 btnDisconnect.classList.toggle("hidden", this.hostState !== "connected");
             }
+            const wifiEl = document.getElementById("tv-pad-wifi-text");
+            if (wifiEl) {
+                const wTxt = txt("tvPadWifiWarning");
+                if (wTxt && wTxt !== "tvPadWifiWarning") wifiEl.textContent = wTxt;
+            }
         },
 
         // --------------------------------------------------------------------
@@ -1306,6 +1312,8 @@
         _clientPingTimer: null,
         _clientRelayCtxTimer: null,
         _clientLastRelayCtxRaw: "",
+        _clientLastCode: "",
+        _clientRelayWarnDismissed: false,
         _clientMenuPref: "auto", // "auto" | "open" | "closed"
         _clientLastMode: "",
         _clientTextInputCtx: null,
@@ -1512,11 +1520,12 @@
             const sizeBtn = document.getElementById("btn-mpad-size-toggle");
             if (sizeBtn) sizeBtn.textContent = this.clientTxt("mpadSizeBtn") || "🎛️ Boyut";
             const sizeTitle = document.getElementById("mpad-size-title");
-            if (sizeTitle) sizeTitle.textContent = this.clientTxt("mpadSizeTitle") || "◀ ▶ Yön Tuşları & Dokunma Alanı";
+            if (sizeTitle) sizeTitle.textContent = this.clientTxt("mpadSizeTitle") || "🎮 Oyun Tuşları & Dokunma Alanı";
             const sizeReset = document.getElementById("btn-mpad-size-reset");
             if (sizeReset) sizeReset.textContent = this.clientTxt("mpadSizeReset") || "↺ Sıfırla";
             const sizeDone = document.getElementById("btn-mpad-size-done");
             if (sizeDone) sizeDone.textContent = this.clientTxt("mpadSizeDone") || "✓ Tamam";
+            this.updateMobileRelayWarningUI();
 
             const showRestart = Boolean(ma && ma.restart);
             const showMap = Boolean(ma && ma.map);
@@ -1565,12 +1574,51 @@
             if (tgl) tgl.classList.toggle("active", !nowHidden);
         },
 
+        updateMobileReconnectUI() {
+            const btn = document.getElementById("btn-mpad-reconnect");
+            if (!btn) return;
+            const valid = Boolean(this._clientLastCode && /^[0-9]{4}$/.test(this._clientLastCode) && this.clientState !== "connected");
+            btn.classList.toggle("hidden", !valid);
+            if (valid) {
+                btn.textContent = this.clientTxt("mpadReconnectBtn", { code: this._clientLastCode }) || `🔄 Yeniden Bağlan (${this._clientLastCode})`;
+            }
+        },
+
+        updateMobileRelayWarningUI() {
+            const box = document.getElementById("mpad-relay-warning");
+            const txtEl = document.getElementById("mpad-relay-warn-text");
+            if (txtEl) {
+                const wTxt = this.clientTxt("mpadRelayWarn");
+                if (wTxt && wTxt !== "mpadRelayWarn") txtEl.textContent = wTxt;
+            }
+            if (box) {
+                const show = Boolean(this.clientState === "connected" && this.clientTransport === "firebase_relay" && !this._clientRelayWarnDismissed);
+                box.classList.toggle("hidden", !show);
+            }
+        },
+
+        releaseAllMobileHeldTouches() {
+            const hadAny = this._clientTouchMap.size > 0 || this._clientHeld.l || this._clientHeld.r || this._clientHeld.j;
+            this._clientTouchMap.clear();
+            document.querySelectorAll("#mobile-pad-deck .touch-btn.pressed, #mobile-pad-deck .mpad-nav-btn.pressed").forEach((el) => {
+                el.classList.remove("pressed");
+            });
+            this._clientHeld = { l: 0, r: 0, j: 0 };
+            if (hadAny && this.clientState === "connected") {
+                this.sendMobilePadState(null);
+            }
+        },
+
         openMobileControllerModal() {
             const modal = document.getElementById("screen-mobile-pad");
             if (!modal) return;
             this.initMobilePadControls();
             this.applyMobileDpadScale(this.loadMobileDpadScale(), false);
             this.setMobileSizePanelOpen(false);
+            const wifiTxt = document.getElementById("mpad-wifi-text");
+            if (wifiTxt) wifiTxt.textContent = txt("mpadWifiWarn");
+            this.updateMobileReconnectUI();
+            this.updateMobileRelayWarningUI();
             this.applyMobileClientContext({ mode: "menu", fire: false, dash: false, slam: false, slow: false, modalActions: null });
             modal.classList.remove("hidden");
             this.renderMobileClientUI();
@@ -1646,6 +1694,12 @@
             this._clientTouchMap.clear();
             this.applyMobileClientContext({ mode: "menu", fire: false, dash: false, slam: false, slow: false, modalActions: null });
             this.renderMobileClientUI();
+            const pinInp = document.getElementById("mpad-pin-input");
+            if (pinInp && this._clientLastCode && !pinInp.value) {
+                pinInp.value = this._clientLastCode;
+            }
+            this.updateMobileReconnectUI();
+            this.updateMobileRelayWarningUI();
             if (customStatusMsg) {
                 this.setMobileStatus(customStatusMsg);
             }
@@ -1657,6 +1711,12 @@
                 this.setMobileStatus(txt("mobilePadStatusError"));
                 return;
             }
+            if (typeof navigator !== "undefined" && navigator.onLine === false) {
+                this.setMobileStatus(txt("mpadOfflineErr") || txt("mpadWifiWarn"));
+                return;
+            }
+            this._clientLastCode = code;
+            this._clientRelayWarnDismissed = false;
             this.disconnectMobileClient(false);
             const connTok = ++this._clientConnectToken;
             this.clientCode = code;
@@ -1849,7 +1909,8 @@
                 if (connTok !== this._clientConnectToken) return;
                 this.clientState = "idle";
                 this.renderMobileClientUI();
-                this.setMobileStatus(txt("mobilePadStatusError"));
+                const isOfflineNow = (typeof navigator !== "undefined" && navigator.onLine === false);
+                this.setMobileStatus(isOfflineNow ? (txt("mpadOfflineErr") || txt("mpadWifiWarn")) : (txt("mpadNotFoundWifi") || txt("mobilePadStatusError")));
             }
         },
 
@@ -1898,6 +1959,8 @@
             const active = this.clientState === "connected";
             if (setupBox) setupBox.classList.toggle("hidden", active);
             if (deckBox) deckBox.classList.toggle("hidden", !active);
+            this.updateMobileReconnectUI();
+            this.updateMobileRelayWarningUI();
             if (active) {
                 const trLbl = this.clientTransport === "webrtc_lan" ? "LAN P2P" : "Cloud Relay";
                 this.setMobileStatus(txt("mobilePadStatusConnected", { transport: trLbl, ms: this.clientLatencyMs || 12 }));
@@ -2096,6 +2159,44 @@
             if (sizeDoneBtn) {
                 sizeDoneBtn.addEventListener("click", () => this.setMobileSizePanelOpen(false));
             }
+            const reconnectBtn = document.getElementById("btn-mpad-reconnect");
+            if (reconnectBtn) {
+                reconnectBtn.addEventListener("click", () => {
+                    if (this._clientLastCode) {
+                        const pinInp = document.getElementById("mpad-pin-input");
+                        if (pinInp) pinInp.value = this._clientLastCode;
+                        this.connectMobileClient(this._clientLastCode);
+                    }
+                });
+            }
+            const dismissRelayBtn = document.getElementById("btn-mpad-dismiss-relay");
+            if (dismissRelayBtn) {
+                dismissRelayBtn.addEventListener("click", () => {
+                    this._clientRelayWarnDismissed = true;
+                    this.updateMobileRelayWarningUI();
+                });
+            }
+            const deckEl = document.getElementById("mobile-pad-deck");
+            if (deckEl) {
+                const isSliderOrInp = (t) => Boolean(t && t.closest && t.closest(".mpad-size-slider, input, textarea"));
+                deckEl.addEventListener("touchstart", (e) => {
+                    if (isSliderOrInp(e.target)) return;
+                    if (e.touches && e.touches.length >= 2 && e.cancelable) e.preventDefault();
+                }, { passive: false });
+                deckEl.addEventListener("touchmove", (e) => {
+                    if (isSliderOrInp(e.target)) return;
+                    if (e.cancelable) e.preventDefault();
+                }, { passive: false });
+                deckEl.addEventListener("dblclick", (e) => {
+                    if (!isSliderOrInp(e.target) && e.cancelable) e.preventDefault();
+                }, { passive: false });
+            }
+            window.addEventListener("blur", () => this.releaseAllMobileHeldTouches());
+            document.addEventListener("visibilitychange", () => {
+                if (document.visibilityState === "hidden") {
+                    this.releaseAllMobileHeldTouches();
+                }
+            });
 
             window.addEventListener("touchmove", (e) => {
                 if (this._clientTouchMap.size === 0) return;
