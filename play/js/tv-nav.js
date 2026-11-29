@@ -290,26 +290,54 @@
             }
             this.focusedEl = el;
             el.classList.add("tv-focused");
+
+            const cardEl = (el.closest && el.closest(".shop-card, .cust-card, .char-card, .vip-plan-card")) || null;
+            if (cardEl && typeof cardEl._applyPreview === "function") {
+                try { cardEl._applyPreview(); } catch (e) {}
+            } else if (hostOverlay && window.game && typeof window.game.resetStudioPreview === "function") {
+                if (hostOverlay.id === "screen-customize" || hostOverlay.id === "screen-character" || hostOverlay.id === "screen-shop") {
+                    try { window.game.resetStudioPreview(hostOverlay.id); } catch (e) {}
+                }
+            }
+
             if (shouldScroll !== false) {
-                const container = el.closest ? el.closest(".overlay-screen") : null;
+                const container = hostOverlay;
                 const region = this.getScrollRegion ? this.getScrollRegion(el, container) : null;
+                const targetBoxEl = cardEl || el;
                 if (region && region.scrollHeight > region.clientHeight + 8) {
                     try {
-                        const rr = region.getBoundingClientRect();
-                        const er = el.getBoundingClientRect();
-                        const pad = 16;
-                        if (er.top < rr.top + pad) {
-                            region.scrollTop = Math.max(0, region.scrollTop + (er.top - rr.top) - pad);
-                        } else if (er.bottom > rr.bottom - pad) {
-                            region.scrollTop += (er.bottom - rr.bottom) + pad;
+                        const cardsInRegion = cardEl ? region.querySelectorAll(".shop-card, .cust-card, .char-card, .vip-plan-card") : null;
+                        let minCardTop = Infinity;
+                        if (cardsInRegion && cardsInRegion.length > 0) {
+                            for (let ci = 0; ci < cardsInRegion.length; ci++) {
+                                if (cardsInRegion[ci].offsetTop < minCardTop) minCardTop = cardsInRegion[ci].offsetTop;
+                            }
+                        }
+                        if (cardEl && minCardTop < Infinity && cardEl.offsetTop <= minCardTop + 26) {
+                            // Top row focused: reveal full card top (title, badge, description) with zero cut-off
+                            region.scrollTop = 0;
+                        } else if (cardEl && (cardEl.offsetTop + cardEl.offsetHeight) >= (region.scrollHeight - 40)) {
+                            // Bottom row focused: snap cleanly to bottom so scroll hint clears immediately
+                            region.scrollTop = region.scrollHeight;
+                        } else {
+                            const rr = region.getBoundingClientRect();
+                            const cr = targetBoxEl.getBoundingClientRect();
+                            const pad = 14;
+                            if (cr.top < rr.top + pad) {
+                                region.scrollTop = Math.max(0, region.scrollTop + (cr.top - rr.top) - pad);
+                            } else if (cr.bottom > rr.bottom - pad) {
+                                region.scrollTop += (cr.bottom - rr.bottom) + pad;
+                            }
+                        }
+                        if (window.game && typeof window.game.syncAllStudioScrollHints === "function") {
+                            window.game.syncAllStudioScrollHints();
                         }
                     } catch (e) {}
-                }
-                if (typeof el.scrollIntoView === "function") {
+                } else if (typeof targetBoxEl.scrollIntoView === "function") {
                     try {
-                        el.scrollIntoView({ behavior: this.isTvMode ? "auto" : "smooth", block: "nearest", inline: "nearest" });
+                        targetBoxEl.scrollIntoView({ behavior: this.isTvMode ? "auto" : "smooth", block: "nearest", inline: "nearest" });
                     } catch (e) {
-                        try { el.scrollIntoView(false); } catch (e2) {}
+                        try { targetBoxEl.scrollIntoView(false); } catch (e2) {}
                     }
                 }
             }
