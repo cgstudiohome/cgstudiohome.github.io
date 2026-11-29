@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 65;
-const MARINEXT_APP_VERSION_NAME = "1.6.6";
+const MARINEXT_APP_VERSION_CODE = 66;
+const MARINEXT_APP_VERSION_NAME = "1.6.7";
 
 const HERO_CHARACTERS_CATALOG = [
     {
@@ -7945,8 +7945,12 @@ class Game {
 
         this.movingPlatforms = data.movingPlatforms.map((mp) => ({
             ...mp,
-            t: 0,
-            currentVx: 0
+            t: -Math.PI / 2,
+            prevX: mp.x,
+            prevY: mp.y,
+            currentVx: 0,
+            currentVy: 0,
+            isMovingPlatform: true
         }));
 
         this.crumblePlatforms = (data.crumblePlatforms || []).map((cp) => ({
@@ -11261,10 +11265,14 @@ class Game {
         for (const mp of this.movingPlatforms) {
             mp.t += 0.015 * mp.speed * worldTs;
             const prevX = mp.x;
+            const prevY = mp.y;
+            mp.prevX = prevX;
+            mp.prevY = prevY;
             const factor = (Math.sin(mp.t) + 1) / 2;
             mp.x = mp.startX + (mp.endX - mp.startX) * factor;
             mp.y = mp.startY + (mp.endY - mp.startY) * factor;
             mp.currentVx = mp.x - prevX;
+            mp.currentVy = mp.y - prevY;
         }
 
         const activeCrumbles = [];
@@ -13378,11 +13386,13 @@ class Game {
         if (fastTiles) {
             ctx.lineWidth = 2.5;
             for (const mp of this.movingPlatforms) {
-                if (mp.x + mp.w < viewMinX || mp.x > viewMaxX) continue;
+                const mpx = (mp.prevX !== undefined ? mp.prevX : mp.x) + (mp.x - (mp.prevX !== undefined ? mp.prevX : mp.x)) * alpha;
+                const mpy = (mp.prevY !== undefined ? mp.prevY : mp.y) + (mp.y - (mp.prevY !== undefined ? mp.prevY : mp.y)) * alpha;
+                if (mpx + mp.w < viewMinX || mpx > viewMaxX) continue;
                 ctx.fillStyle = "#171c3a";
                 ctx.strokeStyle = "#06d6a0";
-                ctx.fillRect(mp.x, mp.y, mp.w, mp.h);
-                ctx.strokeRect(mp.x, mp.y, mp.w, mp.h);
+                ctx.fillRect(mpx, mpy, mp.w, mp.h);
+                ctx.strokeRect(mpx, mpy, mp.w, mp.h);
             }
             for (const cp of this.crumblePlatforms) {
                 if (cp.state === "gone" || cp.x + cp.w < viewMinX || cp.x > viewMaxX) continue;
@@ -13394,13 +13404,15 @@ class Game {
             }
         } else {
             for (const mp of this.movingPlatforms) {
-                if (mp.x + mp.w < viewMinX || mp.x > viewMaxX) continue;
+                const mpx = (mp.prevX !== undefined ? mp.prevX : mp.x) + (mp.x - (mp.prevX !== undefined ? mp.prevX : mp.x)) * alpha;
+                const mpy = (mp.prevY !== undefined ? mp.prevY : mp.y) + (mp.y - (mp.prevY !== undefined ? mp.prevY : mp.y)) * alpha;
+                if (mpx + mp.w < viewMinX || mpx > viewMaxX) continue;
                 ctx.save();
                 ctx.fillStyle = "#171c3a";
                 ctx.strokeStyle = "#06d6a0";
                 ctx.lineWidth = 2.5;
                 ctx.beginPath();
-                ctx.roundRect(mp.x, mp.y, mp.w, mp.h, 8);
+                ctx.roundRect(mpx, mpy, mp.w, mp.h, 8);
                 ctx.fill();
                 ctx.stroke();
                 ctx.restore();
