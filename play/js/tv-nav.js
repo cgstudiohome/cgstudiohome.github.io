@@ -257,7 +257,8 @@
                 "screen-insufficient-balance": ["#btn-insuff-vip:not(.hidden)", "#btn-insuff-watch-ad:not(.hidden)", "#btn-insuff-cancel"],
                 "screen-rate-app": ["#btn-action-rate-now", "#btn-action-rate-feedback", "#btn-action-rate-later", "#btn-close-rate-x"],
                 "screen-update": ["#btn-do-update", "#btn-later-update", "#btn-close-update-x"],
-                "screen-tv-pad": ["#btn-tv-pad-disconnect:not(.hidden)", "#btn-tv-pad-newcode", "#btn-close-tv-pad-x"]
+                "screen-tv-pad": ["#btn-tv-pad-disconnect:not(.hidden)", "#btn-tv-pad-newcode", "#btn-close-tv-pad-x"],
+                "screen-tv-pad-intro": ["#btn-tv-intro-connect", "#btn-tv-intro-skip", "#btn-tv-intro-hide"]
             };
 
             const prefs = preferredSelectors[cid] || [];
@@ -289,6 +290,13 @@
                     el.scrollIntoView({ behavior: this.isTvMode ? "auto" : "smooth", block: "nearest", inline: "nearest" });
                 } catch (e) {
                     try { el.scrollIntoView(false); } catch (e2) {}
+                }
+            }
+            if (window.MarinextTvPad) {
+                if (window.MarinextTvPad._remoteEditingEl && window.MarinextTvPad._remoteEditingEl !== el) {
+                    window.MarinextTvPad.stopRemoteTextEdit(false);
+                } else if (typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
+                    window.MarinextTvPad.pushHostContextIfChanged(false);
                 }
             }
         },
@@ -479,6 +487,10 @@
             if (!el || !this.isVisibleElement(el)) return;
 
             if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+                if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.startRemoteTextEdit === "function") {
+                    window.MarinextTvPad.startRemoteTextEdit(el);
+                    return;
+                }
                 try {
                     if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.setTextInputActive === "function") {
                         window.MarinextCloudBridge.setTextInputActive(true);
@@ -497,6 +509,11 @@
         },
 
         triggerBack() {
+            if (window.MarinextTvPad && window.MarinextTvPad._remoteEditingEl) {
+                window.MarinextTvPad.stopRemoteTextEdit(false);
+                this.scheduleFocusSync(40);
+                return true;
+            }
             const active = document.activeElement;
             if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA")) {
                 try {
@@ -763,6 +780,9 @@
                 this.activeGamepadName = cleanName;
                 this._padTransport = "bluetooth_usb";
                 this.setInputMode("gamepad");
+                if (window.MarinextTvPad && typeof window.MarinextTvPad.closeIntroShowcase === "function") {
+                    window.MarinextTvPad.closeIntroShowcase(false);
+                }
                 this.ensurePollActive();
                 this.scheduleFocusSync(50);
                 if (this._lastGamepadConnLogged !== cleanName) {
@@ -821,6 +841,9 @@
                     this._padTransport = "";
                     this.setInputMode(this.isTvMode ? "tv_remote" : "touch");
                 }
+            }
+            if (window.MarinextTvPad && typeof window.MarinextTvPad.syncTvPadMapButtonUI === "function") {
+                window.MarinextTvPad.syncTvPadMapButtonUI();
             }
         },
 
