@@ -1190,9 +1190,107 @@
                         <div id="tv-pad-status-pill" class="tv-pad-status status-waiting">📱 Bağlantı bekleniyor...</div>
                         <div class="tv-pad-actions">
                             <button id="btn-tv-pad-newcode" class="secondary-btn" type="button">🔄 Yeni Kod Üret</button>
+                            <button id="btn-tv-pad-show-guide" class="secondary-btn" type="button">🎬 Kurulum Rehberi</button>
                             <button id="btn-tv-pad-disconnect" class="secondary-btn hidden" type="button" style="border-color:#f43f5e;color:#fda4af;">🔌 Bağlantıyı Kes</button>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Animated Android TV Phone-Gamepad Onboarding Showcase (When No Console Controller Is Connected) -->
+        <div id="screen-tv-pad-intro" class="overlay-screen hidden" style="z-index: 9522;">
+            <div class="modal-card tv-intro-card">
+                <div class="tv-intro-badge" id="tv-intro-badge">📺 ANDROID TV KURULUMSUZ OYUN KOLU</div>
+                <h2 id="tv-intro-title" class="tv-intro-title">📱 TELEFONUNU HEMEN OYUN KOLUNA DÖNÜŞTÜR!</h2>
+                <p id="tv-intro-sub" class="tv-intro-sub">Harici oyun konsolun yoksa dert etme! Uygulama indirmeden telefonunla anında kablosuz LAN P2P oyun kolu ve klavye olarak oyna.</p>
+
+                <div id="tv-intro-stage" class="tv-intro-stage" data-stage="1">
+                    <!-- Stage 1: Portrait Phone Scanning QR on Mini TV -->
+                    <div class="tv-intro-scene tv-scene-1">
+                        <div class="mini-tv-frame">
+                            <div class="mini-tv-bezel">
+                                <div class="mini-tv-qr-chip">
+                                    <span class="mini-qr-dot"></span><span class="mini-qr-dot o"></span><span class="mini-qr-dot"></span>
+                                    <span class="mini-qr-dot o"></span><span class="mini-qr-dot"></span><span class="mini-qr-dot o"></span>
+                                    <span class="mini-qr-dot"></span><span class="mini-qr-dot o"></span><span class="mini-qr-dot"></span>
+                                </div>
+                                <div class="mini-tv-pin-tag">4829</div>
+                            </div>
+                            <div class="mini-tv-stand"></div>
+                        </div>
+                        <div class="tv-intro-arrow">➜</div>
+                        <div class="phone-mockup portrait">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen scan-mode">
+                                <div class="phone-mini-qr"></div>
+                                <div class="qr-laser-line"></div>
+                                <div class="phone-url-chip">🔒 cgstudiohome.com/kumanda</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stage 2: Secure HTTPS Web Page Connecting in 1 Second -->
+                    <div class="tv-intro-scene tv-scene-2">
+                        <div class="phone-mockup portrait">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen pair-mode">
+                                <div class="phone-ssl-badge">🔒 HTTPS • CG Studio Home</div>
+                                <img src="assets/store/icon-192.png" alt="Marinext 2100" class="phone-stage-logo" />
+                                <div class="phone-stage-pin">4 8 2 9</div>
+                                <div class="phone-stage-btn">🟢 LAN P2P • 12 ms</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stage 3: Landscape Phone Controller + Synced Mini TV Gameplay -->
+                    <div class="tv-intro-scene tv-scene-3">
+                        <div class="phone-mockup landscape">
+                            <div class="phone-notch-side"></div>
+                            <div class="phone-screen pad-mode">
+                                <div class="mock-pad-top">
+                                    <span class="mock-pill">🟢 LAN P2P</span>
+                                    <span class="mock-kb-chip">⌨️ + ⏸</span>
+                                </div>
+                                <div class="mock-pad-row">
+                                    <div class="mock-dpad">
+                                        <span class="mock-btn">◀</span>
+                                        <span class="mock-btn pulse-right">▶</span>
+                                    </div>
+                                    <div class="mock-center-logo">
+                                        <img src="assets/store/icon-192.png" alt="" />
+                                        <span>MARINEXT 2100</span>
+                                    </div>
+                                    <div class="mock-actions">
+                                        <span class="mock-btn fire">🔥</span>
+                                        <span class="mock-btn jump pulse-jump">▲</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tv-intro-arrow">⚡</div>
+                        <div class="mini-tv-frame">
+                            <div class="mini-tv-bezel gameplay">
+                                <div class="mini-tv-hud">⭐ 150+ • 120 FPS</div>
+                                <div class="mini-tv-hero"></div>
+                                <div class="mini-tv-ground"></div>
+                            </div>
+                            <div class="mini-tv-stand"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tv-intro-steps-bar">
+                    <button type="button" class="tv-intro-dot active" data-intro-step="1">1</button>
+                    <button type="button" class="tv-intro-dot" data-intro-step="2">2</button>
+                    <button type="button" class="tv-intro-dot" data-intro-step="3">3</button>
+                    <div id="tv-intro-stage-caption" class="tv-intro-caption">1. Adım: 'Telefonumu Bağla'ya basıp telefon kamerasıyla TV'deki QR kodu okut.</div>
+                </div>
+
+                <div class="tv-intro-actions">
+                    <button id="btn-tv-intro-connect" class="primary-btn tv-intro-connect-btn" type="button">📱 TELEFONUMU BAĞLA</button>
+                    <button id="btn-tv-intro-skip" class="secondary-btn" type="button">⏭️ Tanıtımı Geç</button>
+                    <button id="btn-tv-intro-hide" class="secondary-btn tv-intro-hide-btn" type="button">🔕 Bir Daha Gösterme</button>
                 </div>
             </div>
         </div>
@@ -1216,11 +1314,14 @@
                     <div class="mpad-brand-sub">CG Studio Home</div>
                 </div>
                 <div class="mpad-topbar">
-                    <span id="mobile-pad-status-deck" class="tv-pad-status status-online">🟢 TV Bağlı</span>
+                    <div class="mpad-top-left">
+                        <button id="btn-mpad-disconnect" class="secondary-btn" type="button" style="border-color:#f43f5e;color:#fda4af;">✕ Bağlantıyı Kes</button>
+                        <span id="mobile-pad-status-deck" class="tv-pad-status status-online">🟢 TV Bağlı</span>
+                    </div>
                     <div class="mpad-top-actions">
+                        <button id="btn-mpad-open-kb" class="secondary-btn mpad-kb-btn hidden" type="button">⌨️ Klavyeyi Aç</button>
                         <button id="btn-mpad-menu-toggle" class="secondary-btn" type="button">🧭 Menü Tuşları</button>
                         <button id="mpad-pause" class="secondary-btn" type="button">⏸ Duraklat</button>
-                        <button id="btn-mpad-disconnect" class="secondary-btn" type="button" style="border-color:#f43f5e;color:#fda4af;">✕ Bağlantıyı Kes</button>
                     </div>
                 </div>
                 <div class="mpad-controls-row">
@@ -1249,7 +1350,24 @@
                     </div>
                 </div>
             </div>
+
+            <div id="mpad-remote-kb-overlay" class="mpad-remote-kb-overlay hidden">
+                <div class="mpad-kb-card">
+                    <div class="mpad-kb-head">
+                        <span id="mpad-kb-field-label" class="mpad-kb-title">⌨️ TV Yazı Alanı</span>
+                        <span id="mpad-kb-char-count" class="mpad-kb-count">0/600</span>
+                    </div>
+                    <textarea id="mpad-remote-kb-input" class="mpad-kb-textarea" rows="3" maxlength="600" placeholder="Telefon klavyesiyle buraya yaz; Android TV ekranına anında aktarılır..."></textarea>
+                    <div class="mpad-kb-actions">
+                        <button id="btn-mpad-kb-clear" class="secondary-btn" type="button">🗑️ Temizle</button>
+                        <button id="btn-mpad-kb-cancel" class="secondary-btn" type="button">✕ İptal</button>
+                        <button id="btn-mpad-kb-done" class="primary-btn" type="button">✓ TAMAM</button>
+                    </div>
+                </div>
+            </div>
         </div>
+
+        <div id="tv-remote-typing-pill" class="tv-remote-typing-pill hidden" aria-live="polite">📱 Telefondan yazılıyor...</div>
 
         <!-- Professional Aspect-Ratio-Safe Startup Splash Screen (Item 1: Never Stretches on Any Phone or Tablet) -->
         <div id="screen-splash-intro" class="overlay-screen" style="position: fixed; inset: 0; z-index: 10000; background: radial-gradient(circle at center, #141c42 0%, #070a1c 62%, #03040a 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px;">
