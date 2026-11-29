@@ -2547,6 +2547,7 @@ class Player {
         this.speedTimer = 0;
 
         this.onGround = false;
+        this.ridingPlatform = null;
         this.onWall = 0;
         this.wallCoyoteTimer = 0;
         this.lastWallDir = 0;
@@ -2575,6 +2576,7 @@ class Player {
         this.dashTimer = 11;
         this.dashCooldown = this.dashCooldownMax;
         this.isGroundSlamming = false;
+        this.ridingPlatform = null;
         this.vx = this.facing * 14.5;
         this.vy = 0;
         this.invulnTimer = Math.max(this.invulnTimer, 14);
@@ -2673,6 +2675,7 @@ class Player {
         }
         if (this.inReverseGravity !== wasRev) {
             this.onGround = false;
+            this.ridingPlatform = null;
         }
 
         const activePhaseSolids = (game && Array.isArray(game.phaseBlocks))
@@ -2683,17 +2686,84 @@ class Player {
             : [];
         const allSolids = [...solids, ...movingPlatforms, ...activeCrumbles, ...game.mysteryBlocks, ...activePhaseSolids, ...intactCracked];
 
+        // Phase A: Carry rider with moving platform BEFORE dash & horizontal/vertical integration
+        if (this.ridingPlatform && Array.isArray(movingPlatforms) && movingPlatforms.includes(this.ridingPlatform)) {
+            const rp = this.ridingPlatform;
+            const pPrevX = rp.prevX !== undefined ? rp.prevX : rp.x;
+            const pPrevY = rp.prevY !== undefined ? rp.prevY : rp.y;
+            const wasOnSurface = this.inReverseGravity
+                ? Math.abs(this.y - (pPrevY + rp.h)) <= 6
+                : Math.abs((this.y + this.h) - pPrevY) <= 6;
+            const wasWithinX = this.x < pPrevX + rp.w && this.x + this.w > pPrevX;
+            if (this.onGround && wasOnSurface && wasWithinX) {
+                this.y = this.inReverseGravity ? (rp.y + rp.h) : (rp.y - this.h);
+                for (const s of allSolids) {
+                    if (s !== rp && this.intersects(s)) {
+                        if ((rp.currentVy || 0) < 0) {
+                            this.y = s.y + s.h;
+                            this.ridingPlatform = null;
+                        } else {
+                            this.y = s.y - this.h;
+                        }
+                    }
+                }
+                const carryVx = rp.currentVx || 0;
+                if (carryVx !== 0) {
+                    this.x += carryVx;
+                    for (const s of allSolids) {
+                        if (s !== rp && this.intersects(s)) {
+                            if (carryVx > 0) this.x = s.x - this.w;
+                            else if (carryVx < 0) this.x = s.x + s.w;
+                        }
+                    }
+                }
+            } else {
+                this.ridingPlatform = null;
+            }
+        } else {
+            this.ridingPlatform = null;
+        }
+
+        // Phase B: Swept push-out if any other moving platform entered the player while moving
+        if (Array.isArray(movingPlatforms)) {
+            for (const mp of movingPlatforms) {
+                if (mp === this.ridingPlatform || !this.intersects(mp)) continue;
+                const pPrevX = mp.prevX !== undefined ? mp.prevX : mp.x;
+                const pPrevY = mp.prevY !== undefined ? mp.prevY : mp.y;
+                if (this.y + this.h <= pPrevY + 8) {
+                    this.y = mp.y - this.h;
+                } else if (this.y >= pPrevY + mp.h - 8) {
+                    this.y = mp.y + mp.h;
+                } else if (this.x + this.w <= pPrevX + 8) {
+                    this.x = mp.x - this.w;
+                } else if (this.x >= pPrevX + mp.w - 8) {
+                    this.x = mp.x + mp.w;
+                }
+            }
+        }
+
         if (this.dashTimer > 0) {
             this.dashTimer--;
             this.vx = this.facing * 14.5;
             this.vy = 0;
+            this.ridingPlatform = null;
+            const prevDashX = this.x;
             this.x += this.vx;
             for (const s of allSolids) {
                 if (this.intersects(s)) {
-                    if (this.vx > 0) this.x = s.x - this.w;
-                    else if (this.vx < 0) this.x = s.x + s.w;
-                    this.dashTimer = 0;
-                    this.vx = 0;
+                    if (s.isMovingPlatform && prevDashX + this.w > s.x + 2 && prevDashX < s.x + s.w - 2) {
+                        continue;
+                    }
+                    const dashTol = Math.max(8, Math.abs(this.vx) + 4);
+                    if (this.vx > 0 && prevDashX + this.w <= s.x + dashTol) {
+                        this.x = s.x - this.w;
+                        this.dashTimer = 0;
+                        this.vx = 0;
+                    } else if (this.vx < 0 && prevDashX >= s.x + s.w - dashTol) {
+                        this.x = s.x + s.w;
+                        this.dashTimer = 0;
+                        this.vx = 0;
+                    }
                 }
             }
             this.trail.push({ x: this.x + this.w / 2, y: this.y + this.h / 2 });
@@ -2773,6 +2843,7 @@ class Player {
             if (this.coyoteTimer > 0) {
                 this.vy = jumpForce;
                 this.onGround = false;
+                this.ridingPlatform = null;
                 this.isGroundSlamming = false;
                 this.coyoteTimer = 0;
                 this.jumpsLeft = maxJumpsNow - 1;
@@ -2848,33 +2919,81 @@ class Player {
             ? Math.min(this.vy + gravMag, maxFall)
             : Math.max(this.vy - gravMag, -maxFall);
 
+        // Phase C: Anti-teleport horizontal movement & wall collision
+        const prevX = this.x;
         this.x += this.vx;
         this.onWall = 0;
 
         for (const s of allSolids) {
             if (this.intersects(s)) {
-                if (this.vx > 0) {
+                if (s.isMovingPlatform) {
+                    if (prevX + this.w > s.x + 2 && prevX < s.x + s.w - 2) {
+                        if (!this.inReverseGravity && this.vy >= 0 && (this.y + this.h) - s.y <= 8) {
+                            this.y = s.y - this.h;
+                        }
+                        continue;
+                    }
+                    if (this.vx > 0 && prevX + this.w <= s.x + 6) {
+                        this.x = s.x - this.w;
+                        this.onWall = 1;
+                        this.lastWallDir = 1;
+                        this.wallCoyoteTimer = 9;
+                        this.vx = 0;
+                    } else if (this.vx < 0 && prevX >= s.x + s.w - 6) {
+                        this.x = s.x + s.w;
+                        this.onWall = -1;
+                        this.lastWallDir = -1;
+                        this.wallCoyoteTimer = 9;
+                        this.vx = 0;
+                    }
+                    continue;
+                }
+                const horizTol = Math.max(8, Math.abs(this.vx) + 4);
+                if (this.vx > 0 && prevX + this.w <= s.x + horizTol) {
                     this.x = s.x - this.w;
                     this.onWall = 1;
                     this.lastWallDir = 1;
                     this.wallCoyoteTimer = 9;
-                } else if (this.vx < 0) {
+                    this.vx = 0;
+                } else if (this.vx < 0 && prevX >= s.x + s.w - horizTol) {
                     this.x = s.x + s.w;
                     this.onWall = -1;
                     this.lastWallDir = -1;
                     this.wallCoyoteTimer = 9;
+                    this.vx = 0;
                 }
-                this.vx = 0;
             }
         }
 
+        // Phase D: Swept vertical landing & moving-platform rider attachment
+        const prevY = this.y;
         this.y += this.vy;
         this.onGround = false;
         this.currentSurface = 'normal';
+        this.ridingPlatform = null;
 
         for (const s of allSolids) {
-            if (this.intersects(s)) {
-                if (this.vy > 0) {
+            const sPrevY = s.prevY !== undefined ? s.prevY : s.y;
+            const sweptDown = Boolean(
+                s.isMovingPlatform &&
+                !this.inReverseGravity &&
+                this.vy > 0 &&
+                this.x < s.x + s.w &&
+                this.x + this.w > s.x &&
+                prevY + this.h <= sPrevY + 6 &&
+                this.y + this.h >= s.y
+            );
+            const sweptUp = Boolean(
+                s.isMovingPlatform &&
+                this.inReverseGravity &&
+                this.vy < 0 &&
+                this.x < s.x + s.w &&
+                this.x + this.w > s.x &&
+                prevY >= sPrevY + s.h - 6 &&
+                this.y <= s.y + s.h
+            );
+            if (this.intersects(s) || sweptDown || sweptUp) {
+                if (this.vy > 0 || sweptDown) {
                     this.y = s.y - this.h;
                     const wasSlamming = this.isGroundSlamming;
                     this.vy = 0;
@@ -2883,7 +3002,7 @@ class Player {
                         this.currentSurface = s.surfaceType || 'normal';
                         this.coyoteTimer = coyoteFrames;
                         this.jumpsLeft = maxJumpsNow;
-                        if (s.currentVx) this.x += s.currentVx;
+                        if (s.isMovingPlatform) this.ridingPlatform = s;
                         if (s.isCrumble && s.state === 'idle') {
                             s.state = 'shaking';
                             s.timer = Math.max(14, 34 - game.selectedLevel * 2);
@@ -2898,7 +3017,7 @@ class Player {
                             }
                         }
                     }
-                } else if (this.vy < 0) {
+                } else if (this.vy < 0 || sweptUp) {
                     this.y = s.y + s.h;
                     this.vy = 0;
                     if (this.inReverseGravity) {
@@ -2906,7 +3025,7 @@ class Player {
                         this.currentSurface = s.surfaceType || 'normal';
                         this.coyoteTimer = coyoteFrames;
                         this.jumpsLeft = maxJumpsNow;
-                        if (s.currentVx) this.x += s.currentVx;
+                        if (s.isMovingPlatform) this.ridingPlatform = s;
                     } else if (s.isMystery) {
                         game.triggerMysteryBlock(s);
                     }
