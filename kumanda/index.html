@@ -734,7 +734,19 @@
             border-color: rgba(255, 149, 0, 0.85);
             background: rgba(255, 109, 0, 0.14);
         }
-        #deck-screen.sizing-preview-active .pad-btn.fire.ability-locked::after {
+        #deck-screen.sizing-preview-active .pad-btn.sm.dash:not(.ability-locked)::after {
+            border-color: rgba(56, 189, 248, 0.85);
+            background: rgba(56, 189, 248, 0.12);
+        }
+        #deck-screen.sizing-preview-active .pad-btn.sm.slam:not(.ability-locked)::after {
+            border-color: rgba(244, 63, 94, 0.85);
+            background: rgba(244, 63, 94, 0.12);
+        }
+        #deck-screen.sizing-preview-active .pad-btn.sm.slow:not(.ability-locked)::after {
+            border-color: rgba(168, 85, 247, 0.85);
+            background: rgba(168, 85, 247, 0.12);
+        }
+        #deck-screen.sizing-preview-active .pad-btn.ability-locked::after {
             border-color: rgba(148, 163, 184, 0.35);
             background: rgba(148, 163, 184, 0.06);
         }
@@ -974,7 +986,7 @@
             <p id="ui-sub" class="sub">Android TV ekranındaki 4 haneli kodu aşağıya gir veya TV'deki QR kodu okut. Uygulama indirmeden, aynı Wi-Fi üzerinden doğrudan düşük gecikmeli oyun kolu açılır.</p>
             <div id="setup-wifi-warning" class="wifi-warning-box" role="note">
                 <span class="wifi-visual-badge">📺 ⇄ 📶 Wi-Fi ⇄ 📱</span>
-                <span id="setup-wifi-text">Telefonunuz ve Android TV aynı Wi-Fi ağına bağlı olmalıdır. Farklı ağda veya mobil veride bağlantı kurulmaz.</span>
+                <span id="setup-wifi-text">En akıcı ve gecikmesiz kontrol için TV ile aynı Wi-Fi ağı önerilir (farklı ağ veya mobil veride yedek bağlantı çalışabilir, hafif gecikme olabilir).</span>
             </div>
             <input id="pin-input" class="pin-input" type="tel" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off">
             <button id="btn-connect" class="connect-btn" type="button">🎮 TV'YE BAĞLAN</button>
@@ -1047,9 +1059,9 @@
             </div>
             <div class="right-cluster">
                 <div class="ability-row">
-                    <button id="pad-dash" class="pad-btn sm dash hidden" disabled aria-disabled="true" aria-label="Atılma">⚡</button>
-                    <button id="pad-slam" class="pad-btn sm slam hidden" disabled aria-disabled="true" aria-label="Zemin Darbesi">💥</button>
-                    <button id="pad-slow" class="pad-btn sm slow hidden" disabled aria-disabled="true" aria-label="Krono">⏱️</button>
+                    <button id="pad-dash" class="pad-btn sm dash ability-locked" disabled aria-disabled="true" aria-label="Atılma">⚡</button>
+                    <button id="pad-slam" class="pad-btn sm slam ability-locked" disabled aria-disabled="true" aria-label="Zemin Darbesi">💥</button>
+                    <button id="pad-slow" class="pad-btn sm slow ability-locked" disabled aria-disabled="true" aria-label="Krono">⏱️</button>
                 </div>
                 <div class="main-action-row">
                     <button id="pad-fire" class="pad-btn fire ability-locked" disabled aria-disabled="true" aria-label="Ateş Topu">🔥</button>
@@ -1126,10 +1138,10 @@
                 sizeTitle: "🎮 Oyun Tuşları & Dokunma Alanı",
                 sizeReset: "↺ Sıfırla",
                 sizeDone: "✓ Tamam",
-                wifiWarn: "Telefonunuz ve Android TV aynı Wi-Fi ağına bağlı olmalıdır. Farklı ağda veya mobil veride bağlantı kurulmaz.",
-                offlineErr: "⚠️ İnternet / Wi-Fi bağlantısı yok. Lütfen TV ile aynı Wi-Fi ağına bağlanın.",
-                notFoundWifi: "⚠️ Bu kodla aktif TV oturumu bulunamadı. TV ve telefonun aynı Wi-Fi ağında olduğunu doğrulayıp TV kodunu kontrol edin.",
-                relayWarn: "📶 Bulut Yedek modundasınız — gecikmesiz oyun için TV ile aynı Wi-Fi ağına bağlanın.",
+                wifiWarn: "En akıcı ve gecikmesiz kontrol için TV ile aynı Wi-Fi ağı önerilir (farklı ağ veya mobil veride yedek bağlantı çalışabilir, hafif gecikme olabilir).",
+                offlineErr: "⚠️ İnternet bağlantısı yok. Lütfen Wi-Fi veya mobil veri bağlantınızı kontrol edin.",
+                notFoundWifi: "⚠️ Bu kodla aktif TV oturumu bulunamadı. TV ekranındaki kodu doğrulayın (en hızlı eşleşme için aynı Wi-Fi önerilir).",
+                relayWarn: "📶 Bulut Yedek aktif — farklı ağ veya mobil veride gecikme yaşanabilir; en akıcı oyun için aynı Wi-Fi önerilir.",
                 reconnectBtn: "🔄 Yeniden Bağlan ({code})"
             },
             en: {
@@ -1168,10 +1180,10 @@
                 sizeTitle: "🎮 Game Buttons & Touch Area",
                 sizeReset: "↺ Reset",
                 sizeDone: "✓ Done",
-                wifiWarn: "Your phone and Android TV must be on the SAME Wi-Fi network. Mobile data or separate routers cannot pair.",
-                offlineErr: "⚠️ Phone is offline. Connect to the same Wi-Fi network as your Android TV.",
-                notFoundWifi: "⚠️ No active TV session found. Verify your phone and TV share the same Wi-Fi network and check the TV PIN.",
-                relayWarn: "📶 Cloud Relay active — connect to the same Wi-Fi network as TV for zero latency.",
+                wifiWarn: "Same Wi-Fi as Android TV is recommended for instant, zero-lag control (different networks or mobile data may work via cloud relay with slight delay).",
+                offlineErr: "⚠️ Phone is offline. Check your Wi-Fi or mobile data connection.",
+                notFoundWifi: "⚠️ No active TV session found. Verify the 4-digit TV PIN (same Wi-Fi is recommended for fastest pairing).",
+                relayWarn: "📶 Cloud Relay active — slight delay may occur on another network/mobile data; same Wi-Fi is recommended.",
                 reconnectBtn: "🔄 Reconnect ({code})"
             },
             ko: {
@@ -1210,10 +1222,10 @@
                 sizeTitle: "🎮 게임 버튼 & 터치 영역",
                 sizeReset: "↺ 초기화",
                 sizeDone: "✓ 완료",
-                wifiWarn: "휴대폰과 Android TV는 반드시 같은 Wi-Fi 네트워크에 연결되어 있어야 합니다.",
-                offlineErr: "⚠️ 오프라인 상태입니다. Android TV와 같은 Wi-Fi에 연결해 주세요.",
-                notFoundWifi: "⚠️ 활성 TV 세션을 찾을 수 없습니다. TV와 같은 Wi-Fi에 연결되었는지와 PIN 코드를 확인하세요.",
-                relayWarn: "📶 클라우드 릴레이 모드 — 지연 없는 조작을 위해 TV와 같은 Wi-Fi에 연결하세요.",
+                wifiWarn: "지연 없는 쾌적한 조작을 위해 TV와 같은 Wi-Fi 연결을 권장합니다 (다른 네트워크/모바일 데이터에서도 클라우드로 연결될 수 있으나 약간의 지연이 발생할 수 있습니다).",
+                offlineErr: "⚠️ 오프라인 상태입니다. Wi-Fi 또는 모바일 데이터 연결을 확인해 주세요.",
+                notFoundWifi: "⚠️ 활성 TV 세션을 찾을 수 없습니다. TV 화면의 PIN 코드를 확인하세요 (같은 Wi-Fi 권장).",
+                relayWarn: "📶 클라우드 릴레이 연결됨 — 모바일 데이터나 다른 망에서는 약간의 지연이 생길 수 있으며 같은 Wi-Fi를 권장합니다.",
                 reconnectBtn: "🔄 다시 연결 ({code})"
             },
             ja: {
@@ -1252,10 +1264,10 @@
                 sizeTitle: "🎮 操作ボタン＆タッチ範囲",
                 sizeReset: "↺ リセット",
                 sizeDone: "✓ 完了",
-                wifiWarn: "スマホとAndroid TVは必ず同じWi-Fiネットワークに接続してください。モバイル通信では接続できません。",
-                offlineErr: "⚠️ オフラインです。Android TVと同じWi-Fiに接続してください。",
-                notFoundWifi: "⚠️ アクティブなTVセッションが見つかりません。同じWi-Fiに接続されているかとTVコードを確認してください。",
-                relayWarn: "📶 クラウド中継中 — 低遅延プレイにはTVと同じWi-Fiへの接続をおすすめします。",
+                wifiWarn: "低遅延で快適に操作するためTVと同じWi-Fiを推奨します（別回線やモバイル通信でもクラウド経由で繋がる場合がありますが、遅延が生じることがあります）。",
+                offlineErr: "⚠️ オフラインです。Wi-Fiまたはモバイル通信の接続を確認してください。",
+                notFoundWifi: "⚠️ アクティブなTVセッションが見つかりません。TVの4桁コードをご確認ください（同じWi-Fi推奨）。",
+                relayWarn: "📶 クラウド中継中 — 別回線やモバイル通信では遅延が出る場合があります。同じWi-Fiをおすすめします。",
                 reconnectBtn: "🔄 再接続 ({code})"
             },
             zh: {
@@ -1294,10 +1306,10 @@
                 sizeTitle: "🎮 游戏按键与触控区域",
                 sizeReset: "↺ 重置",
                 sizeDone: "✓ 完成",
-                wifiWarn: "手机与 Android TV 必须连接在同一 Wi-Fi 网络下（切勿使用移动数据或不同路由器）。",
-                offlineErr: "⚠️ 手机当前离线。请连接与电视相同的 Wi-Fi 网络。",
-                notFoundWifi: "⚠️ 未找到电视会话。请确认手机和电视处于同一 Wi-Fi 网络，并核对配对码。",
-                relayWarn: "📶 当前为云端中继模式 — 请连接与电视相同的 Wi-Fi 以获得零延迟。",
+                wifiWarn: "为获得零延迟流畅操控，建议与电视连接同一 Wi-Fi（不同网络或移动数据也可通过云端中继连接，但可能会有轻微延迟）。",
+                offlineErr: "⚠️ 手机当前离线。请检查 Wi-Fi 或移动数据连接。",
+                notFoundWifi: "⚠️ 未找到电视会话。请核对电视屏幕上的 4 位配对码（建议同一 Wi-Fi）。",
+                relayWarn: "📶 云端中继连接中 — 不同网络或移动数据可能产生延迟，建议连接电视所在 Wi-Fi。",
                 reconnectBtn: "🔄 重新连接 ({code})"
             },
             ru: {
@@ -1336,10 +1348,10 @@
                 sizeTitle: "🎮 Игровые кнопки и зона касания",
                 sizeReset: "↺ Сброс",
                 sizeDone: "✓ Готово",
-                wifiWarn: "Телефон и Android TV должны быть в ОДНОЙ сети Wi-Fi. При мобильном интернете или разных сетях подключение невозможно.",
-                offlineErr: "⚠️ Нет подключения к сети. Подключите телефон к той же сети Wi-Fi, что и Android TV.",
-                notFoundWifi: "⚠️ Сеанс ТВ не найден. Убедитесь, что телефон и ТВ в одной сети Wi-Fi, и проверьте код.",
-                relayWarn: "📶 Облачный режим — подключитесь к одному Wi-Fi с ТВ для минимальной задержки.",
+                wifiWarn: "Для минимальной задержки рекомендуется одна сеть Wi-Fi с ТВ (в другой сети или по мобильному интернету возможно подключение через облако с небольшой задержкой).",
+                offlineErr: "⚠️ Нет подключения к сети. Проверьте Wi-Fi или мобильный интернет.",
+                notFoundWifi: "⚠️ Активный сеанс ТВ не найден. Проверьте 4-значный код на экране ТВ (рекомендуется один Wi-Fi).",
+                relayWarn: "📶 Облачный режим — в другой сети или при мобильном интернете возможна задержка; рекомендуется один Wi-Fi с ТВ.",
                 reconnectBtn: "🔄 Переподключить ({code})"
             },
             it: {
@@ -1378,10 +1390,10 @@
                 sizeTitle: "🎮 Pulsanti di Gioco & Area Tocco",
                 sizeReset: "↺ Ripristina",
                 sizeDone: "✓ Fatto",
-                wifiWarn: "Telefono e Android TV devono trovarsi sulla STESSA rete Wi-Fi (non su rete mobile o router diversi).",
-                offlineErr: "⚠️ Sei offline. Collegati alla stessa rete Wi-Fi della tua Android TV.",
-                notFoundWifi: "⚠️ Sessione TV non trovata. Verifica che telefono e TV siano sulla stessa rete Wi-Fi e controlla il PIN.",
-                relayWarn: "📶 Modalità Cloud Relay — usa lo stesso Wi-Fi della TV per zero latenza.",
+                wifiWarn: "Per la massima reattività senza ritardi si consiglia lo stesso Wi-Fi della TV (su rete mobile o altro router potrebbe funzionare via cloud con lievi ritardi).",
+                offlineErr: "⚠️ Sei offline. Controlla la connessione Wi-Fi o dati mobili.",
+                notFoundWifi: "⚠️ Sessione TV non trovata. Verifica il codice PIN sullo schermo della TV (stesso Wi-Fi consigliato).",
+                relayWarn: "📶 Cloud Relay attivo — su reti diverse o dati mobili possono esserci ritardi; consigliato lo stesso Wi-Fi.",
                 reconnectBtn: "🔄 Riconnetti ({code})"
             },
             es: {
@@ -1420,10 +1432,10 @@
                 sizeTitle: "🎮 Botones de Juego y Zona Táctil",
                 sizeReset: "↺ Restablecer",
                 sizeDone: "✓ Listo",
-                wifiWarn: "Tu móvil y Android TV deben estar en la MISMA red Wi-Fi (sin usar datos móviles ni redes distintas).",
-                offlineErr: "⚠️ Sin conexión. Conéctate a la misma red Wi-Fi que tu Android TV.",
-                notFoundWifi: "⚠️ No se encontró sesión TV. Comprueba que móvil y TV comparten el mismo Wi-Fi y revisa el código.",
-                relayWarn: "📶 Modo Nube Relay — conéctate al mismo Wi-Fi de la TV para jugar sin retraso.",
+                wifiWarn: "Para jugar sin retraso recomendamos usar el mismo Wi-Fi que tu TV (con datos móviles u otra red también puede conectar vía nube con algo de latencia).",
+                offlineErr: "⚠️ Sin conexión. Comprueba tu conexión Wi-Fi o de datos móviles.",
+                notFoundWifi: "⚠️ No se encontró sesión TV. Revisa el código de 4 dígitos en la TV (se recomienda mismo Wi-Fi).",
+                relayWarn: "📶 Modo Nube Relay — puede haber ligero retraso fuera del mismo Wi-Fi; recomendamos el Wi-Fi del TV.",
                 reconnectBtn: "🔄 Reconectar ({code})"
             },
             fr: {
@@ -1462,10 +1474,10 @@
                 sizeTitle: "🎮 Boutons de Jeu & Zone Tactile",
                 sizeReset: "↺ Réinit.",
                 sizeDone: "✓ OK",
-                wifiWarn: "Votre mobile et Android TV doivent être sur le MÊME réseau Wi-Fi (pas en 4G/5G ni sur deux routeurs séparés).",
-                offlineErr: "⚠️ Hors ligne. Connectez votre mobile au même réseau Wi-Fi que votre Android TV.",
-                notFoundWifi: "⚠️ Aucune session TV trouvée. Vérifiez que les deux appareils partagent le même Wi-Fi et contrôlez le code PIN.",
-                relayWarn: "📶 Relais Cloud actif — passez sur le même Wi-Fi que la TV pour une latence nulle.",
+                wifiWarn: "Pour une réactivité optimale sans latence, le même Wi-Fi que la TV est conseillé (en 4G/5G ou autre réseau, la connexion relais peut fonctionner avec un léger délai).",
+                offlineErr: "⚠️ Hors ligne. Vérifiez votre connexion Wi-Fi ou données mobiles.",
+                notFoundWifi: "⚠️ Aucune session TV trouvée. Vérifiez le code PIN affiché sur la TV (même Wi-Fi conseillé).",
+                relayWarn: "📶 Relais Cloud actif — un léger délai est possible hors du même Wi-Fi ; utilisez le Wi-Fi de la TV de préférence.",
                 reconnectBtn: "🔄 Reconnecter ({code})"
             }
         };
@@ -1825,10 +1837,11 @@
                 const el = $(id);
                 if (!el) return;
                 const ok = Boolean(unlocked);
-                el.classList.toggle("hidden", !ok);
+                el.classList.remove("hidden");
+                el.classList.toggle("ability-locked", !ok);
                 el.disabled = !ok;
                 el.setAttribute("aria-disabled", ok ? "false" : "true");
-                el.classList.toggle("cooldown-active", Boolean(onCd));
+                el.classList.toggle("cooldown-active", ok && Boolean(onCd));
                 if (!ok) el.classList.remove("pressed");
             };
             syncSkillBtn("pad-dash", ctx.dash, ctx.dashCd);
