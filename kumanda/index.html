@@ -180,6 +180,7 @@
             right: 0;
             width: 100%;
             height: var(--vvh, 100dvh);
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -189,6 +190,72 @@
             padding-bottom: max(54px, calc(env(safe-area-inset-bottom) + 46px));
             background: radial-gradient(circle at center, #0e1633 0%, #04060f 100%);
             transition: padding-bottom 0.2s ease;
+        }
+        .deck-bg-art {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .deck-bg-art::before {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            background: url('https://cgstudiohome.com/assets/feature-graphic-1024x500.jpg') center/cover no-repeat;
+            opacity: 0.16;
+            filter: saturate(1.1) blur(1px);
+        }
+        .deck-bg-art::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(6, 10, 26, 0.25) 0%, rgba(4, 6, 15, 0.88) 84%);
+        }
+        .deck-center-brand {
+            position: absolute;
+            left: 50%;
+            top: 54%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+        .deck-center-brand.brand-hidden {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.92);
+        }
+        .deck-brand-icon {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            border: 1.5px solid rgba(0, 242, 254, 0.48);
+            box-shadow: 0 0 26px rgba(0, 242, 254, 0.22), 0 8px 20px rgba(0, 0, 0, 0.55);
+            opacity: 0.9;
+        }
+        .deck-brand-title {
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 1.6px;
+            color: rgba(248, 250, 252, 0.86);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+        }
+        .deck-brand-sub {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: rgba(0, 242, 254, 0.78);
+        }
+        .deck-topbar, .portrait-tip, .pad-area, .deck-bottom-guard {
+            position: relative;
+            z-index: 2;
         }
         #deck-screen.is-fullscreen {
             padding-bottom: max(22px, calc(env(safe-area-inset-bottom) + 16px));
@@ -292,14 +359,14 @@
             color: #fda4af;
         }
 
-        /* Centered PC-Keyboard Style Menu Nav Cluster */
+        /* Centered PC-Keyboard Style Menu Nav Cluster (+30% larger ergonomics) */
         #menu-strip {
             display: grid;
-            grid-template-columns: repeat(3, minmax(54px, 64px));
-            grid-template-rows: repeat(2, 46px);
-            gap: 8px;
-            padding: 10px;
-            border-radius: 18px;
+            grid-template-columns: repeat(3, minmax(70px, 84px));
+            grid-template-rows: repeat(2, 60px);
+            gap: 10px;
+            padding: 12px;
+            border-radius: 20px;
             background: rgba(12, 18, 38, 0.92);
             border: 1.5px solid rgba(56, 189, 248, 0.48);
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(0, 242, 254, 0.16);
@@ -312,11 +379,11 @@
             width: 100%;
             height: 100%;
             padding: 0 6px;
-            border-radius: 12px;
+            border-radius: 14px;
             border: 2px solid rgba(56, 189, 248, 0.55);
             background: rgba(10, 14, 30, 0.92);
             color: var(--cyan);
-            font-size: 17px;
+            font-size: 22px;
             font-weight: 900;
             display: flex;
             align-items: center;
@@ -327,33 +394,45 @@
             touch-action: manipulation;
         }
         .nav-key.ok {
-            font-size: 13px;
+            font-size: 16px;
             border-color: var(--emerald);
             color: #02131d;
             background: linear-gradient(135deg, var(--emerald), #10b981);
         }
         .nav-key.back {
-            font-size: 11.5px;
+            font-size: 14.5px;
             border-color: rgba(248, 113, 113, 0.65);
             color: #fca5a5;
         }
         @media (max-width: 780px), (max-height: 440px) {
             #menu-strip {
-                grid-template-columns: repeat(3, minmax(46px, 56px));
-                grid-template-rows: repeat(2, 38px);
-                gap: 6px;
-                padding: 8px;
+                grid-template-columns: repeat(3, minmax(60px, 73px));
+                grid-template-rows: repeat(2, 50px);
+                gap: 8px;
+                padding: 10px;
             }
-            .nav-key { font-size: 15px; border-radius: 10px; }
-            .nav-key.ok { font-size: 12px; }
-            .nav-key.back { font-size: 10.5px; }
+            .nav-key { font-size: 19.5px; border-radius: 12px; }
+            .nav-key.ok { font-size: 15.5px; }
+            .nav-key.back { font-size: 13.5px; }
+            .deck-brand-icon { width: 54px; height: 54px; border-radius: 14px; }
+            .deck-brand-title { font-size: 11.5px; }
+            .deck-brand-sub { font-size: 9px; }
             .pad-btn { width: 72px; height: 72px; font-size: 28px; }
             .pad-btn.sm { width: 52px; height: 52px; font-size: 19px; }
             .pad-btn.jump { width: 80px; height: 80px; font-size: 28px; }
             .dpad-cluster { gap: 12px; }
             .ability-row, .main-action-row { gap: 10px; }
         }
+        @media (max-width: 660px) and (orientation: landscape) {
+            #menu-strip {
+                grid-template-columns: repeat(3, minmax(54px, 64px));
+                grid-template-rows: repeat(2, 46px);
+                gap: 6px;
+                padding: 8px;
+            }
+        }
         @media (max-width: 580px) and (orientation: portrait) {
+            .deck-center-brand { top: 38%; }
             .pad-area {
                 flex-wrap: wrap;
                 align-content: space-between;
@@ -484,6 +563,12 @@
     </div>
 
     <div id="deck-screen" class="hidden not-fullscreen">
+        <div class="deck-bg-art" aria-hidden="true"></div>
+        <div id="deck-center-brand" class="deck-center-brand" aria-hidden="true">
+            <img src="https://cgstudiohome.com/assets/icon-192.png" alt="" class="deck-brand-icon">
+            <div class="deck-brand-title">MARINEXT 2100</div>
+            <div class="deck-brand-sub">CG Studio Home</div>
+        </div>
         <div class="deck-topbar">
             <span id="deck-conn-pill" class="conn-pill">🟢 Bağlı • LAN P2P</span>
             <div class="top-actions">
@@ -874,6 +959,14 @@
             updateConnPill();
         }
 
+        function syncCenterBrandVisibility() {
+            const brand = $("deck-center-brand");
+            const strip = $("menu-strip");
+            if (brand && strip) {
+                brand.classList.toggle("brand-hidden", !strip.classList.contains("hidden"));
+            }
+        }
+
         function applyHostContext(ctx) {
             if (!ctx || typeof ctx !== "object") return;
             const fireBtn = $("pad-fire");
@@ -906,6 +999,7 @@
             const shouldOpen = menuPadUserPref === "open" || (menuPadUserPref === "auto" && nextMode !== "playing");
             $("menu-strip").classList.toggle("hidden", !shouldOpen);
             $("btn-toggle-menu-pad").classList.toggle("active", shouldOpen);
+            syncCenterBrandVisibility();
         }
 
         function updateConnPill() {
@@ -1266,7 +1360,9 @@
             const nowHidden = $("menu-strip").classList.toggle("hidden");
             menuPadUserPref = nowHidden ? "closed" : "open";
             $("btn-toggle-menu-pad").classList.toggle("active", !nowHidden);
+            syncCenterBrandVisibility();
         });
+        syncCenterBrandVisibility();
         window.__kumandaCtrl = {
             applyHostContext,
             getSeq: () => seq,
