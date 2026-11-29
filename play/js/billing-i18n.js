@@ -1381,6 +1381,10 @@
             mpadModalNext: "▶ Sonraki Bölüm",
             mpadModalResume: "▶ Devam Et",
             mpadDisconnectedNotice: "⚠️ TV bağlantısı kapandı. Yeniden bağlanmak için TV'deki yeni kodu girin.",
+            mpadSizeBtn: "🎛️ Boyut",
+            mpadSizeTitle: "◀ ▶ Yön Tuşları & Dokunma Alanı",
+            mpadSizeReset: "↺ Sıfırla",
+            mpadSizeDone: "✓ Tamam",
             gamepadConnectedToast: "🎮 Oyun Kolu Bağlandı ({name}): A Zıpla • X Ateş • B/R1 Atılma • L1 Darbe • Y Krono",
             gamepadDisconnectedToast: "🎮 Oyun kolu bağlantısı kesildi — oyun duraklatıldı."
         },
@@ -1440,6 +1444,10 @@
             mpadModalNext: "▶ Next Level",
             mpadModalResume: "▶ Resume",
             mpadDisconnectedNotice: "⚠️ TV connection closed. Enter the new TV code to reconnect.",
+            mpadSizeBtn: "🎛️ Size",
+            mpadSizeTitle: "◀ ▶ Direction Keys & Touch Area",
+            mpadSizeReset: "↺ Reset",
+            mpadSizeDone: "✓ Done",
             gamepadConnectedToast: "🎮 Gamepad Connected ({name}): A Jump • X Fire • B/R1 Dash • L1 Slam • Y Slow",
             gamepadDisconnectedToast: "🎮 Gamepad disconnected — game paused."
         },
@@ -1499,6 +1507,10 @@
             mpadModalNext: "▶ 다음 레벨",
             mpadModalResume: "▶ 계속하기",
             mpadDisconnectedNotice: "⚠️ TV 연결이 종료되었습니다. 다시 연결하려면 TV의 새 코드를 입력하세요.",
+            mpadSizeBtn: "🎛️ 크기",
+            mpadSizeTitle: "◀ ▶ 방향키 & 터치 영역",
+            mpadSizeReset: "↺ 초기화",
+            mpadSizeDone: "✓ 완료",
             gamepadConnectedToast: "🎮 게임패드 연결됨 ({name}): A 점프 • X 발사 • B/R1 대시 • L1 강타",
             gamepadDisconnectedToast: "🎮 게임패드 연결 해제 — 일시정지됨."
         },
@@ -1558,6 +1570,10 @@
             mpadModalNext: "▶ 次のステージ",
             mpadModalResume: "▶ 再開",
             mpadDisconnectedNotice: "⚠️ TVとの接続が切れました。再接続するにはTVの新しいコードを入力してください。",
+            mpadSizeBtn: "🎛️ サイズ",
+            mpadSizeTitle: "◀ ▶ 方向キー＆タッチ範囲",
+            mpadSizeReset: "↺ リセット",
+            mpadSizeDone: "✓ 完了",
             gamepadConnectedToast: "🎮 ゲームパッド接続 ({name}): A ジャンプ • X 炎 • B/R1 ダッシュ • L1 衝撃",
             gamepadDisconnectedToast: "🎮 コントローラー切断 — 一時停止しました。"
         },
@@ -1617,6 +1633,10 @@
             mpadModalNext: "▶ 下一关",
             mpadModalResume: "▶ 继续",
             mpadDisconnectedNotice: "⚠️ 电视连接已断开。请输入电视上的新配对码重新连接。",
+            mpadSizeBtn: "🎛️ 大小",
+            mpadSizeTitle: "◀ ▶ 方向键与触控区域",
+            mpadSizeReset: "↺ 重置",
+            mpadSizeDone: "✓ 完成",
             gamepadConnectedToast: "🎮 手柄已连接 ({name}): A 跳跃 • X 火球 • B/R1 冲刺 • L1 重击",
             gamepadDisconnectedToast: "🎮 游戏手柄已断开 — 游戏已暂停。"
         },
@@ -1676,6 +1696,10 @@
             mpadModalNext: "▶ След. уровень",
             mpadModalResume: "▶ Продолжить",
             mpadDisconnectedNotice: "⚠️ Связь с ТВ прервана. Введите новый код с экрана ТВ для переподключения.",
+            mpadSizeBtn: "🎛️ Размер",
+            mpadSizeTitle: "◀ ▶ Кнопки и зона касания",
+            mpadSizeReset: "↺ Сброс",
+            mpadSizeDone: "✓ Готово",
             gamepadConnectedToast: "🎮 Геймпад подключен ({name}): A Прыжок • X Огонь • B/R1 Рывок",
             gamepadDisconnectedToast: "🎮 Геймпад отключен — игра на паузе."
         },
@@ -1735,6 +1759,10 @@
             mpadModalNext: "▶ Livello Succ.",
             mpadModalResume: "▶ Riprendi",
             mpadDisconnectedNotice: "⚠️ Connessione TV chiusa. Inserisci il nuovo codice sulla TV per riconnetterti.",
+            mpadSizeBtn: "🎛️ Dim.",
+            mpadSizeTitle: "◀ ▶ Tasti Direzione & Area Tocco",
+            mpadSizeReset: "↺ Ripristina",
+            mpadSizeDone: "✓ Fatto",
             gamepadConnectedToast: "🎮 Controller connesso ({name}): A Salta • X Fuoco • B/R1 Scatto",
             gamepadDisconnectedToast: "🎮 Controller disconnesso — gioco in pausa."
         },
@@ -1794,6 +1822,10 @@
             mpadModalNext: "▶ Siguiente",
             mpadModalResume: "▶ Continuar",
             mpadDisconnectedNotice: "⚠️ Conexión con TV cerrada. Introduce el nuevo código de la TV para reconectar.",
+            mpadSizeBtn: "🎛️ Tamaño",
+            mpadSizeTitle: "◀ ▶ Dirección y Zona Táctil",
+            mpadSizeReset: "↺ Restablecer",
+            mpadSizeDone: "✓ Listo",
             gamepadConnectedToast: "🎮 Mando Conectado ({name}): A Saltar • X Fuego • B/R1 Impulso",
             gamepadDisconnectedToast: "🎮 Mando desconectado — juego en pausa."
         },
@@ -1853,6 +1885,10 @@
             mpadModalNext: "▶ Niveau Suiv.",
             mpadModalResume: "▶ Reprendre",
             mpadDisconnectedNotice: "⚠️ Connexion TV fermée. Entrez le nouveau code affiché sur la TV pour reconnecter.",
+            mpadSizeBtn: "🎛️ Taille",
+            mpadSizeTitle: "◀ ▶ Flèches & Zone Tactile",
+            mpadSizeReset: "↺ Réinit.",
+            mpadSizeDone: "✓ OK",
             gamepadConnectedToast: "🎮 Manette Connectée ({name}) : A Sauter • X Feu • B/R1 Dash",
             gamepadDisconnectedToast: "🎮 Manette déconnectée — jeu en pause."
         }
