@@ -540,7 +540,7 @@
                         AYARLARI KAYDET VE DÖN ✓
                     </button>
                 </div>
-                <button id="settings-version-badge" type="button" class="settings-version-badge" title="Yüklü Sürüm & Profil">v1.6.10 (69)</button>
+                <button id="settings-version-badge" type="button" class="settings-version-badge" title="Yüklü Sürüm & Profil">v1.6.11 (70)</button>
             </div>
         </div>
 
@@ -658,6 +658,29 @@
                         🌐 Web Tarayıcıda Aç
                     </a>
                     <button id="btn-close-privacy" type="button" class="primary-btn" style="flex: 1; padding: 10px 14px;">
+                        OKUDUM VE KAPAT ✓
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- In-App Terms of Service Modal (TV & Offline Safe — Never Needs External Browser on Android TV) -->
+        <div id="screen-terms" class="overlay-screen hidden" style="z-index: 9580;">
+            <div class="modal-card" style="max-width: 680px; max-height: 88vh; overflow-y: auto; text-align: left; position: relative; border: 1.5px solid rgba(56, 189, 248, 0.5); box-shadow: 0 0 35px rgba(56, 189, 248, 0.25);">
+                <button id="btn-close-terms-x" class="modal-close-x" title="Kapat (ESC)">✕</button>
+                <h2 id="terms-modal-title" style="color: #38bdf8; margin-bottom: 6px; font-size: 22px;">📜 Marinext 2100 — Hizmet Şartları</h2>
+                <p id="terms-modal-meta" style="color: #94a3b8; font-size: 12.5px; margin-bottom: 14px;">Geliştirici: CG Studio Home • E-posta: info@erpdanisman.com</p>
+                <div id="terms-dynamic-content" style="color: #e2e8f0; font-size: 13.5px; line-height: 1.6; display: flex; flex-direction: column; gap: 10px;">
+                </div>
+                <div style="margin-top: 12px; font-size: 12px; color: #94a3b8;">
+                    🌐 <span id="terms-web-label">Resmi Web Hizmet Şartları:</span> <strong style="color:#38bdf8;">https://cgstudiohome.com/marinext2100/terms.html</strong><br>
+                    📧 <span id="terms-contact-label">İletişim / Contact:</span> <strong style="color:#ffd166;">info@erpdanisman.com</strong>
+                </div>
+                <div class="modal-buttons" style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a id="btn-terms-open-web" href="https://cgstudiohome.com/marinext2100/terms.html" target="_blank" rel="noopener" class="secondary-btn" style="flex: 1; text-align: center; text-decoration: none; padding: 10px 14px; border-color: rgba(56, 189, 248, 0.5); color: #38bdf8;">
+                        🌐 Web Tarayıcıda Aç
+                    </a>
+                    <button id="btn-close-terms" type="button" class="primary-btn" style="flex: 1; padding: 10px 14px;">
                         OKUDUM VE KAPAT ✓
                     </button>
                 </div>
@@ -1195,6 +1218,10 @@
                         </div>
                     </div>
                 </div>
+                <div id="tv-pad-wifi-notice" class="tv-wifi-notice" role="note">
+                    <span class="tv-wifi-badge">📺 ⇄ 📶 Wi-Fi ⇄ 📱</span>
+                    <span id="tv-pad-wifi-text">Telefonunuz ve Android TV aynı Wi-Fi ağına bağlı olmalıdır. Mobil veride (4G/5G) veya farklı ağda bağlantı kurulmaz.</span>
+                </div>
             </div>
         </div>
 
@@ -1204,6 +1231,7 @@
                 <div class="tv-intro-badge" id="tv-intro-badge">📺 ANDROID TV KURULUMSUZ OYUN KOLU</div>
                 <h2 id="tv-intro-title" class="tv-intro-title">📱 TELEFONUNU HEMEN OYUN KOLUNA DÖNÜŞTÜR!</h2>
                 <p id="tv-intro-sub" class="tv-intro-sub">Harici oyun konsolun yoksa dert etme! Uygulama indirmeden telefonunla anında kablosuz LAN P2P oyun kolu ve klavye olarak oyna.</p>
+                <div id="tv-intro-wifi-pill" class="tv-intro-wifi-pill">📶 TV ve Telefon aynı Wi-Fi ağında olmalıdır</div>
 
                 <div id="tv-intro-stage" class="tv-intro-stage" data-stage="1">
                     <!-- Stage 1: Portrait Phone Scanning QR on Mini TV -->
@@ -1301,8 +1329,13 @@
                 <button id="btn-close-mobile-pad-x" class="modal-close-x" title="Kapat (ESC)">✕</button>
                 <h2 id="mobile-pad-title">📺 TV OYUN KOLU MODU</h2>
                 <p id="mobile-pad-sub" class="tv-pad-sub">Android TV ekranındaki 4 haneli kodu gir. Doğrudan düşük gecikmeli LAN P2P bağlantısıyla TV'yi yönet.</p>
+                <div id="mpad-wifi-warning" class="mpad-wifi-warning" role="note">
+                    <span class="tv-wifi-badge">📺 ⇄ 📶 Wi-Fi ⇄ 📱</span>
+                    <span id="mpad-wifi-text">Telefonunuz ve Android TV aynı Wi-Fi ağında olmalıdır. Farklı ağda veya mobil veride bağlantı kurulmaz.</span>
+                </div>
                 <input id="mpad-pin-input" class="mpad-pin-input" type="tel" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off">
                 <button id="btn-mpad-connect" class="primary-btn" type="button" style="width:100%;max-width:260px;">🎮 TV'YE BAĞLAN</button>
+                <button id="btn-mpad-reconnect" class="secondary-btn mpad-reconnect-btn hidden" type="button">🔄 Yeniden Bağlan</button>
                 <div id="mobile-pad-status" class="mpad-status-line">TV ekranındaki 4 haneli kodu gir ve bağlan.</div>
             </div>
 
@@ -1325,12 +1358,16 @@
                         <button id="mpad-pause" class="secondary-btn" type="button">⏸ Duraklat</button>
                     </div>
                 </div>
-                <div id="mpad-size-panel" class="mpad-size-panel hidden" role="region" aria-label="Yön Tuşları Boyut Ayarı">
+                <div id="mpad-relay-warning" class="mpad-relay-warning hidden" role="status">
+                    <span id="mpad-relay-warn-text">📶 Bulut Yedek modundasınız — gecikmesiz oyun için TV ile aynı Wi-Fi ağına bağlanın.</span>
+                    <button id="btn-mpad-dismiss-relay" class="mpad-relay-warn-close" type="button" aria-label="Kapat">✕</button>
+                </div>
+                <div id="mpad-size-panel" class="mpad-size-panel hidden" role="region" aria-label="Oyun Tuşları Boyut Ayarı">
                     <div class="mpad-size-head">
-                        <span id="mpad-size-title">◀ ▶ Yön Tuşları &amp; Dokunma Alanı</span>
+                        <span id="mpad-size-title">🎮 Oyun Tuşları &amp; Dokunma Alanı</span>
                         <strong id="mpad-size-val" class="mpad-size-badge">100%</strong>
                     </div>
-                    <input id="mpad-size-slider" class="mpad-size-slider" type="range" min="80" max="155" step="5" value="100" aria-label="Yön Tuşu Boyutu">
+                    <input id="mpad-size-slider" class="mpad-size-slider" type="range" min="80" max="155" step="5" value="100" aria-label="Oyun Tuşları Boyutu">
                     <div class="mpad-size-actions">
                         <button id="btn-mpad-size-reset" class="secondary-btn" type="button">↺ Sıfırla</button>
                         <button id="btn-mpad-size-done" class="primary-btn" type="button">✓ Tamam</button>
