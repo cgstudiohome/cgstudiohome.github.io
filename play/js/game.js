@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 69;
-const MARINEXT_APP_VERSION_NAME = "1.6.10";
+const MARINEXT_APP_VERSION_CODE = 70;
+const MARINEXT_APP_VERSION_NAME = "1.6.11";
 
 const HERO_CHARACTERS_CATALOG = [
     {
@@ -4132,6 +4132,11 @@ class Game {
             privacyScreen.classList.add("hidden");
             return true;
         }
+        const termsScreen = document.getElementById("screen-terms");
+        if (termsScreen && !termsScreen.classList.contains("hidden")) {
+            termsScreen.classList.add("hidden");
+            return true;
+        }
         const act2LockedScreen = document.getElementById("screen-act2-locked");
         if (act2LockedScreen && !act2LockedScreen.classList.contains("hidden")) {
             act2LockedScreen.classList.add("hidden");
@@ -5346,17 +5351,30 @@ class Game {
                 if (typeof window.applyMarinextExtendedUI === "function") {
                     window.applyMarinextExtendedUI(this);
                 }
+                const webPrivBtn = document.getElementById("btn-privacy-open-web");
+                if (webPrivBtn) webPrivBtn.classList.toggle("hidden", this.isAndroidTvMode() && this.isNativeAndroid());
                 const privModal = document.getElementById("screen-privacy");
                 if (privModal) privModal.classList.remove("hidden");
+                if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") window.MarinextTV.scheduleFocusSync(60);
             });
         }
         const btnVipTerms = document.getElementById("btn-vip-terms");
         if (btnVipTerms) {
             btnVipTerms.addEventListener("click", () => {
                 window.sfx.coin();
-                this.openExternalUrlSafe("https://cgstudiohome.com/marinext2100/terms.html");
+                this.openTermsModal();
             });
         }
+        const closeTermsHandler = () => {
+            window.sfx.coin();
+            const termsModal = document.getElementById("screen-terms");
+            if (termsModal) termsModal.classList.add("hidden");
+            if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") window.MarinextTV.scheduleFocusSync(60);
+        };
+        const btnCloseTerms = document.getElementById("btn-close-terms");
+        if (btnCloseTerms) btnCloseTerms.addEventListener("click", closeTermsHandler);
+        const btnCloseTermsX = document.getElementById("btn-close-terms-x");
+        if (btnCloseTermsX) btnCloseTermsX.addEventListener("click", closeTermsHandler);
 
         const btnOpenPrivacy = document.getElementById("btn-open-privacy");
         if (btnOpenPrivacy) {
@@ -6844,6 +6862,10 @@ class Game {
         setTxtBt("btn-mpad-size-done", "mpadSizeDone");
         setTxtBt("mpad-pause", "mobilePadPauseBtn");
         setTxtBt("mpad-nav-back", "mobilePadBackBtn");
+        setTxtBt("mpad-wifi-text", "mpadWifiWarn");
+        setTxtBt("tv-pad-wifi-text", "tvPadWifiWarning");
+        setTxtBt("tv-intro-wifi-pill", "tvIntroWifiPill");
+        if (typeof this.renderTermsModalUI === "function") this.renderTermsModalUI();
         if (window.MarinextTvPad) {
             if (typeof window.MarinextTvPad.renderHostModalUI === "function") window.MarinextTvPad.renderHostModalUI();
             if (typeof window.MarinextTvPad.renderIntroShowcaseTexts === "function") window.MarinextTvPad.renderIntroShowcaseTexts();
@@ -14675,6 +14697,9 @@ class Game {
                 if (vipScreen && !vipScreen.classList.contains("hidden")) {
                     this.renderVipStoreUI();
                 }
+                if (this.isAndroidTvMode() && window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                    window.MarinextTV.scheduleFocusSync(120);
+                }
             } catch (e) {}
         };
 
@@ -14704,6 +14729,9 @@ class Game {
                 const vipScreen = document.getElementById("screen-vip-store");
                 if (vipScreen && !vipScreen.classList.contains("hidden")) {
                     this.renderVipStoreUI();
+                }
+                if (this.isAndroidTvMode() && window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                    window.MarinextTV.scheduleFocusSync(120);
                 }
                 const charScreen = document.getElementById("screen-character");
                 if (charScreen && !charScreen.classList.contains("hidden")) {
@@ -14766,6 +14794,16 @@ class Game {
                 const msg = (window.getMarinextBillingText && window.getMarinextBillingText(this.lang, "tvBrowserUnavailable"))
                     || "ℹ️ Destek & Sürüm Notları: https://cgstudiohome.com/marinext2100/ • E-posta: info@erpdanisman.com";
                 this.showQuickToast(msg, "#38bdf8", 4800);
+            } catch (e) {}
+        };
+
+        window.onMarinextNativeToast = (msgKey, fallbackText) => {
+            try {
+                const localized = (window.getMarinextBillingText && msgKey)
+                    ? window.getMarinextBillingText(this.lang, msgKey)
+                    : "";
+                const finalMsg = localized || fallbackText || "";
+                if (finalMsg) this.showQuickToast(finalMsg, "#38bdf8", 3400);
             } catch (e) {}
         };
 
@@ -14844,6 +14882,37 @@ class Game {
         if (isTroll || isAct2) return true;
         const limit = (window.MARINEXT_BILLING_CONFIG && window.MARINEXT_BILLING_CONFIG.tvFreeLevelLimit) || 15;
         return Number(levelIdx) >= limit;
+    }
+
+    renderTermsModalUI() {
+        const bt = (k) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k) : "");
+        const setTxt = (id, key) => {
+            const el = document.getElementById(id);
+            const val = bt(key);
+            if (el && val) el.textContent = val;
+        };
+        setTxt("terms-modal-title", "termsTitle");
+        setTxt("terms-modal-meta", "termsMeta");
+        setTxt("terms-web-label", "termsWebLabel");
+        setTxt("terms-contact-label", "termsContactLabel");
+        setTxt("btn-terms-open-web", "termsOpenWeb");
+        setTxt("btn-close-terms", "termsCloseBtn");
+        const bodyEl = document.getElementById("terms-dynamic-content");
+        const html = bt("termsBodyHtml");
+        if (bodyEl && html) bodyEl.innerHTML = html;
+        const webBtn = document.getElementById("btn-terms-open-web");
+        if (webBtn) {
+            webBtn.classList.toggle("hidden", this.isAndroidTvMode() && this.isNativeAndroid());
+        }
+    }
+
+    openTermsModal() {
+        this.renderTermsModalUI();
+        const modal = document.getElementById("screen-terms");
+        if (modal) modal.classList.remove("hidden");
+        if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+            window.MarinextTV.scheduleFocusSync(60);
+        }
     }
 
     openExternalUrlSafe(url) {
@@ -15005,7 +15074,7 @@ class Game {
         };
         let grantedAny = false;
 
-        if (this.billingEntitlements && this.billingEntitlements.removeAdsLifetime && !this.lifetimeBonusClaimed) {
+        if (this.billingEntitlements && (this.billingEntitlements.removeAdsLifetime || this.billingEntitlements.tvVipLifetime) && !this.lifetimeBonusClaimed) {
             this.lifetimeBonusClaimed = true;
             this.addGoldCoins(cfg.lifetimeCoins || 1500, false);
             this.addEmeralds(cfg.lifetimeEmeralds || 50, false);
@@ -15056,7 +15125,11 @@ class Game {
         const btnMapVip = document.getElementById("btn-map-vip");
         if (btnMapVip) {
             btnMapVip.classList.remove("vip-state-vip", "vip-state-lifetime");
-            if (this.hasVipPass()) {
+            const isLifetimeVip = Boolean(this.billingEntitlements && this.billingEntitlements.tvVipLifetime);
+            if (isLifetimeVip) {
+                btnMapVip.textContent = bt("btnMapVipLifetime") || "💎 VIP ÖMÜR BOYU";
+                btnMapVip.classList.add("vip-state-vip");
+            } else if (this.hasVipPass()) {
                 const isCanceling = Boolean(this.billingEntitlements.verifiedOnline && !this.billingEntitlements.autoRenewing);
                 btnMapVip.textContent = isCanceling
                     ? (bt("btnMapVipCanceling") || "👑 VIP (SÜRE SONUNA DEK)")
