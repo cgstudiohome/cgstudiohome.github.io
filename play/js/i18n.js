@@ -7098,123 +7098,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.6.9" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.6.10" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🎮 v1.6.9 Kusursuz Yeniden Bağlantı & Hızlı Bölüm Sonu Tuşları",
-        "subtitle": "Telefon kumandası artık bağlantıyı kestikten sonra yeniden QR okutulduğunda anında tam güçle çalışır, Android TV haritasında seçili bölüm tekrar OK ile hemen başlar ve bölüm sonu/yenilgi pencerelerinde hızlı aksiyon tuşları açılır!",
+        "title": "🎛️ v1.6.10 Özelleştirilebilir Yön Tuşu & Dokunma Alanı Ölçeği",
+        "subtitle": "Telefon kumandası üzerinden Sol/Sağ yön tuşlarını ve çevrelerindeki dokunma hassasiyet halkasını sürgülü ayar çubuğuyla tam elinize göre büyütüp küçültebilirsiniz!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🔄", "title": "Sorunsuz Telefon Kumandası Yeniden Bağlantısı", "desc": "Oyun açıkken telefondan bağlantıyı kesip TV'deki yeni QR kodu tekrar okuttuğunuzda Android TV'yi yeniden başlatmadan tüm tuşlar anında yanıt verir." },
-            { "icon": "🎯", "title": "Android TV Haritasında Tekrar OK ile Anında Başlatma", "desc": "Haritada seçtiğiniz bölümün üzerindeyken yön tuşlarıyla aşağı inmeden kumandanın OK tuşuna tekrar basarak doğrudan bölüme girebilirsiniz." },
-            { "icon": "⚡", "title": "Bölüm Sonu & Yenilgi Ekranında Özel Telefon Tuşları", "desc": "TV ekranında yenilgi veya zafer penceresi açıldığında yalnızca o anda görünmek üzere telefon kumandasının solunda Baştan Oyna & Harita, sağında ise Sonraki Bölüm tuşları belirir." },
-            { "icon": "🌍", "title": "9 Dilde Tam Eşzamanlı Kumanda Dili", "desc": "Hızlı işlem tuşları ve bağlantı mesajları oyunda seçtiğiniz 9 dilden biriyle otomatik güncellenir." },
-            { "icon": "✨", "title": "200 Bölüm & 120 FPS Kusursuz Konsol Deneyimi", "desc": "Hareketli platformlar, canlı telefon klavyesi ve TV görsel rehberiyle daha akıcı bir serüven sizleri bekliyor." }
+            { "icon": "🎛️", "title": "Canlı Sürükleme Çubuğuyla Yön Tuşu Boyutlandırma", "desc": "Kumanda üst çubuğundaki '🎛️ Boyut' düğmesine dokunup sürgüyü %80 ile %155 arasında kaydırarak Sol/Sağ tuşlarını anında büyütüp küçültebilirsiniz." },
+            { "icon": "🎯", "title": "Canlı Dokunma Etki Alanı Önizlemesi", "desc": "Ayar çubuğu açıkken butonların etrafındaki genişletilmiş dokunma etki halkası kesikli çizgiyle canlı gösterilir; parmak kaydırmaları çok daha rahat algılanır." },
+            { "icon": "💾", "title": "Cihaz Hafızasında Kalıcı Kayıt & Tek Tuşla Sıfırlama", "desc": "Seçtiğiniz boyut aynı telefonda sonraki bağlantılarda da korunur; dilediğinizde 'Sıfırla' ile %100 varsayılana dönebilirsiniz." },
+            { "icon": "🔄", "title": "Yeniden Bağlantı, TV Harita OK & Hızlı Bölüm Sonu Tuşları", "desc": "Sorunsuz QR yeniden bağlantısı, haritada ikinci OK ile anında başlama ve bölüm sonu sol/sağ hızlı tuşlarıyla birlikte çalışır." },
+            { "icon": "🌍", "title": "9 Dilde Tam Yerelleştirme", "desc": "Web ve uygulama içi telefon kumandalarının boyut ayar paneli dahil tüm arayüzü 9 dilde eksiksiz sunulur." }
         ]
     },
     "en": {
-        "title": "🎮 v1.6.9 Seamless Phone Reconnect & Quick Modal Actions",
-        "subtitle": "Phone gamepad reconnects at full responsiveness after disconnecting without restarting Android TV, TV map launches any selected level on the next OK press, and dedicated Retry / Map / Next Level buttons appear automatically on death or victory!",
+        "title": "🎛️ v1.6.10 Custom Direction Key & Touch Zone Slider",
+        "subtitle": "Resize the Left/Right directional buttons and their surrounding touch hit-area directly on your phone gamepad with a smooth live slider!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🔄", "title": "Rock-Solid Phone Gamepad Reconnect", "desc": "Disconnecting from your phone and scanning a fresh TV QR code while the game stays open now reconnects cleanly with every button responding right away—zero TV restart needed." },
-            { "icon": "🎯", "title": "Press OK Again on TV Map to Launch Immediately", "desc": "Highlighting an already selected level on the Android TV map and pressing OK launches the stage right away without navigating down to Start Level, alongside clearer cursor focus." },
-            { "icon": "⚡", "title": "Contextual Retry, Map & Next Level Phone Buttons", "desc": "When the TV defeat, victory or pause popup opens, dedicated Replay Level & Map buttons appear on the left and Next Level / Resume on the right—hiding automatically as soon as the popup closes." },
-            { "icon": "🌍", "title": "Full 9-Language Sync Across TV & Phone", "desc": "All contextual action buttons and connection alerts automatically match the active game language across all 9 supported languages." },
-            { "icon": "✨", "title": "Polished 200-Stage Console & Keyboard Flow", "desc": "Enjoy effortless switching between TV remote, phone gamepad, phone typing keyboard and external controllers." }
+            { "icon": "🎛️", "title": "Live Drag Slider for Direction Buttons (80% – 155%)", "desc": "Tap the '🎛️ Size' button on the phone gamepad top bar and drag the slider to shrink or enlarge the Left/Right controls smoothly in real time." },
+            { "icon": "🎯", "title": "Visual Touch Hit-Area Preview Ring", "desc": "While the slider is open, dashed rings highlight the expanded touch zone around each arrow button, helping thumb slides catch seamlessly." },
+            { "icon": "💾", "title": "Saved Automatically & One-Tap Reset", "desc": "Your chosen size stays saved across reconnects on your phone, and Reset restores the 100% default scale anytime." },
+            { "icon": "🔄", "title": "Built on v1.6.9 Reconnect & Modal Quick Actions", "desc": "Works alongside instant QR reconnect recovery, TV map double-OK launch, and left/right death & victory quick buttons." },
+            { "icon": "🌍", "title": "Synchronized in All 9 Languages", "desc": "Both web and in-app phone gamepads display every sizing label and control in all 9 game languages." }
         ]
     },
     "ko": {
-        "title": "🎮 v1.6.9 완벽한 폰 재연결 & 스테이지 종료 빠른 버튼",
-        "subtitle": "이제 TV 앱을 다시 시작하지 않아도 폰 게임패드를 끊었다가 QR로 바로 다시 연결할 수 있으며, 지도에서 선택된 스테이지를 OK 두 번으로 즉시 시작하고 결과 팝업 전용 버튼이 나타납니다!",
+        "title": "🎛️ v1.6.10 방향키 크기 & 터치 영역 조절 슬라이더",
+        "subtitle": "이제 스마트폰 게임패드에서 슬라이더를 드래그해 좌/우 방향키와 주변 터치 반응 영역을 내 손 크기에 맞게 실시간으로 조절할 수 있습니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🔄", "title": "끊김 없는 스마트폰 게임패드 재연결", "desc": "게임 중 폰 연결을 해제한 뒤 새 QR 코드를 스캔해도 TV 앱을 재실행하지 않고 모든 버튼이 즉시 정상 작동합니다." },
-            { "icon": "🎯", "title": "Android TV 지도에서 OK 한 번 더 눌러 바로 시작", "desc": "지도에서 이미 선택한 스테이지 위에서 방향키 이동 없이 OK를 다시 누르면 곧바로 플레이가 시작됩니다." },
-            { "icon": "⚡", "title": "실패·클리어 팝업 시 폰 화면 좌우 전용 버튼", "desc": "TV에 결과 팝업이 뜰 때만 폰 왼쪽에 다시 시작/지도, 오른쪽에 다음 레벨 버튼이 자동으로 나타납니다." },
-            { "icon": "🌍", "title": "9개 국어 자동 동기화", "desc": "빠른 조작 버튼과 연결 안내가 게임에서 선택한 언어로 즉시 표시됩니다." },
-            { "icon": "✨", "title": "200개 스테이지 120 FPS 콘솔 플레이 완성", "desc": "움직이는 플랫폼과 실시간 폰 키보드, 스마트 TV 조작이 더욱 쾌적해졌습니다." }
+            { "icon": "🎛️", "title": "80%–155% 방향키 크기 조절 슬라이더", "desc": "상단 '🎛️ 크기' 버튼을 누르고 바를 움직이면 좌/우 방향 버튼과 간격이 즉시 커지거나 작아집니다." },
+            { "icon": "🎯", "title": "터치 유효 영역 실시간 미리보기", "desc": "조절 중 버튼 주변의 확장된 터치 영역이 점선 원으로 표시되어 엄지 슬라이드 조작이 한결 정교해집니다." },
+            { "icon": "💾", "title": "자동 저장 및 원터치 초기화", "desc": "설정한 크기는 휴대폰에 저장되어 다음 연결 때도 유지되며, 언제든 100% 기본값으로 초기화할 수 있습니다." },
+            { "icon": "🔄", "title": "재연결·지도 더블 OK·결과 빠른 버튼 완비", "desc": "끊김 없는 QR 재연결과 결과 화면 좌우 빠른 조작 버튼과 완벽히 어우러집니다." },
+            { "icon": "🌍", "title": "9개 국어 완벽 지원", "desc": "웹 및 앱 내 게임패드 모두 9개 언어로 크기를 조절할 수 있습니다." }
         ]
     },
     "ja": {
-        "title": "🎮 v1.6.9 スムーズな再接続＆結果画面クイックボタン",
-        "subtitle": "スマホから切断したあとTVを再起動しなくてもQRコード再スキャンですぐ全ボタンが使えるようになり、マップの選択中ステージをもう一度OKですぐ開始できます！",
+        "title": "🎛️ v1.6.10 方向キーサイズ＆タッチ範囲調整スライダー",
+        "subtitle": "スマホゲームパッド上のスライダーを動かして、左右方向キーの大きさと周囲のタッチ判定エリアを好みのサイズに調整できるようになりました！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🔄", "title": "スマホコントローラーの安定再接続", "desc": "プレイ中にスマホ側から切断して新しいQRコードを読み取り直しても、TVアプリを再起動せず全ボタンが即座に反応します。" },
-            { "icon": "🎯", "title": "TVマップで選択中ステージをOK再押しですぐ開始", "desc": "カーソルを下ボタンへ動かさなくても、選んだステージ上でもう一度OKを押せば即座にスタートできます。" },
-            { "icon": "⚡", "title": "ミス・クリア時だけのスマホ専用クイックボタン", "desc": "結果ポップアップ表示中だけ、スマホ左側に「やり直す・マップ」、右側に「次のステージ」ボタンが出現します。" },
-            { "icon": "🌍", "title": "全9言語のゲーム言語と完全連動", "desc": "ゲーム内の言語切り替えに合わせてスマホ側ボタン表示も自動で切り替わります。" },
-            { "icon": "✨", "title": "200ステージを快適TVコンソール体験", "desc": "ライブキーボードやアニメ案内と合わせてさらに遊びやすくなりました。" }
+            { "icon": "🎛️", "title": "リアルタイム方向キーサイズ調整 (80%〜155%)", "desc": "上部の「🎛️ サイズ」を押してバーをスライドするだけで、左右ボタンと判定エリアが瞬時に拡大・縮小します。" },
+            { "icon": "🎯", "title": "タッチ有効エリアの点線プレビュー表示", "desc": "調整パネル表示中はボタン外側の広いタッチ範囲が点線で可視化され、指を滑らせた時の反応も滑らかです。" },
+            { "icon": "💾", "title": "自動保存＆ワンタップリセット", "desc": "お好みのサイズは端末に保存され次回接続時も維持。リセットボタンですぐ100%に戻せます。" },
+            { "icon": "🔄", "title": "再接続＆クイック結果ボタンと完全連動", "desc": "v1.6.9の安定再接続やTVマップ2回OK起動、結果画面クイックボタンともシームレスに連携します。" },
+            { "icon": "🌍", "title": "全9言語フル対応", "desc": "Web・アプリ内ゲームパッドともに9言語すべてで表示されます。" }
         ]
     },
     "zh": {
-        "title": "🎮 v1.6.9 无缝重连手机手柄 & 通关/失败快捷按钮",
-        "subtitle": "断开手机手柄后再次扫码无需重启电视应用即可全键秒连；TV 地图选定关卡后再按 OK 直接进入游玩，弹出结算窗口时手机自动出现左右快捷按键！",
+        "title": "🎛️ v1.6.10 方向键与触控区域大小滑动调节",
+        "subtitle": "现在可以在手机手柄界面直接拖动滑动条，自由放大或缩小左/右方向键及其周围的触控感应范围！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🔄", "title": "手机手柄断开后再扫码立即可用", "desc": "在游戏运行中从手机端断开并重新扫描电视上的新二维码，无需重启电视游戏即可恢复全部按键操控。" },
-            { "icon": "🎯", "title": "Android TV 地图连按确认键直接开局", "desc": "在地图上选中已解锁关卡后再次按下 OK 即可立即开始关卡，无需手动将光标移到底部开始按钮。" },
-            { "icon": "⚡", "title": "胜负弹窗专属手机左右快捷操作", "desc": "仅当电视弹出失败或过关窗口时，手机左侧显示重玩与地图按钮、右侧显示下一关按钮，关闭即隐藏。" },
-            { "icon": "🌍", "title": "9 种语言实时同步", "desc": "手机端快捷按钮与提示文字自动匹配电视当前选择的全部 9 种游戏语言。" },
-            { "icon": "✨", "title": "200 关 120 FPS 主机体验全面升级", "desc": "动感平台物理、电视动态引导与实时键盘全面打磨完善。" }
+            { "icon": "🎛️", "title": "80%–155% 方向键实时缩放滑块", "desc": "点击顶部“🎛️ 大小”并拖动滑块，即可实时放大或缩小左右方向按钮。" },
+            { "icon": "🎯", "title": "触控有效区域虚线预览圈", "desc": "开启大小调节时，按钮四周扩大的触控感应圈会以虚线高亮显示，拇指滑动切换更跟手。" },
+            { "icon": "💾", "title": "自动记忆与一键重置", "desc": "调整后的尺寸会自动保存在手机中，随时可一键恢复 100% 默认比例。" },
+            { "icon": "🔄", "title": "结合无缝重连与弹窗快捷按钮", "desc": "与无重启重连、TV地图连按确认开局及胜负快捷按键协同工作。" },
+            { "icon": "🌍", "title": "全 9 种语言完整同步", "desc": "网页与内置手机手柄均支持 9 种游戏语言。" }
         ]
     },
     "ru": {
-        "title": "🎮 v1.6.9 Надёжное переподключение и быстрые кнопки экрана итогов",
-        "subtitle": "После отключения с телефона повторное сканирование QR сразу активирует все кнопки без перезапуска ТВ, выбранный уровень запускается повторным OK, а в окне победы или поражения появляются быстрые кнопки на смартфоне!",
+        "title": "🎛️ v1.6.10 Регулировка размера кнопок и зоны касания",
+        "subtitle": "Теперь прямо на экране смартфона-геймпада можно плавно изменять размер стрелок Влево/Вправо и их активную зону касания ползунком от 80% до 155%!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🔄", "title": "Мгновенное переподключение геймпада-телефона", "desc": "Если отключиться со смартфона и снова отсканировать QR-код на ТВ, все кнопки управления работают сразу — перезагружать игру на телевизоре больше не нужно." },
-            { "icon": "🎯", "title": "Повторное нажатие OK на карте ТВ сразу запускает уровень", "desc": "На выбранном этапе достаточно нажать OK ещё раз — не нужно опускать курсор на нижнюю кнопку старта." },
-            { "icon": "⚡", "title": "Контекстные кнопки «Заново», «Карта» и «След. уровень»", "desc": "Когда на ТВ открывается окно поражения или победы, слева на телефоне появляются «Заново» и «Карта», а справа — «След. уровень», автоматически исчезая после закрытия окна." },
-            { "icon": "🌍", "title": "Полная синхронизация на всех 9 языках", "desc": "Надписи на быстрых кнопках и уведомления о связи автоматически переводятся на выбранный язык игры." },
-            { "icon": "✨", "title": "Идеальный консольный комфорт на 200 уровнях", "desc": "Движущиеся платформы, живая клавиатура и понятный фокус на Android TV." }
+            { "icon": "🎛️", "title": "Плавный ползунок размера стрелок (80% – 155%)", "desc": "Нажмите «🎛️ Размер» в верхней панели и перетащите ползунок, чтобы подобрать удобный масштаб кнопок движения." },
+            { "icon": "🎯", "title": "Наглядный контур зоны касания", "desc": "При открытом ползунке вокруг стрелок отображается пунктирный круг увеличенной сенсорной области для точных движений." },
+            { "icon": "💾", "title": "Сохранение на устройстве и быстрый сброс", "desc": "Выбранный размер запоминается между сеансами, а кнопка сброса мгновенно возвращает 100%." },
+            { "icon": "🔄", "title": "Совместимо с переподключением и кнопками итогов", "desc": "Работает вместе с мгновенным переподключением, двойным OK на карте ТВ и контекстными кнопками экрана итогов." },
+            { "icon": "🌍", "title": "Поддержка всех 9 языков", "desc": "Панель размера переведена на все 9 языков в веб-версии и приложении." }
         ]
     },
     "it": {
-        "title": "🎮 v1.6.9 Riconnessione Perfetta & Tasti Rapidi di Fine Livello",
-        "subtitle": "Dopo esserti disconnesso dal telefono, la nuova scansione QR risponde subito senza riavviare la TV, sulla mappa il secondo OK avvia subito il livello e nei popup appaiono tasti dedicati!",
+        "title": "🎛️ v1.6.10 Regolazione Dimensioni Tasti & Area Tocco",
+        "subtitle": "Ingrandisci o riduci dal vivo i tasti Sinistra/Destra e la rispettiva area tattile con un pratico cursore direttamente sul gamepad del telefono!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🔄", "title": "Riconnessione Gamepad Mobile Sempre Reattiva", "desc": "Disconnettendo il telefono e inquadrando un nuovo codice QR a gioco aperto, tutti i tasti del controller tornano subito attivi senza riavviare l'app sulla TV." },
-            { "icon": "🎯", "title": "Secondo OK sulla Mappa TV per Avviare Subito", "desc": "Selezionando un livello sbloccato sulla mappa TV e ripremendo OK la partita inizia subito senza scorrere in basso, con cursore sempre chiaro." },
-            { "icon": "⚡", "title": "Tasti Rapidi Contestuali per Sconfitta e Vittoria", "desc": "Quando appare il popup di fine livello sulla TV, compaiono Rigioca e Mappa a sinistra e Livello Succ. a destra sul telefono, sparendo appena si chiude." },
-            { "icon": "🌍", "title": "Sincronizzazione Automatica in Tutte le 9 Lingue", "desc": "Etichette e avvisi del gamepad si adattano all'istante alla lingua attiva sulla TV." },
-            { "icon": "✨", "title": "200 Livelli a 120 FPS Ancora più Fluidi", "desc": "Tutto pronto per giocare al massimo su TV e smartphone." }
+            { "icon": "🎛️", "title": "Cursore Dimensioni Direzione (80% – 155%)", "desc": "Tocca '🎛️ Dim.' in alto sul gamepad e trascina la barra per adattare i tasti alle tue dita in tempo reale." },
+            { "icon": "🎯", "title": "Anteprima Visiva dell'Area Tattile", "desc": "Durante la regolazione un cerchio tratteggiato mostra la zona sensibile espansa attorno ai pulsanti." },
+            { "icon": "💾", "title": "Salvataggio Automatico & Ripristino Rapido", "desc": "La scala scelta resta salvata tra le sessioni e può essere ripristinata al 100% in un tocco." },
+            { "icon": "🔄", "title": "Piena Sinergia con Riconnessione & Tasti Rapidi", "desc": "Si unisce alla riconnessione QR istantanea, doppio OK su mappa TV e tasti di fine livello." },
+            { "icon": "🌍", "title": "Sincronizzazione in Tutte le 9 Lingue", "desc": "Disponibile in 9 lingue sia su web che nell'app mobile." }
         ]
     },
     "es": {
-        "title": "🎮 v1.6.9 Reconexión Instantánea y Botones Rápidos de Fin de Nivel",
-        "subtitle": "Al desconectar desde el móvil y volver a escanear el QR todos los botones responden al instante sin reiniciar la TV, el mapa inicia el nivel al repetir OK y el móvil muestra accesos rápidos en victoria o derrota.",
+        "title": "🎛️ v1.6.10 Tamaño Ajustable de Dirección y Zona Táctil",
+        "subtitle": "Ajusta al instante el tamaño de los botones Izquierda/Derecha y su área sensible al tacto con la barra deslizante del mando móvil.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🔄", "title": "Reconexión Impecable del Mando Móvil", "desc": "Si desconectas desde el teléfono y escaneas un nuevo código QR con el juego abierto, todos los botones funcionan al momento sin reiniciar la app en Android TV." },
-            { "icon": "🎯", "title": "Doble OK en el Mapa TV para Iniciar al Instante", "desc": "Al pulsar OK sobre un nivel ya seleccionado en el mapa de TV se lanza de inmediato sin bajar hasta el botón inferior, con foco visual más claro." },
-            { "icon": "⚡", "title": "Botones Contextuales de Reintentar, Mapa y Siguiente", "desc": "Solo mientras aparece el diálogo de derrota, victoria o pausa en la TV, el mando muestra Reintentar y Mapa a la izquierda y Siguiente a la derecha." },
-            { "icon": "🌍", "title": "Sincronización Total en los 9 Idiomas", "desc": "Los accesos rápidos y mensajes cambian al instante al idioma activo elegido en tu televisor." },
-            { "icon": "✨", "title": "Experiencia de Consola Pulida en 200 Niveles", "desc": "Controles suaves, teclado remoto y guía animada listos para jugar." }
+            { "icon": "🎛️", "title": "Barra Deslizante de Tamaño (80% – 155%)", "desc": "Pulsa '🎛️ Tamaño' arriba y desliza para ampliar o reducir los botones direccionales a tu gusto." },
+            { "icon": "🎯", "title": "Vista Previa de la Zona Táctil", "desc": "Al ajustar se muestra un anillo discontinuo con el área táctil ampliada para que deslizar el pulgar sea súper cómodo." },
+            { "icon": "💾", "title": "Guardado Persistente y Reinicio en un Toque", "desc": "Tu escala elegida se conserva entre conexiones y puedes volver al 100% cuando quieras." },
+            { "icon": "🔄", "title": "Reconexión Sin Reinicios y Botones de Fin de Nivel", "desc": "Todo integrado con el mapa TV de doble OK y accesos rápidos contextuales." },
+            { "icon": "🌍", "title": "Disponible en los 9 Idiomas", "desc": "Tanto el mando web como el de la app se traducen a los 9 idiomas del juego." }
         ]
     },
     "fr": {
-        "title": "🎮 v1.6.9 Reconnexion Fiable & Boutons Rapides de Fin de Niveau",
-        "subtitle": "Après déconnexion sur mobile, un nouveau scan QR réactive instantanément chaque touche sans redémarrer la TV, un double OK sur la carte lance le niveau et des boutons contextuels apparaissent à l'écran de fin !",
+        "title": "🎛️ v1.6.10 Taille Réglable des Flèches & Zone Tactile",
+        "subtitle": "Agrandissez ou réduisez en direct les boutons Gauche/Droite et leur zone de détection tactile grâce au curseur sur la manette mobile !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🔄", "title": "Reconnexion Parfaite de la Manette Mobile", "desc": "En quittant depuis le téléphone puis en scannant un nouveau QR code à chaud, toutes les commandes répondent immédiatement sans relancer le jeu sur Android TV." },
-            { "icon": "🎯", "title": "Double OK sur la Carte TV pour Jouer Tout de Suite", "desc": "Appuyer de nouveau sur OK sur un niveau déjà sélectionné lance la partie sans descendre vers le bouton Jouer, avec un curseur plus lisible." },
-            { "icon": "⚡", "title": "Boutons Contextuels Rejouer, Carte & Niveau Suivant", "desc": "Uniquement lorsque la fenêtre de défaite, victoire ou pause s'ouvre sur la TV, Rejouer et Carte s'affichent à gauche et Niveau Suivant à droite." },
-            { "icon": "🌍", "title": "Traduction Automatique dans les 9 Langues", "desc": "Tous les boutons rapides et alertes de connexion suivent automatiquement la langue active du jeu." },
-            { "icon": "✨", "title": "Expérience Console 200 Niveaux à 120 FPS", "desc": "Plateformes stables, clavier mobile en direct et navigation TV peaufinés." }
+            { "icon": "🎛️", "title": "Curseur de Taille en Direct (80% – 155%)", "desc": "Appuyez sur « 🎛️ Taille » en haut et faites glisser la barre pour adapter la taille des flèches à votre main." },
+            { "icon": "🎯", "title": "Aperçu Visuel de la Zone Tactile", "desc": "Pendant le réglage, un cercle en pointillés révèle la zone tactile élargie autour des boutons pour des glissements fluides." },
+            { "icon": "💾", "title": "Mémoire Persistante & Réinitialisation", "desc": "Votre réglage est conservé sur le téléphone et réinitialisable à 100% en un seul geste." },
+            { "icon": "🔄", "title": "Reconnexion Fluide & Boutons de Fin de Niveau", "desc": "Complète la reconnexion QR instantanée, le double OK carte TV et les actions rapides victoire/défaite." },
+            { "icon": "🌍", "title": "Traduction Complète en 9 Langues", "desc": "Manette web et manette intégrée synchronisées dans les 9 langues." }
         ]
     }
 };
