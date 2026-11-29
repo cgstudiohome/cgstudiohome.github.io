@@ -7098,123 +7098,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.6.7" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.6.8" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🛸 v1.6.7 Hareketli Platform Dengesi & Konsol Görünümlü Telefon Kumandası",
-        "subtitle": "11. Bölüm Lav Vadisi ve tüm hareketli kaide/asansör platformları artık kaya gibi sağlam! Ayrıca telefon oyun kolunuz orta logo ve %30 büyütülmüş menü tuşlarıyla yenilendi.",
+        "title": "📱 v1.6.8 TV Hareketli Telefon Tanıtımı & Canlı Telefon Klavyesi",
+        "subtitle": "Android TV'niz artık harici konsol olmadığında 3 adımlı görsel rehberle karşılar, Telefon Kumandası butonunu bağlanınca yeşile çevirir ve TV'de yorum/isim yazarken telefon klavyenizi anında açar!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🛸", "title": "Hareketli Kaide ve Asansörlerde Sıfır Kayma", "desc": "11. Bölüm Lav Vadisi dahil tüm bölümlerde hareket eden kaidelere atladığınızda karakterin sağ uçtan sol uca sıçraması veya platformdan düşmesi tamamen giderildi." },
-            { "icon": "⚡", "title": "120 FPS İpek Gibi Platform Akıcılığı", "desc": "Tüm yatay, dikey ve çapraz hareketli platformlar ile gizli oda asansörleri yüksek yenileme hızında pürüzsüz takip eder; dikey inişlerde dahi ayağınız platformdan kopmaz." },
-            { "icon": "🎨", "title": "Konsol Temalı Merkez Logo & Ambiyans Kapağı", "desc": "Telefon kumandasının orta boşluğuna butonları hiç etkilemeyen Marinext 2100 logosu ve hafif atmosferik arka plan eklendi; Menü Tuşları açıldığında logo zarifçe gizlenir." },
-            { "icon": "🧭", "title": "%30 Büyütülmüş Menü Yön Tuş Takımı", "desc": "Telefon kumandası ortasındaki klavye düzeni menü okları, OK ve Geri butonları %30 büyütülerek dokunma konforu artırıldı." },
-            { "icon": "🛡️", "title": "Tam Uyumlu TV + Telefon + Tablet Deneyimi", "desc": "Tüm iyileştirmeler 200 bölümde, TV kumandası dahil 9 dilde eksiksiz çalışacak şekilde doğrulandı." }
+            { "icon": "🎬", "title": "Android TV'de 3 Adımlı Hareketli Bağlantı Rehberi", "desc": "Oyun açıldığında bağlı bir oyun konsolu yoksa kendi dilinizde hareketli telefon maketleriyle kolay kurulum rehberi çıkar; dilediğinizde geçebilir veya bir daha göstermemeyi seçebilirsiniz." },
+            { "icon": "🟢", "title": "Haritada Yeşil 'Telefon Bağlandı' Durum Göstergesi", "desc": "Telefonunuzu eşleştirip harita ekranına döndüğünüzde buton otomatik olarak yeşil '🟢 TELEFON BAĞLANDI' rozetine dönüşür." },
+            { "icon": "⌨️", "title": "TV Metin Alanlarında Canlı Telefon Klavyesi", "desc": "Android TV'de Geri Bildirim veya Kahraman İsmi kutusuna gelip OK'e bastığınızda telefonunuzda klavye açılır; yazdığınız her harf anında TV ekranına akar." },
+            { "icon": "🛡️", "title": "Sola Alınmış Güvenli '✕ Kes' Butonu", "desc": "Telefon kumandasında bağlantıyı kes butonu Duraklat tuşundan uzağa, ping göstergesinin yanındaki sol köşeye taşındı; yanlışlıkla çıkış engellendi." },
+            { "icon": "✨", "title": "Kusursuz Konsol + 200 Bölüm Deneyimi", "desc": "Telefon kumandası ortasında Marinext 2100 logosu, büyütülmüş menü tuşları ve tüm 200 bölümde kaya gibi sağlam hareketli platformlar sizleri bekliyor." }
         ]
     },
     "en": {
-        "title": "🛸 v1.6.7 Rock-Solid Moving Platforms & Console-Styled Phone Pad",
-        "subtitle": "Moving lifts across Level 11 Lava Valley and all 200 stages now lock your footing with zero edge-warps or slips—plus your phone TV gamepad adds a sleek Marinext 2100 centerpiece and 30% bigger menu keys!",
+        "title": "📱 v1.6.8 TV Visual Phone Guide & Live Phone-to-TV Keyboard",
+        "subtitle": "Android TV now greets solo remote players with an animated 3-step phone showcase, highlights the map button green once paired, and opens your phone's real keyboard when typing TV feedback or hero names!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🛸", "title": "Zero Edge-Warp or Slipping on Moving Platforms", "desc": "Landing anywhere on diagonal, horizontal or vertical platforms in Level 11 and beyond now carries your hero smoothly with zero sudden edge teleports or false drops." },
-            { "icon": "⚡", "title": "120 FPS Buttery Platform Sync", "desc": "Descending elevators and fast-rising cyber lifts stay locked underfoot every frame, even during rapid slams or high-refresh gameplay." },
-            { "icon": "🎨", "title": "Console-Themed Phone Pad Logo & Cover Ambiance", "desc": "A sleek Marinext 2100 emblem and subtle atmospheric background now frame the center gap between thumb controls, automatically fading out when the Menu Pad opens." },
-            { "icon": "🧭", "title": "30% Larger Centered Menu Keys", "desc": "The PC-style menu arrows, OK and Back cluster on your phone TV gamepad is now 30% bigger for effortless thumb taps without crowding gameplay buttons." },
-            { "icon": "🛡️", "title": "Seamless TV, Mobile & Tablet Consistency", "desc": "All 200 levels across Campaign, Beyondverse, Sub-Chambers and Troll Mode benefit from unified moving-platform stability across all 9 languages." }
+            { "icon": "🎬", "title": "Animated 3-Step Phone Gamepad Onboarding on TV", "desc": "When Android TV launches without a physical console controller, an animated phone showcase in your language lets you pair in one tap, skip anytime, or hide permanently." },
+            { "icon": "🟢", "title": "Live Green 'Phone Connected' Map Button", "desc": "Once your phone pairs and you return to the world map, the controller button turns bright green ('🟢 PHONE CONNECTED') so your link status is crystal clear." },
+            { "icon": "⌨️", "title": "Live Phone Keyboard for Android TV Text Boxes", "desc": "Highlight any feedback message box or hero name input on TV and press OK to open your phone's native keyboard—every word streams onto your TV screen live!" },
+            { "icon": "🛡️", "title": "Safer Left-Corner Disconnect Placement", "desc": "The Disconnect button moved away from Pause over to the left edge beside your ping indicator so hectic gameplay never triggers an accidental disconnect." },
+            { "icon": "✨", "title": "All 9 Languages + Console Phone Pad & 200 Stages", "desc": "Seamless 9-language coverage across TV visuals, phone companion pad, live remote typing and rock-solid moving platforms." }
         ]
     },
     "ko": {
-        "title": "🛸 v1.6.7 이동 발판 안정화 & 콘솔 스타일 폰 게임패드",
-        "subtitle": "레벨 11 용암 계곡을 포함한 모든 스테이지의 이동 발판에서 미끄러짐·순간이동 현상을 완전히 해결했고, 폰 게임패드 중앙 로고와 30% 커진 메뉴 키를 추가했습니다!",
+        "title": "📱 v1.6.8 Android TV 움직이는 폰 가이드 & TV 실시간 폰 키보드",
+        "subtitle": "외부 컨트롤러가 없을 때 내 언어로 된 3단계 애니메이션 가이드를 표시하고, 연결 후 지도 버튼을 녹색으로 바꾸며, TV 입력창에서 바로 스마트폰 키보드로 글자를 보낼 수 있습니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🛸", "title": "이동 발판 끝단 순간이동 및 추락 완전 수정", "desc": "대각선·수직·수평 이동 발판 어디에 착지해도 반대쪽으로 튀거나 발이 빠지지 않고 안정적으로 함께 이동합니다." },
-            { "icon": "⚡", "title": "120 FPS 초부드러운 발판 추종 물리", "desc": "하강 엘리베이터나 빠른 상승 발판 위에서도 발이 들뜨지 않고 매끄럽게 고정됩니다." },
-            { "icon": "🎨", "title": "콘솔 감성 중앙 로고 & 배경 커버", "desc": "조작 버튼 터치에 방해되지 않는 중앙 공간에 Marinext 2100 로고와 은은한 배경이 표시되며, 메뉴 키를 열면 자동으로 숨겨집니다." },
-            { "icon": "🧭", "title": "30% 커진 중앙 메뉴 방향키", "desc": "폰 게임패드 중앙의 방향키·OK·뒤로 버튼을 30% 키워 오타 없이 편하게 누를 수 있습니다." },
-            { "icon": "🛡️", "title": "200개 전 스테이지 & 9개 국어 완벽 적용", "desc": "캠페인, 비욘드버스, 지하 비밀방, 트롤 모드 전체에 동일한 발판 안정성이 적용됩니다." }
+            { "icon": "🎬", "title": "TV 시작 시 3단계 애니메이션 폰 컨트롤러 안내", "desc": "연결된 게임패드가 없으면 휴대폰 연결 방법을 움직이는 화면으로 안내하며, 한 번에 연결하거나 건너뛸 수 있습니다." },
+            { "icon": "🟢", "title": "지도 화면의 녹색 '스마트폰 연결됨' 표시", "desc": "연결 후 지도로 돌아오면 버튼이 녹색으로 바뀌어 현재 무선 연결 상태를 한눈에 알 수 있습니다." },
+            { "icon": "⌨️", "title": "TV 피드백·이름 입력 시 실시간 스마트폰 키보드", "desc": "TV에서 입력창을 선택하고 OK를 누르면 폰 키보드가 열리며, 작성한 글자가 TV 화면에 즉시 반영됩니다." },
+            { "icon": "🛡️", "title": "연결 해제 버튼 왼쪽 배치로 오작동 방지", "desc": "연결 해제 버튼을 일시정지와 멀리 떨어진 왼쪽 상단 핑 표시 옆으로 이동했습니다." },
+            { "icon": "✨", "title": "9개 국어 완벽 지원 & 200개 스테이지 안정화", "desc": "모든 TV 안내와 모바일 키보드가 9개 언어로 동작합니다." }
         ]
     },
     "ja": {
-        "title": "🛸 v1.6.7 動く足場の完全安定化＆コンソール風スマホパッド",
-        "subtitle": "ステージ11をはじめ全200ステージの動く足場での落下・ワープ不具合を解消し、スマホ用パッドに中央ロゴ＆30%拡大メニューキーを搭載しました！",
+        "title": "📱 v1.6.8 TVアニメーション案内＆ライブスマホキーボード入力",
+        "subtitle": "コントローラー未接続のAndroid TV起動時に3ステップの動くガイドを表示し、接続中はマップボタンが緑色に変化。さらにTVでの感想や名前入力をスマホキーボードで直接打てます！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🛸", "title": "動く足場での端ワープ・すり抜けをゼロに", "desc": "ステージ11の斜め移動台や各エレベーターに着地した際、端から反対側へ飛んだり落ちたりする現象を完全に修正しました。" },
-            { "icon": "⚡", "title": "120 FPS なめらかな追従物理", "desc": "急降下中のリフトでも足が離れず、高リフレッシュレート画面でも滑らかに追従します。" },
-            { "icon": "🎨", "title": "中央ロゴ＆背景アートで本格コントローラー感", "desc": "操作ボタンの邪魔をしない中央スペースにMarinext 2100ロゴと背景アートを配置。メニューキー表示時は自動でフェードアウトします。" },
-            { "icon": "🧭", "title": "メニュー十字キーを30%大型化", "desc": "中央の矢印・OK・戻るボタンを30%拡大し、親指でも押しやすくなりました。" },
-            { "icon": "🛡️", "title": "全200ステージ＆全9言語で快適な操作", "desc": "キャンペーンから異次元、地下室、トロールモードまで一貫した操作感を実現しました。" }
+            { "icon": "🎬", "title": "TV起動時の動く3ステップスマホ接続ガイド", "desc": "ゲームパッド未接続時にスマホの映像付きガイドを表示。ワンタップ接続もスキップも自由です。" },
+            { "icon": "🟢", "title": "接続中を示す緑色のマップボタン", "desc": "ペアリングしてマップに戻るとボタンが緑色の「スマホ接続済み」表示に変わります。" },
+            { "icon": "⌨️", "title": "TV入力欄で開くスマホリアルタイムキーボード", "desc": "TV側のご意見欄やヒーロー名欄でOKを押すとスマホ側でキーボードが開き、入力文字が即座にTVへ届きます。" },
+            { "icon": "🛡️", "title": "切断ボタンを左側Ping横に安全移動", "desc": "ポーズボタンの近くから左端へ離し、プレイ中の誤切断を防ぎます。" },
+            { "icon": "✨", "title": "全9言語フル対応＆全200ステージ快適プレイ", "desc": "ガイド映像からリモコン・入力まで9言語すべてに完全対応。" }
         ]
     },
     "zh": {
-        "title": "🛸 v1.6.7 移动平台稳如磐石 & 主机风手机手柄升级",
-        "subtitle": "彻底修复第11关熔岩谷及全关卡移动底座的边缘瞬移与掉落问题，同时为手机手柄加入主机风中心徽标与放大30%的菜单按键！",
+        "title": "📱 v1.6.8 TV动态手机手柄引导 & 电视实时手机打字键盘",
+        "subtitle": "未连接实体手柄时，Android TV 会显示当前语言的 3 步动态引导，配对后地图按钮变为绿色，在电视填写意见或角色名称时还可直接用手机键盘实时打字！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🛸", "title": "移动平台零边缘瞬移、零无故掉落", "desc": "无论是第11关的斜向平台还是高速升降梯，跳上任何位置都能稳稳随台移动，不再出现右端瞬移到左端的异常。" },
-            { "icon": "⚡", "title": "120 FPS 丝滑平台同步手感", "desc": "平台下降或高速俯冲落地时也能牢牢吸附脚底，视觉与物理帧率全面同步。" },
-            { "icon": "🎨", "title": "手柄中央专属徽标与氛围背景图", "desc": "左右按键之间加入不影响任何触控的 Marinext 2100 徽标与微光封面背景，打开菜单按键时徽标会自动隐藏。" },
-            { "icon": "🧭", "title": "菜单方向键整体放大 30%", "desc": "屏幕中央的键盘式方向键、确认与返回键增大 30%，拇指点按更精准省力。" },
-            { "icon": "🛡️", "title": "全部 200 关与 9 种语言全面生效", "desc": "主线、异界篇章、地下密室与整蛊模式现均采用全新稳定移动平台物理引擎。" }
+            { "icon": "🎬", "title": "TV 开机 3 步动态手机连接演示", "desc": "未接入实体手柄时自动展示手机扫码/按键动态引导，可一键点击连接、跳过或不再提示。" },
+            { "icon": "🟢", "title": "地图界面绿色“手机已连接”状态按钮", "desc": "配对成功返回地图后，手柄按钮会高亮变为绿色并显示已连接状态。" },
+            { "icon": "⌨️", "title": "电视文本框实时呼出手机键盘输入", "desc": "在电视端选中反馈留言或角色名字并按 OK，手机即可弹出输入法实时把文字传上电视。" },
+            { "icon": "🛡️", "title": "断开按钮左移至延迟指示旁防误触", "desc": "将“断开”与右上角“暂停”分开，放到左侧延迟标签旁更安心。" },
+            { "icon": "✨", "title": "9 种语言全面覆盖与主机级体验", "desc": "动态演示、手机键盘和 200 关动感平台全方位就绪。" }
         ]
     },
     "ru": {
-        "title": "🛸 v1.6.7 Надёжные подвижные платформы и обновлённый геймпад",
-        "subtitle": "Платформы на 11-м уровне и во всех 200 этапах теперь держат героя как влитые без рывков к краям и падений, а геймпад на телефоне получил центральную эмблему и увеличенные на 30% кнопки меню!",
+        "title": "📱 v1.6.8 Живой гид по геймпаду на ТВ и клавиатура со смартфона",
+        "subtitle": "Android TV при отсутствии физического контроллера показывает анимированный 3-шаговый гид, окрашивает кнопку подключения в зелёный и позволяет вводить текст на ТВ прямо с клавиатуры телефона!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🛸", "title": "Никаких телепортов и падений на подвижных платформах", "desc": "На 11-м уровне и других этапах герой больше не перебрасывается с правого края на левый и не соскальзывает при движении плит." },
-            { "icon": "⚡", "title": "Плавная синхронизация на 120 FPS", "desc": "Даже при быстром спуске лифтов и жёстком приземлении ноги уверенно держатся на платформе." },
-            { "icon": "🎨", "title": "Логотип и атмосферная обложка в центре геймпада", "desc": "Между кнопками управления появились эмблема Marinext 2100 и мягкий фон без помех касаниям; при открытии меню логотип автоматически скрывается." },
-            { "icon": "🧭", "title": "Кнопки меню увеличены на 30%", "desc": "Центральный блок стрелок, OK и Назад стал на 30% крупнее для максимально удобного нажатия большим пальцем." },
-            { "icon": "🛡️", "title": "Единая стабильность во всех 200 уровнях и 9 языках", "desc": "Улучшения действуют в кампании, Иной Вселенной, подземных комнатах и Тролль-режиме." }
+            { "icon": "🎬", "title": "Анимированный 3-шаговый гид подключения смартфона", "desc": "Если к ТВ не подключён геймпад, при запуске появляется наглядная презентация на вашем языке с кнопкой мгновенного подключения или пропуска." },
+            { "icon": "🟢", "title": "Зелёный статус «Телефон подключён» на карте", "desc": "После сопряжения кнопка на карте мира загорается зелёным, подтверждая активную связь." },
+            { "icon": "⌨️", "title": "Живая клавиатура смартфона для полей ввода на ТВ", "desc": "Выберите поле отзыва или имени героя на ТВ и нажмите OK — на телефоне откроется клавиатура, а текст сразу появится на экране телевизора." },
+            { "icon": "🛡️", "title": "Кнопка отключения перенесена влево от паузы", "desc": "«Откл.» теперь находится слева рядом с пингом — случайное нажатие во время паузы исключено." },
+            { "icon": "✨", "title": "Все 9 языков и идеальная совместимость", "desc": "Анимированное обучение, ввод с телефона и 200 уровней работают слаженно." }
         ]
     },
     "it": {
-        "title": "🛸 v1.6.7 Piattaforme Mobili Perfette & Gamepad Stile Console",
-        "subtitle": "Le pedane mobili dal Livello 11 a tutti i 200 livelli ora offrono aderenza totale senza scatti o cadute improvvise, e il gamepad su telefono sfoggia logo centrale, sfondo atmosferico e tasti menu più grandi del 30%!",
+        "title": "📱 v1.6.8 Guida Animata TV & Tastiera Live dal Telefono",
+        "subtitle": "Senza controller fisico collegato, Android TV mostra una guida animata in 3 passi, colora di verde il pulsante su mappa una volta connesso e apre la tastiera del telefono per scrivere nei campi di testo della TV!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🛸", "title": "Addio Teletrasporti e Cadute sui Bordi delle Piattaforme", "desc": "Saltando su pedane diagonali, verticali od orizzontali nel Livello 11 e oltre, l'eroe resta saldo senza mai saltare da un lato all'altro." },
-            { "icon": "⚡", "title": "Fluidità a 120 FPS Senza Distacchi", "desc": "Anche durante le discese rapide degli ascensori i piedi rimangono agganciati con precisione." },
-            { "icon": "🎨", "title": "Logo Centrale & Sfondo Console sul Gamepad Telefono", "desc": "Un emblema Marinext 2100 e un leggero sfondo di copertina decorano lo spazio centrale senza ostacolare i tocchi, scomparendo quando apri il tastierino menu." },
-            { "icon": "🧭", "title": "Tastierino Menu Più Grande del 30%", "desc": "Frecce, OK e Indietro al centro dello schermo sono ora più grandi del 30% per tocchi rapidi e comodi." },
-            { "icon": "🛡️", "title": "Stabilità Unificata su 200 Livelli e 9 Lingue", "desc": "Tutte le modalità—Campagna, Beyondverse, Camere Sotterranee e Troll—beneficiano della nuova fisica." }
+            { "icon": "🎬", "title": "Presentazione Animata in 3 Passi su Android TV", "desc": "All'avvio senza gamepad esterno mostra sul TV una dimostrazione animata nella tua lingua per collegare lo smartphone o saltare la guida." },
+            { "icon": "🟢", "title": "Pulsante Verde 'Telefono Connesso' sulla Mappa", "desc": "Dopo l'abbinamento il pulsante mappa diventa verde brillante per mostrarti subito la connessione attiva." },
+            { "icon": "⌨️", "title": "Tastiera Live sul Telefono per Scrivere sulla TV", "desc": "Selezionando feedback o nome eroe sulla TV e premendo OK si apre la tastiera mobile, inviando ogni carattere in tempo reale sullo schermo TV." },
+            { "icon": "🛡️", "title": "Tasto Disconnetti Spostato a Sinistra vicino al Ping", "desc": "Separato dal pulsante Pausa per evitare disconnessioni accidentali." },
+            { "icon": "✨", "title": "9 Lingue Complete su TV, Telefono e 200 Livelli", "desc": "Tutto sincronizzato senza errori." }
         ]
     },
     "es": {
-        "title": "🛸 v1.6.7 Plataformas Móviles Estables y Mando Estilo Consola",
-        "subtitle": "¡Las plataformas del Nivel 11 y de los 200 niveles ya sujetan tus pies con total firmeza sin saltos raros de borde ni caídas, y tu mando móvil estrena emblema central y menú un 30% más grande!",
+        "title": "📱 v1.6.8 Guía Animada en TV y Teclado en Vivo desde el Móvil",
+        "subtitle": "Cuando Android TV inicia sin mando físico, muestra una guía animada en 3 pasos, ilumina en verde el botón al conectar tu móvil y abre el teclado del teléfono para escribir directo en la TV.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🛸", "title": "Cero Teletransportes o Caídas en Plataformas Móviles", "desc": "Al caer en el borde derecho o izquierdo de cualquier plataforma en movimiento del Nivel 11 en adelante, el héroe se mueve firme sin saltar al extremo opuesto." },
-            { "icon": "⚡", "title": "Sincronización Suave a 120 FPS", "desc": "Incluso al bajar en ascensores rápidos o caer con fuerza, los pies permanecen pegados a la superficie." },
-            { "icon": "🎨", "title": "Emblema Central y Fondo Atmosférico en el Mando", "desc": "El logotipo de Marinext 2100 y un fondo sutil decoran el centro del mando sin interferir en ningún botón y se ocultan al abrir las teclas de menú." },
-            { "icon": "🧭", "title": "Teclas de Menú un 30% Más Grandes", "desc": "Las flechas, OK y Atrás del centro crecen un 30% para pulsar con total comodidad sin tapar los controles de acción." },
-            { "icon": "🛡️", "title": "Experiencia Pulida en 200 Niveles y 9 Idiomas", "desc": "Campaña, Más Allá del Universo, Subcámaras y Modo Troll disfrutan de esta mejora física." }
+            { "icon": "🎬", "title": "Presentación Animada de 3 Pasos en Android TV", "desc": "Si no hay mando conectado al abrir en TV, verás una guía visual animada en tu idioma con acceso directo a vincular tu móvil u omitir." },
+            { "icon": "🟢", "title": "Botón Verde 'Móvil Conectado' en el Mapa", "desc": "Al regresar al mapa tras emparejar, el botón pasa a verde brillante mostrando tu conexión activa." },
+            { "icon": "⌨️", "title": "Teclado Móvil en Directo para Campos de Texto en TV", "desc": "Al entrar en Opiniones o Nombre del Héroe en TV y pulsar OK, el teclado de tu móvil se abre y escribe en vivo en la pantalla del televisor." },
+            { "icon": "🛡️", "title": "Botón Cortar Movido a la Izquierda junto al Ping", "desc": "Alejado de Pausa para evitar cortes accidentales al jugar." },
+            { "icon": "✨", "title": "9 Idiomas Completos y Mando + 200 Niveles Pulidos", "desc": "Guía, teclado remoto y control de consola integrados perfectamente." }
         ]
     },
     "fr": {
-        "title": "🛸 v1.6.7 Plateformes Mobiles Stables & Manette Style Console",
-        "subtitle": "Les plateformes du Niveau 11 et des 200 niveaux offrent désormais un appui parfait sans téléportation d'un bord à l'autre ni chute, et votre manette mobile adopte un logo central et des touches menu 30% plus grandes !",
+        "title": "📱 v1.6.8 Guide Animé TV & Clavier Mobile en Direct vers la TV",
+        "subtitle": "Sans manette physique, Android TV affiche une présentation animée en 3 étapes, passe le bouton carte au vert une fois relié et ouvre le clavier de votre téléphone pour saisir du texte directement sur la TV !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🛸", "title": "Zéro Téléportation ni Chute sur les Plateformes Mobiles", "desc": "En atterrissant sur le bord droit ou gauche d'une plateforme mobile dès le Niveau 11, le héros reste bien calé sans jamais sauter à l'autre extrémité." },
-            { "icon": "⚡", "title": "Fluidité Totale à 120 FPS", "desc": "Même lors de descentes rapides ou de frappes au sol, les pieds gardent le contact avec la plateforme." },
-            { "icon": "🎨", "title": "Emblème Central & Fond Console sur la Manette Mobile", "desc": "Le logo Marinext 2100 et une couverture discrète habillent l'espace central sans bloquer le tactile et s'effacent dès l'ouverture des touches menu." },
-            { "icon": "🧭", "title": "Pavé de Menu Agrandi de 30%", "desc": "Flèches, OK et Retour au centre gagnent 30% de surface pour un confort de pouce optimal." },
-            { "icon": "🛡️", "title": "Physique Unifiée sur 200 Niveaux & 9 Langues", "desc": "Campagne, Au-delà de l'Univers, Sous-Salles et Mode Troll profitent tous de cette mise à jour." }
+            { "icon": "🎬", "title": "Présentation Animée en 3 Étapes sur Android TV", "desc": "Au lancement sans manette externe, un guide visuel animé dans votre langue explique comment appairer votre mobile ou passer directement au jeu." },
+            { "icon": "🟢", "title": "Bouton Vert « Mobile Connecté » sur la Carte", "desc": "Dès que votre téléphone est relié, le bouton de la carte s'illumine en vert pour confirmer la liaison." },
+            { "icon": "⌨️", "title": "Clavier Mobile en Direct pour Écrire sur la TV", "desc": "Sélectionnez la zone d'avis ou de nom sur la TV et appuyez sur OK : le clavier du smartphone s'ouvre et tape en direct sur l'écran TV." },
+            { "icon": "🛡️", "title": "Bouton Quitter Déplacé à Gauche près du Ping", "desc": "Éloigné du bouton Pause pour éliminer toute déconnexion involontaire." },
+            { "icon": "✨", "title": "9 Langues Complètes & Expérience Console Intégrale", "desc": "Guide TV, clavier distant et 200 niveaux fonctionnent en parfaite harmonie." }
         ]
     }
 };
