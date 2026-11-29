@@ -174,6 +174,11 @@
 
         /* Fullscreen Touch Gamepad Deck */
         #deck-screen {
+            --dpad-base: 84px;
+            --dpad-font-base: 32px;
+            --dpad-gap-base: 16px;
+            --dpad-scale: 1;
+            --dpad-hit-pad: 14px;
             position: fixed;
             top: 0;
             left: 0;
@@ -495,6 +500,11 @@
             color: #fca5a5;
         }
         @media (max-width: 780px), (max-height: 440px) {
+            #deck-screen {
+                --dpad-base: 72px;
+                --dpad-font-base: 28px;
+                --dpad-gap-base: 12px;
+            }
             #menu-strip {
                 grid-template-columns: repeat(3, minmax(60px, 73px));
                 grid-template-rows: repeat(2, 50px);
@@ -522,10 +532,23 @@
             }
         }
         @media (max-width: 580px) and (orientation: portrait) {
+            #deck-screen {
+                --dpad-base: 58px;
+                --dpad-font-base: 24px;
+                --dpad-gap-base: 10px;
+            }
+            .pad-btn { width: 62px; height: 62px; font-size: 24px; }
+            .pad-btn.sm { width: 46px; height: 46px; font-size: 17px; }
+            .pad-btn.jump { width: 70px; height: 70px; font-size: 25px; }
+            .ability-row, .main-action-row { gap: 8px; }
             .deck-center-brand { top: 38%; }
             .pad-area {
                 flex-wrap: wrap;
                 align-content: space-between;
+            }
+            #deck-screen.sizing-preview-active .pad-area {
+                flex-wrap: nowrap;
+                gap: 8px;
             }
             #menu-strip {
                 order: -1;
@@ -552,8 +575,106 @@
         }
         .dpad-cluster {
             display: flex;
-            gap: 16px;
+            gap: max(10px, calc(var(--dpad-gap-base) * var(--dpad-scale)));
             align-items: flex-end;
+        }
+        .dpad-cluster .pad-btn {
+            width: min(calc(var(--dpad-base) * var(--dpad-scale)), 20vw);
+            height: min(calc(var(--dpad-base) * var(--dpad-scale)), 20vw);
+            font-size: clamp(22px, calc(var(--dpad-font-base) * var(--dpad-scale)), 52px);
+        }
+        .dpad-cluster .pad-btn::after {
+            content: "";
+            position: absolute;
+            top: calc(-1 * var(--dpad-hit-pad));
+            bottom: calc(-1 * var(--dpad-hit-pad));
+            left: calc(-1 * var(--dpad-hit-pad));
+            right: calc(-1 * var(--dpad-hit-pad));
+            border-radius: 50%;
+            pointer-events: auto;
+            border: 1.5px dashed transparent;
+            background: transparent;
+            transition: border-color 0.16s ease, background 0.16s ease;
+        }
+        #pad-left::after {
+            right: calc(-0.48 * max(10px, calc(var(--dpad-gap-base) * var(--dpad-scale))));
+        }
+        #pad-right::after {
+            left: calc(-0.48 * max(10px, calc(var(--dpad-gap-base) * var(--dpad-scale))));
+        }
+        #deck-screen.sizing-preview-active .pad-area {
+            align-items: flex-end !important;
+        }
+        #deck-screen.sizing-preview-active .dpad-cluster .pad-btn::after {
+            border-color: rgba(0, 242, 254, 0.78);
+            background: rgba(0, 242, 254, 0.12);
+            box-shadow: 0 0 14px rgba(0, 242, 254, 0.25);
+        }
+        #pad-size-panel {
+            position: absolute;
+            top: 48px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 38;
+            width: min(310px, 86vw);
+            padding: 8px 12px;
+            border-radius: 14px;
+            background: rgba(12, 18, 38, 0.96);
+            border: 1.5px solid rgba(0, 242, 254, 0.58);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 22px rgba(0, 242, 254, 0.18);
+            backdrop-filter: blur(8px);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .pad-size-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #e2e8f0;
+        }
+        .pad-size-badge {
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(0, 242, 254, 0.16);
+            border: 1px solid rgba(0, 242, 254, 0.55);
+            color: var(--cyan);
+            font-size: 11.5px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+        .pad-size-slider {
+            width: 100%;
+            height: 22px;
+            accent-color: #00f2fe;
+            cursor: pointer;
+            touch-action: pan-x;
+            background: transparent;
+        }
+        .pad-size-slider::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.28);
+            border: 1px solid rgba(0, 242, 254, 0.4);
+        }
+        .pad-size-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            margin-top: -9px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00f2fe, #06d6a0);
+            border: 2px solid #fff;
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.75);
+        }
+        .pad-size-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
         }
         .right-cluster {
             display: flex;
@@ -750,8 +871,21 @@
             <div class="top-actions">
                 <button id="btn-open-remote-kb" class="mini-btn kb-trigger hidden" type="button">⌨️ Klavye</button>
                 <button id="btn-fullscreen" class="mini-btn hidden" type="button">⛶ Tam Ekran</button>
+                <button id="btn-toggle-size-panel" class="mini-btn" type="button">🎛️ Boyut</button>
                 <button id="btn-toggle-menu-pad" class="mini-btn" type="button">🧭 Menü Tuşları</button>
                 <button id="pad-pause" class="mini-btn" type="button">⏸ Duraklat</button>
+            </div>
+        </div>
+
+        <div id="pad-size-panel" class="hidden" role="region" aria-label="Yön Tuşları Boyut Ayarı">
+            <div class="pad-size-head">
+                <span id="pad-size-title">◀ ▶ Yön Tuşları &amp; Dokunma Alanı</span>
+                <strong id="pad-size-val" class="pad-size-badge">100%</strong>
+            </div>
+            <input id="pad-size-slider" class="pad-size-slider" type="range" min="80" max="155" step="5" value="100" aria-label="Yön Tuşu Boyutu">
+            <div class="pad-size-actions">
+                <button id="btn-size-reset" class="mini-btn" type="button">↺ Sıfırla</button>
+                <button id="btn-size-done" class="kb-done-btn" type="button">✓ Tamam</button>
             </div>
         </div>
 
@@ -854,7 +988,11 @@
                 modalMap: "🗺️ Harita",
                 modalNext: "▶ Sonraki Bölüm",
                 modalResume: "▶ Devam Et",
-                disconnectedNotice: "⚠️ TV bağlantısı kapandı. Yeniden bağlanmak için TV'deki yeni QR kodu okutun."
+                disconnectedNotice: "⚠️ TV bağlantısı kapandı. Yeniden bağlanmak için TV'deki yeni QR kodu okutun.",
+                sizeBtn: "🎛️ Boyut",
+                sizeTitle: "◀ ▶ Yön Tuşları & Dokunma Alanı",
+                sizeReset: "↺ Sıfırla",
+                sizeDone: "✓ Tamam"
             },
             en: {
                 title: "📺 TV Phone Gamepad",
@@ -887,7 +1025,11 @@
                 modalMap: "🗺️ Map",
                 modalNext: "▶ Next Level",
                 modalResume: "▶ Resume",
-                disconnectedNotice: "⚠️ TV connection closed. Scan the new QR code on TV to reconnect."
+                disconnectedNotice: "⚠️ TV connection closed. Scan the new QR code on TV to reconnect.",
+                sizeBtn: "🎛️ Size",
+                sizeTitle: "◀ ▶ Direction Keys & Touch Area",
+                sizeReset: "↺ Reset",
+                sizeDone: "✓ Done"
             },
             ko: {
                 title: "📺 TV 모바일 게임패드",
@@ -920,7 +1062,11 @@
                 modalMap: "🗺️ 지도",
                 modalNext: "▶ 다음 레벨",
                 modalResume: "▶ 계속하기",
-                disconnectedNotice: "⚠️ TV 연결이 종료되었습니다. 다시 연결하려면 TV의 새 QR 코드를 스캔하세요."
+                disconnectedNotice: "⚠️ TV 연결이 종료되었습니다. 다시 연결하려면 TV의 새 QR 코드를 스캔하세요.",
+                sizeBtn: "🎛️ 크기",
+                sizeTitle: "◀ ▶ 방향키 & 터치 영역",
+                sizeReset: "↺ 초기화",
+                sizeDone: "✓ 완료"
             },
             ja: {
                 title: "📺 TV スマホゲームパッド",
@@ -953,7 +1099,11 @@
                 modalMap: "🗺️ マップ",
                 modalNext: "▶ 次のステージ",
                 modalResume: "▶ 再開",
-                disconnectedNotice: "⚠️ TVとの接続が切れました。再接続するにはTVの新しいQRコードをスキャンしてください。"
+                disconnectedNotice: "⚠️ TVとの接続が切れました。再接続するにはTVの新しいQRコードをスキャンしてください。",
+                sizeBtn: "🎛️ サイズ",
+                sizeTitle: "◀ ▶ 方向キー＆タッチ範囲",
+                sizeReset: "↺ リセット",
+                sizeDone: "✓ 完了"
             },
             zh: {
                 title: "📺 电视手机游戏手柄",
@@ -986,7 +1136,11 @@
                 modalMap: "🗺️ 地图",
                 modalNext: "▶ 下一关",
                 modalResume: "▶ 继续",
-                disconnectedNotice: "⚠️ 电视连接已断开。请扫描电视上的新二维码重新连接。"
+                disconnectedNotice: "⚠️ 电视连接已断开。请扫描电视上的新二维码重新连接。",
+                sizeBtn: "🎛️ 大小",
+                sizeTitle: "◀ ▶ 方向键与触控区域",
+                sizeReset: "↺ 重置",
+                sizeDone: "✓ 完成"
             },
             ru: {
                 title: "📺 Смартфон-геймпад для ТВ",
@@ -1019,7 +1173,11 @@
                 modalMap: "🗺️ Карта",
                 modalNext: "▶ След. уровень",
                 modalResume: "▶ Продолжить",
-                disconnectedNotice: "⚠️ Связь с ТВ прервана. Отсканируйте новый QR-код на ТВ для повторного подключения."
+                disconnectedNotice: "⚠️ Связь с ТВ прервана. Отсканируйте новый QR-код на ТВ для повторного подключения.",
+                sizeBtn: "🎛️ Размер",
+                sizeTitle: "◀ ▶ Кнопки и зона касания",
+                sizeReset: "↺ Сброс",
+                sizeDone: "✓ Готово"
             },
             it: {
                 title: "📺 Gamepad Mobile per TV",
@@ -1052,7 +1210,11 @@
                 modalMap: "🗺️ Mappa",
                 modalNext: "▶ Livello Succ.",
                 modalResume: "▶ Riprendi",
-                disconnectedNotice: "⚠️ Connessione TV chiusa. Scansiona il nuovo codice QR sulla TV per riconnetterti."
+                disconnectedNotice: "⚠️ Connessione TV chiusa. Scansiona il nuovo codice QR sulla TV per riconnetterti.",
+                sizeBtn: "🎛️ Dim.",
+                sizeTitle: "◀ ▶ Tasti Direzione & Area Tocco",
+                sizeReset: "↺ Ripristina",
+                sizeDone: "✓ Fatto"
             },
             es: {
                 title: "📺 Mando Móvil para TV",
@@ -1085,7 +1247,11 @@
                 modalMap: "🗺️ Mapa",
                 modalNext: "▶ Siguiente",
                 modalResume: "▶ Continuar",
-                disconnectedNotice: "⚠️ Conexión con TV cerrada. Escanea el nuevo código QR en la TV para reconectar."
+                disconnectedNotice: "⚠️ Conexión con TV cerrada. Escanea el nuevo código QR en la TV para reconectar.",
+                sizeBtn: "🎛️ Tamaño",
+                sizeTitle: "◀ ▶ Dirección y Zona Táctil",
+                sizeReset: "↺ Restablecer",
+                sizeDone: "✓ Listo"
             },
             fr: {
                 title: "📺 Manette Mobile pour TV",
@@ -1118,7 +1284,11 @@
                 modalMap: "🗺️ Carte",
                 modalNext: "▶ Niveau Suiv.",
                 modalResume: "▶ Reprendre",
-                disconnectedNotice: "⚠️ Connexion TV fermée. Scannez le nouveau QR code sur la TV pour vous reconnecter."
+                disconnectedNotice: "⚠️ Connexion TV fermée. Scannez le nouveau QR code sur la TV pour vous reconnecter.",
+                sizeBtn: "🎛️ Taille",
+                sizeTitle: "◀ ▶ Flèches & Zone Tactile",
+                sizeReset: "↺ Réinit.",
+                sizeDone: "✓ OK"
             }
         };
 
@@ -1160,11 +1330,51 @@
         let launchedViaUrlCode = false;
         let lastTextInputCtx = null;
         let kbOpen = false;
+        const DPAD_SCALE_KEY = "marinext_tv_pad_dpad_scale";
         let kbLastSentAt = 0;
         let kbThrottleTimer = null;
         const sentEventsLog = [];
 
         const $ = (id) => document.getElementById(id);
+
+        function loadSavedDpadScale() {
+            try {
+                const n = Number(localStorage.getItem(DPAD_SCALE_KEY));
+                if (Number.isFinite(n) && n >= 80 && n <= 155) {
+                    return Math.round(n / 5) * 5;
+                }
+            } catch (e) {}
+            return 100;
+        }
+        let dpadScalePct = loadSavedDpadScale();
+
+        function applyDpadScale(pct, persist = true) {
+            const raw = Number(pct);
+            const clamped = Number.isFinite(raw) ? Math.max(80, Math.min(155, Math.round(raw / 5) * 5)) : 100;
+            dpadScalePct = clamped;
+            const scale = clamped / 100;
+            const hitPad = Math.round(14 * scale);
+            const deck = $("deck-screen");
+            if (deck) {
+                deck.style.setProperty("--dpad-scale", scale.toFixed(2));
+                deck.style.setProperty("--dpad-hit-pad", `${hitPad}px`);
+            }
+            if ($("pad-size-slider")) $("pad-size-slider").value = String(clamped);
+            if ($("pad-size-val")) $("pad-size-val").textContent = `${clamped}%`;
+            if (persist) {
+                try { localStorage.setItem(DPAD_SCALE_KEY, String(clamped)); } catch (e) {}
+            }
+        }
+
+        function setSizePanelOpen(open) {
+            const isOpen = Boolean(open);
+            const panel = $("pad-size-panel");
+            const btn = $("btn-toggle-size-panel");
+            const deck = $("deck-screen");
+            if (panel) panel.classList.toggle("hidden", !isOpen);
+            if (btn) btn.classList.toggle("active", isOpen);
+            if (deck) deck.classList.toggle("sizing-preview-active", isOpen);
+        }
 
         function canUseFullscreen() {
             const el = document.documentElement;
@@ -1260,6 +1470,10 @@
             if ($("pad-modal-map")) $("pad-modal-map").textContent = d.modalMap;
             if ($("pad-modal-next")) $("pad-modal-next").textContent = d.modalNext;
             if ($("pad-modal-resume")) $("pad-modal-resume").textContent = d.modalResume;
+            if ($("btn-toggle-size-panel")) $("btn-toggle-size-panel").textContent = d.sizeBtn;
+            if ($("pad-size-title")) $("pad-size-title").textContent = d.sizeTitle;
+            if ($("btn-size-reset")) $("btn-size-reset").textContent = d.sizeReset;
+            if ($("btn-size-done")) $("btn-size-done").textContent = d.sizeDone;
             syncViewportAndFullscreenUI();
             updateConnPill();
         }
@@ -1399,6 +1613,7 @@
             const showResume = Boolean(ma && ma.resume);
             const hasAnyModal = Boolean(ma && (showRestart || showMap || showNext || showResume));
 
+            if (hasAnyModal) setSizePanelOpen(false);
             if (deck) deck.classList.toggle("deck-modal-active", hasAnyModal);
             if (btnRestart) btnRestart.classList.toggle("hidden", !showRestart);
             if (btnMap) btnMap.classList.toggle("hidden", !showMap);
@@ -1527,6 +1742,7 @@
             touchMap.clear();
             lastTextInputCtx = null;
             closeRemoteKb(false);
+            setSizePanelOpen(false);
             applyHostContext({ mode: "menu", fire: false, dash: false, slam: false, slow: false, textInput: null, modalActions: null });
             $("deck-screen").classList.add("hidden");
             if ($("fs-curtain")) $("fs-curtain").classList.add("hidden");
@@ -1801,13 +2017,17 @@
             if (touchMap.size === 0) return;
             const lr = $("pad-left").getBoundingClientRect();
             const rr = $("pad-right").getBoundingClientRect();
+            const s = (dpadScalePct || 100) / 100;
+            const padOuter = Math.round(18 * s);
+            const padY = Math.round(26 * s);
+            const midX = (lr.right + rr.left) / 2;
             for (let i = 0; i < e.changedTouches.length; i++) {
                 const t = e.changedTouches[i];
                 const cur = touchMap.get(t.identifier);
                 if (cur === "left" || cur === "right") {
-                    if (t.clientX >= lr.left - 12 && t.clientX <= lr.right + 8 && t.clientY >= lr.top - 24 && t.clientY <= lr.bottom + 24) {
+                    if (t.clientX >= lr.left - padOuter && t.clientX <= midX && t.clientY >= lr.top - padY && t.clientY <= lr.bottom + padY) {
                         touchMap.set(t.identifier, "left");
-                    } else if (t.clientX >= rr.left - 8 && t.clientX <= rr.right + 12 && t.clientY >= rr.top - 24 && t.clientY <= rr.bottom + 24) {
+                    } else if (t.clientX > midX && t.clientX <= rr.right + padOuter && t.clientY >= rr.top - padY && t.clientY <= rr.bottom + padY) {
                         touchMap.set(t.identifier, "right");
                     }
                 }
@@ -1962,6 +2182,23 @@
                 syncViewportAndFullscreenUI();
             });
         }
+        if ($("btn-toggle-size-panel")) {
+            $("btn-toggle-size-panel").addEventListener("click", () => {
+                const panel = $("pad-size-panel");
+                setSizePanelOpen(panel ? panel.classList.contains("hidden") : true);
+            });
+        }
+        if ($("pad-size-slider")) {
+            const onSlide = (e) => applyDpadScale(e.target.value, true);
+            $("pad-size-slider").addEventListener("input", onSlide);
+            $("pad-size-slider").addEventListener("change", onSlide);
+        }
+        if ($("btn-size-reset")) {
+            $("btn-size-reset").addEventListener("click", () => applyDpadScale(100, true));
+        }
+        if ($("btn-size-done")) {
+            $("btn-size-done").addEventListener("click", () => setSizePanelOpen(false));
+        }
         $("btn-toggle-menu-pad").addEventListener("click", () => {
             const nowHidden = $("menu-strip").classList.toggle("hidden");
             menuPadUserPref = nowHidden ? "closed" : "open";
@@ -1974,6 +2211,10 @@
             openRemoteKb,
             closeRemoteKb,
             disconnect,
+            applyDpadScale,
+            setDpadScale: (pct) => applyDpadScale(pct, true),
+            getDpadScale: () => dpadScalePct,
+            setSizePanelOpen,
             setLang: (nextLang, manual = false) => {
                 if (LANG_ORDER.includes(nextLang)) {
                     lang = nextLang;
@@ -2010,6 +2251,7 @@
         window.addEventListener("beforeunload", onLeavePadPage);
 
         applyLang();
+        applyDpadScale(dpadScalePct, false);
         syncViewportAndFullscreenUI();
         if (typeof gtag === "function") {
             gtag("event", "tv_pad_page_view", { device_form_factor: "web" });
