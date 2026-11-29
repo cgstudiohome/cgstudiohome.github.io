@@ -633,6 +633,89 @@
         @media (orientation: landscape) {
             .portrait-tip { display: none; }
         }
+
+        /* Contextual Death / Victory / Pause Modal Quick Actions */
+        #deck-screen.deck-modal-active .dpad-cluster,
+        #deck-screen.deck-modal-active .right-cluster {
+            display: none !important;
+        }
+        .modal-action-cluster {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1 1 0;
+            min-width: 118px;
+            max-width: 235px;
+            align-self: center;
+        }
+        .modal-action-cluster.left {
+            align-items: flex-start;
+        }
+        .modal-action-cluster.right {
+            align-items: flex-end;
+        }
+        .modal-action-cluster.is-empty {
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .modal-pad-btn {
+            width: 100%;
+            min-height: 56px;
+            padding: 10px 14px;
+            border-radius: 16px;
+            border: 2px solid rgba(56, 189, 248, 0.65);
+            background: rgba(12, 20, 44, 0.94);
+            color: #f8fafc;
+            font-size: 14.5px;
+            font-weight: 900;
+            line-height: 1.2;
+            text-align: center;
+            cursor: pointer;
+            touch-action: manipulation;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.48);
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+        }
+        .modal-pad-btn.restart {
+            border-color: #38bdf8;
+            color: #e0f2fe;
+            background: linear-gradient(135deg, rgba(14, 116, 144, 0.88), rgba(15, 23, 42, 0.96));
+        }
+        .modal-pad-btn.map {
+            border-color: rgba(255, 209, 102, 0.78);
+            color: #fde68a;
+            background: linear-gradient(135deg, rgba(120, 53, 15, 0.72), rgba(15, 23, 42, 0.96));
+        }
+        .modal-pad-btn.next {
+            min-height: 78px;
+            border-color: #6ee7b7;
+            color: #02131d;
+            background: linear-gradient(135deg, #06d6a0, #10b981);
+            box-shadow: 0 0 24px rgba(6, 214, 160, 0.45);
+            font-size: 15.5px;
+        }
+        .modal-pad-btn.resume {
+            min-height: 70px;
+            border-color: #7dd3fc;
+            color: #02131d;
+            background: linear-gradient(135deg, #38bdf8, #00f2fe);
+            box-shadow: 0 0 22px rgba(56, 189, 248, 0.42);
+            font-size: 15.5px;
+        }
+        .modal-pad-btn.pressed,
+        .modal-pad-btn:active {
+            transform: scale(0.94);
+            box-shadow: 0 0 26px rgba(0, 242, 254, 0.78) !important;
+        }
+        @media (max-width: 740px) and (orientation: landscape) {
+            .modal-action-cluster { min-width: 102px; gap: 8px; }
+            .modal-pad-btn { min-height: 44px; padding: 7px 10px; font-size: 12.5px; }
+            .modal-pad-btn.next { min-height: 60px; font-size: 13.5px; }
+            .modal-pad-btn.resume { min-height: 54px; font-size: 13.5px; }
+        }
+        @media (max-width: 580px) and (orientation: portrait) {
+            .modal-action-cluster.is-empty { display: none !important; }
+            #deck-screen.deck-modal-active .pad-area { align-content: space-between; }
+        }
     </style>
 </head>
 <body>
@@ -679,6 +762,10 @@
                 <button id="pad-left" class="pad-btn" aria-label="Sol">◀</button>
                 <button id="pad-right" class="pad-btn" aria-label="Sağ">▶</button>
             </div>
+            <div id="modal-left-actions" class="modal-action-cluster left hidden" role="group" aria-label="Modal Sol İşlemler">
+                <button id="pad-modal-restart" class="modal-pad-btn restart" type="button">🔄 Baştan Oyna</button>
+                <button id="pad-modal-map" class="modal-pad-btn map" type="button">🗺️ Harita</button>
+            </div>
             <div id="menu-strip" class="hidden" role="group" aria-label="Menü Tuş Takımı">
                 <button id="pad-nav-back" class="nav-key back" type="button">↩ Geri</button>
                 <button id="pad-nav-up" class="nav-key" type="button">▲</button>
@@ -686,6 +773,10 @@
                 <button id="pad-nav-left" class="nav-key" type="button">◀</button>
                 <button id="pad-nav-down" class="nav-key" type="button">▼</button>
                 <button id="pad-nav-right" class="nav-key" type="button">▶</button>
+            </div>
+            <div id="modal-right-actions" class="modal-action-cluster right hidden" role="group" aria-label="Modal Sağ İşlemler">
+                <button id="pad-modal-next" class="modal-pad-btn next hidden" type="button">▶ Sonraki Bölüm</button>
+                <button id="pad-modal-resume" class="modal-pad-btn resume hidden" type="button">▶ Devam Et</button>
             </div>
             <div class="right-cluster">
                 <div class="ability-row">
@@ -758,7 +849,12 @@
                 kbClear: "🗑️ Temizle",
                 kbCancel: "✕ İptal",
                 kbDone: "✓ TAMAM",
-                kbPlaceholder: "Telefon klavyesiyle yaz; TV ekranına anında yansır..."
+                kbPlaceholder: "Telefon klavyesiyle yaz; TV ekranına anında yansır...",
+                modalRestart: "🔄 Baştan Oyna",
+                modalMap: "🗺️ Harita",
+                modalNext: "▶ Sonraki Bölüm",
+                modalResume: "▶ Devam Et",
+                disconnectedNotice: "⚠️ TV bağlantısı kapandı. Yeniden bağlanmak için TV'deki yeni QR kodu okutun."
             },
             en: {
                 title: "📺 TV Phone Gamepad",
@@ -786,7 +882,12 @@
                 kbClear: "🗑️ Clear",
                 kbCancel: "✕ Cancel",
                 kbDone: "✓ DONE",
-                kbPlaceholder: "Type with your phone keyboard; text appears live on TV..."
+                kbPlaceholder: "Type with your phone keyboard; text appears live on TV...",
+                modalRestart: "🔄 Replay Level",
+                modalMap: "🗺️ Map",
+                modalNext: "▶ Next Level",
+                modalResume: "▶ Resume",
+                disconnectedNotice: "⚠️ TV connection closed. Scan the new QR code on TV to reconnect."
             },
             ko: {
                 title: "📺 TV 모바일 게임패드",
@@ -814,7 +915,12 @@
                 kbClear: "🗑️ 지우기",
                 kbCancel: "✕ 취소",
                 kbDone: "✓ 완료",
-                kbPlaceholder: "스마트폰 키보드로 입력하면 TV 화면에 바로 표시됩니다..."
+                kbPlaceholder: "스마트폰 키보드로 입력하면 TV 화면에 바로 표시됩니다...",
+                modalRestart: "🔄 다시 시작",
+                modalMap: "🗺️ 지도",
+                modalNext: "▶ 다음 레벨",
+                modalResume: "▶ 계속하기",
+                disconnectedNotice: "⚠️ TV 연결이 종료되었습니다. 다시 연결하려면 TV의 새 QR 코드를 스캔하세요."
             },
             ja: {
                 title: "📺 TV スマホゲームパッド",
@@ -842,7 +948,12 @@
                 kbClear: "🗑️ 消去",
                 kbCancel: "✕ 閉じる",
                 kbDone: "✓ 完了",
-                kbPlaceholder: "スマホで入力するとTV画面にリアルタイム反映されます..."
+                kbPlaceholder: "スマホで入力するとTV画面にリアルタイム反映されます...",
+                modalRestart: "🔄 やり直す",
+                modalMap: "🗺️ マップ",
+                modalNext: "▶ 次のステージ",
+                modalResume: "▶ 再開",
+                disconnectedNotice: "⚠️ TVとの接続が切れました。再接続するにはTVの新しいQRコードをスキャンしてください。"
             },
             zh: {
                 title: "📺 电视手机游戏手柄",
@@ -870,7 +981,12 @@
                 kbClear: "🗑️ 清空",
                 kbCancel: "✕ 取消",
                 kbDone: "✓ 完成",
-                kbPlaceholder: "使用手机键盘打字，将同步显示在电视上..."
+                kbPlaceholder: "使用手机键盘打字，将同步显示在电视上...",
+                modalRestart: "🔄 重玩本关",
+                modalMap: "🗺️ 地图",
+                modalNext: "▶ 下一关",
+                modalResume: "▶ 继续",
+                disconnectedNotice: "⚠️ 电视连接已断开。请扫描电视上的新二维码重新连接。"
             },
             ru: {
                 title: "📺 Смартфон-геймпад для ТВ",
@@ -898,7 +1014,12 @@
                 kbClear: "🗑️ Очистить",
                 kbCancel: "✕ Отмена",
                 kbDone: "✓ ГОТОВО",
-                kbPlaceholder: "Пишите с телефона — текст сразу появится на экране ТВ..."
+                kbPlaceholder: "Пишите с телефона — текст сразу появится на экране ТВ...",
+                modalRestart: "🔄 Заново",
+                modalMap: "🗺️ Карта",
+                modalNext: "▶ След. уровень",
+                modalResume: "▶ Продолжить",
+                disconnectedNotice: "⚠️ Связь с ТВ прервана. Отсканируйте новый QR-код на ТВ для повторного подключения."
             },
             it: {
                 title: "📺 Gamepad Mobile per TV",
@@ -926,7 +1047,12 @@
                 kbClear: "🗑️ Cancella",
                 kbCancel: "✕ Annulla",
                 kbDone: "✓ FATTO",
-                kbPlaceholder: "Scrivi dal telefono; il testo appare subito sulla TV..."
+                kbPlaceholder: "Scrivi dal telefono; il testo appare subito sulla TV...",
+                modalRestart: "🔄 Rigioca",
+                modalMap: "🗺️ Mappa",
+                modalNext: "▶ Livello Succ.",
+                modalResume: "▶ Riprendi",
+                disconnectedNotice: "⚠️ Connessione TV chiusa. Scansiona il nuovo codice QR sulla TV per riconnetterti."
             },
             es: {
                 title: "📺 Mando Móvil para TV",
@@ -954,7 +1080,12 @@
                 kbClear: "🗑️ Borrar",
                 kbCancel: "✕ Cancelar",
                 kbDone: "✓ LISTO",
-                kbPlaceholder: "Escribe con tu móvil; aparecerá en directo en la TV..."
+                kbPlaceholder: "Escribe con tu móvil; aparecerá en directo en la TV...",
+                modalRestart: "🔄 Reintentar",
+                modalMap: "🗺️ Mapa",
+                modalNext: "▶ Siguiente",
+                modalResume: "▶ Continuar",
+                disconnectedNotice: "⚠️ Conexión con TV cerrada. Escanea el nuevo código QR en la TV para reconectar."
             },
             fr: {
                 title: "📺 Manette Mobile pour TV",
@@ -982,7 +1113,12 @@
                 kbClear: "🗑️ Effacer",
                 kbCancel: "✕ Annuler",
                 kbDone: "✓ VALIDER",
-                kbPlaceholder: "Écrivez au clavier mobile ; le texte s'affiche en direct sur la TV..."
+                kbPlaceholder: "Écrivez au clavier mobile ; le texte s'affiche en direct sur la TV...",
+                modalRestart: "🔄 Rejouer",
+                modalMap: "🗺️ Carte",
+                modalNext: "▶ Niveau Suiv.",
+                modalResume: "▶ Reprendre",
+                disconnectedNotice: "⚠️ Connexion TV fermée. Scannez le nouveau QR code sur la TV pour vous reconnecter."
             }
         };
 
@@ -1001,6 +1137,8 @@
         }
 
         let lang = resolveInitialLang();
+        let userPickedLang = false;
+        let connectToken = 0;
         let state = "idle"; // idle | connecting | connected
         let transport = "";
         let sessionCode = "";
@@ -1118,6 +1256,10 @@
             if ($("btn-kb-cancel")) $("btn-kb-cancel").textContent = d.kbCancel;
             if ($("btn-kb-done")) $("btn-kb-done").textContent = d.kbDone;
             if ($("remote-kb-input")) $("remote-kb-input").placeholder = d.kbPlaceholder;
+            if ($("pad-modal-restart")) $("pad-modal-restart").textContent = d.modalRestart;
+            if ($("pad-modal-map")) $("pad-modal-map").textContent = d.modalMap;
+            if ($("pad-modal-next")) $("pad-modal-next").textContent = d.modalNext;
+            if ($("pad-modal-resume")) $("pad-modal-resume").textContent = d.modalResume;
             syncViewportAndFullscreenUI();
             updateConnPill();
         }
@@ -1131,8 +1273,10 @@
             if (state !== "connected") return;
             const raw = JSON.stringify(obj);
             if (transport === "webrtc_lan") {
-                const target = chCmd || chPad;
-                if (target && target.readyState === "open") {
+                const openCmd = (chCmd && chCmd.readyState === "open") ? chCmd : null;
+                const openPad = (chPad && chPad.readyState === "open") ? chPad : null;
+                const target = openCmd || openPad;
+                if (target) {
                     try { target.send(raw); } catch (e) {}
                 }
             } else if (sessionCode) {
@@ -1205,6 +1349,10 @@
 
         function applyHostContext(ctx) {
             if (!ctx || typeof ctx !== "object") return;
+            if (ctx.lang && LANG_ORDER.includes(ctx.lang) && !userPickedLang && lang !== ctx.lang) {
+                lang = ctx.lang;
+                applyLang();
+            }
             const fireBtn = $("pad-fire");
             if (fireBtn) {
                 const canFire = Boolean(ctx.fire);
@@ -1237,6 +1385,34 @@
             $("btn-toggle-menu-pad").classList.toggle("active", shouldOpen);
             syncCenterBrandVisibility();
 
+            const ma = (ctx.modalActions && ctx.modalActions.open) ? ctx.modalActions : null;
+            const deck = $("deck-screen");
+            const leftCluster = $("modal-left-actions");
+            const rightCluster = $("modal-right-actions");
+            const btnRestart = $("pad-modal-restart");
+            const btnMap = $("pad-modal-map");
+            const btnNext = $("pad-modal-next");
+            const btnResume = $("pad-modal-resume");
+            const showRestart = Boolean(ma && ma.restart);
+            const showMap = Boolean(ma && ma.map);
+            const showNext = Boolean(ma && ma.next);
+            const showResume = Boolean(ma && ma.resume);
+            const hasAnyModal = Boolean(ma && (showRestart || showMap || showNext || showResume));
+
+            if (deck) deck.classList.toggle("deck-modal-active", hasAnyModal);
+            if (btnRestart) btnRestart.classList.toggle("hidden", !showRestart);
+            if (btnMap) btnMap.classList.toggle("hidden", !showMap);
+            if (btnNext) btnNext.classList.toggle("hidden", !showNext);
+            if (btnResume) btnResume.classList.toggle("hidden", !showResume);
+            if (leftCluster) {
+                leftCluster.classList.toggle("hidden", !hasAnyModal);
+                leftCluster.classList.toggle("is-empty", !(showRestart || showMap));
+            }
+            if (rightCluster) {
+                rightCluster.classList.toggle("hidden", !hasAnyModal);
+                rightCluster.classList.toggle("is-empty", !(showNext || showResume));
+            }
+
             const prevTi = lastTextInputCtx;
             const ti = (ctx.textInput && ctx.textInput.active) ? ctx.textInput : null;
             lastTextInputCtx = ti;
@@ -1265,17 +1441,24 @@
         }
 
         function sendPayload(evAction) {
-            if (state !== "connected") return;
             const obj = { t: evAction ? "e" : "s", l: held.l, r: held.r, j: held.j, seq: ++seq };
             if (evAction) {
                 obj.ev = evAction;
                 obj.eid = ++eventId;
+                sentEventsLog.push(obj);
+                if (sentEventsLog.length > 30) sentEventsLog.shift();
             }
+            if (state !== "connected") return;
             const raw = JSON.stringify(obj);
             if (transport === "webrtc_lan") {
-                const target = evAction ? (chCmd || chPad) : (chPad || chCmd);
-                if (target && target.readyState === "open") {
+                const openCmd = (chCmd && chCmd.readyState === "open") ? chCmd : null;
+                const openPad = (chPad && chPad.readyState === "open") ? chPad : null;
+                const target = evAction ? (openCmd || openPad) : (openPad || openCmd);
+                if (target) {
                     try { target.send(raw); } catch (e) {}
+                } else {
+                    const d = I18N[lang] || I18N.en;
+                    disconnect(false, d.disconnectedNotice);
                 }
             } else if (sessionCode) {
                 fetch(`${RTDB_BASE}/${sessionCode}.json`, {
@@ -1286,29 +1469,72 @@
             }
         }
 
-        function disconnect() {
+        function disconnect(sendBye = true, noticeMsg = "") {
+            connectToken++;
+            const prevCode = sessionCode;
+            const wasConnOrConnecting = (state === "connected" || state === "connecting");
             if (pingTimer) { clearInterval(pingTimer); pingTimer = null; }
             if (relayCtxTimer) { clearInterval(relayCtxTimer); relayCtxTimer = null; }
             lastAppliedCtxRaw = "";
             menuPadUserPref = "auto";
             lastHostMode = "";
-            if (chCmd && chCmd.readyState === "open") {
-                try { chCmd.send(JSON.stringify({ t: "bye" })); } catch (e) {}
+
+            const oldPad = chPad;
+            const oldCmd = chCmd;
+            const oldPc = pc;
+            chPad = null;
+            chCmd = null;
+            pc = null;
+
+            if (sendBye && wasConnOrConnecting) {
+                const byePayload = JSON.stringify({ t: "bye", seq: ++seq, ts: Date.now() });
+                const openCh = (oldCmd && oldCmd.readyState === "open") ? oldCmd : ((oldPad && oldPad.readyState === "open") ? oldPad : null);
+                if (openCh) {
+                    try { openCh.send(byePayload); } catch (e) {}
+                }
+                if (prevCode) {
+                    try {
+                        fetch(`${RTDB_BASE}/${prevCode}.json`, {
+                            method: "PATCH",
+                            keepalive: true,
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ relay: byePayload, state: "disconnected", updatedAt: Date.now() })
+                        }).catch(() => {});
+                    } catch (e) {}
+                }
             }
-            if (chPad) { try { chPad.close(); } catch (e) {} chPad = null; }
-            if (chCmd) { try { chCmd.close(); } catch (e) {} chCmd = null; }
-            if (pc) { try { pc.close(); } catch (e) {} pc = null; }
+
+            if (oldPad) oldPad.onopen = oldPad.onmessage = oldPad.onclose = oldPad.onerror = null;
+            if (oldCmd) oldCmd.onopen = oldCmd.onmessage = oldCmd.onclose = oldCmd.onerror = null;
+            if (oldPc) oldPc.onicecandidate = oldPc.ondatachannel = oldPc.onconnectionstatechange = oldPc.oniceconnectionstatechange = null;
+            const closeOld = () => {
+                if (oldPad) { try { oldPad.close(); } catch (e) {} }
+                if (oldCmd) { try { oldCmd.close(); } catch (e) {} }
+                if (oldPc) { try { oldPc.close(); } catch (e) {} }
+            };
+            if (sendBye && wasConnOrConnecting && (oldPad || oldCmd || oldPc)) {
+                setTimeout(closeOld, 140);
+            } else {
+                closeOld();
+            }
+
+            sessionCode = "";
             state = "idle";
             transport = "";
+            seq = 0;
+            eventId = 0;
             held = { l: 0, r: 0, j: 0 };
             touchMap.clear();
             lastTextInputCtx = null;
             closeRemoteKb(false);
-            applyHostContext({ mode: "menu", fire: false, dash: false, slam: false, slow: false, textInput: null });
+            applyHostContext({ mode: "menu", fire: false, dash: false, slam: false, slow: false, textInput: null, modalActions: null });
             $("deck-screen").classList.add("hidden");
             if ($("fs-curtain")) $("fs-curtain").classList.add("hidden");
             $("setup-screen").classList.remove("hidden");
             $("btn-connect").disabled = false;
+            if (noticeMsg && $("setup-status")) {
+                $("setup-status").textContent = noticeMsg;
+            }
         }
 
         async function connect(codeRaw) {
@@ -1318,7 +1544,8 @@
                 $("setup-status").textContent = d.badCode;
                 return;
             }
-            disconnect();
+            disconnect(false);
+            const connTok = ++connectToken;
             sessionCode = code;
             state = "connecting";
             $("btn-connect").disabled = true;
@@ -1326,16 +1553,19 @@
 
             try {
                 const res = await fetch(`${RTDB_BASE}/${code}.json`, { cache: "no-store" });
+                if (connTok !== connectToken) return;
                 if (!res.ok) throw new Error("http");
                 const session = await res.json();
-                if (!session || !session.offer) throw new Error("missing");
+                if (!session || !session.offer || session.state === "disconnected") throw new Error("missing");
 
                 if (session.hostCtx && typeof session.hostCtx === "string") {
                     try { applyHostContext(JSON.parse(session.hostCtx)); } catch (e) {}
                 }
 
                 let done = false;
+                let pingTick = 0;
                 const finish = (trMode) => {
+                    if (connTok !== connectToken) return;
                     if (done && transport === "webrtc_lan") return;
                     done = true;
                     state = "connected";
@@ -1364,31 +1594,46 @@
                     }
                     if (trMode === "firebase_relay" && !relayCtxTimer) {
                         relayCtxTimer = setInterval(async () => {
-                            if (state !== "connected" || transport !== "firebase_relay" || !sessionCode) return;
+                            if (connTok !== connectToken || state !== "connected" || transport !== "firebase_relay" || !sessionCode) return;
                             try {
                                 const cr = await fetch(`${RTDB_BASE}/${sessionCode}/hostCtx.json`, { cache: "no-store" });
-                                if (!cr.ok) return;
+                                if (!cr.ok || connTok !== connectToken) return;
                                 const rawCtx = await cr.json();
                                 if (typeof rawCtx === "string" && rawCtx !== lastAppliedCtxRaw) {
                                     lastAppliedCtxRaw = rawCtx;
                                     applyHostContext(JSON.parse(rawCtx));
                                 }
                             } catch (e) {}
-                        }, 900);
+                        }, 800);
                     }
                     if (!pingTimer) {
                         pingTimer = setInterval(() => {
-                            if (chCmd && chCmd.readyState === "open") {
-                                try { chCmd.send(JSON.stringify({ t: "ping", ts: Date.now() })); } catch (e) {}
+                            if (connTok !== connectToken || state !== "connected") return;
+                            const openCh = (chCmd && chCmd.readyState === "open")
+                                ? chCmd
+                                : ((chPad && chPad.readyState === "open") ? chPad : null);
+                            if (openCh) {
+                                try { openCh.send(JSON.stringify({ t: "ping", ts: Date.now() })); } catch (e) {}
+                            } else if (transport === "firebase_relay" && sessionCode && (pingTick++ % 2 === 0)) {
+                                fetch(`${RTDB_BASE}/${sessionCode}.json`, {
+                                    method: "PATCH",
+                                    headers: { "Content-Type": "application/json" },
+                                    body: JSON.stringify({
+                                        relay: JSON.stringify({ t: "ping", ts: Date.now(), seq: ++seq }),
+                                        updatedAt: Date.now()
+                                    })
+                                }).catch(() => {});
                             }
                         }, 1400);
                     }
                 };
 
                 if (typeof RTCPeerConnection === "function" && session.offer !== "relay-only") {
-                    pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+                    const rtcPc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+                    pc = rtcPc;
                     const localCand = [];
-                    pc.onicecandidate = (ev) => {
+                    rtcPc.onicecandidate = (ev) => {
+                        if (connTok !== connectToken || pc !== rtcPc) return;
                         if (ev.candidate) {
                             localCand.push(ev.candidate.toJSON ? ev.candidate.toJSON() : ev.candidate);
                             fetch(`${RTDB_BASE}/${code}.json`, {
@@ -1398,45 +1643,69 @@
                             }).catch(() => {});
                         }
                     };
-                    pc.ondatachannel = (ev) => {
+                    rtcPc.onconnectionstatechange = () => {
+                        if (connTok !== connectToken || pc !== rtcPc) return;
+                        if ((rtcPc.connectionState === "failed" || rtcPc.connectionState === "closed") && state === "connected" && transport === "webrtc_lan") {
+                            disconnect(false, (I18N[lang] || I18N.en).disconnectedNotice);
+                        }
+                    };
+                    rtcPc.ondatachannel = (ev) => {
                         const ch = ev.channel;
-                        if (!ch) return;
+                        if (!ch || connTok !== connectToken) return;
                         if (ch.label === "pad") chPad = ch;
                         else chCmd = ch;
-                        ch.onopen = () => finish("webrtc_lan");
+                        ch.onopen = () => {
+                            if (connTok === connectToken) finish("webrtc_lan");
+                        };
+                        ch.onclose = () => {
+                            if (connTok !== connectToken) return;
+                            const anyOpen = (chPad && chPad.readyState === "open") || (chCmd && chCmd.readyState === "open");
+                            if (!anyOpen && state === "connected" && transport === "webrtc_lan") {
+                                disconnect(false, (I18N[lang] || I18N.en).disconnectedNotice);
+                            }
+                        };
                         ch.onmessage = (mEv) => {
+                            if (connTok !== connectToken) return;
                             try {
                                 const msg = JSON.parse(mEv.data);
                                 if (msg.t === "pong" && msg.ts) {
                                     latencyMs = Math.max(1, Date.now() - Number(msg.ts));
                                     updateConnPill();
-                                    if (chCmd && chCmd.readyState === "open") {
-                                        chCmd.send(JSON.stringify({ t: "rtt", ms: latencyMs }));
+                                    const rttCh = (chCmd && chCmd.readyState === "open")
+                                        ? chCmd
+                                        : ((chPad && chPad.readyState === "open") ? chPad : null);
+                                    if (rttCh) {
+                                        rttCh.send(JSON.stringify({ t: "rtt", ms: latencyMs }));
                                     }
                                 } else if (msg.t === "ctx") {
                                     applyHostContext(msg);
                                 }
                             } catch (e) {}
                         };
+                        if (ch.readyState === "open") finish("webrtc_lan");
                     };
 
-                    await pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(session.offer)));
+                    await rtcPc.setRemoteDescription(new RTCSessionDescription(JSON.parse(session.offer)));
+                    if (connTok !== connectToken) return;
                     if (session.tvIce) {
                         try {
                             const tvIce = JSON.parse(session.tvIce);
                             if (Array.isArray(tvIce)) {
-                                for (const c of tvIce) await pc.addIceCandidate(new RTCIceCandidate(c));
+                                for (const c of tvIce) await rtcPc.addIceCandidate(new RTCIceCandidate(c));
                             }
                         } catch (e) {}
                     }
-                    const ans = await pc.createAnswer();
-                    await pc.setLocalDescription(ans);
+                    if (connTok !== connectToken) return;
+                    const ans = await rtcPc.createAnswer();
+                    if (connTok !== connectToken) return;
+                    await rtcPc.setLocalDescription(ans);
+                    if (connTok !== connectToken) return;
                     const padDeviceName = /iPhone|iPad/i.test(navigator.userAgent) ? "iPhone Web Pad" : "Android Web Pad";
                     await fetch(`${RTDB_BASE}/${code}.json`, {
                         method: "PATCH",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({
-                            answer: JSON.stringify(pc.localDescription),
+                            answer: JSON.stringify(rtcPc.localDescription),
                             padName: padDeviceName,
                             state: "handshake",
                             updatedAt: Date.now()
@@ -1444,7 +1713,7 @@
                     });
 
                     setTimeout(() => {
-                        if (!done && state === "connecting") {
+                        if (connTok === connectToken && !done && state === "connecting") {
                             fetch(`${RTDB_BASE}/${code}.json`, {
                                 method: "PATCH",
                                 headers: { "Content-Type": "application/json" },
@@ -1464,9 +1733,11 @@
                             updatedAt: Date.now()
                         })
                     });
+                    if (connTok !== connectToken) return;
                     finish("firebase_relay");
                 }
             } catch (e) {
+                if (connTok !== connectToken) return;
                 state = "idle";
                 $("btn-connect").disabled = false;
                 $("setup-status").textContent = d.notFound;
@@ -1570,6 +1841,10 @@
         bindBtn("pad-nav-left", null, "nav_left");
         bindBtn("pad-nav-right", null, "nav_right");
         bindBtn("pad-nav-back", null, "back");
+        bindBtn("pad-modal-restart", null, "modal_restart");
+        bindBtn("pad-modal-map", null, "modal_map");
+        bindBtn("pad-modal-next", null, "modal_next");
+        bindBtn("pad-modal-resume", null, "modal_resume");
 
         const okBtnEl = $("pad-nav-ok");
         if (okBtnEl) {
@@ -1653,6 +1928,7 @@
         }
 
         $("btn-toggle-lang").addEventListener("click", () => {
+            userPickedLang = true;
             const idx = LANG_ORDER.indexOf(lang);
             lang = LANG_ORDER[(idx + 1) % LANG_ORDER.length];
             applyLang();
@@ -1664,7 +1940,7 @@
         });
         $("btn-disconnect").addEventListener("click", () => {
             exitFullscreenMode();
-            disconnect();
+            disconnect(true);
         });
         if ($("btn-fullscreen")) {
             $("btn-fullscreen").addEventListener("click", () => {
@@ -1697,7 +1973,17 @@
             applyHostContext,
             openRemoteKb,
             closeRemoteKb,
+            disconnect,
+            setLang: (nextLang, manual = false) => {
+                if (LANG_ORDER.includes(nextLang)) {
+                    lang = nextLang;
+                    userPickedLang = Boolean(manual);
+                    applyLang();
+                }
+            },
             getSeq: () => seq,
+            getEventId: () => eventId,
+            getState: () => state,
             getLang: () => lang,
             getMenuPref: () => menuPadUserPref,
             getKbOpen: () => kbOpen,
@@ -1717,7 +2003,11 @@
         if (window.visualViewport) {
             window.visualViewport.addEventListener("resize", syncViewportAndFullscreenUI);
         }
-        window.addEventListener("beforeunload", disconnect);
+        const onLeavePadPage = () => {
+            if (state === "connected" || state === "connecting") disconnect(true);
+        };
+        window.addEventListener("pagehide", onLeavePadPage);
+        window.addEventListener("beforeunload", onLeavePadPage);
 
         applyLang();
         syncViewportAndFullscreenUI();
