@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 68;
-const MARINEXT_APP_VERSION_NAME = "1.6.9";
+const MARINEXT_APP_VERSION_CODE = 69;
+const MARINEXT_APP_VERSION_NAME = "1.6.10";
 
 const HERO_CHARACTERS_CATALOG = [
     {
@@ -6838,6 +6838,10 @@ class Game {
         setTxtBt("btn-mpad-connect", "mobilePadConnectBtn");
         setTxtBt("btn-mpad-disconnect", "mobilePadDisconnectBtn");
         setTxtBt("btn-mpad-menu-toggle", "mobilePadMenuBtn");
+        setTxtBt("btn-mpad-size-toggle", "mpadSizeBtn");
+        setTxtBt("mpad-size-title", "mpadSizeTitle");
+        setTxtBt("btn-mpad-size-reset", "mpadSizeReset");
+        setTxtBt("btn-mpad-size-done", "mpadSizeDone");
         setTxtBt("mpad-pause", "mobilePadPauseBtn");
         setTxtBt("mpad-nav-back", "mobilePadBackBtn");
         if (window.MarinextTvPad) {
