@@ -325,6 +325,12 @@
             gap: 8px;
             flex-wrap: wrap;
         }
+        .top-left-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
         .conn-pill {
             padding: 6px 12px;
             border-radius: 999px;
@@ -357,6 +363,90 @@
         .mini-btn.danger {
             border-color: rgba(244, 63, 94, 0.65);
             color: #fda4af;
+        }
+        .mini-btn.kb-trigger {
+            border-color: #38bdf8;
+            color: #7dd3fc;
+            background: rgba(14, 165, 233, 0.16);
+        }
+        #remote-kb-overlay {
+            position: fixed;
+            inset: 0;
+            height: var(--vvh, 100dvh);
+            z-index: 80;
+            background: rgba(4, 6, 15, 0.92);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: max(14px, env(safe-area-inset-top)) 16px 20px;
+            overflow-y: auto;
+            touch-action: pan-y;
+        }
+        .remote-kb-card {
+            width: 100%;
+            max-width: 520px;
+            background: rgba(15, 23, 42, 0.98);
+            border: 1.5px solid rgba(0, 242, 254, 0.55);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.8);
+        }
+        .remote-kb-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .remote-kb-label {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--cyan);
+        }
+        .remote-kb-count {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--muted);
+        }
+        .remote-kb-textarea {
+            width: 100%;
+            min-height: 82px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(56, 189, 248, 0.6);
+            background: rgba(5, 8, 22, 0.96);
+            color: #ffffff;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 15px;
+            line-height: 1.45;
+            resize: vertical;
+            outline: none;
+            margin-bottom: 12px;
+            -webkit-user-select: text;
+            user-select: text;
+            touch-action: auto;
+        }
+        .remote-kb-textarea:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 16px rgba(0, 242, 254, 0.35);
+        }
+        .remote-kb-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .kb-done-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--emerald), #059669);
+            color: #02131d;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
         }
 
         /* Centered PC-Keyboard Style Menu Nav Cluster (+30% larger ergonomics) */
@@ -570,12 +660,15 @@
             <div class="deck-brand-sub">CG Studio Home</div>
         </div>
         <div class="deck-topbar">
-            <span id="deck-conn-pill" class="conn-pill">🟢 Bağlı • LAN P2P</span>
+            <div class="top-left-group">
+                <button id="btn-disconnect" class="mini-btn danger" type="button">✕ Kes</button>
+                <span id="deck-conn-pill" class="conn-pill">🟢 Bağlı • LAN P2P</span>
+            </div>
             <div class="top-actions">
+                <button id="btn-open-remote-kb" class="mini-btn kb-trigger hidden" type="button">⌨️ Klavye</button>
                 <button id="btn-fullscreen" class="mini-btn hidden" type="button">⛶ Tam Ekran</button>
                 <button id="btn-toggle-menu-pad" class="mini-btn" type="button">🧭 Menü Tuşları</button>
                 <button id="pad-pause" class="mini-btn" type="button">⏸ Duraklat</button>
-                <button id="btn-disconnect" class="mini-btn danger" type="button">✕ Kes</button>
             </div>
         </div>
 
@@ -617,6 +710,21 @@
         <button id="btn-fs-skip" class="fs-curtain-skip" type="button">Tarayıcıda devam et</button>
     </div>
 
+    <div id="remote-kb-overlay" class="hidden">
+        <div class="remote-kb-card">
+            <div class="remote-kb-head">
+                <span id="remote-kb-label" class="remote-kb-label">⌨️ TV Yazı Alanı</span>
+                <span id="remote-kb-count" class="remote-kb-count">0/600</span>
+            </div>
+            <textarea id="remote-kb-input" class="remote-kb-textarea" rows="3" maxlength="600" placeholder="Telefon klavyesiyle buraya yaz; Android TV ekranına anında aktarılır..."></textarea>
+            <div class="remote-kb-actions">
+                <button id="btn-kb-clear" class="mini-btn" type="button">🗑️ Temizle</button>
+                <button id="btn-kb-cancel" class="mini-btn danger" type="button">✕ İptal</button>
+                <button id="btn-kb-done" class="kb-done-btn" type="button">✓ TAMAM</button>
+            </div>
+        </div>
+    </div>
+
     <script>
     (function () {
         "use strict";
@@ -645,7 +753,12 @@
                 fsCurtainSub: "Tarayıcı alt/üst çubuklarının elinize değmemesi için kumandayı tam ekran açın.",
                 fsCurtainBtn: "⛶ TAM EKRAN KUMANDAYI BAŞLAT",
                 fsCurtainSkip: "Tarayıcıda devam et",
-                nativeTip: "💡 Telefonunuzda Marinext 2100 yüklüyse Ayarlar → TV Oyun Kolu üzerinden de çubuksuz tam ekran bağlanabilirsiniz."
+                nativeTip: "💡 Telefonunuzda Marinext 2100 yüklüyse Ayarlar → TV Oyun Kolu üzerinden de çubuksuz tam ekran bağlanabilirsiniz.",
+                kbBtn: "⌨️ Klavye",
+                kbClear: "🗑️ Temizle",
+                kbCancel: "✕ İptal",
+                kbDone: "✓ TAMAM",
+                kbPlaceholder: "Telefon klavyesiyle yaz; TV ekranına anında yansır..."
             },
             en: {
                 title: "📺 TV Phone Gamepad",
@@ -668,7 +781,12 @@
                 fsCurtainSub: "Launch edge-to-edge fullscreen so browser bars never get in the way of your thumbs.",
                 fsCurtainBtn: "⛶ START FULLSCREEN GAMEPAD",
                 fsCurtainSkip: "Continue in browser window",
-                nativeTip: "💡 Already have Marinext 2100 installed on your phone? Open Settings → TV Gamepad in the app for native fullscreen."
+                nativeTip: "💡 Already have Marinext 2100 installed on your phone? Open Settings → TV Gamepad in the app for native fullscreen.",
+                kbBtn: "⌨️ Keyboard",
+                kbClear: "🗑️ Clear",
+                kbCancel: "✕ Cancel",
+                kbDone: "✓ DONE",
+                kbPlaceholder: "Type with your phone keyboard; text appears live on TV..."
             },
             ko: {
                 title: "📺 TV 모바일 게임패드",
@@ -691,7 +809,12 @@
                 fsCurtainSub: "브라우저 바가 손에 닿지 않도록 전체 화면으로 시작하세요.",
                 fsCurtainBtn: "⛶ 전체 화면 게임패드 시작",
                 fsCurtainSkip: "브라우저 창에서 계속",
-                nativeTip: "💡 휴대폰에 Marinext 2100이 설치되어 있다면 설정 → TV 게임패드에서도 연결할 수 있습니다."
+                nativeTip: "💡 휴대폰에 Marinext 2100이 설치되어 있다면 설정 → TV 게임패드에서도 연결할 수 있습니다.",
+                kbBtn: "⌨️ 키보드",
+                kbClear: "🗑️ 지우기",
+                kbCancel: "✕ 취소",
+                kbDone: "✓ 완료",
+                kbPlaceholder: "스마트폰 키보드로 입력하면 TV 화면에 바로 표시됩니다..."
             },
             ja: {
                 title: "📺 TV スマホゲームパッド",
@@ -714,7 +837,12 @@
                 fsCurtainSub: "ブラウザのバーが指に当たらないよう全画面で起動できます。",
                 fsCurtainBtn: "⛶ 全画面ゲームパッドを開始",
                 fsCurtainSkip: "ブラウザのまま続ける",
-                nativeTip: "💡 スマホにMarinext 2100が入っている場合は 設定 → TVゲームパッドからも接続できます。"
+                nativeTip: "💡 スマホにMarinext 2100が入っている場合は 設定 → TVゲームパッドからも接続できます。",
+                kbBtn: "⌨️ キーボード",
+                kbClear: "🗑️ 消去",
+                kbCancel: "✕ 閉じる",
+                kbDone: "✓ 完了",
+                kbPlaceholder: "スマホで入力するとTV画面にリアルタイム反映されます..."
             },
             zh: {
                 title: "📺 电视手机游戏手柄",
@@ -737,7 +865,12 @@
                 fsCurtainSub: "一键全屏开启手柄，避免误触浏览器导航栏。",
                 fsCurtainBtn: "⛶ 全屏启动手柄",
                 fsCurtainSkip: "在浏览器窗口中继续",
-                nativeTip: "💡 如果手机已安装 Marinext 2100，也可在 设置 → 电视手柄 中原生全屏连接。"
+                nativeTip: "💡 如果手机已安装 Marinext 2100，也可在 设置 → 电视手柄 中原生全屏连接。",
+                kbBtn: "⌨️ 键盘",
+                kbClear: "🗑️ 清空",
+                kbCancel: "✕ 取消",
+                kbDone: "✓ 完成",
+                kbPlaceholder: "使用手机键盘打字，将同步显示在电视上..."
             },
             ru: {
                 title: "📺 Смартфон-геймпад для ТВ",
@@ -760,7 +893,12 @@
                 fsCurtainSub: "Запустите полноэкранный режим, чтобы панели браузера не мешали игре.",
                 fsCurtainBtn: "⛶ ЗАПУСТИТЬ ВО ВЕСЬ ЭКРАН",
                 fsCurtainSkip: "Продолжить в браузере",
-                nativeTip: "💡 Если на телефоне установлен Marinext 2100, можно подключиться через Настройки → Геймпад ТВ."
+                nativeTip: "💡 Если на телефоне установлен Marinext 2100, можно подключиться через Настройки → Геймпад ТВ.",
+                kbBtn: "⌨️ Клавиатура",
+                kbClear: "🗑️ Очистить",
+                kbCancel: "✕ Отмена",
+                kbDone: "✓ ГОТОВО",
+                kbPlaceholder: "Пишите с телефона — текст сразу появится на экране ТВ..."
             },
             it: {
                 title: "📺 Gamepad Mobile per TV",
@@ -783,7 +921,12 @@
                 fsCurtainSub: "Avvia a schermo intero per evitare tocchi accidentali sulle barre del browser.",
                 fsCurtainBtn: "⛶ AVVIA A SCHERMO INTERO",
                 fsCurtainSkip: "Continua nel browser",
-                nativeTip: "💡 Hai già Marinext 2100 sul telefono? Puoi collegarti anche da Impostazioni → Gamepad TV."
+                nativeTip: "💡 Hai già Marinext 2100 sul telefono? Puoi collegarti anche da Impostazioni → Gamepad TV.",
+                kbBtn: "⌨️ Tastiera",
+                kbClear: "🗑️ Cancella",
+                kbCancel: "✕ Annulla",
+                kbDone: "✓ FATTO",
+                kbPlaceholder: "Scrivi dal telefono; il testo appare subito sulla TV..."
             },
             es: {
                 title: "📺 Mando Móvil para TV",
@@ -806,7 +949,12 @@
                 fsCurtainSub: "Inicia en pantalla completa para que las barras del navegador no estorben.",
                 fsCurtainBtn: "⛶ INICIAR PANTALLA COMPLETA",
                 fsCurtainSkip: "Continuar en el navegador",
-                nativeTip: "💡 ¿Ya tienes Marinext 2100 en tu móvil? También puedes conectar desde Ajustes → Mando TV."
+                nativeTip: "💡 ¿Ya tienes Marinext 2100 en tu móvil? También puedes conectar desde Ajustes → Mando TV.",
+                kbBtn: "⌨️ Teclado",
+                kbClear: "🗑️ Borrar",
+                kbCancel: "✕ Cancelar",
+                kbDone: "✓ LISTO",
+                kbPlaceholder: "Escribe con tu móvil; aparecerá en directo en la TV..."
             },
             fr: {
                 title: "📺 Manette Mobile pour TV",
@@ -829,7 +977,12 @@
                 fsCurtainSub: "Lancez en plein écran pour éviter tout appui involontaire sur la barre du navigateur.",
                 fsCurtainBtn: "⛶ LANCER EN PLEIN ÉCRAN",
                 fsCurtainSkip: "Continuer dans le navigateur",
-                nativeTip: "💡 Vous avez Marinext 2100 sur mobile ? Connectez-vous aussi via Paramètres → Manette TV."
+                nativeTip: "💡 Vous avez Marinext 2100 sur mobile ? Connectez-vous aussi via Paramètres → Manette TV.",
+                kbBtn: "⌨️ Clavier",
+                kbClear: "🗑️ Effacer",
+                kbCancel: "✕ Annuler",
+                kbDone: "✓ VALIDER",
+                kbPlaceholder: "Écrivez au clavier mobile ; le texte s'affiche en direct sur la TV..."
             }
         };
 
@@ -867,6 +1020,11 @@
         let lastHostMode = "";
         let fsCurtainDismissed = false;
         let launchedViaUrlCode = false;
+        let lastTextInputCtx = null;
+        let kbOpen = false;
+        let kbLastSentAt = 0;
+        let kbThrottleTimer = null;
+        const sentEventsLog = [];
 
         const $ = (id) => document.getElementById(id);
 
@@ -955,8 +1113,86 @@
             if ($("btn-fs-launch")) $("btn-fs-launch").textContent = d.fsCurtainBtn;
             if ($("btn-fs-skip")) $("btn-fs-skip").textContent = d.fsCurtainSkip;
             if ($("setup-native-tip")) $("setup-native-tip").textContent = d.nativeTip;
+            if ($("btn-open-remote-kb")) $("btn-open-remote-kb").textContent = d.kbBtn;
+            if ($("btn-kb-clear")) $("btn-kb-clear").textContent = d.kbClear;
+            if ($("btn-kb-cancel")) $("btn-kb-cancel").textContent = d.kbCancel;
+            if ($("btn-kb-done")) $("btn-kb-done").textContent = d.kbDone;
+            if ($("remote-kb-input")) $("remote-kb-input").placeholder = d.kbPlaceholder;
             syncViewportAndFullscreenUI();
             updateConnPill();
+        }
+
+        function sendRemoteText(msgType, valStr) {
+            const fieldId = (lastTextInputCtx && lastTextInputCtx.fieldId) || "";
+            const obj = { t: msgType, fieldId, seq: ++seq };
+            if (typeof valStr === "string") obj.val = valStr;
+            sentEventsLog.push(obj);
+            if (sentEventsLog.length > 30) sentEventsLog.shift();
+            if (state !== "connected") return;
+            const raw = JSON.stringify(obj);
+            if (transport === "webrtc_lan") {
+                const target = chCmd || chPad;
+                if (target && target.readyState === "open") {
+                    try { target.send(raw); } catch (e) {}
+                }
+            } else if (sessionCode) {
+                fetch(`${RTDB_BASE}/${sessionCode}.json`, {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ relay: raw, updatedAt: Date.now() })
+                }).catch(() => {});
+            }
+        }
+
+        function updateKbCharCount() {
+            const inp = $("remote-kb-input");
+            const cnt = $("remote-kb-count");
+            if (!inp || !cnt) return;
+            const maxL = (lastTextInputCtx && Number(lastTextInputCtx.maxLength) > 0) ? Number(lastTextInputCtx.maxLength) : 600;
+            cnt.textContent = `${inp.value.length}/${maxL}`;
+        }
+
+        function openRemoteKb(ctxOverride) {
+            const ctx = ctxOverride || lastTextInputCtx;
+            const overlay = $("remote-kb-overlay");
+            const inp = $("remote-kb-input");
+            const lbl = $("remote-kb-label");
+            if (!overlay || !inp || !ctx || !ctx.active) return;
+
+            const maxL = Number(ctx.maxLength) > 0 ? Number(ctx.maxLength) : 600;
+            inp.maxLength = maxL;
+            inp.rows = ctx.multiline ? 3 : 1;
+            if (!kbOpen) {
+                inp.value = String(ctx.value || "").slice(0, maxL);
+            }
+            if (lbl) lbl.textContent = `⌨️ ${ctx.label || "TV Text"}`;
+            kbOpen = true;
+            overlay.classList.remove("hidden");
+            updateKbCharCount();
+            sendRemoteText("txt_open");
+            try {
+                inp.focus();
+                if (typeof inp.setSelectionRange === "function") {
+                    const len = inp.value.length;
+                    inp.setSelectionRange(len, len);
+                }
+            } catch (e) {}
+        }
+
+        function closeRemoteKb(sendCancel) {
+            if (kbThrottleTimer) {
+                clearTimeout(kbThrottleTimer);
+                kbThrottleTimer = null;
+            }
+            const wasOpen = kbOpen;
+            kbOpen = false;
+            const overlay = $("remote-kb-overlay");
+            const inp = $("remote-kb-input");
+            if (overlay) overlay.classList.add("hidden");
+            if (inp) { try { inp.blur(); } catch (e) {} }
+            if (wasOpen && sendCancel) {
+                sendRemoteText("txt_cancel");
+            }
         }
 
         function syncCenterBrandVisibility() {
@@ -1000,6 +1236,18 @@
             $("menu-strip").classList.toggle("hidden", !shouldOpen);
             $("btn-toggle-menu-pad").classList.toggle("active", shouldOpen);
             syncCenterBrandVisibility();
+
+            const prevTi = lastTextInputCtx;
+            const ti = (ctx.textInput && ctx.textInput.active) ? ctx.textInput : null;
+            lastTextInputCtx = ti;
+            if ($("btn-open-remote-kb")) {
+                $("btn-open-remote-kb").classList.toggle("hidden", !ti);
+            }
+            if (!ti) {
+                if (kbOpen) closeRemoteKb(false);
+            } else if (ti.editing && (!kbOpen || !prevTi || prevTi.fieldId !== ti.fieldId)) {
+                openRemoteKb(ti);
+            }
         }
 
         function updateConnPill() {
@@ -1054,7 +1302,9 @@
             transport = "";
             held = { l: 0, r: 0, j: 0 };
             touchMap.clear();
-            applyHostContext({ mode: "menu", fire: false, dash: false, slam: false, slow: false });
+            lastTextInputCtx = null;
+            closeRemoteKb(false);
+            applyHostContext({ mode: "menu", fire: false, dash: false, slam: false, slow: false, textInput: null });
             $("deck-screen").classList.add("hidden");
             if ($("fs-curtain")) $("fs-curtain").classList.add("hidden");
             $("setup-screen").classList.remove("hidden");
@@ -1319,8 +1569,88 @@
         bindBtn("pad-nav-down", null, "nav_down");
         bindBtn("pad-nav-left", null, "nav_left");
         bindBtn("pad-nav-right", null, "nav_right");
-        bindBtn("pad-nav-ok", null, "ok");
         bindBtn("pad-nav-back", null, "back");
+
+        const okBtnEl = $("pad-nav-ok");
+        if (okBtnEl) {
+            let okTouchHandled = false;
+            okBtnEl.addEventListener("touchstart", (e) => {
+                if (isBtnBlocked(okBtnEl)) return;
+                if (navigator.vibrate) try { navigator.vibrate(10); } catch (er) {}
+                okBtnEl.classList.add("pressed");
+                if (lastTextInputCtx && lastTextInputCtx.active) {
+                    okTouchHandled = false; // Allow click event to open & focus mobile keyboard cleanly
+                } else {
+                    okTouchHandled = true;
+                    if (e.cancelable) e.preventDefault();
+                    sendPayload("ok");
+                }
+            }, { passive: false });
+            okBtnEl.addEventListener("touchend", () => okBtnEl.classList.remove("pressed"), { passive: true });
+            okBtnEl.addEventListener("click", () => {
+                okBtnEl.classList.remove("pressed");
+                if (okTouchHandled) {
+                    okTouchHandled = false;
+                    return;
+                }
+                if (lastTextInputCtx && lastTextInputCtx.active) {
+                    openRemoteKb(lastTextInputCtx);
+                } else {
+                    sendPayload("ok");
+                }
+            });
+        }
+
+        if ($("btn-open-remote-kb")) {
+            $("btn-open-remote-kb").addEventListener("click", () => {
+                if (lastTextInputCtx && lastTextInputCtx.active) {
+                    openRemoteKb(lastTextInputCtx);
+                }
+            });
+        }
+        const kbInpEl = $("remote-kb-input");
+        if (kbInpEl) {
+            const flushRemoteTxt = () => {
+                kbThrottleTimer = null;
+                kbLastSentAt = Date.now();
+                sendRemoteText("txt", kbInpEl.value);
+            };
+            kbInpEl.addEventListener("input", () => {
+                updateKbCharCount();
+                const gap = transport === "webrtc_lan" ? 60 : 220;
+                const elapsed = Date.now() - kbLastSentAt;
+                if (elapsed >= gap) {
+                    if (kbThrottleTimer) { clearTimeout(kbThrottleTimer); kbThrottleTimer = null; }
+                    flushRemoteTxt();
+                } else if (!kbThrottleTimer) {
+                    kbThrottleTimer = setTimeout(flushRemoteTxt, gap - elapsed);
+                }
+            });
+            kbInpEl.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" && lastTextInputCtx && !lastTextInputCtx.multiline) {
+                    e.preventDefault();
+                    if ($("btn-kb-done")) $("btn-kb-done").click();
+                }
+            });
+        }
+        if ($("btn-kb-clear") && kbInpEl) {
+            $("btn-kb-clear").addEventListener("click", () => {
+                kbInpEl.value = "";
+                updateKbCharCount();
+                sendRemoteText("txt", "");
+                try { kbInpEl.focus(); } catch (e) {}
+            });
+        }
+        if ($("btn-kb-cancel")) {
+            $("btn-kb-cancel").addEventListener("click", () => closeRemoteKb(true));
+        }
+        if ($("btn-kb-done") && kbInpEl) {
+            $("btn-kb-done").addEventListener("click", () => {
+                if (kbThrottleTimer) { clearTimeout(kbThrottleTimer); kbThrottleTimer = null; }
+                sendRemoteText("txt_done", kbInpEl.value);
+                closeRemoteKb(false);
+            });
+        }
 
         $("btn-toggle-lang").addEventListener("click", () => {
             const idx = LANG_ORDER.indexOf(lang);
@@ -1365,9 +1695,13 @@
         syncCenterBrandVisibility();
         window.__kumandaCtrl = {
             applyHostContext,
+            openRemoteKb,
+            closeRemoteKb,
             getSeq: () => seq,
             getLang: () => lang,
-            getMenuPref: () => menuPadUserPref
+            getMenuPref: () => menuPadUserPref,
+            getKbOpen: () => kbOpen,
+            getSentLog: () => sentEventsLog.slice()
         };
         $("pin-input").addEventListener("keydown", (e) => {
             if (e.key === "Enter") {
