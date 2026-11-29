@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 66;
-const MARINEXT_APP_VERSION_NAME = "1.6.7";
+const MARINEXT_APP_VERSION_CODE = 67;
+const MARINEXT_APP_VERSION_NAME = "1.6.8";
 
 const HERO_CHARACTERS_CATALOG = [
     {
@@ -1642,6 +1642,11 @@ class Game {
         setTimeout(() => this.initAdMob(), 1200);
         setTimeout(() => this.checkAppUpdateOnStartup(), 1600);
         setTimeout(() => this.checkStartupWhatsNew(), 2600);
+        setTimeout(() => {
+            if (window.MarinextTvPad && typeof window.MarinextTvPad.maybeShowStartupIntro === "function") {
+                window.MarinextTvPad.maybeShowStartupIntro();
+            }
+        }, 3200);
         setTimeout(() => this.fetchLiveCloudLeaderboard(), 900);
         setTimeout(() => this.syncLiveCloudLeaderboard(), (typeof window !== "undefined" && window.MarinextCloudBridge) ? 5500 : 2400);
 
@@ -3036,6 +3041,11 @@ class Game {
             try {
                 localStorage.setItem("marinext2100_last_seen_version", String(MARINEXT_APP_VERSION_CODE));
             } catch (e) {}
+            setTimeout(() => {
+                if (window.MarinextTvPad && typeof window.MarinextTvPad.maybeShowStartupIntro === "function") {
+                    window.MarinextTvPad.maybeShowStartupIntro();
+                }
+            }, 350);
         };
 
         if (btnOk) {
@@ -4147,6 +4157,15 @@ class Game {
             else rateScreen.classList.add("hidden");
             return true;
         }
+        const tvIntroScreen = document.getElementById("screen-tv-pad-intro");
+        if (tvIntroScreen && !tvIntroScreen.classList.contains("hidden")) {
+            if (window.MarinextTvPad && typeof window.MarinextTvPad.closeIntroShowcase === "function") {
+                window.MarinextTvPad.closeIntroShowcase(false);
+            } else {
+                tvIntroScreen.classList.add("hidden");
+            }
+            return true;
+        }
         const tvPadScreen = document.getElementById("screen-tv-pad");
         if (tvPadScreen && !tvPadScreen.classList.contains("hidden")) {
             if (window.MarinextTvPad && typeof window.MarinextTvPad.closeHostModal === "function") {
@@ -4829,6 +4848,47 @@ class Game {
                 if (window.MarinextTvPad) window.MarinextTvPad.stopHostSession(true);
             });
         }
+        const btnTvPadShowGuide = document.getElementById("btn-tv-pad-show-guide");
+        if (btnTvPadShowGuide) {
+            btnTvPadShowGuide.addEventListener("click", () => {
+                window.sfx.coin();
+                if (window.MarinextTvPad) {
+                    window.MarinextTvPad.closeHostModal();
+                    window.MarinextTvPad.openIntroShowcase();
+                }
+            });
+        }
+        const btnTvIntroConnect = document.getElementById("btn-tv-intro-connect");
+        if (btnTvIntroConnect) {
+            btnTvIntroConnect.addEventListener("click", () => {
+                window.sfx.coin();
+                if (window.MarinextTvPad) {
+                    window.MarinextTvPad.closeIntroShowcase(false);
+                    window.MarinextTvPad.openHostModal();
+                }
+            });
+        }
+        const btnTvIntroSkip = document.getElementById("btn-tv-intro-skip");
+        if (btnTvIntroSkip) {
+            btnTvIntroSkip.addEventListener("click", () => {
+                window.sfx.coin();
+                if (window.MarinextTvPad) window.MarinextTvPad.closeIntroShowcase(false);
+            });
+        }
+        const btnTvIntroHide = document.getElementById("btn-tv-intro-hide");
+        if (btnTvIntroHide) {
+            btnTvIntroHide.addEventListener("click", () => {
+                window.sfx.coin();
+                if (window.MarinextTvPad) window.MarinextTvPad.closeIntroShowcase(true);
+            });
+        }
+        document.querySelectorAll(".tv-intro-dot").forEach((dotEl) => {
+            dotEl.addEventListener("click", () => {
+                if (window.MarinextTvPad) {
+                    window.MarinextTvPad.setIntroStage(Number(dotEl.getAttribute("data-intro-step")) || 1);
+                }
+            });
+        });
 
         const btnSettingsMobilePad = document.getElementById("btn-settings-mobile-pad");
         if (btnSettingsMobilePad) {
@@ -5275,6 +5335,12 @@ class Game {
                     setTimeout(() => {
                         this.openTutorialModal(0);
                     }, 250);
+                } else {
+                    setTimeout(() => {
+                        if (window.MarinextTvPad && typeof window.MarinextTvPad.maybeShowStartupIntro === "function") {
+                            window.MarinextTvPad.maybeShowStartupIntro();
+                        }
+                    }, 350);
                 }
             });
         }
@@ -6713,8 +6779,10 @@ class Game {
         setTxtBt("btn-mpad-menu-toggle", "mobilePadMenuBtn");
         setTxtBt("mpad-pause", "mobilePadPauseBtn");
         setTxtBt("mpad-nav-back", "mobilePadBackBtn");
-        if (window.MarinextTvPad && typeof window.MarinextTvPad.renderHostModalUI === "function") {
-            window.MarinextTvPad.renderHostModalUI();
+        if (window.MarinextTvPad) {
+            if (typeof window.MarinextTvPad.renderHostModalUI === "function") window.MarinextTvPad.renderHostModalUI();
+            if (typeof window.MarinextTvPad.renderIntroShowcaseTexts === "function") window.MarinextTvPad.renderIntroShowcaseTexts();
+            if (typeof window.MarinextTvPad.syncTvPadMapButtonUI === "function") window.MarinextTvPad.syncTvPadMapButtonUI();
         }
         const displayFps = this._measuredFps || this.getNumericTargetFps() || 60;
         const fpsEl = document.getElementById("hud-fps");
@@ -8110,10 +8178,13 @@ class Game {
         this.stopAct2CelebrationAnim();
         this._pendingLevel100VictoryModal = false;
         this._celFromLevel100Victory = false;
-        ["screen-map", "screen-shop", "screen-customize", "screen-character", "screen-modal", "screen-settings", "screen-profile", "screen-avatar-picker", "screen-insufficient-balance", "screen-language", "screen-troll", "screen-ad-overlay", "screen-ad-consent", "screen-feedback", "screen-leaderboard", "screen-rate-app", "screen-tutorial", "screen-vip-store", "screen-act2-locked", "screen-act2-celebration", "screen-tv-pad", "screen-mobile-pad"].forEach((id) => {
+        ["screen-map", "screen-shop", "screen-customize", "screen-character", "screen-modal", "screen-settings", "screen-profile", "screen-avatar-picker", "screen-insufficient-balance", "screen-language", "screen-troll", "screen-ad-overlay", "screen-ad-consent", "screen-feedback", "screen-leaderboard", "screen-rate-app", "screen-tutorial", "screen-vip-store", "screen-act2-locked", "screen-act2-celebration", "screen-tv-pad", "screen-tv-pad-intro", "screen-mobile-pad"].forEach((id) => {
             const el = document.getElementById(id);
             if (el) el.classList.add("hidden");
         });
+        if (window.MarinextTvPad && typeof window.MarinextTvPad.stopRemoteTextEdit === "function") {
+            window.MarinextTvPad.stopRemoteTextEdit(false);
+        }
         const act2BannerReset = document.getElementById("modal-act2-banner");
         if (act2BannerReset) act2BannerReset.classList.add("hidden");
         const nextBtnReset = document.getElementById("btn-next-level");
@@ -9564,6 +9635,11 @@ class Game {
         } catch (e) {}
         const modal = document.getElementById("screen-tutorial");
         if (modal) modal.classList.add("hidden");
+        setTimeout(() => {
+            if (window.MarinextTvPad && typeof window.MarinextTvPad.maybeShowStartupIntro === "function") {
+                window.MarinextTvPad.maybeShowStartupIntro();
+            }
+        }, 350);
     }
 
     // ============================================================================
