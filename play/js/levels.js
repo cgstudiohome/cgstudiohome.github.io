@@ -413,6 +413,484 @@ function normalizeLevelCollectibles(
     coins.push(...realEmeralds, ...trollFakeEmeralds, ...crystals, ...goldCoins);
 }
 
+function createSeededRng(seed) {
+    let t = (Number(seed) || 1) >>> 0;
+    if (t === 0) t = 0x6d2b79f5;
+    return () => {
+        t = (t + 0x6d2b79f5) | 0;
+        let x = Math.imul(t ^ (t >>> 15), 1 | t);
+        x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+        return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+function foldTurkishText(str) {
+    return String(str || "")
+        .replace(/İ/g, "i")
+        .replace(/I/g, "ı")
+        .toLowerCase()
+        .replace(/ç/g, "c")
+        .replace(/ğ/g, "g")
+        .replace(/ı/g, "i")
+        .replace(/ö/g, "o")
+        .replace(/ş/g, "s")
+        .replace(/ü/g, "u");
+}
+
+function resolveCampaignSemanticProfile(levelIndex, info, worldIdx) {
+    const text = foldTurkishText(`${info ? info.name : ""} ${info ? info.desc : ""}`);
+    const rng = createSeededRng(104729 + levelIndex * 7919);
+
+    const tags = {
+        stalactites: /sarkit|buz sarkit|maden|lagim|kutup sarkit/.test(text),
+        crumble: /coken|kirilan|kabusu|zehirli akrep|zincirli|bogaz|karadelik|ucurum/.test(text),
+        tower: /baca|kule|tirmanis|sancak|surlar|ucan kuleler|bambu|catilar/.test(text),
+        portals: /portal|solucan|labirent|aurora|shogun|hazine odasi|kaos portal|boyut/.test(text),
+        zeroG: /yercekimi|manyetik|yildiz tozu|yorunge|uzay|kozmik|omega/.test(text),
+        laser: /lazer|guvenlik sistemi|dojo|izgara|elektrik|enerji kapilari|plazma uretim/.test(text),
+        wind: /ruzgar|firtina|kasirga|hava akim|tipi|bozkir|pulsar|stratosfer/.test(text),
+        boost: /hiz|turbo|konveyor|jet|plazma|sakura|supernova|barut/.test(text),
+        jumpPad: /trambolin|mancinik|bulut|catilar|vaha|hendek/.test(text),
+        ice: /buz|donmus|kriyo|kutup|zen/.test(text) || worldIdx === 4,
+        saws: /testere|katana|cehennem|viyaduk|gecit/.test(text),
+        combat: /muhafiz|nobetci|golem|akrep|ordusu|savunma|mihrabi|taht|alayi/.test(text)
+    };
+
+    const allModules = [
+        "magma_moving_ferry",
+        "crumble_sprint_bridge",
+        "wall_jump_chimney",
+        "wormhole_vault",
+        "zero_g_anomaly",
+        "stalactite_cavern",
+        "wind_updraft_canyon",
+        "laser_timing_corridor",
+        "trampoline_sky_archipelago",
+        "turbo_conveyor_viaduct",
+        "ice_momentum_glacier",
+        "sentinel_fortress_garrison"
+    ];
+
+    const weights = {};
+    allModules.forEach((m, i) => {
+        weights[m] = 10 + (((levelIndex * 5 + i * 3) % 7)) + rng() * 6;
+    });
+
+    if (tags.stalactites) weights.stalactite_cavern += 120;
+    if (tags.crumble) { weights.crumble_sprint_bridge += 115; weights.stalactite_cavern += 35; }
+    if (tags.tower) weights.wall_jump_chimney += 120;
+    if (tags.portals) weights.wormhole_vault += 120;
+    if (tags.zeroG) weights.zero_g_anomaly += 120;
+    if (tags.laser) weights.laser_timing_corridor += 120;
+    if (tags.wind) weights.wind_updraft_canyon += 120;
+    if (tags.boost) weights.turbo_conveyor_viaduct += 115;
+    if (tags.jumpPad) weights.trampoline_sky_archipelago += 115;
+    if (tags.ice) weights.ice_momentum_glacier += 105;
+    if (tags.saws) { weights.turbo_conveyor_viaduct += 45; weights.magma_moving_ferry += 50; }
+    if (tags.combat) weights.sentinel_fortress_garrison += 115;
+
+    // World flavor boost so each season/world keeps its unmistakable identity
+    if (worldIdx === 1) { weights.magma_moving_ferry += 40; weights.crumble_sprint_bridge += 25; }
+    if (worldIdx === 2) { weights.wormhole_vault += 35; weights.zero_g_anomaly += 35; }
+    if (worldIdx === 3) { weights.stalactite_cavern += 30; weights.sentinel_fortress_garrison += 35; }
+    if (worldIdx === 4) { weights.ice_momentum_glacier += 55; weights.wind_updraft_canyon += 30; }
+    if (worldIdx === 5) { weights.laser_timing_corridor += 40; weights.trampoline_sky_archipelago += 35; }
+    if (worldIdx === 6) { weights.wind_updraft_canyon += 45; weights.trampoline_sky_archipelago += 45; }
+    if (worldIdx === 7) { weights.turbo_conveyor_viaduct += 40; weights.laser_timing_corridor += 35; }
+    if (worldIdx === 8) { weights.wall_jump_chimney += 35; weights.sentinel_fortress_garrison += 35; }
+    if (worldIdx === 9) { weights.zero_g_anomaly += 45; weights.laser_timing_corridor += 35; }
+
+    // Ensure consecutive levels in same world pick distinct primary module even on generic titles
+    const seededShift = allModules[(levelIndex * 5 + worldIdx * 2) % allModules.length];
+    weights[seededShift] += 28;
+
+    const ranked = [...allModules].sort((a, b) => weights[b] - weights[a]);
+    const segmentCount = 4 + (levelIndex >= 32 ? 1 : 0) + (levelIndex >= 62 ? 1 : 0) + (levelIndex >= 84 ? 1 : 0);
+    const chosenModules = [];
+    for (let s = 0; s < segmentCount; s++) {
+        const pick = s < 4 ? ranked[s] : ranked[(s + (levelIndex % 3)) % allModules.length];
+        chosenModules.push(pick);
+    }
+
+    // Rotate starting sequence per levelIndex so sibling stages feel fresh right from tile 13
+    if (chosenModules.length > 2 && levelIndex % 2 === 1) {
+        const swapped = chosenModules[0];
+        chosenModules[0] = chosenModules[1];
+        chosenModules[1] = swapped;
+    }
+
+    return { text, rng, tags, chosenModules };
+}
+
+function buildCampaignBossArena(params) {
+    const {
+        levelIndex, info, worldIdx, subIdx,
+        addGround, addMovingPlatform, addJumpPad, addWindZone, addLaserGate, addCrumble, addSaw,
+        signs, mysteryBlocks, checkpoints, gravityZones, teleporters, coins, stalactites, hazards
+    } = params;
+
+    const bossOrder = Math.floor((levelIndex - 14) / 5); // 0..17
+    const rng = createSeededRng(70001 + levelIndex * 3571);
+    const text = foldTurkishText(`${info.name} ${info.desc}`);
+    const bossHp = levelIndex === 99 ? 55 : (18 + Math.floor((levelIndex - 10) * 0.38));
+    const bossType = Math.min(12, worldIdx + 3);
+    const isWorldLord = (subIdx === 9);
+    const arenaWidthTiles = 52 + ((bossOrder * 3 + worldIdx) % 7) * 2; // 52..64 unique widths
+    const mainSurface = (worldIdx === 4 || /buz|frost/.test(text))
+        ? 'ice'
+        : ((worldIdx === 7 || /hiz|turbo|samuray|dojo|shogun/.test(text)) ? 'boost' : 'normal');
+
+    addGround(0, 12, arenaWidthTiles, 5, 'ground', mainSurface);
+    addGround(0, 0, 2, 12, 'wall');
+    addGround(arenaWidthTiles - 2, 0, 2, 12, 'wall');
+
+    signs.push({ x: 240, y: 12 * TILE_SIZE - 55, text: `${info.name} (${bossHp} CAN) — Özel Yetenekli Boss Arenası!` });
+    mysteryBlocks.push({ x: 6 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: bossOrder % 2 === 0 ? 'shield' : 'fire' });
+    mysteryBlocks.push({ x: 8 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: bossOrder % 2 === 0 ? 'fire' : 'speed' });
+    mysteryBlocks.push({ x: 10 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: bossOrder % 2 === 0 ? 'speed' : 'shield' });
+    checkpoints.push({ x: 12.5 * TILE_SIZE, y: 12 * TILE_SIZE - 64 });
+
+    // Side Jump Pads tuned per bossOrder
+    const leftPadX = 15.2 + (bossOrder % 3) * 0.8;
+    const rightPadX = arenaWidthTiles - (6.8 + ((bossOrder + 1) % 3) * 0.8);
+    addJumpPad(leftPadX, 12, -25.2);
+    addJumpPad(rightPadX, 12, -25.2);
+
+    // Bespoke multi-tier escape balconies
+    const highY = 4.5 + (bossOrder % 3) * 0.35;
+    const midY = 7.9 + (bossOrder % 2) * 0.6;
+    const centerDeckY = 5.6 + ((bossOrder + 1) % 3) * 0.35;
+    const leftDeckW = 4.2 + (rng() * 1.2);
+    const rightDeckW = 4.2 + (rng() * 1.2);
+
+    addGround(19.0 + (bossOrder % 3) * 0.6, highY, 4.4, 0.7, 'platform');
+    addGround(arenaWidthTiles - (16.5 - (bossOrder % 3) * 0.5), highY, 4.4, 0.7, 'platform');
+    mysteryBlocks.push({ x: (20.5 + (bossOrder % 3) * 0.6) * TILE_SIZE, y: (highY - 3.0) * TILE_SIZE, content: 'shield' });
+
+    const useWind = /ruzgar|firtina|frost|gok|titan|komutan|imparator/.test(text) || bossOrder % 4 === 1;
+    const useZeroG = /yercekimi|kuantum|hiperiyon|omega|evren|firtina/.test(text) || bossOrder % 5 === 2;
+    const useLasers = /lazer|meka|sfenks|firavun|ronin|shogun|omega|evren/.test(text) || bossOrder % 3 === 1;
+    const useMoving = /meka|demir|siber|kuantum|ejder|kale/.test(text) || bossOrder % 2 === 0;
+    const useCrumbles = bossOrder % 3 === 0 || /magma|kaos|buzul/.test(text);
+
+    if (useMoving) {
+        addMovingPlatform(18.0, midY + 0.5, 25.0, midY - 0.6, 3.6, 1.35 + (bossOrder % 4) * 0.1);
+        addMovingPlatform(arenaWidthTiles - 19.5, midY - 0.6, arenaWidthTiles - 12.5, midY + 0.5, 3.6, 1.35 + (bossOrder % 4) * 0.1);
+    } else {
+        addGround(17.8, midY, leftDeckW, 0.7, 'platform', mainSurface);
+        addGround(arenaWidthTiles - 14.5, midY, rightDeckW, 0.7, 'platform', mainSurface);
+    }
+
+    const centerX = Math.floor(arenaWidthTiles * 0.48);
+    if (useCrumbles) {
+        addCrumble(centerX - 4.5, centerDeckY + 1.2, 2.8);
+        addCrumble(centerX + 3.8, centerDeckY + 1.2, 2.8);
+    }
+    addGround(centerX - 2.6, centerDeckY, 5.8, 0.7, 'platform', mainSurface);
+
+    if (useWind) {
+        const windX = centerX - 3.5;
+        addWindZone(windX, 3.8, 7.2, 8.2, 0, -0.64, 'bottom');
+    }
+    if (useZeroG) {
+        gravityZones.push({ x: 20 * TILE_SIZE, y: 1.8 * TILE_SIZE, w: (arenaWidthTiles - 25) * TILE_SIZE, h: 10.2 * TILE_SIZE });
+    }
+    if (useLasers) {
+        addLaserGate(23.5 + (bossOrder % 3), 8.2, 3.8, Math.max(125, 165 - bossOrder * 2), 60, (bossOrder * 20) % 90);
+        addLaserGate(arenaWidthTiles - (19.5 + (bossOrder % 2)), 8.2, 3.8, Math.max(125, 165 - bossOrder * 2), 60, 72);
+    }
+
+    if (/magma|lav/.test(text) && stalactites) {
+        addGround(22, 0.5, 10, 0.9, 'wall');
+        stalactites.push({ x: 25 * TILE_SIZE, y: 1.4 * TILE_SIZE });
+        stalactites.push({ x: 30 * TILE_SIZE, y: 1.4 * TILE_SIZE });
+    }
+
+    // Distinct saw orbits per bossOrder (never trapping spawn or checkpoints!)
+    if (bossOrder % 2 === 0) {
+        addSaw(20.5, 11.75, 29.0, 11.75, 1.4 + (bossOrder * 0.04), 20);
+        addSaw(arenaWidthTiles - 20.5, 11.75, arenaWidthTiles - 11.5, 11.75, 1.4 + (bossOrder * 0.04), 20);
+    } else {
+        addSaw(centerX - 7.5, 11.75, centerX + 7.5, 11.75, 1.55 + (bossOrder * 0.03), 21);
+    }
+
+    teleporters.push({
+        x1: (14.2 + (bossOrder % 2) * 0.4) * TILE_SIZE, y1: 12 * TILE_SIZE - 56,
+        x2: (arenaWidthTiles - (5.2 + (bossOrder % 2) * 0.5)) * TILE_SIZE, y2: 12 * TILE_SIZE - 56,
+        color: info.themeColor || "#ff2a85"
+    });
+
+    coins.push({ x: 20.2 * TILE_SIZE, y: (midY - 1.1) * TILE_SIZE, type: 'emerald' });
+    coins.push({ x: centerX * TILE_SIZE, y: (centerDeckY - 1.1) * TILE_SIZE, type: 'emerald' });
+    coins.push({ x: (arenaWidthTiles - 11.8) * TILE_SIZE, y: (midY - 1.1) * TILE_SIZE, type: 'emerald' });
+
+    const bossConfig = {
+        name: info.name.toUpperCase(),
+        hp: bossHp,
+        x: (arenaWidthTiles - 14) * TILE_SIZE,
+        y: 12 * TILE_SIZE - 110,
+        minX: 15 * TILE_SIZE,
+        maxX: (arenaWidthTiles - 5) * TILE_SIZE,
+        variant: ((levelIndex % 3) + 1),
+        bossType,
+        isWorldLord,
+        levelIndex
+    };
+    const portal = {
+        x: Math.floor(arenaWidthTiles * (0.54 + (bossOrder % 3) * 0.03)) * TILE_SIZE,
+        y: 12 * TILE_SIZE - 86,
+        lockedUntilBossDead: true
+    };
+    return { bossConfig, portal };
+}
+
+function buildCampaignRegularCourse(params) {
+    const {
+        levelIndex, info, worldIdx, subIdx,
+        addGround, addMovingPlatform, addJumpPad, addWindZone, addLaserGate, addCrumble, addSaw, addCoinArc,
+        signs, mysteryBlocks, checkpoints, gravityZones, teleporters, coins, stalactites, hazards, enemies
+    } = params;
+
+    const profile = resolveCampaignSemanticProfile(levelIndex, info, worldIdx);
+    const { rng, chosenModules } = profile;
+    const diffRatio = Math.max(0, Math.min(1, (levelIndex - 10) / 88));
+    const worldSurface = worldIdx === 4 ? 'ice' : ((worldIdx === 6 || worldIdx === 7) ? 'boost' : 'normal');
+    const pitHazardType = (worldIdx === 5 || worldIdx === 8) ? 'acid' : 'lava';
+    const useSkyBaffles = levelIndex >= 22;
+    const powerRotation = ['shield', 'fire', 'speed'];
+
+    // Common Open-Sky Starting Deck (13 tiles wide, unobstructed for clean elevator boarding!)
+    addGround(0, 12, 13, 5, 'ground', worldIdx === 4 ? 'ice' : 'normal');
+    signs.push({ x: 240, y: 12 * TILE_SIZE - 55, text: `${info.name} — ${info.desc.slice(0, 72)}` });
+    mysteryBlocks.push({ x: 5.0 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: powerRotation[levelIndex % 3] });
+    mysteryBlocks.push({ x: 7.0 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: powerRotation[(levelIndex + 1) % 3] });
+    mysteryBlocks.push({ x: 9.0 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: powerRotation[(levelIndex + 2) % 3] });
+
+    let curX = 13;
+    let curY = 12;
+    const sawBaseSpeed = 1.38 + diffRatio * 0.42;
+    const midCheckpointIdx = Math.floor(chosenModules.length / 2);
+
+    const pickEnemyType = (idxShift) => {
+        const pool = levelIndex < 25
+            ? ['crawler', 'slime', 'golem', 'sentinel']
+            : ['crawler', 'golem', 'sentinel', 'golem'];
+        return pool[(levelIndex + idxShift + Math.floor(rng() * 3)) % pool.length];
+    };
+
+    for (let mIdx = 0; mIdx < chosenModules.length; mIdx++) {
+        const modKey = chosenModules[mIdx];
+        const jW = Math.round(rng() * 2); // 0, 1, or 2 extra tiles
+        const elevShift = ((levelIndex + mIdx) % 3 - 1) * 0.4; // -0.4, 0, +0.4
+        const deckY = Math.max(10.0, Math.min(12.0, curY));
+
+        if (modKey === "magma_moving_ferry") {
+            const pitW = 19 + jW;
+            hazards.push({ x: curX * TILE_SIZE, y: 13.6 * TILE_SIZE, w: pitW * TILE_SIZE, h: 3.4 * TILE_SIZE, type: pitHazardType });
+            addGround(curX, 14.3, pitW, 2.7);
+            const p1Y = 9.8 + elevShift;
+            addMovingPlatform(curX + 1.0, p1Y, curX + 6.5, p1Y - 1.6, 3.6, 1.3 + diffRatio * 0.25);
+            addGround(curX + 8.5, 7.6 + elevShift, 5.0, 0.85, 'platform', worldSurface);
+            enemies.push({ x: (curX + 10.8) * TILE_SIZE, y: (6.6 + elevShift) * TILE_SIZE, type: pickEnemyType(mIdx), minX: (curX + 9.0) * TILE_SIZE, maxX: (curX + 13.0) * TILE_SIZE });
+            addMovingPlatform(curX + 14.4, 8.2 + elevShift, curX + pitW - 3.6, 10.0, 3.5, 1.35 + diffRatio * 0.2);
+            coins.push({ x: (curX + 11.0) * TILE_SIZE, y: (6.4 + elevShift) * TILE_SIZE, type: 'emerald' });
+            addCoinArc((curX + 3.5) * TILE_SIZE, (p1Y - 2.4) * TILE_SIZE, 4, 42, 24);
+            if (diffRatio > 0.25) addSaw(curX + 7.4, 4.0, curX + 7.4, 10.2, sawBaseSpeed, 21);
+            curX += pitW;
+            curY = 10.5;
+        } else if (modKey === "crumble_sprint_bridge") {
+            const bridgeW = 19 + jW;
+            hazards.push({ x: curX * TILE_SIZE, y: 13.6 * TILE_SIZE, w: bridgeW * TILE_SIZE, h: 3.4 * TILE_SIZE, type: pitHazardType });
+            addGround(curX, 14.3, bridgeW, 2.7);
+            const steps = 4;
+            const spacing = (bridgeW - 2.6) / steps;
+            for (let s = 0; s < steps; s++) {
+                const bx = curX + 1.1 + s * spacing;
+                const by = (10.5 - (s % 2) * 1.1) + elevShift * 0.5;
+                addCrumble(bx, by, 2.8);
+                if (s === 1) coins.push({ x: (bx + 1.3) * TILE_SIZE, y: (by - 1.2) * TILE_SIZE, type: 'emerald' });
+                if (s === 2 && levelIndex >= 16) addSaw(bx + 1.4, 4.5, bx + 1.4, by - 0.8, sawBaseSpeed, 20);
+            }
+            curX += bridgeW;
+            curY = 10.8;
+        } else if (modKey === "wall_jump_chimney") {
+            const towerW = 21 + jW;
+            addGround(curX, deckY, 9.5, 5.5, 'ground', worldSurface);
+            addGround(curX + 2.0, 3.4, 1.8, deckY - 3.4, 'wall');
+            addGround(curX + 6.8, 2.2, 1.8, 7.6, 'wall');
+            addWindZone(curX + 3.9, 3.4, 2.8, deckY - 3.4, 0, -0.52, 'bottom');
+            addSaw(curX + 5.2, 9.2, curX + 5.2, 4.5, sawBaseSpeed * 0.9, 19);
+            const roofY = 4.6 + (mIdx % 2) * 0.6;
+            addGround(curX + 8.6, roofY, 9.2, 0.9, 'platform', worldSurface);
+            enemies.push({ x: (curX + 12.5) * TILE_SIZE, y: (roofY - 1.0) * TILE_SIZE, type: 'golem', minX: (curX + 9.2) * TILE_SIZE, maxX: (curX + 17.0) * TILE_SIZE });
+            coins.push({ x: (curX + 13.8) * TILE_SIZE, y: (roofY - 1.2) * TILE_SIZE, type: 'emerald' });
+            hazards.push({ x: (curX + 9.5) * TILE_SIZE, y: 13.6 * TILE_SIZE, w: (towerW - 9.5) * TILE_SIZE, h: 3.4 * TILE_SIZE, type: pitHazardType });
+            addGround(curX + 9.5, 14.3, towerW - 9.5, 2.7);
+            addCrumble(curX + 18.2, 7.8, 2.6);
+            curX += towerW;
+            curY = 10.5;
+        } else if (modKey === "wormhole_vault") {
+            const vaultW = 20 + jW;
+            addGround(curX, deckY, 10.0, 5.5, 'ground', worldSurface);
+            addGround(curX + 8.2, 2.4, 1.8, deckY - 2.4, 'wall');
+            const outY = 6.2 + elevShift * 0.5;
+            teleporters.push({
+                x1: (curX + 6.0) * TILE_SIZE, y1: deckY * TILE_SIZE - 56,
+                x2: (curX + 12.0) * TILE_SIZE, y2: outY * TILE_SIZE - 56,
+                color: info.themeColor || "#00f2fe"
+            });
+            hazards.push({ x: (curX + 10.0) * TILE_SIZE, y: 13.6 * TILE_SIZE, w: (vaultW - 10.0) * TILE_SIZE, h: 3.4 * TILE_SIZE, type: pitHazardType });
+            addGround(curX + 10.0, 14.3, vaultW - 10.0, 2.7);
+            addGround(curX + 10.6, outY, 6.8, 0.9, 'platform', worldSurface);
+            enemies.push({ x: (curX + 14.5) * TILE_SIZE, y: (outY - 1.0) * TILE_SIZE, type: 'sentinel', minX: (curX + 12.8) * TILE_SIZE, maxX: (curX + 17.0) * TILE_SIZE });
+            coins.push({ x: (curX + 15.2) * TILE_SIZE, y: (outY - 1.2) * TILE_SIZE, type: 'emerald' });
+            addCrumble(curX + 18.0, 8.2, 2.5);
+            curX += vaultW;
+            curY = 10.5;
+        } else if (modKey === "zero_g_anomaly") {
+            const spaceW = 21 + jW;
+            addGround(curX, deckY, 4.2, 5.5, 'ground', worldSurface);
+            addJumpPad(curX + 2.8, deckY, -21.0);
+            gravityZones.push({ x: (curX + 4.0) * TILE_SIZE, y: 1.0 * TILE_SIZE, w: (spaceW - 4.0) * TILE_SIZE, h: 12.0 * TILE_SIZE });
+            hazards.push({ x: (curX + 4.2) * TILE_SIZE, y: 13.6 * TILE_SIZE, w: (spaceW - 4.2) * TILE_SIZE, h: 3.4 * TILE_SIZE, type: pitHazardType });
+            addGround(curX + 4.2, 14.3, spaceW - 4.2, 2.7);
+            addGround(curX + 6.0, 8.4 + elevShift, 4.8, 0.9, 'platform', 'boost');
+            addSaw(curX + 11.8, 4.0, curX + 11.8, 10.4, sawBaseSpeed, 22);
+            addGround(curX + 13.2, 6.4 + elevShift, 5.4, 0.9, 'platform', worldSurface);
+            enemies.push({ x: (curX + 15.6) * TILE_SIZE, y: (5.4 + elevShift) * TILE_SIZE, type: 'sentinel', minX: (curX + 13.5) * TILE_SIZE, maxX: (curX + 18.2) * TILE_SIZE });
+            coins.push({ x: (curX + 15.8) * TILE_SIZE, y: (5.2 + elevShift) * TILE_SIZE, type: 'emerald' });
+            if (useSkyBaffles) addGround(curX + 10.6, 0.0, 2.4, 2.8, 'wall');
+            curX += spaceW;
+            curY = 10.5;
+        } else if (modKey === "stalactite_cavern") {
+            const cavW = 21 + jW;
+            addGround(curX, deckY, 3.8, 5.5, 'ground', worldSurface);
+            hazards.push({ x: (curX + 3.8) * TILE_SIZE, y: 13.6 * TILE_SIZE, w: (cavW - 3.8) * TILE_SIZE, h: 3.4 * TILE_SIZE, type: pitHazardType });
+            addGround(curX + 3.8, 14.3, cavW - 3.8, 2.7);
+            addGround(curX + 3.8, 0.8, 13.5, 1.2, 'wall'); // Cavern ceiling anchoring stalactites!
+            for (let k = 0; k < 3; k++) {
+                const px = curX + 4.6 + k * 4.2;
+                const py = 9.6 - (k % 2) * 1.1 + elevShift * 0.4;
+                addCrumble(px, py, 2.9);
+                if (stalactites) stalactites.push({ x: (px + 1.2) * TILE_SIZE, y: 2.0 * TILE_SIZE });
+            }
+            addGround(curX + 16.8, 8.2, Math.max(3.6, cavW - 17.2), 0.9, 'platform', worldSurface);
+            coins.push({ x: (curX + 18.2) * TILE_SIZE, y: 7.0 * TILE_SIZE, type: 'emerald' });
+            curX += cavW;
+            curY = 10.5;
+        } else if (modKey === "wind_updraft_canyon") {
+            const windW = 22 + jW;
+            addGround(curX, deckY, 3.5, 5.5, 'ground', worldSurface);
+            hazards.push({ x: (curX + 3.5) * TILE_SIZE, y: 13.6 * TILE_SIZE, w: (windW - 3.5) * TILE_SIZE, h: 3.4 * TILE_SIZE, type: pitHazardType });
+            addGround(curX + 3.5, 14.3, windW - 3.5, 2.7);
+            addWindZone(curX + 4.2, 2.8, 5.2, 10.8, 0.24, -0.76, 'bottom');
+            addGround(curX + 9.8, 6.2 + elevShift, 5.8, 0.9, 'platform', worldSurface);
+            enemies.push({ x: (curX + 12.2) * TILE_SIZE, y: (5.2 + elevShift) * TILE_SIZE, type: 'sentinel', minX: (curX + 10.2) * TILE_SIZE, maxX: (curX + 15.2) * TILE_SIZE });
+            addSaw(curX + 16.5, 4.0, curX + 16.5, 10.5, sawBaseSpeed, 22);
+            addWindZone(curX + 17.2, 3.0, 4.4, 10.6, 0.20, -0.74, 'bottom');
+            coins.push({ x: (curX + 19.2) * TILE_SIZE, y: 4.5 * TILE_SIZE, type: 'emerald' });
+            curX += windW;
+            curY = 10.5;
+        } else if (modKey === "laser_timing_corridor") {
+            const fortW = 21 + jW;
+            addGround(curX, deckY, fortW, 5.5, 'ground', worldSurface);
+            addGround(curX + 2.5, deckY - 4.6, fortW - 5.0, 0.9, 'wall');
+            const lPeriod = Math.max(115, Math.round(150 - diffRatio * 28));
+            const lOn = Math.round(58 + diffRatio * 10);
+            addLaserGate(curX + 4.8, deckY - 3.7, 3.7, lPeriod, lOn, 0);
+            addLaserGate(curX + 10.5, deckY - 3.7, 3.7, lPeriod, lOn, Math.floor(lPeriod * 0.35));
+            addLaserGate(curX + 16.2, deckY - 3.7, 3.7, lPeriod, lOn, Math.floor(lPeriod * 0.70));
+            enemies.push({ x: (curX + 7.6) * TILE_SIZE, y: (deckY - 1.0) * TILE_SIZE, type: 'crawler', minX: (curX + 5.6) * TILE_SIZE, maxX: (curX + 9.8) * TILE_SIZE });
+            enemies.push({ x: (curX + 13.4) * TILE_SIZE, y: (deckY - 1.0) * TILE_SIZE, type: 'golem', minX: (curX + 11.4) * TILE_SIZE, maxX: (curX + 15.5) * TILE_SIZE });
+            addJumpPad(curX + 0.9, deckY, -25.0);
+            coins.push({ x: (curX + 10.8) * TILE_SIZE, y: (deckY - 5.8) * TILE_SIZE, type: 'emerald' });
+            curX += fortW;
+            curY = deckY;
+        } else if (modKey === "trampoline_sky_archipelago") {
+            const skyW = 22 + jW;
+            addGround(curX, deckY, 3.6, 5.5, 'ground', worldSurface);
+            addJumpPad(curX + 2.2, deckY, -25.4);
+            hazards.push({ x: (curX + 3.6) * TILE_SIZE, y: 13.6 * TILE_SIZE, w: (skyW - 3.6) * TILE_SIZE, h: 3.4 * TILE_SIZE, type: pitHazardType });
+            addGround(curX + 3.6, 14.3, skyW - 3.6, 2.7);
+            addGround(curX + 5.4, 7.2 + elevShift, 5.0, 0.9, 'platform', worldSurface);
+            addJumpPad(curX + 9.0, 7.2 + elevShift, -25.0);
+            addGround(curX + 11.6, 4.4 + elevShift * 0.5, 5.6, 0.9, 'platform', worldSurface);
+            coins.push({ x: (curX + 14.4) * TILE_SIZE, y: (3.2 + elevShift * 0.5) * TILE_SIZE, type: 'emerald' });
+            addSaw(curX + 14.4, 6.2, curX + 14.4, 11.0, sawBaseSpeed, 21);
+            addGround(curX + 17.8, 8.2, Math.max(3.6, skyW - 18.2), 0.9, 'platform', worldSurface);
+            enemies.push({ x: (curX + 19.2) * TILE_SIZE, y: 7.2 * TILE_SIZE, type: 'sentinel', minX: (curX + 18.0) * TILE_SIZE, maxX: (curX + skyW - 0.8) * TILE_SIZE });
+            curX += skyW;
+            curY = 10.5;
+        } else if (modKey === "turbo_conveyor_viaduct") {
+            const turW = 21 + jW;
+            addGround(curX, deckY, 10.5, 5.5, 'ground', 'boost');
+            addSaw(curX + 4.5, deckY - 0.2, curX + 8.5, deckY - 0.2, sawBaseSpeed * 1.1, 21);
+            addJumpPad(curX + 9.1, deckY, -24.8);
+            hazards.push({ x: (curX + 10.5) * TILE_SIZE, y: 13.6 * TILE_SIZE, w: (turW - 10.5) * TILE_SIZE, h: 3.4 * TILE_SIZE, type: pitHazardType });
+            addGround(curX + 10.5, 14.3, turW - 10.5, 2.7);
+            addGround(curX + 11.8, 7.4 + elevShift, 6.2, 0.9, 'platform', 'boost');
+            if (levelIndex >= 35) addLaserGate(curX + 15.0, 3.8 + elevShift, 3.6, 132, 58, (mIdx * 30) % 90);
+            coins.push({ x: (curX + 16.5) * TILE_SIZE, y: (6.3 + elevShift) * TILE_SIZE, type: 'emerald' });
+            addCrumble(curX + 18.8, 8.6, 2.5);
+            curX += turW;
+            curY = 10.5;
+        } else if (modKey === "ice_momentum_glacier") {
+            const iceW = 21 + jW;
+            addGround(curX, deckY, 9.0, 5.5, 'ground', 'ice');
+            enemies.push({ x: (curX + 4.5) * TILE_SIZE, y: (deckY - 1.0) * TILE_SIZE, type: 'crawler', minX: (curX + 1.2) * TILE_SIZE, maxX: (curX + 8.2) * TILE_SIZE });
+            hazards.push({ x: (curX + 9.0) * TILE_SIZE, y: 13.6 * TILE_SIZE, w: (iceW - 9.0) * TILE_SIZE, h: 3.4 * TILE_SIZE, type: pitHazardType });
+            addGround(curX + 9.0, 14.3, iceW - 9.0, 2.7);
+            addJumpPad(curX + 7.6, deckY, -24.8);
+            addGround(curX + 10.5, 7.6 + elevShift, 5.2, 0.9, 'platform', 'ice');
+            addSaw(curX + 16.2, 4.4, curX + 16.2, 10.2, sawBaseSpeed, 21);
+            addGround(curX + 16.8, 8.6 + elevShift, Math.max(3.6, iceW - 17.2), 0.9, 'platform', 'ice');
+            coins.push({ x: (curX + 13.0) * TILE_SIZE, y: (6.4 + elevShift) * TILE_SIZE, type: 'emerald' });
+            curX += iceW;
+            curY = 10.5;
+        } else {
+            // sentinel_fortress_garrison
+            const garW = 21 + jW;
+            addGround(curX, deckY, garW, 5.5, 'ground', worldSurface);
+            addGround(curX + 5.0, deckY - 3.6, 5.6, 0.85, 'platform', worldSurface);
+            addGround(curX + 12.2, deckY - 4.8, 5.4, 0.85, 'platform', worldSurface);
+            addJumpPad(curX + 3.2, deckY, -24.8);
+            enemies.push({ x: (curX + 8.0) * TILE_SIZE, y: (deckY - 1.0) * TILE_SIZE, type: 'golem', minX: (curX + 5.2) * TILE_SIZE, maxX: (curX + 13.0) * TILE_SIZE });
+            enemies.push({ x: (curX + 15.0) * TILE_SIZE, y: (deckY - 1.0) * TILE_SIZE, type: 'sentinel', minX: (curX + 11.5) * TILE_SIZE, maxX: (curX + garW - 1.5) * TILE_SIZE });
+            enemies.push({ x: (curX + 14.8) * TILE_SIZE, y: (deckY - 5.8) * TILE_SIZE, type: 'sentinel', minX: (curX + 12.6) * TILE_SIZE, maxX: (curX + 17.2) * TILE_SIZE });
+            coins.push({ x: (curX + 14.9) * TILE_SIZE, y: (deckY - 6.0) * TILE_SIZE, type: 'emerald' });
+            curX += garW;
+            curY = deckY;
+        }
+
+        // Open-sky Checkpoint Bastions (w = 13 tiles ensures clean Elevator Cabin room!)
+        if (mIdx === midCheckpointIdx - 1 || (chosenModules.length >= 6 && mIdx === chosenModules.length - 2)) {
+            const cpY = 11.0;
+            addGround(curX, cpY, 13, 6.0, 'ground', worldSurface);
+            checkpoints.push({ x: (curX + 2.0) * TILE_SIZE, y: cpY * TILE_SIZE - 64 });
+            mysteryBlocks.push({
+                x: (curX + 4.4) * TILE_SIZE,
+                y: (cpY - 3.5) * TILE_SIZE,
+                content: powerRotation[(levelIndex + mIdx) % 3]
+            });
+            enemies.push({
+                x: (curX + 9.2) * TILE_SIZE,
+                y: (cpY - 1.0) * TILE_SIZE,
+                type: mIdx % 2 === 0 ? 'golem' : 'crawler',
+                minX: (curX + 7.2) * TILE_SIZE,
+                maxX: (curX + 12.2) * TILE_SIZE
+            });
+            curX += 13;
+            curY = cpY;
+        }
+    }
+
+    // Grand Finale Bastion & Exit Portal
+    addGround(curX, 10, 15, 7, 'ground', worldSurface);
+    enemies.push({ x: (curX + 4.5) * TILE_SIZE, y: 9 * TILE_SIZE, type: 'golem', minX: (curX + 1.5) * TILE_SIZE, maxX: (curX + 9.5) * TILE_SIZE });
+    enemies.push({ x: (curX + 8.5) * TILE_SIZE, y: 9 * TILE_SIZE, type: 'sentinel', minX: (curX + 3.5) * TILE_SIZE, maxX: (curX + 11.5) * TILE_SIZE });
+    return { x: (curX + 12.5) * TILE_SIZE, y: 10 * TILE_SIZE - 86 };
+}
+
 function createLevelData(levelIndex) {
     const solids = [];
     const mysteryBlocks = [];
@@ -1039,604 +1517,19 @@ function createLevelData(levelIndex) {
             const subIdx = levelIndex % 10;               // 0..9 within World
 
             if (info.isBossLevel) {
-                // BOSS ARENAS (Levels 15, 20, 25, ..., 100) — Unique Boss Archetypes (4..12) & Progressive Arenas!
-                const bossHp = levelIndex === 99 ? 55 : (18 + Math.floor((levelIndex - 10) * 0.38));
-                const arenaStyle = Math.floor(levelIndex / 5) % 4;
-                const mainSurface = (worldIdx === 4) ? 'ice' : ((worldIdx === 7 && arenaStyle === 2) ? 'boost' : 'normal');
-                const bossType = Math.min(12, worldIdx + 3); // World 1->4 (Magma), World 2->5 (Mecha), ..., World 9->12 (Cosmic Emperor)
-                const isWorldLord = (subIdx === 9);
-                const arenaWidthTiles = 54 + Math.min(8, worldIdx);
-
-                addGround(0, 12, arenaWidthTiles, 5, 'ground', mainSurface);
-                addGround(0, 0, 2, 12, 'wall');
-                addGround(arenaWidthTiles - 2, 0, 2, 12, 'wall');
-
-                signs.push({ x: 250, y: 12 * TILE_SIZE - 55, text: `${info.name} (${bossHp} CAN) — Özel Yetenekli Boss Arenası!` });
-                mysteryBlocks.push({ x: 6 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: 'shield' });
-                mysteryBlocks.push({ x: 8 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: 'fire' });
-                mysteryBlocks.push({ x: 10 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: 'speed' });
-                checkpoints.push({ x: 12.5 * TILE_SIZE, y: 12 * TILE_SIZE - 64 });
-
-                // Interactive Boss Arena Elements (Jump Pads, High Escape Balconies, Wind Updrafts, Low-Gravity, Saws, Teleporters)
-                addJumpPad(16.2, 12, -25.2);
-                addJumpPad(arenaWidthTiles - 7.5, 12, -25.2);
-
-                // High tactical escape balconies for dodging Sky Lightning, Meteors, Blizzard & Solar Beams
-                addGround(20, 4.8, 4.2, 0.7, 'platform');
-                addGround(arenaWidthTiles - 16, 4.8, 4.2, 0.7, 'platform');
-                mysteryBlocks.push({ x: 21.5 * TILE_SIZE, y: 1.8 * TILE_SIZE, content: 'shield' });
-
-                if (arenaStyle === 0) {
-                    addGround(18, 8.6, 4.8, 0.7, 'platform', mainSurface);
-                    addGround(29, 6.2, 6.0, 0.7, 'platform');
-                    addGround(arenaWidthTiles - 13, 8.6, 4.8, 0.7, 'platform', mainSurface);
-                    addSaw(21, 11.8, 29, 11.8, 1.45, 20);
-                    addSaw(35, 11.8, 43, 11.8, 1.45, 20);
-                } else if (arenaStyle === 1) {
-                    addWindZone(27, 4, 8, 8, 0, -0.62, 'bottom');
-                    addGround(18, 8.2, 5.2, 0.7, 'platform');
-                    addGround(arenaWidthTiles - 14, 8.2, 5.2, 0.7, 'platform');
-                    addSaw(22, 11.8, 39, 11.8, 1.6, 22);
-                } else if (arenaStyle === 2) {
-                    gravityZones.push({ x: 22 * TILE_SIZE, y: 2 * TILE_SIZE, w: 18 * TILE_SIZE, h: 10 * TILE_SIZE });
-                    addGround(18, 8.8, 4.8, 0.7, 'platform');
-                    addGround(29, 5.8, 5.5, 0.7, 'platform');
-                    addGround(arenaWidthTiles - 14, 8.8, 4.8, 0.7, 'platform');
-                    addLaserGate(24, 8.5, 3.5, 160, 68, 0);
-                    addLaserGate(38, 8.5, 3.5, 160, 68, 80);
-                } else {
-                    addMovingPlatform(19, 8.5, 26.5, 8.5, 3.8, 1.35);
-                    addMovingPlatform(35, 8.5, 42.5, 8.5, 3.8, 1.35);
-                    addGround(29, 5.8, 5.5, 0.7, 'platform');
-                    addSaw(24, 11.8, 37, 11.8, 1.55, 21);
-                }
-
-                teleporters.push({
-                    x1: 14.5 * TILE_SIZE, y1: 12 * TILE_SIZE - 56,
-                    x2: (arenaWidthTiles - 5.5) * TILE_SIZE, y2: 12 * TILE_SIZE - 56,
-                    color: info.themeColor || "#ff2a85"
+                const arena = buildCampaignBossArena({
+                    levelIndex, info, worldIdx, subIdx,
+                    addGround, addMovingPlatform, addJumpPad, addWindZone, addLaserGate, addCrumble, addSaw,
+                    signs, mysteryBlocks, checkpoints, gravityZones, teleporters, coins, stalactites, hazards
                 });
-
-                coins.push({ x: 20 * TILE_SIZE, y: 7.5 * TILE_SIZE, type: 'emerald' });
-                coins.push({ x: 31.5 * TILE_SIZE, y: 4.9 * TILE_SIZE, type: 'emerald' });
-                coins.push({ x: (arenaWidthTiles - 11.5) * TILE_SIZE, y: 7.5 * TILE_SIZE, type: 'emerald' });
-
-                bossConfig = {
-                    name: info.name.toUpperCase(),
-                    hp: bossHp,
-                    x: (arenaWidthTiles - 14) * TILE_SIZE,
-                    y: 12 * TILE_SIZE - 110,
-                    minX: 15 * TILE_SIZE,
-                    maxX: (arenaWidthTiles - 5) * TILE_SIZE,
-                    variant: ((levelIndex % 3) + 1),
-                    bossType,
-                    isWorldLord,
-                    levelIndex
-                };
-                portal = { x: Math.floor(arenaWidthTiles * 0.58) * TILE_SIZE, y: 12 * TILE_SIZE - 86, lockedUntilBossDead: true };
+                bossConfig = arena.bossConfig;
+                portal = arena.portal;
             } else {
-                // ============================================================================
-                // 8 DISTINCT SURPRISING LEVEL ARCHETYPES FOR LEVELS 11..99
-                // Every level within a 10-level World uses a different structural archetype!
-                // ============================================================================
-                const nonBossSlot = [0, 1, 2, 3, 0, 4, 5, 6, 7, 0][subIdx];
-                const archetype = (nonBossSlot + worldIdx) % 8;
-                const worldSurface = worldIdx === 4 ? 'ice' : ((worldIdx === 6 || worldIdx === 7) ? 'boost' : 'normal');
-
-                // Common Start Zone with Power-Up Mystery Boxes & Level Introduction Sign
-                addGround(0, 12, 13, 5, 'ground', worldIdx === 4 ? 'ice' : 'normal');
-                signs.push({ x: 250, y: 12 * TILE_SIZE - 55, text: `${info.name} — ${info.desc.slice(0, 68)}...` });
-                mysteryBlocks.push({ x: 5.5 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: 'fire' });
-                mysteryBlocks.push({ x: 7.5 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: 'shield' });
-                mysteryBlocks.push({ x: 9.5 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: 'speed' });
-
-                if (archetype === 0) {
-                    // ARCHETYPE 0: 🚀 TRAMBOLİN GÖKYÜZÜ ADALARI (High-Altitude Jump Pad Islands)
-                    addJumpPad(11.5, 12, -20.5);
-                    hazards.push({ x: 13 * TILE_SIZE, y: 13.5 * TILE_SIZE, w: 24 * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                    addGround(13, 14, 24, 3);
-
-                    addGround(15, 7.2, 5.5, 0.9, 'platform', worldSurface);
-                    enemies.push({ x: 17 * TILE_SIZE, y: 6.2 * TILE_SIZE, type: 'crawler', minX: 15.2 * TILE_SIZE, maxX: 20 * TILE_SIZE });
-                    addJumpPad(19.5, 7.2, -19.5);
-
-                    addGround(23, 4.2, 6.0, 0.9, 'platform');
-                    coins.push({ x: 26 * TILE_SIZE, y: 3.2 * TILE_SIZE, type: 'emerald' });
-                    addSaw(26, 3.8, 26, 9.5, 1.5, 22);
-                    addJumpPad(28.0, 4.2, -18.5);
-
-                    addGround(31, 8.2, 5.5, 0.9, 'platform', worldSurface);
-                    enemies.push({ x: 33 * TILE_SIZE, y: 7.2 * TILE_SIZE, type: 'sentinel', minX: 31.5 * TILE_SIZE, maxX: 36 * TILE_SIZE });
-
-                    // Mid Checkpoint Bastion
-                    addGround(37, 11, 13, 6);
-                    checkpoints.push({ x: 38.5 * TILE_SIZE, y: 11 * TILE_SIZE - 64 });
-                    enemies.push({ x: 43 * TILE_SIZE, y: 10 * TILE_SIZE, type: 'golem', minX: 40 * TILE_SIZE, maxX: 48 * TILE_SIZE });
-                    addJumpPad(48.5, 11, -20.5);
-
-                    // Second Sky-Island Chain with Moving Platforms & Jump Pads
-                    hazards.push({ x: 50 * TILE_SIZE, y: 13.5 * TILE_SIZE, w: 24 * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                    addGround(50, 14, 24, 3);
-                    addGround(52, 6.5, 5.0, 0.9, 'platform');
-                    addMovingPlatform(58.5, 6.5, 64.5, 4.5, 3.5, 1.35);
-                    addGround(66.5, 5.5, 6.0, 0.9, 'platform', worldSurface);
-                    enemies.push({ x: 69 * TILE_SIZE, y: 4.5 * TILE_SIZE, type: 'sentinel', minX: 67 * TILE_SIZE, maxX: 72 * TILE_SIZE });
-
-                    addGround(74, 10, 14, 7);
-                    enemies.push({ x: 78 * TILE_SIZE, y: 9 * TILE_SIZE, type: 'golem', minX: 75 * TILE_SIZE, maxX: 83 * TILE_SIZE });
-                    portal = { x: 85 * TILE_SIZE, y: 10 * TILE_SIZE - 86 };
-
-                } else if (archetype === 1) {
-                    // ARCHETYPE 1: 💨 FIRTINA RÜZGAR TÜNELİ & SÜZÜLÜŞ VADİSİ (Updraft & Directional Wind Turbine Fans)
-                    hazards.push({ x: 13 * TILE_SIZE, y: 13.5 * TILE_SIZE, w: 22 * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                    addGround(13, 14, 22, 3);
-
-                    addWindZone(14.5, 3, 5.5, 10.5, 0.24, -0.74, 'bottom');
-                    addGround(20.5, 6.2, 5.5, 0.9, 'platform');
-                    enemies.push({ x: 22.5 * TILE_SIZE, y: 5.2 * TILE_SIZE, type: 'sentinel', minX: 21 * TILE_SIZE, maxX: 25.5 * TILE_SIZE });
-                    addSaw(27, 4.0, 27, 11.0, 1.55, 24);
-
-                    addWindZone(28.5, 2.5, 5.5, 11.0, 0.26, -0.76, 'bottom');
-                    addGround(35, 11, 14, 6, 'ground', worldSurface);
-                    // Horizontal Wind Turbine Fan pushing the player across the checkpoint bridge!
-                    addWindZone(37.5, 6.5, 8.5, 4.5, 0.42, -0.08, 'left');
-                    checkpoints.push({ x: 36.5 * TILE_SIZE, y: 11 * TILE_SIZE - 64 });
-                    enemies.push({ x: 41 * TILE_SIZE, y: 10 * TILE_SIZE, type: 'golem', minX: 38 * TILE_SIZE, maxX: 47 * TILE_SIZE });
-                    enemies.push({ x: 45 * TILE_SIZE, y: 10 * TILE_SIZE, type: 'crawler', minX: 39 * TILE_SIZE, maxX: 48 * TILE_SIZE });
-
-                    // Second Wind Canyon with Laser Gate & High Platforms
-                    hazards.push({ x: 49 * TILE_SIZE, y: 13.5 * TILE_SIZE, w: 23 * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                    addGround(49, 14, 23, 3);
-                    addWindZone(50.5, 2, 6.0, 11.5, 0.26, -0.76, 'bottom');
-                    addGround(57, 5.5, 7.5, 0.9, 'platform', worldSurface);
-                    addLaserGate(60.5, 2.0, 3.5, 140, 65, 0);
-                    enemies.push({ x: 62 * TILE_SIZE, y: 4.5 * TILE_SIZE, type: 'sentinel', minX: 58 * TILE_SIZE, maxX: 64 * TILE_SIZE });
-                    addCrumble(66, 7.5, 2.8);
-                    addCrumble(69.5, 8.8, 2.5);
-
-                    addGround(72, 10, 15, 7);
-                    enemies.push({ x: 76 * TILE_SIZE, y: 9 * TILE_SIZE, type: 'golem', minX: 73 * TILE_SIZE, maxX: 82 * TILE_SIZE });
-                    portal = { x: 84 * TILE_SIZE, y: 10 * TILE_SIZE - 86 };
-
-                } else if (archetype === 2) {
-                    // ARCHETYPE 2: ⚡ ZAMANLAMALI LAZER KALESİ & GÜVENLİK KORİDORU (Timed Laser Vault)
-                    addGround(13, 12, 22, 5, 'ground', worldSurface);
-                    addGround(15, 7.5, 18, 1.0, 'wall'); // Ceiling over laser corridor
-
-                    addLaserGate(17, 8.5, 3.5, 140, 65, 0);
-                    enemies.push({ x: 20 * TILE_SIZE, y: 11 * TILE_SIZE, type: 'crawler', minX: 18 * TILE_SIZE, maxX: 23 * TILE_SIZE });
-                    addLaserGate(24, 8.5, 3.5, 140, 65, 45);
-                    enemies.push({ x: 27 * TILE_SIZE, y: 11 * TILE_SIZE, type: 'golem', minX: 25 * TILE_SIZE, maxX: 30 * TILE_SIZE });
-                    addLaserGate(31, 8.5, 3.5, 140, 65, 90);
-
-                    // Upper bonus path over the ceiling via Jump Pad!
-                    addJumpPad(13.8, 12, -19.5);
-                    coins.push({ x: 24 * TILE_SIZE, y: 6.4 * TILE_SIZE, type: 'emerald' });
-
-                    // Checkpoint + Portal Elevator
-                    addGround(35, 11, 13, 6);
-                    checkpoints.push({ x: 36.5 * TILE_SIZE, y: 11 * TILE_SIZE - 64 });
-                    teleporters.push({
-                        x1: 45.5 * TILE_SIZE, y1: 11 * TILE_SIZE - 56,
-                        x2: 50.5 * TILE_SIZE, y2: 7.5 * TILE_SIZE - 56,
-                        color: info.themeColor || "#00f2fe"
-                    });
-                    addGround(47.5, 2, 2, 10, 'wall');
-
-                    // Second Section: High Security Bridges + Lasers
-                    hazards.push({ x: 49.5 * TILE_SIZE, y: 13.5 * TILE_SIZE, w: 22 * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                    addGround(49.5, 14, 22, 3);
-                    addGround(49.5, 7.5, 8.5, 0.9, 'platform');
-                    addLaserGate(54, 4.0, 3.5, 130, 60, 20);
-                    enemies.push({ x: 56 * TILE_SIZE, y: 6.5 * TILE_SIZE, type: 'sentinel', minX: 51 * TILE_SIZE, maxX: 57.5 * TILE_SIZE });
-
-                    addMovingPlatform(59, 8.5, 65, 8.5, 3.5, 1.4);
-                    addSaw(62, 5.0, 62, 11.0, 1.6, 22);
-                    addCrumble(66.5, 9.2, 3.0);
-
-                    addGround(71.5, 10, 15, 7, 'ground', worldSurface);
-                    addLaserGate(75, 6.5, 3.5, 135, 65, 0);
-                    enemies.push({ x: 78 * TILE_SIZE, y: 9 * TILE_SIZE, type: 'golem', minX: 76 * TILE_SIZE, maxX: 83 * TILE_SIZE });
-                    portal = { x: 84 * TILE_SIZE, y: 10 * TILE_SIZE - 86 };
-
-                } else if (archetype === 3) {
-                    // ARCHETYPE 3: 🧊 KAYGAN BUZ KANYONU & ÇÖKEN KÖPRÜLER (Slippery Ice & Crumble Run)
-                    addGround(13, 11.5, 10, 5.5, 'ground', 'ice');
-                    enemies.push({ x: 17 * TILE_SIZE, y: 10.5 * TILE_SIZE, type: 'crawler', minX: 14 * TILE_SIZE, maxX: 22 * TILE_SIZE });
-                    addSaw(19, 11.3, 22.5, 11.3, 1.45, 20);
-
-                    hazards.push({ x: 23 * TILE_SIZE, y: 13.5 * TILE_SIZE, w: 16 * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                    addGround(23, 14, 16, 3);
-                    addGround(24, 1, 14, 1.2, 'wall');
-                    for (let i = 0; i < 3; i++) {
-                        addCrumble(24.5 + i * 4.5, 10.2 - (i % 2) * 1.2, 2.5);
-                        stalactites.push({ x: (25.5 + i * 4.5) * TILE_SIZE, y: 2.2 * TILE_SIZE });
-                    }
-
-                    addGround(39, 11, 14, 6, 'ground', 'ice');
-                    checkpoints.push({ x: 40.5 * TILE_SIZE, y: 11 * TILE_SIZE - 64 });
-                    enemies.push({ x: 45 * TILE_SIZE, y: 10 * TILE_SIZE, type: 'golem', minX: 42 * TILE_SIZE, maxX: 51 * TILE_SIZE });
-                    addJumpPad(51.5, 11, -19.5);
-
-                    // Ice Platforms in the Sky
-                    hazards.push({ x: 53 * TILE_SIZE, y: 13.5 * TILE_SIZE, w: 20 * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                    addGround(53, 14, 20, 3);
-                    addGround(54.5, 6.8, 6.5, 0.9, 'platform', 'ice');
-                    enemies.push({ x: 57 * TILE_SIZE, y: 5.8 * TILE_SIZE, type: 'sentinel', minX: 55 * TILE_SIZE, maxX: 60.5 * TILE_SIZE });
-                    addSaw(62.5, 4.5, 62.5, 10.5, 1.6, 24);
-                    addGround(64.5, 7.8, 6.5, 0.9, 'platform', 'ice');
-                    enemies.push({ x: 67 * TILE_SIZE, y: 6.8 * TILE_SIZE, type: 'crawler', minX: 65 * TILE_SIZE, maxX: 70.5 * TILE_SIZE });
-
-                    addGround(73, 10, 14, 7, 'ground', 'ice');
-                    enemies.push({ x: 77 * TILE_SIZE, y: 9 * TILE_SIZE, type: 'golem', minX: 74 * TILE_SIZE, maxX: 82 * TILE_SIZE });
-                    portal = { x: 84 * TILE_SIZE, y: 10 * TILE_SIZE - 86 };
-
-                } else if (archetype === 4) {
-                    // ARCHETYPE 4: ⏩ TURBO HIZ KONVEYÖRLERİ & TESTERE PİSTİ (High-Speed Boost Track)
-                    addGround(13, 12, 14, 5, 'ground', 'boost');
-                    addSaw(17, 11.8, 22, 11.8, 1.65, 22);
-                    enemies.push({ x: 24 * TILE_SIZE, y: 11 * TILE_SIZE, type: 'crawler', minX: 21 * TILE_SIZE, maxX: 26.5 * TILE_SIZE });
-                    addJumpPad(25.8, 12, -19.5);
-
-                    hazards.push({ x: 27 * TILE_SIZE, y: 13.5 * TILE_SIZE, w: 14 * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                    addGround(27, 14, 14, 3);
-                    addGround(29, 7.2, 9.5, 0.9, 'platform', 'boost');
-                    addLaserGate(34, 3.7, 3.5, 130, 60, 0);
-                    enemies.push({ x: 36 * TILE_SIZE, y: 6.2 * TILE_SIZE, type: 'sentinel', minX: 31 * TILE_SIZE, maxX: 38 * TILE_SIZE });
-
-                    addGround(41, 11, 13, 6);
-                    checkpoints.push({ x: 42.5 * TILE_SIZE, y: 11 * TILE_SIZE - 64 });
-                    enemies.push({ x: 47 * TILE_SIZE, y: 10 * TILE_SIZE, type: 'golem', minX: 44 * TILE_SIZE, maxX: 52 * TILE_SIZE });
-
-                    // Second Turbo Track Over Lava
-                    hazards.push({ x: 54 * TILE_SIZE, y: 13.5 * TILE_SIZE, w: 20 * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                    addGround(54, 14, 20, 3);
-                    addGround(55, 9.5, 7.5, 0.9, 'platform', 'boost');
-                    addJumpPad(61.5, 9.5, -18.5);
-                    addSaw(64, 4.5, 64, 10.5, 1.7, 24);
-                    addGround(66, 6.8, 6.5, 0.9, 'platform', 'boost');
-
-                    addGround(74, 10, 14, 7, 'ground', 'boost');
-                    enemies.push({ x: 78 * TILE_SIZE, y: 9 * TILE_SIZE, type: 'golem', minX: 75 * TILE_SIZE, maxX: 83 * TILE_SIZE });
-                    enemies.push({ x: 81 * TILE_SIZE, y: 9 * TILE_SIZE, type: 'sentinel', minX: 76 * TILE_SIZE, maxX: 84 * TILE_SIZE });
-                    portal = { x: 85 * TILE_SIZE, y: 10 * TILE_SIZE - 86 };
-
-                } else if (archetype === 5) {
-                    // ARCHETYPE 5: 🧗 DİKEY KULELER & ÇİFT KATLI ASANSÖR KALELERİ (Vertical Tower & Moving Lifts)
-                    addGround(13, 12, 16, 5);
-                    // Twin Wall-Jump Chimneys + Wind Updraft Assist
-                    addGround(15, 3.5, 2, 8.5, 'wall');
-                    addGround(20, 2.5, 2, 7.5, 'wall');
-                    addWindZone(17, 3.5, 3, 8.5, 0, -0.48);
-                    addSaw(18.5, 9.5, 18.5, 4.5, 1.4, 19);
-
-                    // High Fortress Roof
-                    addGround(22, 4.5, 13, 1.0, 'platform', worldSurface);
-                    enemies.push({ x: 26 * TILE_SIZE, y: 3.5 * TILE_SIZE, type: 'golem', minX: 23 * TILE_SIZE, maxX: 33 * TILE_SIZE });
-                    enemies.push({ x: 31 * TILE_SIZE, y: 3.5 * TILE_SIZE, type: 'sentinel', minX: 25 * TILE_SIZE, maxX: 34 * TILE_SIZE });
-                    coins.push({ x: 28 * TILE_SIZE, y: 3.4 * TILE_SIZE, type: 'emerald' });
-
-                    // Lower Path Under Roof
-                    hazards.push({ x: 29 * TILE_SIZE, y: 13.5 * TILE_SIZE, w: 9 * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                    addGround(29, 14, 9, 3);
-
-                    // Checkpoint Bastion
-                    addGround(38, 11, 13, 6);
-                    checkpoints.push({ x: 39.5 * TILE_SIZE, y: 11 * TILE_SIZE - 64 });
-                    enemies.push({ x: 44 * TILE_SIZE, y: 10 * TILE_SIZE, type: 'crawler', minX: 41 * TILE_SIZE, maxX: 49 * TILE_SIZE });
-
-                    // Moving Elevator Section
-                    hazards.push({ x: 51 * TILE_SIZE, y: 13.5 * TILE_SIZE, w: 21 * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                    addGround(51, 14, 21, 3);
-                    addMovingPlatform(52.5, 10.5, 52.5, 5.5, 3.4, 1.4);
-                    addGround(57.5, 5.5, 6.5, 0.9, 'platform');
-                    addLaserGate(60.5, 2.0, 3.5, 135, 65, 30);
-                    addMovingPlatform(65.5, 5.5, 70.5, 9.5, 3.4, 1.4);
-
-                    addGround(72, 10, 15, 7);
-                    enemies.push({ x: 76 * TILE_SIZE, y: 9 * TILE_SIZE, type: 'golem', minX: 73 * TILE_SIZE, maxX: 81 * TILE_SIZE });
-                    enemies.push({ x: 80 * TILE_SIZE, y: 9 * TILE_SIZE, type: 'sentinel', minX: 75 * TILE_SIZE, maxX: 83 * TILE_SIZE });
-                    portal = { x: 84 * TILE_SIZE, y: 10 * TILE_SIZE - 86 };
-
-                } else if (archetype === 6) {
-                    // ARCHETYPE 6: 🌀 ÇOK KATLI PORTAL LABİRENTİ (Multi-Deck Wormhole Maze)
-                    addGround(13, 12, 14, 5);
-                    addGround(15, 6.2, 13, 0.9, 'platform', worldSurface); // Upper deck 1
-                    addGround(26, 2, 2, 10, 'wall'); // Barrier wall
-
-                    teleporters.push({
-                        x1: 23.5 * TILE_SIZE, y1: 12 * TILE_SIZE - 56,
-                        x2: 16.5 * TILE_SIZE, y2: 6.2 * TILE_SIZE - 56,
-                        color: "#00f2fe"
-                    });
-                    enemies.push({ x: 21 * TILE_SIZE, y: 5.2 * TILE_SIZE, type: 'sentinel', minX: 18 * TILE_SIZE, maxX: 25 * TILE_SIZE });
-                    addJumpPad(24.5, 6.2, -18.5);
-
-                    // Bridge over barrier wall
-                    addGround(28, 4.5, 9, 0.9, 'platform');
-                    addLaserGate(32.5, 1.0, 3.5, 135, 60, 0);
-                    coins.push({ x: 34 * TILE_SIZE, y: 3.4 * TILE_SIZE, type: 'emerald' });
-
-                    // Checkpoint Bastion
-                    addGround(37, 11, 14, 6);
-                    checkpoints.push({ x: 38.5 * TILE_SIZE, y: 11 * TILE_SIZE - 64 });
-                    enemies.push({ x: 43 * TILE_SIZE, y: 10 * TILE_SIZE, type: 'golem', minX: 40 * TILE_SIZE, maxX: 49 * TILE_SIZE });
-
-                    // Second Wormhole Puzzle + Low Gravity
-                    addGround(50, 3, 2, 8, 'wall');
-                    teleporters.push({
-                        x1: 48 * TILE_SIZE, y1: 11 * TILE_SIZE - 56,
-                        x2: 53.5 * TILE_SIZE, y2: 8.5 * TILE_SIZE - 56,
-                        color: "#ff2a85"
-                    });
-                    gravityZones.push({ x: 52 * TILE_SIZE, y: 1 * TILE_SIZE, w: 19 * TILE_SIZE, h: 12 * TILE_SIZE });
-                    hazards.push({ x: 52 * TILE_SIZE, y: 13.5 * TILE_SIZE, w: 19 * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                    addGround(52, 14, 19, 3);
-                    addGround(52.5, 8.5, 6.5, 0.9, 'platform', worldSurface);
-                    addSaw(61.5, 4.5, 61.5, 10.5, 1.6, 24);
-                    addGround(64, 7.0, 5.5, 0.9, 'platform');
-
-                    addGround(71, 10, 15, 7);
-                    enemies.push({ x: 75 * TILE_SIZE, y: 9 * TILE_SIZE, type: 'golem', minX: 72 * TILE_SIZE, maxX: 80 * TILE_SIZE });
-                    enemies.push({ x: 79 * TILE_SIZE, y: 9 * TILE_SIZE, type: 'sentinel', minX: 74 * TILE_SIZE, maxX: 83 * TILE_SIZE });
-                    portal = { x: 83.5 * TILE_SIZE, y: 10 * TILE_SIZE - 86 };
-
-                } else {
-                    // ARCHETYPE 7: 🌌 SIFIR YERÇEKİMİ UZAY İSTASYONU & KOMBO MEKANİKLER (Space Anomaly Combo)
-                    gravityZones.push({ x: 13 * TILE_SIZE, y: 1 * TILE_SIZE, w: 23 * TILE_SIZE, h: 12 * TILE_SIZE });
-                    hazards.push({ x: 13 * TILE_SIZE, y: 13.5 * TILE_SIZE, w: 23 * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                    addGround(13, 14, 23, 3);
-
-                    addJumpPad(11.8, 12, -17.5);
-                    addGround(16, 8.8, 4.5, 0.9, 'platform', 'boost');
-                    addSaw(22, 4.0, 22, 10.5, 1.55, 24);
-                    addMovingPlatform(24, 7.5, 29, 5.5, 3.5, 1.35);
-                    addGround(31, 6.5, 4.5, 0.9, 'platform', 'ice');
-
-                    addGround(36, 11, 14, 6);
-                    checkpoints.push({ x: 37.5 * TILE_SIZE, y: 11 * TILE_SIZE - 64 });
-                    addLaserGate(41, 7.5, 3.5, 140, 65, 0);
-                    enemies.push({ x: 44 * TILE_SIZE, y: 10 * TILE_SIZE, type: 'golem', minX: 42 * TILE_SIZE, maxX: 49 * TILE_SIZE });
-
-                    // Second Section: Wind + Saws + Crumble Gauntlet
-                    hazards.push({ x: 50 * TILE_SIZE, y: 13.5 * TILE_SIZE, w: 22 * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                    addGround(50, 14, 22, 3);
-                    addWindZone(51.5, 2.5, 5.5, 11.0, 0.08, -0.68);
-                    addGround(58, 6.2, 6.0, 0.9, 'platform', 'boost');
-                    enemies.push({ x: 60.5 * TILE_SIZE, y: 5.2 * TILE_SIZE, type: 'sentinel', minX: 58.5 * TILE_SIZE, maxX: 63.5 * TILE_SIZE });
-                    addCrumble(65.5, 8.0, 2.6);
-                    addCrumble(69.0, 9.2, 2.6);
-
-                    addGround(72, 10, 15, 7);
-                    enemies.push({ x: 76 * TILE_SIZE, y: 9 * TILE_SIZE, type: 'golem', minX: 73 * TILE_SIZE, maxX: 81 * TILE_SIZE });
-                    enemies.push({ x: 80 * TILE_SIZE, y: 9 * TILE_SIZE, type: 'crawler', minX: 74 * TILE_SIZE, maxX: 83 * TILE_SIZE });
-                    portal = { x: 84 * TILE_SIZE, y: 10 * TILE_SIZE - 86 };
-                }
-
-                // ============================================================================
-                // PROGRESSIVE MULTI-ACT EXTENSION GENERATOR (LEVELS 11..99)
-                // Levels grow progressively longer and richer in detail from World 2 to World 10!
-                // ============================================================================
-                const diffRatio = Math.max(0, Math.min(1, (levelIndex - 10) / 88));
-                const extraActs = 1 + (levelIndex >= 25 ? 1 : 0) + (levelIndex >= 52 ? 1 : 0) + (levelIndex >= 76 ? 1 : 0);
-                const useSkyBaffles = levelIndex >= 25;
-                const powerRotation = ['shield', 'fire', 'speed'];
-                let curX = 86;
-
-                // Convert the end of Act 2 into Checkpoint #2 Bastion
-                addGround(83, 10, 5, 7, 'ground', worldSurface);
-                checkpoints.push({ x: 84.2 * TILE_SIZE, y: 10 * TILE_SIZE - 64 });
-                mysteryBlocks.push({
-                    x: 85.8 * TILE_SIZE,
-                    y: 6.5 * TILE_SIZE,
-                    content: powerRotation[levelIndex % 3]
+                portal = buildCampaignRegularCourse({
+                    levelIndex, info, worldIdx, subIdx,
+                    addGround, addMovingPlatform, addJumpPad, addWindZone, addLaserGate, addCrumble, addSaw, addCoinArc,
+                    signs, mysteryBlocks, checkpoints, gravityZones, teleporters, coins, stalactites, hazards, enemies
                 });
-
-                for (let actIdx = 0; actIdx < extraActs; actIdx++) {
-                    const modType = (levelIndex + actIdx * 3) % 6;
-                    const stretch = Math.floor(worldIdx * 0.6) + (subIdx >= 5 ? 2 : 0);
-                    const sawSpeed = 1.45 + diffRatio * 0.45;
-                    const laserPeriod = Math.round(150 - diffRatio * 25);
-                    const laserOn = Math.round(62 + diffRatio * 12);
-
-                    if (modType === 0) {
-                        // MODULE 0: Split-Level Lava Canyon + High Secret Balcony + Moving Lift
-                        const canyonW = 20 + stretch;
-                        addJumpPad(curX - 0.8, 10, -25.4);
-                        hazards.push({ x: curX * TILE_SIZE, y: 13.5 * TILE_SIZE, w: canyonW * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                        addGround(curX, 14, canyonW, 3);
-
-                        // Lower main route: Moving platform + crumble bridge
-                        addMovingPlatform(curX + 1.5, 9.8, curX + 7.5, 8.5, 3.5, 1.3 + diffRatio * 0.25);
-                        addCrumble(curX + 9.5, 9.2, 2.6);
-                        addGround(curX + 13.5, 8.6, canyonW - 14.5, 0.9, 'platform', worldSurface);
-                        enemies.push({
-                            x: (curX + 15.5) * TILE_SIZE,
-                            y: 7.6 * TILE_SIZE,
-                            type: 'crawler',
-                            minX: (curX + 14) * TILE_SIZE,
-                            maxX: (curX + canyonW - 2) * TILE_SIZE
-                        });
-
-                        // Upper bonus balcony route
-                        addGround(curX + 3.0, 5.0, 7.5, 0.8, 'platform');
-                        coins.push({ x: (curX + 6.5) * TILE_SIZE, y: 4.0 * TILE_SIZE, type: 'emerald' });
-                        addCoinArc((curX + 3.8) * TILE_SIZE, 3.8 * TILE_SIZE, 5, 44, 28);
-                        if (diffRatio > 0.35) {
-                            addSaw(curX + 11.5, 4.2, curX + 11.5, 9.8, sawSpeed, 22);
-                        }
-                        if (useSkyBaffles) {
-                            // Anti-fly-over beam above right canyon ledge (leaves 4.2 tiles of clear headroom)
-                            addGround(curX + 14.5, 0.0, 2.8, 4.4, 'wall');
-                        }
-                        curX += canyonW;
-                    } else if (modType === 1) {
-                        // MODULE 1: Wind Turbine Gorge & Sky Islands
-                        const gorgeW = 21 + stretch;
-                        hazards.push({ x: curX * TILE_SIZE, y: 13.5 * TILE_SIZE, w: gorgeW * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                        addGround(curX, 14, gorgeW, 3);
-
-                        addWindZone(curX + 1.2, 2.5, 5.5, 11.0, 0.24, -0.76, 'bottom');
-                        addGround(curX + 7.2, 6.0, 6.2, 0.9, 'platform', worldSurface);
-                        enemies.push({
-                            x: (curX + 9.8) * TILE_SIZE,
-                            y: 5.0 * TILE_SIZE,
-                            type: 'sentinel',
-                            minX: (curX + 7.6) * TILE_SIZE,
-                            maxX: (curX + 12.8) * TILE_SIZE
-                        });
-                        addSaw(curX + 14.2, 3.8, curX + 14.2, 10.5, sawSpeed, 23);
-
-                        addWindZone(curX + 15.2, 3.0, 5.0, 10.5, 0.22, -0.74, 'bottom');
-                        coins.push({ x: (curX + 17.5) * TILE_SIZE, y: 4.5 * TILE_SIZE, type: 'emerald' });
-                        if (useSkyBaffles) {
-                            // Overhead baffle above island & upper patrol saw over second wind shaft
-                            addGround(curX + 8.5, 0.0, 3.0, 2.8, 'wall');
-                            addSaw(curX + 18.0, 1.2, curX + 18.0, 3.5, sawSpeed, 20);
-                        }
-                        curX += gorgeW;
-                    } else if (modType === 2) {
-                        // MODULE 2: Timed Laser Fortress Corridor + Upper Roof Bypass
-                        const fortW = 20 + stretch;
-                        addGround(curX, 11, fortW, 6, 'ground', worldSurface);
-                        addGround(curX + 2.5, 6.5, fortW - 5, 0.9, 'wall'); // Mid ceiling / upper deck floor
-
-                        addLaserGate(curX + 4.5, 7.4, 3.6, laserPeriod, laserOn, 0);
-                        enemies.push({
-                            x: (curX + 8.0) * TILE_SIZE,
-                            y: 10 * TILE_SIZE,
-                            type: 'golem',
-                            minX: (curX + 5.5) * TILE_SIZE,
-                            maxX: (curX + 11.5) * TILE_SIZE
-                        });
-                        addLaserGate(curX + 12.5, 7.4, 3.6, laserPeriod, laserOn, 55);
-                        if (fortW >= 22) {
-                            addLaserGate(curX + 17.5, 7.4, 3.6, laserPeriod, laserOn, 105);
-                        }
-
-                        // Upper roof route via Jump Pad
-                        addJumpPad(curX + 0.8, 11, -25.2);
-                        enemies.push({
-                            x: (curX + 10.5) * TILE_SIZE,
-                            y: 5.5 * TILE_SIZE,
-                            type: 'sentinel',
-                            minX: (curX + 4.0) * TILE_SIZE,
-                            maxX: (curX + fortW - 4.0) * TILE_SIZE
-                        });
-                        coins.push({ x: (curX + 11.0) * TILE_SIZE, y: 5.4 * TILE_SIZE, type: 'emerald' });
-                        curX += fortW;
-                    } else if (modType === 3) {
-                        // MODULE 3: Stalactite Crumble Cavern + Vertical Elevator Tower
-                        const cavW = 21 + stretch;
-                        hazards.push({ x: curX * TILE_SIZE, y: 13.5 * TILE_SIZE, w: cavW * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                        addGround(curX, 14, cavW, 3);
-                        addGround(curX + 1, 1.0, 13, 1.2, 'wall');
-
-                        for (let k = 0; k < 3; k++) {
-                            addCrumble(curX + 1.5 + k * 4.2, 9.8 - (k % 2) * 1.1, 2.5);
-                            stalactites.push({ x: (curX + 2.5 + k * 4.2) * TILE_SIZE, y: 2.2 * TILE_SIZE });
-                        }
-                        addMovingPlatform(curX + 14.2, 10.2, curX + 14.2, 5.8, 3.4, 1.35 + diffRatio * 0.2);
-                        addGround(curX + 18.0, 6.2, cavW - 18.5, 0.9, 'platform', worldSurface);
-                        coins.push({ x: (curX + 19.5) * TILE_SIZE, y: 5.2 * TILE_SIZE, type: 'emerald' });
-                        if (useSkyBaffles && cavW > 20) {
-                            addGround(curX + 15.5, 0.0, cavW - 16.5, 2.4, 'wall');
-                        }
-                        curX += cavW;
-                    } else if (modType === 4) {
-                        // MODULE 4: Zero-Gravity Space Anomaly & Turbo Boost Ramp
-                        const spaceW = 21 + stretch;
-                        gravityZones.push({ x: curX * TILE_SIZE, y: 1 * TILE_SIZE, w: spaceW * TILE_SIZE, h: 12 * TILE_SIZE });
-                        hazards.push({ x: curX * TILE_SIZE, y: 13.5 * TILE_SIZE, w: spaceW * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                        addGround(curX, 14, spaceW, 3);
-
-                        addGround(curX + 1.5, 9.2, 5.0, 0.9, 'platform', 'boost');
-                        addSaw(curX + 8.0, 3.8, curX + 8.0, 10.5, sawSpeed, 24);
-                        addGround(curX + 10.0, 6.5, 5.2, 0.9, 'platform', worldSurface);
-                        enemies.push({
-                            x: (curX + 12.2) * TILE_SIZE,
-                            y: 5.5 * TILE_SIZE,
-                            type: 'sentinel',
-                            minX: (curX + 10.4) * TILE_SIZE,
-                            maxX: (curX + 14.8) * TILE_SIZE
-                        });
-                        addSaw(curX + 16.5, 4.0, curX + 16.5, 10.8, sawSpeed, 24);
-                        addCrumble(curX + 18.2, 8.2, 2.6);
-                        coins.push({ x: (curX + 12.6) * TILE_SIZE, y: 5.4 * TILE_SIZE, type: 'emerald' });
-                        if (useSkyBaffles) {
-                            // Low-gravity sky baffles above saws so players navigate through instead of flying at y=0
-                            addGround(curX + 6.8, 0.0, 2.4, 3.2, 'wall');
-                            addGround(curX + 15.3, 0.0, 2.4, 3.2, 'wall');
-                        }
-                        curX += spaceW;
-                    } else {
-                        // MODULE 5: Wormhole Teleporter Puzzle & Twin Wall-Jump Chimney
-                        const puzW = 20 + stretch;
-                        addGround(curX, 11, 10, 6, 'ground', worldSurface);
-                        addGround(curX + 8.5, 2.5, 1.8, 8.5, 'wall');
-                        teleporters.push({
-                            x1: (curX + 6.5) * TILE_SIZE,
-                            y1: 11 * TILE_SIZE - 56,
-                            x2: (curX + 12.0) * TILE_SIZE,
-                            y2: 6.2 * TILE_SIZE - 56,
-                            color: info.themeColor || "#00f2fe"
-                        });
-
-                        hazards.push({ x: (curX + 10) * TILE_SIZE, y: 13.5 * TILE_SIZE, w: (puzW - 10) * TILE_SIZE, h: 3 * TILE_SIZE, type: 'lava' });
-                        addGround(curX + 10, 14, puzW - 10, 3);
-                        addGround(curX + 11.0, 6.2, 6.5, 0.9, 'platform', worldSurface);
-                        enemies.push({
-                            x: (curX + 14.0) * TILE_SIZE,
-                            y: 5.2 * TILE_SIZE,
-                            type: 'golem',
-                            minX: (curX + 11.5) * TILE_SIZE,
-                            maxX: (curX + 17.0) * TILE_SIZE
-                        });
-                        addCrumble(curX + 18.2, 7.8, 2.6);
-                        coins.push({ x: (curX + 14.5) * TILE_SIZE, y: 5.1 * TILE_SIZE, type: 'emerald' });
-                        if (useSkyBaffles) {
-                            addSaw(curX + 9.4, 0.9, curX + 9.4, 2.5, sawSpeed, 20);
-                        }
-                        curX += puzW;
-                    }
-
-                    // Intermediate Checkpoint Bastion between extra acts
-                    if (actIdx < extraActs - 1) {
-                        addGround(curX, 10.5, 12, 6.5, 'ground', worldSurface);
-                        checkpoints.push({ x: (curX + 2.0) * TILE_SIZE, y: 10.5 * TILE_SIZE - 64 });
-                        mysteryBlocks.push({
-                            x: (curX + 4.5) * TILE_SIZE,
-                            y: 7.0 * TILE_SIZE,
-                            content: powerRotation[(levelIndex + actIdx + 1) % 3]
-                        });
-                        enemies.push({
-                            x: (curX + 7.5) * TILE_SIZE,
-                            y: 9.5 * TILE_SIZE,
-                            type: actIdx % 2 === 0 ? 'golem' : 'crawler',
-                            minX: (curX + 5.0) * TILE_SIZE,
-                            maxX: (curX + 11.0) * TILE_SIZE
-                        });
-                        curX += 12;
-                    }
-                }
-
-                // Grand Finale Bastion & Exit Portal
-                addGround(curX, 10, 15, 7, 'ground', worldSurface);
-                enemies.push({
-                    x: (curX + 4.5) * TILE_SIZE,
-                    y: 9 * TILE_SIZE,
-                    type: 'golem',
-                    minX: (curX + 1.5) * TILE_SIZE,
-                    maxX: (curX + 9.5) * TILE_SIZE
-                });
-                enemies.push({
-                    x: (curX + 8.5) * TILE_SIZE,
-                    y: 9 * TILE_SIZE,
-                    type: 'sentinel',
-                    minX: (curX + 3.5) * TILE_SIZE,
-                    maxX: (curX + 11.5) * TILE_SIZE
-                });
-                portal = { x: (curX + 12.5) * TILE_SIZE, y: 10 * TILE_SIZE - 86 };
             }
             break;
         }
@@ -1658,6 +1551,8 @@ function createLevelData(levelIndex) {
 
     const subChamber = attachSubPlatformChamberToLevel({
         levelIndex,
+        levelInfo: info,
+        isAct2Mode: false,
         isTrollMode: false,
         isBossLevel: Boolean(info && info.isBossLevel),
         solids,
@@ -1710,6 +1605,8 @@ function createLevelData(levelIndex) {
 function attachSubPlatformChamberToLevel(ctx) {
     const {
         levelIndex,
+        levelInfo = null,
+        isAct2Mode = false,
         isTrollMode,
         isBossLevel,
         solids,
@@ -1856,33 +1753,60 @@ function attachSubPlatformChamberToLevel(ctx) {
     let diffTier = 1;
     if (isTrollMode) {
         diffTier = levelIndex < 10 ? 2 : (levelIndex < 25 ? 3 : 4);
+    } else if (isAct2Mode) {
+        diffTier = levelIndex >= 130 ? 4 : 3;
     } else {
         diffTier = levelIndex < 12 ? 1 : (levelIndex < 35 ? 2 : (levelIndex < 65 ? 3 : 4));
     }
 
-    // 3. Select Unique Underground Biome Theme & Extended 3-Sector Multi-Room Geometry
+    // 3. Select Semantic Underground Biome Theme matching parent level + Extended Unique Geometry
+    const subSeed = ((levelIndex + 1) * 4099) + (isTrollMode ? 70001 : 0) + (isAct2Mode ? 35003 : 0);
+    const subRng = createSeededRng(subSeed);
+    const parentText = foldTurkishText(`${levelInfo ? levelInfo.name : ""} ${levelInfo ? levelInfo.desc : ""}`);
+
     const SUB_BIOME_THEMES = [
-        { id: "crystal", border: "#00f2fe", grid: "rgba(0, 242, 254, 0.15)", bg0: "#030b18", bg1: "#071d36", bg2: "#040f1e", hazard: "electric", surface: "normal" },
-        { id: "magma",   border: "#ff5400", grid: "rgba(255, 84, 0, 0.16)",  bg0: "#180503", bg1: "#2e0b06", bg2: "#1a0604", hazard: "lava",     surface: "normal" },
-        { id: "bio",     border: "#70e000", grid: "rgba(112, 224, 0, 0.15)", bg0: "#041608", bg1: "#0a2912", bg2: "#05180a", hazard: "acid",     surface: "normal" },
-        { id: "cyber",   border: "#ff2a85", grid: "rgba(255, 42, 133, 0.15)",bg0: "#160418", bg1: "#29082e", bg2: "#18051c", hazard: "electric", surface: "boost"  },
-        { id: "cryo",    border: "#90e0ef", grid: "rgba(144, 224, 239, 0.17)",bg0: "#041322", bg1: "#0a2640", bg2: "#051628", hazard: "electric", surface: "ice"    },
-        { id: "zerog",   border: "#b537f2", grid: "rgba(181, 55, 242, 0.16)",bg0: "#0d0420", bg1: "#1b093b", bg2: "#0f0524", hazard: "lava",     surface: "normal" },
-        { id: "temple",  border: "#ffd166", grid: "rgba(255, 209, 102, 0.16)",bg0: "#171103", bg1: "#2b2007", bg2: "#1a1304", hazard: "lava",     surface: "normal" },
-        { id: "turbine", border: "#10b981", grid: "rgba(16, 185, 129, 0.15)", bg0: "#031414", bg1: "#062828", bg2: "#041818", hazard: "acid",     surface: "boost"  }
+        { id: "crystal",   border: "#00f2fe", grid: "rgba(0, 242, 254, 0.15)",   bg0: "#030b18", bg1: "#071d36", bg2: "#040f1e", hazard: "electric", surface: "normal" },
+        { id: "magma",     border: "#ff5400", grid: "rgba(255, 84, 0, 0.16)",    bg0: "#180503", bg1: "#2e0b06", bg2: "#1a0604", hazard: "lava",     surface: "normal" },
+        { id: "bio",       border: "#70e000", grid: "rgba(112, 224, 0, 0.15)",   bg0: "#041608", bg1: "#0a2912", bg2: "#05180a", hazard: "acid",     surface: "normal" },
+        { id: "cyber",     border: "#ff2a85", grid: "rgba(255, 42, 133, 0.15)",  bg0: "#160418", bg1: "#29082e", bg2: "#18051c", hazard: "electric", surface: "boost"  },
+        { id: "cryo",      border: "#90e0ef", grid: "rgba(144, 224, 239, 0.17)", bg0: "#041322", bg1: "#0a2640", bg2: "#051628", hazard: "electric", surface: "ice"    },
+        { id: "zerog",     border: "#b537f2", grid: "rgba(181, 55, 242, 0.16)",  bg0: "#0d0420", bg1: "#1b093b", bg2: "#0f0524", hazard: "lava",     surface: "normal" },
+        { id: "temple",    border: "#ffd166", grid: "rgba(255, 209, 102, 0.16)", bg0: "#171103", bg1: "#2b2007", bg2: "#1a1304", hazard: "lava",     surface: "normal" },
+        { id: "turbine",   border: "#10b981", grid: "rgba(16, 185, 129, 0.15)",  bg0: "#031414", bg1: "#062828", bg2: "#041818", hazard: "acid",     surface: "boost"  },
+        { id: "abyssal",   border: "#38bdf8", grid: "rgba(56, 189, 248, 0.16)",  bg0: "#02111d", bg1: "#06233b", bg2: "#031627", hazard: "electric", surface: "normal" },
+        { id: "clockwork", border: "#f59e0b", grid: "rgba(245, 158, 11, 0.16)",  bg0: "#171005", bg1: "#2c1d09", bg2: "#1a1206", hazard: "lava",     surface: "boost"  },
+        { id: "mirror",    border: "#e879f9", grid: "rgba(232, 121, 249, 0.16)", bg0: "#140621", bg1: "#260b3d", bg2: "#160725", hazard: "electric", surface: "ice"    },
+        { id: "solar",     border: "#fb7185", grid: "rgba(251, 113, 133, 0.16)", bg0: "#1b060d", bg1: "#330a18", bg2: "#1f0710", hazard: "lava",     surface: "normal" }
     ];
-    const themeIdx = (levelIndex * 3 + (isTrollMode ? 5 : 0)) % SUB_BIOME_THEMES.length;
-    const subTheme = SUB_BIOME_THEMES[themeIdx];
+
+    let semanticThemeId = null;
+    if (levelInfo) {
+        if (levelInfo.underwater || /mercan|okyanus|resif|batik|deniz|torpido|derin hisar/.test(parentText)) semanticThemeId = "abyssal";
+        else if (/spor|mantar|kok|orman|asit|toksik|rafineri|reaktor/.test(parentText)) semanticThemeId = "bio";
+        else if (/disli|saat|zemberek|cark|buhar|kronos|sarkaç|sarkac/.test(parentText)) semanticThemeId = "clockwork";
+        else if (/ayna|ters|prizma|katedral|ikiz/.test(parentText)) semanticThemeId = "mirror";
+        else if (/buz|donmus|kriyo|kutup|zen|tipi/.test(parentText)) semanticThemeId = "cryo";
+        else if (/lav|magma|kizil|ates|obsidyen|cehennem|supernova/.test(parentText)) semanticThemeId = "magma";
+        else if (/yercekimi|kuantum|manyetik|yildiz|karadelik|yorunge|hiclik|kozmik/.test(parentText)) semanticThemeId = "zerog";
+        else if (/lazer|siber|dojo|sakura|shogun|katana|ninja/.test(parentText)) semanticThemeId = "cyber";
+        else if (/ruzgar|firtina|kasirga|bulut|stratosfer|jet|bozkir|pulsar/.test(parentText)) semanticThemeId = "turbine";
+        else if (/tapinak|piramit|firavun|vaha|sfenks|kale|surlar|feti/.test(parentText)) semanticThemeId = "temple";
+        else if (/gunes|ra|parlayan/.test(parentText)) semanticThemeId = "solar";
+    }
+    const foundSubTheme = semanticThemeId
+        ? SUB_BIOME_THEMES.find((t) => t.id === semanticThemeId)
+        : SUB_BIOME_THEMES[(levelIndex * 5 + (isTrollMode ? 7 : 0)) % SUB_BIOME_THEMES.length];
+    const subTheme = foundSubTheme || SUB_BIOME_THEMES[0];
 
     // Align cx so (cx + 1.8) * TILE_SIZE === pipeInX (100% vertical elevator shaft!)
-    // Extended length: 54 to 58 tiles (2592px - 2784px, 2x longer with 3 distinct sectors!)
+    // Seeded chamber dimensions make every chamber geometrically distinct while keeping elevator tracks exact!
     const cx = Math.max(2, (pipeInX / TILE_SIZE) - 1.8);
     const cy = 22;
-    const secW = 13.0;
-    const bastW = 3.6;
-    const leftDeckW = 5.8;
-    const rightDeckW = 5.8;
-    const cw = 1.0 + leftDeckW + secW * 3 + bastW * 2 + rightDeckW + 1.0; // 56.8 tiles (2726px)
+    const secW = 12.6 + ((levelIndex % 3) * 0.4); // 12.6, 13.0, or 13.4 tiles
+    const bastW = 3.4 + ((Math.floor(levelIndex / 2) % 3) * 0.2); // 3.4, 3.6, or 3.8 tiles
+    const leftDeckW = 5.4 + ((levelIndex % 2) * 0.4);
+    const rightDeckW = 5.4 + (((levelIndex + 1) % 2) * 0.4);
+    const cw = 1.0 + leftDeckW + secW * 3 + bastW * 2 + rightDeckW + 1.0;
     const ch = 11.5;
 
     const addSubSolid = (gx, gy, gw, gh, type = "ground", surfaceType = "normal") => {
@@ -1946,13 +1870,13 @@ function attachSubPlatformChamberToLevel(ctx) {
     addSubSolid(0, 0, 1.1, ch, "wall");
     addSubSolid(cw - 1.1, 0, 1.1, ch, "wall");
 
-    // Left Arrival Deck & Right Exit Elevator Deck
-    const sec0Start = 1.0 + leftDeckW;                         // 6.8
-    const bast1Start = sec0Start + secW;                       // 19.8
-    const sec1Start = bast1Start + bastW;                      // 23.4
-    const bast2Start = sec1Start + secW;                       // 36.4
-    const sec2Start = bast2Start + bastW;                      // 40.0
-    const rightDeckStart = sec2Start + secW;                   // 53.0
+    // Left Arrival Deck & Right Exit Elevator Deck (locked to y = 9.2 for exact cabin docking)
+    const sec0Start = 1.0 + leftDeckW;
+    const bast1Start = sec0Start + secW;
+    const sec1Start = bast1Start + bastW;
+    const bast2Start = sec1Start + secW;
+    const sec2Start = bast2Start + bastW;
+    const rightDeckStart = sec2Start + secW;
 
     addSubSolid(1.0, 9.2, leftDeckW, 2.3, "ground");
     addSubSolid(bast1Start, 9.2, bastW, 2.3, "ground");
@@ -1962,59 +1886,75 @@ function attachSubPlatformChamberToLevel(ctx) {
     // Mid-Chamber Bastion 1 & Bastion 2 Power-Up Mystery Boxes & Bonus Stars
     const powerCycle = ["shield", "fire", "speed", "coins"];
     mysteryBlocks.push({
-        x: (cx + bast1Start + 1.3) * TILE_SIZE,
+        x: (cx + bast1Start + bastW * 0.36) * TILE_SIZE,
         y: (cy + 5.8) * TILE_SIZE,
         content: powerCycle[(levelIndex + 1) % powerCycle.length]
     });
-    addSubStar(bast1Start + 1.8, 7.9);
-    addSubGold(bast1Start + 0.8, 8.1);
-    addSubGold(bast1Start + 2.7, 8.1);
+    addSubStar(bast1Start + bastW * 0.50, 7.9);
+    addSubGold(bast1Start + bastW * 0.22, 8.1);
+    addSubGold(bast1Start + bastW * 0.78, 8.1);
 
     mysteryBlocks.push({
-        x: (cx + bast2Start + 1.3) * TILE_SIZE,
+        x: (cx + bast2Start + bastW * 0.36) * TILE_SIZE,
         y: (cy + 5.8) * TILE_SIZE,
         content: powerCycle[(levelIndex + 2) % powerCycle.length]
     });
-    addSubStar(bast2Start + 1.8, 7.9);
-    addSubGold(bast2Start + 0.8, 8.1);
-    addSubGold(bast2Start + 2.7, 8.1);
+    addSubStar(bast2Start + bastW * 0.50, 7.9);
+    addSubGold(bast2Start + bastW * 0.22, 8.1);
+    addSubGold(bast2Start + bastW * 0.78, 8.1);
 
-    // 4. Build 3 Distinct Procedural Challenge Sectors (8 Unique Sector Mechanics!)
-    // Consecutive levels NEVER share the same 3-sector sequence!
+    // 4. Build 3 Strictly Distinct Procedural Challenge Sectors (12 Unique Sector Mechanics!)
     const sectorStarts = [sec0Start, sec1Start, sec2Start];
     const poolByTier = diffTier === 1
-        ? [0, 1, 2, 4, 6, 7]
-        : [0, 1, 2, 3, 4, 5, 6, 7];
+        ? [0, 1, 2, 4, 6, 7, 8, 9, 10, 11]
+        : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+
+    // Weight candidate sectors toward parent level semantics so underground room feels cohesive!
+    const secScores = {};
+    poolByTier.forEach((st) => { secScores[st] = 10 + subRng() * 15; });
+    if (subTheme.surface === "ice") { secScores[10] += 55; secScores[3] += 25; }
+    if (subTheme.surface === "boost") { secScores[9] += 55; secScores[5] += 20; }
+    if (/sarkit|maden|coken|lagim/.test(parentText)) { secScores[8] += 60; secScores[3] += 40; }
+    if (/ruzgar|firtina|kasirga|bulut/.test(parentText)) { secScores[4] += 50; secScores[11] += 60; }
+    if (/lazer|dojo|guvenlik/.test(parentText)) { secScores[5] += 60; }
+    if (/portal|solucan|labirent|ayna|ikiz/.test(parentText)) { secScores[7] += 60; }
+    if (/yercekimi|kuantum|uzay/.test(parentText)) { secScores[6] += 60; }
+    if (/trambolin|vaha/.test(parentText)) { secScores[1] += 55; }
+
+    const chosenSubSectors = poolByTier
+        .slice()
+        .sort((a, b) => secScores[b] - secScores[a])
+        .slice(0, 3);
+    // Rotate order deterministically by subSeed so chambers with similar themes stay unique
+    if (subSeed % 3 === 1) chosenSubSectors.push(chosenSubSectors.shift());
+    else if (subSeed % 3 === 2) chosenSubSectors.unshift(chosenSubSectors.pop());
 
     for (let sec = 0; sec < 3; sec++) {
         const sx = sectorStarts[sec];
         const sw = secW;
-        const seed = levelIndex * 7 + sec * 13 + (isTrollMode ? 31 : 0);
-        const mechIdx = (levelIndex * 2 + sec * 3 + (isTrollMode ? 1 : 0)) % poolByTier.length;
-        const sectorType = poolByTier[mechIdx];
-        const altSurface = (seed % 3 === 0) ? subTheme.surface : "normal";
-        const yVar = ((seed % 3) - 1) * 0.35; // -0.35, 0, +0.35 vertical variation
+        const seed = subSeed + sec * 137;
+        const sectorType = chosenSubSectors[sec];
+        const altSurface = (seed % 2 === 0 && subTheme.surface !== "normal") ? subTheme.surface : "normal";
+        const yVar = ((Math.floor(subRng() * 5) - 2) * 0.22); // -0.44 .. +0.44
 
         if (sectorType === 0) {
-            // SECTOR TYPE 0: Basamaklı Teraslar & Muhafız Koridoru (Stepped Terraces & Guardian Run)
+            // SECTOR 0: Basamaklı Teraslar & Muhafız Koridoru
             addSubSolid(sx, 9.2, sw, 2.3, "ground", altSurface);
             const p1Y = 6.5 + yVar;
             const p2Y = 4.6 - yVar * 0.5;
             const p3Y = 6.3 - yVar;
             addSubSolid(sx + 0.8, p1Y, 3.4, 0.8, "platform", altSurface);
             addSubSolid(sx + 4.8, p2Y, 3.6, 0.8, "platform", "normal");
-            addSubSolid(sx + 9.0, p3Y, 3.2, 0.8, "platform", altSurface);
-
+            addSubSolid(sx + 9.0, p3Y, Math.max(2.8, sw - 9.4), 0.8, "platform", altSurface);
             const enType = diffTier === 1 ? "slime" : (seed % 2 === 0 ? "crawler" : "sentinel");
-            addSubEnemy(sx + 6.5, 8.2, enType, sx + 1.2, sx + sw - 1.2, 0.95 + diffTier * 0.06);
-
+            addSubEnemy(sx + sw * 0.5, 8.2, enType, sx + 1.2, sx + sw - 1.2, 0.95 + diffTier * 0.06);
             addSubStar(sx + 2.5, p1Y - 1.1);
             addSubStar(sx + 6.6, p2Y - 1.1);
             addSubGold(sx + 4.2, 8.1);
             addSubGold(sx + 8.8, 8.1);
-            addSubGold(sx + 10.6, p3Y - 1.1);
+            addSubGold(sx + 10.4, p3Y - 1.1);
         } else if (sectorType === 1) {
-            // SECTOR TYPE 1: Süper Trambolin & Yüksek Köprü Hendekleri (Super Trampoline & Sky Bridges)
+            // SECTOR 1: Süper Trambolin & Yüksek Köprü Hendekleri
             addSubPitHazard(sx, sw);
             jumpPads.push({
                 x: (cx + sx - 1.1) * TILE_SIZE,
@@ -2027,56 +1967,54 @@ function attachSubPlatformChamberToLevel(ctx) {
             const b1Y = 6.4 + yVar;
             const b2Y = 4.6 - yVar * 0.5;
             const b3Y = 6.6 - yVar;
-            addSubSolid(sx + 1.4, b1Y, 3.4, 0.85, "platform", altSurface);
-            addSubSolid(sx + 5.4, b2Y, 3.6, 0.85, "platform", "normal");
-            addSubSolid(sx + 9.5, b3Y, 2.8, 0.85, "platform", altSurface);
-
-            addSubEnemy(sx + 7.0, b2Y - 1.0, diffTier === 1 ? "slime" : "crawler", sx + 5.6, sx + 8.7, 1.0);
-            addSubStar(sx + 3.1, b1Y - 1.2);
-            addSubStar(sx + 7.2, b2Y - 1.2);
+            addSubSolid(sx + 1.2, b1Y, 3.4, 0.85, "platform", altSurface);
+            addSubSolid(sx + 5.2, b2Y, 3.6, 0.85, "platform", "normal");
+            addSubSolid(sx + 9.2, b3Y, Math.max(2.6, sw - 9.6), 0.85, "platform", altSurface);
+            addSubEnemy(sx + 6.8, b2Y - 1.0, diffTier === 1 ? "slime" : "crawler", sx + 5.4, sx + 8.5, 1.0);
+            addSubStar(sx + 2.9, b1Y - 1.2);
+            addSubStar(sx + 7.0, b2Y - 1.2);
             addSubGold(sx + 0.5, 5.8);
-            addSubGold(sx + 10.9, b3Y - 1.2);
+            addSubGold(sx + 10.5, b3Y - 1.2);
         } else if (sectorType === 2) {
-            // SECTOR TYPE 2: Hareketli Siber Asansör Köprüleri (Synchronized Moving Cyber-Lifts)
+            // SECTOR 2: Hareketli Siber Asansör Köprüleri
             addSubPitHazard(sx, sw);
             movingPlatforms.push({
                 x: (cx + sx + 0.8) * TILE_SIZE,
                 y: (cy + 7.6) * TILE_SIZE,
                 startX: (cx + sx + 0.8) * TILE_SIZE,
                 startY: (cy + 7.6) * TILE_SIZE,
-                endX: (cx + sx + 4.4) * TILE_SIZE,
+                endX: (cx + sx + 4.2) * TILE_SIZE,
                 endY: (cy + 5.8 + yVar) * TILE_SIZE,
                 w: 3.1 * TILE_SIZE,
                 h: 22,
                 speed: 1.25 + diffTier * 0.08
             });
-            addSubSolid(sx + 5.2, 5.6 + yVar, 2.8, 0.85, "platform", altSurface);
+            addSubSolid(sx + 5.0, 5.6 + yVar, 2.8, 0.85, "platform", altSurface);
             movingPlatforms.push({
-                x: (cx + sx + 8.4) * TILE_SIZE,
+                x: (cx + sx + 8.2) * TILE_SIZE,
                 y: (cy + 6.0) * TILE_SIZE,
-                startX: (cx + sx + 8.4) * TILE_SIZE,
+                startX: (cx + sx + 8.2) * TILE_SIZE,
                 startY: (cy + 5.8 - yVar) * TILE_SIZE,
-                endX: (cx + sx + 10.2) * TILE_SIZE,
+                endX: (cx + sx + sw - 3.2) * TILE_SIZE,
                 endY: (cy + 7.8) * TILE_SIZE,
                 w: 3.0 * TILE_SIZE,
                 h: 22,
                 speed: 1.3 + diffTier * 0.08
             });
-
             addSubStar(sx + 3.2, 5.2);
-            addSubStar(sx + 6.6, 4.4 + yVar);
-            addSubGold(sx + 6.0, 4.4 + yVar);
-            addSubGold(sx + 9.8, 5.0);
+            addSubStar(sx + 6.4, 4.4 + yVar);
+            addSubGold(sx + 5.8, 4.4 + yVar);
+            addSubGold(sx + 9.6, 5.0);
         } else if (sectorType === 3) {
-            // SECTOR TYPE 3: Çöken Taş Köprüler & Sarkıt Geçidi (Crumble Bridges & Falling Stalactites)
+            // SECTOR 3: Çöken Taş Köprüler & Sarkıt Geçidi
             addSubPitHazard(sx, sw);
             for (let cIdx = 0; cIdx < 3; cIdx++) {
-                const cGx = sx + 0.9 + cIdx * 4.0;
+                const cGx = sx + 0.8 + cIdx * 3.9;
                 const cGy = 7.6 - (cIdx % 2) * 1.3 + yVar * 0.5;
                 crumblePlatforms.push({
                     x: (cx + cGx) * TILE_SIZE,
                     y: (cy + cGy) * TILE_SIZE,
-                    w: 2.7 * TILE_SIZE,
+                    w: 2.8 * TILE_SIZE,
                     h: 22
                 });
                 if (diffTier >= 2 && stalactites) {
@@ -2088,35 +2026,34 @@ function attachSubPlatformChamberToLevel(ctx) {
                 }
             }
             addSubStar(sx + 2.2, 6.2);
-            addSubStar(sx + 6.2, 4.9);
-            addSubGold(sx + 10.2, 6.2);
+            addSubStar(sx + 6.1, 4.9);
+            addSubGold(sx + 10.0, 6.2);
         } else if (sectorType === 4) {
-            // SECTOR TYPE 4: Dikey Rüzgar Türbini & Gökyüzü Balkonu (Updraft Wind Fan & High Catwalk)
+            // SECTOR 4: Dikey Rüzgar Türbini & Gökyüzü Balkonu
             addSubPitHazard(sx, sw);
             addSubSolid(sx + 0.6, 7.6, 2.8, 0.85, "platform", "normal");
             windZones.push({
                 x: (cx + sx + 3.6) * TILE_SIZE,
                 y: (cy + 2.0) * TILE_SIZE,
-                w: 4.2 * TILE_SIZE,
+                w: 4.1 * TILE_SIZE,
                 h: 8.2 * TILE_SIZE,
                 forceX: 0.16,
                 forceY: -0.74,
                 fanSide: "bottom"
             });
             const catY = 4.8 + yVar * 0.5;
-            addSubSolid(sx + 7.8, catY, 4.6, 0.85, "platform", altSurface);
-            addSubEnemy(sx + 10.0, catY - 1.0, diffTier <= 2 ? "sentinel" : "golem", sx + 8.0, sx + 12.0, 1.05);
-
+            addSubSolid(sx + 7.8, catY, Math.max(4.0, sw - 8.2), 0.85, "platform", altSurface);
+            addSubEnemy(sx + 9.6, catY - 1.0, diffTier <= 2 ? "sentinel" : "golem", sx + 8.0, sx + sw - 1.0, 1.05);
             addSubStar(sx + 5.6, 4.2);
-            addSubStar(sx + 9.8, catY - 1.2);
+            addSubStar(sx + 9.6, catY - 1.2);
             addSubGold(sx + 2.0, 6.4);
-            addSubGold(sx + 11.2, catY - 1.2);
+            addSubGold(sx + 11.0, catY - 1.2);
         } else if (sectorType === 5) {
-            // SECTOR TYPE 5: Zamanlamalı Lazer Güvenlik Kalesi (Timed Laser Security Corridor)
+            // SECTOR 5: Zamanlamalı Lazer Güvenlik Kalesi
             addSubSolid(sx, 9.2, sw, 2.3, "ground", altSurface);
-            addSubSolid(sx + 2.2, 5.4, sw - 4.4, 0.85, "platform", "normal");
+            addSubSolid(sx + 2.0, 5.4, sw - 4.0, 0.85, "platform", "normal");
             laserGates.push({
-                x: (cx + sx + 4.2) * TILE_SIZE,
+                x: (cx + sx + 4.1) * TILE_SIZE,
                 y: (cy + 5.4) * TILE_SIZE,
                 w: 18,
                 h: 3.8 * TILE_SIZE,
@@ -2125,7 +2062,7 @@ function attachSubPlatformChamberToLevel(ctx) {
                 phase: sec * 35
             });
             laserGates.push({
-                x: (cx + sx + 8.8) * TILE_SIZE,
+                x: (cx + sx + sw - 4.0) * TILE_SIZE,
                 y: (cy + 1.2) * TILE_SIZE,
                 w: 18,
                 h: 4.2 * TILE_SIZE,
@@ -2133,14 +2070,13 @@ function attachSubPlatformChamberToLevel(ctx) {
                 onDuration: 50,
                 phase: sec * 35 + 60
             });
-            addSubEnemy(sx + 6.5, 8.2, "golem", sx + 4.8, sx + 11.5, 1.05);
-
+            addSubEnemy(sx + 6.5, 8.2, "golem", sx + 4.8, sx + sw - 1.5, 1.05);
             addSubStar(sx + 6.4, 4.2);
-            addSubStar(sx + 10.4, 8.0);
+            addSubStar(sx + 9.6, 8.0);
             addSubGold(sx + 2.4, 8.0);
             addSubGold(sx + 7.6, 4.2);
         } else if (sectorType === 6) {
-            // SECTOR TYPE 6: Düşük Yerçekimi Uzay Anomalisi (Low-Gravity Star Field & Saw)
+            // SECTOR 6: Düşük Yerçekimi Uzay Anomalisi
             addSubPitHazard(sx, sw, "electric");
             if (gravityZones) {
                 gravityZones.push({
@@ -2150,12 +2086,11 @@ function attachSubPlatformChamberToLevel(ctx) {
                     h: 8.6 * TILE_SIZE
                 });
             }
-            addSubSolid(sx + 1.2, 7.0 + yVar, 3.2, 0.85, "platform", "normal");
-            addSubSolid(sx + 5.6, 4.8 - yVar, 3.2, 0.85, "platform", altSurface);
-            addSubSolid(sx + 9.6, 6.8 + yVar, 2.6, 0.85, "platform", "normal");
-
+            addSubSolid(sx + 1.0, 7.0 + yVar, 3.2, 0.85, "platform", "normal");
+            addSubSolid(sx + 5.4, 4.8 - yVar, 3.2, 0.85, "platform", altSurface);
+            addSubSolid(sx + 9.4, 6.8 + yVar, Math.max(2.6, sw - 9.8), 0.85, "platform", "normal");
             if (diffTier >= 2) {
-                const sawWorldX = (cx + sx + 5.0) * TILE_SIZE;
+                const sawWorldX = (cx + sx + 4.8) * TILE_SIZE;
                 saws.push({
                     x: sawWorldX,
                     y: (cy + 4.5) * TILE_SIZE,
@@ -2167,14 +2102,14 @@ function attachSubPlatformChamberToLevel(ctx) {
                     speed: 1.35
                 });
             }
-            addSubStar(sx + 2.8, 5.6);
-            addSubStar(sx + 7.2, 3.4);
-            addSubGold(sx + 10.8, 5.4);
-        } else {
-            // SECTOR TYPE 7: Solucan Deliği Portal & Çift Katlı Mahzen (Wormhole Teleporter Vault)
+            addSubStar(sx + 2.6, 5.6);
+            addSubStar(sx + 7.0, 3.4);
+            addSubGold(sx + 10.6, 5.4);
+        } else if (sectorType === 7) {
+            // SECTOR 7: Solucan Deliği Portal & Çift Katlı Mahzen
             addSubSolid(sx, 9.2, sw, 2.3, "ground", "normal");
             addSubSolid(sx + 5.8, 4.4, 1.4, 4.8, "wall");
-            addSubSolid(sx + 1.5, 4.4, 9.8, 0.85, "platform", altSurface);
+            addSubSolid(sx + 1.5, 4.4, sw - 3.2, 0.85, "platform", altSurface);
             if (teleporters) {
                 teleporters.push({
                     x1: (cx + sx + 3.6) * TILE_SIZE,
@@ -2188,7 +2123,86 @@ function attachSubPlatformChamberToLevel(ctx) {
             addSubStar(sx + 6.5, 3.2);
             addSubStar(sx + 9.2, 3.2);
             addSubGold(sx + 8.2, 8.0);
-            addSubGold(sx + 10.6, 8.0);
+            addSubGold(sx + 10.4, 8.0);
+        } else if (sectorType === 8) {
+            // SECTOR 8: Kristal Sarkıt Kemeri & Kırılan Basamaklar
+            addSubPitHazard(sx, sw);
+            addSubSolid(sx + 1.2, 0.9, sw - 2.4, 1.1, "wall");
+            for (let k = 0; k < 3; k++) {
+                const kx = sx + 0.9 + k * 3.9;
+                const ky = 7.4 + (k === 1 ? -1.1 : 0.2) + yVar * 0.4;
+                crumblePlatforms.push({ x: (cx + kx) * TILE_SIZE, y: (cy + ky) * TILE_SIZE, w: 2.9 * TILE_SIZE, h: 22 });
+                if (stalactites) {
+                    stalactites.push({ x: (cx + kx + 1.3) * TILE_SIZE, y: (cy + 2.0) * TILE_SIZE, isSubChamberStalactite: true });
+                }
+            }
+            addSubStar(sx + 2.3, 5.9);
+            addSubStar(sx + 6.2, 4.9);
+            addSubGold(sx + 10.1, 5.9);
+        } else if (sectorType === 9) {
+            // SECTOR 9: Turbo Hız Bandı & Üst Lazer Köprüsü
+            addSubSolid(sx, 9.2, sw, 2.3, "ground", "boost");
+            jumpPads.push({
+                x: (cx + sx + 1.2) * TILE_SIZE,
+                y: (cy + 9.2) * TILE_SIZE - 22,
+                w: 58,
+                h: 22,
+                boostVy: -23.5,
+                anim: 0
+            });
+            addSubSolid(sx + 3.6, 5.2 + yVar * 0.4, 5.8, 0.85, "platform", "boost");
+            saws.push({
+                x: (cx + sx + 4.8) * TILE_SIZE,
+                y: (cy + 8.95) * TILE_SIZE,
+                r: 20,
+                startX: (cx + sx + 4.5) * TILE_SIZE,
+                endX: (cx + sx + sw - 2.0) * TILE_SIZE,
+                startY: (cy + 8.95) * TILE_SIZE,
+                endY: (cy + 8.95) * TILE_SIZE,
+                speed: 1.55
+            });
+            addSubEnemy(sx + 6.0, 4.2 + yVar * 0.4, diffTier === 1 ? "slime" : "sentinel", sx + 3.9, sx + 9.0, 1.0);
+            addSubStar(sx + 6.4, 3.8 + yVar * 0.4);
+            addSubStar(sx + 10.2, 7.6);
+            addSubGold(sx + 4.4, 3.9 + yVar * 0.4);
+        } else if (sectorType === 10) {
+            // SECTOR 10: Kriyo-Buz Kaygan Vadi & Merkez Ada
+            addSubSolid(sx, 9.2, 3.6, 2.3, "ground", "ice");
+            addSubPitHazard(sx + 3.6, sw - 7.2, "electric");
+            addSubSolid(sx + 4.8, 7.6 + yVar * 0.4, 3.2, 0.85, "platform", "ice");
+            addSubSolid(sx + 3.8, 4.7 - yVar * 0.4, 5.0, 0.85, "platform", "ice");
+            addSubSolid(sx + sw - 3.6, 9.2, 3.6, 2.3, "ground", "ice");
+            addSubEnemy(sx + 5.8, 3.7 - yVar * 0.4, diffTier === 1 ? "slime" : "crawler", sx + 4.0, sx + 8.4, 1.0);
+            addSubStar(sx + 6.4, 6.2 + yVar * 0.4);
+            addSubStar(sx + 6.4, 3.4 - yVar * 0.4);
+            addSubGold(sx + 1.8, 8.0);
+            addSubGold(sx + sw - 1.8, 8.0);
+        } else {
+            // SECTOR 11: İkili Rüzgar Fanı & Asılı Gökyüzü Adaları
+            addSubPitHazard(sx, sw);
+            windZones.push({
+                x: (cx + sx + 0.6) * TILE_SIZE,
+                y: (cy + 2.2) * TILE_SIZE,
+                w: 3.4 * TILE_SIZE,
+                h: 8.0 * TILE_SIZE,
+                forceX: 0.14,
+                forceY: -0.74,
+                fanSide: "bottom"
+            });
+            addSubSolid(sx + 4.4, 5.4 + yVar * 0.4, 3.8, 0.85, "platform", altSurface);
+            addSubEnemy(sx + 6.2, 4.4 + yVar * 0.4, diffTier === 1 ? "slime" : "sentinel", sx + 4.7, sx + 7.9, 1.0);
+            windZones.push({
+                x: (cx + sx + 8.6) * TILE_SIZE,
+                y: (cy + 2.2) * TILE_SIZE,
+                w: Math.max(3.2, sw - 9.0) * TILE_SIZE,
+                h: 8.0 * TILE_SIZE,
+                forceX: 0.14,
+                forceY: -0.74,
+                fanSide: "bottom"
+            });
+            addSubStar(sx + 2.3, 4.6);
+            addSubStar(sx + 6.3, 3.9 + yVar * 0.4);
+            addSubGold(sx + 10.2, 4.6);
         }
 
         // Troll Mode Exclusive Surprise inside Underground Sub-Chamber Sectors!
@@ -2363,6 +2377,8 @@ function createTrollLevelData(trollIndex) {
     const lvlNum = idx + 1;
     const tier = Math.floor(idx / 10) + 1; // 1 (Easy) .. 5 (Nightmare)
     const info = TROLL_LEVEL_INFO[idx] || TROLL_LEVEL_INFO[0];
+    const trollText = foldTurkishText(`${info.name} ${info.desc}`);
+    const rng = createSeededRng(90011 + idx * 4391);
 
     const solids = [];
     const mysteryBlocks = [];
@@ -2385,13 +2401,14 @@ function createTrollLevelData(trollIndex) {
     let portal = { x: 3200, y: 400, trollDodgeCount: 0, trollDodgesRemaining: 0 };
     let bossConfig = null;
 
-    const addGround = (gx, gy, gw, gh = 4, type = 'ground', isTrollTrapFloor = false) => {
+    const addGround = (gx, gy, gw, gh = 4, type = 'ground', isTrollTrapFloor = false, surfaceType = 'normal') => {
         solids.push({
             x: gx * TILE_SIZE,
             y: gy * TILE_SIZE,
             w: gw * TILE_SIZE,
             h: gh * TILE_SIZE,
             type,
+            surfaceType,
             isTrollTrapFloor,
             trollCollapsed: false
         });
@@ -2414,92 +2431,139 @@ function createTrollLevelData(trollIndex) {
 
     if (info.isBossLevel) {
         // ====================================================================
-        // 👑 TROLL BOSS LEVELS (5, 10, 15, 20, 25, 30, 35, 40, 45, 50)
-        // Escalates HP, Arena Traps, Spring Launches, Sky Ambushes & Dodging Portal!
+        // 👑 10 BESPOKE TROLL BOSS ARENAS (5, 10, 15, 20, 25, 30, 35, 40, 45, 50)
+        // Every Troll Boss features unique arena geometry, traps, and signature twists!
         // ====================================================================
         const bossOrder = Math.floor(lvlNum / 5); // 1..10
-        const bossHp = 10 + bossOrder * 3; // 13 HP on Level 5 -> 40 HP on Level 50
+        const bossHp = 10 + bossOrder * 3;
+        const arenaW = 52 + ((bossOrder % 5) * 2); // 52..60 unique widths
+        const arenaSurface = (bossOrder === 4 || bossOrder === 8) ? 'boost' : (bossOrder === 9 ? 'ice' : 'normal');
 
-        // Arena Floor with 1 or 2 Collapsing Trap Sections!
-        addGround(0, 12, 19, 5, 'ground', false);
-        addGround(19, 12, 4.2, 5, 'ground', true); // TRAP FLOOR #1
-        if (tier >= 3) {
-            addGround(23.2, 12, 10, 5, 'ground', false);
-            addGround(33.2, 12, 3.8, 5, 'ground', true); // TRAP FLOOR #2 in higher boss arenas!
-            addGround(37.0, 12, 15, 5, 'ground', false);
+        // Segmented Arena Floor with uniquely placed Collapsing Trap Sections!
+        const trap1X = 18.0 + (bossOrder % 3) * 1.4;
+        const trap1W = 3.8 + (bossOrder % 2) * 0.6;
+        const trap2X = 32.5 + ((bossOrder + 1) % 3) * 1.2;
+        const trap2W = 3.6;
+
+        addGround(0, 12, 14, 5, 'ground', false, 'normal');
+        addGround(14, 12, trap1X - 14, 5, 'ground', false, arenaSurface);
+        addGround(trap1X, 12, trap1W, 5, 'ground', true, 'normal'); // COLLAPSING TRAP FLOOR #1
+        if (tier >= 2) {
+            addGround(trap1X + trap1W, 12, trap2X - (trap1X + trap1W), 5, 'ground', false, arenaSurface);
+            addGround(trap2X, 12, trap2W, 5, 'ground', true, 'normal'); // COLLAPSING TRAP FLOOR #2
+            addGround(trap2X + trap2W, 12, arenaW - (trap2X + trap2W), 5, 'ground', false, arenaSurface);
         } else {
-            addGround(23.2, 12, 28.8, 5, 'ground', false);
+            addGround(trap1X + trap1W, 12, arenaW - (trap1X + trap1W), 5, 'ground', false, arenaSurface);
         }
 
         addGround(0, 0, 2, 12, 'wall');
-        addGround(50, 0, 2, 12, 'wall');
+        addGround(arenaW - 2, 0, 2, 12, 'wall');
 
         signs.push({
             x: 240,
             y: 12 * TILE_SIZE - 55,
-            text: `😡 ${info.name}: Çöken Zeminlere (-3♥), Uranyum Kutusuna (☢️), Sahte Zümrüte ve Sürpriz Pusulara Dikkat!`
+            text: `😡 ${info.name}: Çöken Zeminlere (-3♥), Uranyum [?], Sahte Zümrüte ve Trol Sürprizlerine Hazır Ol!`
         });
 
-        // Mystery Boxes: Safe powerups + Uranium Trap Box
-        mysteryBlocks.push({ x: 5.5 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: 'shield' });
-        mysteryBlocks.push({ x: 7.5 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: 'troll_uranium' });
-        mysteryBlocks.push({ x: 9.5 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: 'fire' });
+        // Rotating [?] Mystery Boxes (1 is always Uranium!)
+        const uPos = bossOrder % 3;
+        mysteryBlocks.push({ x: 5.5 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: uPos === 0 ? 'troll_uranium' : 'shield' });
+        mysteryBlocks.push({ x: 7.5 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: uPos === 1 ? 'troll_uranium' : 'fire' });
+        mysteryBlocks.push({ x: 9.5 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: uPos === 2 ? 'troll_uranium' : 'speed' });
         if (tier >= 2) {
-            mysteryBlocks.push({ x: 11.5 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: 'speed' });
+            mysteryBlocks.push({ x: 11.5 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: bossOrder % 2 === 0 ? 'shield' : 'troll_uranium' });
         }
 
-        // Real Checkpoint before Arena
-        checkpoints.push({ x: 13 * TILE_SIZE, y: 12 * TILE_SIZE - 64, isTrollFakeCheckpoint: false });
+        // Optional Fake Checkpoint Bait before Boss #6+ Real Checkpoint
+        if (bossOrder >= 5) {
+            checkpoints.push({ x: 11.2 * TILE_SIZE, y: 12 * TILE_SIZE - 64, isTrollFakeCheckpoint: true });
+        }
+        checkpoints.push({ x: 13.4 * TILE_SIZE, y: 12 * TILE_SIZE - 64, isTrollFakeCheckpoint: false });
 
-        // Safe Upper Platforms for Boss Stomping & Avoiding Trap Floors
-        addGround(16.5, 8.8, 5, 0.7, 'platform', false);
-        addGround(23.5, 6.8, 5.5, 0.7, 'platform', false);
-        addGround(31.5, 8.8, 5, 0.7, 'platform', false);
-        addGround(39.5, 7.2, 4.5, 0.7, 'platform', false);
+        // Distinct Upper Arena Platforms & Moving Battle Decks
+        const highY = 6.2 + (bossOrder % 3) * 0.4;
+        const lowY = 8.4 + (bossOrder % 2) * 0.5;
+        addGround(16.0, lowY, 5.0, 0.7, 'platform', false, arenaSurface);
+        if (bossOrder % 3 === 0 || bossOrder >= 7) {
+            movingPlatforms.push({
+                x: 23.0 * TILE_SIZE, y: highY * TILE_SIZE,
+                startX: 22.0 * TILE_SIZE, startY: highY * TILE_SIZE,
+                endX: 29.0 * TILE_SIZE, endY: (highY + 0.8) * TILE_SIZE,
+                w: 4.5 * TILE_SIZE, h: 22, speed: 1.45
+            });
+        } else {
+            addGround(23.5, highY, 5.5, 0.7, 'platform', false, 'normal');
+        }
+        addGround(31.2, lowY, 5.0, 0.7, 'platform', false, arenaSurface);
+        addGround(arenaW - 12.5, highY + 0.6, 4.8, 0.7, 'platform', false, 'normal');
 
-        // Hidden Troll Spring Trap in Boss Arena (helps or surprises player mid-fight!)
+        // Hidden Troll Spring Trap(s) tuned per Boss
         trollSpringTraps.push({
-            x: 27.5 * TILE_SIZE,
+            x: (26.5 + (bossOrder % 3)) * TILE_SIZE,
             y: 12 * TILE_SIZE - 12,
             w: 56,
             h: 18,
             boostVy: -22.5,
-            boostVx: -3.5,
+            boostVx: bossOrder % 2 === 0 ? -3.8 : 4.0,
             triggeredCount: 0
         });
+        if (bossOrder >= 6) {
+            trollSpringTraps.push({
+                x: (arenaW - 15.5) * TILE_SIZE,
+                y: 12 * TILE_SIZE - 12,
+                w: 54,
+                h: 18,
+                boostVy: -23.0,
+                boostVx: -4.2,
+                triggeredCount: 0
+            });
+        }
 
-        // Sky Ambush in Boss Arena on Tier >= 2
-        if (tier >= 2) {
+        // Boss-Specific Signature Pranks
+        if (bossOrder >= 2 && (/pusu|cellat|golge|komutan|omega/.test(trollText) || bossOrder % 2 === 0)) {
             trollAmbushZones.push({
-                triggerX: 25 * TILE_SIZE,
+                triggerX: (24 + (bossOrder % 4)) * TILE_SIZE,
                 triggered: false,
-                count: Math.min(2, tier - 1),
+                count: Math.min(3, Math.max(1, tier - 1)),
                 enemyType: tier >= 4 ? 'sentinel' : 'crawler',
                 spawnY: 2.5 * TILE_SIZE,
                 groundY: 11 * TILE_SIZE
             });
         }
+        if (/lazer|soytari|plazma|omega/.test(trollText) || bossOrder === 4 || bossOrder === 8 || bossOrder === 10) {
+            laserGates.push({ x: 22.0 * TILE_SIZE, y: 8.4 * TILE_SIZE, w: 18, h: 3.6 * TILE_SIZE, period: 135, onDuration: 48, phase: bossOrder * 20 });
+            laserGates.push({ x: 37.5 * TILE_SIZE, y: 8.4 * TILE_SIZE, w: 18, h: 3.6 * TILE_SIZE, period: 135, onDuration: 48, phase: bossOrder * 20 + 68 });
+        }
+        if (/testere|kaos|omega/.test(trollText) || bossOrder >= 5) {
+            addSaw(21.0, 11.75, 29.5, 11.75, 1.55 + bossOrder * 0.06, 20);
+        }
+        if (/plazma|golge|omega/.test(trollText) || bossOrder === 8 || bossOrder === 10) {
+            windZones.push({ x: 25 * TILE_SIZE, y: 3.2 * TILE_SIZE, w: 6 * TILE_SIZE, h: 8.5 * TILE_SIZE, forceX: bossOrder % 2 === 0 ? -0.42 : 0.42, forceY: -0.35, fanSide: 'bottom', isTrollWind: true });
+        }
+        if (bossOrder === 9) {
+            gravityZones.push({ x: 20 * TILE_SIZE, y: 1.5 * TILE_SIZE, w: 18 * TILE_SIZE, h: 10.5 * TILE_SIZE });
+        }
 
-        // Real Emeralds on upper platforms + 1 Fake Teleport Emerald bait
-        coins.push({ x: 18.8 * TILE_SIZE, y: 8.8 * TILE_SIZE - 34, type: 'emerald', isTrollTeleport: false });
-        coins.push({ x: 26.2 * TILE_SIZE, y: 6.8 * TILE_SIZE - 34, type: 'emerald', isTrollTeleport: false });
-        coins.push({ x: 34.0 * TILE_SIZE, y: 8.8 * TILE_SIZE - 34, type: 'emerald', isTrollTeleport: true }); // FAKE EMERALD BAIT!
-        coins.push({ x: 41.5 * TILE_SIZE, y: 7.2 * TILE_SIZE - 34, type: 'emerald', isTrollTeleport: false });
+        // Emeralds (Real upper rewards + Fake Teleport baits!)
+        coins.push({ x: 18.2 * TILE_SIZE, y: lowY * TILE_SIZE - 34, type: 'emerald', isTrollTeleport: false });
+        coins.push({ x: 26.0 * TILE_SIZE, y: highY * TILE_SIZE - 34, type: 'emerald', isTrollTeleport: bossOrder === 4 });
+        coins.push({ x: 33.8 * TILE_SIZE, y: lowY * TILE_SIZE - 34, type: 'emerald', isTrollTeleport: true }); // FAKE EMERALD BAIT!
+        coins.push({ x: (arenaW - 10.2) * TILE_SIZE, y: (highY + 0.6) * TILE_SIZE - 34, type: 'emerald', isTrollTeleport: false });
 
         bossConfig = {
             name: info.name.toUpperCase(),
             hp: bossHp,
-            x: 36 * TILE_SIZE,
+            x: (arenaW - 14) * TILE_SIZE,
             y: 12 * TILE_SIZE - 110,
             minX: 15 * TILE_SIZE,
-            maxX: 46 * TILE_SIZE,
+            maxX: (arenaW - 4.5) * TILE_SIZE,
             variant: ((bossOrder - 1) % 3) + 1,
             bossType: ((bossOrder - 1) % 12) + 1,
             isWorldLord: true
         };
-        const bossPortalDodges = tier >= 4 ? 2 : 1;
+        const bossPortalDodges = bossOrder === 10 ? 3 : (tier >= 4 ? 2 : 1);
         portal = {
-            x: 28 * TILE_SIZE,
+            x: Math.floor(arenaW * 0.54) * TILE_SIZE,
             y: 12 * TILE_SIZE - 86,
             lockedUntilBossDead: true,
             trollDodgeCount: bossPortalDodges,
@@ -2507,203 +2571,218 @@ function createTrollLevelData(trollIndex) {
         };
     } else {
         // ====================================================================
-        // 🤡 REGULAR TROLL LEVELS (1..50, Escalating Easy -> Hard -> Nightmare)
-        // Each level builds a progressively longer multi-stage gauntlet of surprises!
+        // 🤡 40 UNIQUE SEMANTIC TROLL LEVELS (Escalating Tier 1..5)
+        // Maps each level's name/description to 10 distinct Troll blueprints!
         // ====================================================================
+        const trollTypes = [
+            "collapsing_bridge_overpass",
+            "uranium_box_roulette",
+            "spring_launch_gauntlet",
+            "fake_emerald_minefield",
+            "sky_ambush_corridor",
+            "fake_checkpoint_decoy",
+            "reverse_wind_prank",
+            "laser_and_spring_trap",
+            "saw_zigzag_troll",
+            "multi_trap_mirror_run"
+        ];
+        const tWeights = {};
+        trollTypes.forEach((t, ti) => { tWeights[t] = 10 + ((idx * 5 + ti * 3) % 9) + rng() * 6; });
+
+        if (/coken|kopru|tuzak|hain|bosluk/.test(trollText)) tWeights.collapsing_bridge_overpass += 110;
+        if (/uranyum|radyoaktif|atomik|kutu|bulut/.test(trollText)) tWeights.uranium_box_roulette += 115;
+        if (/yay|sicrama|ters kose/.test(trollText)) tWeights.spring_launch_gauntlet += 115;
+        if (/zumrut|hazine|mayin|ihaneti|basa saran/.test(trollText)) tWeights.fake_emerald_minefield += 115;
+        if (/gokten|pusu|hava indirmesi|ordu/.test(trollText)) tWeights.sky_ambush_corridor += 115;
+        if (/sahte.*bayrak|kayit bayragi|ihanet/.test(trollText)) tWeights.fake_checkpoint_decoy += 120;
+        if (/ruzgar|firtina|kasirga|savuran/.test(trollText)) tWeights.reverse_wind_prank += 115;
+        if (/lazer|atomik|gerilim/.test(trollText)) tWeights.laser_and_spring_trap += 115;
+        if (/testere|viyaduk|atomik/.test(trollText)) tWeights.saw_zigzag_troll += 110;
+        if (/hizlanan|kaos|kabus|dortlu|besli/.test(trollText)) tWeights.multi_trap_mirror_run += 115;
+
+        const rankedTroll = trollTypes.slice().sort((a, b) => tWeights[b] - tWeights[a]);
+        if (idx % 2 === 1 && rankedTroll.length > 1) {
+            const tmp = rankedTroll[0];
+            rankedTroll[0] = rankedTroll[1];
+            rankedTroll[1] = tmp;
+        }
         const numSegments = 3 + Math.floor(idx / 10); // 3 segments in Tier 1 -> 7 segments in Tier 5!
 
-        // Start Safe Zone + Opening Mystery Trio
-        addGround(0, 12, 13, 5, 'ground', false);
+        // Start Safe Zone + Opening Mystery Trio (13-15 tiles wide, unique uranium placement!)
+        const startW = 12 + (idx % 3);
+        addGround(0, 12, startW, 5, 'ground', false, idx % 6 === 5 ? 'boost' : 'normal');
         addGround(0, 0, 1.5, 12, 'wall', false);
 
         signs.push({
             x: 220,
             y: 12 * TILE_SIZE - 55,
-            text: `😡 ${info.name} (Kademe ${tier}/5): İlerledikçe Sürprizler Artar! Çöken Zemin, Uranyum [?], Sahte ❖, Pusu ve Kaçan Portal!`
+            text: `😡 ${info.name} (Kademe ${tier}/5): ${info.desc.slice(0, 74)}`
         });
 
-        // Opening [?] Boxes: which one is Uranium rotates by idx so player must stay alert!
         const uraniumSlot = idx % 3;
-        const safePower1 = idx % 2 === 0 ? 'fire' : 'shield';
-        const safePower2 = idx % 2 === 0 ? 'shield' : 'speed';
-        mysteryBlocks.push({ x: 5.5 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: uraniumSlot === 0 ? 'troll_uranium' : safePower1 });
-        mysteryBlocks.push({ x: 7.5 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: uraniumSlot === 1 ? 'troll_uranium' : 'fire' });
-        mysteryBlocks.push({ x: 9.5 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: uraniumSlot === 2 ? 'troll_uranium' : safePower2 });
+        const safeP1 = idx % 2 === 0 ? 'fire' : 'shield';
+        const safeP2 = idx % 2 === 0 ? 'shield' : 'speed';
+        mysteryBlocks.push({ x: 5.0 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: uraniumSlot === 0 ? 'troll_uranium' : safeP1 });
+        mysteryBlocks.push({ x: 7.0 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: uraniumSlot === 1 ? 'troll_uranium' : 'fire' });
+        mysteryBlocks.push({ x: 9.0 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: uraniumSlot === 2 ? 'troll_uranium' : safeP2 });
 
-        let curX = 13;
+        let curX = startW;
         let curY = 12;
 
         for (let seg = 0; seg < numSegments; seg++) {
-            const segSeed = idx * 7 + seg * 13;
-            const groundY = 11.5 - ((seg + idx) % 2) * 0.5;
-            curY = groundY;
+            const blueprint = rankedTroll[seg % rankedTroll.length];
+            const groundY = seg === 0 ? 11.5 : (11.5 - (((seg + idx) % 3) * 0.45));
+            const elevY = Math.max(10.2, Math.min(12.0, groundY));
+            const surf = (blueprint === "multi_trap_mirror_run" && seg % 2 === 0) ? 'boost' : ((lvlNum >= 26 && idx % 5 === 4 && seg === 1) ? 'ice' : 'normal');
+            const sawSpeed = 1.25 + tier * 0.24 + seg * 0.08;
 
-            // 1. Collapsing Trap Floor with Safe Upper Bypass Platform
-            const trapWidth = Math.min(4.8, 3.4 + tier * 0.25);
-            addGround(curX, groundY, trapWidth, 5.5, 'ground', true); // COLLAPSING TRAP FLOOR!
-            // Safe upper platform over the collapsing floor
-            const upperY = groundY - 3.3;
-            addGround(curX - 0.5, upperY, trapWidth + 1.4, 0.8, 'platform', false);
-            // Real emerald on the upper safe route!
-            coins.push({
-                x: (curX + trapWidth * 0.5) * TILE_SIZE,
-                y: upperY * TILE_SIZE - 34,
-                type: 'emerald',
-                isTrollTeleport: false
-            });
-            curX += trapWidth;
-
-            // 2. Main Segment Corridor (Segment 0 includes a dedicated 4.4-tile open-sky Elevator Plaza!)
-            const segOffset = seg === 0 ? 4.4 : 0;
-            const segLen = 14 + (seg % 2) * 3 + segOffset;
-            addGround(curX, groundY, segLen, 5.5, 'ground', false);
-
-            // Surprise A: Fake Teleport-to-Start Emerald vs Real Emerald
-            if (seg % 2 === 0 || tier >= 3) {
-                const baitX = curX + segOffset + 3.2;
-                coins.push({
-                    x: baitX * TILE_SIZE,
-                    y: groundY * TILE_SIZE - 34,
-                    type: 'emerald',
-                    isTrollTeleport: true // TELEPORTS BACK TO START!
-                });
-                // High safe platform with a real emerald above the bait
-                addGround(baitX - 1.2, groundY - 3.6, 3.5, 0.75, 'platform', false);
-                coins.push({
-                    x: (baitX + 0.4) * TILE_SIZE,
-                    y: (groundY - 3.6) * TILE_SIZE - 34,
-                    type: 'emerald',
-                    isTrollTeleport: false
-                });
+            // Segment 0 guarantees a clean, unobstructed 6.8+ tile Elevator Plaza at start!
+            const plazaW = seg === 0 ? 7.0 : 0;
+            if (plazaW > 0) {
+                addGround(curX, elevY, plazaW, 5.5, 'ground', false, 'normal');
+                curX += plazaW;
             }
 
-            // Surprise B: Hidden Troll Spring Launch Trap (Levels 4+)
-            if (lvlNum >= 4 && (seg + idx) % 2 === 0) {
-                const springX = (curX + segOffset + 6.5) * TILE_SIZE;
+            if (blueprint === "collapsing_bridge_overpass") {
+                const trapW = 3.8 + (idx % 3) * 0.4;
+                addGround(curX, elevY, trapW, 5.5, 'ground', true, 'normal');
+                addGround(curX - 0.4, elevY - 3.3, trapW + 1.2, 0.8, 'platform', false, surf);
+                coins.push({ x: (curX + trapW * 0.5) * TILE_SIZE, y: (elevY - 3.3) * TILE_SIZE - 34, type: 'emerald', isTrollTeleport: false });
+                curX += trapW;
+                addGround(curX, elevY, 8.5, 5.5, 'ground', false, surf);
+                enemies.push({ x: (curX + 4.5) * TILE_SIZE, y: (elevY - 1) * TILE_SIZE, type: 'crawler', minX: (curX + 1.5) * TILE_SIZE, maxX: (curX + 7.5) * TILE_SIZE });
+                curX += 8.5;
+            } else if (blueprint === "uranium_box_roulette") {
+                const corrW = 13.5 + (idx % 2) * 1.5;
+                addGround(curX, elevY, corrW, 5.5, 'ground', false, surf);
+                const firstU = (idx + seg) % 2 === 0;
+                mysteryBlocks.push({ x: (curX + 3.5) * TILE_SIZE, y: (elevY - 3.5) * TILE_SIZE, content: firstU ? 'troll_uranium' : 'shield' });
+                mysteryBlocks.push({ x: (curX + 6.0) * TILE_SIZE, y: (elevY - 3.5) * TILE_SIZE, content: firstU ? 'speed' : 'troll_uranium' });
+                mysteryBlocks.push({ x: (curX + 8.5) * TILE_SIZE, y: (elevY - 3.5) * TILE_SIZE, content: tier >= 3 ? 'troll_uranium' : 'fire' });
+                addSaw(curX + 9.2, elevY - 0.2, curX + corrW - 1.5, elevY - 0.2, sawSpeed, 21);
+                curX += corrW;
+            } else if (blueprint === "spring_launch_gauntlet") {
+                const spW = 13.0 + (idx % 3);
+                addGround(curX, elevY, 4.0, 5.5, 'ground', false, 'normal');
+                addGround(curX + 4.0, elevY, 3.2, 5.5, 'ground', true, 'normal');
+                addGround(curX + 7.2, elevY, spW - 7.2, 5.5, 'ground', false, surf);
+                addGround(curX + 3.5, elevY - 3.5, 4.4, 0.8, 'platform', false, 'normal');
+                coins.push({ x: (curX + 5.7) * TILE_SIZE, y: (elevY - 3.5) * TILE_SIZE - 34, type: 'emerald', isTrollTeleport: false });
                 trollSpringTraps.push({
-                    x: springX,
-                    y: groundY * TILE_SIZE - 12,
+                    x: (curX + 8.6) * TILE_SIZE,
+                    y: elevY * TILE_SIZE - 12,
                     w: 54,
                     h: 18,
-                    boostVy: -21.5 - (tier * 0.8),
-                    boostVx: (seg % 2 === 0 ? -4.2 : 4.5),
+                    boostVy: -22.0 - tier * 0.6,
+                    boostVx: idx % 2 === 0 ? -4.4 : 4.2,
                     triggeredCount: 0
                 });
-            }
-
-            // Surprise C: Sky-Drop Ambush Enemies (Levels 6+)
-            if (lvlNum >= 6 && (seg === 1 || seg === 3 || tier >= 3)) {
-                const ambushX = (curX + segOffset + 8.5) * TILE_SIZE;
-                const ambushCount = tier <= 2 ? 1 : (tier <= 4 ? 2 : 3);
+                curX += spW;
+            } else if (blueprint === "fake_emerald_minefield") {
+                const mfW = 14.0 + (idx % 2) * 2;
+                addGround(curX, elevY, mfW, 5.5, 'ground', false, surf);
+                coins.push({ x: (curX + 3.2) * TILE_SIZE, y: elevY * TILE_SIZE - 34, type: 'emerald', isTrollTeleport: true });
+                coins.push({ x: (curX + 7.2) * TILE_SIZE, y: elevY * TILE_SIZE - 34, type: 'emerald', isTrollTeleport: true });
+                coins.push({ x: (curX + 11.0) * TILE_SIZE, y: elevY * TILE_SIZE - 34, type: 'emerald', isTrollTeleport: tier >= 2 });
+                addGround(curX + 2.2, elevY - 3.5, 4.2, 0.75, 'platform', false, 'normal');
+                addGround(curX + 7.6, elevY - 3.5, 4.2, 0.75, 'platform', false, 'normal');
+                coins.push({ x: (curX + 4.3) * TILE_SIZE, y: (elevY - 3.5) * TILE_SIZE - 34, type: 'emerald', isTrollTeleport: false });
+                curX += mfW;
+            } else if (blueprint === "sky_ambush_corridor") {
+                const amW = 14.0 + (idx % 3);
+                addGround(curX, elevY, amW, 5.5, 'ground', false, surf);
                 const types = ['crawler', 'golem', 'sentinel'];
                 trollAmbushZones.push({
-                    triggerX: ambushX,
+                    triggerX: (curX + 5.5) * TILE_SIZE,
                     triggered: false,
-                    count: ambushCount,
+                    count: Math.min(3, Math.max(1, tier)),
                     enemyType: types[(idx + seg) % types.length],
-                    spawnY: (groundY - 7.5) * TILE_SIZE,
-                    groundY: (groundY - 1) * TILE_SIZE
+                    spawnY: (elevY - 7.5) * TILE_SIZE,
+                    groundY: (elevY - 1.0) * TILE_SIZE
                 });
-            }
-
-            // Surprise D: Extra Uranium vs Power-Up [?] Choice in Mid-Segments
-            if (seg % 2 === 1) {
-                const mbX = curX + segOffset + 5.5;
-                const firstIsUranium = (segSeed % 2 === 0);
-                mysteryBlocks.push({
-                    x: mbX * TILE_SIZE,
-                    y: (groundY - 3.4) * TILE_SIZE,
-                    content: firstIsUranium ? 'troll_uranium' : 'shield'
-                });
-                mysteryBlocks.push({
-                    x: (mbX + 2.2) * TILE_SIZE,
-                    y: (groundY - 3.4) * TILE_SIZE,
-                    content: firstIsUranium ? 'speed' : 'troll_uranium'
-                });
-            }
-
-            // Surprise E: Sudden Troll Wind Gust while jumping (Levels 11+)
-            if (lvlNum >= 11 && seg === Math.floor(numSegments / 2)) {
+                addGround(curX + 3.2, elevY - 3.4, 3.6, 0.8, 'platform', false, 'normal');
+                enemies.push({ x: (curX + amW - 3.0) * TILE_SIZE, y: (elevY - 1) * TILE_SIZE, type: 'golem', minX: (curX + 7.0) * TILE_SIZE, maxX: (curX + amW - 1.5) * TILE_SIZE });
+                curX += amW;
+            } else if (blueprint === "fake_checkpoint_decoy") {
+                const cpW = 13.5 + (idx % 2) * 1.5;
+                addGround(curX, elevY, cpW, 5.5, 'ground', false, surf);
+                addGround(curX + 4.2, elevY, 3.2, 5.5, 'ground', true, 'normal');
+                addGround(curX + 3.6, elevY - 3.4, 4.2, 0.8, 'platform', false, 'normal');
+                checkpoints.push({ x: (curX + 2.4) * TILE_SIZE, y: elevY * TILE_SIZE - 64, isTrollFakeCheckpoint: true });
+                checkpoints.push({ x: (curX + cpW - 2.0) * TILE_SIZE, y: elevY * TILE_SIZE - 64, isTrollFakeCheckpoint: false });
+                curX += cpW;
+            } else if (blueprint === "reverse_wind_prank") {
+                const rwW = 15.0 + (idx % 2);
+                addGround(curX, elevY, 3.5, 5.5, 'ground', false, surf);
+                hazards.push({ x: (curX + 3.5) * TILE_SIZE, y: 13.6 * TILE_SIZE, w: 7.5 * TILE_SIZE, h: 3.4 * TILE_SIZE, type: 'lava' });
+                addGround(curX + 3.5, 14.3, 7.5, 2.7, 'ground', false, 'normal');
+                addGround(curX + 4.4, elevY - 0.6, 2.8, 0.85, 'platform', false, 'boost');
+                addGround(curX + 8.0, elevY - 1.2, 2.8, 0.85, 'platform', false, 'normal');
                 windZones.push({
-                    x: (curX + segOffset + 7.5) * TILE_SIZE,
-                    y: (groundY - 5.5) * TILE_SIZE,
-                    w: 3.5 * TILE_SIZE,
+                    x: (curX + 4.0) * TILE_SIZE,
+                    y: (elevY - 5.5) * TILE_SIZE,
+                    w: 5.0 * TILE_SIZE,
                     h: 5.2 * TILE_SIZE,
-                    forceX: (idx % 2 === 0 ? -0.52 : 0.55),
-                    forceY: -0.45,
+                    forceX: -0.50,
+                    forceY: -0.38,
+                    fanSide: 'right',
                     isTrollWind: true
                 });
+                addGround(curX + 11.0, elevY, rwW - 11.0, 5.5, 'ground', false, surf);
+                curX += rwW;
+            } else if (blueprint === "laser_and_spring_trap") {
+                const lzW = 14.5 + (idx % 2);
+                addGround(curX, elevY, lzW, 5.5, 'ground', false, surf);
+                laserGates.push({ x: (curX + 5.2) * TILE_SIZE, y: (elevY - 3.8) * TILE_SIZE, w: 18, h: 3.8 * TILE_SIZE, period: Math.max(82, 125 - tier * 8), onDuration: 42, phase: seg * 25 });
+                laserGates.push({ x: (curX + 10.2) * TILE_SIZE, y: (elevY - 3.8) * TILE_SIZE, w: 18, h: 3.8 * TILE_SIZE, period: Math.max(82, 125 - tier * 8), onDuration: 42, phase: seg * 25 + 55 });
+                trollSpringTraps.push({ x: (curX + 3.0) * TILE_SIZE, y: elevY * TILE_SIZE - 12, w: 50, h: 18, boostVy: -21.0, boostVx: -3.5, triggeredCount: 0 });
+                curX += lzW;
+            } else if (blueprint === "saw_zigzag_troll") {
+                const szW = 15.0 + (idx % 3);
+                addGround(curX, elevY, szW, 5.5, 'ground', false, surf);
+                addGround(curX + 4.0, elevY - 3.3, 4.6, 0.8, 'platform', false, 'normal');
+                addSaw(curX + 3.0, elevY - 0.2, curX + 9.5, elevY - 0.2, sawSpeed, 21);
+                addSaw(curX + 11.5, elevY - 4.0, curX + 11.5, elevY - 0.5, sawSpeed * 0.9, 20);
+                enemies.push({ x: (curX + 6.0) * TILE_SIZE, y: (elevY - 4.3) * TILE_SIZE, type: 'sentinel', minX: (curX + 4.3) * TILE_SIZE, maxX: (curX + 8.1) * TILE_SIZE });
+                curX += szW;
+            } else {
+                // multi_trap_mirror_run
+                const mtW = 15.5 + (idx % 2);
+                addGround(curX, elevY, 4.5, 5.5, 'ground', false, 'boost');
+                addGround(curX + 4.5, elevY, 3.6, 5.5, 'ground', true, 'normal');
+                addGround(curX + 8.1, elevY, mtW - 8.1, 5.5, 'ground', false, tier >= 4 ? 'ice' : 'boost');
+                movingPlatforms.push({ x: (curX + 4.2) * TILE_SIZE, y: (elevY - 3.2) * TILE_SIZE, startX: (curX + 3.8) * TILE_SIZE, startY: (elevY - 3.2) * TILE_SIZE, endX: (curX + 8.2) * TILE_SIZE, endY: (elevY - 3.2) * TILE_SIZE, w: 3.2 * TILE_SIZE, h: 22, speed: 1.45 });
+                coins.push({ x: (curX + 10.5) * TILE_SIZE, y: elevY * TILE_SIZE - 34, type: 'emerald', isTrollTeleport: true });
+                trollAmbushZones.push({ triggerX: (curX + 9.5) * TILE_SIZE, triggered: false, count: Math.min(2, tier), enemyType: 'crawler', spawnY: (elevY - 7.0) * TILE_SIZE, groundY: (elevY - 1.0) * TILE_SIZE });
+                curX += mtW;
             }
 
-            // Saws & Patrol Enemies scaling with Tier
-            const sawSpeed = 1.25 + tier * 0.25 + (seg * 0.1);
-            addSaw(curX + segOffset + 9.5, groundY - 0.2, curX + segLen - 2.0, groundY - 0.2, sawSpeed, 22);
-
-            const enType = seg % 3 === 0 ? 'crawler' : (seg % 3 === 1 ? 'golem' : 'sentinel');
-            enemies.push({
-                x: (curX + segLen - 3.5) * TILE_SIZE,
-                y: (groundY - 1) * TILE_SIZE,
-                type: enType,
-                minX: (curX + segOffset + 4) * TILE_SIZE,
-                maxX: (curX + segLen - 1.5) * TILE_SIZE
-            });
-
-            // Laser Gates on Tier 3+ (Levels 21+)
-            if (tier >= 3 && seg % 2 === 1) {
-                laserGates.push({
-                    x: (curX + segLen - 1.8) * TILE_SIZE,
-                    y: (groundY - 3.8) * TILE_SIZE,
-                    w: 18,
-                    h: 3.8 * TILE_SIZE,
-                    period: Math.max(76, 120 - tier * 8),
-                    onDuration: 42,
-                    phase: seg * 30
-                });
-            }
-
-            curX += segLen;
-
-            // Checkpoints: Fake Decoy Checkpoint vs Real Checkpoint!
-            if (seg === 1) {
+            curY = elevY;
+            if (seg === 1 && blueprint !== "fake_checkpoint_decoy") {
+                addGround(curX, curY, 6.0, 5.5, 'ground', false, 'normal');
                 if (lvlNum >= 11) {
-                    // Fake Checkpoint first, then Real Checkpoint 3.5 tiles later!
-                    checkpoints.push({
-                        x: (curX - 3.8) * TILE_SIZE,
-                        y: groundY * TILE_SIZE - 64,
-                        isTrollFakeCheckpoint: true
-                    });
+                    checkpoints.push({ x: (curX + 1.5) * TILE_SIZE, y: curY * TILE_SIZE - 64, isTrollFakeCheckpoint: true });
                 }
-                checkpoints.push({
-                    x: (curX - 1.2) * TILE_SIZE,
-                    y: groundY * TILE_SIZE - 64,
-                    isTrollFakeCheckpoint: false
-                });
-            } else if (seg === 3) {
-                checkpoints.push({
-                    x: (curX - 1.2) * TILE_SIZE,
-                    y: groundY * TILE_SIZE - 64,
-                    isTrollFakeCheckpoint: false
-                });
+                checkpoints.push({ x: (curX + 4.2) * TILE_SIZE, y: curY * TILE_SIZE - 64, isTrollFakeCheckpoint: false });
+                curX += 6.0;
             }
         }
 
-        // Final Runway — Extra long so the Running/Dodging Troll Portal has room to jump forward 1-3 times!
-        const dodges = lvlNum <= 2 ? 0 : (tier <= 2 ? 1 : (tier <= 4 ? 2 : 3));
-        const runwayTiles = 12 + dodges * 5;
-        addGround(curX, curY, runwayTiles, 5.5, 'ground', false);
+        // Exact description-matched Portal Dodge count & Safe Extended Runway!
+        let dodges = lvlNum <= 2 ? 0 : (tier === 1 ? 1 : (tier <= 3 ? ((idx % 2) + 1) : (idx % 3 === 0 ? 3 : 2)));
+        if (lvlNum === 3 || lvlNum === 9) dodges = 1;
+        else if (lvlNum === 17 || lvlNum === 27 || lvlNum === 39) dodges = 2;
+        else if (lvlNum === 47 || lvlNum === 49) dodges = 3;
 
-        // One last sneaky collapsing tile or fake emerald before the portal on higher levels
+        const runwayTiles = 13 + dodges * 5.5;
+        addGround(curX, curY, runwayTiles, 5.5, 'ground', false, 'normal');
+
         if (lvlNum >= 8) {
-            coins.push({
-                x: (curX + 2.2) * TILE_SIZE,
-                y: curY * TILE_SIZE - 34,
-                type: 'emerald',
-                isTrollTeleport: true
-            });
+            coins.push({ x: (curX + 2.0) * TILE_SIZE, y: curY * TILE_SIZE - 34, type: 'emerald', isTrollTeleport: true });
         }
 
         portal = {
-            x: (curX + 4.5) * TILE_SIZE,
+            x: (curX + 4.2) * TILE_SIZE,
             y: curY * TILE_SIZE - 86,
             trollDodgeCount: dodges,
             trollDodgesRemaining: dodges
@@ -2725,6 +2804,8 @@ function createTrollLevelData(trollIndex) {
 
     const subChamber = attachSubPlatformChamberToLevel({
         levelIndex: trollIndex,
+        levelInfo: info,
+        isAct2Mode: false,
         isTrollMode: true,
         isBossLevel: Boolean(info && info.isBossLevel),
         solids,
