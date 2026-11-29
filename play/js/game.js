@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 70;
-const MARINEXT_APP_VERSION_NAME = "1.6.11";
+const MARINEXT_APP_VERSION_CODE = 71;
+const MARINEXT_APP_VERSION_NAME = "1.7.0";
 
 const HERO_CHARACTERS_CATALOG = [
     {
@@ -1540,6 +1540,7 @@ class Game {
         this.initPerformanceEngine();
         this.installCanvasPerfInterceptor(this.ctx);
         this.resizeCanvas();
+        this.initTouchControlsScale();
         window.addEventListener("resize", () => this.resizeCanvas());
         if (window.visualViewport) {
             window.visualViewport.addEventListener("resize", () => this.resizeCanvas());
@@ -2002,16 +2003,16 @@ class Game {
         } else if (eff === "balanced") {
             cfg = {
                 tier: "balanced",
-                baseScale: isTv ? 1.1 : 1.0,
+                baseScale: isTv ? 1.0 : 1.0,
                 minScale: 0.75,
-                maxScale: 1.25,
-                maxPixels: 1250000,
+                maxScale: isTv ? 1.05 : 1.25,
+                maxPixels: isTv ? 1100000 : 1250000,
                 allowShadowBlur: false,
                 shadowCap: 0,
                 fastTiles: true,
                 fastGradients: true,
-                maxParticles: 40,
-                bgSporesCount: 22
+                maxParticles: isTv ? 30 : 40,
+                bgSporesCount: isTv ? 16 : 22
             };
         } else {
             const dpr = (typeof window !== "undefined" && Number(window.devicePixelRatio)) || 1;
@@ -4035,27 +4036,76 @@ class Game {
         this.syncAbilityTouchButtonsUI();
     }
 
-    syncAbilityTouchButtonsUI() {
-        const dashBtn = document.getElementById("touch-dash");
-        const slamBtn = document.getElementById("touch-slam");
-        const tsBtn = document.getElementById("touch-timeslow");
-        if (dashBtn) {
-            const hasDash = this.isAbilityUnlocked("dash");
-            dashBtn.classList.toggle("hidden", !hasDash);
-            dashBtn.classList.toggle("cooldown-active", Boolean(this.player && this.player.dashCooldown > 0));
+    syncAbilityTouchButtonsUI(forcePadSync = false) {
+        const hasDash = this.isAbilityUnlocked("dash");
+        const dashCd = Boolean(hasDash && this.player && this.player.dashCooldown > 0);
+        const hasSlam = this.isAbilityUnlocked("slam");
+        const slamCd = Boolean(hasSlam && (!this.player || this.player.onGround || this.player.inReverseGravity));
+        const hasTs = this.isAbilityUnlocked("timeSlow");
+        const tsCd = Boolean(hasTs && ((this.timeSlowCooldown || 0) > 0 || (this.timeSlowTimer || 0) > 0));
+        const hasFire = Boolean(this.player && this.player.hasFire);
+
+        const stateKey = `${hasFire ? 1 : 0}${hasDash ? 1 : 0}${dashCd ? 1 : 0}${hasSlam ? 1 : 0}${slamCd ? 1 : 0}${hasTs ? 1 : 0}${tsCd ? 1 : 0}`;
+        if (this._lastAbilityUiKey !== stateKey) {
+            this._lastAbilityUiKey = stateKey;
+            const applySkillEl = (id, unlocked, onCd) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.remove("hidden");
+                el.classList.toggle("ability-locked", !unlocked);
+                el.disabled = !unlocked;
+                el.setAttribute("aria-disabled", unlocked ? "false" : "true");
+                el.classList.toggle("cooldown-active", Boolean(unlocked && onCd));
+                if (!unlocked) el.classList.remove("pressed");
+            };
+            applySkillEl("touch-dash", hasDash, dashCd);
+            applySkillEl("touch-slam", hasSlam, slamCd);
+            applySkillEl("touch-timeslow", hasTs, tsCd);
+            forcePadSync = true;
         }
-        if (slamBtn) {
-            const hasSlam = this.isAbilityUnlocked("slam");
-            slamBtn.classList.toggle("hidden", !hasSlam);
-            slamBtn.classList.toggle("cooldown-active", Boolean(!this.player || this.player.onGround || this.player.inReverseGravity));
-        }
-        if (tsBtn) {
-            const hasTs = this.isAbilityUnlocked("timeSlow");
-            tsBtn.classList.toggle("hidden", !hasTs);
-            tsBtn.classList.toggle("cooldown-active", Boolean((this.timeSlowCooldown || 0) > 0 || (this.timeSlowTimer || 0) > 0));
-        }
+
         if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
-            window.MarinextTvPad.pushHostContextIfChanged(false);
+            const nowMs = Date.now();
+            if (forcePadSync || !this._lastPadCtxPushAt || (nowMs - this._lastPadCtxPushAt) >= 110) {
+                this._lastPadCtxPushAt = nowMs;
+                window.MarinextTvPad.pushHostContextIfChanged(false);
+            }
+        }
+    }
+
+    initTouchControlsScale() {
+        let saved = 100;
+        try {
+            const raw = Number(localStorage.getItem("marinext_touch_controls_scale"));
+            if (Number.isFinite(raw) && raw >= 80 && raw <= 155) {
+                saved = Math.round(raw / 5) * 5;
+            }
+        } catch (e) {}
+        this.applyTouchControlsScale(saved, false);
+    }
+
+    applyTouchControlsScale(pct, persist = true) {
+        const clamped = Math.max(80, Math.min(155, Math.round((Number(pct) || 100) / 5) * 5));
+        this.touchControlsScalePct = clamped;
+        const scale = (clamped / 100).toFixed(2);
+        const hitPad = `${Math.round(14 * (clamped / 100))}px`;
+        const touchRoot = document.getElementById("touch-controls");
+        if (touchRoot) {
+            touchRoot.style.setProperty("--touch-scale", scale);
+            touchRoot.style.setProperty("--touch-hit-pad", hitPad);
+        }
+        const slider = document.getElementById("settings-touch-scale-slider");
+        if (slider && String(slider.value) !== String(clamped)) {
+            slider.value = String(clamped);
+        }
+        const valEl = document.getElementById("settings-touch-scale-val");
+        if (valEl) {
+            valEl.textContent = `${clamped}%`;
+        }
+        if (persist) {
+            try {
+                localStorage.setItem("marinext_touch_controls_scale", String(clamped));
+            } catch (e) {}
         }
     }
 
@@ -4538,14 +4588,16 @@ class Game {
             el.addEventListener("touchstart", (e) => {
                 if (e.cancelable) e.preventDefault();
                 e.stopPropagation();
+                if (el.disabled || el.classList.contains("ability-locked")) return;
                 fn();
-                this.syncAbilityTouchButtonsUI();
+                this.syncAbilityTouchButtonsUI(true);
             }, { passive: false });
             el.addEventListener("mousedown", (e) => {
                 if (e.button !== 0) return;
                 e.preventDefault();
+                if (el.disabled || el.classList.contains("ability-locked")) return;
                 fn();
-                this.syncAbilityTouchButtonsUI();
+                this.syncAbilityTouchButtonsUI(true);
             });
         });
     }
@@ -4862,6 +4914,23 @@ class Game {
                 this.applyPerformanceProfile(true);
                 this.resizeCanvas();
                 this.updateSettingsUI();
+            });
+        }
+
+        const touchScaleSlider = document.getElementById("settings-touch-scale-slider");
+        if (touchScaleSlider) {
+            touchScaleSlider.addEventListener("input", () => {
+                this.applyTouchControlsScale(touchScaleSlider.value, true);
+            });
+            touchScaleSlider.addEventListener("change", () => {
+                this.applyTouchControlsScale(touchScaleSlider.value, true);
+            });
+        }
+        const btnTouchScaleReset = document.getElementById("btn-settings-touch-scale-reset");
+        if (btnTouchScaleReset) {
+            btnTouchScaleReset.addEventListener("click", () => {
+                window.sfx.coin();
+                this.applyTouchControlsScale(100, true);
             });
         }
 
@@ -6865,6 +6934,13 @@ class Game {
         setTxtBt("mpad-wifi-text", "mpadWifiWarn");
         setTxtBt("tv-pad-wifi-text", "tvPadWifiWarning");
         setTxtBt("tv-intro-wifi-pill", "tvIntroWifiPill");
+        setTxtBt("settings-touch-scale-label", "settingsTouchScaleLabel");
+        setTxtBt("btn-settings-touch-scale-reset", "settingsTouchScaleReset");
+        setTxtBt("shop-preview-label", "shopPreviewLabel");
+        setTxtBt("shop-preview-text", "studioTapPreviewTip");
+        if (this.touchControlsScalePct) {
+            this.applyTouchControlsScale(this.touchControlsScalePct, false);
+        }
         if (typeof this.renderTermsModalUI === "function") this.renderTermsModalUI();
         if (window.MarinextTvPad) {
             if (typeof window.MarinextTvPad.renderHostModalUI === "function") window.MarinextTvPad.renderHostModalUI();
@@ -7143,6 +7219,17 @@ class Game {
         const maxClearedLevel = Math.max(0, (this.unlockedLevels || 1) - 1);
         const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
 
+        const setCustPreviewStatus = (isEquippedState) => {
+            const stEl = document.getElementById("cust-preview-status");
+            if (!stEl) return;
+            const bTxt = (k) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k) : "");
+            stEl.textContent = isEquippedState
+                ? (bTxt("studioEquippedBadge") || "✓ AKTİF DONANIM")
+                : (bTxt("studioPreviewBadge") || "👁️ CANLI ÖNİZLEME • SATIN ALINMADI");
+            stEl.classList.toggle("is-equipped", Boolean(isEquippedState));
+            stEl.classList.toggle("is-preview", !isEquippedState);
+        };
+
         const updateCustomizeSummaryLabels = () => {
             const rawActiveHero = HERO_CHARACTERS_CATALOG.find((c) => c.id === (this.equippedHeroChar || "default")) || HERO_CHARACTERS_CATALOG[0];
             const activeHeroObj = window.getLocalizedHeroItem ? window.getLocalizedHeroItem(rawActiveHero, this.lang) : rawActiveHero;
@@ -7171,6 +7258,22 @@ class Game {
                     glide: glideSuffix
                 }) || `⚡ Toplam Güç: ${3 + upg.extraHearts}♥ Can • +%${Math.round(upg.speedBonus * 18)} Hız • x${upg.scoreMult} Skor${glideSuffix}`;
             }
+            setCustPreviewStatus(true);
+        };
+
+        this._resetCustPreviewFn = () => {
+            if (this.previewDummy) {
+                this.previewDummy.heroCharId = this.equippedHeroChar || "default";
+                this.previewDummy.skinId = this.equippedSkin;
+                this.previewDummy.helmetId = this.equippedHelmet;
+                this.previewDummy.backGearId = this.equippedBackGear;
+                this.previewDummy.visorId = this.equippedVisor;
+                this.previewDummy.auraId = this.equippedAura;
+                this.previewDummy.capeColor = this.equippedCape;
+                this.previewDummy.forceCustOverlay = true;
+            }
+            container.querySelectorAll(".shop-card.previewing-card").forEach((c) => c.classList.remove("previewing-card"));
+            updateCustomizeSummaryLabels();
         };
 
         updateCustomizeSummaryLabels();
@@ -7179,9 +7282,26 @@ class Game {
             const isVipActive = this.hasVipPass();
             const bt = (k, v) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k, v) : "");
             SHOP_CATALOG.forEach((rawItem) => {
-                container.appendChild(
-                    this.buildShopUpgradeCard(rawItem, isVipActive, t, bt, "cust_vip_upgrade", () => this.renderCustomizeItems())
-                );
+                const card = this.buildShopUpgradeCard(rawItem, isVipActive, t, bt, "cust_vip_upgrade", () => this.renderCustomizeItems());
+                const locUpg = window.getLocalizedShopItem ? window.getLocalizedShopItem(rawItem, this.lang) : rawItem;
+                const upgOwned = Boolean(rawItem.vipOnly ? isVipActive : this.ownedItems.includes(rawItem.id));
+                card._applyPreview = () => {
+                    container.querySelectorAll(".shop-card.previewing-card").forEach((c) => c.classList.remove("previewing-card"));
+                    card.classList.add("previewing-card");
+                    const summaryEl = document.getElementById("preview-summary-text");
+                    if (summaryEl) summaryEl.textContent = `${locUpg.icon} ${locUpg.title}`;
+                    const perkBadgeEl = document.getElementById("cust-preview-perk-badge");
+                    if (perkBadgeEl) {
+                        perkBadgeEl.textContent = isVipActive && rawItem.vipMk2Desc ? rawItem.vipMk2Desc : (locUpg.perkDesc || "⚡");
+                    }
+                    setCustPreviewStatus(upgOwned);
+                };
+                card.addEventListener("mouseenter", card._applyPreview);
+                card.addEventListener("click", (e) => {
+                    if (e.target && e.target.closest("button")) return;
+                    card._applyPreview();
+                });
+                container.appendChild(card);
             });
             this.syncStudioScrollHint("cust-items-container", "cust-scroll-hint");
             return;
@@ -7209,7 +7329,7 @@ class Game {
             const perkDesc = window.getLocalizedPerkDesc ? window.getLocalizedPerkDesc(rawItem, rawPerk, this.lang) : rawPerk.desc;
 
             const card = document.createElement("div");
-            card.className = `shop-card ${isOwned ? "owned" : ""} ${isVipItem ? `vip-exclusive-card ${isVipActive ? "vip-ready" : "vip-locked"}` : ""}`.trim();
+            card.className = `shop-card ${isOwned ? "owned" : ""} ${isEquipped ? "equipped" : ""} ${isVipItem ? `vip-exclusive-card ${isVipActive ? "vip-ready" : "vip-locked"}` : ""}`.replace(/\s+/g, " ").trim();
             if (isEquipped) {
                 card.style.borderColor = "#06d6a0";
                 card.style.boxShadow = "0 0 16px rgba(6, 214, 160, 0.35)";
@@ -7270,8 +7390,10 @@ class Game {
                 <button class="${btnClass}" ${disabled ? "disabled" : ""}>${btnLabel}</button>
             `;
 
-            const applyPreviewItem = (targetItem) => {
+            const applyPreviewItem = (targetItem, targetLocItem, cardEquipped) => {
                 if (!this.previewDummy) return;
+                container.querySelectorAll(".shop-card.previewing-card").forEach((c) => c.classList.remove("previewing-card"));
+                card.classList.add("previewing-card");
                 this.previewDummy.heroCharId = this.equippedHeroChar || "default";
                 this.previewDummy.skinId = targetItem.category === "skin" ? targetItem.value : this.equippedSkin;
                 this.previewDummy.helmetId = targetItem.category === "helmet" ? targetItem.value : this.equippedHelmet;
@@ -7280,25 +7402,23 @@ class Game {
                 this.previewDummy.auraId = targetItem.category === "aura" ? targetItem.value : this.equippedAura;
                 this.previewDummy.capeColor = targetItem.category === "cape" ? targetItem.value : this.equippedCape;
                 this.previewDummy.forceCustOverlay = true;
+                const summaryEl = document.getElementById("preview-summary-text");
+                if (summaryEl && targetLocItem) {
+                    summaryEl.textContent = `${targetLocItem.icon || ""} ${targetLocItem.title}`;
+                }
                 const perkEl = document.getElementById("cust-preview-perk-badge");
                 if (perkEl) {
                     const p = this.getItemGameplayPerk(targetItem);
                     perkEl.textContent = window.getLocalizedPerkDesc ? window.getLocalizedPerkDesc(targetItem, p, this.lang) : p.desc;
                 }
+                setCustPreviewStatus(Boolean(cardEquipped));
             };
 
-            card.addEventListener("mouseenter", () => applyPreviewItem(rawItem));
-            card.addEventListener("mouseleave", () => {
-                if (!this.previewDummy) return;
-                this.previewDummy.heroCharId = this.equippedHeroChar || "default";
-                this.previewDummy.skinId = this.equippedSkin;
-                this.previewDummy.helmetId = this.equippedHelmet;
-                this.previewDummy.backGearId = this.equippedBackGear;
-                this.previewDummy.visorId = this.equippedVisor;
-                this.previewDummy.auraId = this.equippedAura;
-                this.previewDummy.capeColor = this.equippedCape;
-                this.previewDummy.forceCustOverlay = true;
-                updateCustomizeSummaryLabels();
+            card._applyPreview = () => applyPreviewItem(rawItem, item, isEquipped);
+            card.addEventListener("mouseenter", card._applyPreview);
+            card.addEventListener("click", (e) => {
+                if (e.target && e.target.closest("button")) return;
+                card._applyPreview();
             });
 
             const btn = card.querySelector("button");
@@ -7430,18 +7550,45 @@ class Game {
         const grid = document.getElementById(gridId);
         const hint = document.getElementById(hintId);
         if (!grid || !hint) return;
-        const bt = (k) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k) : "");
-        const hintLabel = bt("scrollMoreHint") || "⬇ Daha fazla seçenek için aşağı kaydır";
+        const btHint = (k) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k) : "");
+        const hintLabel = btHint("scrollMoreHint") || "⬇ Daha fazla seçenek için aşağı kaydır";
         if (hint.textContent !== hintLabel) {
             hint.textContent = hintLabel;
         }
         window.requestAnimationFrame(() => {
             const remaining = grid.scrollHeight - grid.scrollTop - grid.clientHeight;
-            const hasMore = grid.clientHeight > 0 && remaining > 18;
+            const cards = grid.querySelectorAll(".shop-card, .cust-card, .char-card");
+            const lastCard = cards.length > 0 ? cards[cards.length - 1] : null;
+            const gridRect = grid.getBoundingClientRect();
+            const lastRect = lastCard ? lastCard.getBoundingClientRect() : null;
+            const lastCardVisible = Boolean(lastRect && gridRect.height > 0 && lastRect.bottom <= gridRect.bottom + 14);
+            const hasMore = grid.clientHeight > 0 && remaining > 44 && !lastCardVisible;
             hint.classList.toggle("hidden", !hasMore);
             const wrap = grid.closest(".scroll-grid-wrap");
             if (wrap) wrap.classList.toggle("has-more", hasMore);
         });
+    }
+
+    syncAllStudioScrollHints() {
+        this.syncStudioScrollHint("char-items-container", "char-scroll-hint");
+        this.syncStudioScrollHint("cust-items-container", "cust-scroll-hint");
+        this.syncStudioScrollHint("shop-items-container", "shop-scroll-hint");
+    }
+
+    resetStudioPreview(screenId) {
+        if (screenId === "screen-customize" && typeof this._resetCustPreviewFn === "function") {
+            this._resetCustPreviewFn();
+        } else if (screenId === "screen-character" && typeof this._resetCharPreviewFn === "function") {
+            this._resetCharPreviewFn();
+        } else if (screenId === "screen-shop") {
+            const sGrid = document.getElementById("shop-items-container");
+            if (sGrid) sGrid.querySelectorAll(".shop-card.previewing-card").forEach((c) => c.classList.remove("previewing-card"));
+            const barTxt = document.getElementById("shop-preview-text");
+            if (barTxt) {
+                const bt = (k) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k) : "");
+                barTxt.textContent = bt("studioTapPreviewTip") || "👁️ Satın almadan denemek için bir karta dokun";
+            }
+        }
     }
 
     openCharacterStudio() {
@@ -7579,7 +7726,17 @@ class Game {
                 });
             }
 
-            const updatePreviewForChar = (targetRawChar) => {
+            const setCharStatusBadge = (isCurrEquipped) => {
+                const stEl = document.getElementById("char-preview-status");
+                if (!stEl) return;
+                stEl.textContent = isCurrEquipped
+                    ? (bt("studioEquippedBadge") || "✓ AKTİF DONANIM")
+                    : (bt("studioPreviewBadge") || "👁️ CANLI ÖNİZLEME • SATIN ALINMADI");
+                stEl.classList.toggle("is-equipped", Boolean(isCurrEquipped));
+                stEl.classList.toggle("is-preview", !isCurrEquipped);
+            };
+
+            const updatePreviewForChar = (targetRawChar, isCardEq) => {
                 const targetChar = window.getLocalizedHeroItem ? window.getLocalizedHeroItem(targetRawChar, this.lang) : targetRawChar;
                 if (this.charPreviewDummy) {
                     this.charPreviewDummy.heroCharId = targetChar.id;
@@ -7592,6 +7749,14 @@ class Game {
                 if (perkEl) {
                     perkEl.textContent = targetChar.perkDesc || "⚡";
                 }
+                const eqNow = isCardEq !== undefined ? Boolean(isCardEq) : ((this.equippedHeroChar || "default") === targetChar.id);
+                setCharStatusBadge(eqNow);
+            };
+
+            card._applyPreview = () => {
+                container.querySelectorAll(".shop-card.previewing-card").forEach((c) => c.classList.remove("previewing-card"));
+                card.classList.add("previewing-card");
+                updatePreviewForChar(rawItem, isEquipped);
             };
 
             const btn = card.querySelector("button");
@@ -7644,26 +7809,33 @@ class Game {
                 this.updateMapUI();
             });
 
-            // Hovering or clicking the card also previews the character & face live!
-            card.addEventListener("mouseenter", () => updatePreviewForChar(rawItem));
-            card.addEventListener("mouseleave", () => {
-                const activeItem = HERO_CHARACTERS_CATALOG.find((c) => c.id === (this.equippedHeroChar || "default")) || HERO_CHARACTERS_CATALOG[0];
-                updatePreviewForChar(activeItem);
+            // Hovering or tapping card body previews hero & stats live before purchase!
+            card.addEventListener("mouseenter", card._applyPreview);
+            card.addEventListener("click", (e) => {
+                if (e.target && (e.target.closest("button") || e.target.closest(".vip-early-hint"))) return;
+                card._applyPreview();
             });
 
             container.appendChild(card);
         });
 
-        const rawActiveItem = HERO_CHARACTERS_CATALOG.find((c) => c.id === (this.equippedHeroChar || "default")) || HERO_CHARACTERS_CATALOG[0];
-        const activeItem = window.getLocalizedHeroItem ? window.getLocalizedHeroItem(rawActiveItem, this.lang) : rawActiveItem;
-        const sumEl = document.getElementById("char-preview-summary");
-        if (sumEl) {
-            sumEl.textContent = `${activeItem.title} • ${activeItem.faceDesc}`;
-        }
-        const perkEl = document.getElementById("char-preview-perk-badge");
-        if (perkEl) {
-            perkEl.textContent = activeItem.perkDesc || "⚡";
-        }
+        this._resetCharPreviewFn = () => {
+            container.querySelectorAll(".shop-card.previewing-card").forEach((c) => c.classList.remove("previewing-card"));
+            const rawActiveItem = HERO_CHARACTERS_CATALOG.find((c) => c.id === (this.equippedHeroChar || "default")) || HERO_CHARACTERS_CATALOG[0];
+            const activeItem = window.getLocalizedHeroItem ? window.getLocalizedHeroItem(rawActiveItem, this.lang) : rawActiveItem;
+            if (this.charPreviewDummy) this.charPreviewDummy.heroCharId = activeItem.id;
+            const sumEl = document.getElementById("char-preview-summary");
+            if (sumEl) sumEl.textContent = `${activeItem.title} • ${activeItem.faceDesc}`;
+            const perkEl = document.getElementById("char-preview-perk-badge");
+            if (perkEl) perkEl.textContent = activeItem.perkDesc || "⚡";
+            const stEl = document.getElementById("char-preview-status");
+            if (stEl) {
+                stEl.textContent = bt("studioEquippedBadge") || "✓ AKTİF DONANIM";
+                stEl.classList.add("is-equipped");
+                stEl.classList.remove("is-preview");
+            }
+        };
+        this._resetCharPreviewFn();
         this.syncStudioScrollHint("char-items-container", "char-scroll-hint");
     }
 
@@ -7809,6 +7981,20 @@ class Game {
             if (typeof onRefresh === "function") onRefresh();
         });
 
+        const shopPreviewText = `${item.icon} ${item.title} — ${isVipActive && item.vipMk2Desc ? item.vipMk2Desc : (item.perkDesc || item.desc || "")}`;
+        card._applyPreview = () => {
+            const pGrid = card.parentElement;
+            if (pGrid) pGrid.querySelectorAll(".shop-card.previewing-card").forEach((c) => c.classList.remove("previewing-card"));
+            card.classList.add("previewing-card");
+            const barEl = document.getElementById("shop-preview-text");
+            if (barEl) barEl.textContent = shopPreviewText;
+        };
+        card.addEventListener("mouseenter", card._applyPreview);
+        card.addEventListener("click", (e) => {
+            if (e.target && e.target.closest("button, .tier-row-lv2")) return;
+            card._applyPreview();
+        });
+
         return card;
     }
 
@@ -7817,9 +8003,11 @@ class Game {
         document.getElementById("shop-wallet-coins").textContent = this.walletCoins;
         const container = document.getElementById("shop-items-container");
         container.innerHTML = "";
+        container.scrollTop = 0;
         const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
         const bt = (k, v) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k, v) : "");
         const isVipActive = this.hasVipPass();
+        this.resetStudioPreview("screen-shop");
 
         SHOP_CATALOG.forEach((rawItem) => {
             container.appendChild(
@@ -12328,35 +12516,61 @@ class Game {
             ? ["#1c0414", "#2d0722", "#470a32", "rgba(255, 42, 133, 0.42)"]
             : (this.isAct2Mode ? (act2Palettes[act2WorldIdx] || act2Palettes[0]) : (worldPalettes[worldIdx] || worldPalettes[0]));
 
-        const skyKey = `${pal[0]}_${pal[1]}_${pal[2]}_${h}`;
-        if (!this._bgSkyGrad || this._bgSkyGradKey !== skyKey) {
-            const grad = ctx.createLinearGradient(0, 0, 0, h);
+        // Pre-render static sky gradient and tiled parallax silhouette layers on offscreen canvases (high FPS on Android TV!)
+        const skyKey = `${pal[0]}_${pal[1]}_${pal[2]}_${w}x${h}`;
+        if (!this._bgSkyCanvas || this._bgSkyGradKey !== skyKey) {
+            this._bgSkyGradKey = skyKey;
+            const skyC = this._bgSkyCanvas || document.createElement("canvas");
+            skyC.width = Math.max(1, Math.round(w));
+            skyC.height = Math.max(1, Math.round(h));
+            const sctx = skyC.getContext("2d");
+            const grad = sctx.createLinearGradient(0, 0, 0, h);
             grad.addColorStop(0, pal[0]);
             grad.addColorStop(0.6, pal[1]);
             grad.addColorStop(1, pal[2]);
-            this._bgSkyGrad = grad;
-            this._bgSkyGradKey = skyKey;
-        }
-        ctx.fillStyle = this._bgSkyGrad;
-        ctx.fillRect(0, 0, w, h);
+            sctx.fillStyle = grad;
+            sctx.fillRect(0, 0, skyC.width, skyC.height);
+            this._bgSkyCanvas = skyC;
 
-        ctx.fillStyle = "rgba(18, 23, 52, 0.55)";
-        const offset1 = -(this.camera.x * 0.18) % 260;
-        for (let x = offset1 - 260; x < w + 260; x += 260) {
-            ctx.fillRect(x + 40, 0, 48, h);
-            ctx.beginPath();
-            ctx.moveTo(x + 120, camYOffset);
-            ctx.lineTo(x + 160, 190 + camYOffset);
-            ctx.lineTo(x + 200, camYOffset);
-            ctx.fill();
+            const tileSpan1 = Math.ceil(w / 260) * 260 + 520;
+            const band1 = this._bgBand1Canvas || document.createElement("canvas");
+            band1.width = tileSpan1;
+            band1.height = skyC.height + 320;
+            const b1ctx = band1.getContext("2d");
+            b1ctx.clearRect(0, 0, band1.width, band1.height);
+            b1ctx.fillStyle = "rgba(18, 23, 52, 0.55)";
+            for (let x = 0; x < tileSpan1; x += 260) {
+                b1ctx.fillRect(x + 40, 0, 48, band1.height);
+                b1ctx.beginPath();
+                b1ctx.moveTo(x + 120, 140);
+                b1ctx.lineTo(x + 160, 330);
+                b1ctx.lineTo(x + 200, 140);
+                b1ctx.fill();
+            }
+            this._bgBand1Canvas = band1;
+
+            const tileSpan2 = Math.ceil(w / 340) * 340 + 680;
+            const band2 = this._bgBand2Canvas || document.createElement("canvas");
+            band2.width = tileSpan2;
+            band2.height = skyC.height + 240;
+            const b2ctx = band2.getContext("2d");
+            b2ctx.clearRect(0, 0, band2.width, band2.height);
+            b2ctx.strokeStyle = "rgba(0, 242, 254, 0.08)";
+            b2ctx.lineWidth = 3;
+            for (let x = 0; x < tileSpan2; x += 340) {
+                b2ctx.strokeRect(x + 60, 180, 140, Math.max(80, skyC.height - 60));
+            }
+            this._bgBand2Canvas = band2;
         }
 
-        ctx.strokeStyle = "rgba(0, 242, 254, 0.08)";
-        ctx.lineWidth = 3;
-        const offset2 = -(this.camera.x * 0.38) % 340;
-        for (let x = offset2 - 340; x < w + 340; x += 340) {
-            ctx.strokeRect(x + 60, 120 + camYOffset * 0.8, 140, h - 120);
-        }
+        ctx.drawImage(this._bgSkyCanvas, 0, 0, w, h);
+        const offset1 = -(((this.camera.x * 0.18) % 260) + 260) % 260;
+        const clampedCamY1 = Math.max(-135, Math.min(135, camYOffset));
+        ctx.drawImage(this._bgBand1Canvas, offset1, clampedCamY1 - 140);
+
+        const offset2 = -(((this.camera.x * 0.38) % 340) + 340) % 340;
+        const clampedCamY2 = Math.max(-110, Math.min(110, camYOffset * 0.8));
+        ctx.drawImage(this._bgBand2Canvas, offset2, clampedCamY2 - 60);
 
         ctx.fillStyle = pal[3];
         const sporeLimit = (this.perfConfig && this.perfConfig.bgSporesCount) || this.bgSpores.length;
