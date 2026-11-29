@@ -1318,7 +1318,48 @@
         _clientEventId: 0,
         _clientConnectToken: 0,
         _clientHostLang: "",
+        _clientDpadScalePct: 100,
         _clientTouchMap: new Map(),
+
+        loadMobileDpadScale() {
+            try {
+                const n = Number(localStorage.getItem("marinext_tv_pad_dpad_scale"));
+                if (Number.isFinite(n) && n >= 80 && n <= 155) {
+                    return Math.round(n / 5) * 5;
+                }
+            } catch (e) {}
+            return 100;
+        },
+
+        applyMobileDpadScale(pct, persist = true) {
+            const raw = Number(pct);
+            const clamped = Number.isFinite(raw) ? Math.max(80, Math.min(155, Math.round(raw / 5) * 5)) : 100;
+            this._clientDpadScalePct = clamped;
+            const scale = clamped / 100;
+            const hitPad = Math.round(14 * scale);
+            const deck = document.getElementById("mobile-pad-deck");
+            if (deck) {
+                deck.style.setProperty("--mpad-dpad-scale", scale.toFixed(2));
+                deck.style.setProperty("--mpad-hit-pad", `${hitPad}px`);
+            }
+            const slider = document.getElementById("mpad-size-slider");
+            if (slider) slider.value = String(clamped);
+            const badge = document.getElementById("mpad-size-val");
+            if (badge) badge.textContent = `${clamped}%`;
+            if (persist) {
+                try { localStorage.setItem("marinext_tv_pad_dpad_scale", String(clamped)); } catch (e) {}
+            }
+        },
+
+        setMobileSizePanelOpen(open) {
+            const isOpen = Boolean(open);
+            const panel = document.getElementById("mpad-size-panel");
+            const btn = document.getElementById("btn-mpad-size-toggle");
+            const deck = document.getElementById("mobile-pad-deck");
+            if (panel) panel.classList.toggle("hidden", !isOpen);
+            if (btn) btn.classList.toggle("active", isOpen);
+            if (deck) deck.classList.toggle("sizing-preview-active", isOpen);
+        },
 
         clientTxt(key, vars) {
             const langCode = this._clientHostLang || (window.game && window.game.lang) || "tr";
@@ -1468,6 +1509,14 @@
             if (btnMap) btnMap.textContent = this.clientTxt("mpadModalMap") || "🗺️ Harita";
             if (btnNext) btnNext.textContent = this.clientTxt("mpadModalNext") || "▶ Sonraki Bölüm";
             if (btnResume) btnResume.textContent = this.clientTxt("mpadModalResume") || "▶ Devam Et";
+            const sizeBtn = document.getElementById("btn-mpad-size-toggle");
+            if (sizeBtn) sizeBtn.textContent = this.clientTxt("mpadSizeBtn") || "🎛️ Boyut";
+            const sizeTitle = document.getElementById("mpad-size-title");
+            if (sizeTitle) sizeTitle.textContent = this.clientTxt("mpadSizeTitle") || "◀ ▶ Yön Tuşları & Dokunma Alanı";
+            const sizeReset = document.getElementById("btn-mpad-size-reset");
+            if (sizeReset) sizeReset.textContent = this.clientTxt("mpadSizeReset") || "↺ Sıfırla";
+            const sizeDone = document.getElementById("btn-mpad-size-done");
+            if (sizeDone) sizeDone.textContent = this.clientTxt("mpadSizeDone") || "✓ Tamam";
 
             const showRestart = Boolean(ma && ma.restart);
             const showMap = Boolean(ma && ma.map);
@@ -1475,6 +1524,7 @@
             const showResume = Boolean(ma && ma.resume);
             const hasAnyModal = Boolean(ma && (showRestart || showMap || showNext || showResume));
 
+            if (hasAnyModal) this.setMobileSizePanelOpen(false);
             if (deck) deck.classList.toggle("mpad-modal-active", hasAnyModal);
             if (btnRestart) btnRestart.classList.toggle("hidden", !showRestart);
             if (btnMap) btnMap.classList.toggle("hidden", !showMap);
@@ -1519,6 +1569,8 @@
             const modal = document.getElementById("screen-mobile-pad");
             if (!modal) return;
             this.initMobilePadControls();
+            this.applyMobileDpadScale(this.loadMobileDpadScale(), false);
+            this.setMobileSizePanelOpen(false);
             this.applyMobileClientContext({ mode: "menu", fire: false, dash: false, slam: false, slow: false, modalActions: null });
             modal.classList.remove("hidden");
             this.renderMobileClientUI();
@@ -1543,6 +1595,7 @@
             this._clientHostLang = "";
             this._clientTextInputCtx = null;
             this.closeMobileRemoteKb(false);
+            this.setMobileSizePanelOpen(false);
 
             const oldPad = this._clientPadCh;
             const oldCmd = this._clientCmdCh;
@@ -2022,19 +2075,45 @@
                 });
             }
 
+            const sizeToggleBtn = document.getElementById("btn-mpad-size-toggle");
+            if (sizeToggleBtn) {
+                sizeToggleBtn.addEventListener("click", () => {
+                    const panel = document.getElementById("mpad-size-panel");
+                    this.setMobileSizePanelOpen(panel ? panel.classList.contains("hidden") : true);
+                });
+            }
+            const sizeSlider = document.getElementById("mpad-size-slider");
+            if (sizeSlider) {
+                const onMpadSlide = (e) => this.applyMobileDpadScale(e.target.value, true);
+                sizeSlider.addEventListener("input", onMpadSlide);
+                sizeSlider.addEventListener("change", onMpadSlide);
+            }
+            const sizeResetBtn = document.getElementById("btn-mpad-size-reset");
+            if (sizeResetBtn) {
+                sizeResetBtn.addEventListener("click", () => this.applyMobileDpadScale(100, true));
+            }
+            const sizeDoneBtn = document.getElementById("btn-mpad-size-done");
+            if (sizeDoneBtn) {
+                sizeDoneBtn.addEventListener("click", () => this.setMobileSizePanelOpen(false));
+            }
+
             window.addEventListener("touchmove", (e) => {
                 if (this._clientTouchMap.size === 0) return;
                 const lEl = document.getElementById("mpad-left");
                 const rEl = document.getElementById("mpad-right");
                 const lr = lEl ? lEl.getBoundingClientRect() : null;
                 const rr = rEl ? rEl.getBoundingClientRect() : null;
+                const s = (this._clientDpadScalePct || 100) / 100;
+                const padOuter = Math.round(18 * s);
+                const padY = Math.round(26 * s);
+                const midX = (lr && rr) ? ((lr.right + rr.left) / 2) : (lr ? lr.right : 0);
                 for (let i = 0; i < e.changedTouches.length; i++) {
                     const t = e.changedTouches[i];
                     const cur = this._clientTouchMap.get(t.identifier);
                     if (cur === "left" || cur === "right") {
-                        if (lr && t.clientX >= lr.left - 12 && t.clientX <= lr.right + 8 && t.clientY >= lr.top - 24 && t.clientY <= lr.bottom + 24) {
+                        if (lr && t.clientX >= lr.left - padOuter && t.clientX <= midX && t.clientY >= lr.top - padY && t.clientY <= lr.bottom + padY) {
                             this._clientTouchMap.set(t.identifier, "left");
-                        } else if (rr && t.clientX >= rr.left - 8 && t.clientX <= rr.right + 12 && t.clientY >= rr.top - 24 && t.clientY <= rr.bottom + 24) {
+                        } else if (rr && t.clientX > midX && t.clientX <= rr.right + padOuter && t.clientY >= rr.top - padY && t.clientY <= rr.bottom + padY) {
                             this._clientTouchMap.set(t.identifier, "right");
                         }
                     }
