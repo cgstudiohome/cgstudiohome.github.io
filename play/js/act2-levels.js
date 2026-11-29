@@ -173,6 +173,16 @@
         const wTheme = ACT2_WORLD_THEMES[wIdx];
         const scenario = info.scenarioType;
         const diffRatio = idx / 49; // 0.0 -> 1.0
+        const foldAct2 = (str) => String(str || '').replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase()
+            .replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u');
+        const levelText = foldAct2(`${info.name} ${info.desc}`);
+        let rngSeed = (60013 + idx * 4999) >>> 0;
+        const act2Rng = () => {
+            rngSeed = (rngSeed + 0x6d2b79f5) | 0;
+            let x = Math.imul(rngSeed ^ (rngSeed >>> 15), 1 | rngSeed);
+            x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+            return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+        };
 
         const solids = [];
         const mysteryBlocks = [];
@@ -322,9 +332,11 @@
 
         } else if (scenario === 'escape_chase') {
             // =================================================================
-            // ESCAPE CHASE: Advancing Lethal Laser Wall from Left
+            // ESCAPE CHASE: World-Themed Advancing Lethal Laser Wall
+            // Unique pit choreography, hazards & gadgets per World & Level!
             // =================================================================
-            const chaseSpeed = 2.05 + diffRatio * 0.75 + (subIdx >= 6 ? 0.35 : 0);
+            const isAltVariant = subIdx >= 5;
+            const chaseSpeed = 2.02 + diffRatio * 0.72 + (isAltVariant ? 0.32 : 0);
             chaseWall = {
                 x: -4.5 * T,
                 speed: chaseSpeed,
@@ -334,27 +346,53 @@
             let curX = 13;
             for (let seg = 0; seg < 6; seg++) {
                 if (seg === 3) {
-                    addGround(curX, 11.2, 10, 6);
+                    const cpW = 10 + (idx % 2);
+                    addGround(curX, 11.2, cpW, 6);
                     checkpoints.push({ x: (curX + 2.5) * T, y: 11.2 * T - 64 });
-                    mysteryBlocks.push({ x: (curX + 5.5) * T, y: 7.8 * T, content: 'speed' });
-                    curX += 10;
+                    mysteryBlocks.push({ x: (curX + 5.5) * T, y: 7.8 * T, content: isAltVariant ? 'shield' : 'speed' });
+                    if (wIdx === 3) shieldPads.push({ x: (curX + 7.8) * T, y: 11.2 * T - 14, w: 46, h: 14 });
+                    curX += cpW;
                     continue;
                 }
-                const pitW = 14 + (seg % 2) * 2;
+                const pitW = 14 + ((seg + wIdx + (isAltVariant ? 1 : 0)) % 3);
+                const deckVar = ((seg + idx) % 2) * 0.85;
                 addHazard(curX, 13.6, pitW, 3.4);
                 addGround(curX, 14.3, pitW, 2.7);
-                addPlatform(curX + 1.0, 10.6 - (seg % 2), 4.6, 'boost');
-                if (seg % 2 === 0) {
-                    addJumpPad(curX + 4.8, 10.6, -24.5, wIdx === 1);
+                addPlatform(curX + 0.9, 10.6 - deckVar, 4.7, wIdx === 4 && seg % 2 === 1 ? 'ice' : 'boost');
+
+                if (wIdx === 0) {
+                    // Atlantis: Bubble Recharge + Current Boost Ramps
+                    if (seg % 2 === 0) bubbleStations.push({ x: (curX + 4.8) * T, y: (9.5 - deckVar) * T, r: 22 });
+                    addCrumble(curX + 6.4, 9.2 - deckVar * 0.5, 2.8);
+                } else if (wIdx === 1) {
+                    // Bio-Forest: Spore Clouds + Mushroom Trampolines
+                    addJumpPad(curX + 4.6, 10.6 - deckVar, -24.5, true);
+                    if (seg % 2 === 1) sporeClouds.push({ x: (curX + 6.2) * T, y: 6.4 * T, w: 4.5 * T, h: 2.8 * T, period: 200, activeLen: 88, phase: seg * 35 });
+                } else if (wIdx === 2) {
+                    // Clockwork: Moving Gear Platforms + Timed Lasers
+                    if (isAltVariant || seg % 2 === 1) {
+                        addMoving(curX + 5.8, 9.4 - deckVar, curX + 8.6, 8.6, 3.0, 1.5);
+                    } else {
+                        addJumpPad(curX + 4.8, 10.6 - deckVar, -24.5, false);
+                    }
+                    if (seg >= 2) addLaser(curX + 11.2, 6.2, 3.6, 122, 48, seg * 28);
+                } else if (wIdx === 3) {
+                    // Acid Refinery: Cracked Bridges + Steam Shield Runs
+                    if (seg % 2 === 0) addJumpPad(curX + 4.8, 10.6 - deckVar, -24.5, false);
+                    else addCrumble(curX + 6.2, 9.4, 2.9);
+                    addLaser(curX + 10.6, 6.2, 3.6, 118, 46, (seg * 25 + idx * 12) % 100);
                 } else {
-                    addCrumble(curX + 6.4, 9.2, 2.8);
+                    // Mirror Cathedral: Rhythm Phase Chase + Mirror Ice Steps
+                    addPhase(curX + 6.1, 9.3 - deckVar * 0.5, 3.1, seg % 2);
+                    if (isAltVariant && seg === 4) {
+                        addGround(curX + 2.0, 2.0, pitW - 4.0, 1.0, 'wall', 'ice');
+                    }
                 }
-                addPlatform(curX + 9.2, 9.8, 4.4);
-                addEnemy(curX + 11.2, 9.8, pickEnemy(seg), curX + 9.5, curX + 13.2);
-                if (seg === 4 && wIdx >= 2) {
-                    addLaser(curX + 11.5, 6.2, 3.6, 118, 46, seg * 25);
-                } else {
-                    addSaw(curX + 8.0, 5.2, curX + 8.0, 10.2, 1.75 + diffRatio * 0.3, 21);
+
+                addPlatform(curX + 9.2, 9.8 - (seg === 4 ? 0.5 : 0), Math.max(4.4, pitW - 9.6));
+                addEnemy(curX + 11.2, 9.8 - (seg === 4 ? 0.5 : 0), pickEnemy(seg), curX + 9.5, curX + pitW - 0.8);
+                if (wIdx !== 2 && seg !== 4) {
+                    addSaw(curX + 8.0, 5.0, curX + 8.0, 10.2, 1.72 + diffRatio * 0.3, 21);
                 }
                 curX += pitW;
             }
@@ -363,7 +401,7 @@
 
         } else if (scenario === 'vertical_ascent') {
             // =================================================================
-            // VERTICAL ASCENT: Rising Hazard Floor + Terraced Climbing Tower
+            // VERTICAL ASCENT: World-Unique Rising Hazard Climbing Towers
             // =================================================================
             addGround(0, 0, 1.8, 12, 'wall', 'normal');
             risingHazard = {
@@ -375,28 +413,54 @@
             };
             let curX = 13;
             let curY = 11.2;
-            for (let tier = 0; tier < 7; tier++) {
+            const tierCount = 7;
+            for (let tier = 0; tier < tierCount; tier++) {
                 if (tier === 3) {
-                    addGround(curX, curY, 9, 8);
+                    addGround(curX, curY, 9.5, 8);
                     checkpoints.push({ x: (curX + 2) * T, y: curY * T - 64 });
                     mysteryBlocks.push({ x: (curX + 5) * T, y: (curY - 3.3) * T, content: 'shield' });
-                    curX += 9;
-                    curY = Math.max(4.4, curY - 1.3);
+                    if (wIdx === 0) bubbleStations.push({ x: (curX + 7.6) * T, y: (curY - 0.9) * T, r: 22 });
+                    curX += 9.5;
+                    curY = Math.max(4.4, curY - 1.25);
                     continue;
                 }
-                const nextY = Math.max(3.6, curY - 1.25);
-                addGround(curX, curY, 9.5, 9);
-                addJumpPad(curX + 7.2, curY, -23.8, wIdx === 1);
-                if (tier % 2 === 1 && wIdx === 4) {
-                    addPhase(curX + 2.2, nextY + 0.6, 3.4, tier % 2);
-                } else {
+                const stepUp = (wIdx === 2 && tier % 2 === 0) ? 1.4 : 1.22;
+                const nextY = Math.max(3.5, curY - stepUp);
+                const tierW = 9.2 + ((tier + wIdx) % 2) * 0.8;
+                addGround(curX, curY, tierW, 9, 'ground', wIdx === 4 && tier % 2 === 1 ? 'ice' : wTheme.defaultSurface);
+                addJumpPad(curX + tierW - 2.3, curY, -24.0, wIdx === 1);
+
+                if (wIdx === 0) {
+                    // Atlantis Coral Balconies + Updraft Vent
+                    addPlatform(curX + 2.0, nextY + 0.8, 4.4);
+                    if (tier === 1 || tier === 5) addWindZone(curX + tierW - 1.2, nextY - 1.5, 3.0, curY - nextY + 2.0, 0.15, -0.68, 'bottom');
+                } else if (wIdx === 1) {
+                    // Bio-Forest Trunk Shelves + Spore Hazard
                     addPlatform(curX + 2.2, nextY + 0.8, 4.2);
+                    if (tier === 2 || tier === 5) sporeClouds.push({ x: (curX + 2.8) * T, y: (curY - 3.0) * T, w: 4.0 * T, h: 2.5 * T, period: 210, activeLen: 90, phase: tier * 40 });
+                } else if (wIdx === 2) {
+                    // Clockwork Elevator Lifts + Pendulum Saw
+                    addMoving(curX + 2.2, curY - 0.6, curX + 2.2, nextY + 0.4, 3.8, 1.45);
+                } else if (wIdx === 3) {
+                    // Refinery Stack + Shield Pad + Exhaust Laser
+                    addPlatform(curX + 2.2, nextY + 0.8, 4.2);
+                    if (tier === 1) shieldPads.push({ x: (curX + 3.2) * T, y: curY * T - 14, w: 46, h: 14 });
+                    if (tier >= 4) addLaser(curX + 6.0, nextY - 2.6, 3.2, 130, 50, tier * 28);
+                } else {
+                    // Mirror Cathedral: Phase Bridges + Reverse Gravity Deck on Tier 4!
+                    if (tier % 2 === 1) addPhase(curX + 2.0, nextY + 0.6, 3.6, tier % 2);
+                    else addPlatform(curX + 2.2, nextY + 0.8, 4.2);
+                    if (tier === 4) {
+                        addGround(curX + 1.0, 1.5, tierW + 1.5, 1.0, 'wall', 'ice');
+                        reverseGravityZones.push({ x: (curX + 1.8) * T, y: 2.5 * T, w: (tierW - 2.0) * T, h: 4.5 * T });
+                    }
                 }
-                addEnemy(curX + 4.5, curY, pickEnemy(tier), curX + 1.2, curX + 6.8);
+
+                addEnemy(curX + 4.5, curY, pickEnemy(tier), curX + 1.2, curX + tierW - 2.5);
                 if (tier >= 2) {
-                    addSaw(curX + 8.5, nextY - 2.0, curX + 8.5, curY - 0.5, 1.5, 20);
+                    addSaw(curX + tierW - 1.0, nextY - 1.8, curX + tierW - 1.0, curY - 0.5, 1.5, 20);
                 }
-                curX += 10.5;
+                curX += tierW + 1.0;
                 curY = nextY;
             }
             addGround(curX, curY, 12, 11);
@@ -405,6 +469,7 @@
         } else {
             // =================================================================
             // STANDARD ACT II / KEY VAULT / SPOTLIGHT DARK / RHYTHM PHASE / GAUNTLET
+            // 8 Seeded Semantic Sector Modes tailored to every Stage Title!
             // =================================================================
             let curX = 13;
             const totalSectors = 6;
@@ -418,8 +483,28 @@
             const shouldHaveRelic = subIdx === 0 || subIdx === 8 || (wIdx >= 2 && subIdx === 4);
             const hasPhase = scenario === 'rhythm_phase' || scenario === 'gauntlet_act2' || wIdx === 4;
 
+            // Semantic score across 8 Act II sector modes so sibling stages get unique signatures
+            const modePool = [0, 1, 2, 3, 4, 5, 6, 7];
+            const mScores = {};
+            modePool.forEach((m) => { mScores[m] = 10 + ((idx * 3 + m * 5) % 9) + act2Rng() * 8; });
+            if (/muhur|kilit|hazine|vadi|esik/.test(levelText)) { mScores[0] += 35; mScores[7] += 30; }
+            if (/faz|ritim|prizma|toksik/.test(levelText)) { mScores[1] += 40; mScores[6] += 25; }
+            if (/ayna|ters|boyut/.test(levelText)) { mScores[2] += 40; }
+            if (/lazer|kalkan|vana|reaktor|cekirdek/.test(levelText)) { mScores[3] += 40; mScores[7] += 25; }
+            if (/labirent|cukur|golge|katedral|korluk/.test(levelText)) { mScores[4] += 40; }
+            if (/sarkac|disli|saat|batik/.test(levelText)) { mScores[5] += 45; }
+            if (/hiz|buhar|yanki|resif|orman/.test(levelText)) { mScores[6] += 40; }
+            const rankedModes = modePool.slice().sort((a, b) => mScores[b] - mScores[a]);
+            if (idx % 2 === 1 && rankedModes.length > 1) {
+                const tmpMode = rankedModes[0];
+                rankedModes[0] = rankedModes[1];
+                rankedModes[1] = tmpMode;
+            }
+
             for (let sIdx = 0; sIdx < totalSectors; sIdx++) {
-                const mode = (sIdx + idx) % 5;
+                const mode = rankedModes[sIdx % rankedModes.length];
+                const jW = Math.round(act2Rng() * 2); // 0..2 extra tiles variation per sector
+                const yStep = ((idx + sIdx) % 3 - 1) * 0.35;
 
                 // World 11 Underwater Bubbles or World 12 Spore Clouds or World 14 Shield Pads
                 if (wIdx === 0 && sIdx % 2 === 0) {
@@ -430,26 +515,24 @@
                 }
 
                 if (mode === 0) {
-                    // Dual Upper/Lower Branch + Optional Seal Key or Relic Chest
-                    const secW = 19;
+                    // Mode 0: Dual Upper/Lower Vault + Optional Seal Key or Relic Chest
+                    const secW = 19 + jW;
                     addGround(curX, 12, secW, 5);
-                    addPlatform(curX + 3.5, 7.6, 5.5);
-                    addPlatform(curX + 10.5, 5.4, 5.8);
+                    addPlatform(curX + 3.5, 7.6 + yStep, 5.5);
+                    addPlatform(curX + 10.5, 5.4 + yStep * 0.5, 5.8);
                     addJumpPad(curX + 1.8, 12, -25.0, wIdx === 1);
                     addEnemy(curX + 9.0, 12, pickEnemy(sIdx), curX + 3.0, curX + secW - 2.0);
-                    addEnemy(curX + 13.0, 5.4, pickEnemy(sIdx + 1), curX + 11.0, curX + 15.8);
+                    addEnemy(curX + 13.0, 5.4 + yStep * 0.5, pickEnemy(sIdx + 1), curX + 11.0, curX + 15.8);
 
                     if (targetKeys > 0 && sealKeys.length < targetKeys) {
-                        sealKeys.push({ x: (curX + 13.4) * T, y: 4.3 * T, id: `key_${idx}_${sealKeys.length}`, collected: false });
+                        sealKeys.push({ x: (curX + 13.4) * T, y: (4.3 + yStep * 0.5) * T, id: `key_${idx}_${sealKeys.length}`, collected: false });
                     }
-                    // World Relic Chest hidden on first standard / mid rhythm / gauntlet levels
-                    if (shouldHaveRelic && relicChests.length === 0 && sIdx === 2) {
+                    if (shouldHaveRelic && relicChests.length === 0 && sIdx <= 2) {
                         if (subIdx === 8 && wIdx >= 2) {
-                            // Vault under cracked block for Ground Slam discovery!
                             addGround(curX + 10.0, 8.6, 2.5, 0.8, 'platform');
                             crackedBlocks.push({ x: (curX + 13.2) * T, y: 11.2 * T, w: 2.2 * T, h: 0.8 * T, broken: false });
                             relicChests.push({
-                                x: (curX + 14.0) * T, y: 4.4 * T,
+                                x: (curX + 14.0) * T, y: (4.4 + yStep * 0.5) * T,
                                 chestId: wTheme.relicChestId,
                                 rewardName: wTheme.relicRewardName,
                                 cosmeticId: wTheme.relicCosmeticId,
@@ -457,7 +540,7 @@
                             });
                         } else {
                             relicChests.push({
-                                x: (curX + 13.5) * T, y: 4.4 * T,
+                                x: (curX + 13.5) * T, y: (4.4 + yStep * 0.5) * T,
                                 chestId: wTheme.relicChestId,
                                 rewardName: wTheme.relicRewardName,
                                 cosmeticId: wTheme.relicCosmeticId,
@@ -467,15 +550,16 @@
                     }
                     curX += secW;
                 } else if (mode === 1) {
-                    // Phase Blocks / Jump-Toggle Rhythm Pit
-                    const secW = 20;
+                    // Mode 1: Phase Blocks / Jump-Toggle Rhythm Pit
+                    const secW = 20 + jW;
                     addHazard(curX, 13.5, secW, 3.5);
                     addGround(curX, 14.2, secW, 2.8);
                     for (let p = 0; p < 4; p++) {
+                        const py = 10.2 - (p % 2) * 1.35 + yStep * 0.5;
                         if (hasPhase) {
-                            addPhase(curX + 1.2 + p * 4.5, 10.2 - (p % 2) * 1.4, 3.2, p % 2);
+                            addPhase(curX + 1.2 + p * 4.5, py, 3.2, p % 2);
                         } else {
-                            addCrumble(curX + 1.2 + p * 4.5, 10.2 - (p % 2) * 1.3, 2.8);
+                            addCrumble(curX + 1.2 + p * 4.5, py, 2.9);
                         }
                         if (p === 2) {
                             addSaw(curX + 1.2 + p * 4.5 + 1.5, 4.5, curX + 1.2 + p * 4.5 + 1.5, 10.5, 1.65, 20);
@@ -486,12 +570,11 @@
                     }
                     curX += secW;
                 } else if (mode === 2) {
-                    // Reverse Gravity or Wind/Gear Elevated Crossing
-                    const secW = 21;
+                    // Mode 2: Reverse Gravity (W15) or Updraft Wind Crossing
+                    const secW = 21 + jW;
                     if (wIdx === 4) {
-                        // Mirror World Reverse Gravity Walk Under Safe Ceiling!
                         addGround(curX, 12, 5, 5);
-                        addGround(curX + 3, 1.4, secW - 6, 1.2, 'ground', 'ice'); // Ceiling track
+                        addGround(curX + 3, 1.4, secW - 6, 1.2, 'ground', 'ice');
                         addHazard(curX + 5, 13.5, secW - 10, 3.5);
                         addGround(curX + 5, 14.2, secW - 10, 2.8);
                         reverseGravityZones.push({ x: (curX + 4.5) * T, y: 2.6 * T, w: (secW - 9) * T, h: 10.0 * T });
@@ -504,55 +587,100 @@
                         addHazard(curX, 13.5, secW, 3.5);
                         addGround(curX, 14.2, secW, 2.8);
                         addWindZone(curX + 1.5, 2.8, 4.5, 10.4, 0.2, -0.74, 'bottom');
-                        addPlatform(curX + 7.0, 6.8, 6.2);
-                        addEnemy(curX + 10.0, 6.8, pickEnemy(sIdx + 2), curX + 7.4, curX + 12.8);
-                        addMoving(curX + 14.2, 7.6, curX + 18.8, 9.8, 3.2, 1.5);
+                        addPlatform(curX + 7.0, 6.8 + yStep, 6.2);
+                        addEnemy(curX + 10.0, 6.8 + yStep, pickEnemy(sIdx + 2), curX + 7.4, curX + 12.8);
+                        addMoving(curX + 14.2, 7.6, curX + secW - 3.4, 9.8, 3.2, 1.5);
                         if (targetKeys > 0 && sealKeys.length < targetKeys) {
-                            sealKeys.push({ x: (curX + 10.0) * T, y: 5.5 * T, id: `key_${idx}_${sealKeys.length}`, collected: false });
+                            sealKeys.push({ x: (curX + 10.0) * T, y: (5.5 + yStep) * T, id: `key_${idx}_${sealKeys.length}`, collected: false });
                         }
                     }
                     curX += secW;
                 } else if (mode === 3) {
-                    // Laser & Cracked Floor / Shield Bastion
-                    const secW = 20;
+                    // Mode 3: Laser & Cracked Floor / Shield Bastion
+                    const secW = 20 + jW;
                     addGround(curX, 11.5, secW, 5.5);
-                    addGround(curX + 2.0, 6.6, secW - 4.0, 0.9, 'wall', 'normal');
-                    addLaser(curX + 5.5, 7.5, 4.0, 128, 56, 0);
-                    addLaser(curX + 13.5, 7.5, 4.0, 128, 56, 60);
+                    const roofW = (wIdx >= 2) ? (secW - 6.0) : (secW - 4.0);
+                    addGround(curX + 2.0, 6.6, roofW, 0.9, 'wall', 'normal');
+                    addLaser(curX + 5.5, 7.5, 4.0, 128, 56, (idx * 15) % 80);
+                    addLaser(curX + 13.5, 7.5, 4.0, 128, 56, ((idx * 15) + 60) % 120);
                     if (wIdx === 3) {
                         shieldPads.push({ x: (curX + 9.2) * T, y: 11.5 * T - 14, w: 48, h: 14 });
                     }
                     addEnemy(curX + 9.5, 11.5, pickEnemy(sIdx), curX + 6.5, curX + 12.8);
                     addJumpPad(curX + 0.8, 11.5, -24.8, wIdx === 1);
-                    addEnemy(curX + 10.0, 6.6, 'sniper', curX + 4.0, curX + secW - 4.0);
+                    addEnemy(curX + 9.5, 6.6, 'sniper', curX + 3.8, curX + 2.0 + roofW - 0.8);
                     if (wIdx >= 2) {
-                        crackedBlocks.push({ x: (curX + 16.2) * T, y: 6.6 * T, w: 1.8 * T, h: 0.9 * T, broken: false });
+                        crackedBlocks.push({ x: (curX + 2.0 + roofW) * T, y: 6.6 * T, w: 2.0 * T, h: 0.9 * T, broken: false });
                     }
                     if (targetKeys > 0 && sealKeys.length < targetKeys) {
-                        sealKeys.push({ x: (curX + 11.0) * T, y: 5.4 * T, id: `key_${idx}_${sealKeys.length}`, collected: false });
+                        sealKeys.push({ x: (curX + 10.5) * T, y: 5.4 * T, id: `key_${idx}_${sealKeys.length}`, collected: false });
                     }
                     curX += secW;
-                } else {
-                    // Teleporter & Wall-Climb Chimney
-                    const secW = 19;
+                } else if (mode === 4) {
+                    // Mode 4: Teleporter & Wall-Climb Chimney
+                    const secW = 19 + jW;
                     addGround(curX, 12, 9, 5);
                     addGround(curX + 7.5, 2.5, 1.8, 9.5, 'wall', 'normal');
+                    const outPlatY = 6.8 + yStep * 0.5;
                     teleporters.push({
                         x1: (curX + 5.8) * T, y1: 12 * T - 56,
-                        x2: (curX + 11.2) * T, y2: 6.8 * T - 56,
+                        x2: (curX + 11.2) * T, y2: outPlatY * T - 56,
                         color: wTheme.themeColor
                     });
                     addHazard(curX + 9, 13.5, secW - 9, 3.5);
                     addGround(curX + 9, 14.2, secW - 9, 2.8);
-                    addPlatform(curX + 10.2, 6.8, 6.8);
-                    addEnemy(curX + 14.0, 6.8, pickEnemy(sIdx + 1), curX + 11.5, curX + 16.5);
+                    addPlatform(curX + 10.2, outPlatY, Math.max(6.4, secW - 11.2));
+                    addEnemy(curX + 14.0, outPlatY, pickEnemy(sIdx + 1), curX + 11.5, curX + secW - 1.5);
                     if (targetKeys > 0 && sealKeys.length < targetKeys) {
-                        sealKeys.push({ x: (curX + 14.5) * T, y: 5.5 * T, id: `key_${idx}_${sealKeys.length}`, collected: false });
+                        sealKeys.push({ x: (curX + 14.5) * T, y: (outPlatY - 1.3) * T, id: `key_${idx}_${sealKeys.length}`, collected: false });
+                    }
+                    curX += secW;
+                } else if (mode === 5) {
+                    // Mode 5: Moving Gear Pendulum Pit & Sniper Island
+                    const secW = 20 + jW;
+                    addHazard(curX, 13.5, secW, 3.5);
+                    addGround(curX, 14.2, secW, 2.8);
+                    addMoving(curX + 1.0, 10.2, curX + 5.6, 8.4 + yStep, 3.3, 1.45);
+                    addPlatform(curX + 7.2, 7.6 + yStep, 5.2);
+                    addEnemy(curX + 9.6, 7.6 + yStep, 'sniper', curX + 7.6, curX + 11.9);
+                    addSaw(curX + 13.5, 4.2, curX + 13.5, 10.5, 1.65, 21);
+                    addMoving(curX + 14.2, 8.8, curX + secW - 3.6, 10.2, 3.3, 1.5);
+                    if (targetKeys > 0 && sealKeys.length < targetKeys) {
+                        sealKeys.push({ x: (curX + 9.8) * T, y: (6.4 + yStep) * T, id: `key_${idx}_${sealKeys.length}`, collected: false });
+                    }
+                    curX += secW;
+                } else if (mode === 6) {
+                    // Mode 6: Turbo Ramp & Triple-Bounce Canopy
+                    const secW = 20 + jW;
+                    addGround(curX, 11.8, 7.5, 5.2, 'ground', 'boost');
+                    addJumpPad(curX + 5.8, 11.8, -24.8, wIdx === 1);
+                    addHazard(curX + 7.5, 13.5, secW - 7.5, 3.5);
+                    addGround(curX + 7.5, 14.2, secW - 7.5, 2.8);
+                    addPlatform(curX + 8.8, 7.4 + yStep, 4.8, wTheme.defaultSurface);
+                    addCrumble(curX + 15.0, 8.8, 3.2);
+                    addEnemy(curX + 11.0, 7.4 + yStep, pickEnemy(sIdx), curX + 9.1, curX + 13.2);
+                    if (targetKeys > 0 && sealKeys.length < targetKeys) {
+                        sealKeys.push({ x: (curX + 11.2) * T, y: (6.2 + yStep) * T, id: `key_${idx}_${sealKeys.length}`, collected: false });
+                    }
+                    curX += secW;
+                } else {
+                    // Mode 7: Sub-Maze Sanctuary & Cracked Secret Alcove
+                    const secW = 20 + jW;
+                    addGround(curX, 11.5, secW, 5.5);
+                    addPlatform(curX + 4.0, 7.8 + yStep, 5.2);
+                    addPlatform(curX + 11.0, 6.0 + yStep * 0.5, 5.4);
+                    if (wIdx === 0) bubbleStations.push({ x: (curX + 9.5) * T, y: 10.6 * T, r: 22 });
+                    else if (wIdx === 1) sporeClouds.push({ x: (curX + 8.0) * T, y: 8.6 * T, w: 4.5 * T, h: 2.8 * T, period: 205, activeLen: 88, phase: sIdx * 35 });
+                    else if (wIdx === 3) shieldPads.push({ x: (curX + 13.0) * T, y: 11.5 * T - 14, w: 48, h: 14 });
+                    addEnemy(curX + 7.0, 11.5, pickEnemy(sIdx), curX + 2.5, curX + 12.5);
+                    addEnemy(curX + 15.5, 11.5, pickEnemy(sIdx + 2), curX + 11.5, curX + secW - 1.5);
+                    if (targetKeys > 0 && sealKeys.length < targetKeys) {
+                        sealKeys.push({ x: (curX + 13.5) * T, y: (4.8 + yStep * 0.5) * T, id: `key_${idx}_${sealKeys.length}`, collected: false });
                     }
                     curX += secW;
                 }
 
-                // Checkpoint Bastion at midpoint + sub-boss arena for subIdx === 4
+                // Checkpoint Bastion at midpoint
                 if (sIdx === 2) {
                     addGround(curX, 11, 13, 6);
                     checkpoints.push({ x: (curX + 2.2) * T, y: 11 * T - 64 });
@@ -669,7 +797,9 @@
         const allowSub = !info.isBossLevel && scenario !== 'escape_chase' && scenario !== 'vertical_ascent' && (subIdx === 0 || subIdx === 8);
         const subChamber = (allowSub && typeof attachSubPlatformChamberToLevel === 'function')
             ? attachSubPlatformChamberToLevel({
-                levelIndex: 80 + idx % 20,
+                levelIndex: 100 + idx,
+                levelInfo: info,
+                isAct2Mode: true,
                 isTrollMode: false,
                 isBossLevel: false,
                 solids, mysteryBlocks, hazards, coins, enemies,
