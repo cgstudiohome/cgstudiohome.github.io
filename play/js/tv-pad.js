@@ -359,6 +359,9 @@
         _hostLastRelayCtxKey: "",
         _hostChannels: [],
         _hostHeartbeatTimer: null,
+        _hostSessionToken: 0,
+        _hostLastActivityAt: 0,
+        _hostHealthCheckInFlight: false,
         _introStageTimer: null,
         _introStage: 1,
         _introShownThisRun: false,
@@ -555,14 +558,66 @@
             }
         },
 
+        isHostConnectionHealthy() {
+            if (this.hostState !== "connected" || !this.hostCode) return false;
+            const now = Date.now();
+            if (this.hostTransport === "webrtc_lan") {
+                const anyOpen = this._hostChannels.some((c) => c && c.readyState === "open");
+                if (!anyOpen) return false;
+                if (this._hostPc && ["closed", "failed", "disconnected"].includes(this._hostPc.connectionState)) {
+                    return false;
+                }
+                if (this._hostLastActivityAt > 0 && (now - this._hostLastActivityAt) > 10000) {
+                    return false;
+                }
+                return true;
+            }
+            if (this.hostTransport === "firebase_relay") {
+                if (!this._hostRelayTimer) return false;
+                if (this._hostLastActivityAt > 0 && (now - this._hostLastActivityAt) > 15000) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        },
+
+        async verifyHostHealthAsync(code, token) {
+            if (!code || token !== this._hostSessionToken || this._hostHealthCheckInFlight) return;
+            this._hostHealthCheckInFlight = true;
+            try {
+                const res = await fetch(`${RTDB_PAD_BASE}/${code}/state.json`, { cache: "no-store" });
+                if (token !== this._hostSessionToken || this.hostCode !== code) return;
+                if (res.ok) {
+                    const st = await res.json();
+                    if (st === "disconnected" || st === null) {
+                        const modal = document.getElementById("screen-tv-pad");
+                        const modalOpen = Boolean(modal && !modal.classList.contains("hidden"));
+                        if (modalOpen) {
+                            this.startHostSession();
+                        } else {
+                            this.stopHostSession(true);
+                        }
+                    }
+                }
+            } catch (e) {
+            } finally {
+                this._hostHealthCheckInFlight = false;
+            }
+        },
+
         openHostModal() {
             const modal = document.getElementById("screen-tv-pad");
             if (!modal) return;
             modal.classList.remove("hidden");
-            if (!this.hostCode || this.hostState === "idle") {
+            const staleHandshake = (this.hostState === "handshake" && (Date.now() - (this._hostAnswerAt || 0)) > 6500);
+            if (!this.hostCode || this.hostState === "idle" || (this.hostState === "connected" && !this.isHostConnectionHealthy()) || staleHandshake) {
                 this.startHostSession();
             } else {
                 this.renderHostModalUI();
+                if (this.hostState === "connected") {
+                    this.verifyHostHealthAsync(this.hostCode, this._hostSessionToken);
+                }
             }
             if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
                 window.MarinextTV.scheduleFocusSync(60);
@@ -578,6 +633,7 @@
         },
 
         async stopHostSession(deleteRemote = true) {
+            this._hostSessionToken++;
             const prevCode = this.hostCode;
             const prevName = this.hostPadName;
             const prevTransport = this.hostTransport;
@@ -586,17 +642,35 @@
             if (this._hostPollTimer) { clearInterval(this._hostPollTimer); this._hostPollTimer = null; }
             if (this._hostRelayTimer) { clearInterval(this._hostRelayTimer); this._hostRelayTimer = null; }
             if (this._hostHeartbeatTimer) { clearInterval(this._hostHeartbeatTimer); this._hostHeartbeatTimer = null; }
-            this._hostChannels.forEach((ch) => { try { ch.close(); } catch (e) {} });
+            this._hostChannels.forEach((ch) => {
+                if (!ch) return;
+                ch.onopen = null;
+                ch.onmessage = null;
+                ch.onclose = null;
+                ch.onerror = null;
+                try { ch.close(); } catch (e) {}
+            });
             this._hostChannels = [];
-            if (this._hostPc) { try { this._hostPc.close(); } catch (e) {} this._hostPc = null; }
+            if (this._hostPc) {
+                this._hostPc.onicecandidate = null;
+                this._hostPc.ondatachannel = null;
+                this._hostPc.onconnectionstatechange = null;
+                this._hostPc.oniceconnectionstatechange = null;
+                try { this._hostPc.close(); } catch (e) {}
+                this._hostPc = null;
+            }
 
             this.hostCode = "";
             this.hostState = "idle";
             this.hostTransport = "";
             this.hostLatencyMs = 0;
             this.hostPadName = "";
+            this._hostOfferReady = false;
             this._hostAnswerApplied = false;
+            this._hostAnswerAt = 0;
             this._hostAppliedPadIceCount = 0;
+            this._hostLastActivityAt = 0;
+            this._hostHealthCheckInFlight = false;
             this._hostLastEventId = 0;
             this._hostLastRelaySeq = 0;
             this._hostLastCtxJson = "";
@@ -607,12 +681,17 @@
                 window.MarinextTV.setPhonePadConnected(false, prevName, prevTransport, this.hostSourceKind);
             }
             this.syncTvPadMapButtonUI();
-            if (wasConnected && window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
-                window.MarinextAnalytics.logEvent("tv_pad_disconnected", {
-                    gamepad_name: prevName || "Phone Gamepad",
-                    pad_transport: prevTransport || "webrtc_lan",
-                    tv_input_mode: this.hostSourceKind || "phone_pad"
-                });
+            if (wasConnected) {
+                if (window.game && typeof window.game.showQuickToast === "function") {
+                    window.game.showQuickToast(txt("tvPadDisconnectedToast"), "#fbbf24", 3200);
+                }
+                if (window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
+                    window.MarinextAnalytics.logEvent("tv_pad_disconnected", {
+                        gamepad_name: prevName || "Phone Gamepad",
+                        pad_transport: prevTransport || "webrtc_lan",
+                        tv_input_mode: this.hostSourceKind || "phone_pad"
+                    });
+                }
             }
             if (deleteRemote && prevCode) {
                 try { fetch(`${RTDB_PAD_BASE}/${prevCode}.json`, { method: "DELETE", keepalive: true }).catch(() => {}); } catch (e) {}
@@ -642,14 +721,19 @@
 
         async startHostSession() {
             await this.stopHostSession(true);
+            const token = ++this._hostSessionToken;
             const code = await this.generateUniqueCode();
+            if (token !== this._hostSessionToken) return;
+
             this.hostCode = code;
             this.hostState = "waiting";
             this.hostTransport = "";
             this.hostPadName = "";
             this._hostOfferReady = false;
             this._hostAnswerApplied = false;
+            this._hostAnswerAt = 0;
             this._hostAppliedPadIceCount = 0;
+            this._hostLastActivityAt = 0;
             this._hostLastEventId = 0;
             this._hostLastRelaySeq = 0;
             this._hostLastCtxJson = "";
@@ -671,9 +755,13 @@
                     const pc = new RTCPeerConnection({
                         iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
                     });
+                    if (token !== this._hostSessionToken) {
+                        try { pc.close(); } catch (e) {}
+                        return;
+                    }
                     this._hostPc = pc;
                     const pushCandidate = (cand) => {
-                        if (!cand) return;
+                        if (!cand || token !== this._hostSessionToken) return;
                         localCandidates.push(cand.toJSON ? cand.toJSON() : cand);
                         if (this._hostOfferReady && this.hostCode === code) {
                             fetch(`${RTDB_PAD_BASE}/${code}.json`, {
@@ -689,17 +777,39 @@
                     pc.onicecandidate = (ev) => {
                         if (ev.candidate) pushCandidate(ev.candidate);
                     };
+                    const checkPcDrop = () => {
+                        if (token !== this._hostSessionToken || this._hostPc !== pc) return;
+                        const st = pc.connectionState || pc.iceConnectionState || "";
+                        if ((st === "failed" || st === "closed") && this.hostState === "connected" && this.hostTransport === "webrtc_lan") {
+                            this.stopHostSession(true);
+                        } else if (st === "disconnected" && this.hostState === "connected" && this.hostTransport === "webrtc_lan") {
+                            setTimeout(() => {
+                                if (token !== this._hostSessionToken || this._hostPc !== pc) return;
+                                if (this.hostState === "connected" && this.hostTransport === "webrtc_lan") {
+                                    const cur = pc.connectionState || pc.iceConnectionState || "";
+                                    if (cur !== "connected" && cur !== "completed") {
+                                        this.stopHostSession(true);
+                                    }
+                                }
+                            }, 2500);
+                        }
+                    };
+                    pc.onconnectionstatechange = checkPcDrop;
+                    pc.oniceconnectionstatechange = checkPcDrop;
 
                     const chPad = pc.createDataChannel("pad", { ordered: false, maxRetransmits: 0 });
                     const chCmd = pc.createDataChannel("cmd", { ordered: true });
-                    this.bindHostDataChannel(chPad);
-                    this.bindHostDataChannel(chCmd);
+                    this.bindHostDataChannel(chPad, token);
+                    this.bindHostDataChannel(chCmd, token);
                     pc.ondatachannel = (ev) => {
-                        if (ev && ev.channel) this.bindHostDataChannel(ev.channel);
+                        if (token !== this._hostSessionToken) return;
+                        if (ev && ev.channel) this.bindHostDataChannel(ev.channel, token);
                     };
 
                     const offer = await pc.createOffer();
+                    if (token !== this._hostSessionToken) return;
                     await pc.setLocalDescription(offer);
+                    if (token !== this._hostSessionToken) return;
                     await new Promise((resolve) => {
                         if (pc.iceGatheringState === "complete") return resolve();
                         const timer = setTimeout(resolve, 900);
@@ -712,12 +822,14 @@
                         };
                         pc.addEventListener("icegatheringstatechange", onState);
                     });
+                    if (token !== this._hostSessionToken) return;
                     offerPayload = JSON.stringify(pc.localDescription);
                 } catch (e) {
                     offerPayload = "";
                 }
             }
 
+            if (token !== this._hostSessionToken) return;
             this._hostOfferReady = true;
             try {
                 await fetch(`${RTDB_PAD_BASE}/${code}.json`, {
@@ -733,37 +845,69 @@
                 });
             } catch (e) {}
 
-            this._hostPollTimer = setInterval(() => this.pollHostSignaling(code), 550);
-            this._hostHeartbeatTimer = setInterval(() => this.pushHostContextIfChanged(false), 1200);
+            if (token !== this._hostSessionToken) return;
+            this._hostPollTimer = setInterval(() => this.pollHostSignaling(code, token), 550);
+            this._hostHeartbeatTimer = setInterval(() => {
+                if (token !== this._hostSessionToken || this.hostCode !== code) return;
+                this.pushHostContextIfChanged(false);
+                if (this.hostState === "connected") {
+                    const now = Date.now();
+                    if (this.hostTransport === "webrtc_lan") {
+                        const anyOpen = this._hostChannels.some((c) => c && c.readyState === "open");
+                        if (!anyOpen || (this._hostLastActivityAt > 0 && (now - this._hostLastActivityAt) > 11000)) {
+                            this.stopHostSession(true);
+                            return;
+                        }
+                    } else if (this.hostTransport === "firebase_relay") {
+                        if (this._hostLastActivityAt > 0 && (now - this._hostLastActivityAt) > 16000) {
+                            this.stopHostSession(true);
+                            return;
+                        }
+                    }
+                    if (this._hostLastActivityAt > 0 && (now - this._hostLastActivityAt) > 3500) {
+                        this.verifyHostHealthAsync(code, token);
+                    }
+                }
+            }, 1200);
         },
 
-        bindHostDataChannel(ch) {
+        bindHostDataChannel(ch, token) {
             if (!ch || this._hostChannels.includes(ch)) return;
+            const sessionTok = typeof token === "number" ? token : this._hostSessionToken;
             this._hostChannels.push(ch);
-            ch.onopen = () => {
+            const onOpen = () => {
+                if (sessionTok !== this._hostSessionToken) return;
+                this._hostLastActivityAt = Date.now();
                 if (this.hostState !== "connected" || this.hostTransport !== "webrtc_lan") {
                     this.activateConnectedPad("webrtc_lan", this.hostPadName || "Phone Gamepad", this.hostSourceKind);
                 }
                 this.pushHostContextIfChanged(true);
             };
+            ch.onopen = onOpen;
             ch.onmessage = (ev) => {
+                if (sessionTok !== this._hostSessionToken) return;
                 try {
                     const msg = JSON.parse(ev.data);
                     this.handleIncomingPadPayload(msg, (msg && msg.t === "e") ? null : ch);
                 } catch (e) {}
             };
             ch.onclose = () => {
-                const anyOpen = this._hostChannels.some((c) => c.readyState === "open");
+                if (sessionTok !== this._hostSessionToken) return;
+                const anyOpen = this._hostChannels.some((c) => c && c.readyState === "open");
                 if (!anyOpen && this.hostState === "connected" && this.hostTransport === "webrtc_lan") {
                     this.stopHostSession(true);
                 }
             };
+            if (ch.readyState === "open") {
+                onOpen();
+            }
         },
 
         getHostContextObj() {
             const game = window.game;
             const p = game && game.player;
             const tv = window.MarinextTV;
+            const activeLang = (game && game.lang) || "tr";
             if (this._remoteEditingEl && (!this._remoteEditingEl.isConnected || !tv || !tv.isVisibleElement(this._remoteEditingEl))) {
                 this._remoteEditingEl.classList.remove("tv-remote-typing-active");
                 this._remoteEditingEl = null;
@@ -785,8 +929,25 @@
                 multiline: editTarget.tagName === "TEXTAREA"
             } : null;
 
+            const topScreen = tv && typeof tv.getActiveScreenContainer === "function" ? tv.getActiveScreenContainer() : null;
+            const modalEl = document.getElementById("screen-modal");
+            const modalOpen = Boolean(modalEl && !modalEl.classList.contains("hidden") && (!topScreen || topScreen.id === "screen-modal"));
+            const isModalBtnVis = (id) => {
+                const b = document.getElementById(id);
+                return Boolean(b && !b.classList.contains("hidden") && !b.disabled && (!tv || tv.isVisibleElement(b)));
+            };
+            const modalActions = modalOpen ? {
+                open: true,
+                kind: (game && game.state) || "modal",
+                restart: isModalBtnVis("btn-restart"),
+                map: isModalBtnVis("btn-to-map"),
+                next: isModalBtnVis("btn-next-level"),
+                resume: isModalBtnVis("btn-resume")
+            } : null;
+
             return {
                 t: "ctx",
+                lang: activeLang,
                 mode: (tv && tv.isGameplayActive()) ? "playing" : "menu",
                 fire: Boolean(p && p.hasFire),
                 dash: Boolean(game && typeof game.isAbilityUnlocked === "function" && game.isAbilityUnlocked("dash")),
@@ -795,7 +956,8 @@
                 dashCd: Boolean(p && p.dashCooldown > 0),
                 slamCd: Boolean(!p || p.onGround || p.inReverseGravity),
                 slowCd: Boolean(game && ((game.timeSlowCooldown || 0) > 0 || (game.timeSlowTimer || 0) > 0)),
-                textInput
+                textInput,
+                modalActions
             };
         },
 
@@ -813,7 +975,10 @@
             const tiKey = obj.textInput
                 ? `1:${obj.textInput.editing ? 1 : 0}:${obj.textInput.fieldId}:${obj.textInput.value.length}`
                 : "0";
-            const relayKey = `${obj.mode}|${obj.fire ? 1 : 0}|${obj.dash ? 1 : 0}|${obj.slam ? 1 : 0}|${obj.slow ? 1 : 0}|${tiKey}`;
+            const mKey = obj.modalActions
+                ? `1:${obj.modalActions.restart ? 1 : 0}${obj.modalActions.map ? 1 : 0}${obj.modalActions.next ? 1 : 0}${obj.modalActions.resume ? 1 : 0}`
+                : "0";
+            const relayKey = `${obj.lang}|${obj.mode}|${obj.fire ? 1 : 0}|${obj.dash ? 1 : 0}|${obj.slam ? 1 : 0}|${obj.slow ? 1 : 0}|${tiKey}|${mKey}`;
             if (this.hostCode && (force || relayKey !== this._hostLastRelayCtxKey) &&
                 (this.hostTransport === "firebase_relay" || this.hostState === "connected" || force)) {
                 this._hostLastRelayCtxKey = relayKey;
@@ -831,13 +996,19 @@
             this.pushHostContextIfChanged(force);
         },
 
-        async pollHostSignaling(code) {
-            if (this.hostCode !== code) return;
+        async pollHostSignaling(code, token) {
+            const tok = typeof token === "number" ? token : this._hostSessionToken;
+            if (tok !== this._hostSessionToken || this.hostCode !== code) return;
             try {
                 const res = await fetch(`${RTDB_PAD_BASE}/${code}.json`, { cache: "no-store" });
-                if (!res.ok) return;
+                if (!res.ok || tok !== this._hostSessionToken || this.hostCode !== code) return;
                 const data = await res.json();
-                if (!data) return;
+                if (!data || tok !== this._hostSessionToken || this.hostCode !== code) return;
+
+                if (data.state === "disconnected") {
+                    this.stopHostSession(true);
+                    return;
+                }
 
                 if (data.padName) {
                     this.hostPadName = String(data.padName).slice(0, 64);
@@ -854,6 +1025,7 @@
                             await this._hostPc.setRemoteDescription(new RTCSessionDescription(JSON.parse(data.answer)));
                         } catch (e) {}
                     }
+                    if (tok !== this._hostSessionToken || this.hostCode !== code) return;
                 }
 
                 if (data.padIce && this._hostPc && this._hostAnswerApplied) {
@@ -866,6 +1038,7 @@
                             }
                         }
                     } catch (e) {}
+                    if (tok !== this._hostSessionToken || this.hostCode !== code) return;
                 }
 
                 if (this._hostAnswerApplied && this.hostTransport !== "webrtc_lan") {
@@ -879,14 +1052,26 @@
         },
 
         activateConnectedPad(transport, padName, sourceKind) {
+            const token = this._hostSessionToken;
             this.hostState = "connected";
             this.hostTransport = transport;
             this.hostPadName = padName || "Phone Gamepad";
             this.hostSourceKind = sourceKind || (this.hostPadName.includes("App") ? "app_pad" : "phone_pad");
+            this._hostLastActivityAt = Date.now();
+            this._hostLastEventId = 0;
+            this._hostLastRelaySeq = 0;
+            this._hostLastCtxJson = "";
+            this._hostLastRelayCtxKey = "";
 
-            if (transport === "webrtc_lan" && this._hostPollTimer) {
-                clearInterval(this._hostPollTimer);
-                this._hostPollTimer = null;
+            if (transport === "webrtc_lan") {
+                if (this._hostPollTimer) {
+                    clearInterval(this._hostPollTimer);
+                    this._hostPollTimer = null;
+                }
+                if (this._hostRelayTimer) {
+                    clearInterval(this._hostRelayTimer);
+                    this._hostRelayTimer = null;
+                }
             }
             if (transport === "firebase_relay" && !this._hostRelayTimer) {
                 if (this._hostPollTimer) {
@@ -894,7 +1079,7 @@
                     this._hostPollTimer = null;
                 }
                 const code = this.hostCode;
-                this._hostRelayTimer = setInterval(() => this.pollHostRelay(code), 85);
+                this._hostRelayTimer = setInterval(() => this.pollHostRelay(code, token), 85);
             }
 
             if (window.MarinextTV && typeof window.MarinextTV.setPhonePadConnected === "function") {
@@ -918,21 +1103,22 @@
                 window.game.showQuickToast(txt("tvPadConnectedToast", { mode: modeLbl }), "#06d6a0", 3600);
             }
             setTimeout(() => {
-                if (this.hostState === "connected") {
+                if (token === this._hostSessionToken && this.hostState === "connected") {
                     this.closeHostModal();
                 }
             }, 1100);
         },
 
-        async pollHostRelay(code) {
-            if (this.hostCode !== code || this.hostState !== "connected" || this.hostTransport !== "firebase_relay") return;
+        async pollHostRelay(code, token) {
+            const tok = typeof token === "number" ? token : this._hostSessionToken;
+            if (tok !== this._hostSessionToken || this.hostCode !== code || this.hostState !== "connected" || this.hostTransport !== "firebase_relay") return;
             try {
                 const res = await fetch(`${RTDB_PAD_BASE}/${code}/relay.json`, { cache: "no-store" });
-                if (!res.ok) return;
+                if (!res.ok || tok !== this._hostSessionToken || this.hostCode !== code) return;
                 const raw = await res.json();
                 if (!raw || typeof raw !== "string") return;
                 const msg = JSON.parse(raw);
-                if (msg && msg.seq && msg.seq === this._hostLastRelaySeq) return;
+                if (msg && msg.t !== "bye" && msg.seq && msg.seq === this._hostLastRelaySeq) return;
                 if (msg && msg.seq) this._hostLastRelaySeq = msg.seq;
                 this.handleIncomingPadPayload(msg, null);
             } catch (e) {}
@@ -940,9 +1126,13 @@
 
         handleIncomingPadPayload(msg, replyCh) {
             if (!msg || typeof msg !== "object") return;
+            this._hostLastActivityAt = Date.now();
             if (msg.t === "ping") {
-                if (replyCh && replyCh.readyState === "open") {
-                    try { replyCh.send(JSON.stringify({ t: "pong", ts: msg.ts })); } catch (e) {}
+                const ch = (replyCh && replyCh.readyState === "open")
+                    ? replyCh
+                    : this._hostChannels.find((c) => c && c.readyState === "open");
+                if (ch) {
+                    try { ch.send(JSON.stringify({ t: "pong", ts: msg.ts })); } catch (e) {}
                 }
                 return;
             }
@@ -1009,10 +1199,30 @@
                 });
             }
 
-            if (msg.ev && msg.eid && msg.eid !== this._hostLastEventId) {
+            if (msg.ev && msg.eid) {
+                if (msg.eid === 1 && this._hostLastEventId > 1) {
+                    this._hostLastEventId = 0;
+                }
+                if (msg.eid === this._hostLastEventId) return;
                 this._hostLastEventId = msg.eid;
                 const isPlaying = tv.isGameplayActive();
                 const ev = msg.ev;
+                const modalActionMap = {
+                    modal_restart: "btn-restart",
+                    modal_map: "btn-to-map",
+                    modal_next: "btn-next-level",
+                    modal_resume: "btn-resume"
+                };
+                if (modalActionMap[ev]) {
+                    const modalEl = document.getElementById("screen-modal");
+                    const btn = document.getElementById(modalActionMap[ev]);
+                    if (modalEl && !modalEl.classList.contains("hidden") && btn && !btn.classList.contains("hidden") && !btn.disabled) {
+                        try { btn.click(); } catch (e) {}
+                        this.pushHostContextIfChanged(true);
+                        tv.scheduleFocusSync(60);
+                    }
+                    return;
+                }
                 if (ev === "pause") {
                     if (game) {
                         if (isPlaying) game.pauseGame();
@@ -1106,7 +1316,18 @@
         _clientHeld: { l: 0, r: 0, j: 0 },
         _clientSeq: 0,
         _clientEventId: 0,
+        _clientConnectToken: 0,
+        _clientHostLang: "",
         _clientTouchMap: new Map(),
+
+        clientTxt(key, vars) {
+            const langCode = this._clientHostLang || (window.game && window.game.lang) || "tr";
+            if (window.getMarinextBillingText) {
+                const res = window.getMarinextBillingText(langCode, key, vars);
+                if (res) return res;
+            }
+            return txt(key, vars);
+        },
 
         sendMobileRemoteText(msgType, valStr) {
             if (this.clientState !== "connected") return;
@@ -1115,8 +1336,10 @@
             if (typeof valStr === "string") obj.val = valStr;
             const raw = JSON.stringify(obj);
             if (this.clientTransport === "webrtc_lan") {
-                const targetCh = this._clientCmdCh || this._clientPadCh;
-                if (targetCh && targetCh.readyState === "open") {
+                const openCmd = (this._clientCmdCh && this._clientCmdCh.readyState === "open") ? this._clientCmdCh : null;
+                const openPad = (this._clientPadCh && this._clientPadCh.readyState === "open") ? this._clientPadCh : null;
+                const targetCh = openCmd || openPad;
+                if (targetCh) {
                     try { targetCh.send(raw); } catch (e) {}
                 }
             } else if (this.clientCode) {
@@ -1194,6 +1417,9 @@
 
         applyMobileClientContext(ctx) {
             if (!ctx || typeof ctx !== "object") return;
+            if (ctx.lang && typeof ctx.lang === "string") {
+                this._clientHostLang = ctx.lang;
+            }
             const fireBtn = document.getElementById("mpad-fire");
             if (fireBtn) {
                 const canFire = Boolean(ctx.fire);
@@ -1229,6 +1455,40 @@
             const tgl = document.getElementById("btn-mpad-menu-toggle");
             if (tgl) tgl.classList.toggle("active", shouldOpen);
 
+            const ma = (ctx.modalActions && ctx.modalActions.open) ? ctx.modalActions : null;
+            const deck = document.getElementById("mobile-pad-deck");
+            const leftCluster = document.getElementById("mpad-modal-left-actions");
+            const rightCluster = document.getElementById("mpad-modal-right-actions");
+            const btnRestart = document.getElementById("mpad-modal-restart");
+            const btnMap = document.getElementById("mpad-modal-map");
+            const btnNext = document.getElementById("mpad-modal-next");
+            const btnResume = document.getElementById("mpad-modal-resume");
+
+            if (btnRestart) btnRestart.textContent = this.clientTxt("mpadModalRestart") || "🔄 Baştan Oyna";
+            if (btnMap) btnMap.textContent = this.clientTxt("mpadModalMap") || "🗺️ Harita";
+            if (btnNext) btnNext.textContent = this.clientTxt("mpadModalNext") || "▶ Sonraki Bölüm";
+            if (btnResume) btnResume.textContent = this.clientTxt("mpadModalResume") || "▶ Devam Et";
+
+            const showRestart = Boolean(ma && ma.restart);
+            const showMap = Boolean(ma && ma.map);
+            const showNext = Boolean(ma && ma.next);
+            const showResume = Boolean(ma && ma.resume);
+            const hasAnyModal = Boolean(ma && (showRestart || showMap || showNext || showResume));
+
+            if (deck) deck.classList.toggle("mpad-modal-active", hasAnyModal);
+            if (btnRestart) btnRestart.classList.toggle("hidden", !showRestart);
+            if (btnMap) btnMap.classList.toggle("hidden", !showMap);
+            if (btnNext) btnNext.classList.toggle("hidden", !showNext);
+            if (btnResume) btnResume.classList.toggle("hidden", !showResume);
+            if (leftCluster) {
+                leftCluster.classList.toggle("hidden", !hasAnyModal);
+                leftCluster.classList.toggle("is-empty", !(showRestart || showMap));
+            }
+            if (rightCluster) {
+                rightCluster.classList.toggle("hidden", !hasAnyModal);
+                rightCluster.classList.toggle("is-empty", !(showNext || showResume));
+            }
+
             const prevTi = this._clientTextInputCtx;
             const ti = (ctx.textInput && ctx.textInput.active) ? ctx.textInput : null;
             this._clientTextInputCtx = ti;
@@ -1259,39 +1519,83 @@
             const modal = document.getElementById("screen-mobile-pad");
             if (!modal) return;
             this.initMobilePadControls();
-            this.applyMobileClientContext({ mode: "menu", fire: false, dash: false, slam: false, slow: false });
+            this.applyMobileClientContext({ mode: "menu", fire: false, dash: false, slam: false, slow: false, modalActions: null });
             modal.classList.remove("hidden");
             this.renderMobileClientUI();
         },
 
         closeMobileControllerModal() {
-            this.disconnectMobileClient();
+            this.disconnectMobileClient(true);
             const modal = document.getElementById("screen-mobile-pad");
             if (modal) modal.classList.add("hidden");
         },
 
-        disconnectMobileClient() {
+        disconnectMobileClient(sendBye = true, customStatusMsg = "") {
+            this._clientConnectToken++;
+            const prevCode = this.clientCode;
+            const wasConnOrConnecting = (this.clientState === "connected" || this.clientState === "connecting");
             if (this._clientTimer) { clearInterval(this._clientTimer); this._clientTimer = null; }
             if (this._clientPingTimer) { clearInterval(this._clientPingTimer); this._clientPingTimer = null; }
             if (this._clientRelayCtxTimer) { clearInterval(this._clientRelayCtxTimer); this._clientRelayCtxTimer = null; }
             this._clientLastRelayCtxRaw = "";
             this._clientMenuPref = "auto";
             this._clientLastMode = "";
+            this._clientHostLang = "";
             this._clientTextInputCtx = null;
             this.closeMobileRemoteKb(false);
-            if (this._clientCmdCh && this._clientCmdCh.readyState === "open") {
-                try { this._clientCmdCh.send(JSON.stringify({ t: "bye" })); } catch (e) {}
+
+            const oldPad = this._clientPadCh;
+            const oldCmd = this._clientCmdCh;
+            const oldPc = this._clientPc;
+            this._clientPadCh = null;
+            this._clientCmdCh = null;
+            this._clientPc = null;
+
+            if (sendBye && wasConnOrConnecting) {
+                const byePayload = JSON.stringify({ t: "bye", seq: ++this._clientSeq, ts: Date.now() });
+                const openCh = (oldCmd && oldCmd.readyState === "open") ? oldCmd : ((oldPad && oldPad.readyState === "open") ? oldPad : null);
+                if (openCh) {
+                    try { openCh.send(byePayload); } catch (e) {}
+                }
+                if (prevCode) {
+                    try {
+                        fetch(`${RTDB_PAD_BASE}/${prevCode}.json`, {
+                            method: "PATCH",
+                            keepalive: true,
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ relay: byePayload, state: "disconnected", updatedAt: Date.now() })
+                        }).catch(() => {});
+                    } catch (e) {}
+                }
             }
-            if (this._clientPadCh) { try { this._clientPadCh.close(); } catch (e) {} this._clientPadCh = null; }
-            if (this._clientCmdCh) { try { this._clientCmdCh.close(); } catch (e) {} this._clientCmdCh = null; }
-            if (this._clientPc) { try { this._clientPc.close(); } catch (e) {} this._clientPc = null; }
+
+            if (oldPad) oldPad.onopen = oldPad.onmessage = oldPad.onclose = oldPad.onerror = null;
+            if (oldCmd) oldCmd.onopen = oldCmd.onmessage = oldCmd.onclose = oldCmd.onerror = null;
+            if (oldPc) oldPc.onicecandidate = oldPc.ondatachannel = oldPc.onconnectionstatechange = oldPc.oniceconnectionstatechange = null;
+            const closeOld = () => {
+                if (oldPad) { try { oldPad.close(); } catch (e) {} }
+                if (oldCmd) { try { oldCmd.close(); } catch (e) {} }
+                if (oldPc) { try { oldPc.close(); } catch (e) {} }
+            };
+            if (sendBye && wasConnOrConnecting && (oldPad || oldCmd || oldPc)) {
+                setTimeout(closeOld, 140);
+            } else {
+                closeOld();
+            }
+
+            this.clientCode = "";
             this.clientState = "idle";
             this.clientTransport = "";
             this.clientLatencyMs = 0;
+            this._clientSeq = 0;
+            this._clientEventId = 0;
             this._clientHeld = { l: 0, r: 0, j: 0 };
             this._clientTouchMap.clear();
-            this.applyMobileClientContext({ mode: "menu", fire: false, dash: false, slam: false, slow: false });
+            this.applyMobileClientContext({ mode: "menu", fire: false, dash: false, slam: false, slow: false, modalActions: null });
             this.renderMobileClientUI();
+            if (customStatusMsg) {
+                this.setMobileStatus(customStatusMsg);
+            }
         },
 
         async connectMobileClient(codeRaw) {
@@ -1300,7 +1604,8 @@
                 this.setMobileStatus(txt("mobilePadStatusError"));
                 return;
             }
-            this.disconnectMobileClient();
+            this.disconnectMobileClient(false);
+            const connTok = ++this._clientConnectToken;
             this.clientCode = code;
             this.clientState = "connecting";
             this.renderMobileClientUI();
@@ -1308,9 +1613,10 @@
 
             try {
                 const res = await fetch(`${RTDB_PAD_BASE}/${code}.json`, { cache: "no-store" });
+                if (connTok !== this._clientConnectToken) return;
                 if (!res.ok) throw new Error("fetch_fail");
                 const session = await res.json();
-                if (!session || !session.offer) throw new Error("not_found");
+                if (!session || !session.offer || session.state === "disconnected") throw new Error("not_found");
 
                 if (session.hostCtx && typeof session.hostCtx === "string") {
                     try { this.applyMobileClientContext(JSON.parse(session.hostCtx)); } catch (e) {}
@@ -1318,8 +1624,10 @@
 
                 const hasRtc = typeof RTCPeerConnection === "function" && session.offer !== "relay-only";
                 let connectedDone = false;
+                let pingTick = 0;
 
                 const finishConnected = (transport) => {
+                    if (connTok !== this._clientConnectToken) return;
                     if (connectedDone && this.clientTransport === "webrtc_lan") return;
                     connectedDone = true;
                     this.clientState = "connected";
@@ -1331,22 +1639,35 @@
                     }
                     if (transport === "firebase_relay" && !this._clientRelayCtxTimer) {
                         this._clientRelayCtxTimer = setInterval(async () => {
-                            if (this.clientState !== "connected" || this.clientTransport !== "firebase_relay" || !this.clientCode) return;
+                            if (connTok !== this._clientConnectToken || this.clientState !== "connected" || this.clientTransport !== "firebase_relay" || !this.clientCode) return;
                             try {
                                 const cr = await fetch(`${RTDB_PAD_BASE}/${this.clientCode}/hostCtx.json`, { cache: "no-store" });
-                                if (!cr.ok) return;
+                                if (!cr.ok || connTok !== this._clientConnectToken) return;
                                 const rawCtx = await cr.json();
                                 if (typeof rawCtx === "string" && rawCtx !== this._clientLastRelayCtxRaw) {
                                     this._clientLastRelayCtxRaw = rawCtx;
                                     this.applyMobileClientContext(JSON.parse(rawCtx));
                                 }
                             } catch (e) {}
-                        }, 900);
+                        }, 800);
                     }
                     if (!this._clientPingTimer) {
                         this._clientPingTimer = setInterval(() => {
-                            if (this._clientCmdCh && this._clientCmdCh.readyState === "open") {
-                                try { this._clientCmdCh.send(JSON.stringify({ t: "ping", ts: Date.now() })); } catch (e) {}
+                            if (connTok !== this._clientConnectToken || this.clientState !== "connected") return;
+                            const openCh = (this._clientCmdCh && this._clientCmdCh.readyState === "open")
+                                ? this._clientCmdCh
+                                : ((this._clientPadCh && this._clientPadCh.readyState === "open") ? this._clientPadCh : null);
+                            if (openCh) {
+                                try { openCh.send(JSON.stringify({ t: "ping", ts: Date.now() })); } catch (e) {}
+                            } else if (this.clientTransport === "firebase_relay" && this.clientCode && (pingTick++ % 2 === 0)) {
+                                fetch(`${RTDB_PAD_BASE}/${this.clientCode}.json`, {
+                                    method: "PATCH",
+                                    headers: { "Content-Type": "application/json" },
+                                    body: JSON.stringify({
+                                        relay: JSON.stringify({ t: "ping", ts: Date.now(), seq: ++this._clientSeq }),
+                                        updatedAt: Date.now()
+                                    })
+                                }).catch(() => {});
                             }
                         }, 1500);
                     }
@@ -1359,6 +1680,7 @@
                     this._clientPc = pc;
                     const localCand = [];
                     pc.onicecandidate = (ev) => {
+                        if (connTok !== this._clientConnectToken || this._clientPc !== pc) return;
                         if (ev.candidate) {
                             localCand.push(ev.candidate.toJSON ? ev.candidate.toJSON() : ev.candidate);
                             fetch(`${RTDB_PAD_BASE}/${code}.json`, {
@@ -1371,31 +1693,55 @@
                             }).catch(() => {});
                         }
                     };
+                    pc.onconnectionstatechange = () => {
+                        if (connTok !== this._clientConnectToken || this._clientPc !== pc) return;
+                        if ((pc.connectionState === "failed" || pc.connectionState === "closed") && this.clientState === "connected" && this.clientTransport === "webrtc_lan") {
+                            this.disconnectMobileClient(false, txt("mpadDisconnectedNotice"));
+                        }
+                    };
 
                     const wireCh = (ch) => {
-                        if (!ch) return;
+                        if (!ch || connTok !== this._clientConnectToken) return;
                         if (ch.label === "pad") this._clientPadCh = ch;
                         else this._clientCmdCh = ch;
-                        ch.onopen = () => finishConnected("webrtc_lan");
+                        ch.onopen = () => {
+                            if (connTok === this._clientConnectToken) finishConnected("webrtc_lan");
+                        };
+                        ch.onclose = () => {
+                            if (connTok !== this._clientConnectToken) return;
+                            const anyOpen = (this._clientPadCh && this._clientPadCh.readyState === "open") ||
+                                (this._clientCmdCh && this._clientCmdCh.readyState === "open");
+                            if (!anyOpen && this.clientState === "connected" && this.clientTransport === "webrtc_lan") {
+                                this.disconnectMobileClient(false, txt("mpadDisconnectedNotice"));
+                            }
+                        };
                         ch.onmessage = (ev) => {
+                            if (connTok !== this._clientConnectToken) return;
                             try {
                                 const msg = JSON.parse(ev.data);
                                 if (msg.t === "pong" && msg.ts) {
                                     const ms = Math.max(1, Date.now() - Number(msg.ts));
                                     this.clientLatencyMs = ms;
                                     this.setMobileStatus(txt("mobilePadStatusConnected", { transport: "LAN P2P", ms }));
-                                    if (this._clientCmdCh && this._clientCmdCh.readyState === "open") {
-                                        this._clientCmdCh.send(JSON.stringify({ t: "rtt", ms }));
+                                    const rttCh = (this._clientCmdCh && this._clientCmdCh.readyState === "open")
+                                        ? this._clientCmdCh
+                                        : ((this._clientPadCh && this._clientPadCh.readyState === "open") ? this._clientPadCh : null);
+                                    if (rttCh) {
+                                        rttCh.send(JSON.stringify({ t: "rtt", ms }));
                                     }
                                 } else if (msg.t === "ctx") {
                                     this.applyMobileClientContext(msg);
                                 }
                             } catch (e) {}
                         };
+                        if (ch.readyState === "open") {
+                            finishConnected("webrtc_lan");
+                        }
                     };
                     pc.ondatachannel = (ev) => wireCh(ev.channel);
 
                     await pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(session.offer)));
+                    if (connTok !== this._clientConnectToken) return;
                     if (session.tvIce) {
                         try {
                             const tvIce = JSON.parse(session.tvIce);
@@ -1404,8 +1750,11 @@
                             }
                         } catch (e) {}
                     }
+                    if (connTok !== this._clientConnectToken) return;
                     const answer = await pc.createAnswer();
+                    if (connTok !== this._clientConnectToken) return;
                     await pc.setLocalDescription(answer);
+                    if (connTok !== this._clientConnectToken) return;
                     await fetch(`${RTDB_PAD_BASE}/${code}.json`, {
                         method: "PATCH",
                         headers: { "Content-Type": "application/json" },
@@ -1418,7 +1767,7 @@
                     });
 
                     setTimeout(() => {
-                        if (!connectedDone && this.clientState === "connecting") {
+                        if (connTok === this._clientConnectToken && !connectedDone && this.clientState === "connecting") {
                             fetch(`${RTDB_PAD_BASE}/${code}.json`, {
                                 method: "PATCH",
                                 headers: { "Content-Type": "application/json" },
@@ -1439,10 +1788,12 @@
                             updatedAt: Date.now()
                         })
                     });
+                    if (connTok !== this._clientConnectToken) return;
                     this.clientLatencyMs = 45;
                     finishConnected("firebase_relay");
                 }
             } catch (e) {
+                if (connTok !== this._clientConnectToken) return;
                 this.clientState = "idle";
                 this.renderMobileClientUI();
                 this.setMobileStatus(txt("mobilePadStatusError"));
@@ -1464,9 +1815,13 @@
             }
             const json = JSON.stringify(payloadObj);
             if (this.clientTransport === "webrtc_lan") {
-                const targetCh = evAction ? (this._clientCmdCh || this._clientPadCh) : (this._clientPadCh || this._clientCmdCh);
-                if (targetCh && targetCh.readyState === "open") {
+                const openCmd = (this._clientCmdCh && this._clientCmdCh.readyState === "open") ? this._clientCmdCh : null;
+                const openPad = (this._clientPadCh && this._clientPadCh.readyState === "open") ? this._clientPadCh : null;
+                const targetCh = evAction ? (openCmd || openPad) : (openPad || openCmd);
+                if (targetCh) {
                     try { targetCh.send(json); } catch (e) {}
+                } else {
+                    this.disconnectMobileClient(false, txt("mpadDisconnectedNotice"));
                 }
             } else if (this.clientCode) {
                 fetch(`${RTDB_PAD_BASE}/${this.clientCode}.json`, {
@@ -1574,6 +1929,10 @@
             bindHold("mpad-nav-left", null, "nav_left");
             bindHold("mpad-nav-right", null, "nav_right");
             bindHold("mpad-nav-back", null, "back");
+            bindHold("mpad-modal-restart", null, "modal_restart");
+            bindHold("mpad-modal-map", null, "modal_map");
+            bindHold("mpad-modal-next", null, "modal_next");
+            bindHold("mpad-modal-resume", null, "modal_resume");
 
             const okBtn = document.getElementById("mpad-nav-ok");
             if (okBtn) {
