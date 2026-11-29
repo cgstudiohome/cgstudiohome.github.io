@@ -7098,123 +7098,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.7.0" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.7.1" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🚀 v1.7.0 — 200 Benzersiz Bölüm, Canlı Mağaza Önizleme & TV Performans Devrimi",
-        "subtitle": "Her bölüm adına özel yeni mekanikler, satın almadan canlı kahraman önizleme, Android TV Boss akıcılığı, mobil tuş boyut ayarı ve çok daha hafif indirme paketi!",
+        "title": "🚀 v1.7.1 — Ultra Akıcı FPS, Yıldırım Tepki Hızı & Çoklu Cihaz Performansı",
+        "subtitle": "Android TV, tablet ve telefonlarda sahne akıcılığı baştan sona hızlandırıldı; ağır bölümlerde yaşanan takılma ve yavaşlama tamamen giderildi!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🗺️", "title": "200 Tamamen Özgün Bölüm & Tematik Yeraltı Odaları", "desc": "100 Ana, 50 Öte Evren, 50 Trol etabı ve tüm gizli yeraltı asansör odaları haritadaki isimlerine göre özel tuzaklar, Boss arenaları ve benzersiz parkurlarla yenilendi." },
-            { "icon": "👁️", "title": "Satın Almadan Canlı Karakter Önizleme & Akıllı Liste Gezintisi", "desc": "Mağaza, Kişiselleştirme ve Kahramanlar ekranında her ürünü tek dokunuşla önizleyin; üste taşınan temiz kaydırma uyarısı ve TV ile en üst sıraya tam dönüş!" },
-            { "icon": "⚡", "title": "Hep Görünür Yetenek Tuşları & Mobil Ekran Tuş Boyutu (%80–%155)", "desc": "Faz Atılışı, Yere Vurma ve Zaman Yavaşlatma tuşları kilitliyken de yerini gösterir; Ayarlar menüsündeki sürgüyle telefon ve tablet oyun tuşlarını büyütüp küçültün." },
-            { "icon": "📺", "title": "Android TV Boss Sahnelerinde Yüksek FPS & Kumandasız İndirme", "desc": "Büyük Boss savaşları TV ekranında çok daha akıcı! Ayrıca oyun TV kumandasıyla da rahatça oynandığı için oyun kolu zorunluluğu kaldırıldı." },
-            { "icon": "📦", "title": "Ultra Hafif Paket Boyutu & Esnek Telefon Kumandası Bağlantısı", "desc": "Oyun boyutu gereksiz mağaza görsellerinden arındırılarak dramatik biçimde küçültüldü; telefon kumandası artık aynı Wi-Fi önerisi ve bulut yedekleme ile çok daha esnek." }
+            { "icon": "⚡", "title": "Telefon, Tablet ve TV İçin Tam 60 FPS Akıcılık", "desc": "Arka plan katmanları ve ekran üstü oyun tuşlarının çizim yükü hafifletilerek tüm cihazlarda çok daha yüksek kare hızı ve anlık tepki sağlandı." },
+            { "icon": "🌋", "title": "Rüzgar Fanı, Lav & Gizli Odalı Bölümlerde Yüksek Hız", "desc": "Özellikle Rüzgar Vadisi ve Yıldırım Havzası gibi görsel efektlerin yoğun olduğu sahneler yalnızca ekranda görünen alanları işleyerek akıcılığı korur." },
+            { "icon": "🏃", "title": "Gerçek Zamanlı Hız & Kesintisiz Karakter Kontrolü", "desc": "Anlık kare dalgalanmalarında karakterin ve dünyanın ağır çekime düşmesini önleyen yeni zamanlama motoru ile koşu ve zıplama hep aynı serilikte." },
+            { "icon": "🎯", "title": "Otomatik Donanım Dengeleme (Akıllı Kalite)", "desc": "Cihaz anlık yük altına girdiğinde görüntü kalitesi akıcılığı kaybetmeden otomatik olarak en dengeli moda geçerek takılmaları sıfırlar." },
+            { "icon": "🗺️", "title": "200 Benzersiz Bölüm, Canlı Önizleme & Hafif Paket", "desc": "v1.7.0 ile gelen 200 özgün bölüm, satın almadan canlı kahraman önizleme ve ultra hafif indirme paketi artık maksimum hızla bir arada!" }
         ]
     },
     "en": {
-        "title": "🚀 v1.7.0 — 200 Distinct Stages, Live Shop Preview & TV Performance Overhaul",
-        "subtitle": "Map-matched unique mechanics across all 200 stages, try-before-buying Hero & Gear previews, silky Android TV Boss battles, touch size slider & ultra-compact download!",
+        "title": "🚀 v1.7.1 — Ultra-Smooth FPS, Snappy Controls & Cross-Device Speed",
+        "subtitle": "Major graphics pipeline overhaul across Android TV, tablets, and phones—eliminating stage slowdowns and restoring crisp responsiveness everywhere!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🗺️", "title": "200 Handcrafted-Feel Stages & Secret Sub-Chambers", "desc": "Every Campaign, Beyondverse, Troll level, and underground elevator chamber now mirrors its title with bespoke traps, Boss arenas, and zero repeated layouts." },
-            { "icon": "👁️", "title": "Live Try-Before-You-Buy Previews & Top Scroll Pill", "desc": "Preview skins, trails, auras, and upgrades right on your Hero before spending coins; non-blocking top scroll indicator hides automatically at list bottom." },
-            { "icon": "⚡", "title": "Always-Visible Power Buttons & Touch Controls Slider (80%–155%)", "desc": "Dash, Slam, and Time Slow stay visible in a sleek locked state before unlocking; customize phone/tablet on-screen button sizes right inside Settings." },
-            { "icon": "📺", "title": "Smooth Android TV Boss FPS & No Mandatory Gamepad Badge", "desc": "High-speed Boss fights run noticeably smoother on Android TV, and removing the gamepad requirement lets TV remote players download effortlessly." },
-            { "icon": "📦", "title": "Ultra-Compact App Size & Smarter Same-Wi-Fi Pairing Tips", "desc": "Streamlined package slashes download size dramatically, while wireless phone gamepad copy highlights automatic cloud fallback alongside same-Wi-Fi tips." }
+            { "icon": "⚡", "title": "Silky Frame Rates on Phone, Tablet & TV", "desc": "Streamlined backdrop rendering and touch button effects deliver dramatically smoother frame rates and instant jump/fire input response." },
+            { "icon": "🌋", "title": "Fast Action in Wind, Lava & Underground Stages", "desc": "Dense stages with wind turbines, magma pools, and deep underground shafts now skip off-screen effects so frame rate stays locked steady." },
+            { "icon": "🏃", "title": "Zero Slow-Motion Physics During Frame Drops", "desc": "Upgraded timing keeps your hero running, dashing, and jumping at crisp real-time speed even on busy scenes." },
+            { "icon": "🎯", "title": "Smart Adaptive Visual Tiering", "desc": "Under sustained load, Auto Quality smoothly steps to an optimal performance profile to keep gameplay fast without interrupting your run." },
+            { "icon": "🗺️", "title": "All 200 Distinct Stages & Live Shop Preview at Max Speed", "desc": "Enjoy every bespoke stage, try-before-buying Hero preview, custom touch size slider, and lightweight download size—now supercharged." }
         ]
     },
     "ko": {
-        "title": "🚀 v1.7.0 — 200개 고유 스테이지, 실시간 미리보기 & TV 성능 혁신",
-        "subtitle": "스테이지 이름에 맞춘 전용 기믹, 구매 전 미리보기, 매끄러운 Android TV 보스전, 모바일 버튼 크기 조절 및 초경량 설치 용량!",
+        "title": "🚀 v1.7.1 — 초고속 FPS 부스트 & 전 기기 반응 속도 혁신",
+        "subtitle": "Android TV, 태블릿, 스마트폰의 그래픽 처리를 대폭 경량화하여 무거운 스테이지의 프레임 저하와 슬로우 현상을 완전히 해결했습니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🗺️", "title": "200개 전 스테이지 & 지하 비밀방 완전 차별화", "desc": "캠페인 100, 이세계 50, 트롤 50 스테이지와 모든 지하 엘리베이터 방이 지도 제목에 맞는 독창적인 퍼즐과 보스 아레나로 재탄생했습니다." },
-            { "icon": "👁️", "title": "상점 구매 전 실시간 장착 미리보기 & 상단 스크롤 안내", "desc": "구매 전 카드에 포커스하거나 터치하면 캐릭터 모습이 즉시 변합니다. 상단 스크롤 알약으로 가림 현상과 TV 상단 잘림을 해결했습니다." },
-            { "icon": "⚡", "title": "스킬 버튼 상시 표시 & 화면 터치 버튼 크기 설정 (80%–155%)", "desc": "대시, 지면 강타, 시간 감속 버튼이 잠금 상태에서도 표시되며, 설정의 새 슬라이더로 모바일 조작 버튼 크기를 조절할 수 있습니다." },
-            { "icon": "📺", "title": "Android TV 보스전 고프레임 최적화 & 리모컨 플레이 지원", "desc": "TV 보스 전투가 한층 부드러워졌으며, 일반 TV 리모컨으로도 완벽히 플레이할 수 있어 게임패드 필수 제한이 제거되었습니다." },
-            { "icon": "📦", "title": "초경량 앱 용량 & 유연한 무선 스마트폰 패드 안내", "desc": "불필요한 매장용 이미지를 제외해 다운로드 용량을 대폭 줄였고, 같은 Wi-Fi 권장 및 클라우드 릴레이 폴백 안내가 적용되었습니다." }
+            { "icon": "⚡", "title": "폰·태블릿·TV 전 기종 매끄러운 프레임", "desc": "배경 레이어와 화면 버튼 효과를 최적화해 조작 반응과 화면 주사율을 크게 끌어올렸습니다." },
+            { "icon": "🌋", "title": "바람 팬·용암·지하 비밀방 구간 고속 최적화", "desc": "화면 밖 지하 구역과 과도한 효과 연산을 줄여 복잡한 스테이지에서도 쾌적한 속도를 유지합니다." },
+            { "icon": "🏃", "title": "슬로우 모션 없는 일정한 캐릭터 속도", "desc": "프레임 변화에도 캐릭터의 이동과 점프 템포가 느려지지 않고 항상 경쾌하게 반응합니다." },
+            { "icon": "🎯", "title": "지능형 자동 성능 균형 조절", "desc": "기기 부하가 감지되면 플레이 흐름을 끊지 않고 최적의 그래픽 모드로 자동 전환합니다." },
+            { "icon": "🗺️", "title": "200개 고유 스테이지 & 실시간 미리보기 완전체", "desc": "200개 맞춤 스테이지, 상점 실시간 시착, 버튼 크기 조절, 초경량 용량을 최고 속도로 즐겨보세요!" }
         ]
     },
     "ja": {
-        "title": "🚀 v1.7.0 — 全200ステージ刷新・購入前プレビュー＆TV快適化",
-        "subtitle": "ステージ名と一致した多彩なギミック、試着プレビュー、Android TVのボス戦高速化、タッチ操作サイズ調整＆大幅軽量化を実現！",
+        "title": "🚀 v1.7.1 — 超滑らかFPS＆全デバイス高速レスポンス",
+        "subtitle": "Android TV・タブレット・スマホの描画エンジンを徹底軽量化し、高負荷ステージでのフレーム低下やスロー動作を解消しました！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🗺️", "title": "全200ステージ＆地下エレベーター部屋を個性豊かに刷新", "desc": "通常100・異世界50・トロール50ステージと地下部屋が、マップ名通りの専用ギミックや独自ボスアリーナで毎回新鮮に楽しめます。" },
-            { "icon": "👁️", "title": "ショップ購入前ライブ試着＆上部スクロール表示", "desc": "コインを使う前にスキンや強化をヒーローに試着可能！上部のスッキリした案内とTVリモコンでの最上段フル表示に対応しました。" },
-            { "icon": "⚡", "title": "スキルボタン常時表示＆モバイル操作サイズ設定 (80%–155%)", "desc": "ダッシュ・叩きつけ・時間スローが解放前もロック表示で確認でき、設定画面のスライダーでスマホ・タブレットのボタンを拡大縮小できます。" },
-            { "icon": "📺", "title": "Android TV ボス戦の高速FPS＆リモコン対応インストール", "desc": "ボス戦の描画を徹底最適化してTVでも滑らか！テレビ付属リモコンで遊べるため、ゲームパッド必須表示を撤廃しました。" },
-            { "icon": "📦", "title": "超軽量ダウンロード＆柔軟なスマホコントローラー接続", "desc": "アプリ容量を劇的にスリム化し、同一Wi-Fi推奨とクラウドリレー切替のやさしい接続案内へアップデートしました。" }
+            { "icon": "⚡", "title": "スマホ・タブレット・TVで快適フレームレート", "desc": "背景描画と画面ボタンの負荷を削減し、操作レスポンスと画面の滑らかさを大幅に向上させました。" },
+            { "icon": "🌋", "title": "風ファン・溶岩・地下室ステージも高速動作", "desc": "画面外の地下エリアやエフェクトをスマートに省略し、ギミックが多い面でも軽快に動きます。" },
+            { "icon": "🏃", "title": "処理落ちによるスローモーションを解消", "desc": "キャラクターの移動やジャンプが常にリアルタイムのテンポでキビキビ反応します。" },
+            { "icon": "🎯", "title": "スマート自動パフォーマンス調整", "desc": "負荷が高まると自動で最適な軽量プロファイルへ切り替わり、滑らかなプレイを守ります。" },
+            { "icon": "🗺️", "title": "全200ステージ＆購入前プレビューを最高速度で", "desc": "200種類の個性派ステージ、試着プレビュー、ボタンサイズ設定、超軽量サイズを快適にお楽しみください。" }
         ]
     },
     "zh": {
-        "title": "🚀 v1.7.0 — 200道独特关卡、商店实时预览与 TV 性能飞跃",
-        "subtitle": "每关紧扣地图名称的专属机制、买前实时试穿、Android TV 首领战超高帧率、移动端按键缩放及极致瘦身！",
+        "title": "🚀 v1.7.1 — 极速高帧率飞跃与全设备瞬时响应",
+        "subtitle": "全面轻量化 Android TV、平板与手机画面渲染管线，彻底消除复杂关卡卡顿与动作变慢问题！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🗺️", "title": "200 道全异关卡与地下电梯密室", "desc": "100 主线、50 彼岸宇宙、50 整蛊关及全部地下密室现均根据关卡标题定制独特机关与专属 Boss 擂台，告别重复感。" },
-            { "icon": "👁️", "title": "商店买前实时试穿与顶部滚动提示", "desc": "无需购买即可在角色预览窗实时查看装扮与升级效果；滚动提示移至顶部不遮挡按钮，TV 向上返回必完整显示首行。" },
-            { "icon": "⚡", "title": "技能键常驻显示与移动端按键大小调节 (80%–155%)", "desc": "冲刺、震地、时缓按钮在解锁前即以锁定样式优雅呈现；可在设置中自由拖动滑块调整手机与平板触控按键大小。" },
-            { "icon": "📺", "title": "Android TV 首领战流畅满帧与纯遥控器畅玩", "desc": "大幅优化 TV 端 Boss 战渲染帧率，且无需外接手柄仅用电视遥控器即可下载并轻松畅玩全部关卡。" },
-            { "icon": "📦", "title": "安装包极致瘦身与云端中继连线优化", "desc": "剔除冗余商店图资源大幅缩小体积，无线手柄配对提供温和的同 Wi-Fi 建议及自动云端中继备选方案。" }
+            { "icon": "⚡", "title": "手机、平板、TV 全端丝滑帧率", "desc": "大幅精简背景绘制与触控按键视觉负担，全面提升帧率与点按响应速度。" },
+            { "icon": "🌋", "title": "风洞、岩浆与地下密室关卡疾速运行", "desc": "屏幕外的地下区域与特效不再消耗性能，密集机关场景依旧流畅无比。" },
+            { "icon": "🏃", "title": "拒绝慢动作：角色速度恒定利落", "desc": "全新同步计时机制确保跑跳节奏在任何场景下都保持真实速度，告别拖沓感。" },
+            { "icon": "🎯", "title": "智能自适应画质档位", "desc": "当设备负载升高时，自动画质模式会无缝切换至更轻快档位，保障动作连贯不卡顿。" },
+            { "icon": "🗺️", "title": "200 道全异关卡与实时试穿极速体验", "desc": "畅享全部 200 个特色关卡、商店实时预览、触控大小滑块与超轻量化安装包！" }
         ]
     },
     "ru": {
-        "title": "🚀 v1.7.0 — 200 уникальных уровней, живой превью и скорость на ТВ",
-        "subtitle": "Индивидуальная механика под название каждого уровня, примерка в магазине до покупки, плавные боссы на Android TV и ультракомпактный вес!",
+        "title": "🚀 v1.7.1 — Ультра-плавный FPS и мгновенный отклик на всех экранах",
+        "subtitle": "Глубокая оптимизация графики на Android TV, планшетах и смартфонах: убраны просадки FPS и замедление героя в тяжёлых сценах!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🗺️", "title": "200 неповторимых уровней и подземных комнат", "desc": "Все 100 основных, 50 Иномирных, 50 Тролль-этапов и подземные лифты переработаны с уникальными аренами и ловушками под свои названия." },
-            { "icon": "👁️", "title": "Примерка до покупки и аккуратная верхняя подсказка", "desc": "Наведите или нажмите на любой скин или апгрейд, чтобы сразу увидеть его на герое. Подсказка скролла вверху не мешает и исчезает внизу списка." },
-            { "icon": "⚡", "title": "Видимые кнопки умений и масштаб кнопок в Настройках (80%–155%)", "desc": "Рывок, удар о землю и замедление времени видны над прыжком ещё до открытия, а ползунок в Настройках меняет размер кнопок на телефоне." },
-            { "icon": "📺", "title": "Плавный FPS в битвах с Боссами на ТВ без обязательного геймпада", "desc": "Глубокая оптимизация убрала просадки FPS в боях с боссами на Android TV и сняла требование геймпада в Play Маркете." },
-            { "icon": "📦", "title": "Облегчённый размер игры и мягкие советы по Wi-Fi", "desc": "Удаление лишних витринных файлов резко уменьшило размер загрузки, а подсказки беспроводного пада дополнены облачным каналом." }
+            { "icon": "⚡", "title": "Высокий FPS на телефонах, планшетах и ТВ", "desc": "Облегчена отрисовка фона и сенсорных кнопок, что сразу вернуло плавность картинки и отзывчивость управления." },
+            { "icon": "🌋", "title": "Быстрая работа уровней с ветром, лавой и подземельями", "desc": "Невидимые подземные зоны и лишние эффекты больше не грузят экран в насыщенных уровнях." },
+            { "icon": "🏃", "title": "Никакого слоу-мо: честная скорость героя", "desc": "Обновлённый таймер не даёт персонажу и миру замедляться при кратковременных скачках нагрузки." },
+            { "icon": "🎯", "title": "Умная автонастройка производительности", "desc": "При повышенной нагрузке режим «Авто» незаметно подбирает более лёгкий профиль ради стабильных кадров." },
+            { "icon": "🗺️", "title": "200 уникальных этапов и примерка на максимальной скорости", "desc": "Все 200 новых уровней, примерка обликов, настройка кнопок и компактный вес теперь работают безупречно быстро." }
         ]
     },
     "it": {
-        "title": "🚀 v1.7.0 — 200 Livelli Unici, Anteprima Live & Boost FPS su TV",
-        "subtitle": "Meccaniche fedeli al titolo in tutti i 200 livelli, anteprima prima dell'acquisto, Boss super fluidi su Android TV, scala tasti mobile e peso piuma!",
+        "title": "🚀 v1.7.1 — FPS Ultra Fluidi e Comandi Istantanei Ovunque",
+        "subtitle": "Motore grafico alleggerito su Android TV, tablet e smartphone: eliminati i cali di frame e i rallentamenti nei livelli più intensi!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🗺️", "title": "200 Livelli & Stanze Sotterranee Unici al 100%", "desc": "Campagna, Oltremondo, Modalità Troll e ascensori sotterranei offrono ora trappole e arene Boss originali coerenti con ogni singolo nome." },
-            { "icon": "👁️", "title": "Anteprima Live Prima dell'Acquisto & Indicatore Pulito", "desc": "Prova skin e potenziamenti sull'eroe prima di comprare; avviso di scorrimento spostato in alto e rientro perfetto alla prima riga su TV." },
-            { "icon": "⚡", "title": "Abilità Sempre Visibili & Scala Tasti Touch (80%–155%)", "desc": "Scatto, Schianto e Rallentamento restano visibili in stile bloccato sopra il salto; regola la grandezza dei tasti mobili dalle Impostazioni." },
-            { "icon": "📺", "title": "FPS Fluidi contro i Boss Android TV & Niente Gamepad Obbligatorio", "desc": "Ottimizzazioni mirate per combattimenti Boss reattivi su TV e via libera al download anche solo con il telecomando TV." },
-            { "icon": "📦", "title": "App Molto Più Leggera & Guida Wi-Fi Flessibile", "desc": "Pacchetto snellito con riduzione drastica del peso e consigli amichevoli per connessione sulla stessa Wi-Fi o tramite cloud." }
+            { "icon": "⚡", "title": "Fluidità Al Top su Telefono, Tablet e TV", "desc": "Sfondi ed effetti dei tasti su schermo snelliti per garantire frame rate elevati e risposta immediata dei controlli." },
+            { "icon": "🌋", "title": "Velocità Massima con Vento, Lava e Stanze Sotterranee", "desc": "Le aree sotterranee fuori schermo non vengono più elaborate inutilmente durante l'azione in superficie." },
+            { "icon": "🏃", "title": "Zero Rallentamenti: Corsa Sempre Reattiva", "desc": "La fisica resta veloce e precisa in tempo reale anche nei passaggi più spettacolari." },
+            { "icon": "🎯", "title": "Profilo Grafico Adattivo Intelligente", "desc": "La qualità automatica regola con discrezione i dettagli sotto sforzo per mantenere il gioco sempre scattante." },
+            { "icon": "🗺️", "title": "200 Livelli Unici & Anteprima Live al Massimo della Velocità", "desc": "Tutta l'esperienza v1.7.0 ora gira al massimo della fluidità su ogni dispositivo!" }
         ]
     },
     "es": {
-        "title": "🚀 v1.7.0 — 200 Niveles Únicos, Vista Previa en Vivo y Fluidez TV",
-        "subtitle": "Mecánicas fieles al nombre en los 200 niveles, prueba objetos antes de comprar, jefes súper fluidos en Android TV, tamaño táctil y descarga ligera.",
+        "title": "🚀 v1.7.1 — FPS Ultra Fluidos y Respuesta Instantánea",
+        "subtitle": "Optimización profunda del motor gráfico en Android TV, tabletas y teléfonos: ¡adiós a las caídas de FPS y movimientos lentos!",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🗺️", "title": "200 Fases y Cámaras Subterráneas Irrepetibles", "desc": "Campaña, Ultramundo, Modo Troll y salas de ascensor ahora presentan arenas de Jefes y trampas exclusivas acordes a cada título." },
-            { "icon": "👁️", "title": "Vista Previa antes de Comprar y Desplazamiento Limpio", "desc": "Toca o enfoca cualquier mejora o aspecto para verlo al instante en tu héroe; aviso superior sin solapes y retorno completo arriba en TV." },
-            { "icon": "⚡", "title": "Poderes Siempre Visibles y Tamaño Táctil en Ajustes (80%–155%)", "desc": "Deslizamiento, Impacto y Cámara Lenta se muestran bloqueados antes de desbloquearse; ajusta el tamaño de los botones móviles en Ajustes." },
-            { "icon": "📺", "title": "Jefes de Android TV más Fluidos y Sin Mando Obligatorio", "desc": "Combates contra jefes mucho más suaves en pantalla grande y descarga disponible directamente para jugadores con mando de TV." },
-            { "icon": "📦", "title": "Descarga Ultraligera y Consejos Flexibles de Wi-Fi", "desc": "Eliminamos archivos innecesarios para reducir drásticamente el peso del juego, con avisos suaves de Wi-Fi y respaldo en la nube." }
+            { "icon": "⚡", "title": "Máxima Fluidez en Teléfono, Tableta y TV", "desc": "Aligeramos los fondos y efectos de botones táctiles para ofrecer una velocidad de cuadros sólida y respuesta inmediata." },
+            { "icon": "🌋", "title": "Acción Veloz en Zonas de Viento, Lava y Subterráneos", "desc": "Las cámaras ocultas fuera de pantalla dejan de consumir recursos innecesarios durante la acción principal." },
+            { "icon": "🏃", "title": "Ritmo en Tiempo Real sin Cámara Lenta", "desc": "El nuevo control de tiempo mantiene a tu héroe corriendo y saltando con total agilidad en todo momento." },
+            { "icon": "🎯", "title": "Ajuste Automático Inteligente de Calidad", "desc": "Si el dispositivo está exigido, el modo automático optimiza los efectos al instante sin frenar la partida." },
+            { "icon": "🗺️", "title": "200 Fases Únicas y Vista Previa a Máxima Velocidad", "desc": "Disfruta de los 200 niveles exclusivos, prueba de objetos, tamaño táctil y descarga ligera con total suavidad." }
         ]
     },
     "fr": {
-        "title": "🚀 v1.7.0 — 200 Niveaux Uniques, Aperçu Live & Fluidité TV",
-        "subtitle": "Chaque niveau reflète son nom, essai des objets avant achat, combats de Boss ultra fluides sur Android TV, taille tactile réglable et poids plume !",
+        "title": "🚀 v1.7.1 — FPS Ultra Fluides & Réactivité Instantanée",
+        "subtitle": "Moteur graphique allégé sur Android TV, tablettes et mobiles : fini les ralentissements dans les niveaux intenses !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🗺️", "title": "200 Niveaux & Salles Souterraines 100 % Uniques", "desc": "Campagne, Au-delà, Mode Troll et ascenseurs secrets proposent désormais des pièges et arènes de Boss fidèles à chaque titre." },
-            { "icon": "👁️", "title": "Aperçu en Direct Avant Achat & Défilement Épuré", "desc": "Testez chaque tenue ou amélioration sur le héros avant de payer ; indicateur placé en haut sans chevauchement et retour net sur TV." },
-            { "icon": "⚡", "title": "Pouvoirs Toujours Visibles & Taille Tactile (80%–155%)", "desc": "Dash, Frappe au sol et Ralenti restent visibles verrouillés au-dessus du Saut ; réglez vos boutons mobiles depuis les Paramètres." },
-            { "icon": "📺", "title": "Boss Fluides sur Android TV & Jeu à la Télécommande", "desc": "Rendu optimisé pour des combats de Boss à haut FPS sur TV, tout en retirant l'exigence de manette physique sur le Store." },
-            { "icon": "📦", "title": "Téléchargement Ultra Léger & Connexion Wi-Fi Souple", "desc": "Taille du jeu considérablement allégée et messages Wi-Fi adoucis mettant en avant la solution de secours cloud." }
+            { "icon": "⚡", "title": "Fluidité Optimale sur Mobile, Tablette & TV", "desc": "Rendu des décors et des boutons tactiles simplifié pour garantir un affichage fluide et des commandes réactives." },
+            { "icon": "🌋", "title": "Action Rapide avec Vent, Lave et Sous-sols", "desc": "Les zones hors écran et les turbines complexes sont filtrées intelligemment pour préserver la vitesse de jeu." },
+            { "icon": "🏃", "title": "Zéro Ralenti : Vitesse Réelle Constante", "desc": "Le minutage amélioré garde votre héros rapide et agile même lors des scènes les plus chargées." },
+            { "icon": "🎯", "title": "Profil Graphique Adaptatif Intelligent", "desc": "En mode Automatique, le jeu ajuste en douceur le niveau de détail pour garder un framerate stable." },
+            { "icon": "🗺️", "title": "200 Niveaux Uniques & Aperçu en Direct à Pleine Vitesse", "desc": "Profitez de toutes les nouveautés v1.7.0 avec une fluidité irréprochable sur tous vos écrans !" }
         ]
     }
 };
