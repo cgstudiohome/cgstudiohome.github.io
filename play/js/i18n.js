@@ -7098,123 +7098,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.6.6" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.6.7" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🎮 v1.6.6 Akıllı Telefon Kumandası & TV / Mobil Ortak Paket Netliği",
-        "subtitle": "Telefonunuzdaki TV kumandası artık yalnızca kazandığınız güçleri aktif gösterir, ortalı klavye oklarıyla kolayca yönetilir ve Chrome yükleme uyarısı çıkarmadan temiz tam ekran açılır!",
+        "title": "🛸 v1.6.7 Hareketli Platform Dengesi & Konsol Görünümlü Telefon Kumandası",
+        "subtitle": "11. Bölüm Lav Vadisi ve tüm hareketli kaide/asansör platformları artık kaya gibi sağlam! Ayrıca telefon oyun kolunuz orta logo ve %30 büyütülmüş menü tuşlarıyla yenilendi.",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🛡️", "title": "Kurulum Uyarısız Temiz Web Oyun Kolu", "desc": "cgstudiohome.com/kumanda açıldığında Chrome'da rahatsız edici uygulama/eklenti yükleme uyarısı çıkmaz; tam ekranda sıfır kurulumla oynanır." },
-            { "icon": "🧭", "title": "Ekran Ortasında Klavye Düzeni Menü Tuşları", "desc": "Menü yön tuşları, OK ve Geri artık ekranın tam ortasında düzenli klavye diziliminde açılır ve tek tuşla gizlenip açılabilir." },
-            { "icon": "🔥", "title": "Kazanılan Güçlerle Eşzamanlı Yetenek Tuşları", "desc": "Ateş Topu, Faz Atılması, Zemin Darbesi ve Krono tuşları telefon kumandasında da yalnızca oyun içinde kazandığınızda aktifleşir." },
-            { "icon": "📺", "title": "TV + Telefon + Tablet İçin Açık Paket Kapsamı", "desc": "16+ bölüm veya VIP mağazasında her paketin TV, telefon ve tablette tam olarak neleri açtığı madde madde gösterilir." },
-            { "icon": "👑", "title": "TV Tam Sürüm Sonrası Esnek VIP Yükseltmesi", "desc": "Önce TV Tam Sürüm alan oyuncular, diledikleri zaman sonradan VIP özelliklerine ve tüm 9 dilde eksiksiz desteğe yükseltebilir." }
+            { "icon": "🛸", "title": "Hareketli Kaide ve Asansörlerde Sıfır Kayma", "desc": "11. Bölüm Lav Vadisi dahil tüm bölümlerde hareket eden kaidelere atladığınızda karakterin sağ uçtan sol uca sıçraması veya platformdan düşmesi tamamen giderildi." },
+            { "icon": "⚡", "title": "120 FPS İpek Gibi Platform Akıcılığı", "desc": "Tüm yatay, dikey ve çapraz hareketli platformlar ile gizli oda asansörleri yüksek yenileme hızında pürüzsüz takip eder; dikey inişlerde dahi ayağınız platformdan kopmaz." },
+            { "icon": "🎨", "title": "Konsol Temalı Merkez Logo & Ambiyans Kapağı", "desc": "Telefon kumandasının orta boşluğuna butonları hiç etkilemeyen Marinext 2100 logosu ve hafif atmosferik arka plan eklendi; Menü Tuşları açıldığında logo zarifçe gizlenir." },
+            { "icon": "🧭", "title": "%30 Büyütülmüş Menü Yön Tuş Takımı", "desc": "Telefon kumandası ortasındaki klavye düzeni menü okları, OK ve Geri butonları %30 büyütülerek dokunma konforu artırıldı." },
+            { "icon": "🛡️", "title": "Tam Uyumlu TV + Telefon + Tablet Deneyimi", "desc": "Tüm iyileştirmeler 200 bölümde, TV kumandası dahil 9 dilde eksiksiz çalışacak şekilde doğrulandı." }
         ]
     },
     "en": {
-        "title": "🎮 v1.6.6 Smart Phone Gamepad & Crystal-Clear TV / Mobile Access",
-        "subtitle": "Your phone TV gamepad now cleanly mirrors your active in-game abilities, puts a compact PC-style menu pad right in the center, runs without Chrome install popups, and details every cross-platform perk!",
+        "title": "🛸 v1.6.7 Rock-Solid Moving Platforms & Console-Styled Phone Pad",
+        "subtitle": "Moving lifts across Level 11 Lava Valley and all 200 stages now lock your footing with zero edge-warps or slips—plus your phone TV gamepad adds a sleek Marinext 2100 centerpiece and 30% bigger menu keys!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🛡️", "title": "Clean Web Gamepad With Zero Install Prompts", "desc": "cgstudiohome.com/kumanda launches straight in browser fullscreen with zero Chrome install banners or unwanted shortcuts." },
-            { "icon": "🧭", "title": "Centered PC-Style Menu Keypad With Quick Toggle", "desc": "Arrow keys, OK and Back now group neatly in the middle like a keyboard and stay hidden or open exactly as you set them." },
-            { "icon": "🔥", "title": "Ability-Synced Gamepad Buttons", "desc": "Fireball, Phase Dash, Ground Slam and Chrono buttons unlock on your phone gamepad in real time right as you earn them in-game." },
-            { "icon": "📺", "title": "Transparent TV + Phone + Tablet Coverage", "desc": "Every unlock card now lists exact device badges and bulleted perks across Android TV, mobile phone and tablet." },
-            { "icon": "👑", "title": "Upgrade to VIP Anytime + Full 9-Language Web Pad", "desc": "TV Full Unlock players can upgrade to VIP anytime for VIP Heroes and mobile perks, while cgstudiohome.com/kumanda now speaks all 9 game languages." }
+            { "icon": "🛸", "title": "Zero Edge-Warp or Slipping on Moving Platforms", "desc": "Landing anywhere on diagonal, horizontal or vertical platforms in Level 11 and beyond now carries your hero smoothly with zero sudden edge teleports or false drops." },
+            { "icon": "⚡", "title": "120 FPS Buttery Platform Sync", "desc": "Descending elevators and fast-rising cyber lifts stay locked underfoot every frame, even during rapid slams or high-refresh gameplay." },
+            { "icon": "🎨", "title": "Console-Themed Phone Pad Logo & Cover Ambiance", "desc": "A sleek Marinext 2100 emblem and subtle atmospheric background now frame the center gap between thumb controls, automatically fading out when the Menu Pad opens." },
+            { "icon": "🧭", "title": "30% Larger Centered Menu Keys", "desc": "The PC-style menu arrows, OK and Back cluster on your phone TV gamepad is now 30% bigger for effortless thumb taps without crowding gameplay buttons." },
+            { "icon": "🛡️", "title": "Seamless TV, Mobile & Tablet Consistency", "desc": "All 200 levels across Campaign, Beyondverse, Sub-Chambers and Troll Mode benefit from unified moving-platform stability across all 9 languages." }
         ]
     },
     "ko": {
-        "title": "🎮 v1.6.6 스마트 폰 게임패드 & TV·모바일 통합 안내 개선",
-        "subtitle": "웹 게임패드 설치 안내 배너 제거, 화면 중앙 키보드형 메뉴 패드, 능력치 실시간 동기화, 그리고 TV·휴대폰·태블릿 혜택을 한눈에 볼 수 있는 상점 개편이 적용되었습니다!",
+        "title": "🛸 v1.6.7 이동 발판 안정화 & 콘솔 스타일 폰 게임패드",
+        "subtitle": "레벨 11 용암 계곡을 포함한 모든 스테이지의 이동 발판에서 미끄러짐·순간이동 현상을 완전히 해결했고, 폰 게임패드 중앙 로고와 30% 커진 메뉴 키를 추가했습니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🛡️", "title": "설치 팝업 없는 깔끔한 웹 게임패드", "desc": "웹 게임패드 접속 시 Chrome 설치 안내가 뜨지 않고 전체 화면으로 즉시 작동합니다." },
-            { "icon": "🧭", "title": "화면 중앙 키보드 배열 메뉴 키", "desc": "방향키·OK·뒤로 버튼이 화면 중앙에 깔끔하게 배치되며 버튼으로 자유롭게 열고 닫을 수 있습니다." },
-            { "icon": "🔥", "title": "획득 스킬에 맞춘 실시간 버튼 활성화", "desc": "화염구, 대시, 내려찍기, 크로노 버튼이 실제 스테이지에서 능력을 얻을 때만 활성화됩니다." },
-            { "icon": "📺", "title": "TV + 휴대폰 + 태블릿 지원 범위 명확화", "desc": "각 상품 카드에서 어떤 기기(TV/모바일/태블릿)와 기능을 여는지 항목별로 명확히 확인할 수 있습니다." },
-            { "icon": "👑", "title": "TV 정식판 이후 VIP 업그레이드 & 9개 국어 완성", "desc": "TV 정식판을 먼저 구매한 뒤에도 언제든 VIP로 업그레이드할 수 있으며 웹 게임패드도 9개 언어를 지원합니다." }
+            { "icon": "🛸", "title": "이동 발판 끝단 순간이동 및 추락 완전 수정", "desc": "대각선·수직·수평 이동 발판 어디에 착지해도 반대쪽으로 튀거나 발이 빠지지 않고 안정적으로 함께 이동합니다." },
+            { "icon": "⚡", "title": "120 FPS 초부드러운 발판 추종 물리", "desc": "하강 엘리베이터나 빠른 상승 발판 위에서도 발이 들뜨지 않고 매끄럽게 고정됩니다." },
+            { "icon": "🎨", "title": "콘솔 감성 중앙 로고 & 배경 커버", "desc": "조작 버튼 터치에 방해되지 않는 중앙 공간에 Marinext 2100 로고와 은은한 배경이 표시되며, 메뉴 키를 열면 자동으로 숨겨집니다." },
+            { "icon": "🧭", "title": "30% 커진 중앙 메뉴 방향키", "desc": "폰 게임패드 중앙의 방향키·OK·뒤로 버튼을 30% 키워 오타 없이 편하게 누를 수 있습니다." },
+            { "icon": "🛡️", "title": "200개 전 스테이지 & 9개 국어 완벽 적용", "desc": "캠페인, 비욘드버스, 지하 비밀방, 트롤 모드 전체에 동일한 발판 안정성이 적용됩니다." }
         ]
     },
     "ja": {
-        "title": "🎮 v1.6.6 スマート連動パッド＆TV・モバイル特典の明確化",
-        "subtitle": "Webパッドのインストール通知を廃止し、画面中央に十字キー配列のメニューパッドを配置。さらにスキル同期とTV・スマホ・タブレット対応範囲の明確な表示を追加しました！",
+        "title": "🛸 v1.6.7 動く足場の完全安定化＆コンソール風スマホパッド",
+        "subtitle": "ステージ11をはじめ全200ステージの動く足場での落下・ワープ不具合を解消し、スマホ用パッドに中央ロゴ＆30%拡大メニューキーを搭載しました！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🛡️", "title": "インストール通知なしの清潔なWebパッド", "desc": "cgstudiohome.com/kumanda 接続時にChromeのアプリ追加通知を出さず、そのまま快適フルスクリーンで遊べます。" },
-            { "icon": "🧭", "title": "画面中央のキーボード配列メニューパッド", "desc": "十字キー・決定(OK)・戻るが画面中央にコンパクト配置され、いつでもワンタップで開閉できます。" },
-            { "icon": "🔥", "title": "ゲーム内スキルと完全同期するアクションボタン", "desc": "ファイアやダッシュなどのスキルボタンは、ゲーム内で能力を獲得したタイミングに合わせて有効になります。" },
-            { "icon": "📺", "title": "TV・スマホ・タブレット別の特典を箇条書き表示", "desc": "各プランがAndroid TV・スマホ・タブレットのどこで何が解放されるか一目で分かります。" },
-            { "icon": "👑", "title": "TV完全版からのVIPアップグレード＆9言語完全対応", "desc": "TV完全版を購入後でも後からVIPへアップグレードでき、Webゲームパッドも全9言語に対応しました。" }
+            { "icon": "🛸", "title": "動く足場での端ワープ・すり抜けをゼロに", "desc": "ステージ11の斜め移動台や各エレベーターに着地した際、端から反対側へ飛んだり落ちたりする現象を完全に修正しました。" },
+            { "icon": "⚡", "title": "120 FPS なめらかな追従物理", "desc": "急降下中のリフトでも足が離れず、高リフレッシュレート画面でも滑らかに追従します。" },
+            { "icon": "🎨", "title": "中央ロゴ＆背景アートで本格コントローラー感", "desc": "操作ボタンの邪魔をしない中央スペースにMarinext 2100ロゴと背景アートを配置。メニューキー表示時は自動でフェードアウトします。" },
+            { "icon": "🧭", "title": "メニュー十字キーを30%大型化", "desc": "中央の矢印・OK・戻るボタンを30%拡大し、親指でも押しやすくなりました。" },
+            { "icon": "🛡️", "title": "全200ステージ＆全9言語で快適な操作", "desc": "キャンペーンから異次元、地下室、トロールモードまで一貫した操作感を実現しました。" }
         ]
     },
     "zh": {
-        "title": "🎮 v1.6.6 智能同步手机手柄与跨端权益说明升级",
-        "subtitle": "移除浏览器安装提示、在屏幕中央新增键盘式菜单按键区、实时同步关卡能力按钮，并清晰展示 TV / 手机 / 平板的每项解锁权益！",
+        "title": "🛸 v1.6.7 移动平台稳如磐石 & 主机风手机手柄升级",
+        "subtitle": "彻底修复第11关熔岩谷及全关卡移动底座的边缘瞬移与掉落问题，同时为手机手柄加入主机风中心徽标与放大30%的菜单按键！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🛡️", "title": "无安装弹窗的纯净网页手柄", "desc": "打开 cgstudiohome.com/kumanda 不再弹出浏览器安装应用提示，全屏直接畅玩。" },
-            { "icon": "🧭", "title": "居中键盘排布的菜单方向键", "desc": "方向键、确认与返回集中在屏幕中央，并可随时通过顶部按钮开关且保持记忆。" },
-            { "icon": "🔥", "title": "与关卡能力同步的技能按键", "desc": "火球、相位冲刺、重击和时空减速仅在角色真实获得后才会在手机手柄上亮起启用。" },
-            { "icon": "📺", "title": "TV + 手机 + 平板权益一目了然", "desc": "每张解锁卡片均标明适用设备与逐条特权清单，购买无任何疑虑。" },
-            { "icon": "👑", "title": "TV 完整版可随时升级 VIP 且全面支持 9 种语言", "desc": "先买 TV 完整版之后仍可随时升级 VIP，网页手柄现已全面支持游戏内全部 9 种语言。" }
+            { "icon": "🛸", "title": "移动平台零边缘瞬移、零无故掉落", "desc": "无论是第11关的斜向平台还是高速升降梯，跳上任何位置都能稳稳随台移动，不再出现右端瞬移到左端的异常。" },
+            { "icon": "⚡", "title": "120 FPS 丝滑平台同步手感", "desc": "平台下降或高速俯冲落地时也能牢牢吸附脚底，视觉与物理帧率全面同步。" },
+            { "icon": "🎨", "title": "手柄中央专属徽标与氛围背景图", "desc": "左右按键之间加入不影响任何触控的 Marinext 2100 徽标与微光封面背景，打开菜单按键时徽标会自动隐藏。" },
+            { "icon": "🧭", "title": "菜单方向键整体放大 30%", "desc": "屏幕中央的键盘式方向键、确认与返回键增大 30%，拇指点按更精准省力。" },
+            { "icon": "🛡️", "title": "全部 200 关与 9 种语言全面生效", "desc": "主线、异界篇章、地下密室与整蛊模式现均采用全新稳定移动平台物理引擎。" }
         ]
     },
     "ru": {
-        "title": "🎮 v1.6.6 Умный веб-геймпад и понятные бонусы TV + Смартфон",
-        "subtitle": "Убрано назойливое окно установки Chrome, навигация вынесена в центр в стиле клавиатуры, кнопки способностей открываются синхронно с игрой, а карточки покупок чётко показывают плюсы для ТВ, телефонов и планшетов!",
+        "title": "🛸 v1.6.7 Надёжные подвижные платформы и обновлённый геймпад",
+        "subtitle": "Платформы на 11-м уровне и во всех 200 этапах теперь держат героя как влитые без рывков к краям и падений, а геймпад на телефоне получил центральную эмблему и увеличенные на 30% кнопки меню!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🛡️", "title": "Никаких всплывающих запросов установки Chrome", "desc": "На cgstudiohome.com/kumanda больше не появляется запрос на установку веб-приложения — всё работает чисто в полноэкранном браузере." },
-            { "icon": "🧭", "title": "Центральный блок меню в стиле клавиш ПК", "desc": "Стрелки, OK и Назад аккуратно сгруппированы по центру экрана и свободно скрываются кнопкой меню." },
-            { "icon": "🔥", "title": "Синхронизация кнопок со способностями в игре", "desc": "Огненный шар, рывок, удар и хроно на телефоне активируются только после получения этих способностей героем." },
-            { "icon": "📺", "title": "Прозрачный список преимуществ для ТВ, телефона и планшета", "desc": "Каждая карточка показывает поддерживаемые устройства и подробный список возможностей без скрытых деталей." },
-            { "icon": "👑", "title": "Улучшение до VIP в любой момент и все 9 языков", "desc": "После покупки полной версии для ТВ можно легко перейти на VIP позже; веб-геймпад теперь переведён на все 9 языков." }
+            { "icon": "🛸", "title": "Никаких телепортов и падений на подвижных платформах", "desc": "На 11-м уровне и других этапах герой больше не перебрасывается с правого края на левый и не соскальзывает при движении плит." },
+            { "icon": "⚡", "title": "Плавная синхронизация на 120 FPS", "desc": "Даже при быстром спуске лифтов и жёстком приземлении ноги уверенно держатся на платформе." },
+            { "icon": "🎨", "title": "Логотип и атмосферная обложка в центре геймпада", "desc": "Между кнопками управления появились эмблема Marinext 2100 и мягкий фон без помех касаниям; при открытии меню логотип автоматически скрывается." },
+            { "icon": "🧭", "title": "Кнопки меню увеличены на 30%", "desc": "Центральный блок стрелок, OK и Назад стал на 30% крупнее для максимально удобного нажатия большим пальцем." },
+            { "icon": "🛡️", "title": "Единая стабильность во всех 200 уровнях и 9 языках", "desc": "Улучшения действуют в кампании, Иной Вселенной, подземных комнатах и Тролль-режиме." }
         ]
     },
     "it": {
-        "title": "🎮 v1.6.6 Gamepad Smart & Chiarezza Piani TV + Mobile",
-        "subtitle": "Addio avvisi di installazione Chrome sul gamepad QR, tasti menu centrati stile tastiera, abilità sincronizzate dal vivo e schede negozio chiare su TV, telefono e tablet!",
-        "btnOk": "🎮 FANTASTICO, GIOCHIAMO!",
+        "title": "🛸 v1.6.7 Piattaforme Mobili Perfette & Gamepad Stile Console",
+        "subtitle": "Le pedane mobili dal Livello 11 a tutti i 200 livelli ora offrono aderenza totale senza scatti o cadute improvvise, e il gamepad su telefono sfoggia logo centrale, sfondo atmosferico e tasti menu più grandi del 30%!",
+        "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🛡️", "title": "Gamepad Web Pulito Senza Avvisi di Installazione", "desc": "cgstudiohome.com/kumanda non mostra più richieste di installazione di Chrome ma resta fluido a schermo intero nel browser." },
-            { "icon": "🧭", "title": "Tastierino Menu Centrato Stile PC con Toggle Rapido", "desc": "Frecce, OK e Indietro sono ora al centro in formato compatto tipo tastiera e restano aperti o chiusi come preferisci." },
-            { "icon": "🔥", "title": "Pulsanti Abilità Sincronizzati in Tempo Reale", "desc": "Sfera di fuoco, Scatto, Schianto e Crono si attivano sul gamepad solo quando li ottieni davvero nella partita." },
-            { "icon": "📺", "title": "Copertura Chiarissima TV + Telefono + Tablet", "desc": "Ogni pacchetto mostra subito su quali dispositivi funziona ed elenca ogni vantaggio punto per punto." },
-            { "icon": "👑", "title": "Passa a VIP Quando Vuoi + 9 Lingue Complete", "desc": "Chi sblocca la versione completa TV può passare a VIP in seguito senza ostacoli, e il gamepad web supporta tutte le 9 lingue." }
+            { "icon": "🛸", "title": "Addio Teletrasporti e Cadute sui Bordi delle Piattaforme", "desc": "Saltando su pedane diagonali, verticali od orizzontali nel Livello 11 e oltre, l'eroe resta saldo senza mai saltare da un lato all'altro." },
+            { "icon": "⚡", "title": "Fluidità a 120 FPS Senza Distacchi", "desc": "Anche durante le discese rapide degli ascensori i piedi rimangono agganciati con precisione." },
+            { "icon": "🎨", "title": "Logo Centrale & Sfondo Console sul Gamepad Telefono", "desc": "Un emblema Marinext 2100 e un leggero sfondo di copertina decorano lo spazio centrale senza ostacolare i tocchi, scomparendo quando apri il tastierino menu." },
+            { "icon": "🧭", "title": "Tastierino Menu Più Grande del 30%", "desc": "Frecce, OK e Indietro al centro dello schermo sono ora più grandi del 30% per tocchi rapidi e comodi." },
+            { "icon": "🛡️", "title": "Stabilità Unificata su 200 Livelli e 9 Lingue", "desc": "Tutte le modalità—Campagna, Beyondverse, Camere Sotterranee e Troll—beneficiano della nuova fisica." }
         ]
     },
     "es": {
-        "title": "🎮 v1.6.6 Mando Web Inteligente y Ventajas Claras TV + Móvil",
-        "subtitle": "Sin avisos de instalación en Chrome, teclado de menú centrado estilo PC, botones sincronizados con tus poderes reales y tarjetas transparentes para TV, móvil y tablet.",
+        "title": "🛸 v1.6.7 Plataformas Móviles Estables y Mando Estilo Consola",
+        "subtitle": "¡Las plataformas del Nivel 11 y de los 200 niveles ya sujetan tus pies con total firmeza sin saltos raros de borde ni caídas, y tu mando móvil estrena emblema central y menú un 30% más grande!",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🛡️", "title": "Mando Web Limpio sin Ventanas de Instalación", "desc": "Al abrir cgstudiohome.com/kumanda ya no sale el aviso de instalar aplicación en Chrome: juega directo en pantalla completa." },
-            { "icon": "🧭", "title": "Teclado de Menú Centrado Estilo PC", "desc": "Las flechas, OK y Atrás ahora aparecen agrupadas en el centro como un teclado y puedes mostrarlas u ocultarlas al instante." },
-            { "icon": "🔥", "title": "Botones de Poderes Sincronizados en Vivo", "desc": "Fuego, Impulso, Golpe y Crono solo se activan en el mando móvil cuando ya los desbloqueaste dentro del nivel." },
-            { "icon": "📺", "title": "Cobertura Detallada para TV + Teléfono + Tablet", "desc": "Cada plan indica con claridad los dispositivos compatibles y cada beneficio en una lista directa." },
-            { "icon": "👑", "title": "Sube a VIP Cuando Quieras + 9 Idiomas Completos", "desc": "Quienes compren el Juego Completo TV pueden pasar a VIP más adelante; además el mando web ahora funciona en los 9 idiomas." }
+            { "icon": "🛸", "title": "Cero Teletransportes o Caídas en Plataformas Móviles", "desc": "Al caer en el borde derecho o izquierdo de cualquier plataforma en movimiento del Nivel 11 en adelante, el héroe se mueve firme sin saltar al extremo opuesto." },
+            { "icon": "⚡", "title": "Sincronización Suave a 120 FPS", "desc": "Incluso al bajar en ascensores rápidos o caer con fuerza, los pies permanecen pegados a la superficie." },
+            { "icon": "🎨", "title": "Emblema Central y Fondo Atmosférico en el Mando", "desc": "El logotipo de Marinext 2100 y un fondo sutil decoran el centro del mando sin interferir en ningún botón y se ocultan al abrir las teclas de menú." },
+            { "icon": "🧭", "title": "Teclas de Menú un 30% Más Grandes", "desc": "Las flechas, OK y Atrás del centro crecen un 30% para pulsar con total comodidad sin tapar los controles de acción." },
+            { "icon": "🛡️", "title": "Experiencia Pulida en 200 Niveles y 9 Idiomas", "desc": "Campaña, Más Allá del Universo, Subcámaras y Modo Troll disfrutan de esta mejora física." }
         ]
     },
     "fr": {
-        "title": "🎮 v1.6.6 Manette Web Intelligente & Avantages Clairs TV + Mobile",
-        "subtitle": "Zéro invite d'installation Chrome, pavé de menu centré façon clavier PC, boutons synchronisés avec vos vrais pouvoirs et fiches boutique limpides sur TV, téléphone et tablette !",
+        "title": "🛸 v1.6.7 Plateformes Mobiles Stables & Manette Style Console",
+        "subtitle": "Les plateformes du Niveau 11 et des 200 niveaux offrent désormais un appui parfait sans téléportation d'un bord à l'autre ni chute, et votre manette mobile adopte un logo central et des touches menu 30% plus grandes !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🛡️", "title": "Manette Web Épurée Sans Invite d'Installation", "desc": "cgstudiohome.com/kumanda ne déclenche plus d'invite d'installation Chrome et reste fluide en plein écran." },
-            { "icon": "🧭", "title": "Pavé de Menu Centré Style Clavier PC", "desc": "Flèches, OK et Retour sont regroupés au centre comme sur clavier et s'ouvrent ou se masquent à la demande." },
-            { "icon": "🔥", "title": "Boutons de Pouvoirs Synchronisés en Direct", "desc": "Feu, Dash, Frappe et Chrono ne s'activent sur la manette mobile qu'une fois réellement débloqués en partie." },
-            { "icon": "📺", "title": "Couverture Claire TV + Téléphone + Tablette", "desc": "Chaque formule affiche clairement les appareils inclus et liste chaque avantage concret point par point." },
-            { "icon": "👑", "title": "Passez VIP Plus Tard à Tout Moment + 9 Langues", "desc": "Même après le déblocage TV complet, vous pouvez passer au VIP à tout moment, et la manette web parle désormais les 9 langues." }
+            { "icon": "🛸", "title": "Zéro Téléportation ni Chute sur les Plateformes Mobiles", "desc": "En atterrissant sur le bord droit ou gauche d'une plateforme mobile dès le Niveau 11, le héros reste bien calé sans jamais sauter à l'autre extrémité." },
+            { "icon": "⚡", "title": "Fluidité Totale à 120 FPS", "desc": "Même lors de descentes rapides ou de frappes au sol, les pieds gardent le contact avec la plateforme." },
+            { "icon": "🎨", "title": "Emblème Central & Fond Console sur la Manette Mobile", "desc": "Le logo Marinext 2100 et une couverture discrète habillent l'espace central sans bloquer le tactile et s'effacent dès l'ouverture des touches menu." },
+            { "icon": "🧭", "title": "Pavé de Menu Agrandi de 30%", "desc": "Flèches, OK et Retour au centre gagnent 30% de surface pour un confort de pouce optimal." },
+            { "icon": "🛡️", "title": "Physique Unifiée sur 200 Niveaux & 9 Langues", "desc": "Campagne, Au-delà de l'Univers, Sous-Salles et Mode Troll profitent tous de cette mise à jour." }
         ]
     }
 };
