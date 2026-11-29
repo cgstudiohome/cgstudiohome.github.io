@@ -4504,6 +4504,102 @@ body.tv-mode .mobile-only-row {
     justify-content: center;
 }
 
+.tv-wifi-notice {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1.5px solid rgba(251, 191, 36, 0.62);
+    color: #fde68a;
+    font-size: 12.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    line-height: 1.4;
+}
+
+.tv-wifi-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.2);
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    color: #fef08a;
+    font-size: 13px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.tv-intro-wifi-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto 12px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1.5px solid rgba(251, 191, 36, 0.65);
+    color: #fde68a;
+    font-size: 12.5px;
+    font-weight: 800;
+}
+
+.mpad-wifi-warning {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1.5px solid rgba(251, 191, 36, 0.58);
+    color: #fde68a;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.mpad-relay-warning {
+    position: relative;
+    z-index: 12;
+    align-self: center;
+    max-width: min(560px, 94vw);
+    margin-top: 4px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(120, 53, 15, 0.92);
+    border: 1.5px solid rgba(251, 191, 36, 0.72);
+    color: #fef3c7;
+    font-size: 11.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mpad-relay-warn-close {
+    background: transparent;
+    border: none;
+    color: #fde68a;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.mpad-reconnect-btn {
+    width: 100%;
+    max-width: 260px;
+    border-color: rgba(56, 189, 248, 0.65) !important;
+    color: #bae6fd !important;
+}
+
 .mobile-pad-setup-card {
     max-width: 420px;
     width: 92%;
@@ -4537,11 +4633,18 @@ body.tv-mode .mobile-only-row {
     --mpad-dpad-base: 72px;
     --mpad-dpad-font-base: 28px;
     --mpad-dpad-gap-base: 16px;
+    --mpad-act-base: 72px;
+    --mpad-act-font-base: 28px;
+    --mpad-jump-base: 78px;
+    --mpad-jump-font-base: 28px;
+    --mpad-ability-base: 52px;
+    --mpad-ability-font-base: 20px;
     --mpad-dpad-scale: 1;
     --mpad-hit-pad: 14px;
     position: fixed;
     inset: 0;
     overflow: hidden;
+    touch-action: none;
     background: radial-gradient(circle at center, #0e1633 0%, #04060f 100%);
     display: flex;
     flex-direction: column;
@@ -4673,6 +4776,7 @@ body.tv-mode .mobile-only-row {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    touch-action: none;
 }
 
 .mpad-nav-btn.ok {
@@ -4697,19 +4801,50 @@ body.tv-mode .mobile-only-row {
     gap: 12px;
     width: 100%;
     flex: 1;
+    touch-action: none;
 }
 
 .mobile-pad-deck .dpad-group {
     gap: max(10px, calc(var(--mpad-dpad-gap-base) * var(--mpad-dpad-scale)));
 }
 
+.mobile-pad-deck .right-touch-cluster {
+    gap: max(8px, calc(10px * var(--mpad-dpad-scale)));
+}
+
+.mobile-pad-deck .ability-subrow {
+    gap: max(8px, calc(10px * var(--mpad-dpad-scale)));
+}
+
+.mobile-pad-deck .action-group {
+    gap: max(10px, calc(14px * var(--mpad-dpad-scale)));
+}
+
 .mobile-pad-deck .dpad-group .touch-btn {
-    width: min(calc(var(--mpad-dpad-base) * var(--mpad-dpad-scale)), 20vw);
-    height: min(calc(var(--mpad-dpad-base) * var(--mpad-dpad-scale)), 20vw);
+    width: min(calc(var(--mpad-dpad-base) * var(--mpad-dpad-scale)), 19vw, 28vh);
+    height: min(calc(var(--mpad-dpad-base) * var(--mpad-dpad-scale)), 19vw, 28vh);
     font-size: clamp(20px, calc(var(--mpad-dpad-font-base) * var(--mpad-dpad-scale)), 48px);
 }
 
-.mobile-pad-deck .dpad-group .touch-btn::after {
+.mobile-pad-deck .right-touch-cluster .btn-fire {
+    width: min(calc(var(--mpad-act-base) * var(--mpad-dpad-scale)), 19vw, 28vh);
+    height: min(calc(var(--mpad-act-base) * var(--mpad-dpad-scale)), 19vw, 28vh);
+    font-size: clamp(20px, calc(var(--mpad-act-font-base) * var(--mpad-dpad-scale)), 48px);
+}
+
+.mobile-pad-deck .right-touch-cluster .btn-jump {
+    width: min(calc(var(--mpad-jump-base) * var(--mpad-dpad-scale)), 20.5vw, 31vh);
+    height: min(calc(var(--mpad-jump-base) * var(--mpad-dpad-scale)), 20.5vw, 31vh);
+    font-size: clamp(22px, calc(var(--mpad-jump-font-base) * var(--mpad-dpad-scale)), 50px);
+}
+
+.mobile-pad-deck .right-touch-cluster .btn-ability {
+    width: min(calc(var(--mpad-ability-base) * var(--mpad-dpad-scale)), 14vw, 19vh);
+    height: min(calc(var(--mpad-ability-base) * var(--mpad-dpad-scale)), 14vw, 19vh);
+    font-size: clamp(15px, calc(var(--mpad-ability-font-base) * var(--mpad-dpad-scale)), 32px);
+}
+
+.mobile-pad-deck .touch-btn::after {
     top: calc(-1 * var(--mpad-hit-pad));
     bottom: calc(-1 * var(--mpad-hit-pad));
     left: calc(-1 * var(--mpad-hit-pad));
@@ -4717,6 +4852,13 @@ body.tv-mode .mobile-only-row {
     border: 1.5px dashed transparent;
     background: transparent;
     transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.mobile-pad-deck .touch-btn.btn-ability::after {
+    top: calc(-0.55 * var(--mpad-hit-pad));
+    bottom: calc(-0.55 * var(--mpad-hit-pad));
+    left: calc(-0.55 * var(--mpad-hit-pad));
+    right: calc(-0.55 * var(--mpad-hit-pad));
 }
 
 #mpad-left::after {
@@ -4727,10 +4869,33 @@ body.tv-mode .mobile-only-row {
     left: calc(-0.48 * max(10px, calc(var(--mpad-dpad-gap-base) * var(--mpad-dpad-scale))));
 }
 
-.mobile-pad-deck.sizing-preview-active .dpad-group .touch-btn::after {
+#mpad-fire::after {
+    right: calc(-0.42 * max(10px, calc(14px * var(--mpad-dpad-scale))));
+}
+
+#mpad-jump::after {
+    left: calc(-0.42 * max(10px, calc(14px * var(--mpad-dpad-scale))));
+}
+
+.mobile-pad-deck.sizing-preview-active .touch-btn:not(.hidden)::after {
     border-color: rgba(0, 242, 254, 0.78);
     background: rgba(0, 242, 254, 0.12);
     box-shadow: 0 0 14px rgba(0, 242, 254, 0.25);
+}
+
+.mobile-pad-deck.sizing-preview-active .btn-jump::after {
+    border-color: rgba(192, 132, 252, 0.85);
+    background: rgba(181, 55, 242, 0.14);
+}
+
+.mobile-pad-deck.sizing-preview-active .btn-fire:not(.fire-passive)::after {
+    border-color: rgba(255, 149, 0, 0.85);
+    background: rgba(255, 109, 0, 0.14);
+}
+
+.mobile-pad-deck.sizing-preview-active .btn-fire.fire-passive::after {
+    border-color: rgba(148, 163, 184, 0.35);
+    background: rgba(148, 163, 184, 0.06);
 }
 
 .mpad-size-panel {
@@ -4815,6 +4980,12 @@ body.tv-mode .mobile-only-row {
         --mpad-dpad-base: 92px;
         --mpad-dpad-font-base: 36px;
         --mpad-dpad-gap-base: 20px;
+        --mpad-act-base: 92px;
+        --mpad-act-font-base: 34px;
+        --mpad-jump-base: 100px;
+        --mpad-jump-font-base: 36px;
+        --mpad-ability-base: 64px;
+        --mpad-ability-font-base: 24px;
     }
 }
 
@@ -4823,6 +4994,12 @@ body.tv-mode .mobile-only-row {
         --mpad-dpad-base: 58px;
         --mpad-dpad-font-base: 24px;
         --mpad-dpad-gap-base: 10px;
+        --mpad-act-base: 58px;
+        --mpad-act-font-base: 23px;
+        --mpad-jump-base: 66px;
+        --mpad-jump-font-base: 24px;
+        --mpad-ability-base: 44px;
+        --mpad-ability-font-base: 16px;
     }
 }
 
@@ -4885,7 +5062,7 @@ body.tv-mode .mobile-only-row {
     line-height: 1.2;
     text-align: center;
     cursor: pointer;
-    touch-action: manipulation;
+    touch-action: none;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.48);
     transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
