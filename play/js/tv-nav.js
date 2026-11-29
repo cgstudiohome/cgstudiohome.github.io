@@ -243,7 +243,7 @@
             const cid = container ? container.id : "";
             const preferredSelectors = {
                 "screen-map": ["#btn-play-level", ".map-node.selected", "#btn-open-shop"],
-                "screen-modal": ["#btn-next-level:not(.hidden)", "#btn-resume:not(.hidden)", "#btn-retry-modal:not(.hidden)", "#btn-restart-level:not(.hidden)", "#btn-to-map"],
+                "screen-modal": ["#btn-next-level:not(.hidden)", "#btn-resume:not(.hidden)", "#btn-restart:not(.hidden)", "#btn-to-map"],
                 "screen-vip-store": ["#vip-plans-grid .vip-plan-cta:not([disabled])", "#btn-vip-restore", "#btn-close-vip-x"],
                 "screen-first-consent": ["#btn-accept-first-consent"],
                 "screen-whats-new": ["#btn-whats-new-ok", "#btn-close-whats-new-x"],
@@ -280,6 +280,10 @@
 
         setFocus(el, shouldScroll) {
             if (!el) return;
+            const hostOverlay = el.closest ? el.closest(".overlay-screen") : null;
+            if (hostOverlay && hostOverlay.id) {
+                this._activeContainerId = hostOverlay.id;
+            }
             if (this.focusedEl && this.focusedEl !== el && this.focusedEl.classList) {
                 this.focusedEl.classList.remove("tv-focused");
             }
@@ -371,7 +375,7 @@
                 return;
             }
 
-            if (!this.isTvMode && this.inputMode !== "gamepad" && this.inputMode !== "tv_remote") {
+            if (!this.isTvMode && this.inputMode !== "gamepad" && this.inputMode !== "tv_remote" && this.inputMode !== "phone_pad" && this.inputMode !== "app_pad") {
                 return;
             }
 
@@ -826,9 +830,13 @@
         setPhonePadConnected(connected, padName, transport, sourceKind) {
             this._phonePadActive = Boolean(connected);
             if (connected) {
+                this._inputIgnoreUntil = 0;
+                this._nativeKeys = Object.create(null);
+                this._phonePadState = { left: false, right: false, jump: false };
                 this.activeGamepadName = String(padName || "Phone Gamepad").slice(0, 64);
                 this._padTransport = transport || "webrtc_lan";
                 this.setInputMode(sourceKind === "app_pad" ? "app_pad" : "phone_pad");
+                this.ensureFocusObserverAttached();
                 this.ensurePollActive();
                 this.scheduleFocusSync(50);
             } else {
