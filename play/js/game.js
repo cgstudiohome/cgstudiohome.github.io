@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 71;
-const MARINEXT_APP_VERSION_NAME = "1.7.0";
+const MARINEXT_APP_VERSION_CODE = 72;
+const MARINEXT_APP_VERSION_NAME = "1.7.1";
 
 const HERO_CHARACTERS_CATALOG = [
     {
@@ -1989,10 +1989,10 @@ class Game {
         if (eff === "lite") {
             cfg = {
                 tier: "lite",
-                baseScale: isTv ? 0.9 : 0.95,
-                minScale: 0.72,
-                maxScale: 1.1,
-                maxPixels: 960000,
+                baseScale: isTv ? 0.85 : 0.90,
+                minScale: 0.65,
+                maxScale: 1.05,
+                maxPixels: isTv ? 780000 : 880000,
                 allowShadowBlur: false,
                 shadowCap: 0,
                 fastTiles: true,
@@ -2003,16 +2003,16 @@ class Game {
         } else if (eff === "balanced") {
             cfg = {
                 tier: "balanced",
-                baseScale: isTv ? 1.0 : 1.0,
-                minScale: 0.75,
-                maxScale: isTv ? 1.05 : 1.25,
-                maxPixels: isTv ? 1100000 : 1250000,
+                baseScale: isTv ? 0.88 : 0.96,
+                minScale: 0.68,
+                maxScale: isTv ? 1.0 : 1.2,
+                maxPixels: isTv ? 920000 : 1120000,
                 allowShadowBlur: false,
                 shadowCap: 0,
                 fastTiles: true,
                 fastGradients: true,
-                maxParticles: isTv ? 30 : 40,
-                bgSporesCount: isTv ? 16 : 22
+                maxParticles: isTv ? 28 : 36,
+                bgSporesCount: isTv ? 14 : 20
             };
         } else {
             const dpr = (typeof window !== "undefined" && Number(window.devicePixelRatio)) || 1;
@@ -2051,6 +2051,8 @@ class Game {
 
         this._perfLowSamples = 0;
         this._perfHighSamples = 0;
+        this._perfTierLowSamples = 0;
+        this._bgSkyGrad = null;
         this._bgSkyGradKey = "";
         this._mapBgDirty = true;
         this._lastFrozenDrawKey = "";
@@ -12516,70 +12518,62 @@ class Game {
             ? ["#1c0414", "#2d0722", "#470a32", "rgba(255, 42, 133, 0.42)"]
             : (this.isAct2Mode ? (act2Palettes[act2WorldIdx] || act2Palettes[0]) : (worldPalettes[worldIdx] || worldPalettes[0]));
 
-        // Pre-render static sky gradient and tiled parallax silhouette layers on offscreen canvases (high FPS on Android TV!)
-        const skyKey = `${pal[0]}_${pal[1]}_${pal[2]}_${w}x${h}`;
-        if (!this._bgSkyCanvas || this._bgSkyGradKey !== skyKey) {
-            this._bgSkyGradKey = skyKey;
-            const skyC = this._bgSkyCanvas || document.createElement("canvas");
-            skyC.width = Math.max(1, Math.round(w));
-            skyC.height = Math.max(1, Math.round(h));
-            const sctx = skyC.getContext("2d");
-            const grad = sctx.createLinearGradient(0, 0, 0, h);
+        // Cached 1D sky gradient + batched GPU vector parallax layers (zero megapixel offscreen blits!)
+        const skyKey = `${pal[0]}_${pal[1]}_${pal[2]}_${h}`;
+        if (!this._bgSkyGrad || this._bgSkyGradKey !== skyKey) {
+            const grad = ctx.createLinearGradient(0, 0, 0, h);
             grad.addColorStop(0, pal[0]);
             grad.addColorStop(0.6, pal[1]);
             grad.addColorStop(1, pal[2]);
-            sctx.fillStyle = grad;
-            sctx.fillRect(0, 0, skyC.width, skyC.height);
-            this._bgSkyCanvas = skyC;
-
-            const tileSpan1 = Math.ceil(w / 260) * 260 + 520;
-            const band1 = this._bgBand1Canvas || document.createElement("canvas");
-            band1.width = tileSpan1;
-            band1.height = skyC.height + 320;
-            const b1ctx = band1.getContext("2d");
-            b1ctx.clearRect(0, 0, band1.width, band1.height);
-            b1ctx.fillStyle = "rgba(18, 23, 52, 0.55)";
-            for (let x = 0; x < tileSpan1; x += 260) {
-                b1ctx.fillRect(x + 40, 0, 48, band1.height);
-                b1ctx.beginPath();
-                b1ctx.moveTo(x + 120, 140);
-                b1ctx.lineTo(x + 160, 330);
-                b1ctx.lineTo(x + 200, 140);
-                b1ctx.fill();
-            }
-            this._bgBand1Canvas = band1;
-
-            const tileSpan2 = Math.ceil(w / 340) * 340 + 680;
-            const band2 = this._bgBand2Canvas || document.createElement("canvas");
-            band2.width = tileSpan2;
-            band2.height = skyC.height + 240;
-            const b2ctx = band2.getContext("2d");
-            b2ctx.clearRect(0, 0, band2.width, band2.height);
-            b2ctx.strokeStyle = "rgba(0, 242, 254, 0.08)";
-            b2ctx.lineWidth = 3;
-            for (let x = 0; x < tileSpan2; x += 340) {
-                b2ctx.strokeRect(x + 60, 180, 140, Math.max(80, skyC.height - 60));
-            }
-            this._bgBand2Canvas = band2;
+            this._bgSkyGrad = grad;
+            this._bgSkyGradKey = skyKey;
         }
+        ctx.fillStyle = this._bgSkyGrad;
+        ctx.fillRect(0, 0, w, h);
 
-        ctx.drawImage(this._bgSkyCanvas, 0, 0, w, h);
         const offset1 = -(((this.camera.x * 0.18) % 260) + 260) % 260;
-        const clampedCamY1 = Math.max(-135, Math.min(135, camYOffset));
-        ctx.drawImage(this._bgBand1Canvas, offset1, clampedCamY1 - 140);
+        ctx.fillStyle = "rgba(18, 23, 52, 0.55)";
+        ctx.beginPath();
+        for (let x = offset1; x < w + 260; x += 260) {
+            const px = Math.floor(x);
+            ctx.fillRect(px + 40, 0, 48, h);
+            ctx.moveTo(px + 120, camYOffset);
+            ctx.lineTo(px + 160, 190 + camYOffset);
+            ctx.lineTo(px + 200, camYOffset);
+            ctx.closePath();
+        }
+        ctx.fill();
 
+        const fastTiles = Boolean(this.perfConfig && this.perfConfig.fastTiles);
+        ctx.strokeStyle = "rgba(0, 242, 254, 0.08)";
+        ctx.lineWidth = 3;
         const offset2 = -(((this.camera.x * 0.38) % 340) + 340) % 340;
-        const clampedCamY2 = Math.max(-110, Math.min(110, camYOffset * 0.8));
-        ctx.drawImage(this._bgBand2Canvas, offset2, clampedCamY2 - 60);
+        const archY = Math.floor(120 + camYOffset * 0.8);
+        const archH = Math.max(80, h - 120);
+        for (let x = offset2; x < w + 340; x += 340) {
+            ctx.strokeRect(Math.floor(x + 60), archY, 140, archH);
+        }
 
         ctx.fillStyle = pal[3];
         const sporeLimit = (this.perfConfig && this.perfConfig.bgSporesCount) || this.bgSpores.length;
-        for (let i = 0; i < sporeLimit && i < this.bgSpores.length; i++) {
-            const sp = this.bgSpores[i];
-            const sx = ((sp.x - this.camera.x * 0.45) % w + w) % w;
-            const sy = ((sp.y + camYOffset * 1.4) % h + h) % h;
+        if (fastTiles) {
+            for (let i = 0; i < sporeLimit && i < this.bgSpores.length; i++) {
+                const sp = this.bgSpores[i];
+                const sx = ((sp.x - this.camera.x * 0.45) % w + w) % w;
+                const sy = ((sp.y + camYOffset * 1.4) % h + h) % h;
+                const d = sp.r * 2;
+                ctx.fillRect(Math.floor(sx + Math.sin(sp.phase) * 8 - sp.r), Math.floor(sy - sp.r), d, d);
+            }
+        } else {
             ctx.beginPath();
-            ctx.arc(sx + Math.sin(sp.phase) * 8, sy, sp.r, 0, Math.PI * 2);
+            for (let i = 0; i < sporeLimit && i < this.bgSpores.length; i++) {
+                const sp = this.bgSpores[i];
+                const sx = ((sp.x - this.camera.x * 0.45) % w + w) % w;
+                const sy = ((sp.y + camYOffset * 1.4) % h + h) % h;
+                const px = sx + Math.sin(sp.phase) * 8;
+                ctx.moveTo(px + sp.r, sy);
+                ctx.arc(px, sy, sp.r, 0, Math.PI * 2);
+            }
             ctx.fill();
         }
     }
@@ -12757,20 +12751,25 @@ class Game {
         ctx.restore();
     }
 
-    drawHazardZone(ctx, hz) {
+    drawHazardZone(ctx, hz, viewMinX = -99999, viewMaxX = 99999) {
+        const visL = Math.max(hz.x, viewMinX - 28);
+        const visR = Math.min(hz.x + hz.w, viewMaxX + 28);
+        const visW = visR - visL;
+        if (visW <= 0) return;
+
         const t = performance.now() * 0.004 + (hz.animSeed || 0);
         const fastGrad = Boolean(this.perfConfig && this.perfConfig.fastGradients);
         ctx.save();
 
         if (hz.hazardKind === "electric") {
             // =========================================================================
-            // ⚡ HIGH-VOLTAGE ELECTRIC SHOCK PIT (Yüksek Voltaj Elektrik Çarpması Geçidi)
+            // ⚡ HIGH-VOLTAGE ELECTRIC SHOCK PIT (Viewport-Clipped)
             // =========================================================================
             if (fastGrad) {
                 ctx.fillStyle = "rgba(58, 12, 163, 0.55)";
-                ctx.fillRect(hz.x, hz.y - 16, hz.w, hz.h + 16);
+                ctx.fillRect(visL, hz.y - 16, visW, hz.h + 16);
                 ctx.fillStyle = "#091e3a";
-                ctx.fillRect(hz.x, hz.y + 4, hz.w, hz.h - 4);
+                ctx.fillRect(visL, hz.y + 4, visW, hz.h - 4);
             } else {
                 const glowGrad = ctx.createLinearGradient(0, hz.y - 26, 0, hz.y + hz.h);
                 glowGrad.addColorStop(0, "rgba(0, 242, 254, 0)");
@@ -12778,28 +12777,27 @@ class Game {
                 glowGrad.addColorStop(0.55, "rgba(58, 12, 163, 0.78)");
                 glowGrad.addColorStop(1, "#050716");
                 ctx.fillStyle = glowGrad;
-                ctx.fillRect(hz.x, hz.y - 24, hz.w, hz.h + 24);
+                ctx.fillRect(visL, hz.y - 24, visW, hz.h + 24);
 
-                // Deep Plasma Trench Base
                 const baseGrad = ctx.createLinearGradient(0, hz.y, 0, hz.y + hz.h);
                 baseGrad.addColorStop(0, "#091e3a");
                 baseGrad.addColorStop(0.45, "#10002b");
                 baseGrad.addColorStop(1, "#03040c");
                 ctx.fillStyle = baseGrad;
-                ctx.fillRect(hz.x, hz.y + 4, hz.w, hz.h - 4);
+                ctx.fillRect(visL, hz.y + 4, visW, hz.h - 4);
             }
 
-            // Pulsing Horizontal Energy Grid Bars inside Trench
+            // Batched Horizontal Energy Grid Bars
             ctx.strokeStyle = "rgba(0, 242, 254, 0.28)";
             ctx.lineWidth = 1.5;
-            for (let gy = hz.y + 14; gy < hz.y + hz.h - 4; gy += 12) {
-                ctx.beginPath();
-                ctx.moveTo(hz.x + 6, gy);
-                ctx.lineTo(hz.x + hz.w - 6, gy);
-                ctx.stroke();
+            ctx.beginPath();
+            for (let gy = hz.y + 14; gy < hz.y + hz.h - 4; gy += 16) {
+                ctx.moveTo(visL + 4, gy);
+                ctx.lineTo(visR - 4, gy);
             }
+            ctx.stroke();
 
-            // Left & Right Metallic Tesla Coil Electrodes
+            // Left & Right Metallic Tesla Coil Electrodes (only if visible)
             const drawElectrode = (ex, isLeft) => {
                 ctx.fillStyle = "#1e293b";
                 ctx.strokeStyle = "#ffd166";
@@ -12809,7 +12807,6 @@ class Game {
                 ctx.fillRect(rx, hz.y - 6, ew, Math.min(hz.h, 38));
                 ctx.strokeRect(rx, hz.y - 6, ew, Math.min(hz.h, 38));
 
-                // Glowing Tesla Orb
                 const orbX = isLeft ? ex + ew + 2 : ex - ew - 2;
                 const orbY = hz.y + 4;
                 ctx.fillStyle = "#00f2fe";
@@ -12821,103 +12818,105 @@ class Game {
                 ctx.arc(orbX, orbY, 2.5, 0, Math.PI * 2);
                 ctx.fill();
             };
-            drawElectrode(hz.x, true);
-            drawElectrode(hz.x + hz.w, false);
+            if (hz.x >= visL - 18 && hz.x <= visR + 18) drawElectrode(hz.x, true);
+            if (hz.x + hz.w >= visL - 18 && hz.x + hz.w <= visR + 18) drawElectrode(hz.x + hz.w, false);
 
-            // Multi-layered Jagged Lightning Bolts Snapping Across the Pit
-            const segments = Math.max(5, Math.floor(hz.w / 22));
-            const stepX = hz.w / segments;
+            // Multi-layered Jagged Lightning Bolts Snapping Across Visible Span
+            const segments = Math.max(4, Math.floor(visW / (fastGrad ? 34 : 22)));
+            const stepX = visW / segments;
+            const arcMax = fastGrad ? 2 : 3;
 
-            for (let arcIdx = 0; arcIdx < 3; arcIdx++) {
-                const baseY = hz.y + 2 + arcIdx * 8;
+            for (let arcIdx = 0; arcIdx < arcMax; arcIdx++) {
+                const baseY = hz.y + 2 + arcIdx * 9;
                 const phase = t * (4.2 + arcIdx * 1.3) + arcIdx * 2.1;
 
-                // Outer Cyan/Gold Plasma Glow
                 ctx.strokeStyle = arcIdx === 1 ? "#ffd166" : "#00f2fe";
-                ctx.lineWidth = arcIdx === 0 ? 3.4 : 2.4;
+                ctx.lineWidth = arcIdx === 0 ? 3.2 : 2.2;
                 ctx.beginPath();
-                ctx.moveTo(hz.x + 6, baseY);
+                ctx.moveTo(visL + 4, baseY);
                 const pts = [];
                 for (let s = 1; s < segments; s++) {
-                    const px = hz.x + s * stepX;
+                    const px = visL + s * stepX;
                     const jitter = Math.sin(phase + s * 2.9) * 8 + Math.cos(phase * 1.7 - s * 4.1) * 5;
                     const py = baseY + jitter;
-                    pts.push({ x: px, y: py });
+                    pts.push(px, py);
                     ctx.lineTo(px, py);
                 }
-                ctx.lineTo(hz.x + hz.w - 6, baseY);
+                ctx.lineTo(visR - 4, baseY);
                 ctx.stroke();
 
-                // Inner White High-Voltage Core
                 ctx.strokeStyle = "#ffffff";
-                ctx.lineWidth = 1.3;
+                ctx.lineWidth = 1.2;
                 ctx.beginPath();
-                ctx.moveTo(hz.x + 6, baseY);
-                for (const pt of pts) {
-                    ctx.lineTo(pt.x, pt.y);
+                ctx.moveTo(visL + 4, baseY);
+                for (let p = 0; p < pts.length; p += 2) {
+                    ctx.lineTo(pts[p], pts[p + 1]);
                 }
-                ctx.lineTo(hz.x + hz.w - 6, baseY);
+                ctx.lineTo(visR - 4, baseY);
                 ctx.stroke();
             }
 
-            // Vertical Jumping Electric Sparks & Arcs
-            const sparkCount = Math.max(3, Math.floor(hz.w / 48));
+            // Batched Vertical Electric Sparks
+            const sparkCount = Math.min(fastGrad ? 4 : 8, Math.max(2, Math.floor(visW / 56)));
+            ctx.strokeStyle = "#00f2fe";
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
             for (let i = 0; i < sparkCount; i++) {
-                const sx = hz.x + 18 + ((i * 53 + Math.floor(t * 28)) % Math.max(24, hz.w - 36));
+                const sx = visL + 16 + ((i * 53 + Math.floor(t * 28)) % Math.max(24, visW - 32));
                 const sy = hz.y - 2 - ((t * 22 + i * 9) % 18);
-                ctx.strokeStyle = i % 2 === 0 ? "#00f2fe" : "#ffd166";
-                ctx.lineWidth = 1.8;
-                ctx.beginPath();
                 ctx.moveTo(sx, hz.y + 8);
                 ctx.lineTo(sx - 4, sy + 6);
                 ctx.lineTo(sx + 4, sy + 2);
                 ctx.lineTo(sx, sy - 4);
-                ctx.stroke();
             }
+            ctx.stroke();
         } else {
             // =========================================================================
-            // 🔥 REALISTIC BOILING FIERY MOLTEN LAVA (Gerçekçi Ateşli Kaynayan Lav)
+            // 🔥 FIERY MOLTEN LAVA (Viewport-Clipped & Batched Draw Calls)
             // =========================================================================
-            // 1. Ambient Rising Heat & Fire Glow Above Lava Surface
             if (fastGrad) {
                 ctx.fillStyle = "rgba(255, 109, 0, 0.26)";
-                ctx.fillRect(hz.x, hz.y - 20, hz.w, 30);
+                ctx.fillRect(visL, hz.y - 20, visW, 30);
             } else {
                 const heatGrad = ctx.createLinearGradient(0, hz.y - 28, 0, hz.y + 12);
                 heatGrad.addColorStop(0, "rgba(255, 84, 0, 0)");
                 heatGrad.addColorStop(0.6, "rgba(255, 109, 0, 0.24)");
                 heatGrad.addColorStop(1, "rgba(255, 190, 11, 0.55)");
                 ctx.fillStyle = heatGrad;
-                ctx.fillRect(hz.x, hz.y - 26, hz.w, 38);
+                ctx.fillRect(visL, hz.y - 26, visW, 38);
             }
 
-            // 2. Animated Leaping Flame Tongues Along Lava Surface
-            const flameStep = 22;
-            for (let fx = hz.x + 6; fx < hz.x + hz.w - 8; fx += flameStep) {
+            // Batched Leaping Flame Tongues (2 draw calls total instead of ~80/pit!)
+            const flameStep = fastGrad ? 44 : 26;
+            const startFx = Math.max(hz.x + 8, Math.floor(visL / flameStep) * flameStep);
+            ctx.fillStyle = "rgba(255, 72, 0, 0.88)";
+            ctx.beginPath();
+            for (let fx = startFx; fx < visR - 8; fx += flameStep) {
                 const fPhase = t * 2.4 + fx * 0.09;
                 const flameH = 10 + Math.sin(fPhase) * 7 + Math.cos(fPhase * 1.6) * 4;
                 const sway = Math.sin(fPhase * 1.3) * 5;
                 const waveBaseY = hz.y + Math.sin(t * 1.8 + fx * 0.05) * 3;
-
-                // Outer Crimson-Orange Flame Tongue
-                ctx.fillStyle = "rgba(255, 72, 0, 0.88)";
-                ctx.beginPath();
                 ctx.moveTo(fx - 9, waveBaseY + 6);
                 ctx.quadraticCurveTo(fx - 4 + sway * 0.5, waveBaseY - flameH * 0.6, fx + sway, waveBaseY - flameH);
                 ctx.quadraticCurveTo(fx + 5 + sway * 0.5, waveBaseY - flameH * 0.5, fx + 9, waveBaseY + 6);
                 ctx.closePath();
-                ctx.fill();
+            }
+            ctx.fill();
 
-                // Inner Golden-Yellow Flame Core
-                ctx.fillStyle = "rgba(255, 224, 102, 0.92)";
-                ctx.beginPath();
+            ctx.fillStyle = "rgba(255, 224, 102, 0.92)";
+            ctx.beginPath();
+            for (let fx = startFx; fx < visR - 8; fx += flameStep) {
+                const fPhase = t * 2.4 + fx * 0.09;
+                const flameH = 10 + Math.sin(fPhase) * 7 + Math.cos(fPhase * 1.6) * 4;
+                const sway = Math.sin(fPhase * 1.3) * 5;
+                const waveBaseY = hz.y + Math.sin(t * 1.8 + fx * 0.05) * 3;
                 ctx.moveTo(fx - 5, waveBaseY + 5);
                 ctx.quadraticCurveTo(fx + sway * 0.6, waveBaseY - flameH * 0.62, fx + 5, waveBaseY + 5);
                 ctx.closePath();
-                ctx.fill();
             }
+            ctx.fill();
 
-            // 3. Undulating Molten Magma Pool Body
+            // Undulating Molten Magma Pool Body (viewport-clipped)
             if (fastGrad) {
                 ctx.fillStyle = "#e63900";
             } else {
@@ -12929,51 +12928,57 @@ class Game {
                 lavaGrad.addColorStop(1, "#2b0307");
                 ctx.fillStyle = lavaGrad;
             }
+            const waveStep = fastGrad ? 28 : 16;
             ctx.beginPath();
-            ctx.moveTo(hz.x, hz.y + hz.h);
-            ctx.lineTo(hz.x, hz.y + 2);
-            const waveStep = 14;
-            for (let wx = hz.x; wx <= hz.x + hz.w; wx += waveStep) {
-                const clampedX = Math.min(wx, hz.x + hz.w);
+            ctx.moveTo(visL, hz.y + hz.h);
+            ctx.lineTo(visL, hz.y + 2);
+            for (let wx = visL; wx <= visR; wx += waveStep) {
+                const clampedX = Math.min(wx, visR);
                 const wy = hz.y + Math.sin(t * 2.1 + clampedX * 0.055) * 3.5 + Math.cos(t * 1.4 - clampedX * 0.09) * 2;
                 ctx.lineTo(clampedX, wy);
             }
-            ctx.lineTo(hz.x + hz.w, hz.y + hz.h);
+            ctx.lineTo(visR, hz.y + hz.h);
             ctx.closePath();
             ctx.fill();
 
-            // 4. White-Hot Incandescent Magma Crust Line
+            // White-Hot Incandescent Magma Crust Line
             ctx.strokeStyle = "#fff3b0";
-            ctx.lineWidth = 2.8;
+            ctx.lineWidth = 2.6;
             ctx.beginPath();
-            for (let wx = hz.x; wx <= hz.x + hz.w; wx += waveStep) {
-                const clampedX = Math.min(wx, hz.x + hz.w);
+            for (let wx = visL; wx <= visR; wx += waveStep) {
+                const clampedX = Math.min(wx, visR);
                 const wy = hz.y + Math.sin(t * 2.1 + clampedX * 0.055) * 3.5 + Math.cos(t * 1.4 - clampedX * 0.09) * 2;
-                if (wx === hz.x) ctx.moveTo(clampedX, wy);
+                if (wx === visL) ctx.moveTo(clampedX, wy);
                 else ctx.lineTo(clampedX, wy);
             }
             ctx.stroke();
 
-            // 5. Internal Glowing Magma Convection Veins & Bubbling Lava Blisters
-            const bubbleCount = Math.max(3, Math.floor(hz.w / 44));
+            // Viewport-Clipped Bubbling Blisters & Embers
+            const bubbleCount = Math.min(fastGrad ? 6 : 12, Math.max(2, Math.floor(visW / 56)));
             for (let b = 0; b < bubbleCount; b++) {
                 const cycle = (t * 0.85 + b * 1.37) % 1;
-                const bx = hz.x + 16 + ((b * 47 + Math.sin(b * 3 + t) * 8) % Math.max(20, hz.w - 32));
+                const bx = visL + 16 + ((b * 47 + Math.sin(b * 3 + t) * 8) % Math.max(20, visW - 32));
                 const by = hz.y + hz.h - 6 - cycle * Math.max(12, hz.h - 10);
-                const br = 2.5 + Math.sin(cycle * Math.PI) * 3.5;
+                const br = 2.5 + Math.sin(cycle * Math.PI) * 3.2;
 
                 ctx.fillStyle = cycle > 0.78 ? "#fff3b0" : "#ff9e00";
-                ctx.beginPath();
-                ctx.arc(bx, by, br, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Rising Ember Spark Above Surface
-                const emberY = hz.y - 4 - ((t * 18 + b * 13) % 24);
-                const emberX = bx + Math.sin(t * 2 + b) * 6;
-                ctx.fillStyle = "#ffd166";
-                ctx.beginPath();
-                ctx.arc(emberX, emberY, 1.8, 0, Math.PI * 2);
-                ctx.fill();
+                if (fastGrad) {
+                    ctx.fillRect(bx - br, by - br, br * 2, br * 2);
+                    const emberY = hz.y - 4 - ((t * 18 + b * 13) % 24);
+                    const emberX = bx + Math.sin(t * 2 + b) * 6;
+                    ctx.fillStyle = "#ffd166";
+                    ctx.fillRect(emberX - 1.5, emberY - 1.5, 3, 3);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(bx, by, br, 0, Math.PI * 2);
+                    ctx.fill();
+                    const emberY = hz.y - 4 - ((t * 18 + b * 13) % 24);
+                    const emberX = bx + Math.sin(t * 2 + b) * 6;
+                    ctx.fillStyle = "#ffd166";
+                    ctx.beginPath();
+                    ctx.arc(emberX, emberY, 1.8, 0, Math.PI * 2);
+                    ctx.fill();
+                }
             }
         }
 
@@ -13053,52 +13058,57 @@ class Game {
         ctx.restore();
     }
 
-    drawSubChamberPipes(ctx, viewMinX, viewMaxX, alpha = 1) {
+    drawSubChamberPipes(ctx, viewMinX, viewMaxX, alpha = 1, viewMinY = -99999, viewMaxY = 99999) {
         if (!this.subChamber) return;
         const sc = this.subChamber;
         const now = performance.now();
         const pulse = Math.sin(now * 0.006) * 3.5;
         const trTxt = (msg) => (typeof window.translateMarinextGameText === "function" ? window.translateMarinextGameText(msg, this.lang) : msg);
 
-        // 1. Draw Vertical Cyber-Elevator Guide Shafts & Magnetic Cables
+        // 1. Draw Vertical Cyber-Elevator Guide Shafts & Magnetic Cables (2D Viewport Clipped)
         const drawElevatorShaft = (sx, topY, botY, sw, isDownShaft) => {
             if (sx + sw < viewMinX - 80 || sx > viewMaxX + 80 || botY <= topY) return;
+            const visTop = Math.max(topY, viewMinY);
+            const visBot = Math.min(botY, viewMaxY);
+            if (visBot <= visTop) return;
             ctx.save();
-            const shaftH = botY - topY;
+            const shaftH = visBot - visTop;
             ctx.fillStyle = "rgba(4, 15, 28, 0.72)";
-            ctx.fillRect(sx + 6, topY, sw - 12, shaftH);
+            ctx.fillRect(sx + 6, visTop, sw - 12, shaftH);
 
             // Left & Right Steel Guide Rails
             const railColor = isDownShaft ? "#00f2fe" : "#06d6a0";
             ctx.fillStyle = "#0f172a";
-            ctx.fillRect(sx + 4, topY, 6, shaftH);
-            ctx.fillRect(sx + sw - 10, topY, 6, shaftH);
+            ctx.fillRect(sx + 4, visTop, 6, shaftH);
+            ctx.fillRect(sx + sw - 10, visTop, 6, shaftH);
             ctx.strokeStyle = railColor;
             ctx.lineWidth = 1.6;
-            ctx.strokeRect(sx + 4, topY, 6, shaftH);
-            ctx.strokeRect(sx + sw - 10, topY, 6, shaftH);
+            ctx.strokeRect(sx + 4, visTop, 6, shaftH);
+            ctx.strokeRect(sx + sw - 10, visTop, 6, shaftH);
 
-            // Center Hoist Cable & Cross-Braces
+            // Center Hoist Cable & Cross-Braces (clipped vertically to viewport)
             ctx.strokeStyle = "rgba(148, 163, 184, 0.32)";
             ctx.lineWidth = 1.4;
             ctx.beginPath();
-            ctx.moveTo(sx + sw / 2, topY);
-            ctx.lineTo(sx + sw / 2, botY);
-            for (let ry = topY + 24; ry < botY - 12; ry += 44) {
+            ctx.moveTo(sx + sw / 2, visTop);
+            ctx.lineTo(sx + sw / 2, visBot);
+            const startRy = Math.max(topY + 24, Math.floor((visTop - (topY + 24)) / 44) * 44 + (topY + 24));
+            for (let ry = startRy; ry < Math.min(botY - 12, visBot); ry += 44) {
                 ctx.moveTo(sx + 10, ry);
                 ctx.lineTo(sx + sw - 10, ry);
             }
             ctx.stroke();
 
-            // Animated Directional Neon Chevrons Along Shaft
+            // Animated Directional Neon Chevrons Along Visible Shaft Span
             ctx.fillStyle = isDownShaft ? "rgba(0, 242, 254, 0.55)" : "rgba(6, 214, 160, 0.55)";
             ctx.font = "bold 11px sans-serif";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
             const scrollOffset = ((now * 0.06) % 52) * (isDownShaft ? 1 : -1);
-            for (let cy = topY + 28; cy < botY - 24; cy += 52) {
+            const startCy = Math.max(topY + 28, Math.floor((visTop - (topY + 28)) / 52) * 52 + (topY + 28));
+            for (let cy = startCy; cy < Math.min(botY - 24, visBot); cy += 52) {
                 const drawY = cy + scrollOffset;
-                if (drawY > topY + 12 && drawY < botY - 12) {
+                if (drawY > visTop && drawY < visBot) {
                     ctx.fillText(isDownShaft ? "▼" : "▲", sx + sw / 2, drawY);
                 }
             }
@@ -13131,7 +13141,7 @@ class Game {
 
         // 2. Helper to Draw Elevator Cabin Interior & Roof Header (drawn behind player)
         const drawCabinInterior = (px, py, pw, ph, badgeRaw, badgeColor, floorCode, isMovingCabin = false) => {
-            if (px + pw < viewMinX - 90 || px > viewMaxX + 90) return;
+            if (px + pw < viewMinX - 90 || px > viewMaxX + 90 || py + ph < viewMinY - 50 || py > viewMaxY + 50) return;
             ctx.save();
 
             // Under-Cabin Magnetic Plasma Thruster Glow when moving
@@ -13257,12 +13267,13 @@ class Game {
         }
     }
 
-    drawSubChamberElevatorFrontOverlay(ctx, viewMinX, viewMaxX, alpha = 1) {
+    drawSubChamberElevatorFrontOverlay(ctx, viewMinX, viewMaxX, alpha = 1, viewMinY = -99999, viewMaxY = 99999) {
         if (!this.subChamber) return;
         const sc = this.subChamber;
+        const fastTiles = Boolean(this.perfConfig && this.perfConfig.fastTiles);
 
         const drawDoors = (px, py, pw, ph, doorOpenRatio, frameColor) => {
-            if (px + pw < viewMinX - 80 || px > viewMaxX + 80) return;
+            if (px + pw < viewMinX - 80 || px > viewMaxX + 80 || py + ph < viewMinY - 40 || py > viewMaxY + 40) return;
             ctx.save();
             const openRatio = Math.max(0, Math.min(1, doorOpenRatio));
             const maxPanelW = (pw - 8) / 2;
@@ -13282,9 +13293,13 @@ class Game {
             // Outer Cabin Frame Highlight
             ctx.strokeStyle = frameColor || "#00f2fe";
             ctx.lineWidth = 2.2;
-            ctx.beginPath();
-            ctx.roundRect(px, py + 12, pw, ph - 12, 6);
-            ctx.stroke();
+            if (fastTiles) {
+                ctx.strokeRect(px, py + 12, pw, ph - 12);
+            } else {
+                ctx.beginPath();
+                ctx.roundRect(px, py + 12, pw, ph - 12, 6);
+                ctx.stroke();
+            }
             ctx.restore();
         };
 
@@ -13328,6 +13343,7 @@ class Game {
 
         const fastTiles = Boolean(this.perfConfig && this.perfConfig.fastTiles);
         const fastGradients = Boolean(this.perfConfig && this.perfConfig.fastGradients);
+        const allowShadowBlur = Boolean(this.perfConfig && this.perfConfig.allowShadowBlur);
 
         ctx.save();
         const shakeX = (Math.random() - 0.5) * this.camera.shake;
@@ -13340,16 +13356,17 @@ class Game {
 
         const viewMinX = renderCamX - 160;
         const viewMaxX = renderCamX + (this.viewW || 1280) + 160;
+        const viewMinY = renderCamY - 140;
+        const viewMaxY = renderCamY + (this.viewH || 720) + 140;
 
         this.drawSubChamberZone(ctx, viewMinX, viewMaxX, renderCamY);
 
         const d = LANG_DICT[this.lang] || LANG_DICT.tr;
         for (const gz of this.gravityZones) {
-            if (gz.x + gz.w < viewMinX || gz.x > viewMaxX) continue;
+            if (gz.x + gz.w < viewMinX || gz.x > viewMaxX || gz.y + gz.h < viewMinY || gz.y > viewMaxY) continue;
             ctx.save();
             ctx.fillStyle = "rgba(181, 55, 242, 0.12)";
             ctx.strokeStyle = "rgba(181, 55, 242, 0.45)";
-            ctx.setLineDash([8, 8]);
             ctx.lineWidth = 2;
             ctx.fillRect(gz.x, gz.y, gz.w, gz.h);
             ctx.strokeRect(gz.x, gz.y, gz.w, gz.h);
@@ -13376,20 +13393,26 @@ class Game {
                 ctx.fill();
                 ctx.stroke();
 
-                // 6 Spinning Neon Turbine Blades
-                ctx.save();
                 ctx.rotate(bladeAngle);
-                for (let b = 0; b < 6; b++) {
-                    ctx.rotate(Math.PI / 3);
-                    ctx.fillStyle = b % 2 === 0 ? "#00f2fe" : "#38bdf8";
-                    ctx.beginPath();
-                    ctx.moveTo(0, 0);
-                    ctx.quadraticCurveTo(radius * 0.45, -radius * 0.28, radius * 0.86, -radius * 0.12);
-                    ctx.lineTo(radius * 0.86, radius * 0.16);
-                    ctx.closePath();
-                    ctx.fill();
+                if (fastTiles) {
+                    const bw = radius * 0.85;
+                    const bh = Math.max(3, radius * 0.28);
+                    ctx.fillStyle = "#00f2fe";
+                    ctx.fillRect(-bw, -bh / 2, bw * 2, bh);
+                    ctx.fillStyle = "#38bdf8";
+                    ctx.fillRect(-bh / 2, -bw, bh, bw * 2);
+                } else {
+                    for (let b = 0; b < 6; b++) {
+                        ctx.rotate(Math.PI / 3);
+                        ctx.fillStyle = b % 2 === 0 ? "#00f2fe" : "#38bdf8";
+                        ctx.beginPath();
+                        ctx.moveTo(0, 0);
+                        ctx.quadraticCurveTo(radius * 0.45, -radius * 0.28, radius * 0.86, -radius * 0.12);
+                        ctx.lineTo(radius * 0.86, radius * 0.16);
+                        ctx.closePath();
+                        ctx.fill();
+                    }
                 }
-                ctx.restore();
 
                 // Center Hub Cap
                 ctx.fillStyle = "#ffd166";
@@ -13400,7 +13423,7 @@ class Game {
             };
 
             for (const wz of this.windZones) {
-                if (wz.x + wz.w < viewMinX || wz.x > viewMaxX) continue;
+                if (wz.x + wz.w < viewMinX || wz.x > viewMaxX || wz.y + wz.h < viewMinY || wz.y > viewMaxY) continue;
                 ctx.save();
                 const fx = wz.forceX || 0;
                 const fy = wz.forceY !== undefined ? wz.forceY : -0.68;
@@ -13426,27 +13449,26 @@ class Game {
                 ctx.fillRect(wz.x, wz.y, wz.w, wz.h);
 
                 ctx.strokeStyle = "rgba(0, 242, 254, 0.45)";
-                ctx.setLineDash([10, 8]);
                 ctx.lineWidth = 1.8;
                 ctx.strokeRect(wz.x, wz.y, wz.w, wz.h);
-                ctx.setLineDash([]);
 
                 // 2. Animated Wind Stream Ribbons & Directional Arrows
                 ctx.strokeStyle = "rgba(186, 230, 253, 0.78)";
                 ctx.lineWidth = 2.4;
                 if (isHorizontalPrimary) {
                     const dir = fx >= 0 ? 1 : -1;
+                    ctx.beginPath();
                     for (let r = 0; r < 4; r++) {
                         const ry = wz.y + 22 + (r * Math.max(24, wz.h - 44)) / 3;
                         const prog = (wt * 1.6 + r * 0.25) % 1;
                         const rx = dir > 0
                             ? wz.x + prog * (wz.w - 40)
                             : wz.x + wz.w - prog * (wz.w - 40);
-                        ctx.beginPath();
                         ctx.moveTo(rx, ry);
                         ctx.lineTo(rx + dir * 42, ry);
-                        ctx.stroke();
                     }
+                    ctx.stroke();
+
                     // Bold directional chevrons showing exact push direction
                     ctx.fillStyle = "#ffd166";
                     ctx.font = "bold 13px sans-serif";
@@ -13465,10 +13487,15 @@ class Game {
                     ctx.fillStyle = "#1e293b";
                     ctx.strokeStyle = "#ffd166";
                     ctx.lineWidth = 2.5;
-                    ctx.beginPath();
-                    ctx.roundRect(fanX - 16, wz.y + 8, 32, wz.h - 16, 8);
-                    ctx.fill();
-                    ctx.stroke();
+                    if (fastTiles) {
+                        ctx.fillRect(fanX - 16, wz.y + 8, 32, wz.h - 16);
+                        ctx.strokeRect(fanX - 16, wz.y + 8, 32, wz.h - 16);
+                    } else {
+                        ctx.beginPath();
+                        ctx.roundRect(fanX - 16, wz.y + 8, 32, wz.h - 16, 8);
+                        ctx.fill();
+                        ctx.stroke();
+                    }
 
                     const fanCount = Math.max(1, Math.min(3, Math.floor((wz.h - 20) / 56)));
                     for (let f = 0; f < fanCount; f++) {
@@ -13476,17 +13503,17 @@ class Game {
                         drawTurbineRotor(fanX, fyPos, 18, wt * 4.5 * dir + f);
                     }
                 } else {
-                    // Updraft + Diagonal Wind Stream Lines
+                    // Updraft + Diagonal Wind Stream Lines (batched single stroke)
+                    ctx.beginPath();
                     for (let s = 0; s < 5; s++) {
                         const baseSx = wz.x + 20 + (s * Math.max(24, wz.w - 40)) / 4;
                         const progress = (wt * 1.55 + s * 0.21) % 1;
                         const sy = wz.y + wz.h - 32 - progress * (wz.h - 40);
                         const driftX = fx * 95 * progress;
-                        ctx.beginPath();
                         ctx.moveTo(baseSx + driftX, sy);
                         ctx.lineTo(baseSx + driftX + fx * 28, Math.max(wz.y + 6, sy - 38));
-                        ctx.stroke();
                     }
+                    ctx.stroke();
 
                     // Bold Updraft + Side Push Chevrons inside the Wind Zone
                     ctx.fillStyle = "rgba(0, 242, 254, 0.92)";
@@ -13505,10 +13532,15 @@ class Game {
                     ctx.fillStyle = "#0f172a";
                     ctx.strokeStyle = "#00f2fe";
                     ctx.lineWidth = 2.5;
-                    ctx.beginPath();
-                    ctx.roundRect(wz.x + 4, housingY, wz.w - 8, housingH, 8);
-                    ctx.fill();
-                    ctx.stroke();
+                    if (fastTiles) {
+                        ctx.fillRect(wz.x + 4, housingY, wz.w - 8, housingH);
+                        ctx.strokeRect(wz.x + 4, housingY, wz.w - 8, housingH);
+                    } else {
+                        ctx.beginPath();
+                        ctx.roundRect(wz.x + 4, housingY, wz.w - 8, housingH, 8);
+                        ctx.fill();
+                        ctx.stroke();
+                    }
 
                     // Yellow hazard top rim on fan housing
                     ctx.fillStyle = "#ffd166";
@@ -13528,10 +13560,15 @@ class Game {
                         ctx.fillStyle = "#1e293b";
                         ctx.strokeStyle = "#ffd166";
                         ctx.lineWidth = 2;
-                        ctx.beginPath();
-                        ctx.roundRect(sideX - 14, sideY - 34, 28, 68, 7);
-                        ctx.fill();
-                        ctx.stroke();
+                        if (fastTiles) {
+                            ctx.fillRect(sideX - 14, sideY - 34, 28, 68);
+                            ctx.strokeRect(sideX - 14, sideY - 34, 28, 68);
+                        } else {
+                            ctx.beginPath();
+                            ctx.roundRect(sideX - 14, sideY - 34, 28, 68, 7);
+                            ctx.fill();
+                            ctx.stroke();
+                        }
                         drawTurbineRotor(sideX, sideY - 14, 12, wt * 4.6);
                         drawTurbineRotor(sideX, sideY + 14, 12, -wt * 4.6);
                     }
@@ -13555,7 +13592,7 @@ class Game {
             ctx.textBaseline = "middle";
             ctx.lineWidth = 1.5;
             for (const sg of this.signs) {
-                if (sg.x + 260 < viewMinX || sg.x - 260 > viewMaxX) continue;
+                if (sg.x + 260 < viewMinX || sg.x - 260 > viewMaxX || sg.y + 30 < viewMinY || sg.y - 30 > viewMaxY) continue;
                 const signTxt = this.getLocalizedSignText(sg);
                 if (!sg._cachedW || sg._cachedTxt !== signTxt) {
                     sg._cachedW = ctx.measureText(signTxt).width + 26;
@@ -13579,8 +13616,8 @@ class Game {
         }
 
         for (const hz of this.hazards) {
-            if (hz.x + hz.w < viewMinX || hz.x > viewMaxX) continue;
-            this.drawHazardZone(ctx, hz);
+            if (hz.x + hz.w < viewMinX || hz.x > viewMaxX || hz.y + hz.h + 40 < viewMinY || hz.y - 40 > viewMaxY) continue;
+            this.drawHazardZone(ctx, hz, viewMinX, viewMaxX);
         }
 
         const themeColor = this.levelInfo ? this.levelInfo.themeColor : "#00f2fe";
@@ -13590,7 +13627,7 @@ class Game {
             ctx.textAlign = "center";
             ctx.textBaseline = "alphabetic";
             for (const s of this.solids) {
-                if (s.x + s.w < viewMinX || s.x > viewMaxX) continue;
+                if (s.x + s.w < viewMinX || s.x > viewMaxX || s.y + s.h < viewMinY || s.y > viewMaxY) continue;
                 const isIce = s.surfaceType === "ice";
                 const isBoost = s.surfaceType === "boost";
                 const strokeCol = s.type === "wall" ? "#b537f2" : (isIce ? "#90e0ef" : (isBoost ? "#ffd166" : themeColor));
@@ -13613,7 +13650,7 @@ class Game {
             }
         } else {
             for (const s of this.solids) {
-                if (s.x + s.w < viewMinX || s.x > viewMaxX) continue;
+                if (s.x + s.w < viewMinX || s.x > viewMaxX || s.y + s.h < viewMinY || s.y > viewMaxY) continue;
                 ctx.save();
                 const isIce = s.surfaceType === "ice";
                 const isBoost = s.surfaceType === "boost";
@@ -13642,19 +13679,19 @@ class Game {
             }
         }
 
-        this.drawAct2BeforePlayer(ctx, viewMinX, viewMaxX);
+        this.drawAct2BeforePlayer(ctx, viewMinX, viewMaxX, viewMinY, viewMaxY);
 
         // 🛗 Draw Cyber-Elevator Shafts & Cabins (Hareketli Asansör Kabinleri & Ray Şaftları)
-        this.drawSubChamberPipes(ctx, viewMinX, viewMaxX, alpha);
+        this.drawSubChamberPipes(ctx, viewMinX, viewMaxX, alpha, viewMinY, viewMaxY);
 
         // 🚀 Draw 3D Cyber-Hydraulic Super Trampolines (Süper Trambolinler)
         if (this.jumpPads) {
             const jt = performance.now() * 0.006;
             for (const jp of this.jumpPads) {
-                if (jp.x + jp.w < viewMinX || jp.x > viewMaxX) continue;
-                ctx.save();
                 const padW = jp.w || 58;
                 const padH = jp.h || 22;
+                if (jp.x + padW < viewMinX || jp.x > viewMaxX || jp.y + padH + 20 < viewMinY || jp.y - 30 > viewMaxY) continue;
+                ctx.save();
                 const bottomY = jp.y + padH;
                 const lift = jp.anim > 0 ? Math.sin((jp.anim / 22) * Math.PI) * 16 : Math.sin(jt) * 1.5;
                 const topPlateY = jp.y - lift;
@@ -13663,10 +13700,15 @@ class Game {
                 ctx.fillStyle = "#0f172a";
                 ctx.strokeStyle = "#38bdf8";
                 ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.roundRect(jp.x + 2, bottomY - 7, padW - 4, 7, 3);
-                ctx.fill();
-                ctx.stroke();
+                if (fastTiles) {
+                    ctx.fillRect(jp.x + 2, bottomY - 7, padW - 4, 7);
+                    ctx.strokeRect(jp.x + 2, bottomY - 7, padW - 4, 7);
+                } else {
+                    ctx.beginPath();
+                    ctx.roundRect(jp.x + 2, bottomY - 7, padW - 4, 7, 3);
+                    ctx.fill();
+                    ctx.stroke();
+                }
 
                 // 2. Dual Glowing Zig-Zag Steel Coil Springs + Center Hydraulic Piston
                 ctx.fillStyle = "rgba(0, 242, 254, 0.35)";
@@ -13735,7 +13777,7 @@ class Game {
         // ⚡ Draw Timed Laser Gates (Lazer Kapıları)
         if (this.laserGates) {
             for (const lg of this.laserGates) {
-                if (lg.x + lg.w < viewMinX || lg.x > viewMaxX) continue;
+                if (lg.x + lg.w < viewMinX || lg.x > viewMaxX || lg.y + lg.h < viewMinY || lg.y > viewMaxY) continue;
                 ctx.save();
                 ctx.fillStyle = "#1e293b";
                 ctx.strokeStyle = "#ff0055";
@@ -13760,8 +13802,7 @@ class Game {
                     ctx.lineTo(lg.x + lg.w / 2, lg.y + lg.h - 12);
                     ctx.stroke();
                 } else if (lg.warning) {
-                    ctx.strokeStyle = "rgba(255, 0, 85, 0.55)";
-                    ctx.setLineDash([6, 6]);
+                    ctx.strokeStyle = "rgba(255, 0, 85, 0.45)";
                     ctx.lineWidth = 2;
                     ctx.beginPath();
                     ctx.moveTo(lg.x + lg.w / 2, lg.y + 12);
@@ -13777,14 +13818,14 @@ class Game {
             for (const mp of this.movingPlatforms) {
                 const mpx = (mp.prevX !== undefined ? mp.prevX : mp.x) + (mp.x - (mp.prevX !== undefined ? mp.prevX : mp.x)) * alpha;
                 const mpy = (mp.prevY !== undefined ? mp.prevY : mp.y) + (mp.y - (mp.prevY !== undefined ? mp.prevY : mp.y)) * alpha;
-                if (mpx + mp.w < viewMinX || mpx > viewMaxX) continue;
+                if (mpx + mp.w < viewMinX || mpx > viewMaxX || mpy + mp.h < viewMinY || mpy > viewMaxY) continue;
                 ctx.fillStyle = "#171c3a";
                 ctx.strokeStyle = "#06d6a0";
                 ctx.fillRect(mpx, mpy, mp.w, mp.h);
                 ctx.strokeRect(mpx, mpy, mp.w, mp.h);
             }
             for (const cp of this.crumblePlatforms) {
-                if (cp.state === "gone" || cp.x + cp.w < viewMinX || cp.x > viewMaxX) continue;
+                if (cp.state === "gone" || cp.x + cp.w < viewMinX || cp.x > viewMaxX || cp.y + cp.h < viewMinY || cp.y > viewMaxY) continue;
                 const jitterX = cp.state === "shaking" ? (Math.random() - 0.5) * 6 : 0;
                 ctx.fillStyle = "#2b1d28";
                 ctx.strokeStyle = cp.state === "shaking" ? "#ff2a85" : "#ffd166";
@@ -13795,7 +13836,7 @@ class Game {
             for (const mp of this.movingPlatforms) {
                 const mpx = (mp.prevX !== undefined ? mp.prevX : mp.x) + (mp.x - (mp.prevX !== undefined ? mp.prevX : mp.x)) * alpha;
                 const mpy = (mp.prevY !== undefined ? mp.prevY : mp.y) + (mp.y - (mp.prevY !== undefined ? mp.prevY : mp.y)) * alpha;
-                if (mpx + mp.w < viewMinX || mpx > viewMaxX) continue;
+                if (mpx + mp.w < viewMinX || mpx > viewMaxX || mpy + mp.h < viewMinY || mpy > viewMaxY) continue;
                 ctx.save();
                 ctx.fillStyle = "#171c3a";
                 ctx.strokeStyle = "#06d6a0";
@@ -13808,7 +13849,7 @@ class Game {
             }
 
             for (const cp of this.crumblePlatforms) {
-                if (cp.state === "gone" || cp.x + cp.w < viewMinX || cp.x > viewMaxX) continue;
+                if (cp.state === "gone" || cp.x + cp.w < viewMinX || cp.x > viewMaxX || cp.y + cp.h < viewMinY || cp.y > viewMaxY) continue;
                 ctx.save();
                 const jitterX = cp.state === "shaking" ? (Math.random() - 0.5) * 6 : 0;
                 ctx.fillStyle = "#2b1d28";
@@ -13823,7 +13864,7 @@ class Game {
         }
 
         for (const st of this.stalactites) {
-            if (st.state === "gone" || st.x + st.w < viewMinX || st.x > viewMaxX) continue;
+            if (st.state === "gone" || st.x + st.w < viewMinX || st.x > viewMaxX || st.y + st.h < viewMinY || st.y > viewMaxY) continue;
             ctx.save();
             ctx.fillStyle = "#12263a";
             ctx.strokeStyle = "#00f2fe";
@@ -13839,7 +13880,7 @@ class Game {
         }
 
         for (const saw of this.saws) {
-            if (saw.x + saw.r < viewMinX || saw.x - saw.r > viewMaxX) continue;
+            if (saw.x + saw.r < viewMinX || saw.x - saw.r > viewMaxX || saw.y + saw.r < viewMinY || saw.y - saw.r > viewMaxY) continue;
             ctx.save();
             ctx.translate(saw.x, saw.y);
             ctx.rotate(saw.angle);
@@ -13866,7 +13907,7 @@ class Game {
         }
 
         for (const cp of this.checkpoints) {
-            if (cp.x + cp.w < viewMinX || cp.x > viewMaxX) continue;
+            if (cp.x + cp.w < viewMinX || cp.x > viewMaxX || cp.y + cp.h < viewMinY || cp.y - 16 > viewMaxY) continue;
             ctx.save();
             const isRevealedFake = cp.activated && cp.isTrollFakeCheckpoint;
             const color = isRevealedFake ? "#ff2a85" : (cp.activated ? "#06d6a0" : "#93a1c8");
@@ -13896,16 +13937,21 @@ class Game {
         // 🙃 Draw Revealed Surprise Troll Spring Traps
         if (this.trollSpringTraps) {
             for (const sp of this.trollSpringTraps) {
-                if (!sp.revealed || sp.x + sp.w < viewMinX || sp.x > viewMaxX) continue;
+                if (!sp.revealed || sp.x + sp.w < viewMinX || sp.x > viewMaxX || sp.y + sp.h < viewMinY || sp.y - 24 > viewMaxY) continue;
                 ctx.save();
                 const lift = sp.anim > 0 ? Math.sin((sp.anim / 24) * Math.PI) * 14 : 0;
                 ctx.fillStyle = "#ff2a85";
                 ctx.strokeStyle = "#ffd166";
                 ctx.lineWidth = 2.2;
-                ctx.beginPath();
-                ctx.roundRect(sp.x, sp.y - lift, sp.w, sp.h, 5);
-                ctx.fill();
-                ctx.stroke();
+                if (fastTiles) {
+                    ctx.fillRect(sp.x, sp.y - lift, sp.w, sp.h);
+                    ctx.strokeRect(sp.x, sp.y - lift, sp.w, sp.h);
+                } else {
+                    ctx.beginPath();
+                    ctx.roundRect(sp.x, sp.y - lift, sp.w, sp.h, 5);
+                    ctx.fill();
+                    ctx.stroke();
+                }
                 ctx.fillStyle = "#ffffff";
                 ctx.font = "bold 10px sans-serif";
                 ctx.textAlign = "center";
@@ -13922,7 +13968,7 @@ class Game {
                 { x: tp.x1, y: tp.y1 },
                 { x: tp.x2, y: tp.y2 }
             ].forEach((node) => {
-                if (node.x + 50 < viewMinX || node.x - 20 > viewMaxX) return;
+                if (node.x + 50 < viewMinX || node.x - 20 > viewMaxX || node.y + 60 < viewMinY || node.y - 20 > viewMaxY) return;
                 ctx.save();
                 ctx.strokeStyle = tp.color;
                 ctx.lineWidth = 3.5;
@@ -13944,7 +13990,7 @@ class Game {
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
             for (const mb of this.mysteryBlocks) {
-                if (mb.x + mb.w < viewMinX || mb.x > viewMaxX) continue;
+                if (mb.x + mb.w < viewMinX || mb.x > viewMaxX || mb.y + mb.h < viewMinY || mb.y > viewMaxY) continue;
                 const isHitUranium = mb.hit && mb.content === "troll_uranium";
                 const color = isHitUranium ? "#70e000" : (mb.hit ? "#3b4266" : "#ffd166");
                 ctx.fillStyle = isHitUranium ? "#12260d" : (mb.hit ? "#16192b" : "#291e3a");
@@ -13956,7 +14002,7 @@ class Game {
             }
         } else {
             for (const mb of this.mysteryBlocks) {
-                if (mb.x + mb.w < viewMinX || mb.x > viewMaxX) continue;
+                if (mb.x + mb.w < viewMinX || mb.x > viewMaxX || mb.y + mb.h < viewMinY || mb.y > viewMaxY) continue;
                 ctx.save();
                 const isHitUranium = mb.hit && mb.content === "troll_uranium";
                 const color = isHitUranium ? "#70e000" : (mb.hit ? "#3b4266" : "#ffd166");
@@ -13977,17 +14023,22 @@ class Game {
             }
         }
 
-        // Draw Coins & Faceted Ancient Emeralds (❖)
+        // Draw Coins & Faceted Ancient Emeralds (❖) — vertical culled & shadow-free on lite/balanced
+        ctx.save();
+        ctx.font = "bold 9px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
         for (const c of this.coins) {
-            if (c.collected || c.x + 20 < viewMinX || c.x - 20 > viewMaxX) continue;
-            ctx.save();
+            if (c.collected || c.x + 20 < viewMinX || c.x - 20 > viewMaxX || c.y + 24 < viewMinY || c.y - 24 > viewMaxY) continue;
             const bobY = c.y + Math.sin(c.anim) * 4;
             if (c.type === "emerald") {
                 ctx.fillStyle = "#06d6a0";
                 ctx.strokeStyle = "#ffffff";
                 ctx.lineWidth = 1.5;
-                ctx.shadowColor = "#06d6a0";
-                ctx.shadowBlur = 12;
+                if (allowShadowBlur) {
+                    ctx.shadowColor = "#06d6a0";
+                    ctx.shadowBlur = 12;
+                }
                 ctx.beginPath();
                 ctx.moveTo(c.x, bobY - 16);
                 ctx.lineTo(c.x + 13, bobY);
@@ -13998,6 +14049,7 @@ class Game {
                 ctx.stroke();
 
                 // Inner facet shine
+                if (allowShadowBlur) ctx.shadowBlur = 0;
                 ctx.fillStyle = "#b8f2e6";
                 ctx.beginPath();
                 ctx.moveTo(c.x, bobY - 8);
@@ -14008,8 +14060,10 @@ class Game {
                 ctx.fill();
             } else if (c.type === "sub_star") {
                 // ★ Glowing Golden Underground Mission Star (Alt Platform Görev Yıldızı)
-                ctx.shadowColor = "#ffd166";
-                ctx.shadowBlur = 14;
+                if (allowShadowBlur) {
+                    ctx.shadowColor = "#ffd166";
+                    ctx.shadowBlur = 14;
+                }
                 ctx.fillStyle = "#ffd166";
                 ctx.strokeStyle = "#ffffff";
                 ctx.lineWidth = 1.6;
@@ -14028,8 +14082,10 @@ class Game {
             } else if (c.type === "gold_coin") {
                 // Realistic 3D Spinning Golden Coin (🪙)
                 const spinW = Math.max(3.5, Math.abs(Math.cos(c.anim * 1.15)) * 11);
-                ctx.shadowColor = "#ffd166";
-                ctx.shadowBlur = 10;
+                if (allowShadowBlur) {
+                    ctx.shadowColor = "#ffd166";
+                    ctx.shadowBlur = 10;
+                }
                 ctx.fillStyle = "#f59e0b";
                 ctx.strokeStyle = "#fff3b0";
                 ctx.lineWidth = 1.6;
@@ -14038,6 +14094,7 @@ class Game {
                 ctx.fill();
                 ctx.stroke();
 
+                if (allowShadowBlur) ctx.shadowBlur = 0;
                 ctx.fillStyle = "#ffd166";
                 ctx.beginPath();
                 ctx.ellipse(c.x, bobY, Math.max(1.5, spinW * 0.72), 7.8, 0, 0, Math.PI * 2);
@@ -14045,9 +14102,6 @@ class Game {
 
                 if (spinW > 5.5) {
                     ctx.fillStyle = "#9a5b00";
-                    ctx.font = "bold 9px sans-serif";
-                    ctx.textAlign = "center";
-                    ctx.textBaseline = "middle";
                     ctx.fillText("★", c.x, bobY + 0.5);
                 }
             } else {
@@ -14055,8 +14109,10 @@ class Game {
                 ctx.fillStyle = "#00f2fe";
                 ctx.strokeStyle = "#ffffff";
                 ctx.lineWidth = 1.4;
-                ctx.shadowColor = "#00f2fe";
-                ctx.shadowBlur = 10;
+                if (allowShadowBlur) {
+                    ctx.shadowColor = "#00f2fe";
+                    ctx.shadowBlur = 10;
+                }
                 ctx.beginPath();
                 ctx.moveTo(c.x, bobY - 11);
                 ctx.lineTo(c.x + 8.5, bobY);
@@ -14067,6 +14123,7 @@ class Game {
                 ctx.stroke();
 
                 // Inner crystal facet shine
+                if (allowShadowBlur) ctx.shadowBlur = 0;
                 ctx.fillStyle = "#d0f8ff";
                 ctx.beginPath();
                 ctx.moveTo(c.x, bobY - 5.5);
@@ -14076,11 +14133,11 @@ class Game {
                 ctx.closePath();
                 ctx.fill();
             }
-            ctx.restore();
         }
+        ctx.restore();
 
         const portalUnlocked = !this.portal.lockedUntilBossDead || (this.boss && this.boss.dead);
-        if (portalUnlocked && this.portal.x + 80 >= viewMinX && this.portal.x - 20 <= viewMaxX) {
+        if (portalUnlocked && this.portal.x + 80 >= viewMinX && this.portal.x - 20 <= viewMaxX && this.portal.y + 90 >= viewMinY && this.portal.y - 80 <= viewMaxY) {
             ctx.save();
             const px = this.portal.x + 28;
             const py = this.portal.y + 43;
@@ -14088,14 +14145,14 @@ class Game {
             if (quotaState.enabled && !quotaState.unlocked) {
                 const summary = this.getPortalMissingSummary();
                 ctx.strokeStyle = "rgba(245, 158, 11, 0.72)";
-                ctx.shadowColor = "rgba(245, 158, 11, 0.45)";
-                ctx.shadowBlur = 10;
+                if (allowShadowBlur) {
+                    ctx.shadowColor = "rgba(245, 158, 11, 0.45)";
+                    ctx.shadowBlur = 10;
+                }
                 ctx.lineWidth = 4;
-                ctx.setLineDash([6, 4]);
                 ctx.beginPath();
                 ctx.ellipse(px, py, 24, 40, 0, 0, Math.PI * 2);
                 ctx.stroke();
-                ctx.setLineDash([]);
 
                 ctx.fillStyle = "rgba(30, 20, 12, 0.65)";
                 ctx.beginPath();
@@ -14124,23 +14181,31 @@ class Game {
                 ctx.fillStyle = "rgba(12, 14, 28, 0.92)";
                 ctx.strokeStyle = "rgba(245, 158, 11, 0.85)";
                 ctx.lineWidth = 1.5;
-                ctx.beginPath();
-                ctx.roundRect(px - tagW / 2, py - 68, tagW, 19, 6);
-                ctx.fill();
-                ctx.stroke();
+                if (fastTiles) {
+                    ctx.fillRect(px - tagW / 2, py - 68, tagW, 19);
+                    ctx.strokeRect(px - tagW / 2, py - 68, tagW, 19);
+                } else {
+                    ctx.beginPath();
+                    ctx.roundRect(px - tagW / 2, py - 68, tagW, 19, 6);
+                    ctx.fill();
+                    ctx.stroke();
+                }
                 ctx.fillStyle = "#fde68a";
                 ctx.fillText(tagTxt, px, py - 58.5);
             } else {
                 const isDodgingTrollPortal = this.isTrollMode && this.portal.trollDodgesRemaining > 0;
                 const pStroke = isDodgingTrollPortal ? "#ff2a85" : "#00f2fe";
                 ctx.strokeStyle = pStroke;
-                ctx.shadowColor = pStroke;
-                ctx.shadowBlur = 18;
+                if (allowShadowBlur) {
+                    ctx.shadowColor = pStroke;
+                    ctx.shadowBlur = 18;
+                }
                 ctx.lineWidth = 5;
                 ctx.beginPath();
                 ctx.ellipse(px, py, 24, 40, 0, 0, Math.PI * 2);
                 ctx.stroke();
 
+                if (allowShadowBlur) ctx.shadowBlur = 0;
                 ctx.fillStyle = isDodgingTrollPortal ? "rgba(255, 42, 133, 0.45)" : "rgba(181, 55, 242, 0.45)";
                 ctx.beginPath();
                 ctx.ellipse(px, py, 18, 34, 0, 0, Math.PI * 2);
@@ -14150,10 +14215,10 @@ class Game {
         }
 
         for (const p of this.powerUps) {
-            if (p.x + p.w >= viewMinX && p.x <= viewMaxX) p.draw(ctx);
+            if (p.x + p.w >= viewMinX && p.x <= viewMaxX && p.y + p.h >= viewMinY && p.y <= viewMaxY) p.draw(ctx);
         }
         for (const en of this.enemies) {
-            if (en.x + en.w >= viewMinX && en.x <= viewMaxX) en.draw(ctx);
+            if (en.x + en.w >= viewMinX && en.x <= viewMaxX && en.y + en.h >= viewMinY && en.y <= viewMaxY) en.draw(ctx);
         }
         if (this.boss) this.boss.draw(ctx);
         for (const fb of this.fireballs) fb.draw(ctx);
@@ -14179,9 +14244,11 @@ class Game {
             this.player.x = origX;
             this.player.y = origY;
         }
-        this.drawSubChamberElevatorFrontOverlay(ctx, viewMinX, viewMaxX, alpha);
+        this.drawSubChamberElevatorFrontOverlay(ctx, viewMinX, viewMaxX, alpha, viewMinY, viewMaxY);
         this.drawAct2AfterPlayer(ctx, renderCamX, renderCamY, viewMinX, viewMaxX);
-        for (const pt of this.particles) pt.draw(ctx);
+        for (const pt of this.particles) {
+            if (pt.x >= viewMinX && pt.x <= viewMaxX && pt.y >= viewMinY - 40 && pt.y <= viewMaxY + 40) pt.draw(ctx);
+        }
         for (const ft of this.floatingTexts) ft.draw(ctx);
         this.drawPortalQuotaBalloon(ctx);
         this.drawLevel1TutorialBalloon(ctx, viewMinX, viewMaxX);
@@ -14332,14 +14399,15 @@ class Game {
         return false;
     }
 
-    drawAct2BeforePlayer(ctx, viewMinX, viewMaxX) {
+    drawAct2BeforePlayer(ctx, viewMinX, viewMaxX, viewMinY = -99999, viewMaxY = 99999) {
         const tNow = performance.now() * 0.005;
+        const fastTiles = Boolean(this.perfConfig && this.perfConfig.fastTiles);
+        const allowShadowBlur = Boolean(this.perfConfig && this.perfConfig.allowShadowBlur);
         for (const rz of (this.reverseGravityZones || [])) {
-            if (rz.x + rz.w < viewMinX || rz.x > viewMaxX) continue;
+            if (rz.x + rz.w < viewMinX || rz.x > viewMaxX || rz.y + rz.h < viewMinY || rz.y > viewMaxY) continue;
             ctx.save();
             ctx.fillStyle = "rgba(168, 85, 247, 0.14)";
             ctx.strokeStyle = "rgba(216, 180, 254, 0.55)";
-            ctx.setLineDash([8, 6]);
             ctx.lineWidth = 2;
             ctx.fillRect(rz.x, rz.y, rz.w, rz.h);
             ctx.strokeRect(rz.x, rz.y, rz.w, rz.h);
@@ -14353,31 +14421,40 @@ class Game {
             ctx.restore();
         }
         for (const pb of (this.phaseBlocks || [])) {
-            if (pb.x + pb.w < viewMinX || pb.x > viewMaxX) continue;
+            if (pb.x + pb.w < viewMinX || pb.x > viewMaxX || pb.y + pb.h < viewMinY || pb.y > viewMaxY) continue;
             const active = pb.phaseGroup === (this.phaseBlockState || 0);
             const col = pb.phaseGroup === 0 ? "#00f2fe" : "#ff2a85";
             ctx.save();
             ctx.globalAlpha = active ? 0.95 : 0.22;
             ctx.fillStyle = active ? (pb.phaseGroup === 0 ? "#083344" : "#3b0724") : "transparent";
             ctx.strokeStyle = col;
-            ctx.lineWidth = 2.5;
-            if (!active) ctx.setLineDash([6, 6]);
-            ctx.beginPath();
-            ctx.roundRect(pb.x, pb.y, pb.w, pb.h, 6);
-            if (active) ctx.fill();
-            ctx.stroke();
+            ctx.lineWidth = active ? 2.5 : 1.5;
+            if (fastTiles) {
+                if (active) ctx.fillRect(pb.x, pb.y, pb.w, pb.h);
+                ctx.strokeRect(pb.x, pb.y, pb.w, pb.h);
+            } else {
+                ctx.beginPath();
+                ctx.roundRect(pb.x, pb.y, pb.w, pb.h, 6);
+                if (active) ctx.fill();
+                ctx.stroke();
+            }
             ctx.restore();
         }
         for (const cb of (this.crackedBlocks || [])) {
-            if (cb.broken || cb.x + cb.w < viewMinX || cb.x > viewMaxX) continue;
+            if (cb.broken || cb.x + cb.w < viewMinX || cb.x > viewMaxX || cb.y + cb.h < viewMinY || cb.y > viewMaxY) continue;
             ctx.save();
             ctx.fillStyle = "#3b2314";
             ctx.strokeStyle = "#ffd166";
             ctx.lineWidth = 2.2;
-            ctx.beginPath();
-            ctx.roundRect(cb.x, cb.y, cb.w, cb.h, 5);
-            ctx.fill();
-            ctx.stroke();
+            if (fastTiles) {
+                ctx.fillRect(cb.x, cb.y, cb.w, cb.h);
+                ctx.strokeRect(cb.x, cb.y, cb.w, cb.h);
+            } else {
+                ctx.beginPath();
+                ctx.roundRect(cb.x, cb.y, cb.w, cb.h, 5);
+                ctx.fill();
+                ctx.stroke();
+            }
             ctx.strokeStyle = "#f97316";
             ctx.beginPath();
             ctx.moveTo(cb.x + 12, cb.y + 4);
@@ -14391,7 +14468,7 @@ class Game {
             ctx.restore();
         }
         for (const bs of (this.bubbleStations || [])) {
-            if (bs.x + 40 < viewMinX || bs.x - 40 > viewMaxX) continue;
+            if (bs.x + 40 < viewMinX || bs.x - 40 > viewMaxX || bs.y + 40 < viewMinY || bs.y - 40 > viewMaxY) continue;
             ctx.save();
             ctx.strokeStyle = "#00f2fe";
             ctx.fillStyle = "rgba(0, 242, 254, 0.22)";
@@ -14407,7 +14484,7 @@ class Game {
             ctx.restore();
         }
         for (const sc of (this.sporeClouds || [])) {
-            if (sc.x + sc.w < viewMinX || sc.x > viewMaxX) continue;
+            if (sc.x + sc.w < viewMinX || sc.x > viewMaxX || sc.y + sc.h < viewMinY || sc.y > viewMaxY) continue;
             ctx.save();
             ctx.fillStyle = sc.active ? "rgba(56, 176, 0, 0.34)" : "rgba(199, 125, 255, 0.12)";
             ctx.strokeStyle = sc.active ? "#80ed99" : "rgba(199, 125, 255, 0.35)";
@@ -14424,7 +14501,7 @@ class Game {
             ctx.restore();
         }
         for (const sp of (this.shieldPads || [])) {
-            if (sp.x + sp.w < viewMinX || sp.x > viewMaxX) continue;
+            if (sp.x + sp.w < viewMinX || sp.x > viewMaxX || sp.y + sp.h < viewMinY || sp.y > viewMaxY) continue;
             ctx.save();
             ctx.fillStyle = sp.cooldown > 0 ? "#1e293b" : "#06d6a0";
             ctx.strokeStyle = "#ffffff";
@@ -14438,26 +14515,33 @@ class Game {
             ctx.restore();
         }
         for (const sk of (this.sealKeys || [])) {
-            if (sk.collected || sk.x + 30 < viewMinX || sk.x - 30 > viewMaxX) continue;
+            if (sk.collected || sk.x + 30 < viewMinX || sk.x - 30 > viewMaxX || sk.y + 30 < viewMinY || sk.y - 30 > viewMaxY) continue;
             ctx.save();
             const by = sk.y + Math.sin(tNow * 1.6) * 5;
-            ctx.shadowColor = "#ffd166";
-            ctx.shadowBlur = 12;
+            if (allowShadowBlur) {
+                ctx.shadowColor = "#ffd166";
+                ctx.shadowBlur = 12;
+            }
             ctx.font = "22px sans-serif";
             ctx.textAlign = "center";
             ctx.fillText("🔑", sk.x, by + 6);
             ctx.restore();
         }
         for (const rc of (this.relicChests || [])) {
-            if (rc.x + 50 < viewMinX || rc.x - 50 > viewMaxX) continue;
+            if (rc.x + 50 < viewMinX || rc.x - 50 > viewMaxX || rc.y + 40 < viewMinY || rc.y - 40 > viewMaxY) continue;
             ctx.save();
             ctx.fillStyle = rc.opened ? "#334155" : "#92400e";
             ctx.strokeStyle = rc.opened ? "#94a3b8" : "#ffd166";
             ctx.lineWidth = 2.5;
-            ctx.beginPath();
-            ctx.roundRect(rc.x - 20, rc.y - 16, 40, 28, 5);
-            ctx.fill();
-            ctx.stroke();
+            if (fastTiles) {
+                ctx.fillRect(rc.x - 20, rc.y - 16, 40, 28);
+                ctx.strokeRect(rc.x - 20, rc.y - 16, 40, 28);
+            } else {
+                ctx.beginPath();
+                ctx.roundRect(rc.x - 20, rc.y - 16, 40, 28, 5);
+                ctx.fill();
+                ctx.stroke();
+            }
             ctx.font = "16px sans-serif";
             ctx.textAlign = "center";
             ctx.fillText(rc.opened ? "✓" : "💎", rc.x, rc.y + 3);
@@ -15759,14 +15843,13 @@ class Game {
 
             let dt = now - this.lastTime;
             this.lastTime = now;
-            const isLiteOrTv = this.isAndroidTvMode() || Boolean(this.perfConfig && this.perfConfig.tier === "lite");
-            const maxDt = isLiteOrTv ? 36 : 55;
-            if (dt > maxDt) dt = this.physicsStep;
+            const maxDt = 52;
+            if (dt > maxDt) dt = maxDt;
             if (dt < 0) dt = 0;
 
             this.accumulator += dt;
             let steps = 0;
-            const maxSteps = this.targetFps === 30 ? 3 : (isLiteOrTv ? 2 : 3);
+            const maxSteps = 3;
             while (this.accumulator >= this.physicsStep && steps < maxSteps) {
                 this.update();
                 this.accumulator -= this.physicsStep;
@@ -15798,7 +15881,7 @@ class Game {
                 }
 
                 if (this.qualityMode === "auto" && this.perfConfig) {
-                    const drsSteps = [1.5, 1.35, 1.25, 1.1, 1.0, 0.9, 0.8, 0.72];
+                    const drsSteps = [1.5, 1.35, 1.25, 1.1, 1.0, 0.9, 0.8, 0.72, 0.65];
                     if (measured < 46) {
                         this._perfLowSamples = (this._perfLowSamples || 0) + 1;
                         this._perfHighSamples = 0;
@@ -15807,11 +15890,22 @@ class Game {
                             const nextDown = drsSteps.find((s) => s < this.renderScale - 0.01) || this.perfConfig.minScale;
                             this.renderScale = Math.max(this.perfConfig.minScale, nextDown);
                             this._perfLowSamples = 0;
+                            this._perfTierLowSamples = 0;
                             this.resizeCanvas();
+                        } else if (this.renderScale <= this.perfConfig.minScale + 0.02 && measured < 38 && this.autoPerfTier !== "lite") {
+                            this._perfTierLowSamples = (this._perfTierLowSamples || 0) + 1;
+                            if (this._perfTierLowSamples >= 3) {
+                                this.autoPerfTier = this.autoPerfTier === "ultra" ? "balanced" : "lite";
+                                this._perfTierLowSamples = 0;
+                                this._perfLowSamples = 0;
+                                this.applyPerformanceProfile(false);
+                                this.resizeCanvas();
+                            }
                         }
                     } else if (measured >= 57) {
                         this._perfHighSamples = (this._perfHighSamples || 0) + 1;
                         this._perfLowSamples = 0;
+                        this._perfTierLowSamples = 0;
                         if (this._perfHighSamples >= 14 && this.renderScale < this.perfConfig.maxScale - 0.01) {
                             this.renderScale = Math.min(this.perfConfig.maxScale, Number((this.renderScale + 0.1).toFixed(2)));
                             this._perfHighSamples = 0;
@@ -15820,6 +15914,7 @@ class Game {
                     } else {
                         this._perfLowSamples = 0;
                         this._perfHighSamples = 0;
+                        this._perfTierLowSamples = 0;
                     }
                 }
             }
