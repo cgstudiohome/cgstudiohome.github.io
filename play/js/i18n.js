@@ -7098,123 +7098,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.6.8" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.6.9" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "📱 v1.6.8 TV Hareketli Telefon Tanıtımı & Canlı Telefon Klavyesi",
-        "subtitle": "Android TV'niz artık harici konsol olmadığında 3 adımlı görsel rehberle karşılar, Telefon Kumandası butonunu bağlanınca yeşile çevirir ve TV'de yorum/isim yazarken telefon klavyenizi anında açar!",
+        "title": "🎮 v1.6.9 Kusursuz Yeniden Bağlantı & Hızlı Bölüm Sonu Tuşları",
+        "subtitle": "Telefon kumandası artık bağlantıyı kestikten sonra yeniden QR okutulduğunda anında tam güçle çalışır, Android TV haritasında seçili bölüm tekrar OK ile hemen başlar ve bölüm sonu/yenilgi pencerelerinde hızlı aksiyon tuşları açılır!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🎬", "title": "Android TV'de 3 Adımlı Hareketli Bağlantı Rehberi", "desc": "Oyun açıldığında bağlı bir oyun konsolu yoksa kendi dilinizde hareketli telefon maketleriyle kolay kurulum rehberi çıkar; dilediğinizde geçebilir veya bir daha göstermemeyi seçebilirsiniz." },
-            { "icon": "🟢", "title": "Haritada Yeşil 'Telefon Bağlandı' Durum Göstergesi", "desc": "Telefonunuzu eşleştirip harita ekranına döndüğünüzde buton otomatik olarak yeşil '🟢 TELEFON BAĞLANDI' rozetine dönüşür." },
-            { "icon": "⌨️", "title": "TV Metin Alanlarında Canlı Telefon Klavyesi", "desc": "Android TV'de Geri Bildirim veya Kahraman İsmi kutusuna gelip OK'e bastığınızda telefonunuzda klavye açılır; yazdığınız her harf anında TV ekranına akar." },
-            { "icon": "🛡️", "title": "Sola Alınmış Güvenli '✕ Kes' Butonu", "desc": "Telefon kumandasında bağlantıyı kes butonu Duraklat tuşundan uzağa, ping göstergesinin yanındaki sol köşeye taşındı; yanlışlıkla çıkış engellendi." },
-            { "icon": "✨", "title": "Kusursuz Konsol + 200 Bölüm Deneyimi", "desc": "Telefon kumandası ortasında Marinext 2100 logosu, büyütülmüş menü tuşları ve tüm 200 bölümde kaya gibi sağlam hareketli platformlar sizleri bekliyor." }
+            { "icon": "🔄", "title": "Sorunsuz Telefon Kumandası Yeniden Bağlantısı", "desc": "Oyun açıkken telefondan bağlantıyı kesip TV'deki yeni QR kodu tekrar okuttuğunuzda Android TV'yi yeniden başlatmadan tüm tuşlar anında yanıt verir." },
+            { "icon": "🎯", "title": "Android TV Haritasında Tekrar OK ile Anında Başlatma", "desc": "Haritada seçtiğiniz bölümün üzerindeyken yön tuşlarıyla aşağı inmeden kumandanın OK tuşuna tekrar basarak doğrudan bölüme girebilirsiniz." },
+            { "icon": "⚡", "title": "Bölüm Sonu & Yenilgi Ekranında Özel Telefon Tuşları", "desc": "TV ekranında yenilgi veya zafer penceresi açıldığında yalnızca o anda görünmek üzere telefon kumandasının solunda Baştan Oyna & Harita, sağında ise Sonraki Bölüm tuşları belirir." },
+            { "icon": "🌍", "title": "9 Dilde Tam Eşzamanlı Kumanda Dili", "desc": "Hızlı işlem tuşları ve bağlantı mesajları oyunda seçtiğiniz 9 dilden biriyle otomatik güncellenir." },
+            { "icon": "✨", "title": "200 Bölüm & 120 FPS Kusursuz Konsol Deneyimi", "desc": "Hareketli platformlar, canlı telefon klavyesi ve TV görsel rehberiyle daha akıcı bir serüven sizleri bekliyor." }
         ]
     },
     "en": {
-        "title": "📱 v1.6.8 TV Visual Phone Guide & Live Phone-to-TV Keyboard",
-        "subtitle": "Android TV now greets solo remote players with an animated 3-step phone showcase, highlights the map button green once paired, and opens your phone's real keyboard when typing TV feedback or hero names!",
+        "title": "🎮 v1.6.9 Seamless Phone Reconnect & Quick Modal Actions",
+        "subtitle": "Phone gamepad reconnects at full responsiveness after disconnecting without restarting Android TV, TV map launches any selected level on the next OK press, and dedicated Retry / Map / Next Level buttons appear automatically on death or victory!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🎬", "title": "Animated 3-Step Phone Gamepad Onboarding on TV", "desc": "When Android TV launches without a physical console controller, an animated phone showcase in your language lets you pair in one tap, skip anytime, or hide permanently." },
-            { "icon": "🟢", "title": "Live Green 'Phone Connected' Map Button", "desc": "Once your phone pairs and you return to the world map, the controller button turns bright green ('🟢 PHONE CONNECTED') so your link status is crystal clear." },
-            { "icon": "⌨️", "title": "Live Phone Keyboard for Android TV Text Boxes", "desc": "Highlight any feedback message box or hero name input on TV and press OK to open your phone's native keyboard—every word streams onto your TV screen live!" },
-            { "icon": "🛡️", "title": "Safer Left-Corner Disconnect Placement", "desc": "The Disconnect button moved away from Pause over to the left edge beside your ping indicator so hectic gameplay never triggers an accidental disconnect." },
-            { "icon": "✨", "title": "All 9 Languages + Console Phone Pad & 200 Stages", "desc": "Seamless 9-language coverage across TV visuals, phone companion pad, live remote typing and rock-solid moving platforms." }
+            { "icon": "🔄", "title": "Rock-Solid Phone Gamepad Reconnect", "desc": "Disconnecting from your phone and scanning a fresh TV QR code while the game stays open now reconnects cleanly with every button responding right away—zero TV restart needed." },
+            { "icon": "🎯", "title": "Press OK Again on TV Map to Launch Immediately", "desc": "Highlighting an already selected level on the Android TV map and pressing OK launches the stage right away without navigating down to Start Level, alongside clearer cursor focus." },
+            { "icon": "⚡", "title": "Contextual Retry, Map & Next Level Phone Buttons", "desc": "When the TV defeat, victory or pause popup opens, dedicated Replay Level & Map buttons appear on the left and Next Level / Resume on the right—hiding automatically as soon as the popup closes." },
+            { "icon": "🌍", "title": "Full 9-Language Sync Across TV & Phone", "desc": "All contextual action buttons and connection alerts automatically match the active game language across all 9 supported languages." },
+            { "icon": "✨", "title": "Polished 200-Stage Console & Keyboard Flow", "desc": "Enjoy effortless switching between TV remote, phone gamepad, phone typing keyboard and external controllers." }
         ]
     },
     "ko": {
-        "title": "📱 v1.6.8 Android TV 움직이는 폰 가이드 & TV 실시간 폰 키보드",
-        "subtitle": "외부 컨트롤러가 없을 때 내 언어로 된 3단계 애니메이션 가이드를 표시하고, 연결 후 지도 버튼을 녹색으로 바꾸며, TV 입력창에서 바로 스마트폰 키보드로 글자를 보낼 수 있습니다!",
+        "title": "🎮 v1.6.9 완벽한 폰 재연결 & 스테이지 종료 빠른 버튼",
+        "subtitle": "이제 TV 앱을 다시 시작하지 않아도 폰 게임패드를 끊었다가 QR로 바로 다시 연결할 수 있으며, 지도에서 선택된 스테이지를 OK 두 번으로 즉시 시작하고 결과 팝업 전용 버튼이 나타납니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🎬", "title": "TV 시작 시 3단계 애니메이션 폰 컨트롤러 안내", "desc": "연결된 게임패드가 없으면 휴대폰 연결 방법을 움직이는 화면으로 안내하며, 한 번에 연결하거나 건너뛸 수 있습니다." },
-            { "icon": "🟢", "title": "지도 화면의 녹색 '스마트폰 연결됨' 표시", "desc": "연결 후 지도로 돌아오면 버튼이 녹색으로 바뀌어 현재 무선 연결 상태를 한눈에 알 수 있습니다." },
-            { "icon": "⌨️", "title": "TV 피드백·이름 입력 시 실시간 스마트폰 키보드", "desc": "TV에서 입력창을 선택하고 OK를 누르면 폰 키보드가 열리며, 작성한 글자가 TV 화면에 즉시 반영됩니다." },
-            { "icon": "🛡️", "title": "연결 해제 버튼 왼쪽 배치로 오작동 방지", "desc": "연결 해제 버튼을 일시정지와 멀리 떨어진 왼쪽 상단 핑 표시 옆으로 이동했습니다." },
-            { "icon": "✨", "title": "9개 국어 완벽 지원 & 200개 스테이지 안정화", "desc": "모든 TV 안내와 모바일 키보드가 9개 언어로 동작합니다." }
+            { "icon": "🔄", "title": "끊김 없는 스마트폰 게임패드 재연결", "desc": "게임 중 폰 연결을 해제한 뒤 새 QR 코드를 스캔해도 TV 앱을 재실행하지 않고 모든 버튼이 즉시 정상 작동합니다." },
+            { "icon": "🎯", "title": "Android TV 지도에서 OK 한 번 더 눌러 바로 시작", "desc": "지도에서 이미 선택한 스테이지 위에서 방향키 이동 없이 OK를 다시 누르면 곧바로 플레이가 시작됩니다." },
+            { "icon": "⚡", "title": "실패·클리어 팝업 시 폰 화면 좌우 전용 버튼", "desc": "TV에 결과 팝업이 뜰 때만 폰 왼쪽에 다시 시작/지도, 오른쪽에 다음 레벨 버튼이 자동으로 나타납니다." },
+            { "icon": "🌍", "title": "9개 국어 자동 동기화", "desc": "빠른 조작 버튼과 연결 안내가 게임에서 선택한 언어로 즉시 표시됩니다." },
+            { "icon": "✨", "title": "200개 스테이지 120 FPS 콘솔 플레이 완성", "desc": "움직이는 플랫폼과 실시간 폰 키보드, 스마트 TV 조작이 더욱 쾌적해졌습니다." }
         ]
     },
     "ja": {
-        "title": "📱 v1.6.8 TVアニメーション案内＆ライブスマホキーボード入力",
-        "subtitle": "コントローラー未接続のAndroid TV起動時に3ステップの動くガイドを表示し、接続中はマップボタンが緑色に変化。さらにTVでの感想や名前入力をスマホキーボードで直接打てます！",
+        "title": "🎮 v1.6.9 スムーズな再接続＆結果画面クイックボタン",
+        "subtitle": "スマホから切断したあとTVを再起動しなくてもQRコード再スキャンですぐ全ボタンが使えるようになり、マップの選択中ステージをもう一度OKですぐ開始できます！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🎬", "title": "TV起動時の動く3ステップスマホ接続ガイド", "desc": "ゲームパッド未接続時にスマホの映像付きガイドを表示。ワンタップ接続もスキップも自由です。" },
-            { "icon": "🟢", "title": "接続中を示す緑色のマップボタン", "desc": "ペアリングしてマップに戻るとボタンが緑色の「スマホ接続済み」表示に変わります。" },
-            { "icon": "⌨️", "title": "TV入力欄で開くスマホリアルタイムキーボード", "desc": "TV側のご意見欄やヒーロー名欄でOKを押すとスマホ側でキーボードが開き、入力文字が即座にTVへ届きます。" },
-            { "icon": "🛡️", "title": "切断ボタンを左側Ping横に安全移動", "desc": "ポーズボタンの近くから左端へ離し、プレイ中の誤切断を防ぎます。" },
-            { "icon": "✨", "title": "全9言語フル対応＆全200ステージ快適プレイ", "desc": "ガイド映像からリモコン・入力まで9言語すべてに完全対応。" }
+            { "icon": "🔄", "title": "スマホコントローラーの安定再接続", "desc": "プレイ中にスマホ側から切断して新しいQRコードを読み取り直しても、TVアプリを再起動せず全ボタンが即座に反応します。" },
+            { "icon": "🎯", "title": "TVマップで選択中ステージをOK再押しですぐ開始", "desc": "カーソルを下ボタンへ動かさなくても、選んだステージ上でもう一度OKを押せば即座にスタートできます。" },
+            { "icon": "⚡", "title": "ミス・クリア時だけのスマホ専用クイックボタン", "desc": "結果ポップアップ表示中だけ、スマホ左側に「やり直す・マップ」、右側に「次のステージ」ボタンが出現します。" },
+            { "icon": "🌍", "title": "全9言語のゲーム言語と完全連動", "desc": "ゲーム内の言語切り替えに合わせてスマホ側ボタン表示も自動で切り替わります。" },
+            { "icon": "✨", "title": "200ステージを快適TVコンソール体験", "desc": "ライブキーボードやアニメ案内と合わせてさらに遊びやすくなりました。" }
         ]
     },
     "zh": {
-        "title": "📱 v1.6.8 TV动态手机手柄引导 & 电视实时手机打字键盘",
-        "subtitle": "未连接实体手柄时，Android TV 会显示当前语言的 3 步动态引导，配对后地图按钮变为绿色，在电视填写意见或角色名称时还可直接用手机键盘实时打字！",
+        "title": "🎮 v1.6.9 无缝重连手机手柄 & 通关/失败快捷按钮",
+        "subtitle": "断开手机手柄后再次扫码无需重启电视应用即可全键秒连；TV 地图选定关卡后再按 OK 直接进入游玩，弹出结算窗口时手机自动出现左右快捷按键！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🎬", "title": "TV 开机 3 步动态手机连接演示", "desc": "未接入实体手柄时自动展示手机扫码/按键动态引导，可一键点击连接、跳过或不再提示。" },
-            { "icon": "🟢", "title": "地图界面绿色“手机已连接”状态按钮", "desc": "配对成功返回地图后，手柄按钮会高亮变为绿色并显示已连接状态。" },
-            { "icon": "⌨️", "title": "电视文本框实时呼出手机键盘输入", "desc": "在电视端选中反馈留言或角色名字并按 OK，手机即可弹出输入法实时把文字传上电视。" },
-            { "icon": "🛡️", "title": "断开按钮左移至延迟指示旁防误触", "desc": "将“断开”与右上角“暂停”分开，放到左侧延迟标签旁更安心。" },
-            { "icon": "✨", "title": "9 种语言全面覆盖与主机级体验", "desc": "动态演示、手机键盘和 200 关动感平台全方位就绪。" }
+            { "icon": "🔄", "title": "手机手柄断开后再扫码立即可用", "desc": "在游戏运行中从手机端断开并重新扫描电视上的新二维码，无需重启电视游戏即可恢复全部按键操控。" },
+            { "icon": "🎯", "title": "Android TV 地图连按确认键直接开局", "desc": "在地图上选中已解锁关卡后再次按下 OK 即可立即开始关卡，无需手动将光标移到底部开始按钮。" },
+            { "icon": "⚡", "title": "胜负弹窗专属手机左右快捷操作", "desc": "仅当电视弹出失败或过关窗口时，手机左侧显示重玩与地图按钮、右侧显示下一关按钮，关闭即隐藏。" },
+            { "icon": "🌍", "title": "9 种语言实时同步", "desc": "手机端快捷按钮与提示文字自动匹配电视当前选择的全部 9 种游戏语言。" },
+            { "icon": "✨", "title": "200 关 120 FPS 主机体验全面升级", "desc": "动感平台物理、电视动态引导与实时键盘全面打磨完善。" }
         ]
     },
     "ru": {
-        "title": "📱 v1.6.8 Живой гид по геймпаду на ТВ и клавиатура со смартфона",
-        "subtitle": "Android TV при отсутствии физического контроллера показывает анимированный 3-шаговый гид, окрашивает кнопку подключения в зелёный и позволяет вводить текст на ТВ прямо с клавиатуры телефона!",
+        "title": "🎮 v1.6.9 Надёжное переподключение и быстрые кнопки экрана итогов",
+        "subtitle": "После отключения с телефона повторное сканирование QR сразу активирует все кнопки без перезапуска ТВ, выбранный уровень запускается повторным OK, а в окне победы или поражения появляются быстрые кнопки на смартфоне!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🎬", "title": "Анимированный 3-шаговый гид подключения смартфона", "desc": "Если к ТВ не подключён геймпад, при запуске появляется наглядная презентация на вашем языке с кнопкой мгновенного подключения или пропуска." },
-            { "icon": "🟢", "title": "Зелёный статус «Телефон подключён» на карте", "desc": "После сопряжения кнопка на карте мира загорается зелёным, подтверждая активную связь." },
-            { "icon": "⌨️", "title": "Живая клавиатура смартфона для полей ввода на ТВ", "desc": "Выберите поле отзыва или имени героя на ТВ и нажмите OK — на телефоне откроется клавиатура, а текст сразу появится на экране телевизора." },
-            { "icon": "🛡️", "title": "Кнопка отключения перенесена влево от паузы", "desc": "«Откл.» теперь находится слева рядом с пингом — случайное нажатие во время паузы исключено." },
-            { "icon": "✨", "title": "Все 9 языков и идеальная совместимость", "desc": "Анимированное обучение, ввод с телефона и 200 уровней работают слаженно." }
+            { "icon": "🔄", "title": "Мгновенное переподключение геймпада-телефона", "desc": "Если отключиться со смартфона и снова отсканировать QR-код на ТВ, все кнопки управления работают сразу — перезагружать игру на телевизоре больше не нужно." },
+            { "icon": "🎯", "title": "Повторное нажатие OK на карте ТВ сразу запускает уровень", "desc": "На выбранном этапе достаточно нажать OK ещё раз — не нужно опускать курсор на нижнюю кнопку старта." },
+            { "icon": "⚡", "title": "Контекстные кнопки «Заново», «Карта» и «След. уровень»", "desc": "Когда на ТВ открывается окно поражения или победы, слева на телефоне появляются «Заново» и «Карта», а справа — «След. уровень», автоматически исчезая после закрытия окна." },
+            { "icon": "🌍", "title": "Полная синхронизация на всех 9 языках", "desc": "Надписи на быстрых кнопках и уведомления о связи автоматически переводятся на выбранный язык игры." },
+            { "icon": "✨", "title": "Идеальный консольный комфорт на 200 уровнях", "desc": "Движущиеся платформы, живая клавиатура и понятный фокус на Android TV." }
         ]
     },
     "it": {
-        "title": "📱 v1.6.8 Guida Animata TV & Tastiera Live dal Telefono",
-        "subtitle": "Senza controller fisico collegato, Android TV mostra una guida animata in 3 passi, colora di verde il pulsante su mappa una volta connesso e apre la tastiera del telefono per scrivere nei campi di testo della TV!",
+        "title": "🎮 v1.6.9 Riconnessione Perfetta & Tasti Rapidi di Fine Livello",
+        "subtitle": "Dopo esserti disconnesso dal telefono, la nuova scansione QR risponde subito senza riavviare la TV, sulla mappa il secondo OK avvia subito il livello e nei popup appaiono tasti dedicati!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🎬", "title": "Presentazione Animata in 3 Passi su Android TV", "desc": "All'avvio senza gamepad esterno mostra sul TV una dimostrazione animata nella tua lingua per collegare lo smartphone o saltare la guida." },
-            { "icon": "🟢", "title": "Pulsante Verde 'Telefono Connesso' sulla Mappa", "desc": "Dopo l'abbinamento il pulsante mappa diventa verde brillante per mostrarti subito la connessione attiva." },
-            { "icon": "⌨️", "title": "Tastiera Live sul Telefono per Scrivere sulla TV", "desc": "Selezionando feedback o nome eroe sulla TV e premendo OK si apre la tastiera mobile, inviando ogni carattere in tempo reale sullo schermo TV." },
-            { "icon": "🛡️", "title": "Tasto Disconnetti Spostato a Sinistra vicino al Ping", "desc": "Separato dal pulsante Pausa per evitare disconnessioni accidentali." },
-            { "icon": "✨", "title": "9 Lingue Complete su TV, Telefono e 200 Livelli", "desc": "Tutto sincronizzato senza errori." }
+            { "icon": "🔄", "title": "Riconnessione Gamepad Mobile Sempre Reattiva", "desc": "Disconnettendo il telefono e inquadrando un nuovo codice QR a gioco aperto, tutti i tasti del controller tornano subito attivi senza riavviare l'app sulla TV." },
+            { "icon": "🎯", "title": "Secondo OK sulla Mappa TV per Avviare Subito", "desc": "Selezionando un livello sbloccato sulla mappa TV e ripremendo OK la partita inizia subito senza scorrere in basso, con cursore sempre chiaro." },
+            { "icon": "⚡", "title": "Tasti Rapidi Contestuali per Sconfitta e Vittoria", "desc": "Quando appare il popup di fine livello sulla TV, compaiono Rigioca e Mappa a sinistra e Livello Succ. a destra sul telefono, sparendo appena si chiude." },
+            { "icon": "🌍", "title": "Sincronizzazione Automatica in Tutte le 9 Lingue", "desc": "Etichette e avvisi del gamepad si adattano all'istante alla lingua attiva sulla TV." },
+            { "icon": "✨", "title": "200 Livelli a 120 FPS Ancora più Fluidi", "desc": "Tutto pronto per giocare al massimo su TV e smartphone." }
         ]
     },
     "es": {
-        "title": "📱 v1.6.8 Guía Animada en TV y Teclado en Vivo desde el Móvil",
-        "subtitle": "Cuando Android TV inicia sin mando físico, muestra una guía animada en 3 pasos, ilumina en verde el botón al conectar tu móvil y abre el teclado del teléfono para escribir directo en la TV.",
+        "title": "🎮 v1.6.9 Reconexión Instantánea y Botones Rápidos de Fin de Nivel",
+        "subtitle": "Al desconectar desde el móvil y volver a escanear el QR todos los botones responden al instante sin reiniciar la TV, el mapa inicia el nivel al repetir OK y el móvil muestra accesos rápidos en victoria o derrota.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🎬", "title": "Presentación Animada de 3 Pasos en Android TV", "desc": "Si no hay mando conectado al abrir en TV, verás una guía visual animada en tu idioma con acceso directo a vincular tu móvil u omitir." },
-            { "icon": "🟢", "title": "Botón Verde 'Móvil Conectado' en el Mapa", "desc": "Al regresar al mapa tras emparejar, el botón pasa a verde brillante mostrando tu conexión activa." },
-            { "icon": "⌨️", "title": "Teclado Móvil en Directo para Campos de Texto en TV", "desc": "Al entrar en Opiniones o Nombre del Héroe en TV y pulsar OK, el teclado de tu móvil se abre y escribe en vivo en la pantalla del televisor." },
-            { "icon": "🛡️", "title": "Botón Cortar Movido a la Izquierda junto al Ping", "desc": "Alejado de Pausa para evitar cortes accidentales al jugar." },
-            { "icon": "✨", "title": "9 Idiomas Completos y Mando + 200 Niveles Pulidos", "desc": "Guía, teclado remoto y control de consola integrados perfectamente." }
+            { "icon": "🔄", "title": "Reconexión Impecable del Mando Móvil", "desc": "Si desconectas desde el teléfono y escaneas un nuevo código QR con el juego abierto, todos los botones funcionan al momento sin reiniciar la app en Android TV." },
+            { "icon": "🎯", "title": "Doble OK en el Mapa TV para Iniciar al Instante", "desc": "Al pulsar OK sobre un nivel ya seleccionado en el mapa de TV se lanza de inmediato sin bajar hasta el botón inferior, con foco visual más claro." },
+            { "icon": "⚡", "title": "Botones Contextuales de Reintentar, Mapa y Siguiente", "desc": "Solo mientras aparece el diálogo de derrota, victoria o pausa en la TV, el mando muestra Reintentar y Mapa a la izquierda y Siguiente a la derecha." },
+            { "icon": "🌍", "title": "Sincronización Total en los 9 Idiomas", "desc": "Los accesos rápidos y mensajes cambian al instante al idioma activo elegido en tu televisor." },
+            { "icon": "✨", "title": "Experiencia de Consola Pulida en 200 Niveles", "desc": "Controles suaves, teclado remoto y guía animada listos para jugar." }
         ]
     },
     "fr": {
-        "title": "📱 v1.6.8 Guide Animé TV & Clavier Mobile en Direct vers la TV",
-        "subtitle": "Sans manette physique, Android TV affiche une présentation animée en 3 étapes, passe le bouton carte au vert une fois relié et ouvre le clavier de votre téléphone pour saisir du texte directement sur la TV !",
+        "title": "🎮 v1.6.9 Reconnexion Fiable & Boutons Rapides de Fin de Niveau",
+        "subtitle": "Après déconnexion sur mobile, un nouveau scan QR réactive instantanément chaque touche sans redémarrer la TV, un double OK sur la carte lance le niveau et des boutons contextuels apparaissent à l'écran de fin !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🎬", "title": "Présentation Animée en 3 Étapes sur Android TV", "desc": "Au lancement sans manette externe, un guide visuel animé dans votre langue explique comment appairer votre mobile ou passer directement au jeu." },
-            { "icon": "🟢", "title": "Bouton Vert « Mobile Connecté » sur la Carte", "desc": "Dès que votre téléphone est relié, le bouton de la carte s'illumine en vert pour confirmer la liaison." },
-            { "icon": "⌨️", "title": "Clavier Mobile en Direct pour Écrire sur la TV", "desc": "Sélectionnez la zone d'avis ou de nom sur la TV et appuyez sur OK : le clavier du smartphone s'ouvre et tape en direct sur l'écran TV." },
-            { "icon": "🛡️", "title": "Bouton Quitter Déplacé à Gauche près du Ping", "desc": "Éloigné du bouton Pause pour éliminer toute déconnexion involontaire." },
-            { "icon": "✨", "title": "9 Langues Complètes & Expérience Console Intégrale", "desc": "Guide TV, clavier distant et 200 niveaux fonctionnent en parfaite harmonie." }
+            { "icon": "🔄", "title": "Reconnexion Parfaite de la Manette Mobile", "desc": "En quittant depuis le téléphone puis en scannant un nouveau QR code à chaud, toutes les commandes répondent immédiatement sans relancer le jeu sur Android TV." },
+            { "icon": "🎯", "title": "Double OK sur la Carte TV pour Jouer Tout de Suite", "desc": "Appuyer de nouveau sur OK sur un niveau déjà sélectionné lance la partie sans descendre vers le bouton Jouer, avec un curseur plus lisible." },
+            { "icon": "⚡", "title": "Boutons Contextuels Rejouer, Carte & Niveau Suivant", "desc": "Uniquement lorsque la fenêtre de défaite, victoire ou pause s'ouvre sur la TV, Rejouer et Carte s'affichent à gauche et Niveau Suivant à droite." },
+            { "icon": "🌍", "title": "Traduction Automatique dans les 9 Langues", "desc": "Tous les boutons rapides et alertes de connexion suivent automatiquement la langue active du jeu." },
+            { "icon": "✨", "title": "Expérience Console 200 Niveaux à 120 FPS", "desc": "Plateformes stables, clavier mobile en direct et navigation TV peaufinés." }
         ]
     }
 };
