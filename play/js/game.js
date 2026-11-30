@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 73;
-const MARINEXT_APP_VERSION_NAME = "1.7.2";
+const MARINEXT_APP_VERSION_CODE = 74;
+const MARINEXT_APP_VERSION_NAME = "1.7.3";
 
 const HERO_CHARACTERS_CATALOG = [
     {
@@ -5050,7 +5050,7 @@ class Game {
         if (btnMpadDisconnect) {
             btnMpadDisconnect.addEventListener("click", () => {
                 window.sfx.coin();
-                if (window.MarinextTvPad) window.MarinextTvPad.disconnectMobileClient();
+                if (window.MarinextTvPad) window.MarinextTvPad.disconnectMobileClient(true, "", { manual: true });
             });
         }
         const btnMpadConnect = document.getElementById("btn-mpad-connect");
