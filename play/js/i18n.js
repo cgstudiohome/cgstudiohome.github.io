@@ -7098,123 +7098,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.7.2" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.7.3" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🚀 v1.7.2 — Android TV Kontrol Hassasiyeti & Duraklatma/Başlatma Akıcılığı",
-        "subtitle": "Yüksek FPS ile birlikte Android TV'de Telefon Kumandası ve TV Kumandası tepkileri telefona eş hassasiyete kavuştu; duraklatma ve yeniden başlatma geçişleri tamamen pürüzsüz!",
+        "title": "🚀 v1.7.3 — Çağrı & Arka Plan Sonrası Otomatik Bağlantı & Yatay Ekran Uyumluluğu",
+        "subtitle": "Android TV'de telefon kumandasıyla oynarken telefonunuza çağrı geldiğinde veya başka uygulamaya geçtiğinizde artık oyununuz otomatik duraklatılır ve döndüğünüzde aynı kodla kendiliğinden yeniden bağlanır!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "📱", "title": "TV'de Telefon Kumandası Telefondaki Kadar Doğal & Hassas", "desc": "Telefon kumandasından yön ve zıplama bırakıldığında karakter anında tepki verir; kısa dokunuşlarla dar platformlarda milimetrik konumlanmak artık çok kolay." },
-            { "icon": "🎯", "title": "Yüksek FPS İçin Yenilenen TV Kumandası Dengesi", "desc": "50+ FPS akışa uygun ince ayarlanan kalkış ve duruş tepkileriyle TV kumandası ve oyun kolunda kontrol artık abartısız, net ve tam kıvamında." },
-            { "icon": "⚡", "title": "Duraklatma, Ölüm & Yeniden Başlatmada Sıfır FPS Düşüşü", "desc": "Bölümü duraklatıp döndüğünüzde veya yeniden başlattığınızda kare hızının geçici olarak düşmesini önleyen akıllı sahne geçişi devrede." },
-            { "icon": "🎮", "title": "Yön Tuşlarında Kayma Koruması & Güvenli Tuş Senkronu", "desc": "Telefon kumandasında sol ve sağ yön tuşları arasındaki ölü bölge ve kesintisiz tuş eşitleme sayesinde istenmeyen yön değişimleri veya takılma yaşanmaz." },
-            { "icon": "🚀", "title": "Tüm Cihazlarda 60 FPS Hedefli Akıcı Platform Deneyimi", "desc": "Telefon, tablet ve Android TV'de yüksek hız, kararlı görüntü kalitesi ve 200 özgün bölüm seni bekliyor!" }
+            { "icon": "📞", "title": "Arama Geldiğinde Otomatik Oyun Duraklatma", "desc": "Telefon kumandasıyla TV'de oynarken arama geldiğinde karakteriniz asla tehlikede kalmaz; TV'deki oyun otomatik olarak güvenli şekilde duraklatılır." },
+            { "icon": "🔄", "title": "Aynı 4 Haneli Kodla 5 Dakika Akıllı Bekleme & Oto-Bağlantı", "desc": "Görüşme bitip kumandaya döndüğünüzde yeniden QR kod okutmanız gerekmez; aynı 4 haneli kod 5 dakika korunur ve bağlantı otomatik olarak yenilenir." },
+            { "icon": "📱", "title": "Yatay Telefon Ekranında Kesiksiz & Kaymasız Bağlantı Kartı", "desc": "Telefonunuzu yatay tutarken ekrana gelen bağlantı kodu ve yeniden bağlan butonları artık iki sütunlu kompakt düzene geçerek tamamen eksiksiz görünür." },
+            { "icon": "🎯", "title": "Telefona Eş Doğal Telefon Kumandası & TV Hassasiyeti", "desc": "Dar platformlarda milimetrik duruş ve 50+ FPS akışa göre kalibre edilen Android TV kontrolleri şimdi kesintisiz bağlantı korumasıyla birlikte." },
+            { "icon": "⚡", "title": "200 Özgün Bölüm & 60 FPS Akıcı Performans", "desc": "Telefon, tablet ve Android TV'de duraklatma ve yeniden başlatmalarda sıfır akıcılık kaybıyla maceraya kesintisiz devam edin!" }
         ]
     },
     "en": {
-        "title": "🚀 v1.7.2 — Precision Android TV Controls & Seamless Pause/Restart Flow",
-        "subtitle": "Recalibrated Phone Gamepad and TV Remote responsiveness to match mobile precision at high FPS, plus ultra-smooth pause and retry transitions!",
+        "title": "🚀 v1.7.3 — Seamless Call/Background Auto-Reconnect & Landscape Setup Fit",
+        "subtitle": "Receiving a phone call or switching apps while using Phone Gamepad on Android TV now auto-pauses your game safely, keeps your 4-digit PIN alive for 5 minutes, and reconnects automatically on return!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "📱", "title": "Mobile-Grade Precision on Wireless Phone Gamepad", "desc": "Lifting a finger now stops movement immediately and cleanly, while refined micro-tap acceleration lets you land precisely on narrow TV ledges." },
-            { "icon": "🎯", "title": "Tuned TV Remote & Gamepad Response for High FPS", "desc": "Calibrated take-off smoothing, crisp ground braking, and tighter jump-assist timing deliver natural, controlled handling without overshoot." },
-            { "icon": "⚡", "title": "No More Pause, Death or Retry Frame Dips", "desc": "Smoother modal overlays and level-start transition pacing prevent brief slowdowns when resuming or restarting a stage on Android TV." },
-            { "icon": "🎮", "title": "Touch D-Pad Deadzone & Stuck-Button Safeguard", "desc": "A smart center boundary prevents accidental left/right flipping while thumb-sliding on phone controllers, with reliable state delivery." },
-            { "icon": "🚀", "title": "Locked-In Fluid Performance Across Every Screen", "desc": "Enjoy crisp 50–60 FPS action across phones, tablets, and Android TV through all 200 unique levels!" }
+            { "icon": "📞", "title": "Automatic Game Pause During Phone Calls", "desc": "If a call arrives or you switch apps mid-level, Android TV safely pauses gameplay so your hero stays protected until you return." },
+            { "icon": "🔄", "title": "5-Minute Same-PIN Standby & Instant Auto-Reconnect", "desc": "No need to rescan a new QR code! Your 4-digit pairing code remains active for 5 minutes and your phone automatically reconnects as soon as you switch back." },
+            { "icon": "📱", "title": "Clip-Free Landscape Connection Screen", "desc": "Holding your phone sideways now activates a clean 2-column connection card so the PIN box, Connect, and Reconnect buttons fit 100% on screen." },
+            { "icon": "🎯", "title": "Mobile-Grade TV Gamepad Precision", "desc": "Enjoy calibrated platforming responsiveness, crisp D-pad deadzone protection, and zero stuck inputs across every TV arena." },
+            { "icon": "⚡", "title": "50–60 FPS Smooth Action Across All 200 Stages", "desc": "Play smoothly on Android phones, tablets, and Android TV with cloud sync and instant resume reliability." }
         ]
     },
     "ko": {
-        "title": "🚀 v1.7.2 — Android TV 정밀 조작감 & 일시정지/재시작 프레임 안정화",
-        "subtitle": "모바일과 같은 자연스러운 스마트폰 게임패드·TV 리모컨 조작감과 일시정지 및 재도전 시 흔들림 없는 화면 전환을 제공합니다!",
+        "title": "🚀 v1.7.3 — 통화·배경 전환 자동 재연결 & 가로 화면 맞춤 UI",
+        "subtitle": "Android TV에서 스마트폰 게임패드로 플레이하던 중 전화가 오거나 다른 앱으로 전환해도 게임이 자동 일시정지되며, 돌아오면 같은 코드로 즉시 다시 연결됩니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "📱", "title": "스마트폰과 동일한 정밀도의 TV 무선 패드", "desc": "버튼에서 손을 떼는 순간 즉시 멈추고 짧은 터치 가속을 다듬어 좁은 발판에서도 정교하게 이동할 수 있습니다." },
-            { "icon": "🎯", "title": "고프레임 환경에 맞춘 TV 리모컨 반응 밸런스", "desc": "초반 가속 곡선과 착지 제동력을 재조정해 TV 리모컨과 게임패드 모두 과한 미끄러짐 없이 정확하게 조작됩니다." },
-            { "icon": "⚡", "title": "일시정지·사망·재시작 구간 FPS 급락 해소", "desc": "메뉴 전환과 스테이지 재시작 시 발생하던 일시적 프레임 저하를 없애 처음부터 쾌적한 속도를 유지합니다." },
-            { "icon": "🎮", "title": "방향키 중앙 데드존 및 입력 고정 방지", "desc": "좌우 버튼 사이 오작동 방지 영역과 안정적인 신호 동기화로 조작 쏠림 없이 안정적으로 플레이할 수 있습니다." },
-            { "icon": "🚀", "title": "전 기기 50–60 FPS 매끄러운 액션", "desc": "스마트폰, 태블릿, Android TV 모두에서 200개 스테이지를 최고의 반응성으로 즐기세요!" }
+            { "icon": "📞", "title": "전화 수신 시 TV 게임 자동 일시정지", "desc": "플레이 중 전화가 오거나 앱을 전환해도 TV 게임이 즉시 안전하게 일시정지되어 캐릭터가 위험에 빠지지 않습니다." },
+            { "icon": "🔄", "title": "동일 4자리 코드 5분 대기 & 복귀 시 자동 재연결", "desc": "새 QR을 다시 스캔할 필요 없이 기존 4자리 코드가 5분간 유지되며, 게임패드 화면으로 돌아오자마자 자동으로 연결됩니다." },
+            { "icon": "📱", "title": "가로 화면에서도 잘림 없는 2열 연결 카드", "desc": "스마트폰을 가로로 둔 상태에서도 PIN 입력창과 연결·재연결 버튼이 화면 밖으로 밀리지 않고 한눈에 보입니다." },
+            { "icon": "🎯", "title": "모바일과 같은 정밀 TV 패드 조작감", "desc": "정교한 착지 제어와 방향키 오작동 방지 보호 기능으로 좁은 발판도 안정적으로 돌파하세요." },
+            { "icon": "⚡", "title": "전 기기 50–60 FPS · 200개 스테이지", "desc": "스마트폰, 태블릿, Android TV 모두에서 끊김 없는 플레이를 즐기세요!" }
         ]
     },
     "ja": {
-        "title": "🚀 v1.7.2 — Android TV操作精度の最適化＆再開・リトライ快適化",
-        "subtitle": "スマホ・タブレットと同等の自然なコントロール感をテレビの大画面でも実現し、ポーズ復帰やリスタート時のFPS低下を解消！",
+        "title": "🚀 v1.7.3 — 通話・バックグラウンド復帰の自動再接続＆横画面最適化",
+        "subtitle": "Android TVでスマホゲームパッド使用中に着信やアプリ切替があっても自動で一時停止し、戻った瞬間に同じ4桁コードでスムーズに再接続します！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "📱", "title": "スマホ感覚のダイレクトな無線コントローラー操作", "desc": "指を離した瞬間の停止と微調整ステップがより正確になり、テレビ画面でも狙い通りの足場に着地できます。" },
-            { "icon": "🎯", "title": "高FPS時代に合わせてTVリモコン感度を精密調整", "desc": "走り出しとブレーキのバランスを見直し、TVリモコンやゲームパッドでも行き過ぎない心地よい操作感に仕上げました。" },
-            { "icon": "⚡", "title": "ポーズ・ミス・やり直し直後のフレーム低下を解消", "desc": "画面切り替えと再開時の負荷を軽減し、リトライ直後から滑らかなスピードでスタートできます。" },
-            { "icon": "🎮", "title": "方向ボタン誤爆防止＆入力取りこぼし対策", "desc": "左右キー中央の安定帯と確実なボタン状態同期により、操作の引っかかりや誤方向入力を防ぎます。" },
-            { "icon": "🚀", "title": "全200ステージを全機種で安定した高FPSで", "desc": "スマホ・タブレット・Android TVで一段とキレのあるアクションをお楽しみください！" }
+            { "icon": "📞", "title": "着信・画面切替時にTVゲームを自動ポーズ", "desc": "プレイ中に電話がかかってきても自動で一時停止されるため、戻ってきたら安全に続きから再開できます。" },
+            { "icon": "🔄", "title": "同じPINコードで5分間待機＆自動再接続", "desc": "QRコードを読み直す必要はありません。同じ4桁コードが5分間保持され、パッド画面に戻るだけで自動復帰します。" },
+            { "icon": "📱", "title": "横向きスマホでも見切れない接続画面", "desc": "横持ち時に2列コンパクトレイアウトへ切り替わり、PIN入力欄も再接続ボタンも画面内にすっきり収まります。" },
+            { "icon": "🎯", "title": "スマホ同等の精密TVコントローラー操作", "desc": "高FPS対応の加速カーブと方向キーの誤入力防止により、大画面でも意のままに操作できます。" },
+            { "icon": "⚡", "title": "全200ステージで50〜60 FPSの快適アクション", "desc": "スマホ・タブレット・Android TVで途切れない冒険をお楽しみください！" }
         ]
     },
     "zh": {
-        "title": "🚀 v1.7.2 — Android TV 操控精度调校与暂停/重开流畅度升级",
-        "subtitle": "结合高帧率表现，让电视端无线手机手柄与遥控器拥有如手机屏般的细腻操控手感和丝滑无缝的暂停重开体验！",
+        "title": "🚀 v1.7.3 — 来电/切后台自动重连与横屏连接界面适配",
+        "subtitle": "使用手机手柄游玩 Android TV 版时，即使接听来电或切换应用，游戏也会自动暂停保护并在返回时凭原配对码自动恢复连接！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "📱", "title": "手机手柄连电视：如触屏般精准跟手", "desc": "松手刹停即时生效，微调起步加速度，电视大屏窄台跳跃也能指哪落哪。" },
-            { "icon": "🎯", "title": "适配高帧率的 TV 遥控器灵敏度校准", "desc": "重新调校电视端起步加速与制动停止，告别冲过头与操作飘忽感。" },
-            { "icon": "⚡", "title": "消除暂停恢复与死亡重开时的掉帧抖动", "desc": "优化弹窗遮罩与关卡重启瞬间的流畅过渡，复活或重来即刻稳帧。" },
-            { "icon": "🎮", "title": "方向键防误触中区与防卡键保护", "desc": "为左右键之间加入滑动防抖区并升级输入同步机制，操作更稳固可靠。" },
-            { "icon": "🚀", "title": "全端 50–60 FPS 畅爽通关 200 关", "desc": "手机、平板与 Android TV 全平台兼顾速度与精度，即刻开战！" }
+            { "icon": "📞", "title": "来电及切后台自动暂停 TV 游戏", "desc": "接电话或切出应用时，电视端游戏会自动进入安全暂停状态，归来后可无缝继续冒险。" },
+            { "icon": "🔄", "title": "原4位配对码 5 分钟保活与自动重连", "desc": "无需重新扫码！原配对码会为您保留 5 分钟，切换回手柄页面即自动重新配对上线。" },
+            { "icon": "📱", "title": "横屏不裁切的双栏紧凑连接页面", "desc": "手机横握时自动切换为双栏清晰布局，配对码框与连接、重连按钮全部完整呈现不跑偏。" },
+            { "icon": "🎯", "title": "旗舰级高帧 TV 手柄精准手感", "desc": "精密微操加速与防误触保护，在电视大屏上也能享受手机般的敏捷掌控。" },
+            { "icon": "⚡", "title": "全端 50–60 FPS 畅玩 200 个独立关卡", "desc": "手机、平板与 Android TV 全平台丝滑联动，进度随时云端同步！" }
         ]
     },
     "ru": {
-        "title": "🚀 v1.7.2 — Точность управления на Android TV и плавный перезапуск",
-        "subtitle": "Чувствительность телефонного геймпада и пульта ТВ откалибрована до точности мобильного экрана, а пауза и рестарт теперь без просадок FPS!",
+        "title": "🚀 v1.7.3 — Автопереподключение после звонка и идеальная горизонтальная вёрстка",
+        "subtitle": "Если при игре на Android TV через телефонный геймпад вам позвонили или вы свернули экран, игра автоматически ставится на паузу, а при возврате сама переподключается по тому же коду!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "📱", "title": "Точность как на телефоне через беспроводной пад", "desc": "Мгновенная реакция на отпускание кнопки и мягкий старт шага позволяют уверенно прыгать по узким платформам на ТВ." },
-            { "icon": "🎯", "title": "Выверенный баланс пульта ТВ для 50+ FPS", "desc": "Обновлённая кривая ускорения и торможения убирает резкие рывки и перелёты на пульте телевизора и геймпаде." },
-            { "icon": "⚡", "title": "Без просадок FPS после паузы, смерти и рестарта", "desc": "Лёгкое закрытие окон и плавный старт уровня убрали кратковременное падение кадров сразу после возрождения." },
-            { "icon": "🎮", "title": "Защита центра крестовины и надёжная синхронизация", "desc": "Мёртвая зона между кнопками «Влево» и «Вправо» исключает случайные переключения и залипания хода." },
-            { "icon": "🚀", "title": "Стабильные 50–60 FPS на любом экране", "desc": "Отзывчивое и точное управление на смартфонах, планшетах и Android TV во всех 200 уровнях!" }
+            { "icon": "📞", "title": "Автопауза на ТВ во время звонка или сворачивания", "desc": "Ваш герой больше не пострадает при входящем вызове — Android TV мгновенно ставит уровень на безопасную паузу." },
+            { "icon": "🔄", "title": "Сохранение кода на 5 минут и автовозврат в игру", "desc": "Сканировать новый QR-код не нужно: старый 4-значный код активен 5 минут, и телефон сам восстановит связь при возврате." },
+            { "icon": "📱", "title": "Горизонтальный экран подключения без обрезки", "desc": "В альбомной ориентации карточка переходит в компактный 2-колоночный вид — поле кода и кнопки видны на 100%." },
+            { "icon": "🎯", "title": "Точная калибровка управления на Android TV", "desc": "Чёткий отклик беспроводного пада, защита от случайных переключений направления и плавный старт шага." },
+            { "icon": "⚡", "title": "Стабильные 50–60 FPS на всех 200 уровнях", "desc": "Без просадок кадров и с надёжной облачной синхронизацией на всех ваших устройствах!" }
         ]
     },
     "it": {
-        "title": "🚀 v1.7.2 — Precisione Comandi Android TV & Pausa/Riavvio Fluidi",
-        "subtitle": "Sensibilità del controller su smartphone e del telecomando TV ricalibrata al livello mobile ad alto FPS, senza cali alla ripresa o al riavvio!",
+        "title": "🚀 v1.7.3 — Riconnessione Automatica dopo Chiamate & Schermata Orizzontale Perfetta",
+        "subtitle": "Se ricevi una chiamata o cambi app mentre usi il telefono come gamepad su Android TV, la partita va in pausa automatica e al tuo ritorno il controller si riconnette da solo con lo stesso codice!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "📱", "title": "Precisione Mobile sul Controller Wireless da Telefono", "desc": "Rilascio istantaneo alla fine del tocco e spunto iniziale graduato per atterrare con precisione millimetrica sulle piattaforme TV." },
-            { "icon": "🎯", "title": "Risposta del Telecomando TV Tarata per i 50+ FPS", "desc": "Accelerazione e frenata ottimizzate per offrire un controllo pulito e naturale senza scatti eccessivi." },
-            { "icon": "⚡", "title": "Zero Cali di Frame su Pausa, Morte e Riavvio", "desc": "Transizioni alleggerite per evitare rallentamenti temporanei subito dopo aver ripreso o riavviato un livello." },
-            { "icon": "🎮", "title": "Zona Neutra Direzionale & Protezione Tasti Bloccati", "desc": "Spazio centrale stabilizzato tra Sinistra e Destra per evitare cambi di direzione indesiderati." },
-            { "icon": "🚀", "title": "50–60 FPS Reattivi su Ogni Schermo", "desc": "Giocabilità fluida e precisa su telefono, tablet e Android TV in tutti i 200 livelli!" }
+            { "icon": "📞", "title": "Pausa Automatica della TV Durante le Chiamate", "desc": "Quando arriva una telefonata o metti l'app in background, il livello su Android TV si mette in pausa per proteggere il tuo eroe." },
+            { "icon": "🔄", "title": "Stesso Codice Valido 5 Minuti & Riconnessione Automatica", "desc": "Non serve riscansionare il QR: il codice a 4 cifre resta pronto per 5 minuti e il telefono si ricollega appena torni sullo schermo." },
+            { "icon": "📱", "title": "Schermata di Connessione Orizzontale Senza Tagli", "desc": "Con il telefono in orizzontale la scheda adotta un layout compatto a 2 colonne così PIN e pulsanti restano sempre visibili." },
+            { "icon": "🎯", "title": "Controlli Android TV Precisi Come su Mobile", "desc": "Risposta immediata del controller da smartphone, zona neutra anti-errore e zero comandi bloccati." },
+            { "icon": "⚡", "title": "50–60 FPS Fluidi in Tutti i 200 Livelli", "desc": "Continuità assoluta su smartphone, tablet e Android TV con sincronizzazione cloud sempre attiva!" }
         ]
     },
     "es": {
-        "title": "🚀 v1.7.2 — Precisión de Control en Android TV y Reinicios Sin Caídas",
-        "subtitle": "Calibramos la respuesta del mando móvil y del control de TV para igualar la precisión del teléfono a 50–60 FPS, con pausas y reintentos súper fluidos.",
+        "title": "🚀 v1.7.3 — Reconexión Automática tras Llamadas y Pantalla Horizontal Sin Recortes",
+        "subtitle": "Si recibes una llamada o cambias de app mientras juegas en Android TV con tu móvil, la partida se pausa automáticamente y al volver se reconecta sola con el mismo código!",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "📱", "title": "Mismo Tacto que en Teléfono usando el Mando Inalámbrico", "desc": "Soltar los botones detiene el movimiento al instante y la aceleración progresiva facilita saltos exactos en pantalla grande." },
-            { "icon": "🎯", "title": "Sensibilidad del Control Remoto Ajustada a Altos FPS", "desc": "Curva de arranque más suave y frenado firme para evitar movimientos exagerados con el mando o control de TV." },
-            { "icon": "⚡", "title": "Adiós a Bajas de FPS al Pausar, Morir o Reiniciar", "desc": "Transiciones más ligeras y estabilizadas para mantener la fluidez desde el primer segundo al volver al nivel." },
-            { "icon": "🎮", "title": "Zona Neutra en Dirección y Seguro Antigiro Involuntario", "desc": "Separación inteligente entre izquierda y derecha que evita cambios accidentales al deslizar el pulgar." },
-            { "icon": "🚀", "title": "50–60 FPS Estables en Teléfono, Tableta y TV", "desc": "Control refinado y respuesta inmediata en los 200 niveles únicos del juego." }
+            { "icon": "📞", "title": "Pausa Automática en TV Durante Llamadas", "desc": "Al entrar una llamada o salir de la pantalla, Android TV pausa la partida al instante para que tu personaje no corra peligro." },
+            { "icon": "🔄", "title": "Mismo Código 5 Minutos en Espera y Reconexión Sola", "desc": "Sin volver a escanear códigos QR: tu código de 4 dígitos sigue activo 5 minutos y el mando se reconecta al regresar." },
+            { "icon": "📱", "title": "Pantalla de Conexión Horizontal Completa y Sin Cortes", "desc": "En horizontal la tarjeta cambia a un diseño compacto de 2 columnas para que el PIN y todos los botones quepan al 100%." },
+            { "icon": "🎯", "title": "Precisión de Mando Móvil Calibrada para Android TV", "desc": "Paradas exactas en plataformas estrechas, zona neutra direccional y protección contra pulsaciones trabadas." },
+            { "icon": "⚡", "title": "Acción Fluida a 50–60 FPS en 200 Niveles", "desc": "Juega sin interrupciones entre móvil, tableta y Android TV con sincronización en la nube." }
         ]
     },
     "fr": {
-        "title": "🚀 v1.7.2 — Précision des Contrôles Android TV & Reprises Fluides",
-        "subtitle": "Sensibilité de la manette téléphone et de la télécommande TV recalibrée pour retrouver la précision tactile à 50–60 FPS, sans chute lors des pauses ou redémarrages !",
+        "title": "🚀 v1.7.3 — Reconnexion Auto après Appel & Écran Paysage Sans Coupure",
+        "subtitle": "Lorsque vous recevez un appel ou changez d'application en jouant sur Android TV avec votre téléphone, la partie se met en pause automatiquement et votre manette se reconnecte toute seule à votre retour !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "📱", "title": "Manette Téléphone Aussi Précise que sur Mobile", "desc": "Arrêt instantané dès que vous relâchez le bouton et démarrage progressif idéal pour les plateformes étroites sur TV." },
-            { "icon": "🎯", "title": "Réactivité Télécommande Calibrée pour les Hauts FPS", "desc": "Accélération adoucie et freinage net pour un contrôle précis sans dépassement." },
-            { "icon": "⚡", "title": "Zéro Chute de FPS en Pause, Mort ou Redémarrage", "desc": "Transitions allégées afin de conserver un framerate fluide dès la reprise d'une partie sur Android TV." },
-            { "icon": "🎮", "title": "Zone Morte Centrale & Sécurité Anti-Blocage", "desc": "Évite les changements de direction involontaires lors du glissement du pouce entre gauche et droite." },
-            { "icon": "🚀", "title": "50–60 FPS Maîtrisés sur Tous Vos Écrans", "desc": "Profitez des 200 niveaux avec un confort de pilotage exemplaire sur mobile, tablette et TV !" }
+            { "icon": "📞", "title": "Mise en Pause Automatique sur TV Pendant un Appel", "desc": "En cas d'appel entrant ou de passage en arrière-plan, le jeu se met immédiatement en pause pour protéger votre progression." },
+            { "icon": "🔄", "title": "Même Code Conservé 5 Minutes & Reconnexion Automatique", "desc": "Inutile de rescanner un QR code : le code à 4 chiffres reste actif 5 minutes et la manette se reconnecte dès votre retour." },
+            { "icon": "📱", "title": "Écran de Connexion Paysage Parfaitement Cadré", "desc": "En mode paysage, l'écran passe en double colonne compacte afin que le code PIN et les boutons restent entièrement visibles." },
+            { "icon": "🎯", "title": "Précision Manette Mobile Calibrée pour Android TV", "desc": "Réactivité instantanée, zone morte directionnelle optimisée et protection anti-blocage sur grand écran." },
+            { "icon": "⚡", "title": "50–60 FPS Fluides sur les 200 Niveaux", "desc": "Profitez d'une expérience continue sur mobile, tablette et Android TV avec sauvegarde cloud !" }
         ]
     }
 };
