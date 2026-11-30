@@ -7098,123 +7098,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.7.1" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.7.2" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🚀 v1.7.1 — Ultra Akıcı FPS, Yıldırım Tepki Hızı & Çoklu Cihaz Performansı",
-        "subtitle": "Android TV, tablet ve telefonlarda sahne akıcılığı baştan sona hızlandırıldı; ağır bölümlerde yaşanan takılma ve yavaşlama tamamen giderildi!",
+        "title": "🚀 v1.7.2 — Android TV Kontrol Hassasiyeti & Duraklatma/Başlatma Akıcılığı",
+        "subtitle": "Yüksek FPS ile birlikte Android TV'de Telefon Kumandası ve TV Kumandası tepkileri telefona eş hassasiyete kavuştu; duraklatma ve yeniden başlatma geçişleri tamamen pürüzsüz!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "⚡", "title": "Telefon, Tablet ve TV İçin Tam 60 FPS Akıcılık", "desc": "Arka plan katmanları ve ekran üstü oyun tuşlarının çizim yükü hafifletilerek tüm cihazlarda çok daha yüksek kare hızı ve anlık tepki sağlandı." },
-            { "icon": "🌋", "title": "Rüzgar Fanı, Lav & Gizli Odalı Bölümlerde Yüksek Hız", "desc": "Özellikle Rüzgar Vadisi ve Yıldırım Havzası gibi görsel efektlerin yoğun olduğu sahneler yalnızca ekranda görünen alanları işleyerek akıcılığı korur." },
-            { "icon": "🏃", "title": "Gerçek Zamanlı Hız & Kesintisiz Karakter Kontrolü", "desc": "Anlık kare dalgalanmalarında karakterin ve dünyanın ağır çekime düşmesini önleyen yeni zamanlama motoru ile koşu ve zıplama hep aynı serilikte." },
-            { "icon": "🎯", "title": "Otomatik Donanım Dengeleme (Akıllı Kalite)", "desc": "Cihaz anlık yük altına girdiğinde görüntü kalitesi akıcılığı kaybetmeden otomatik olarak en dengeli moda geçerek takılmaları sıfırlar." },
-            { "icon": "🗺️", "title": "200 Benzersiz Bölüm, Canlı Önizleme & Hafif Paket", "desc": "v1.7.0 ile gelen 200 özgün bölüm, satın almadan canlı kahraman önizleme ve ultra hafif indirme paketi artık maksimum hızla bir arada!" }
+            { "icon": "📱", "title": "TV'de Telefon Kumandası Telefondaki Kadar Doğal & Hassas", "desc": "Telefon kumandasından yön ve zıplama bırakıldığında karakter anında tepki verir; kısa dokunuşlarla dar platformlarda milimetrik konumlanmak artık çok kolay." },
+            { "icon": "🎯", "title": "Yüksek FPS İçin Yenilenen TV Kumandası Dengesi", "desc": "50+ FPS akışa uygun ince ayarlanan kalkış ve duruş tepkileriyle TV kumandası ve oyun kolunda kontrol artık abartısız, net ve tam kıvamında." },
+            { "icon": "⚡", "title": "Duraklatma, Ölüm & Yeniden Başlatmada Sıfır FPS Düşüşü", "desc": "Bölümü duraklatıp döndüğünüzde veya yeniden başlattığınızda kare hızının geçici olarak düşmesini önleyen akıllı sahne geçişi devrede." },
+            { "icon": "🎮", "title": "Yön Tuşlarında Kayma Koruması & Güvenli Tuş Senkronu", "desc": "Telefon kumandasında sol ve sağ yön tuşları arasındaki ölü bölge ve kesintisiz tuş eşitleme sayesinde istenmeyen yön değişimleri veya takılma yaşanmaz." },
+            { "icon": "🚀", "title": "Tüm Cihazlarda 60 FPS Hedefli Akıcı Platform Deneyimi", "desc": "Telefon, tablet ve Android TV'de yüksek hız, kararlı görüntü kalitesi ve 200 özgün bölüm seni bekliyor!" }
         ]
     },
     "en": {
-        "title": "🚀 v1.7.1 — Ultra-Smooth FPS, Snappy Controls & Cross-Device Speed",
-        "subtitle": "Major graphics pipeline overhaul across Android TV, tablets, and phones—eliminating stage slowdowns and restoring crisp responsiveness everywhere!",
+        "title": "🚀 v1.7.2 — Precision Android TV Controls & Seamless Pause/Restart Flow",
+        "subtitle": "Recalibrated Phone Gamepad and TV Remote responsiveness to match mobile precision at high FPS, plus ultra-smooth pause and retry transitions!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "⚡", "title": "Silky Frame Rates on Phone, Tablet & TV", "desc": "Streamlined backdrop rendering and touch button effects deliver dramatically smoother frame rates and instant jump/fire input response." },
-            { "icon": "🌋", "title": "Fast Action in Wind, Lava & Underground Stages", "desc": "Dense stages with wind turbines, magma pools, and deep underground shafts now skip off-screen effects so frame rate stays locked steady." },
-            { "icon": "🏃", "title": "Zero Slow-Motion Physics During Frame Drops", "desc": "Upgraded timing keeps your hero running, dashing, and jumping at crisp real-time speed even on busy scenes." },
-            { "icon": "🎯", "title": "Smart Adaptive Visual Tiering", "desc": "Under sustained load, Auto Quality smoothly steps to an optimal performance profile to keep gameplay fast without interrupting your run." },
-            { "icon": "🗺️", "title": "All 200 Distinct Stages & Live Shop Preview at Max Speed", "desc": "Enjoy every bespoke stage, try-before-buying Hero preview, custom touch size slider, and lightweight download size—now supercharged." }
+            { "icon": "📱", "title": "Mobile-Grade Precision on Wireless Phone Gamepad", "desc": "Lifting a finger now stops movement immediately and cleanly, while refined micro-tap acceleration lets you land precisely on narrow TV ledges." },
+            { "icon": "🎯", "title": "Tuned TV Remote & Gamepad Response for High FPS", "desc": "Calibrated take-off smoothing, crisp ground braking, and tighter jump-assist timing deliver natural, controlled handling without overshoot." },
+            { "icon": "⚡", "title": "No More Pause, Death or Retry Frame Dips", "desc": "Smoother modal overlays and level-start transition pacing prevent brief slowdowns when resuming or restarting a stage on Android TV." },
+            { "icon": "🎮", "title": "Touch D-Pad Deadzone & Stuck-Button Safeguard", "desc": "A smart center boundary prevents accidental left/right flipping while thumb-sliding on phone controllers, with reliable state delivery." },
+            { "icon": "🚀", "title": "Locked-In Fluid Performance Across Every Screen", "desc": "Enjoy crisp 50–60 FPS action across phones, tablets, and Android TV through all 200 unique levels!" }
         ]
     },
     "ko": {
-        "title": "🚀 v1.7.1 — 초고속 FPS 부스트 & 전 기기 반응 속도 혁신",
-        "subtitle": "Android TV, 태블릿, 스마트폰의 그래픽 처리를 대폭 경량화하여 무거운 스테이지의 프레임 저하와 슬로우 현상을 완전히 해결했습니다!",
+        "title": "🚀 v1.7.2 — Android TV 정밀 조작감 & 일시정지/재시작 프레임 안정화",
+        "subtitle": "모바일과 같은 자연스러운 스마트폰 게임패드·TV 리모컨 조작감과 일시정지 및 재도전 시 흔들림 없는 화면 전환을 제공합니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "⚡", "title": "폰·태블릿·TV 전 기종 매끄러운 프레임", "desc": "배경 레이어와 화면 버튼 효과를 최적화해 조작 반응과 화면 주사율을 크게 끌어올렸습니다." },
-            { "icon": "🌋", "title": "바람 팬·용암·지하 비밀방 구간 고속 최적화", "desc": "화면 밖 지하 구역과 과도한 효과 연산을 줄여 복잡한 스테이지에서도 쾌적한 속도를 유지합니다." },
-            { "icon": "🏃", "title": "슬로우 모션 없는 일정한 캐릭터 속도", "desc": "프레임 변화에도 캐릭터의 이동과 점프 템포가 느려지지 않고 항상 경쾌하게 반응합니다." },
-            { "icon": "🎯", "title": "지능형 자동 성능 균형 조절", "desc": "기기 부하가 감지되면 플레이 흐름을 끊지 않고 최적의 그래픽 모드로 자동 전환합니다." },
-            { "icon": "🗺️", "title": "200개 고유 스테이지 & 실시간 미리보기 완전체", "desc": "200개 맞춤 스테이지, 상점 실시간 시착, 버튼 크기 조절, 초경량 용량을 최고 속도로 즐겨보세요!" }
+            { "icon": "📱", "title": "스마트폰과 동일한 정밀도의 TV 무선 패드", "desc": "버튼에서 손을 떼는 순간 즉시 멈추고 짧은 터치 가속을 다듬어 좁은 발판에서도 정교하게 이동할 수 있습니다." },
+            { "icon": "🎯", "title": "고프레임 환경에 맞춘 TV 리모컨 반응 밸런스", "desc": "초반 가속 곡선과 착지 제동력을 재조정해 TV 리모컨과 게임패드 모두 과한 미끄러짐 없이 정확하게 조작됩니다." },
+            { "icon": "⚡", "title": "일시정지·사망·재시작 구간 FPS 급락 해소", "desc": "메뉴 전환과 스테이지 재시작 시 발생하던 일시적 프레임 저하를 없애 처음부터 쾌적한 속도를 유지합니다." },
+            { "icon": "🎮", "title": "방향키 중앙 데드존 및 입력 고정 방지", "desc": "좌우 버튼 사이 오작동 방지 영역과 안정적인 신호 동기화로 조작 쏠림 없이 안정적으로 플레이할 수 있습니다." },
+            { "icon": "🚀", "title": "전 기기 50–60 FPS 매끄러운 액션", "desc": "스마트폰, 태블릿, Android TV 모두에서 200개 스테이지를 최고의 반응성으로 즐기세요!" }
         ]
     },
     "ja": {
-        "title": "🚀 v1.7.1 — 超滑らかFPS＆全デバイス高速レスポンス",
-        "subtitle": "Android TV・タブレット・スマホの描画エンジンを徹底軽量化し、高負荷ステージでのフレーム低下やスロー動作を解消しました！",
+        "title": "🚀 v1.7.2 — Android TV操作精度の最適化＆再開・リトライ快適化",
+        "subtitle": "スマホ・タブレットと同等の自然なコントロール感をテレビの大画面でも実現し、ポーズ復帰やリスタート時のFPS低下を解消！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "⚡", "title": "スマホ・タブレット・TVで快適フレームレート", "desc": "背景描画と画面ボタンの負荷を削減し、操作レスポンスと画面の滑らかさを大幅に向上させました。" },
-            { "icon": "🌋", "title": "風ファン・溶岩・地下室ステージも高速動作", "desc": "画面外の地下エリアやエフェクトをスマートに省略し、ギミックが多い面でも軽快に動きます。" },
-            { "icon": "🏃", "title": "処理落ちによるスローモーションを解消", "desc": "キャラクターの移動やジャンプが常にリアルタイムのテンポでキビキビ反応します。" },
-            { "icon": "🎯", "title": "スマート自動パフォーマンス調整", "desc": "負荷が高まると自動で最適な軽量プロファイルへ切り替わり、滑らかなプレイを守ります。" },
-            { "icon": "🗺️", "title": "全200ステージ＆購入前プレビューを最高速度で", "desc": "200種類の個性派ステージ、試着プレビュー、ボタンサイズ設定、超軽量サイズを快適にお楽しみください。" }
+            { "icon": "📱", "title": "スマホ感覚のダイレクトな無線コントローラー操作", "desc": "指を離した瞬間の停止と微調整ステップがより正確になり、テレビ画面でも狙い通りの足場に着地できます。" },
+            { "icon": "🎯", "title": "高FPS時代に合わせてTVリモコン感度を精密調整", "desc": "走り出しとブレーキのバランスを見直し、TVリモコンやゲームパッドでも行き過ぎない心地よい操作感に仕上げました。" },
+            { "icon": "⚡", "title": "ポーズ・ミス・やり直し直後のフレーム低下を解消", "desc": "画面切り替えと再開時の負荷を軽減し、リトライ直後から滑らかなスピードでスタートできます。" },
+            { "icon": "🎮", "title": "方向ボタン誤爆防止＆入力取りこぼし対策", "desc": "左右キー中央の安定帯と確実なボタン状態同期により、操作の引っかかりや誤方向入力を防ぎます。" },
+            { "icon": "🚀", "title": "全200ステージを全機種で安定した高FPSで", "desc": "スマホ・タブレット・Android TVで一段とキレのあるアクションをお楽しみください！" }
         ]
     },
     "zh": {
-        "title": "🚀 v1.7.1 — 极速高帧率飞跃与全设备瞬时响应",
-        "subtitle": "全面轻量化 Android TV、平板与手机画面渲染管线，彻底消除复杂关卡卡顿与动作变慢问题！",
+        "title": "🚀 v1.7.2 — Android TV 操控精度调校与暂停/重开流畅度升级",
+        "subtitle": "结合高帧率表现，让电视端无线手机手柄与遥控器拥有如手机屏般的细腻操控手感和丝滑无缝的暂停重开体验！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "⚡", "title": "手机、平板、TV 全端丝滑帧率", "desc": "大幅精简背景绘制与触控按键视觉负担，全面提升帧率与点按响应速度。" },
-            { "icon": "🌋", "title": "风洞、岩浆与地下密室关卡疾速运行", "desc": "屏幕外的地下区域与特效不再消耗性能，密集机关场景依旧流畅无比。" },
-            { "icon": "🏃", "title": "拒绝慢动作：角色速度恒定利落", "desc": "全新同步计时机制确保跑跳节奏在任何场景下都保持真实速度，告别拖沓感。" },
-            { "icon": "🎯", "title": "智能自适应画质档位", "desc": "当设备负载升高时，自动画质模式会无缝切换至更轻快档位，保障动作连贯不卡顿。" },
-            { "icon": "🗺️", "title": "200 道全异关卡与实时试穿极速体验", "desc": "畅享全部 200 个特色关卡、商店实时预览、触控大小滑块与超轻量化安装包！" }
+            { "icon": "📱", "title": "手机手柄连电视：如触屏般精准跟手", "desc": "松手刹停即时生效，微调起步加速度，电视大屏窄台跳跃也能指哪落哪。" },
+            { "icon": "🎯", "title": "适配高帧率的 TV 遥控器灵敏度校准", "desc": "重新调校电视端起步加速与制动停止，告别冲过头与操作飘忽感。" },
+            { "icon": "⚡", "title": "消除暂停恢复与死亡重开时的掉帧抖动", "desc": "优化弹窗遮罩与关卡重启瞬间的流畅过渡，复活或重来即刻稳帧。" },
+            { "icon": "🎮", "title": "方向键防误触中区与防卡键保护", "desc": "为左右键之间加入滑动防抖区并升级输入同步机制，操作更稳固可靠。" },
+            { "icon": "🚀", "title": "全端 50–60 FPS 畅爽通关 200 关", "desc": "手机、平板与 Android TV 全平台兼顾速度与精度，即刻开战！" }
         ]
     },
     "ru": {
-        "title": "🚀 v1.7.1 — Ультра-плавный FPS и мгновенный отклик на всех экранах",
-        "subtitle": "Глубокая оптимизация графики на Android TV, планшетах и смартфонах: убраны просадки FPS и замедление героя в тяжёлых сценах!",
+        "title": "🚀 v1.7.2 — Точность управления на Android TV и плавный перезапуск",
+        "subtitle": "Чувствительность телефонного геймпада и пульта ТВ откалибрована до точности мобильного экрана, а пауза и рестарт теперь без просадок FPS!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "⚡", "title": "Высокий FPS на телефонах, планшетах и ТВ", "desc": "Облегчена отрисовка фона и сенсорных кнопок, что сразу вернуло плавность картинки и отзывчивость управления." },
-            { "icon": "🌋", "title": "Быстрая работа уровней с ветром, лавой и подземельями", "desc": "Невидимые подземные зоны и лишние эффекты больше не грузят экран в насыщенных уровнях." },
-            { "icon": "🏃", "title": "Никакого слоу-мо: честная скорость героя", "desc": "Обновлённый таймер не даёт персонажу и миру замедляться при кратковременных скачках нагрузки." },
-            { "icon": "🎯", "title": "Умная автонастройка производительности", "desc": "При повышенной нагрузке режим «Авто» незаметно подбирает более лёгкий профиль ради стабильных кадров." },
-            { "icon": "🗺️", "title": "200 уникальных этапов и примерка на максимальной скорости", "desc": "Все 200 новых уровней, примерка обликов, настройка кнопок и компактный вес теперь работают безупречно быстро." }
+            { "icon": "📱", "title": "Точность как на телефоне через беспроводной пад", "desc": "Мгновенная реакция на отпускание кнопки и мягкий старт шага позволяют уверенно прыгать по узким платформам на ТВ." },
+            { "icon": "🎯", "title": "Выверенный баланс пульта ТВ для 50+ FPS", "desc": "Обновлённая кривая ускорения и торможения убирает резкие рывки и перелёты на пульте телевизора и геймпаде." },
+            { "icon": "⚡", "title": "Без просадок FPS после паузы, смерти и рестарта", "desc": "Лёгкое закрытие окон и плавный старт уровня убрали кратковременное падение кадров сразу после возрождения." },
+            { "icon": "🎮", "title": "Защита центра крестовины и надёжная синхронизация", "desc": "Мёртвая зона между кнопками «Влево» и «Вправо» исключает случайные переключения и залипания хода." },
+            { "icon": "🚀", "title": "Стабильные 50–60 FPS на любом экране", "desc": "Отзывчивое и точное управление на смартфонах, планшетах и Android TV во всех 200 уровнях!" }
         ]
     },
     "it": {
-        "title": "🚀 v1.7.1 — FPS Ultra Fluidi e Comandi Istantanei Ovunque",
-        "subtitle": "Motore grafico alleggerito su Android TV, tablet e smartphone: eliminati i cali di frame e i rallentamenti nei livelli più intensi!",
+        "title": "🚀 v1.7.2 — Precisione Comandi Android TV & Pausa/Riavvio Fluidi",
+        "subtitle": "Sensibilità del controller su smartphone e del telecomando TV ricalibrata al livello mobile ad alto FPS, senza cali alla ripresa o al riavvio!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "⚡", "title": "Fluidità Al Top su Telefono, Tablet e TV", "desc": "Sfondi ed effetti dei tasti su schermo snelliti per garantire frame rate elevati e risposta immediata dei controlli." },
-            { "icon": "🌋", "title": "Velocità Massima con Vento, Lava e Stanze Sotterranee", "desc": "Le aree sotterranee fuori schermo non vengono più elaborate inutilmente durante l'azione in superficie." },
-            { "icon": "🏃", "title": "Zero Rallentamenti: Corsa Sempre Reattiva", "desc": "La fisica resta veloce e precisa in tempo reale anche nei passaggi più spettacolari." },
-            { "icon": "🎯", "title": "Profilo Grafico Adattivo Intelligente", "desc": "La qualità automatica regola con discrezione i dettagli sotto sforzo per mantenere il gioco sempre scattante." },
-            { "icon": "🗺️", "title": "200 Livelli Unici & Anteprima Live al Massimo della Velocità", "desc": "Tutta l'esperienza v1.7.0 ora gira al massimo della fluidità su ogni dispositivo!" }
+            { "icon": "📱", "title": "Precisione Mobile sul Controller Wireless da Telefono", "desc": "Rilascio istantaneo alla fine del tocco e spunto iniziale graduato per atterrare con precisione millimetrica sulle piattaforme TV." },
+            { "icon": "🎯", "title": "Risposta del Telecomando TV Tarata per i 50+ FPS", "desc": "Accelerazione e frenata ottimizzate per offrire un controllo pulito e naturale senza scatti eccessivi." },
+            { "icon": "⚡", "title": "Zero Cali di Frame su Pausa, Morte e Riavvio", "desc": "Transizioni alleggerite per evitare rallentamenti temporanei subito dopo aver ripreso o riavviato un livello." },
+            { "icon": "🎮", "title": "Zona Neutra Direzionale & Protezione Tasti Bloccati", "desc": "Spazio centrale stabilizzato tra Sinistra e Destra per evitare cambi di direzione indesiderati." },
+            { "icon": "🚀", "title": "50–60 FPS Reattivi su Ogni Schermo", "desc": "Giocabilità fluida e precisa su telefono, tablet e Android TV in tutti i 200 livelli!" }
         ]
     },
     "es": {
-        "title": "🚀 v1.7.1 — FPS Ultra Fluidos y Respuesta Instantánea",
-        "subtitle": "Optimización profunda del motor gráfico en Android TV, tabletas y teléfonos: ¡adiós a las caídas de FPS y movimientos lentos!",
+        "title": "🚀 v1.7.2 — Precisión de Control en Android TV y Reinicios Sin Caídas",
+        "subtitle": "Calibramos la respuesta del mando móvil y del control de TV para igualar la precisión del teléfono a 50–60 FPS, con pausas y reintentos súper fluidos.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "⚡", "title": "Máxima Fluidez en Teléfono, Tableta y TV", "desc": "Aligeramos los fondos y efectos de botones táctiles para ofrecer una velocidad de cuadros sólida y respuesta inmediata." },
-            { "icon": "🌋", "title": "Acción Veloz en Zonas de Viento, Lava y Subterráneos", "desc": "Las cámaras ocultas fuera de pantalla dejan de consumir recursos innecesarios durante la acción principal." },
-            { "icon": "🏃", "title": "Ritmo en Tiempo Real sin Cámara Lenta", "desc": "El nuevo control de tiempo mantiene a tu héroe corriendo y saltando con total agilidad en todo momento." },
-            { "icon": "🎯", "title": "Ajuste Automático Inteligente de Calidad", "desc": "Si el dispositivo está exigido, el modo automático optimiza los efectos al instante sin frenar la partida." },
-            { "icon": "🗺️", "title": "200 Fases Únicas y Vista Previa a Máxima Velocidad", "desc": "Disfruta de los 200 niveles exclusivos, prueba de objetos, tamaño táctil y descarga ligera con total suavidad." }
+            { "icon": "📱", "title": "Mismo Tacto que en Teléfono usando el Mando Inalámbrico", "desc": "Soltar los botones detiene el movimiento al instante y la aceleración progresiva facilita saltos exactos en pantalla grande." },
+            { "icon": "🎯", "title": "Sensibilidad del Control Remoto Ajustada a Altos FPS", "desc": "Curva de arranque más suave y frenado firme para evitar movimientos exagerados con el mando o control de TV." },
+            { "icon": "⚡", "title": "Adiós a Bajas de FPS al Pausar, Morir o Reiniciar", "desc": "Transiciones más ligeras y estabilizadas para mantener la fluidez desde el primer segundo al volver al nivel." },
+            { "icon": "🎮", "title": "Zona Neutra en Dirección y Seguro Antigiro Involuntario", "desc": "Separación inteligente entre izquierda y derecha que evita cambios accidentales al deslizar el pulgar." },
+            { "icon": "🚀", "title": "50–60 FPS Estables en Teléfono, Tableta y TV", "desc": "Control refinado y respuesta inmediata en los 200 niveles únicos del juego." }
         ]
     },
     "fr": {
-        "title": "🚀 v1.7.1 — FPS Ultra Fluides & Réactivité Instantanée",
-        "subtitle": "Moteur graphique allégé sur Android TV, tablettes et mobiles : fini les ralentissements dans les niveaux intenses !",
+        "title": "🚀 v1.7.2 — Précision des Contrôles Android TV & Reprises Fluides",
+        "subtitle": "Sensibilité de la manette téléphone et de la télécommande TV recalibrée pour retrouver la précision tactile à 50–60 FPS, sans chute lors des pauses ou redémarrages !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "⚡", "title": "Fluidité Optimale sur Mobile, Tablette & TV", "desc": "Rendu des décors et des boutons tactiles simplifié pour garantir un affichage fluide et des commandes réactives." },
-            { "icon": "🌋", "title": "Action Rapide avec Vent, Lave et Sous-sols", "desc": "Les zones hors écran et les turbines complexes sont filtrées intelligemment pour préserver la vitesse de jeu." },
-            { "icon": "🏃", "title": "Zéro Ralenti : Vitesse Réelle Constante", "desc": "Le minutage amélioré garde votre héros rapide et agile même lors des scènes les plus chargées." },
-            { "icon": "🎯", "title": "Profil Graphique Adaptatif Intelligent", "desc": "En mode Automatique, le jeu ajuste en douceur le niveau de détail pour garder un framerate stable." },
-            { "icon": "🗺️", "title": "200 Niveaux Uniques & Aperçu en Direct à Pleine Vitesse", "desc": "Profitez de toutes les nouveautés v1.7.0 avec une fluidité irréprochable sur tous vos écrans !" }
+            { "icon": "📱", "title": "Manette Téléphone Aussi Précise que sur Mobile", "desc": "Arrêt instantané dès que vous relâchez le bouton et démarrage progressif idéal pour les plateformes étroites sur TV." },
+            { "icon": "🎯", "title": "Réactivité Télécommande Calibrée pour les Hauts FPS", "desc": "Accélération adoucie et freinage net pour un contrôle précis sans dépassement." },
+            { "icon": "⚡", "title": "Zéro Chute de FPS en Pause, Mort ou Redémarrage", "desc": "Transitions allégées afin de conserver un framerate fluide dès la reprise d'une partie sur Android TV." },
+            { "icon": "🎮", "title": "Zone Morte Centrale & Sécurité Anti-Blocage", "desc": "Évite les changements de direction involontaires lors du glissement du pouce entre gauche et droite." },
+            { "icon": "🚀", "title": "50–60 FPS Maîtrisés sur Tous Vos Écrans", "desc": "Profitez des 200 niveaux avec un confort de pilotage exemplaire sur mobile, tablette et TV !" }
         ]
     }
 };
