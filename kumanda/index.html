@@ -1509,11 +1509,13 @@
         let chPad = null;
         let chCmd = null;
         let pingTimer = null;
+        let heldKeepaliveTimer = null;
         let relayCtxTimer = null;
         let lastAppliedCtxRaw = "";
         let seq = 0;
         let eventId = 0;
         let held = { l: 0, r: 0, j: 0 };
+        let lastTouchTs = 0;
         const touchMap = new Map();
         let wakeLock = null;
         let menuPadUserPref = "auto"; // "auto" | "open" | "closed"
@@ -1929,7 +1931,7 @@
             if (transport === "webrtc_lan") {
                 const openCmd = (chCmd && chCmd.readyState === "open") ? chCmd : null;
                 const openPad = (chPad && chPad.readyState === "open") ? chPad : null;
-                const target = evAction ? (openCmd || openPad) : (openPad || openCmd);
+                const target = openCmd || openPad;
                 if (target) {
                     try { target.send(raw); } catch (e) {}
                 } else {
@@ -1950,6 +1952,7 @@
             const prevCode = sessionCode;
             const wasConnOrConnecting = (state === "connected" || state === "connecting");
             if (pingTimer) { clearInterval(pingTimer); pingTimer = null; }
+            if (heldKeepaliveTimer) { clearInterval(heldKeepaliveTimer); heldKeepaliveTimer = null; }
             if (relayCtxTimer) { clearInterval(relayCtxTimer); relayCtxTimer = null; }
             lastAppliedCtxRaw = "";
             menuPadUserPref = "auto";
@@ -2117,6 +2120,14 @@
                             }
                         }, 1400);
                     }
+                    if (!heldKeepaliveTimer) {
+                        heldKeepaliveTimer = setInterval(() => {
+                            if (connTok !== connectToken || state !== "connected") return;
+                            if (held.l || held.r || held.j) {
+                                sendPayload(null);
+                            }
+                        }, 280);
+                    }
                 };
 
                 if (typeof RTCPeerConnection === "function" && session.offer !== "relay-only") {
@@ -2263,6 +2274,7 @@
             const el = $(id);
             el.addEventListener("touchstart", (e) => {
                 if (isBtnBlocked(el)) return;
+                lastTouchTs = Date.now();
                 if (e.cancelable) e.preventDefault();
                 if (navigator.vibrate) try { navigator.vibrate(10); } catch (er) {}
                 if (role) {
@@ -2273,9 +2285,12 @@
                     sendPayload(edgeAction);
                 }
             }, { passive: false });
-            el.addEventListener("touchend", () => { if (!role) el.classList.remove("pressed"); }, { passive: true });
+            el.addEventListener("touchend", () => {
+                lastTouchTs = Date.now();
+                if (!role) el.classList.remove("pressed");
+            }, { passive: true });
             el.addEventListener("mousedown", (e) => {
-                if (e.button !== 0 || isBtnBlocked(el)) return;
+                if (e.button !== 0 || isBtnBlocked(el) || (Date.now() - lastTouchTs) < 600) return;
                 el.classList.add("pressed");
                 if (role === "left") { held.l = 1; sendPayload(null); }
                 else if (role === "right") { held.r = 1; sendPayload(null); }
@@ -2283,6 +2298,7 @@
                 else if (edgeAction) sendPayload(edgeAction);
             });
             el.addEventListener("mouseup", () => {
+                if ((Date.now() - lastTouchTs) < 600) return;
                 el.classList.remove("pressed");
                 if (role === "left") { held.l = 0; sendPayload(null); }
                 else if (role === "right") { held.r = 0; sendPayload(null); }
@@ -2298,13 +2314,14 @@
             const padOuter = Math.round(18 * s);
             const padY = Math.round(26 * s);
             const midX = (lr.right + rr.left) / 2;
+            const deadzonePx = 7;
             for (let i = 0; i < e.changedTouches.length; i++) {
                 const t = e.changedTouches[i];
                 const cur = touchMap.get(t.identifier);
                 if (cur === "left" || cur === "right") {
-                    if (t.clientX >= lr.left - padOuter && t.clientX <= midX && t.clientY >= lr.top - padY && t.clientY <= lr.bottom + padY) {
+                    if (t.clientX >= lr.left - padOuter && t.clientX <= midX - deadzonePx && t.clientY >= lr.top - padY && t.clientY <= lr.bottom + padY) {
                         touchMap.set(t.identifier, "left");
-                    } else if (t.clientX > midX && t.clientX <= rr.right + padOuter && t.clientY >= rr.top - padY && t.clientY <= rr.bottom + padY) {
+                    } else if (t.clientX >= midX + deadzonePx && t.clientX <= rr.right + padOuter && t.clientY >= rr.top - padY && t.clientY <= rr.bottom + padY) {
                         touchMap.set(t.identifier, "right");
                     }
                 }
