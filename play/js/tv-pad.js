@@ -672,7 +672,10 @@
             this._hostAppliedPadIceCount = 0;
             this._hostLastActivityAt = 0;
             this._hostHealthCheckInFlight = false;
+            this._hostRelayInFlight = false;
             this._hostLastEventId = 0;
+            this._hostLastStateSeq = 0;
+            this._hostLastHeldAt = 0;
             this._hostLastRelaySeq = 0;
             this._hostLastCtxJson = "";
             this._hostLastRelayCtxKey = "";
@@ -735,7 +738,10 @@
             this._hostAnswerAt = 0;
             this._hostAppliedPadIceCount = 0;
             this._hostLastActivityAt = 0;
+            this._hostRelayInFlight = false;
             this._hostLastEventId = 0;
+            this._hostLastStateSeq = 0;
+            this._hostLastHeldAt = 0;
             this._hostLastRelaySeq = 0;
             this._hostLastCtxJson = "";
             this._hostLastRelayCtxKey = "";
@@ -798,7 +804,7 @@
                     pc.onconnectionstatechange = checkPcDrop;
                     pc.oniceconnectionstatechange = checkPcDrop;
 
-                    const chPad = pc.createDataChannel("pad", { ordered: false, maxRetransmits: 0 });
+                    const chPad = pc.createDataChannel("pad", { ordered: true });
                     const chCmd = pc.createDataChannel("cmd", { ordered: true });
                     this.bindHostDataChannel(chPad, token);
                     this.bindHostDataChannel(chCmd, token);
@@ -980,8 +986,8 @@
                 ? `1:${obj.modalActions.restart ? 1 : 0}${obj.modalActions.map ? 1 : 0}${obj.modalActions.next ? 1 : 0}${obj.modalActions.resume ? 1 : 0}`
                 : "0";
             const relayKey = `${obj.lang}|${obj.mode}|${obj.fire ? 1 : 0}|${obj.dash ? 1 : 0}|${obj.slam ? 1 : 0}|${obj.slow ? 1 : 0}|${tiKey}|${mKey}`;
-            if (this.hostCode && (force || relayKey !== this._hostLastRelayCtxKey) &&
-                (this.hostTransport === "firebase_relay" || this.hostState === "connected" || force)) {
+            const needsRelaySync = (this.hostTransport === "firebase_relay") || (this.hostState !== "connected");
+            if (this.hostCode && needsRelaySync && (force || relayKey !== this._hostLastRelayCtxKey)) {
                 this._hostLastRelayCtxKey = relayKey;
                 try {
                     fetch(`${RTDB_PAD_BASE}/${this.hostCode}.json`, {
@@ -1060,6 +1066,9 @@
             this.hostSourceKind = sourceKind || (this.hostPadName.includes("App") ? "app_pad" : "phone_pad");
             this._hostLastActivityAt = Date.now();
             this._hostLastEventId = 0;
+            this._hostLastStateSeq = 0;
+            this._hostLastHeldAt = 0;
+            this._hostRelayInFlight = false;
             this._hostLastRelaySeq = 0;
             this._hostLastCtxJson = "";
             this._hostLastRelayCtxKey = "";
@@ -1080,7 +1089,7 @@
                     this._hostPollTimer = null;
                 }
                 const code = this.hostCode;
-                this._hostRelayTimer = setInterval(() => this.pollHostRelay(code, token), 85);
+                this._hostRelayTimer = setInterval(() => this.pollHostRelay(code, token), 55);
             }
 
             if (window.MarinextTV && typeof window.MarinextTV.setPhonePadConnected === "function") {
@@ -1113,6 +1122,8 @@
         async pollHostRelay(code, token) {
             const tok = typeof token === "number" ? token : this._hostSessionToken;
             if (tok !== this._hostSessionToken || this.hostCode !== code || this.hostState !== "connected" || this.hostTransport !== "firebase_relay") return;
+            if (this._hostRelayInFlight) return;
+            this._hostRelayInFlight = true;
             try {
                 const res = await fetch(`${RTDB_PAD_BASE}/${code}/relay.json`, { cache: "no-store" });
                 if (!res.ok || tok !== this._hostSessionToken || this.hostCode !== code) return;
@@ -1122,7 +1133,10 @@
                 if (msg && msg.t !== "bye" && msg.seq && msg.seq === this._hostLastRelaySeq) return;
                 if (msg && msg.seq) this._hostLastRelaySeq = msg.seq;
                 this.handleIncomingPadPayload(msg, null);
-            } catch (e) {}
+            } catch (e) {
+            } finally {
+                this._hostRelayInFlight = false;
+            }
         },
 
         handleIncomingPadPayload(msg, replyCh) {
@@ -1193,11 +1207,28 @@
             if (!tv) return;
 
             if (typeof msg.l !== "undefined" || typeof msg.r !== "undefined" || typeof msg.j !== "undefined") {
-                tv.setPhonePadState({
-                    left: Boolean(msg.l),
-                    right: Boolean(msg.r),
-                    jump: Boolean(msg.j)
-                });
+                let seqOk = true;
+                if (typeof msg.seq === "number") {
+                    if (msg.seq <= 2 && this._hostLastStateSeq > 10) {
+                        this._hostLastStateSeq = 0;
+                    }
+                    if (msg.seq < this._hostLastStateSeq) {
+                        seqOk = false;
+                    } else {
+                        this._hostLastStateSeq = msg.seq;
+                    }
+                }
+                if (seqOk) {
+                    const nl = Boolean(msg.l);
+                    const nr = Boolean(msg.r);
+                    const nj = Boolean(msg.j);
+                    this._hostLastHeldAt = (nl || nr || nj) ? Date.now() : 0;
+                    tv.setPhonePadState({
+                        left: nl,
+                        right: nr,
+                        jump: nj
+                    });
+                }
             }
 
             if (msg.ev && msg.eid) {
@@ -1637,6 +1668,7 @@
             const wasConnOrConnecting = (this.clientState === "connected" || this.clientState === "connecting");
             if (this._clientTimer) { clearInterval(this._clientTimer); this._clientTimer = null; }
             if (this._clientPingTimer) { clearInterval(this._clientPingTimer); this._clientPingTimer = null; }
+            if (this._clientHeldKeepaliveTimer) { clearInterval(this._clientHeldKeepaliveTimer); this._clientHeldKeepaliveTimer = null; }
             if (this._clientRelayCtxTimer) { clearInterval(this._clientRelayCtxTimer); this._clientRelayCtxTimer = null; }
             this._clientLastRelayCtxRaw = "";
             this._clientMenuPref = "auto";
@@ -1785,6 +1817,14 @@
                             }
                         }, 1500);
                     }
+                    if (!this._clientHeldKeepaliveTimer) {
+                        this._clientHeldKeepaliveTimer = setInterval(() => {
+                            if (connTok !== this._clientConnectToken || this.clientState !== "connected") return;
+                            if (this._clientHeld.l || this._clientHeld.r || this._clientHeld.j) {
+                                this.sendMobilePadState(null);
+                            }
+                        }, 280);
+                    }
                 };
 
                 if (hasRtc) {
@@ -1932,7 +1972,7 @@
             if (this.clientTransport === "webrtc_lan") {
                 const openCmd = (this._clientCmdCh && this._clientCmdCh.readyState === "open") ? this._clientCmdCh : null;
                 const openPad = (this._clientPadCh && this._clientPadCh.readyState === "open") ? this._clientPadCh : null;
-                const targetCh = evAction ? (openCmd || openPad) : (openPad || openCmd);
+                const targetCh = openCmd || openPad;
                 if (targetCh) {
                     try { targetCh.send(json); } catch (e) {}
                 } else {
@@ -1997,11 +2037,14 @@
 
             const isBtnBlocked = (el) => Boolean(!el || el.disabled || el.classList.contains("hidden") || el.classList.contains("fire-passive") || el.classList.contains("ability-locked"));
 
+            let lastTouchTs = 0;
+
             const bindHold = (id, role, edgeAction) => {
                 const btn = document.getElementById(id);
                 if (!btn) return;
                 btn.addEventListener("touchstart", (e) => {
                     if (isBtnBlocked(btn)) return;
+                    lastTouchTs = Date.now();
                     if (e.cancelable) e.preventDefault();
                     if (navigator.vibrate) try { navigator.vibrate(10); } catch (er) {}
                     if (role) {
@@ -2015,10 +2058,11 @@
                     }
                 }, { passive: false });
                 btn.addEventListener("touchend", () => {
+                    lastTouchTs = Date.now();
                     if (!role) btn.classList.remove("pressed");
                 }, { passive: true });
                 btn.addEventListener("mousedown", (e) => {
-                    if (e.button !== 0 || isBtnBlocked(btn)) return;
+                    if (e.button !== 0 || isBtnBlocked(btn) || (Date.now() - lastTouchTs) < 600) return;
                     btn.classList.add("pressed");
                     if (role === "left") { this._clientHeld.l = 1; this.sendMobilePadState(null); }
                     else if (role === "right") { this._clientHeld.r = 1; this.sendMobilePadState(null); }
@@ -2026,6 +2070,7 @@
                     else if (edgeAction) this.sendMobilePadState(edgeAction);
                 });
                 btn.addEventListener("mouseup", () => {
+                    if ((Date.now() - lastTouchTs) < 600) return;
                     btn.classList.remove("pressed");
                     if (role === "left") { this._clientHeld.l = 0; this.sendMobilePadState(null); }
                     else if (role === "right") { this._clientHeld.r = 0; this.sendMobilePadState(null); }
@@ -2209,13 +2254,14 @@
                 const padOuter = Math.round(18 * s);
                 const padY = Math.round(26 * s);
                 const midX = (lr && rr) ? ((lr.right + rr.left) / 2) : (lr ? lr.right : 0);
+                const deadzonePx = 7;
                 for (let i = 0; i < e.changedTouches.length; i++) {
                     const t = e.changedTouches[i];
                     const cur = this._clientTouchMap.get(t.identifier);
                     if (cur === "left" || cur === "right") {
-                        if (lr && t.clientX >= lr.left - padOuter && t.clientX <= midX && t.clientY >= lr.top - padY && t.clientY <= lr.bottom + padY) {
+                        if (lr && t.clientX >= lr.left - padOuter && t.clientX <= midX - deadzonePx && t.clientY >= lr.top - padY && t.clientY <= lr.bottom + padY) {
                             this._clientTouchMap.set(t.identifier, "left");
-                        } else if (rr && t.clientX > midX && t.clientX <= rr.right + padOuter && t.clientY >= rr.top - padY && t.clientY <= rr.bottom + padY) {
+                        } else if (rr && t.clientX >= midX + deadzonePx && t.clientX <= rr.right + padOuter && t.clientY >= rr.top - padY && t.clientY <= rr.bottom + padY) {
                             this._clientTouchMap.set(t.identifier, "right");
                         }
                     }
