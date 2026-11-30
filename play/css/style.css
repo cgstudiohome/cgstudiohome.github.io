@@ -4229,6 +4229,7 @@ body.perf-balanced .hud-stat {
 
 body.tv-mode .overlay-screen,
 body.perf-lite .overlay-screen,
+body.perf-balanced .overlay-screen,
 body.tv-mode .hud-stat,
 body.perf-lite .hud-stat,
 body.tv-mode .touch-btn,
@@ -4237,18 +4238,23 @@ body.tv-mode #hud,
 body.perf-lite #hud,
 body.tv-mode .modal-card,
 body.perf-lite .modal-card,
+body.perf-balanced .modal-card,
 body.tv-mode .vip-modal-card,
 body.perf-lite .vip-modal-card,
+body.perf-balanced .vip-modal-card,
 body.tv-mode .settings-modal-card,
 body.perf-lite .settings-modal-card,
+body.perf-balanced .settings-modal-card,
 body.tv-mode .troll-modal-card,
-body.perf-lite .troll-modal-card {
+body.perf-lite .troll-modal-card,
+body.perf-balanced .troll-modal-card {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
 }
 
 body.tv-mode .overlay-screen,
-body.perf-lite .overlay-screen {
+body.perf-lite .overlay-screen,
+body.perf-balanced .overlay-screen {
     background: radial-gradient(circle at center, rgba(10, 14, 34, 0.96) 0%, rgba(4, 6, 15, 0.985) 100%) !important;
 }
 
