@@ -2115,8 +2115,8 @@
             speedBoots: { title: "Hyper-Speed Boots", perkDesc: "👢 +14% Permanent Run Speed Boost", vipMk2Desc: "👢 +24% Super Run Speed + Raised Max Speed Cap", desc: "Run faster permanently across all campaign and troll levels!" },
             emeraldMagnet: { title: "Ancient Emerald & Crystal Magnet", perkDesc: "🧲 160px Treasure Magnet (Ignores Fake Traps)", vipMk2Desc: "🧲 260px Wide-Area Super Treasure Magnet", desc: "Automatically pulls nearby real Crystals, Coins, and Ancient Emeralds to you!" },
             tripleJump: { title: "Triple Jump Module", perkDesc: "🚀 Jump 3 Times in Mid-Air (Triple Jump)", vipMk2Desc: "🚀 Triple Jump + Bonus Wing Glide & +4% Lift", desc: "Unlocks the ability to jump 3 times in a row while airborne!" },
-            vip_quantum_core: { title: "VIP Quantum Power Core", perkDesc: "👑 VIP Auto: +25% Score/Coin, +60px Magnet & +15 Frames Protection", desc: "Activates automatically while VIP Pass is active: extra score, coin luck, magnet range, and armor protection!" },
-            vip_plasma_overdrive: { title: "VIP Plasma Overdrive", perkDesc: "⚡ VIP Auto: +10% Speed, +15% Air Control & -16% Fire Cooldown", desc: "Activates automatically while VIP Pass is active: faster run speed, sharper air control, and rapid fireball!" }
+            vip_quantum_core: { title: "VIP Quantum Power Core", perkDesc: "👑 VIP Included (ON/OFF): +25% Score/Coin, +60px Magnet & +15 Frames Protection", desc: "Unlocked free with VIP Pass—toggle ON or OFF anytime: extra score, coin luck, magnet range, and armor protection!" },
+            vip_plasma_overdrive: { title: "VIP Plasma Overdrive", perkDesc: "⚡ VIP Included (ON/OFF): +10% Speed, +15% Air Control & -16% Fire Cooldown", desc: "Unlocked free with VIP Pass—toggle ON or OFF anytime: faster run speed, sharper air control, and rapid fireball!" }
         },
         ru: {
             heart1: { title: "Титановая Броня и +1 Жизнь", perkDesc: "❤️ +1 Макс. Жизнь и +20 кадров защиты", vipMk2Desc: "❤️ +1 Жизнь и +38 кадров защиты брони", desc: "Увеличивает здоровье на +1 сердце (♥) и продлевает неуязвимость!" },
@@ -2127,8 +2127,8 @@
             speedBoots: { title: "Гипер-Скоростные Ботинки", perkDesc: "👢 +14% к постоянной скорости бега", vipMk2Desc: "👢 +24% Супер-скорость + повышенный лимит", desc: "Позволяет бегать быстрее на всех уровнях кампании и тролль-режима!" },
             emeraldMagnet: { title: "Магнит Изумрудов и Кристаллов", perkDesc: "🧲 Магнит 160px для сокровищ (кроме ловушек)", vipMk2Desc: "🧲 Супер-магнит 260px широкого радиуса", desc: "Автоматически притягивает ближайшие кристаллы, монеты и изумруды!" },
             tripleJump: { title: "Модуль Тройного Прыжка", perkDesc: "🚀 3 прыжка подряд в воздухе", vipMk2Desc: "🚀 3 прыжка + планерное парение и +4% тяга", desc: "Позволяет прыгать 3 раза подряд в воздухе вместо двух!" },
-            vip_quantum_core: { title: "VIP Квантовое Ядро Силы", perkDesc: "👑 VIP Авто: +25% Счёт/Монеты, +60px Магнит и +15 кадров защиты", desc: "Включается автоматически с VIP-пропуском: больше очков, удача монет, магнит и броня!" },
-            vip_plasma_overdrive: { title: "VIP Плазменный Форсаж", perkDesc: "⚡ VIP Авто: +10% Скорость, +15% Контроль в воздухе и -16% Откат огня", desc: "Включается автоматически с VIP-пропуском: ускорение бега, маневренность и быстрый огонь!" }
+            vip_quantum_core: { title: "VIP Квантовое Ядро Силы", perkDesc: "👑 В VIP (Вкл/Выкл): +25% Счёт/Монеты, +60px Магнит и +15 кадров защиты", desc: "Открывается бесплатно с VIP — включайте и отключайте когда угодно: больше очков, удача монет, магнит и броня!" },
+            vip_plasma_overdrive: { title: "VIP Плазменный Форсаж", perkDesc: "⚡ В VIP (Вкл/Выкл): +10% Скорость, +15% Контроль в воздухе и -16% Откат огня", desc: "Открывается бесплатно с VIP — включайте и отключайте когда угодно: ускорение бега, маневренность и быстрый огонь!" }
         },
         ko: {
             heart1: { title: "티타늄 아머 & 최대 체력 +1", perkDesc: "❤️ 최대 하트 +1 & 피격 무적 +20프레임", vipMk2Desc: "❤️ 최대 하트 +1 & 슈퍼 아머 무적 +38프레임", desc: "최대 체력을 1칸 늘리고 피격 후 보호 시간을 연장합니다!" },
@@ -2139,8 +2139,8 @@
             speedBoots: { title: "하이퍼 스피드 부츠", perkDesc: "👢 영구 달리기 속도 +14% 증가", vipMk2Desc: "👢 영구 속도 +24% & 최고 속도 상한 해제", desc: "모든 캠페인과 트롤 스테이지에서 더 빠르게 질주합니다!" },
             emeraldMagnet: { title: "고대 에메랄드·크리스탈 자석", perkDesc: "🧲 160px 보물 자석 (가짜 함정 제외)", vipMk2Desc: "🧲 260px 광역 슈퍼 보물 자석", desc: "주변의 진짜 크리스탈, 코인, 에메랄드를 자동으로 끌어당깁니다!" },
             tripleJump: { title: "트리플 점프 모듈", perkDesc: "🚀 공중에서 3회 연속 점프 가능", vipMk2Desc: "🚀 트리플 점프 + 날개 활공 & 점프력 +4%", desc: "공중에서 2회가 아닌 최대 3회까지 연속 점프합니다!" },
-            vip_quantum_core: { title: "VIP 양자 파워 코어", perkDesc: "👑 VIP 자동: 점수/코인 +25%, 자석 +60px & 무적 +15프레임", desc: "VIP 패스 활성 시 자동 작동: 보너스 점수, 코인 행운, 자석 범위 및 보호 강화!" },
-            vip_plasma_overdrive: { title: "VIP 플라즈마 오버드라이브", perkDesc: "⚡ VIP 자동: 속도 +10%, 공중 제어 +15% & 화염 쿨다운 -16%", desc: "VIP 패스 활성 시 자동 작동: 더 빠른 질주, 정밀한 공중 제어 & 연사 속도!" }
+            vip_quantum_core: { title: "VIP 양자 파워 코어", perkDesc: "👑 VIP 포함 (켜기/끄기): 점수/코인 +25%, 자석 +60px & 무적 +15프레임", desc: "VIP 패스로 무료 해금 — 원할 때 언제든 켜고 끌 수 있습니다: 보너스 점수, 코인 행운, 자석 범위 및 보호!" },
+            vip_plasma_overdrive: { title: "VIP 플라즈마 오버드라이브", perkDesc: "⚡ VIP 포함 (켜기/끄기): 속도 +10%, 공중 제어 +15% & 화염 쿨다운 -16%", desc: "VIP 패스로 무료 해금 — 원할 때 언제든 켜고 끌 수 있습니다: 빠른 질주, 정밀한 공중 제어 & 연사 속도!" }
         },
         ja: {
             heart1: { title: "チタンアーマー＆最大HP+1", perkDesc: "❤️ 最大ハート+1＆無敵+20フレーム", vipMk2Desc: "❤️ 最大ハート+1＆強化アーマー無敵+38フレーム", desc: "最大ライフを+1増やし、被弾後の無敵時間を延長します！" },
@@ -2151,8 +2151,8 @@
             speedBoots: { title: "ハイパースピードブーツ", perkDesc: "👢 走行スピード恒久 +14% アップ", vipMk2Desc: "👢 超加速 +24% ＆最高速度キャップ解放", desc: "全キャンペーン・トロールモードで素早く駆け抜けられます！" },
             emeraldMagnet: { title: "古代エメラルド＆クリスタル磁石", perkDesc: "🧲 160px 宝物マグネット（罠は吸い寄せない）", vipMk2Desc: "🧲 260px 広範囲スーパー宝物マグネット", desc: "近くの本物のクリスタル・コイン・エメラルドを自動回収します！" },
             tripleJump: { title: "トリプルジャンプモジュール", perkDesc: "🚀 空中で3回連続ジャンプ可能", vipMk2Desc: "🚀 3段ジャンプ＋滑空グライド＆上昇力+4%", desc: "空中で2回ではなく3回連続でジャンプできるようになります！" },
-            vip_quantum_core: { title: "VIP クォンタムパワーコア", perkDesc: "👑 VIP自動: スコア/コイン+25%、磁石+60px＆無敵+15F", desc: "VIPパス有効中に自動発動：獲得倍率・幸運・磁石範囲＆防御がアップ！" },
-            vip_plasma_overdrive: { title: "VIP プラズマオーバードライブ", perkDesc: "⚡ VIP自動: 速度+10%、空中制御+15%＆炎クール-16%", desc: "VIPパス有効中に自動発動：走行速度・空中機動＆連射速度を強化！" }
+            vip_quantum_core: { title: "VIP クォンタムパワーコア", perkDesc: "👑 VIP特典 (ON/OFF): スコア/コイン+25%、磁石+60px＆無敵+15F", desc: "VIPパスで無料解放—いつでもオン/オフ切替可能：獲得倍率・幸運・磁石範囲＆防御がアップ！" },
+            vip_plasma_overdrive: { title: "VIP プラズマオーバードライブ", perkDesc: "⚡ VIP特典 (ON/OFF): 速度+10%、空中制御+15%＆炎クール-16%", desc: "VIPパスで無料解放—いつでもオン/オフ切替可能：走行速度・空中機動＆連射速度を強化！" }
         },
         zh: {
             heart1: { title: "钛金装甲 & 额外 +1 生命值", perkDesc: "❤️ 生命上限 +1 心 & 受伤无敌 +20 帧", vipMk2Desc: "❤️ 生命上限 +1 心 & 护甲无敌延长至 +38 帧", desc: "永久增加 1 颗最大生命值 (♥) 并延长受伤后无敌保护！" },
@@ -2163,8 +2163,8 @@
             speedBoots: { title: "超音速疾风战靴", perkDesc: "👢 永久提升 +14% 奔跑速度", vipMk2Desc: "👢 +24% 超级疾跑 & 解锁更高速度上限", desc: "在全关卡与整蛊模式中始终以更快步伐冲刺前进！" },
             emeraldMagnet: { title: "远古翡翠 & 晶核磁铁", perkDesc: "🧲 160px 宝藏吸附（自动避开假翡翠陷阱）", vipMk2Desc: "🧲 260px 广域超级宝藏磁力场", desc: "自动将附近的真晶核、金币与远古翡翠吸引到身边！" },
             tripleJump: { title: "三段跳推进模块", perkDesc: "🚀 空中可连续跳跃 3 次", vipMk2Desc: "🚀 三段跳 + 滑翔之翼与 +4% 升力", desc: "突破二段跳极限，让你在危险深渊上完成惊险三段跳！" },
-            vip_quantum_core: { title: "VIP 量子能量核心", perkDesc: "👑 VIP 自动: 得分/金币 +25%、磁铁 +60px & 无敌 +15帧", desc: "VIP 通行证生效期间自动激活：提高得分倍率、金币运气、吸附范围与护甲保护！" },
-            vip_plasma_overdrive: { title: "VIP 等离子超频", perkDesc: "⚡ VIP 自动: 移速 +10%、空中控制 +15% & 冷却 -16%", desc: "VIP 通行证生效期间自动激活：疾跑速度、空中微操与火球连发全面提速！" }
+            vip_quantum_core: { title: "VIP 量子能量核心", perkDesc: "👑 VIP 包含 (开/关): 得分/金币 +25%、磁铁 +60px & 无敌 +15帧", desc: "拥有 VIP 通行证即可免费解锁，随时自主开关：提升得分倍率、金币运气、吸附范围与护甲保护！" },
+            vip_plasma_overdrive: { title: "VIP 等离子超频", perkDesc: "⚡ VIP 包含 (开/关): 移速 +10%、空中控制 +15% & 冷却 -16%", desc: "拥有 VIP 通行证即可免费解锁，随时自主开关：疾跑速度、空中微操与火球连发按需开启！" }
         },
         it: {
             heart1: { title: "Armatura al Titanio & +1 Cuore", perkDesc: "❤️ +1 Cuore Max & +20 Frame Scudo", vipMk2Desc: "❤️ +1 Cuore Max & +38 Frame Protezione Totale", desc: "Aumenta la salute massima di +1 cuore (♥) ed estende l'invulnerabilità!" },
@@ -2175,8 +2175,8 @@
             speedBoots: { title: "Stivali Iper-Velocità", perkDesc: "👢 +14% Velocità di Corsa Permanente", vipMk2Desc: "👢 +24% Super Velocità + Limite Massimo Esteso", desc: "Corri più velocemente in tutta la campagna e modalità Troll!" },
             emeraldMagnet: { title: "Magnete Smeraldi & Cristalli", perkDesc: "🧲 Magnete Tesori 160px (Ignora Trappole)", vipMk2Desc: "🧲 Super Magnete Tesori ad Ampio Raggio 260px", desc: "Attira automaticamente cristalli, monete e smeraldi veri vicini!" },
             tripleJump: { title: "Modulo Triplo Salto", perkDesc: "🚀 Salta 3 Volte in Aria (Triplo Salto)", vipMk2Desc: "🚀 Triplo Salto + Planata Aerea & +4% Spinta", desc: "Sblocca la possibilità di effettuare 3 salti consecutivi in aria!" },
-            vip_quantum_core: { title: "Nucleo Quantico VIP", perkDesc: "👑 VIP Auto: +25% Punti/Monete, Magnete +60px & +15 Frame Scudo", desc: "Si attiva automaticamente col VIP Pass: punteggio extra, fortuna monete, magnete e protezione!" },
-            vip_plasma_overdrive: { title: "Overdrive Plasma VIP", perkDesc: "⚡ VIP Auto: +10% Velocità, +15% Controllo Aereo & -16% Ricarica", desc: "Si attiva automaticamente col VIP Pass: corsa più veloce, controllo aereo e fuoco rapido!" }
+            vip_quantum_core: { title: "Nucleo Quantico VIP", perkDesc: "👑 Incluso VIP (ON/OFF): +25% Punti/Monete, Magnete +60px & +15 Frame Scudo", desc: "Sbloccato gratis con VIP Pass — attivalo o disattivalo quando vuoi: punteggio extra, fortuna monete, magnete e protezione!" },
+            vip_plasma_overdrive: { title: "Overdrive Plasma VIP", perkDesc: "⚡ Incluso VIP (ON/OFF): +10% Velocità, +15% Controllo Aereo & -16% Ricarica", desc: "Sbloccato gratis con VIP Pass — attivalo o disattivalo quando vuoi: corsa più veloce, controllo aereo e fuoco rapido!" }
         },
         es: {
             heart1: { title: "Armadura Titanio y +1 Corazón", perkDesc: "❤️ +1 Corazón Máx y +20 Marcos Escudo", vipMk2Desc: "❤️ +1 Corazón Máx y +38 Marcos de Protección", desc: "¡Aumenta la salud máxima en +1 corazón (♥) y extiende la protección!" },
@@ -2187,8 +2187,8 @@
             speedBoots: { title: "Botas Hiper-Velocidad", perkDesc: "👢 +14% Velocidad de Carrera Permanente", vipMk2Desc: "👢 +24% Súper Velocidad y Mayor Límite Tope", desc: "¡Corre permanentemente más rápido en campaña y modo Troll!" },
             emeraldMagnet: { title: "Imán de Esmeraldas y Cristales", perkDesc: "🧲 Imán de Tesoros 160px (Evita Trampas)", vipMk2Desc: "🧲 Súper Imán de Tesoros 260px Gran Alcance", desc: "¡Atrae automáticamente cristales, monedas y esmeraldas reales cercanos!" },
             tripleJump: { title: "Módulo Salto Triple", perkDesc: "🚀 Salta 3 Veces en el Aire (Triple Salto)", vipMk2Desc: "🚀 Triple Salto + Planeo Aéreo y +4% Impulso", desc: "¡Desbloquea la capacidad de realizar 3 saltos seguidos en el aire!" },
-            vip_quantum_core: { title: "Núcleo Cuántico VIP", perkDesc: "👑 VIP Auto: +25% Puntos/Monedas, Imán +60px y +15 Marcos Escudo", desc: "Se activa automáticamente con tu Pase VIP: más puntuación, suerte en monedas, imán y protección!" },
-            vip_plasma_overdrive: { title: "Sobrecarga Plasma VIP", perkDesc: "⚡ VIP Auto: +10% Velocidad, +15% Control Aéreo y -16% Recarga", desc: "Se activa automáticamente con tu Pase VIP: mayor velocidad, maniobra aérea y disparo rápido!" }
+            vip_quantum_core: { title: "Núcleo Cuántico VIP", perkDesc: "👑 Incluido VIP (ON/OFF): +25% Puntos/Monedas, Imán +60px y +15 Marcos Escudo", desc: "Desbloqueado gratis con Pase VIP — actívalo o apágalo cuando quieras: más puntos, suerte en monedas, imán y protección!" },
+            vip_plasma_overdrive: { title: "Sobrecarga Plasma VIP", perkDesc: "⚡ Incluido VIP (ON/OFF): +10% Velocidad, +15% Control Aéreo y -16% Recarga", desc: "Desbloqueado gratis con Pase VIP — actívalo o apágalo cuando quieras: mayor velocidad, maniobra aérea y disparo rápido!" }
         },
         fr: {
             heart1: { title: "Armure Titane & +1 Cœur Extra", perkDesc: "❤️ +1 Cœur Max & +20 Frames Invulnérabilité", vipMk2Desc: "❤️ +1 Cœur Max & +38 Frames Protection Totale", desc: "Augmente la santé maximale d'un cœur (♥) et prolonge l'immunité !" },
@@ -2199,8 +2199,8 @@
             speedBoots: { title: "Bottes Hyper-Vitesse", perkDesc: "👢 +14% Vitesse de Course Permanente", vipMk2Desc: "👢 +24% Super Vitesse & Plafond Rehaussé", desc: "Courez plus vite en permanence dans la campagne et le mode Troll !" },
             emeraldMagnet: { title: "Aimant Émeraudes & Cristaux", perkDesc: "🧲 Aimant Trésor 160px (Ignore les Pièges)", vipMk2Desc: "🧲 Super Aimant Trésor Longue Portée 260px", desc: "Attire automatiquement cristaux, pièces d'or et vraies émeraudes !" },
             tripleJump: { title: "Module Triple Saut", perkDesc: "🚀 Sautez 3 Fois d'Affilée en Plein Vol", vipMk2Desc: "🚀 Triple Saut + Planage & +4% Impulsion", desc: "Débloquez le triple saut aérien pour franchir les pires précipices !" },
-            vip_quantum_core: { title: "Cœur Quantique VIP", perkDesc: "👑 VIP Auto : +25% Score/Pièces, Aimant +60px & +15 Frames", desc: "Activé automatiquement avec le Pass VIP : score, chance, aimant et protection renforcée !" },
-            vip_plasma_overdrive: { title: "Surcharge Plasma VIP", perkDesc: "⚡ VIP Auto : +10% Vitesse, +15% Contrôle Aérien & -16% Recharge", desc: "Activé automatiquement avec le Pass VIP : course plus rapide, agilité aérienne et tir rapide !" }
+            vip_quantum_core: { title: "Cœur Quantique VIP", perkDesc: "👑 Inclus VIP (ON/OFF) : +25% Score/Pièces, Aimant +60px & +15 Frames", desc: "Débloqué gratuitement avec le Pass VIP — activez ou coupez à tout moment : score, chance, aimant et protection renforcée !" },
+            vip_plasma_overdrive: { title: "Surcharge Plasma VIP", perkDesc: "⚡ Inclus VIP (ON/OFF) : +10% Vitesse, +15% Contrôle Aérien & -16% Recharge", desc: "Débloqué gratuitement avec le Pass VIP — activez ou coupez à tout moment : course plus rapide, agilité aérienne et tir rapide !" }
         }
     };
 
@@ -7098,123 +7098,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.7.3" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.7.4" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🚀 v1.7.3 — Çağrı & Arka Plan Sonrası Otomatik Bağlantı & Yatay Ekran Uyumluluğu",
-        "subtitle": "Android TV'de telefon kumandasıyla oynarken telefonunuza çağrı geldiğinde veya başka uygulamaya geçtiğinizde artık oyununuz otomatik duraklatılır ve döndüğünüzde aynı kodla kendiliğinden yeniden bağlanır!",
+        "title": "🚀 v1.7.4 — Tam Kontrollü İsteğe Bağlı VIP Güçlendirmeleri & MK-II Aç/Kapat",
+        "subtitle": "VIP Pass satın aldığınızda artık karakter hızınız veya yetenekleriniz otomatik olarak değişmez! Tüm VIP güç modülleri, MK-II kademeleri ve mağaza yükseltmeleri tamamen sizin kontrolünüzde açılıp kapatılabilir.",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "📞", "title": "Arama Geldiğinde Otomatik Oyun Duraklatma", "desc": "Telefon kumandasıyla TV'de oynarken arama geldiğinde karakteriniz asla tehlikede kalmaz; TV'deki oyun otomatik olarak güvenli şekilde duraklatılır." },
-            { "icon": "🔄", "title": "Aynı 4 Haneli Kodla 5 Dakika Akıllı Bekleme & Oto-Bağlantı", "desc": "Görüşme bitip kumandaya döndüğünüzde yeniden QR kod okutmanız gerekmez; aynı 4 haneli kod 5 dakika korunur ve bağlantı otomatik olarak yenilenir." },
-            { "icon": "📱", "title": "Yatay Telefon Ekranında Kesiksiz & Kaymasız Bağlantı Kartı", "desc": "Telefonunuzu yatay tutarken ekrana gelen bağlantı kodu ve yeniden bağlan butonları artık iki sütunlu kompakt düzene geçerek tamamen eksiksiz görünür." },
-            { "icon": "🎯", "title": "Telefona Eş Doğal Telefon Kumandası & TV Hassasiyeti", "desc": "Dar platformlarda milimetrik duruş ve 50+ FPS akışa göre kalibre edilen Android TV kontrolleri şimdi kesintisiz bağlantı korumasıyla birlikte." },
-            { "icon": "⚡", "title": "200 Özgün Bölüm & 60 FPS Akıcı Performans", "desc": "Telefon, tablet ve Android TV'de duraklatma ve yeniden başlatmalarda sıfır akıcılık kaybıyla maceraya kesintisiz devam edin!" }
+            { "icon": "🎛️", "title": "Alışık Olduğun Kontrol Dengesi Korunur", "desc": "VIP Pass aldığınızda karakterinizin hızı, zıplama dengesi ve kontrol tepkisi siz istemeden aniden değişmez." },
+            { "icon": "👑", "title": "2 VIP Güç Modülünü Dilediğin Zaman Aç & Kapat", "desc": "VIP Kuantum Güç Çekirdeği ve VIP Plazma Aşırı Yükleme artık mağazada ücretsiz açık bekler; yalnızca Aktif Et dediğinizde devreye girer." },
+            { "icon": "⚡", "title": "SV.2 VIP MK-II Yükseltmeleri Senin Kontrolünde", "desc": "Her güçlendirme kartında MK-II ekstra hız/zırh kademesini ve standart yükseltmeleri tek dokunuşla açıp kapatabilirsiniz." },
+            { "icon": "📞", "title": "Çağrı & Arka Plan Otomatik Bağlantı Koruması", "desc": "Telefon kumandasıyla TV'de oynarken arama geldiğinde oyun otomatik duraklatılır ve dönüşte aynı kodla yeniden bağlanır." },
+            { "icon": "📺", "title": "Android TV Kumandası Odak & Bulut Eşitleme", "desc": "Mağazada yaptığınız aç/kapat tercihleri profilinize kaydedilir ve TV kumandasıyla zahmetsizce yönetilir!" }
         ]
     },
     "en": {
-        "title": "🚀 v1.7.3 — Seamless Call/Background Auto-Reconnect & Landscape Setup Fit",
-        "subtitle": "Receiving a phone call or switching apps while using Phone Gamepad on Android TV now auto-pauses your game safely, keeps your 4-digit PIN alive for 5 minutes, and reconnects automatically on return!",
+        "title": "🚀 v1.7.4 — Opt-In VIP Power Modules & Toggleable MK-II Controls",
+        "subtitle": "Subscribing to VIP Pass no longer alters your hero speed, jump feel, or abilities automatically! Enable or disable VIP Power Modules, Lv.2 MK-II boosts, and shop upgrades anytime on your own terms.",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "📞", "title": "Automatic Game Pause During Phone Calls", "desc": "If a call arrives or you switch apps mid-level, Android TV safely pauses gameplay so your hero stays protected until you return." },
-            { "icon": "🔄", "title": "5-Minute Same-PIN Standby & Instant Auto-Reconnect", "desc": "No need to rescan a new QR code! Your 4-digit pairing code remains active for 5 minutes and your phone automatically reconnects as soon as you switch back." },
-            { "icon": "📱", "title": "Clip-Free Landscape Connection Screen", "desc": "Holding your phone sideways now activates a clean 2-column connection card so the PIN box, Connect, and Reconnect buttons fit 100% on screen." },
-            { "icon": "🎯", "title": "Mobile-Grade TV Gamepad Precision", "desc": "Enjoy calibrated platforming responsiveness, crisp D-pad deadzone protection, and zero stuck inputs across every TV arena." },
-            { "icon": "⚡", "title": "50–60 FPS Smooth Action Across All 200 Stages", "desc": "Play smoothly on Android phones, tablets, and Android TV with cloud sync and instant resume reliability." }
+            { "icon": "🎛️", "title": "Your Familiar Movement Feel Stays Untouched", "desc": "Activating VIP Pass never changes your hero speed or physics behind your back—keep the exact handling you are used to." },
+            { "icon": "👑", "title": "Toggle VIP Power Modules ON or OFF Anytime", "desc": "VIP Quantum Power Core and VIP Plasma Overdrive are unlocked free in the shop and activate only when you explicitly turn them ON." },
+            { "icon": "⚡", "title": "Individual Control Over Lv.2 MK-II & Standard Upgrades", "desc": "Each upgrade card now lets you turn standard upgrades and Lv.2 VIP MK-II tiers ON or OFF individually with a single press." },
+            { "icon": "📞", "title": "Phone-Call Auto-Pause & Same-PIN Reconnect", "desc": "Incoming calls pause TV gameplay safely and keep your 4-digit pairing code active for seamless auto-reconnection on return." },
+            { "icon": "📺", "title": "TV D-Pad Focus Preserved & Cloud Saved", "desc": "All ON/OFF upgrade preferences stay highlighted on Android TV and persist across devices!" }
         ]
     },
     "ko": {
-        "title": "🚀 v1.7.3 — 통화·배경 전환 자동 재연결 & 가로 화면 맞춤 UI",
-        "subtitle": "Android TV에서 스마트폰 게임패드로 플레이하던 중 전화가 오거나 다른 앱으로 전환해도 게임이 자동 일시정지되며, 돌아오면 같은 코드로 즉시 다시 연결됩니다!",
+        "title": "🚀 v1.7.4 — 선택형 VIP 파워 모듈 & 업그레이드 자유 ON/OFF",
+        "subtitle": "VIP 패스를 구매해도 캐릭터 속도와 조작감이 갑자기 변하지 않습니다! 이제 VIP 모듈과 MK-II·상점 업그레이드를 원할 때 직접 켜고 끌 수 있습니다.",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "📞", "title": "전화 수신 시 TV 게임 자동 일시정지", "desc": "플레이 중 전화가 오거나 앱을 전환해도 TV 게임이 즉시 안전하게 일시정지되어 캐릭터가 위험에 빠지지 않습니다." },
-            { "icon": "🔄", "title": "동일 4자리 코드 5분 대기 & 복귀 시 자동 재연결", "desc": "새 QR을 다시 스캔할 필요 없이 기존 4자리 코드가 5분간 유지되며, 게임패드 화면으로 돌아오자마자 자동으로 연결됩니다." },
-            { "icon": "📱", "title": "가로 화면에서도 잘림 없는 2열 연결 카드", "desc": "스마트폰을 가로로 둔 상태에서도 PIN 입력창과 연결·재연결 버튼이 화면 밖으로 밀리지 않고 한눈에 보입니다." },
-            { "icon": "🎯", "title": "모바일과 같은 정밀 TV 패드 조작감", "desc": "정교한 착지 제어와 방향키 오작동 방지 보호 기능으로 좁은 발판도 안정적으로 돌파하세요." },
-            { "icon": "⚡", "title": "전 기기 50–60 FPS · 200개 스테이지", "desc": "스마트폰, 태블릿, Android TV 모두에서 끊김 없는 플레이를 즐기세요!" }
+            { "icon": "🎛️", "title": "익숙한 조작 밸런스 그대로 유지", "desc": "VIP 활성화 직후에도 기본 속도와 점프 감각이 자동으로 바뀌지 않아 기존 플레이 리듬이 흔들리지 않습니다." },
+            { "icon": "👑", "title": "VIP 파워 모듈 직접 켜기/끄기", "desc": "VIP 양자 파워 코어와 플라즈마 오버드라이브는 무료 해금 후 사용자가 활성화 버튼을 누를 때만 적용됩니다." },
+            { "icon": "⚡", "title": "MK-II 및 일반 업그레이드 개별 제어", "desc": "상점 카드에서 2단계 VIP MK-II 보너스와 기존 업그레이드를 원하는 조합으로 켜고 끌 수 있습니다." },
+            { "icon": "📞", "title": "통화·배경 전환 자동 일시정지 & 재연결", "desc": "TV 무선 패드 플레이 중 전화가 와도 게임이 자동 정지되며 돌아오면 같은 코드로 즉시 연결됩니다." },
+            { "icon": "📺", "title": "TV 리모컨 포커스 유지 & 클라우드 저장", "desc": "설정한 강화 ON/OFF 상태는 기기 간 동기화로 언제든 그대로 이어집니다!" }
         ]
     },
     "ja": {
-        "title": "🚀 v1.7.3 — 通話・バックグラウンド復帰の自動再接続＆横画面最適化",
-        "subtitle": "Android TVでスマホゲームパッド使用中に着信やアプリ切替があっても自動で一時停止し、戻った瞬間に同じ4桁コードでスムーズに再接続します！",
+        "title": "🚀 v1.7.4 — 選択式VIPパワーモジュール＆強化ON/OFF機能",
+        "subtitle": "VIPパス購入時にキャラ速度や操作感が勝手に変わらなくなりました！VIPモジュール・MK-II強化・ショップ強化をすべて自分のタイミングで自由に切り替えられます。",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "📞", "title": "着信・画面切替時にTVゲームを自動ポーズ", "desc": "プレイ中に電話がかかってきても自動で一時停止されるため、戻ってきたら安全に続きから再開できます。" },
-            { "icon": "🔄", "title": "同じPINコードで5分間待機＆自動再接続", "desc": "QRコードを読み直す必要はありません。同じ4桁コードが5分間保持され、パッド画面に戻るだけで自動復帰します。" },
-            { "icon": "📱", "title": "横向きスマホでも見切れない接続画面", "desc": "横持ち時に2列コンパクトレイアウトへ切り替わり、PIN入力欄も再接続ボタンも画面内にすっきり収まります。" },
-            { "icon": "🎯", "title": "スマホ同等の精密TVコントローラー操作", "desc": "高FPS対応の加速カーブと方向キーの誤入力防止により、大画面でも意のままに操作できます。" },
-            { "icon": "⚡", "title": "全200ステージで50〜60 FPSの快適アクション", "desc": "スマホ・タブレット・Android TVで途切れない冒険をお楽しみください！" }
+            { "icon": "🎛️", "title": "慣れ親しんだ操作フィールをそのまま維持", "desc": "VIP加入直後に移動速度やジャンプ感覚が突然変わることなく、これまでの感覚のまま遊べます。" },
+            { "icon": "👑", "title": "2つのVIPモジュールをいつでもON/OFF", "desc": "VIPクォンタムコアやプラズマオーバードライブは無料解放され、有効ボタンを押したときだけ発動します。" },
+            { "icon": "⚡", "title": "Lv.2 MK-II＆通常強化を個別にコントロール", "desc": "各カードから通常の強化やVIP MK-IIブーストをいつでもワンタッチでオン/オフ可能です。" },
+            { "icon": "📞", "title": "着信時の自動ポーズ＆同コード自動再接続", "desc": "テレビでスマホパッド中に電話が来てもゲームが自動停止し、戻れば同じPINで再接続します。" },
+            { "icon": "📺", "title": "TVリモコン操作対応＆クラウド保存", "desc": "有効化設定は保存され、Android TVでも迷わず操作できます！" }
         ]
     },
     "zh": {
-        "title": "🚀 v1.7.3 — 来电/切后台自动重连与横屏连接界面适配",
-        "subtitle": "使用手机手柄游玩 Android TV 版时，即使接听来电或切换应用，游戏也会自动暂停保护并在返回时凭原配对码自动恢复连接！",
+        "title": "🚀 v1.7.4 — 自主开启 VIP 强化模块与升级自由开关",
+        "subtitle": "开通 VIP 通行证后不再自动改变角色移速与手感！所有 VIP 强化模块、MK-II 进阶效果与商店升级均由您主动开启或关闭。",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "📞", "title": "来电及切后台自动暂停 TV 游戏", "desc": "接电话或切出应用时，电视端游戏会自动进入安全暂停状态，归来后可无缝继续冒险。" },
-            { "icon": "🔄", "title": "原4位配对码 5 分钟保活与自动重连", "desc": "无需重新扫码！原配对码会为您保留 5 分钟，切换回手柄页面即自动重新配对上线。" },
-            { "icon": "📱", "title": "横屏不裁切的双栏紧凑连接页面", "desc": "手机横握时自动切换为双栏清晰布局，配对码框与连接、重连按钮全部完整呈现不跑偏。" },
-            { "icon": "🎯", "title": "旗舰级高帧 TV 手柄精准手感", "desc": "精密微操加速与防误触保护，在电视大屏上也能享受手机般的敏捷掌控。" },
-            { "icon": "⚡", "title": "全端 50–60 FPS 畅玩 200 个独立关卡", "desc": "手机、平板与 Android TV 全平台丝滑联动，进度随时云端同步！" }
+            { "icon": "🎛️", "title": "保留熟悉的跑跳操作手感", "desc": "开通 VIP 后英雄移动速度与控制手感和此前完全一致，绝不突发加速影响节奏。" },
+            { "icon": "👑", "title": "2 大 VIP 强化模块随心开关", "desc": "VIP 量子核心与等离子超频免费解锁待命，仅在您点击激活后才会正式生效。" },
+            { "icon": "⚡", "title": "MK-II 与常规升级逐项可控", "desc": "每张强化卡片均支持一键开启或停用，轻松定制最顺手的通关配置。" },
+            { "icon": "📞", "title": "来电自动暂停 & 原配对码重连", "desc": "电视手柄游玩时接听电话自动暂停关卡，返回即凭原 4 位码自动恢复连接。" },
+            { "icon": "📺", "title": "TV 遥控器焦点记忆与云端同步", "desc": "您的强化开关偏好将保存至个人档案并随云端存档同步！" }
         ]
     },
     "ru": {
-        "title": "🚀 v1.7.3 — Автопереподключение после звонка и идеальная горизонтальная вёрстка",
-        "subtitle": "Если при игре на Android TV через телефонный геймпад вам позвонили или вы свернули экран, игра автоматически ставится на паузу, а при возврате сама переподключается по тому же коду!",
+        "title": "🚀 v1.7.4 — Ручное включение VIP-модулей и MK-II по выбору игрока",
+        "subtitle": "Покупка VIP-пропуска больше не меняет скорость и управление героя без вашего спроса! Все VIP-модули, ступени MK-II и обычные улучшения свободно включаются и отключаются.",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "📞", "title": "Автопауза на ТВ во время звонка или сворачивания", "desc": "Ваш герой больше не пострадает при входящем вызове — Android TV мгновенно ставит уровень на безопасную паузу." },
-            { "icon": "🔄", "title": "Сохранение кода на 5 минут и автовозврат в игру", "desc": "Сканировать новый QR-код не нужно: старый 4-значный код активен 5 минут, и телефон сам восстановит связь при возврате." },
-            { "icon": "📱", "title": "Горизонтальный экран подключения без обрезки", "desc": "В альбомной ориентации карточка переходит в компактный 2-колоночный вид — поле кода и кнопки видны на 100%." },
-            { "icon": "🎯", "title": "Точная калибровка управления на Android TV", "desc": "Чёткий отклик беспроводного пада, защита от случайных переключений направления и плавный старт шага." },
-            { "icon": "⚡", "title": "Стабильные 50–60 FPS на всех 200 уровнях", "desc": "Без просадок кадров и с надёжной облачной синхронизацией на всех ваших устройствах!" }
+            { "icon": "🎛️", "title": "Привычная физика и скорость остаются прежними", "desc": "После активации VIP-подписки движение и прыжки героя не меняются автоматически — всё под вашим контролем." },
+            { "icon": "👑", "title": "Включайте и отключайте VIP-модули в любой момент", "desc": "Квантовое ядро и плазменный форсаж открываются бесплатно и срабатывают только после нажатия кнопки активации." },
+            { "icon": "⚡", "title": "Гибкое управление ступенью VIP MK-II и усилениями", "desc": "Каждую карточку улучшения и бонус MK-II можно отдельно включать и ставить на паузу одним нажатием." },
+            { "icon": "📞", "title": "Автопауза на ТВ во время звонка и автовозврат", "desc": "Игра автоматически ставится на паузу при вызове, а код подключения сохраняется на 5 минут." },
+            { "icon": "📺", "title": "Удобный фокус на Android TV и облачное сохранение", "desc": "Все выбранные настройки улучшений сохраняются в вашем профиле и синхронизируются!" }
         ]
     },
     "it": {
-        "title": "🚀 v1.7.3 — Riconnessione Automatica dopo Chiamate & Schermata Orizzontale Perfetta",
-        "subtitle": "Se ricevi una chiamata o cambi app mentre usi il telefono come gamepad su Android TV, la partita va in pausa automatica e al tuo ritorno il controller si riconnette da solo con lo stesso codice!",
+        "title": "🚀 v1.7.4 — Moduli VIP & Potenziamenti MK-II Attivabili a Scelta",
+        "subtitle": "L'acquisto del VIP Pass non modifica più automaticamente velocità o comandi del personaggio! Moduli VIP, livelli MK-II e potenziamenti si attivano e disattivano solo quando lo decidi tu.",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "📞", "title": "Pausa Automatica della TV Durante le Chiamate", "desc": "Quando arriva una telefonata o metti l'app in background, il livello su Android TV si mette in pausa per proteggere il tuo eroe." },
-            { "icon": "🔄", "title": "Stesso Codice Valido 5 Minuti & Riconnessione Automatica", "desc": "Non serve riscansionare il QR: il codice a 4 cifre resta pronto per 5 minuti e il telefono si ricollega appena torni sullo schermo." },
-            { "icon": "📱", "title": "Schermata di Connessione Orizzontale Senza Tagli", "desc": "Con il telefono in orizzontale la scheda adotta un layout compatto a 2 colonne così PIN e pulsanti restano sempre visibili." },
-            { "icon": "🎯", "title": "Controlli Android TV Precisi Come su Mobile", "desc": "Risposta immediata del controller da smartphone, zona neutra anti-errore e zero comandi bloccati." },
-            { "icon": "⚡", "title": "50–60 FPS Fluidi in Tutti i 200 Livelli", "desc": "Continuità assoluta su smartphone, tablet e Android TV con sincronizzazione cloud sempre attiva!" }
+            { "icon": "🎛️", "title": "Il Tuo Feeling di Gioco Resta Inalterato", "desc": "Attivando il VIP Pass, velocità e controllo restano identici finché non scegli tu di potenziarli." },
+            { "icon": "👑", "title": "Moduli VIP Attivabili ON/OFF Quando Vuoi", "desc": "Nucleo Quantico e Overdrive Plasma sono sbloccati gratis nel negozio ed entrano in azione solo se li attivi." },
+            { "icon": "⚡", "title": "Controllo Totale su Livelli MK-II e Miglioramenti", "desc": "Accendi o spegni ogni potenziamento e il relativo bonus VIP MK-II con un clic." },
+            { "icon": "📞", "title": "Pausa Automatica TV & Riconnessione dopo Chiamate", "desc": "Le chiamate mettono in pausa la partita TV in sicurezza e mantengono valido il codice per 5 minuti." },
+            { "icon": "📺", "title": "Focus Telecomando TV & Salvataggio Cloud", "desc": "Le preferenze ON/OFF dei potenziamenti vengono salvate e sincronizzate nel tuo profilo!" }
         ]
     },
     "es": {
-        "title": "🚀 v1.7.3 — Reconexión Automática tras Llamadas y Pantalla Horizontal Sin Recortes",
-        "subtitle": "Si recibes una llamada o cambias de app mientras juegas en Android TV con tu móvil, la partida se pausa automáticamente y al volver se reconecta sola con el mismo código!",
+        "title": "🚀 v1.7.4 — Módulos VIP y Mejoras MK-II Activables a Tu Elección",
+        "subtitle": "¡Tener Pase VIP ya no cambia de golpe la velocidad ni el tacto de tu héroe! Activa o desactiva módulos VIP, niveles MK-II y mejoras de tienda cuando tú quieras.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "📞", "title": "Pausa Automática en TV Durante Llamadas", "desc": "Al entrar una llamada o salir de la pantalla, Android TV pausa la partida al instante para que tu personaje no corra peligro." },
-            { "icon": "🔄", "title": "Mismo Código 5 Minutos en Espera y Reconexión Sola", "desc": "Sin volver a escanear códigos QR: tu código de 4 dígitos sigue activo 5 minutos y el mando se reconecta al regresar." },
-            { "icon": "📱", "title": "Pantalla de Conexión Horizontal Completa y Sin Cortes", "desc": "En horizontal la tarjeta cambia a un diseño compacto de 2 columnas para que el PIN y todos los botones quepan al 100%." },
-            { "icon": "🎯", "title": "Precisión de Mando Móvil Calibrada para Android TV", "desc": "Paradas exactas en plataformas estrechas, zona neutra direccional y protección contra pulsaciones trabadas." },
-            { "icon": "⚡", "title": "Acción Fluida a 50–60 FPS en 200 Niveles", "desc": "Juega sin interrupciones entre móvil, tableta y Android TV con sincronización en la nube." }
+            { "icon": "🎛️", "title": "Tu Control Habitual Permanece Intacto", "desc": "Comprar VIP no acelera ni altera automáticamente tus saltos hasta que tú decidas activarlo." },
+            { "icon": "👑", "title": "Enciende y Apaga los Módulos VIP Cuando Quieras", "desc": "Núcleo Cuántico y Sobrecarga Plasma quedan desbloqueados gratis y solo actúan si pulsas Activar." },
+            { "icon": "⚡", "title": "Control Individual de Nivel MK-II y Mejoras", "desc": "Cada tarjeta te permite activar o pausar tanto la mejora base como su nivel VIP MK-II." },
+            { "icon": "📞", "title": "Pausa Automática en TV y Reconexión tras Llamadas", "desc": "Las llamadas pausan tu partida en TV al instante y conservan el código 5 minutos para volver sin escanear." },
+            { "icon": "📺", "title": "Enfoque TV Fluido y Guardado en la Nube", "desc": "Tus ajustes de mejoras encendidas y apagadas se guardan y sincronizan en tu cuenta!" }
         ]
     },
     "fr": {
-        "title": "🚀 v1.7.3 — Reconnexion Auto après Appel & Écran Paysage Sans Coupure",
-        "subtitle": "Lorsque vous recevez un appel ou changez d'application en jouant sur Android TV avec votre téléphone, la partie se met en pause automatiquement et votre manette se reconnecte toute seule à votre retour !",
+        "title": "🚀 v1.7.4 — Modules VIP & Améliorations MK-II Activables au Choix",
+        "subtitle": "L'abonnement VIP ne modifie plus brusquement la vitesse ni les sensations de votre héros ! Activez ou coupez librement modules VIP, paliers MK-II et améliorations de boutique.",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "📞", "title": "Mise en Pause Automatique sur TV Pendant un Appel", "desc": "En cas d'appel entrant ou de passage en arrière-plan, le jeu se met immédiatement en pause pour protéger votre progression." },
-            { "icon": "🔄", "title": "Même Code Conservé 5 Minutes & Reconnexion Automatique", "desc": "Inutile de rescanner un QR code : le code à 4 chiffres reste actif 5 minutes et la manette se reconnecte dès votre retour." },
-            { "icon": "📱", "title": "Écran de Connexion Paysage Parfaitement Cadré", "desc": "En mode paysage, l'écran passe en double colonne compacte afin que le code PIN et les boutons restent entièrement visibles." },
-            { "icon": "🎯", "title": "Précision Manette Mobile Calibrée pour Android TV", "desc": "Réactivité instantanée, zone morte directionnelle optimisée et protection anti-blocage sur grand écran." },
-            { "icon": "⚡", "title": "50–60 FPS Fluides sur les 200 Niveaux", "desc": "Profitez d'une expérience continue sur mobile, tablette et Android TV avec sauvegarde cloud !" }
+            { "icon": "🎛️", "title": "Vos Sensations de Contrôle Restent Identiques", "desc": "Passer VIP conserve exactement votre vitesse et votre réactivité habituelles tant que vous n'activez rien." },
+            { "icon": "👑", "title": "2 Modules VIP à Activer/Couper Librements", "desc": "Cœur Quantique et Surcharge Plasma sont inclus gratuitement mais attendent votre clic pour s'appliquer." },
+            { "icon": "⚡", "title": "Contrôle Précis du Niveau MK-II & des Bonus", "desc": "Chaque carte permet d'activer ou de désactiver l'amélioration et son bonus VIP MK-II en un geste." },
+            { "icon": "📞", "title": "Pause Auto TV & Reconnexion Après Appel", "desc": "Un appel met la partie sur TV en pause et garde le code 5 minutes pour une reconnexion automatique." },
+            { "icon": "📺", "title": "Navigation TV Fluide & Sauvegarde Cloud", "desc": "Vos choix d'activation sont sauvegardés dans votre profil et synchronisés sur vos appareils !" }
         ]
     }
 };
