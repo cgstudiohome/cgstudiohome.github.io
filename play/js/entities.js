@@ -2575,6 +2575,8 @@ class Player {
 
         this.trail = [];
         this.animTime = 0;
+        this._moveHoldTicks = 0;
+        this._moveHoldDir = 0;
     }
 
     tryDash(game) {
@@ -2799,19 +2801,42 @@ class Player {
 
         const isIce = this.onGround && this.currentSurface === 'ice';
         const isBoost = this.onGround && this.currentSurface === 'boost';
+        const tvMod = window.MarinextTV;
+        const isTvDeviceMode = Boolean(tvMod && tvMod.isTvMode);
+        const tvInputMode = isTvDeviceMode ? (tvMod.inputMode || "tv_remote") : "touch";
         const tvRemoteAssist = Boolean(
-            window.MarinextTV &&
-            window.MarinextTV.isTvMode &&
-            window.MarinextTV.inputMode === "tv_remote" &&
-            window.MarinextTV.tvRemoteAssistMode !== "classic"
+            isTvDeviceMode &&
+            tvInputMode === "tv_remote" &&
+            tvMod.tvRemoteAssistMode !== "classic"
         );
-        const coyoteFrames = tvRemoteAssist ? 12 : 7;
+        const coyoteFrames = tvRemoteAssist ? 10 : 7;
         const surfSpeedFactor = isBoost ? 1.48 : (isIce ? 1.18 : 1.0);
         const waterSpeedFactor = this.inUnderwater ? 0.88 : 1.0;
         const maxSpeed = (this.speedTimer > 0 ? 7.0 : 5.2) * this.speedMult * surfSpeedFactor * waterSpeedFactor;
+
+        const wantDir = input.left ? -1 : (input.right ? 1 : 0);
+        if (wantDir !== 0) {
+            if (wantDir === this._moveHoldDir) {
+                this._moveHoldTicks = Math.min(30, (this._moveHoldTicks || 0) + 1);
+            } else {
+                this._moveHoldDir = wantDir;
+                this._moveHoldTicks = 1;
+            }
+        } else {
+            this._moveHoldDir = 0;
+            this._moveHoldTicks = 0;
+        }
+
         const airAccelBase = 0.75 + (this.airControlBonus || 0);
-        const accel = (this.onGround ? (isIce ? 0.38 : (isBoost ? 1.35 : 0.95)) : airAccelBase) * this.speedMult;
-        const friction = this.onGround ? (isIce ? 0.965 : 0.78) : (tvRemoteAssist ? 0.94 : 0.86);
+        const tvGroundRamp = isTvDeviceMode ? (0.50 + 0.50 * Math.min(1, Math.max(0, this._moveHoldTicks - 1) / 5)) : 1.0;
+        const tvAirRamp = isTvDeviceMode ? (0.62 + 0.38 * Math.min(1, Math.max(0, this._moveHoldTicks - 1) / 5)) : 1.0;
+        const baseAccel = this.onGround
+            ? (isIce ? 0.38 : (isBoost ? 1.35 : 0.95)) * tvGroundRamp
+            : airAccelBase * tvAirRamp;
+        const accel = baseAccel * this.speedMult;
+        const groundFriction = isIce ? 0.965 : (isTvDeviceMode ? 0.70 : 0.78);
+        const airFriction = tvRemoteAssist ? 0.88 : (isTvDeviceMode ? 0.83 : 0.86);
+        const friction = this.onGround ? groundFriction : airFriction;
 
         if (input.left) {
             this.vx = Math.max(this.vx - accel, -maxSpeed);
@@ -2829,7 +2854,7 @@ class Player {
         }
 
         if (input.jumpPressed) {
-            this.jumpBuffer = tvRemoteAssist ? 12 : 8;
+            this.jumpBuffer = tvRemoteAssist ? 10 : 8;
             input.jumpPressed = false;
         }
 
@@ -2889,8 +2914,12 @@ class Player {
             }
         }
 
-        if (!tvRemoteAssist && !input.jumpHeld && this.vy * gravDir < -5.0 && (this.springBoostTimer || 0) <= 0) {
-            this.vy *= 0.75;
+        if (!input.jumpHeld && (this.springBoostTimer || 0) <= 0) {
+            if (!tvRemoteAssist && this.vy * gravDir < -5.0) {
+                this.vy *= 0.75;
+            } else if (tvRemoteAssist && this.vy * gravDir < -8.5) {
+                this.vy *= 0.88;
+            }
         }
 
         if (input.firePressed) {
