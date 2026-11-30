@@ -58,14 +58,28 @@
         /* Setup / PIN Screen */
         #setup-screen {
             width: 100%;
-            height: 100%;
+            height: var(--vvh, 100dvh);
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 18px;
+            justify-content: flex-start;
+            padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
+        }
+        .setup-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+        .setup-info-col,
+        .setup-action-col {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
         .wifi-warning-box {
             display: flex;
@@ -138,6 +152,8 @@
         .setup-card {
             width: 100%;
             max-width: 420px;
+            margin: auto 0;
+            flex-shrink: 0;
             background: var(--card);
             border: 1.5px solid rgba(0, 242, 254, 0.35);
             border-radius: 22px;
@@ -974,6 +990,94 @@
             .modal-action-cluster.is-empty { display: none !important; }
             #deck-screen.deck-modal-active .pad-area { align-content: space-between; }
         }
+        @media (max-height: 540px) and (orientation: landscape) {
+            #setup-screen {
+                padding: max(6px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+            }
+            .setup-card {
+                max-width: min(760px, 94vw);
+                padding: 10px 14px;
+                border-radius: 18px;
+            }
+            .brand-row {
+                margin-bottom: 6px;
+            }
+            .setup-grid {
+                display: grid;
+                grid-template-columns: 1.05fr 0.95fr;
+                gap: 14px;
+                align-items: center;
+                text-align: left;
+            }
+            .setup-info-col {
+                align-items: flex-start;
+                text-align: left;
+            }
+            .setup-action-col {
+                align-items: center;
+                text-align: center;
+            }
+            .app-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 11px;
+                margin: 0 0 4px;
+            }
+            h1 {
+                font-size: 16px;
+                margin-bottom: 3px;
+            }
+            .sub {
+                font-size: 11.5px;
+                line-height: 1.3;
+                margin-bottom: 6px;
+            }
+            .wifi-warning-box {
+                width: 100%;
+                padding: 6px 9px;
+                margin-bottom: 0;
+                border-radius: 11px;
+                font-size: 10.5px;
+                line-height: 1.25;
+                gap: 3px;
+                align-items: flex-start;
+                text-align: left;
+            }
+            .wifi-visual-badge {
+                font-size: 11px;
+                padding: 1px 8px;
+            }
+            .pin-input {
+                max-width: 210px;
+                padding: 6px 12px;
+                font-size: 24px;
+                letter-spacing: 8px;
+                margin-bottom: 8px;
+                border-radius: 12px;
+            }
+            .connect-btn {
+                padding: 10px 14px;
+                font-size: 14px;
+                border-radius: 12px;
+            }
+            .reconnect-btn {
+                margin-top: 6px;
+                padding: 8px 12px;
+                font-size: 12.5px;
+                border-radius: 10px;
+            }
+            .status-text {
+                margin-top: 6px;
+                font-size: 11.5px;
+                min-height: 16px;
+            }
+            .setup-native-tip {
+                margin-top: 6px;
+                padding-top: 6px;
+                font-size: 10.5px;
+                line-height: 1.25;
+            }
+        }
     </style>
 </head>
 <body>
@@ -983,18 +1087,24 @@
                 <span class="ssl-pill">🔒 HTTPS Güvenli • CG Studio Home</span>
                 <button id="btn-toggle-lang" class="lang-btn" type="button">TR / EN</button>
             </div>
-            <img src="https://cgstudiohome.com/assets/icon-192.png" alt="Marinext 2100" class="app-icon">
-            <h1 id="ui-title">📺 TV Telefon Oyun Kolu</h1>
-            <p id="ui-sub" class="sub">Android TV ekranındaki 4 haneli kodu aşağıya gir veya TV'deki QR kodu okut. Uygulama indirmeden, aynı Wi-Fi üzerinden doğrudan düşük gecikmeli oyun kolu açılır.</p>
-            <div id="setup-wifi-warning" class="wifi-warning-box" role="note">
-                <span class="wifi-visual-badge">📺 ⇄ 📶 Wi-Fi ⇄ 📱</span>
-                <span id="setup-wifi-text">En akıcı ve gecikmesiz kontrol için TV ile aynı Wi-Fi ağı önerilir (farklı ağ veya mobil veride yedek bağlantı çalışabilir, hafif gecikme olabilir).</span>
+            <div class="setup-grid">
+                <div class="setup-info-col">
+                    <img src="https://cgstudiohome.com/assets/icon-192.png" alt="Marinext 2100" class="app-icon">
+                    <h1 id="ui-title">📺 TV Telefon Oyun Kolu</h1>
+                    <p id="ui-sub" class="sub">Android TV ekranındaki 4 haneli kodu aşağıya gir veya TV'deki QR kodu okut. Uygulama indirmeden, aynı Wi-Fi üzerinden doğrudan düşük gecikmeli oyun kolu açılır.</p>
+                    <div id="setup-wifi-warning" class="wifi-warning-box" role="note">
+                        <span class="wifi-visual-badge">📺 ⇄ 📶 Wi-Fi ⇄ 📱</span>
+                        <span id="setup-wifi-text">En akıcı ve gecikmesiz kontrol için TV ile aynı Wi-Fi ağı önerilir (farklı ağ veya mobil veride yedek bağlantı çalışabilir, hafif gecikme olabilir).</span>
+                    </div>
+                </div>
+                <div class="setup-action-col">
+                    <input id="pin-input" class="pin-input" type="tel" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off">
+                    <button id="btn-connect" class="connect-btn" type="button">🎮 TV'YE BAĞLAN</button>
+                    <button id="btn-reconnect-last" class="reconnect-btn hidden" type="button">🔄 Yeniden Bağlan</button>
+                    <div id="setup-status" class="status-text"></div>
+                    <div id="setup-native-tip" class="setup-native-tip">💡 Telefonunuzda Marinext 2100 yüklüyse <strong>Ayarlar → TV Oyun Kolu</strong> üzerinden de tam ekran bağlanabilirsiniz.</div>
+                </div>
             </div>
-            <input id="pin-input" class="pin-input" type="tel" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off">
-            <button id="btn-connect" class="connect-btn" type="button">🎮 TV'YE BAĞLAN</button>
-            <button id="btn-reconnect-last" class="reconnect-btn hidden" type="button">🔄 Yeniden Bağlan</button>
-            <div id="setup-status" class="status-text"></div>
-            <div id="setup-native-tip" class="setup-native-tip">💡 Telefonunuzda Marinext 2100 yüklüyse <strong>Ayarlar → TV Oyun Kolu</strong> üzerinden de tam ekran bağlanabilirsiniz.</div>
         </div>
     </div>
 
@@ -1135,7 +1245,8 @@
                 modalMap: "🗺️ Harita",
                 modalNext: "▶ Sonraki Bölüm",
                 modalResume: "▶ Devam Et",
-                disconnectedNotice: "⚠️ TV bağlantısı kapandı. Yeniden bağlanmak için TV'deki yeni QR kodu okutun.",
+                disconnectedNotice: "⚠️ TV bağlantısı duraklatıldı. Aynı kodla veya 'Yeniden Bağlan' butonuyla devam edebilirsiniz.",
+                reconnecting: "🔄 Aynı kodla yeniden bağlanılıyor ({code})...",
                 sizeBtn: "🎛️ Boyut",
                 sizeTitle: "🎮 Oyun Tuşları & Dokunma Alanı",
                 sizeReset: "↺ Sıfırla",
@@ -1177,7 +1288,8 @@
                 modalMap: "🗺️ Map",
                 modalNext: "▶ Next Level",
                 modalResume: "▶ Resume",
-                disconnectedNotice: "⚠️ TV connection closed. Scan the new QR code on TV to reconnect.",
+                disconnectedNotice: "⚠️ TV connection paused. Reconnect with the same TV code to continue.",
+                reconnecting: "🔄 Reconnecting with code {code}...",
                 sizeBtn: "🎛️ Size",
                 sizeTitle: "🎮 Game Buttons & Touch Area",
                 sizeReset: "↺ Reset",
@@ -1219,7 +1331,8 @@
                 modalMap: "🗺️ 지도",
                 modalNext: "▶ 다음 레벨",
                 modalResume: "▶ 계속하기",
-                disconnectedNotice: "⚠️ TV 연결이 종료되었습니다. 다시 연결하려면 TV의 새 QR 코드를 스캔하세요.",
+                disconnectedNotice: "⚠️ TV 연결이 일시 중지되었습니다. 같은 코드로 다시 연결해 이어서 플레이할 수 있습니다.",
+                reconnecting: "🔄 같은 코드로 다시 연결 중 ({code})...",
                 sizeBtn: "🎛️ 크기",
                 sizeTitle: "🎮 게임 버튼 & 터치 영역",
                 sizeReset: "↺ 초기화",
@@ -1261,7 +1374,8 @@
                 modalMap: "🗺️ マップ",
                 modalNext: "▶ 次のステージ",
                 modalResume: "▶ 再開",
-                disconnectedNotice: "⚠️ TVとの接続が切れました。再接続するにはTVの新しいQRコードをスキャンしてください。",
+                disconnectedNotice: "⚠️ TV接続が一時休止されました。同じコードでそのまま再接続できます。",
+                reconnecting: "🔄 同じコードで再接続中 ({code})...",
                 sizeBtn: "🎛️ サイズ",
                 sizeTitle: "🎮 操作ボタン＆タッチ範囲",
                 sizeReset: "↺ リセット",
@@ -1303,7 +1417,8 @@
                 modalMap: "🗺️ 地图",
                 modalNext: "▶ 下一关",
                 modalResume: "▶ 继续",
-                disconnectedNotice: "⚠️ 电视连接已断开。请扫描电视上的新二维码重新连接。",
+                disconnectedNotice: "⚠️ 电视连接已暂停。可使用相同配对码直接重连继续游戏。",
+                reconnecting: "🔄 正在使用原配对码重连 ({code})...",
                 sizeBtn: "🎛️ 大小",
                 sizeTitle: "🎮 游戏按键与触控区域",
                 sizeReset: "↺ 重置",
@@ -1345,7 +1460,8 @@
                 modalMap: "🗺️ Карта",
                 modalNext: "▶ След. уровень",
                 modalResume: "▶ Продолжить",
-                disconnectedNotice: "⚠️ Связь с ТВ прервана. Отсканируйте новый QR-код на ТВ для повторного подключения.",
+                disconnectedNotice: "⚠️ Связь с ТВ приостановлена. Переподключитесь по тому же коду для продолжения.",
+                reconnecting: "🔄 Повторное подключение по коду ({code})...",
                 sizeBtn: "🎛️ Размер",
                 sizeTitle: "🎮 Игровые кнопки и зона касания",
                 sizeReset: "↺ Сброс",
@@ -1387,7 +1503,8 @@
                 modalMap: "🗺️ Mappa",
                 modalNext: "▶ Livello Succ.",
                 modalResume: "▶ Riprendi",
-                disconnectedNotice: "⚠️ Connessione TV chiusa. Scansiona il nuovo codice QR sulla TV per riconnetterti.",
+                disconnectedNotice: "⚠️ Connessione TV in pausa. Riconnettiti con lo stesso codice per continuare.",
+                reconnecting: "🔄 Riconnessione con il codice {code}...",
                 sizeBtn: "🎛️ Dim.",
                 sizeTitle: "🎮 Pulsanti di Gioco & Area Tocco",
                 sizeReset: "↺ Ripristina",
@@ -1429,7 +1546,8 @@
                 modalMap: "🗺️ Mapa",
                 modalNext: "▶ Siguiente",
                 modalResume: "▶ Continuar",
-                disconnectedNotice: "⚠️ Conexión con TV cerrada. Escanea el nuevo código QR en la TV para reconectar.",
+                disconnectedNotice: "⚠️ Conexión con TV en pausa. Reconecta con el mismo código para seguir jugando.",
+                reconnecting: "🔄 Reconectando con el código {code}...",
                 sizeBtn: "🎛️ Tamaño",
                 sizeTitle: "🎮 Botones de Juego y Zona Táctil",
                 sizeReset: "↺ Restablecer",
@@ -1471,7 +1589,8 @@
                 modalMap: "🗺️ Carte",
                 modalNext: "▶ Niveau Suiv.",
                 modalResume: "▶ Reprendre",
-                disconnectedNotice: "⚠️ Connexion TV fermée. Scannez le nouveau QR code sur la TV pour vous reconnecter.",
+                disconnectedNotice: "⚠️ Connexion TV en pause. Reconnectez-vous avec le même code pour reprendre.",
+                reconnecting: "🔄 Reconnexion avec le code {code}...",
                 sizeBtn: "🎛️ Taille",
                 sizeTitle: "🎮 Boutons de Jeu & Zone Tactile",
                 sizeReset: "↺ Réinit.",
@@ -1526,6 +1645,11 @@
         let kbOpen = false;
         let lastConnectedCode = "";
         let relayWarnDismissed = false;
+        let userManuallyDisconnected = false;
+        let lastPongAt = 0;
+        let resumeCheckTimer = null;
+        let pendingAutoReconnect = false;
+        let wasHidden = false;
         const DPAD_SCALE_KEY = "marinext_tv_pad_dpad_scale";
         let kbLastSentAt = 0;
         let kbThrottleTimer = null;
@@ -1947,13 +2071,21 @@
             }
         }
 
-        function disconnect(sendBye = true, noticeMsg = "") {
+        function disconnect(sendBye = true, noticeMsg = "", opts = {}) {
             connectToken++;
+            if (opts && opts.manual) {
+                userManuallyDisconnected = true;
+                pendingAutoReconnect = false;
+            }
+            if (resumeCheckTimer) { clearTimeout(resumeCheckTimer); resumeCheckTimer = null; }
             const prevCode = sessionCode;
             const wasConnOrConnecting = (state === "connected" || state === "connecting");
             if (pingTimer) { clearInterval(pingTimer); pingTimer = null; }
             if (heldKeepaliveTimer) { clearInterval(heldKeepaliveTimer); heldKeepaliveTimer = null; }
             if (relayCtxTimer) { clearInterval(relayCtxTimer); relayCtxTimer = null; }
+            if (!sendBye && !userManuallyDisconnected && document.visibilityState === "hidden" && lastConnectedCode) {
+                pendingAutoReconnect = true;
+            }
             lastAppliedCtxRaw = "";
             menuPadUserPref = "auto";
             lastHostMode = "";
@@ -2022,8 +2154,9 @@
             }
         }
 
-        async function connect(codeRaw) {
+        async function connect(codeRaw, opts = {}) {
             const code = String(codeRaw || "").replace(/\D/g, "").slice(0, 4);
+            const isAuto = Boolean(opts && opts.isAutoReconnect);
             const d = I18N[lang] || I18N.en;
             if (code.length !== 4) {
                 $("setup-status").textContent = d.badCode;
@@ -2033,21 +2166,47 @@
                 $("setup-status").textContent = d.offlineErr || d.wifiWarn;
                 return;
             }
+            userManuallyDisconnected = false;
+            lastPongAt = Date.now();
             lastConnectedCode = code;
             relayWarnDismissed = false;
             disconnect(false);
+            pendingAutoReconnect = false;
             const connTok = ++connectToken;
             sessionCode = code;
             state = "connecting";
             $("btn-connect").disabled = true;
             updateReconnectButtonUI();
-            $("setup-status").textContent = d.connecting;
+            $("setup-status").textContent = isAuto ? (d.reconnecting || d.connecting).replace("{code}", code) : d.connecting;
 
             try {
-                const res = await fetch(`${RTDB_BASE}/${code}.json`, { cache: "no-store" });
+                let res = await fetch(`${RTDB_BASE}/${code}.json`, { cache: "no-store" });
                 if (connTok !== connectToken) return;
                 if (!res.ok) throw new Error("http");
-                const session = await res.json();
+                let session = await res.json();
+                if (!session || session.state === "disconnected") throw new Error("missing");
+                if (session.state !== "waiting") {
+                    try {
+                        await fetch(`${RTDB_BASE}/${code}.json`, {
+                            method: "PATCH",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ reconnectReq: Date.now(), updatedAt: Date.now() })
+                        });
+                    } catch (e) {}
+                    for (let attempt = 0; attempt < 4; attempt++) {
+                        await new Promise((r) => setTimeout(r, 900));
+                        if (connTok !== connectToken) return;
+                        try {
+                            res = await fetch(`${RTDB_BASE}/${code}.json`, { cache: "no-store" });
+                            if (!res.ok) continue;
+                            session = await res.json();
+                            if (!session || session.state === "disconnected") throw new Error("missing");
+                            if (session.state === "waiting" && session.offer) break;
+                        } catch (pollErr) {
+                            if (pollErr && pollErr.message === "missing") throw pollErr;
+                        }
+                    }
+                }
                 if (!session || !session.offer || session.state === "disconnected") throw new Error("missing");
 
                 if (session.hostCtx && typeof session.hostCtx === "string") {
@@ -2171,6 +2330,7 @@
                             try {
                                 const msg = JSON.parse(mEv.data);
                                 if (msg.t === "pong" && msg.ts) {
+                                    lastPongAt = Date.now();
                                     latencyMs = Math.max(1, Date.now() - Number(msg.ts));
                                     updateConnPill();
                                     const rttCh = (chCmd && chCmd.readyState === "open")
@@ -2244,7 +2404,59 @@
                 $("btn-connect").disabled = false;
                 updateReconnectButtonUI();
                 const isOfflineNow = (typeof navigator !== "undefined" && navigator.onLine === false);
+                if (isAuto && !(opts && opts._retried) && !userManuallyDisconnected && !isOfflineNow) {
+                    $("setup-status").textContent = (d.reconnecting || d.connecting).replace("{code}", code);
+                    setTimeout(() => {
+                        if (!userManuallyDisconnected && state === "idle" && lastConnectedCode === code) {
+                            connect(code, { isAutoReconnect: true, _retried: true });
+                        }
+                    }, 1800);
+                    return;
+                }
                 $("setup-status").textContent = isOfflineNow ? (d.offlineErr || d.wifiWarn) : (d.notFoundWifi || d.notFound);
+            }
+        }
+
+        async function handleResumeFromBackground() {
+            syncViewportAndFullscreenUI();
+            if (userManuallyDisconnected || !lastConnectedCode) return;
+            if (state === "idle" || pendingAutoReconnect) {
+                connect(lastConnectedCode, { isAutoReconnect: true });
+                return;
+            }
+            if (state !== "connected") return;
+            acquireWakeLock();
+            if (transport === "webrtc_lan") {
+                const openCh = (chCmd && chCmd.readyState === "open")
+                    ? chCmd
+                    : ((chPad && chPad.readyState === "open") ? chPad : null);
+                const pcState = pc ? (pc.connectionState || pc.iceConnectionState || "") : "";
+                const pcDead = Boolean(pc && ["failed", "closed", "disconnected"].includes(pcState));
+                if (!openCh || pcDead) {
+                    connect(lastConnectedCode, { isAutoReconnect: true });
+                    return;
+                }
+                const probeTs = Date.now();
+                try { openCh.send(JSON.stringify({ t: "ping", ts: probeTs })); } catch (e) {}
+                if (resumeCheckTimer) clearTimeout(resumeCheckTimer);
+                resumeCheckTimer = setTimeout(() => {
+                    resumeCheckTimer = null;
+                    if (userManuallyDisconnected || document.visibilityState === "hidden") return;
+                    if (state === "connected" && transport === "webrtc_lan" && lastPongAt < probeTs) {
+                        connect(lastConnectedCode, { isAutoReconnect: true });
+                    }
+                }, 1600);
+            } else if (transport === "firebase_relay" && sessionCode) {
+                try {
+                    const res = await fetch(`${RTDB_BASE}/${sessionCode}/state.json`, { cache: "no-store" });
+                    if (userManuallyDisconnected || document.visibilityState === "hidden") return;
+                    if (res.ok) {
+                        const st = await res.json();
+                        if (st === "waiting" || st === "disconnected" || st === null) {
+                            connect(lastConnectedCode, { isAutoReconnect: true });
+                        }
+                    }
+                } catch (e) {}
             }
         }
 
@@ -2470,7 +2682,7 @@
         }
         $("btn-disconnect").addEventListener("click", () => {
             exitFullscreenMode();
-            disconnect(true);
+            disconnect(true, "", { manual: true });
         });
         if ($("btn-fullscreen")) {
             $("btn-fullscreen").addEventListener("click", () => {
@@ -2544,6 +2756,13 @@
                     applyLang();
                 }
             },
+            handleResumeFromBackground,
+            setLastCode: (codeStr) => {
+                const clean = String(codeStr || "").replace(/\D/g, "").slice(0, 4);
+                lastConnectedCode = clean;
+                updateReconnectButtonUI();
+            },
+            getUserManualDisconnect: () => userManuallyDisconnected,
             getSeq: () => seq,
             getEventId: () => eventId,
             getState: () => state,
@@ -2586,10 +2805,22 @@
         window.addEventListener("blur", releaseAllHeldTouches);
         document.addEventListener("visibilitychange", () => {
             if (document.visibilityState === "hidden") {
+                wasHidden = true;
                 releaseAllHeldTouches();
             } else if (document.visibilityState === "visible") {
-                if (state === "connected") acquireWakeLock();
-                syncViewportAndFullscreenUI();
+                wasHidden = false;
+                handleResumeFromBackground();
+            }
+        });
+        window.addEventListener("pageshow", (ev) => {
+            if ((ev && ev.persisted || wasHidden) && document.visibilityState === "visible") {
+                wasHidden = false;
+                handleResumeFromBackground();
+            }
+        });
+        window.addEventListener("online", () => {
+            if (document.visibilityState === "visible" && state === "idle" && !userManuallyDisconnected && lastConnectedCode) {
+                connect(lastConnectedCode, { isAutoReconnect: true });
             }
         });
         window.addEventListener("resize", syncViewportAndFullscreenUI);
@@ -2603,7 +2834,10 @@
             });
         }
         const onLeavePadPage = () => {
-            if (state === "connected" || state === "connecting") disconnect(true);
+            // Do not send bye/disconnected on pagehide/beforeunload because mobile OS backgrounding
+            // (incoming phone call / app switch) may fire pagehide; explicit disconnect button handles bye.
+            wasHidden = true;
+            releaseAllHeldTouches();
         };
         window.addEventListener("pagehide", onLeavePadPage);
         window.addEventListener("beforeunload", onLeavePadPage);
