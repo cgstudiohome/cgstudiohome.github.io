@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 72;
-const MARINEXT_APP_VERSION_NAME = "1.7.1";
+const MARINEXT_APP_VERSION_CODE = 73;
+const MARINEXT_APP_VERSION_NAME = "1.7.2";
 
 const HERO_CHARACTERS_CATALOG = [
     {
@@ -8469,7 +8469,16 @@ class Game {
         if (act2BannerReset) act2BannerReset.classList.add("hidden");
         const nextBtnReset = document.getElementById("btn-next-level");
         if (nextBtnReset) nextBtnReset.classList.remove("btn-next-act2-cta");
-        this.preloadRewardedAd();
+        if (this._preloadAdTimer) {
+            clearTimeout(this._preloadAdTimer);
+            this._preloadAdTimer = null;
+        }
+        if (!this.isAndroidTvMode()) {
+            this._preloadAdTimer = setTimeout(() => {
+                this._preloadAdTimer = null;
+                if (this.state === "playing") this.preloadRewardedAd();
+            }, 900);
+        }
         document.getElementById("hud").classList.remove("hidden");
         const touchControlsEl = document.getElementById("touch-controls");
         if (touchControlsEl) {
@@ -8508,6 +8517,13 @@ class Game {
         this.computeLevelPortalQuota();
         this.invalidateSafeTopCache();
         this.updateHUD();
+        this.accumulator = 0;
+        this.lastTime = performance.now();
+        this.fpsFrames = 0;
+        this.fpsLastCheck = performance.now();
+        this._fpsWarmupUntil = performance.now() + 450;
+        this._perfLowSamples = 0;
+        this._perfTierLowSamples = 0;
     }
 
     computeLevelPortalQuota() {
@@ -9239,15 +9255,20 @@ class Game {
     resumeGame() {
         this.clearAdPauseState();
         this.resetInputs();
+        document.getElementById("screen-modal").classList.add("hidden");
         this.state = "playing";
         this._lastFrozenDrawKey = "";
-        this.lastTime = performance.now();
+        this.accumulator = 0;
+        const now = performance.now();
+        this.lastTime = now;
         this.fpsFrames = 0;
-        this.fpsLastCheck = performance.now();
+        this.fpsLastCheck = now;
+        this._fpsWarmupUntil = now + 400;
+        this._perfLowSamples = 0;
+        this._perfTierLowSamples = 0;
         if (window.MarinextTV && typeof window.MarinextTV.ensurePollActive === "function") {
             window.MarinextTV.ensurePollActive();
         }
-        document.getElementById("screen-modal").classList.add("hidden");
         if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
             window.MarinextTvPad.pushHostContextIfChanged(false);
         }
@@ -15859,9 +15880,18 @@ class Game {
             const alpha = Math.min(1, Math.max(0, this.accumulator / this.physicsStep));
             this.draw(alpha);
 
+            if (this._fpsWarmupUntil) {
+                this.fpsFrames = 0;
+                this.fpsLastCheck = now;
+                if (now >= this._fpsWarmupUntil) {
+                    this._fpsWarmupUntil = 0;
+                }
+                return;
+            }
+
             this.fpsFrames++;
             const elapsed = now - this.fpsLastCheck;
-            if (elapsed > 1500 && this.fpsFrames <= 3) {
+            if ((elapsed > 1200 && this.fpsFrames <= 4) || (elapsed >= 500 && this.fpsFrames <= 1)) {
                 this.fpsFrames = 0;
                 this.fpsLastCheck = now;
             } else if (elapsed >= 500) {
@@ -15882,7 +15912,8 @@ class Game {
 
                 if (this.qualityMode === "auto" && this.perfConfig) {
                     const drsSteps = [1.5, 1.35, 1.25, 1.1, 1.0, 0.9, 0.8, 0.72, 0.65];
-                    if (measured < 46) {
+                    const lowFpsThresh = this.isAndroidTvMode() ? 38 : 46;
+                    if (measured < lowFpsThresh) {
                         this._perfLowSamples = (this._perfLowSamples || 0) + 1;
                         this._perfHighSamples = 0;
                         const neededLow = measured < 25 ? 2 : 3;
