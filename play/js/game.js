@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 74;
-const MARINEXT_APP_VERSION_NAME = "1.7.3";
+const MARINEXT_APP_VERSION_CODE = 75;
+const MARINEXT_APP_VERSION_NAME = "1.7.4";
 
 const HERO_CHARACTERS_CATALOG = [
     {
@@ -305,8 +305,8 @@ const SHOP_CATALOG = [
         type: "upgrade",
         icon: "👑",
         title: "VIP Kuantum Güç Çekirdeği",
-        desc: "VIP Pass aktifken otomatik devreye girer: ekstra skor, coin şansı, geniş hazine mıknatısı ve zırh koruması!",
-        perkDesc: "👑 VIP Otomatik: +%25 Skor/Coin, +60px Mıknatıs & +15 Kare Koruma",
+        desc: "VIP Pass ile ücretsiz açılır; dilediğin an aktif edip kapatabilirsin: ekstra skor, coin şansı, geniş hazine mıknatısı ve zırh koruması!",
+        perkDesc: "👑 VIP Dahil (Aç/Kapat): +%25 Skor/Coin, +60px Mıknatıs & +15 Kare Koruma",
         cost: 0,
         vipOnly: true
     },
@@ -315,8 +315,8 @@ const SHOP_CATALOG = [
         type: "upgrade",
         icon: "⚡",
         title: "VIP Plazma Aşırı Yükleme",
-        desc: "VIP Pass aktifken otomatik devreye girer: daha yüksek koşu hızı, keskin hava manevrası ve seri ateş topu!",
-        perkDesc: "⚡ VIP Otomatik: +%10 Hız, +%15 Hava Kontrolü & -%16 Ateş Bekleme",
+        desc: "VIP Pass ile ücretsiz açılır; dilediğin an aktif edip kapatabilirsin: daha yüksek koşu hızı, keskin hava manevrası ve seri ateş topu!",
+        perkDesc: "⚡ VIP Dahil (Aç/Kapat): +%10 Hız, +%15 Hava Kontrolü & -%16 Ateş Bekleme",
         cost: 0,
         vipOnly: true
     }
@@ -1689,6 +1689,9 @@ class Game {
             "aura_none",
             "cape_pink"
         ];
+        this.disabledUpgrades = [];
+        this.enabledVipUpgrades = [];
+        this.enabledVipMk2 = [];
 
         this.equippedSkin = "cyan";
         this.equippedHelmet = "crest";
@@ -2204,6 +2207,9 @@ class Game {
             "aura_none",
             "cape_pink"
         ];
+        this.disabledUpgrades = [];
+        this.enabledVipUpgrades = [];
+        this.enabledVipMk2 = [];
         this.equippedSkin = "cyan";
         this.equippedHelmet = "crest";
         this.equippedBackGear = "katana";
@@ -2436,6 +2442,9 @@ class Game {
         this.ownedItems = Array.isArray(data.ownedItems) && data.ownedItems.length > 0
             ? Array.from(new Set([...defaultItems, ...data.ownedItems]))
             : defaultItems;
+        this.disabledUpgrades = Array.isArray(data.disabledUpgrades) ? Array.from(new Set(data.disabledUpgrades)) : [];
+        this.enabledVipUpgrades = Array.isArray(data.enabledVipUpgrades) ? Array.from(new Set(data.enabledVipUpgrades)) : [];
+        this.enabledVipMk2 = Array.isArray(data.enabledVipMk2) ? Array.from(new Set(data.enabledVipMk2)) : [];
         this.equippedSkin = data.equippedSkin || "cyan";
         this.equippedHelmet = data.equippedHelmet || "crest";
         this.equippedBackGear = data.equippedBackGear || "katana";
@@ -2614,6 +2623,9 @@ class Game {
             claimedLbLeagues: claimedLeagues,
             ownedCharacters: chars,
             ownedItems: items,
+            disabledUpgrades: Array.isArray(newer.disabledUpgrades) ? Array.from(new Set(newer.disabledUpgrades)) : [],
+            enabledVipUpgrades: Array.isArray(newer.enabledVipUpgrades) ? Array.from(new Set(newer.enabledVipUpgrades)) : [],
+            enabledVipMk2: Array.isArray(newer.enabledVipMk2) ? Array.from(new Set(newer.enabledVipMk2)) : [],
             lifetimeBonusClaimed: Boolean(a.lifetimeBonusClaimed || b.lifetimeBonusClaimed),
             savedCheckpoint: newer.savedCheckpoint || a.savedCheckpoint || b.savedCheckpoint || null,
             lastActiveMode: newer.lastActiveMode || a.lastActiveMode || b.lastActiveMode || "",
@@ -2657,6 +2669,9 @@ class Game {
             ownedCharacters: this.ownedCharacters,
             equippedHeroChar: this.equippedHeroChar,
             ownedItems: this.ownedItems,
+            disabledUpgrades: Array.isArray(this.disabledUpgrades) ? this.disabledUpgrades : [],
+            enabledVipUpgrades: Array.isArray(this.enabledVipUpgrades) ? this.enabledVipUpgrades : [],
+            enabledVipMk2: Array.isArray(this.enabledVipMk2) ? this.enabledVipMk2 : [],
             equippedSkin: this.equippedSkin,
             equippedHelmet: this.equippedHelmet,
             equippedBackGear: this.equippedBackGear,
@@ -3207,52 +3222,132 @@ class Game {
         return { desc: "⚡ Özel Siber Donanım", bonuses: {} };
     }
 
+    isUpgradeActive(id) {
+        if (!id) return false;
+        const rawItem = SHOP_CATALOG.find((i) => i.id === id);
+        if (rawItem && rawItem.vipOnly) {
+            return Boolean(this.hasVipPass() && Array.isArray(this.enabledVipUpgrades) && this.enabledVipUpgrades.includes(id));
+        }
+        return Boolean(
+            Array.isArray(this.ownedItems) &&
+            this.ownedItems.includes(id) &&
+            !(Array.isArray(this.disabledUpgrades) && this.disabledUpgrades.includes(id))
+        );
+    }
+
+    isVipMk2Active(id) {
+        if (!id) return false;
+        return Boolean(
+            this.hasVipPass() &&
+            this.isUpgradeActive(id) &&
+            Array.isArray(this.enabledVipMk2) &&
+            this.enabledVipMk2.includes(id)
+        );
+    }
+
+    toggleUpgradeActive(id) {
+        if (!id) return false;
+        const rawItem = SHOP_CATALOG.find((i) => i.id === id);
+        if (rawItem && rawItem.vipOnly) {
+            if (!this.hasVipPass()) return false;
+            if (!Array.isArray(this.enabledVipUpgrades)) this.enabledVipUpgrades = [];
+            const idx = this.enabledVipUpgrades.indexOf(id);
+            const nowOn = idx === -1;
+            if (nowOn) this.enabledVipUpgrades.push(id);
+            else this.enabledVipUpgrades.splice(idx, 1);
+            if (window.sfx && typeof window.sfx.coin === "function") window.sfx.coin();
+            if (window.MarinextAnalytics) {
+                window.MarinextAnalytics.logEvent("upgrade_toggled", { item_id: id, active: nowOn, vip_module: true });
+            }
+            this.saveProgress();
+            return nowOn;
+        }
+        if (!Array.isArray(this.ownedItems) || !this.ownedItems.includes(id)) return false;
+        if (!Array.isArray(this.disabledUpgrades)) this.disabledUpgrades = [];
+        const idx = this.disabledUpgrades.indexOf(id);
+        const nowOn = idx !== -1;
+        if (nowOn) this.disabledUpgrades.splice(idx, 1);
+        else this.disabledUpgrades.push(id);
+        if (window.sfx && typeof window.sfx.coin === "function") window.sfx.coin();
+        if (window.MarinextAnalytics) {
+            window.MarinextAnalytics.logEvent("upgrade_toggled", { item_id: id, active: nowOn, vip_module: false });
+        }
+        this.saveProgress();
+        return nowOn;
+    }
+
+    toggleVipMk2Active(id) {
+        if (!id || !this.hasVipPass() || !this.isUpgradeActive(id)) return false;
+        if (!Array.isArray(this.enabledVipMk2)) this.enabledVipMk2 = [];
+        const idx = this.enabledVipMk2.indexOf(id);
+        const nowOn = idx === -1;
+        if (nowOn) this.enabledVipMk2.push(id);
+        else this.enabledVipMk2.splice(idx, 1);
+        if (window.sfx && typeof window.sfx.coin === "function") window.sfx.coin();
+        if (window.MarinextAnalytics) {
+            window.MarinextAnalytics.logEvent("upgrade_mk2_toggled", { item_id: id, active: nowOn });
+        }
+        this.saveProgress();
+        return nowOn;
+    }
+
     getPlayerUpgrades() {
         let extraHearts = 0;
-        let extraJumps = this.ownedItems.includes("tripleJump") ? 1 : 0;
-        let speedBonus = this.ownedItems.includes("speedBoots") ? 0.78 : 0;
+        let extraJumps = this.isUpgradeActive("tripleJump") ? 1 : 0;
+        let speedBonus = this.isUpgradeActive("speedBoots") ? 0.78 : 0;
         let airControlBonus = 0;
         let jumpMult = 1;
         let hasGlide = false;
         let invulnBonus = 0;
         let fireCooldownReduction = 0;
-        let hasMagnet = this.ownedItems.includes("emeraldMagnet");
+        let hasMagnet = this.isUpgradeActive("emeraldMagnet");
         let magnetRadius = 160;
         let scoreMult = 1;
         let coinBonusChance = 0;
-        let startShield = this.ownedItems.includes("startShield");
-        let startFire = this.ownedItems.includes("startFire");
+        let startShield = this.isUpgradeActive("startShield");
+        let startFire = this.isUpgradeActive("startFire");
         let phoenixAutoRevive = false;
         const isVipActive = this.hasVipPass();
 
-        // 1. Shop Upgrades — Sv.1 (Standard) -> Sv.2 (👑 VIP MK-II automatic evolution)
-        if (this.ownedItems.includes("heart1")) {
+        // 1. Shop Upgrades — Sv.1 (Standard) -> Sv.2 (👑 VIP MK-II strictly opt-in!)
+        if (this.isUpgradeActive("heart1")) {
             extraHearts += 1;
-            invulnBonus += isVipActive ? 38 : 20;
+            invulnBonus += this.isVipMk2Active("heart1") ? 38 : 20;
         }
-        if (this.ownedItems.includes("heart2")) {
-            airControlBonus += isVipActive ? 0.50 : 0.35;
-            jumpMult += isVipActive ? 0.10 : 0.06;
+        if (this.isUpgradeActive("heart2")) {
+            airControlBonus += this.isVipMk2Active("heart2") ? 0.50 : 0.35;
+            jumpMult += this.isVipMk2Active("heart2") ? 0.10 : 0.06;
         }
-        if (this.ownedItems.includes("heart3")) {
-            scoreMult += isVipActive ? 0.55 : 0.25;
-            coinBonusChance += isVipActive ? 0.55 : 0.25;
+        if (this.isUpgradeActive("heart3")) {
+            scoreMult += this.isVipMk2Active("heart3") ? 0.55 : 0.25;
+            coinBonusChance += this.isVipMk2Active("heart3") ? 0.55 : 0.25;
         }
-        if (isVipActive) {
-            if (this.ownedItems.includes("startShield")) invulnBonus += 22;
-            if (this.ownedItems.includes("startFire")) fireCooldownReduction += 4;
-            if (this.ownedItems.includes("speedBoots")) speedBonus += 0.55;
-            if (this.ownedItems.includes("emeraldMagnet")) magnetRadius += 100;
-            if (this.ownedItems.includes("tripleJump")) {
-                jumpMult += 0.04;
-                hasGlide = true;
-            }
-            // Automatic VIP Power Modules (no Crystal cost while VIP Pass is active!)
+        if (this.isUpgradeActive("startShield") && this.isVipMk2Active("startShield")) {
+            invulnBonus += 22;
+        }
+        if (this.isUpgradeActive("startFire") && this.isVipMk2Active("startFire")) {
+            fireCooldownReduction += 4;
+        }
+        if (this.isUpgradeActive("speedBoots") && this.isVipMk2Active("speedBoots")) {
+            speedBonus += 0.55;
+        }
+        if (this.isUpgradeActive("emeraldMagnet") && this.isVipMk2Active("emeraldMagnet")) {
+            magnetRadius += 100;
+        }
+        if (this.isUpgradeActive("tripleJump") && this.isVipMk2Active("tripleJump")) {
+            jumpMult += 0.04;
+            hasGlide = true;
+        }
+
+        // Opt-In VIP Power Modules (0 automatic changes until player toggles them ON!)
+        if (this.isUpgradeActive("vip_quantum_core")) {
             scoreMult += 0.25;
             coinBonusChance += 0.25;
             hasMagnet = true;
             magnetRadius += 60;
             invulnBonus += 15;
+        }
+        if (this.isUpgradeActive("vip_plasma_overdrive")) {
             speedBonus += 0.52;
             airControlBonus += 0.15;
             fireCooldownReduction += 4;
@@ -3297,27 +3392,38 @@ class Game {
             { cat: "aura", val: this.equippedAura },
             { cat: "cape", val: this.equippedCape }
         ];
+        let hasVipCustEquipped = false;
         for (const ep of equippedPairs) {
             const itemObj = CUSTOMIZE_CATALOG.find((i) => i.category === ep.cat && i.value === ep.val);
             if (itemObj && (!itemObj.vipOnly || isVipActive)) {
+                if (itemObj.vipOnly && isVipActive) hasVipCustEquipped = true;
                 const perk = this.getItemGameplayPerk(itemObj);
                 if (perk && perk.bonuses) applyBonusObj(perk.bonuses);
             }
         }
 
+        const hasVipHeroEquipped = Boolean(isVipActive && heroObj && (heroObj.vipOnly || (heroObj.vipEarlyAccess && !(this.ownedCharacters || []).includes(heroObj.id))));
+        const hasAnyVipBoost = isVipActive && (
+            this.isUpgradeActive("vip_quantum_core") ||
+            this.isUpgradeActive("vip_plasma_overdrive") ||
+            SHOP_CATALOG.some((it) => !it.vipOnly && this.isVipMk2Active(it.id)) ||
+            hasVipHeroEquipped ||
+            hasVipCustEquipped
+        );
+
         return {
-            extraHearts: Math.min(isVipActive ? 4 : 3, extraHearts),
+            extraHearts: Math.min(hasAnyVipBoost ? 4 : 3, extraHearts),
             extraJumps: Math.min(2, extraJumps),
-            speedBonus: Math.min(isVipActive ? 2.05 : 1.65, speedBonus),
-            airControlBonus: Math.min(isVipActive ? 1.05 : 0.85, airControlBonus),
-            jumpMult: Math.min(isVipActive ? 1.24 : 1.18, jumpMult),
+            speedBonus: Math.min(hasAnyVipBoost ? 2.05 : 1.65, speedBonus),
+            airControlBonus: Math.min(hasAnyVipBoost ? 1.05 : 0.85, airControlBonus),
+            jumpMult: Math.min(hasAnyVipBoost ? 1.24 : 1.18, jumpMult),
             hasGlide,
-            invulnBonus: Math.min(isVipActive ? 90 : 60, invulnBonus),
-            fireCooldownMax: Math.max(isVipActive ? 7 : 10, 22 - fireCooldownReduction),
+            invulnBonus: Math.min(hasAnyVipBoost ? 90 : 60, invulnBonus),
+            fireCooldownMax: Math.max(hasAnyVipBoost ? 7 : 10, 22 - fireCooldownReduction),
             hasMagnet,
-            magnetRadius: Math.min(isVipActive ? 400 : 320, magnetRadius),
-            scoreMult: +Math.min(isVipActive ? 3.6 : 3.0, scoreMult).toFixed(2),
-            coinBonusChance: Math.min(isVipActive ? 1.0 : 0.85, coinBonusChance),
+            magnetRadius: Math.min(hasAnyVipBoost ? 400 : 320, magnetRadius),
+            scoreMult: +Math.min(hasAnyVipBoost ? 3.6 : 3.0, scoreMult).toFixed(2),
+            coinBonusChance: Math.min(hasAnyVipBoost ? 1.0 : 0.85, coinBonusChance),
             startShield,
             startFire,
             phoenixAutoRevive,
@@ -7208,16 +7314,18 @@ class Game {
         this.previewDummy.onGround = true;
         this.previewDummy.forceCustOverlay = true;
         this.updateVipEntryButtonsUI();
-        this.renderCustomizeItems();
+        this.renderCustomizeItems(false, null);
         document.getElementById("screen-customize").classList.remove("hidden");
         this.syncStudioScrollHint("cust-items-container", "cust-scroll-hint");
     }
 
-    renderCustomizeItems() {
+    renderCustomizeItems(preserveScroll = false, focusMeta = null) {
         this.syncMilestoneCustomizationUnlocks();
         document.getElementById("cust-wallet-emeralds").textContent = `${this.walletEmeralds} ❖  |  ${this.walletCoins} ◆`;
         const container = document.getElementById("cust-items-container");
+        const prevScroll = preserveScroll && container ? container.scrollTop : 0;
         container.innerHTML = "";
+        if (!preserveScroll && container) container.scrollTop = 0;
         const maxClearedLevel = Math.max(0, (this.unlockedLevels || 1) - 1);
         const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
 
@@ -7284,9 +7392,17 @@ class Game {
             const isVipActive = this.hasVipPass();
             const bt = (k, v) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k, v) : "");
             SHOP_CATALOG.forEach((rawItem) => {
-                const card = this.buildShopUpgradeCard(rawItem, isVipActive, t, bt, "cust_vip_upgrade", () => this.renderCustomizeItems());
+                const card = this.buildShopUpgradeCard(
+                    rawItem,
+                    isVipActive,
+                    t,
+                    bt,
+                    "cust_vip_upgrade",
+                    (meta) => this.renderCustomizeItems(true, meta)
+                );
                 const locUpg = window.getLocalizedShopItem ? window.getLocalizedShopItem(rawItem, this.lang) : rawItem;
-                const upgOwned = Boolean(rawItem.vipOnly ? isVipActive : this.ownedItems.includes(rawItem.id));
+                const upgActiveNow = this.isUpgradeActive(rawItem.id);
+                const mk2OnNow = !rawItem.vipOnly && this.isVipMk2Active(rawItem.id);
                 card._applyPreview = () => {
                     container.querySelectorAll(".shop-card.previewing-card").forEach((c) => c.classList.remove("previewing-card"));
                     card.classList.add("previewing-card");
@@ -7294,9 +7410,11 @@ class Game {
                     if (summaryEl) summaryEl.textContent = `${locUpg.icon} ${locUpg.title}`;
                     const perkBadgeEl = document.getElementById("cust-preview-perk-badge");
                     if (perkBadgeEl) {
-                        perkBadgeEl.textContent = isVipActive && rawItem.vipMk2Desc ? rawItem.vipMk2Desc : (locUpg.perkDesc || "⚡");
+                        perkBadgeEl.textContent = mk2OnNow && (locUpg.vipMk2Desc || rawItem.vipMk2Desc)
+                            ? (locUpg.vipMk2Desc || rawItem.vipMk2Desc)
+                            : (locUpg.perkDesc || "⚡");
                     }
-                    setCustPreviewStatus(upgOwned);
+                    setCustPreviewStatus(upgActiveNow);
                 };
                 card.addEventListener("mouseenter", card._applyPreview);
                 card.addEventListener("click", (e) => {
@@ -7305,7 +7423,16 @@ class Game {
                 });
                 container.appendChild(card);
             });
+            if (preserveScroll) container.scrollTop = prevScroll;
             this.syncStudioScrollHint("cust-items-container", "cust-scroll-hint");
+            if (focusMeta && focusMeta.itemId && window.MarinextTV && typeof window.MarinextTV.setFocus === "function") {
+                const roleSel = focusMeta.btnRole ? `[data-btn-role="${focusMeta.btnRole}"]` : "";
+                const targetBtn = container.querySelector(`[data-upgrade-id="${focusMeta.itemId}"]${roleSel}`)
+                    || container.querySelector(`[data-upgrade-id="${focusMeta.itemId}"]`);
+                if (targetBtn && !targetBtn.disabled && (this.isAndroidTvMode() || document.getElementById("screen-customize")?.contains(window.MarinextTV.focusedEl))) {
+                    window.MarinextTV.setFocus(targetBtn, false);
+                }
+            }
             return;
         }
 
@@ -7882,53 +8009,88 @@ class Game {
         const item = window.getLocalizedShopItem ? window.getLocalizedShopItem(rawItem, this.lang) : rawItem;
         const isVipModule = Boolean(rawItem.vipOnly);
         const isOwned = isVipModule ? isVipActive : this.ownedItems.includes(item.id);
+        const isActive = this.isUpgradeActive(item.id);
+        const isMk2On = !isVipModule && this.isVipMk2Active(item.id);
         const canAfford = this.walletCoins >= item.cost;
 
         const card = document.createElement("div");
-        card.className = `shop-card ${isOwned ? "owned" : ""} ${isVipModule ? `vip-exclusive-card ${isVipActive ? "vip-ready" : "vip-locked"}` : ""}`.trim();
+        card.className = `shop-card ${isOwned ? "owned" : ""} ${isActive ? "equipped" : ""} ${isVipModule ? `vip-exclusive-card ${isVipActive ? "vip-ready" : "vip-locked"}` : ""}`.replace(/\s+/g, " ").trim();
+        if (isActive) {
+            card.style.borderColor = "#06d6a0";
+            card.style.boxShadow = "0 0 14px rgba(6, 214, 160, 0.28)";
+        }
 
         let btnLabel = canAfford
             ? (t("shopBuyBtn", { cost: item.cost }) || `SATIN AL (${item.cost} ◆)`)
             : (t("shopGetCrystalBtn", { cost: item.cost }) || `🎬 KRİSTAL AL / AÇ (${item.cost} ◆)`);
         let btnClass = "shop-buy-btn";
-        let disabled = false;
 
-        if (isVipModule) {
-            if (isVipActive) {
-                btnLabel = t("shopActiveUpgrade") || "✓ AKTİF GÜÇLENDİRME";
-                btnClass += " equipped";
-                disabled = true;
+        if (isVipModule && !isVipActive) {
+            btnLabel = bt("btnUnlockWithVip") || "👑 VIP PASS İLE AÇ";
+            btnClass = "shop-buy-btn vip-unlock-btn";
+        } else if ((isVipModule && isVipActive) || (!isVipModule && isOwned)) {
+            if (isActive) {
+                btnLabel = bt("shopDeactivateBtn") || "✓ AKTİF — KAPAT";
+                btnClass = "shop-buy-btn equipped toggle-active-btn";
             } else {
-                btnLabel = bt("btnUnlockWithVip") || "👑 VIP PASS İLE AÇ";
-                btnClass = "shop-buy-btn vip-unlock-btn";
+                btnLabel = bt("shopActivateBtn") || "⚡ AKTİF ET";
+                btnClass = "shop-buy-btn activate-upgrade-btn";
             }
-        } else if (isOwned) {
-            btnLabel = t("shopActiveUpgrade") || "✓ AKTİF GÜÇLENDİRME";
-            btnClass += " equipped";
-            disabled = true;
         }
 
-        let statusClass = isOwned ? "owned" : "locked";
-        let statusTxt = isOwned
-            ? (t("charOwnedBadge") || "✓ SATIN ALINDI")
-            : `${item.cost} ◆`;
+        let statusClass = isOwned ? (isActive ? "equipped" : "owned") : "locked";
+        let statusTxt = !isOwned
+            ? `${item.cost} ◆`
+            : (isActive
+                ? (bt("shopActiveBadge") || "✓ AKTİF")
+                : (bt("shopDisabledBadge") || "⏸ DEVRE DIŞI"));
         if (isVipModule) {
-            statusClass = isVipActive ? "vip-included" : "vip-exclusive";
-            statusTxt = isVipActive
-                ? (bt("vipBadgeAutoActive") || "👑 VIP AKTİF")
-                : (bt("vipBadgeExclusive") || "👑 VIP ÖZEL");
+            if (!isVipActive) {
+                statusClass = "vip-exclusive";
+                statusTxt = bt("vipBadgeExclusive") || "👑 VIP ÖZEL";
+            } else if (isActive) {
+                statusClass = "equipped";
+                statusTxt = bt("vipModuleActiveBadge") || "✓ AKTİF (VIP)";
+            } else {
+                statusClass = "vip-included";
+                statusTxt = bt("vipBadgeAutoActive") || "👑 VIP DAHİL (KAPALI)";
+            }
         }
 
         const lv1Tag = bt("tierLv1Tag") || "⚡ SV.1";
         const lv2Tag = bt("tierLv2Tag") || "👑 SV.2 VIP MK-II";
-        const mk2ActiveTag = isVipActive ? ` (${bt("tierMk2ActiveBadge") || "✓ MK-II AKTİF"})` : "";
+        let mk2SectionHtml = "";
+        if (!isVipModule) {
+            let lv2StateClass = "locked";
+            let lv2ControlHtml = "";
+            if (!isVipActive) {
+                lv2ControlHtml = `<strong>${lv2Tag}:</strong> ${item.vipMk2Desc || item.perkDesc || "👑"}`;
+            } else if (isOwned && isActive) {
+                lv2StateClass = isMk2On ? "active" : "available";
+                const mk2BtnLbl = isMk2On
+                    ? (bt("tierMk2DeactivateBtn") || "✓ MK-II AKTİF (KAPAT)")
+                    : (bt("tierMk2ActivateBtn") || "👑 MK-II AKTİF ET");
+                lv2ControlHtml = `
+                    <div class="tier-row-lv2-head">
+                        <span><strong>${lv2Tag}:</strong> ${item.vipMk2Desc || item.perkDesc || "👑"}</span>
+                        <button type="button" class="tier-mk2-toggle-btn ${isMk2On ? "is-on" : "is-off"}" data-upgrade-id="${item.id}" data-btn-role="mk2">${mk2BtnLbl}</button>
+                    </div>
+                `;
+            } else {
+                lv2StateClass = "available";
+                lv2ControlHtml = `<strong>${lv2Tag}:</strong> ${item.vipMk2Desc || item.perkDesc || "👑"}`;
+            }
+            mk2SectionHtml = `
+                <div class="upgrade-tiers-box">
+                    <div class="tier-row-lv1"><strong>${lv1Tag}:</strong> ${item.perkDesc || "⚡"}</div>
+                    <div class="tier-row-lv2 ${lv2StateClass}">${lv2ControlHtml}</div>
+                </div>
+            `;
+        }
 
         const perkSectionHtml = isVipModule
             ? `<div class="item-perk-pill">${item.perkDesc || "⚡"}</div>`
-            : `<div class="upgrade-tiers-box">
-                    <div class="tier-row-lv1"><strong>${lv1Tag}:</strong> ${item.perkDesc || "⚡"}</div>
-                    <div class="tier-row-lv2 ${isVipActive ? "active" : "locked"}"><strong>${lv2Tag}${mk2ActiveTag}:</strong> ${item.vipMk2Desc || item.perkDesc || "👑"}</div>
-               </div>`;
+            : mk2SectionHtml;
 
         card.innerHTML = `
             <div>
@@ -7942,7 +8104,7 @@ class Game {
                 ${perkSectionHtml}
                 <p>${item.desc}</p>
             </div>
-            <button class="${btnClass}" ${disabled ? "disabled" : ""}>${btnLabel}</button>
+            <button type="button" class="${btnClass}" data-upgrade-id="${item.id}" data-btn-role="main">${btnLabel}</button>
         `;
 
         if (!isVipModule && !isVipActive) {
@@ -7957,33 +8119,49 @@ class Game {
             }
         }
 
-        const btn = card.querySelector("button");
+        const mk2Btn = card.querySelector('.tier-mk2-toggle-btn[data-btn-role="mk2"]');
+        if (mk2Btn) {
+            mk2Btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                this.toggleVipMk2Active(item.id);
+                if (typeof onRefresh === "function") onRefresh({ itemId: item.id, btnRole: "mk2" });
+            });
+        }
+
+        const btn = card.querySelector('button[data-btn-role="main"]');
         btn.addEventListener("click", () => {
             if (isVipModule && !isVipActive) {
                 this.openVipStore(vipSource);
                 return;
             }
-            if (isOwned) return;
+            if ((isVipModule && isVipActive) || (!isVipModule && isOwned)) {
+                this.toggleUpgradeActive(item.id);
+                if (typeof onRefresh === "function") onRefresh({ itemId: item.id, btnRole: "main" });
+                return;
+            }
             if (this.walletCoins < item.cost) {
                 this.openInsufficientBalanceModal("crystal", item.cost - this.walletCoins, item.title);
                 return;
             }
             this.walletCoins -= item.cost;
             this.ownedItems.push(item.id);
+            if (Array.isArray(this.disabledUpgrades)) {
+                this.disabledUpgrades = this.disabledUpgrades.filter((x) => x !== item.id);
+            }
             window.sfx.buy();
             if (window.MarinextAnalytics) {
                 window.MarinextAnalytics.logEvent("upgrade_purchased", {
                     item_id: item.id,
                     category: "upgrade",
-                    tier: isVipActive ? "mk2_vip" : "lv1",
+                    tier: "lv1",
                     cost: Number(item.cost) || 0
                 });
             }
             this.saveProgress();
-            if (typeof onRefresh === "function") onRefresh();
+            if (typeof onRefresh === "function") onRefresh({ itemId: item.id, btnRole: "main" });
         });
 
-        const shopPreviewText = `${item.icon} ${item.title} — ${isVipActive && item.vipMk2Desc ? item.vipMk2Desc : (item.perkDesc || item.desc || "")}`;
+        const shopPreviewText = `${item.icon} ${item.title} — ${isMk2On && item.vipMk2Desc ? item.vipMk2Desc : (item.perkDesc || item.desc || "")}`;
         card._applyPreview = () => {
             const pGrid = card.parentElement;
             if (pGrid) pGrid.querySelectorAll(".shop-card.previewing-card").forEach((c) => c.classList.remove("previewing-card"));
@@ -8000,12 +8178,13 @@ class Game {
         return card;
     }
 
-    openShop() {
+    openShop(preserveScroll = false, focusMeta = null) {
         this.updateVipEntryButtonsUI();
         document.getElementById("shop-wallet-coins").textContent = this.walletCoins;
         const container = document.getElementById("shop-items-container");
+        const prevScroll = preserveScroll && container ? container.scrollTop : 0;
         container.innerHTML = "";
-        container.scrollTop = 0;
+        if (!preserveScroll) container.scrollTop = 0;
         const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
         const bt = (k, v) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k, v) : "");
         const isVipActive = this.hasVipPass();
@@ -8013,12 +8192,28 @@ class Game {
 
         SHOP_CATALOG.forEach((rawItem) => {
             container.appendChild(
-                this.buildShopUpgradeCard(rawItem, isVipActive, t, bt, "shop_vip_upgrade", () => this.openShop())
+                this.buildShopUpgradeCard(
+                    rawItem,
+                    isVipActive,
+                    t,
+                    bt,
+                    "shop_vip_upgrade",
+                    (meta) => this.openShop(true, meta)
+                )
             );
         });
 
         document.getElementById("screen-shop").classList.remove("hidden");
+        if (preserveScroll) container.scrollTop = prevScroll;
         this.syncStudioScrollHint("shop-items-container", "shop-scroll-hint");
+        if (focusMeta && focusMeta.itemId && window.MarinextTV && typeof window.MarinextTV.setFocus === "function") {
+            const roleSel = focusMeta.btnRole ? `[data-btn-role="${focusMeta.btnRole}"]` : "";
+            const targetBtn = container.querySelector(`[data-upgrade-id="${focusMeta.itemId}"]${roleSel}`)
+                || container.querySelector(`[data-upgrade-id="${focusMeta.itemId}"]`);
+            if (targetBtn && !targetBtn.disabled && (this.isAndroidTvMode() || document.getElementById("screen-shop")?.contains(window.MarinextTV.focusedEl))) {
+                window.MarinextTV.setFocus(targetBtn, false);
+            }
+        }
     }
 
     updateMapUI() {
