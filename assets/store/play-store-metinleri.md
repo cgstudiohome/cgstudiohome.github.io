@@ -225,3 +225,16 @@ Anteprima in tempo reale, rimozione libera e moduli VIP attivabili a scelta.
 ⚡ 技术亮点：
 • 120 FPS丝滑体验、纯离线畅玩、扫码无线手机手柄支持及9国语言。
 ```
+
+---
+
+## 📱 Katlanabilir Cihazlar & Büyük Ekran Kalite Paketi (`v1.8.3+` / Google Play Nisan–Ağustos 2027 Uyumlu)
+
+* **Uyumluluk Seviyesi:** Google Play Tier 3 (Hazır) + Tier 2 (Optimize Edilmiş) uyarlanabilir kalite + ADPF termal ölçekleme & kapak ekranı çözünürlük düşürme.
+* **Desteklenen Ekran Oranları:** `1:1`, `10:9`, `9:10`, `4:3`, `16:10`, `6:5`, `16:9`, `21:9` tam ekran (`Hor+/Vert+` sıfır uzama) + `3:4` dikey katlanma ve `50/50` bölünmüş ekranda stilize siber çerçeve.
+* **Google Play Console Yükleme Yolu:** `Büyüme > Play Store'daki varlığı > Mağaza girişleri` ➔ Katlanabilir cihaz ekran görüntüleri bölümü (Not: `androidpublisher` v3 API'si henüz katlanabilir görsel türünü desteklemediği için yükleme Play Console web panelinden yapılır).
+* **Hazır Katlanabilir Ekran Görüntüsü Paketleri (`assets/store/screenshots/foldable/`):**
+  * `tr-TR/` ve `en-US/` (Ayrıca ham canlı motor yakalamaları `raw/` klasöründe):
+    * **Katlanabilir `1:1` Açık İç Ekran:** `2106x2106` px (4 sahne)
+    * **Katlanabilir `4:3` Açık İç Ekran (Yatay):** `2688x2016` px (4 sahne)
+    * **Katlanabilir `16:10` Kapalı Dış Ekran (Yatay):** `2016x1260` px (2 sahne)
