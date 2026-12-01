@@ -188,7 +188,7 @@
         isVisibleElement(el) {
             if (!el || !el.isConnected) return false;
             if (el.disabled || el.getAttribute("aria-hidden") === "true") return false;
-            if (el.classList && (el.classList.contains("hidden") || el.classList.contains("tv-hide-ad-btn"))) return false;
+            if (el.classList && (el.classList.contains("hidden") || el.classList.contains("tv-hide-ad-btn") || el.classList.contains("scroll-more-hint") || el.classList.contains("scroll-status-pill"))) return false;
             let cur = el;
             while (cur && cur !== document.body) {
                 if (cur.classList && cur.classList.contains("hidden")) return false;
@@ -243,7 +243,7 @@
             const cid = container ? container.id : "";
             const preferredSelectors = {
                 "screen-map": ["#btn-play-level", ".map-node.selected", "#btn-open-shop"],
-                "screen-modal": ["#btn-next-level:not(.hidden)", "#btn-resume:not(.hidden)", "#btn-restart:not(.hidden)", "#btn-to-map"],
+                "screen-modal": ["#btn-ad-time-ext:not(.hidden)", "#btn-next-level:not(.hidden)", "#btn-resume:not(.hidden)", "#btn-restart:not(.hidden)", "#btn-to-map"],
                 "screen-vip-store": ["#vip-plans-grid .vip-plan-cta:not([disabled])", "#btn-vip-restore", "#btn-close-vip-x"],
                 "screen-first-consent": ["#btn-accept-first-consent"],
                 "screen-whats-new": ["#btn-whats-new-ok", "#btn-close-whats-new-x"],
@@ -299,6 +299,20 @@
                 if (hostOverlay.id === "screen-customize" || hostOverlay.id === "screen-character" || hostOverlay.id === "screen-shop") {
                     try { window.game.resetStudioPreview(hostOverlay.id); } catch (e) {}
                 }
+            }
+
+            if (el.classList && (el.classList.contains("cust-tab") || el.classList.contains("char-filter-tab"))) {
+                try {
+                    const bar = el.parentElement;
+                    if (bar && bar.scrollWidth > bar.clientWidth + 2) {
+                        const br = bar.getBoundingClientRect();
+                        const tr = el.getBoundingClientRect();
+                        const delta = (tr.left + tr.width / 2) - (br.left + br.width / 2);
+                        bar.scrollLeft = Math.max(0, Math.min(bar.scrollWidth - bar.clientWidth, Math.round(bar.scrollLeft + delta)));
+                    } else if (typeof el.scrollIntoView === "function") {
+                        el.scrollIntoView({ behavior: "auto", block: "nearest", inline: "center" });
+                    }
+                } catch (e) {}
             }
 
             if (shouldScroll !== false) {
