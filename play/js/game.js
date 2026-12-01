@@ -8,15 +8,49 @@ const ADMOB_CONFIG = {
     appIdAndroid: "ca-app-pub-1366538011855586~4280227520",          // Google AdMob Uygulama ID'niz (Marinext 2100)
     rewardedAdUnitId: "ca-app-pub-1366538011855586/3303469030",      // Ödüllü Video Reklam Birimi ID'niz (Odullu_Reklam)
     interstitialAdUnitId: "ca-app-pub-1366538011855586/9340982515",  // Bölüm Sonu Geçiş Reklamı Birimi ID'niz (Gecis_Reklami)
-    isTesting: false,                                                // Gerçek AdMob üretim kimlikleri aktif
-    interstitialEveryNLevels: 3,                                     // Sadece 3 bölüm kazanıldığında 1 kez geçiş reklamı
-    minSecondsBetweenInterstitials: 180,                             // İki geçiş reklamı arası en az 3 dakika (180 sn)
+    isTesting: false,                                                // Gerçek AdMob üretim kimlikleri aktif (internal/alpha'da otomatik true olur)
+    interstitialEveryNLevels: 2,                                     // Her 2 bölüm zaferinde 1 kez akıllı geçiş reklamı
+    minSecondsBetweenInterstitials: 150,                             // İki geçiş reklamı arası en az 2.5 dakika (150 sn)
     skipInterstitialAfterRewardedSeconds: 120                        // Oyuncu ödüllü reklam izlediyse 2 dk geçiş reklamı çıkmaz
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 75;
-const MARINEXT_APP_VERSION_NAME = "1.7.4";
+const MARINEXT_APP_VERSION_CODE = 77;
+const MARINEXT_APP_VERSION_NAME = "1.8.0";
+const CURRENT_ECONOMY_VERSION = 2;
+
+const TOURNAMENT_MILESTONES = [
+    { id: "m_5", level: 5, stage: 1, coins: 60, emeralds: 12, crystals: 0, itemId: "skin_crimson", category: "skin", icon: "🩸" },
+    { id: "m_10", level: 10, stage: 2, coins: 80, emeralds: 15, crystals: 30, itemId: "helmet_horns", category: "helmet", icon: "👹" },
+    { id: "m_15", level: 15, stage: 3, coins: 100, emeralds: 18, crystals: 0, heroId: "soldier_1950", category: "hero", icon: "🎖️" },
+    { id: "m_20", level: 20, stage: 4, coins: 120, emeralds: 20, crystals: 40, itemId: "cape_emerald", category: "cape", icon: "🍃" },
+    { id: "m_25", level: 25, stage: 5, coins: 130, emeralds: 22, crystals: 0, itemId: "gear_dual", category: "backGear", icon: "⚔️" },
+    { id: "m_30", level: 30, stage: 6, coins: 150, emeralds: 25, crystals: 50, itemId: "visor_cyclops", category: "visor", icon: "🔴" },
+    { id: "m_35", level: 35, stage: 7, coins: 160, emeralds: 25, crystals: 0, itemId: "aura_stars", category: "aura", icon: "✨" },
+    { id: "m_40", level: 40, stage: 8, coins: 180, emeralds: 30, crystals: 60, itemId: "helmet_viking", category: "helmet", icon: "🐂" },
+    { id: "m_45", level: 45, stage: 9, coins: 190, emeralds: 30, crystals: 0, itemId: "skin_arctic", category: "skin", icon: "❄️" },
+    { id: "m_50", level: 50, stage: 10, coins: 220, emeralds: 35, crystals: 75, itemId: "gear_bow", category: "backGear", icon: "🏹" },
+    { id: "m_55", level: 55, stage: 11, coins: 230, emeralds: 35, crystals: 0, itemId: "cape_purple", category: "cape", icon: "⚡" },
+    { id: "m_60", level: 60, stage: 12, coins: 250, emeralds: 40, crystals: 85, itemId: "visor_shades", category: "visor", icon: "🕶" },
+    { id: "m_65", level: 65, stage: 13, coins: 260, emeralds: 40, crystals: 0, itemId: "aura_sakura", category: "aura", icon: "🌸" },
+    { id: "m_70", level: 70, stage: 14, coins: 280, emeralds: 45, crystals: 95, itemId: "helmet_spartan", category: "helmet", icon: "🏛" },
+    { id: "m_75", level: 75, stage: 15, coins: 300, emeralds: 45, crystals: 0, itemId: "skin_stealth", category: "skin", icon: "⚔️" },
+    { id: "m_80", level: 80, stage: 16, coins: 320, emeralds: 50, crystals: 110, itemId: "gear_greatsword", category: "backGear", icon: "🗡️" },
+    { id: "m_85", level: 85, stage: 17, coins: 340, emeralds: 50, crystals: 0, itemId: "visor_sharingan", category: "visor", icon: "👁️" },
+    { id: "m_90", level: 90, stage: 18, coins: 360, emeralds: 55, crystals: 120, itemId: "aura_fire", category: "aura", icon: "🔥" },
+    { id: "m_95", level: 95, stage: 19, coins: 380, emeralds: 60, crystals: 0, itemId: "helmet_crown", category: "helmet", icon: "👑" },
+    { id: "m_100", level: 100, stage: 20, coins: 450, emeralds: 75, crystals: 150, itemId: "cape_crimson", category: "cape", icon: "🩸" },
+    { id: "m_105", level: 105, stage: 21, coins: 420, emeralds: 65, crystals: 0, itemId: "skin_magma", category: "skin", icon: "🌋" },
+    { id: "m_110", level: 110, stage: 22, coins: 460, emeralds: 75, crystals: 160, itemId: "gear_jetpack", category: "backGear", icon: "🚀" },
+    { id: "m_115", level: 115, stage: 23, coins: 480, emeralds: 80, crystals: 0, itemId: "helmet_skull", category: "helmet", icon: "💀" },
+    { id: "m_120", level: 120, stage: 24, coins: 520, emeralds: 85, crystals: 175, itemId: "aura_lightning", category: "aura", icon: "⚡" },
+    { id: "m_125", level: 125, stage: 25, coins: 540, emeralds: 90, crystals: 0, itemId: "visor_void", category: "visor", icon: "🕳" },
+    { id: "m_130", level: 130, stage: 26, coins: 580, emeralds: 95, crystals: 190, itemId: "skin_gold", category: "skin", icon: "🌟" },
+    { id: "m_135", level: 135, stage: 27, coins: 600, emeralds: 100, crystals: 0, itemId: "gear_wings", category: "backGear", icon: "🪽" },
+    { id: "m_140", level: 140, stage: 28, coins: 650, emeralds: 110, crystals: 210, itemId: "helmet_flames", category: "helmet", icon: "🔥" },
+    { id: "m_145", level: 145, stage: 29, coins: 700, emeralds: 120, crystals: 0, itemId: "skin_rainbow", category: "skin", icon: "🌈" },
+    { id: "m_150", level: 150, stage: 30, coins: 900, emeralds: 150, crystals: 250, itemId: "cape_rainbow", category: "cape", icon: "🌈" }
+];
 
 const HERO_CHARACTERS_CATALOG = [
     {
@@ -27,7 +61,8 @@ const HERO_CHARACTERS_CATALOG = [
         perkDesc: "⚡ Dengeli Çeviklik: +%5 Koşu Hızı & Standart Siber Zırh",
         bonuses: { speedBonus: 0.25 },
         desc: "Standart gelecek çağı zırhlı siber şövalye görünümü.",
-        cost: 0
+        cost: 0,
+        reqWorld: 1
     },
     {
         id: "soldier_1950",
@@ -37,7 +72,8 @@ const HERO_CHARACTERS_CATALOG = [
         perkDesc: "🛡️ Gazi Direnci: Hasar Sonrası +%30 Daha Uzun Dokunulmazlık Süresi",
         bonuses: { invulnBonus: 20, speedBonus: 0.2 },
         desc: "1950 dönemi haki yün üniforma, çapraz deri kayış, fileli M1 çelik miğfer ve ahşap dipçikli tüfek.",
-        cost: 20
+        cost: 120,
+        reqWorld: 1
     },
     {
         id: "soldier_modern",
@@ -47,7 +83,8 @@ const HERO_CHARACTERS_CATALOG = [
         perkDesc: "🔥 Taktik Komando: +%20 Hızlı Ateş Topu Dolumu & +%8 Koşu Hızı",
         bonuses: { fireCooldownReduction: 4, speedBonus: 0.42 },
         desc: "Modern dijital kamuflaj, MOLLE hücum yeleği, telsiz anteni ve 4'lü gece görüşlü (NVG) FAST balistik kask.",
-        cost: 80
+        cost: 220,
+        reqWorld: 2
     },
     {
         id: "rich_tycoon",
@@ -57,7 +94,8 @@ const HERO_CHARACTERS_CATALOG = [
         perkDesc: "🪙 Altın Mıknatısı: +%45 Ekstra Coin Şansı & +%25 Skor Çarpanı",
         bonuses: { coinBonusChance: 0.45, scoreMult: 0.25, hasMagnet: true, magnetRadiusBonus: 45 },
         desc: "Özel dikim kruvaze siyah smokin, kırmızı ipek kravat, altın cep saati zinciri, altın baston ve silindir şapka.",
-        cost: 110
+        cost: 340,
+        reqWorld: 3
     },
     {
         id: "ottoman_pasha",
@@ -67,7 +105,8 @@ const HERO_CHARACTERS_CATALOG = [
         perkDesc: "🛡️ Paşa Kalkanı: Bölüme Koruyucu Kalkan İle Başlama & +%20 Skor",
         bonuses: { startShield: true, scoreMult: 0.2 },
         desc: "Altın sırma işlemeli tören üniforması, saçaklı altın apoletler, Osmanlı nişanı, kılıç ve siyah püsküllü bordo fes.",
-        cost: 130
+        cost: 460,
+        reqWorld: 4
     },
     {
         id: "royal_king",
@@ -77,7 +116,8 @@ const HERO_CHARACTERS_CATALOG = [
         perkDesc: "👑 Kraliyet Serveti: +1 Ekstra Can (♥) & +%35 Hazine/Skor Çarpanı",
         bonuses: { extraHearts: 1, scoreMult: 0.35, coinBonusChance: 0.3 },
         desc: "Kakım kürklü kızıl kraliyet pelerini, altın işlemeli mor tunik, kraliyet asası ve mücevherli altın kral tacı.",
-        cost: 200
+        cost: 1100,
+        reqWorld: 9
     },
     {
         id: "yavuz_sultan_selim",
@@ -87,7 +127,8 @@ const HERO_CHARACTERS_CATALOG = [
         perkDesc: "🔥 Hünkar Kudreti: +1 Can (♥), Plazma Ateşiyle Başlama & +%12 Hız",
         bonuses: { extraHearts: 1, startFire: true, speedBonus: 0.6, scoreMult: 0.3 },
         desc: "Tarihi portreye birebir: Samur kürklü altın işlemeli kırmızı Hünkar Kaftanı ve sorguçlu burmalı Tac-ı Selimi sarığı!",
-        cost: 300,
+        cost: 1700,
+        reqWorld: 13,
         vipEarlyAccess: true
     },
     {
@@ -98,7 +139,8 @@ const HERO_CHARACTERS_CATALOG = [
         perkDesc: "👑 Cihan Fatihi: +1 Can (♥), Başlangıç Kalkanı + Ateşi & +%40 Skor",
         bonuses: { extraHearts: 1, startShield: true, startFire: true, scoreMult: 0.4 },
         desc: "İstanbul'un Fatihi: Altın sırma işlemeli kızıl-lacivert Hünkar Kaftanı, beyaz İmparatorluk Destar Sarığı ve Fetih Kılıcı!",
-        cost: 350,
+        cost: 1800,
+        reqWorld: 14,
         vipEarlyAccess: true
     },
     {
@@ -109,7 +151,8 @@ const HERO_CHARACTERS_CATALOG = [
         perkDesc: "⚔️ Yatağan Çevikliği: +%14 Koşu Hızı & +%6 Yüksek Zıplama Gücü",
         bonuses: { speedBonus: 0.72, jumpMultBonus: 0.06 },
         desc: "Altın tüylüklü ve kaşıklıklı beyaz keçe Yeniçeri Börkü, kırmızı dolama kaftan ve keskin Osmanlı Yatağan kılıcı!",
-        cost: 160
+        cost: 680,
+        reqWorld: 6
     },
     {
         id: "mete_han",
@@ -119,7 +162,8 @@ const HERO_CHARACTERS_CATALOG = [
         perkDesc: "🏹 Bozkır Rüzgarı: Üçlü Zıplama (3x Jump), +%15 Hız & Hızlı Atış",
         bonuses: { extraJumps: 1, speedBonus: 0.78, fireCooldownReduction: 5 },
         desc: "Kurt kürklü bozkır zırhı, çift kartal tüylü altın tolga başlık, ok sadağı ve ıslıklı Türk kurma yayı!",
-        cost: 240,
+        cost: 1400,
+        reqWorld: 11,
         vipEarlyAccess: true
     },
     {
@@ -130,7 +174,8 @@ const HERO_CHARACTERS_CATALOG = [
         perkDesc: "⚡ Plazma Refleks: Havada Keskin Manevra, +%12 Hız & Kalkan Başlangıcı",
         bonuses: { airControlBonus: 0.35, speedBonus: 0.62, startShield: true },
         desc: "Altın boynuzlu Kabuto samuray miğferi, neon O-Yoroi zırhı ve parlayan plazma katanası!",
-        cost: 180
+        cost: 820,
+        reqWorld: 7
     },
     {
         id: "cosmic_astronaut",
@@ -140,7 +185,8 @@ const HERO_CHARACTERS_CATALOG = [
         perkDesc: "🌌 Sıfır Yerçekimi Süzülüşü: Havada Yavaş Süzülme (Glide) & +%8 Zıplama",
         bonuses: { hasGlide: true, jumpMultBonus: 0.08, airControlBonus: 0.3 },
         desc: "Derin uzay görevleri için basınçlı beyaz EVA astronot zırhı, yaşam destek çantası ve altın güneş vizörü!",
-        cost: 150
+        cost: 580,
+        reqWorld: 5
     },
     {
         id: "ice_valkyrie",
@@ -150,7 +196,8 @@ const HERO_CHARACTERS_CATALOG = [
         perkDesc: "🪽 Valkyrie Kanatları: Havada Süzülme (Glide), Kalkan & +%12 Hız",
         bonuses: { hasGlide: true, startShield: true, speedBonus: 0.62 },
         desc: "Kanatlı gümüş Valkyrie miğferi, kristal buz pelerini, Kuzey zırhı ve dondurucu buz mızrağı!",
-        cost: 220
+        cost: 1250,
+        reqWorld: 10
     },
     {
         id: "golden_pharaoh",
@@ -160,7 +207,8 @@ const HERO_CHARACTERS_CATALOG = [
         perkDesc: "☀️ Güneş Hazinesi: Otomatik Zümrüt/Kristal Mıknatısı & +%50 Coin Şansı",
         bonuses: { hasMagnet: true, magnetRadiusBonus: 85, coinBonusChance: 0.5, scoreMult: 0.3 },
         desc: "Kobra armalı mavi-altın Nemes başlığı, geniş altın yaka zırhı ve parlayan Güneş Asası!",
-        cost: 260,
+        cost: 1550,
+        reqWorld: 12,
         vipEarlyAccess: true
     },
     {
@@ -171,7 +219,8 @@ const HERO_CHARACTERS_CATALOG = [
         perkDesc: "🛡️ Sparta Kalkanı: +1 Ekstra Can (♥) & Hasar Sonrası Uzun Korumalı Zırh",
         bonuses: { extraHearts: 1, invulnBonus: 25, speedBonus: 0.45 },
         desc: "Kızıl at kılı sorguçlu bronz Korint miğferi, kırmızı Sparta pelerini, yuvarlak kalkan ve mızrak!",
-        cost: 190
+        cost: 950,
+        reqWorld: 8
     },
     {
         id: "vip_quantum_emperor",
@@ -228,7 +277,8 @@ const SHOP_CATALOG = [
         desc: "Maksimum canını +1 kalp (♥) artırır ve hasar sonrası koruyucu dokunulmazlık süresini uzatır!",
         perkDesc: "❤️ +1 Maksimum Can & +20 Kare Dokunulmazlık",
         vipMk2Desc: "❤️ +1 Maksimum Can & +38 Kare Zırh Koruması",
-        cost: 25
+        cost: 60,
+        reqWorld: 1
     },
     {
         id: "heart2",
@@ -238,7 +288,8 @@ const SHOP_CATALOG = [
         desc: "Havada +%35 daha keskin manevra ve +%6 daha yüksek sıçrama dengesi sağlar!",
         perkDesc: "🚀 +%6 Yüksek Zıplama & +%35 Hava Kontrolü",
         vipMk2Desc: "🚀 +%10 Yüksek Zıplama & +%50 Keskin Hava Kontrolü",
-        cost: 55
+        cost: 160,
+        reqWorld: 3
     },
     {
         id: "heart3",
@@ -248,7 +299,8 @@ const SHOP_CATALOG = [
         desc: "Toplanan her Kristal, Coin ve Zümrütten +%25 ekstra bonus skor ve ekstra Coin kazandırır!",
         perkDesc: "💎 +%25 Skor Çarpanı & +%25 Ekstra Coin Şansı",
         vipMk2Desc: "💎 +%55 Skor Çarpanı & +%55 Ekstra Coin Şansı",
-        cost: 90
+        cost: 320,
+        reqWorld: 5
     },
     {
         id: "startShield",
@@ -258,7 +310,8 @@ const SHOP_CATALOG = [
         desc: "Her bölüme otomatik koruyucu kalkan ile başla!",
         perkDesc: "🛡 Her Bölüme Koruyucu Kalkan İle Başla",
         vipMk2Desc: "🛡 Başlangıç Kalkanı + 22 Kare Ekstra Dokunulmazlık",
-        cost: 40
+        cost: 90,
+        reqWorld: 2
     },
     {
         id: "startFire",
@@ -268,7 +321,8 @@ const SHOP_CATALOG = [
         desc: "Her bölüme doğrudan Ateş Topu gücüyle başla!",
         perkDesc: "🔥 Her Bölüme Ateş Topu Gücüyle Başla",
         vipMk2Desc: "🔥 Başlangıç Ateşi + %18 Daha Seri Ateş Topu",
-        cost: 65
+        cost: 210,
+        reqWorld: 3
     },
     {
         id: "speedBoots",
@@ -278,7 +332,8 @@ const SHOP_CATALOG = [
         desc: "Kalıcı olarak %14 daha hızlı koş (VIP MK-II ile +%24 Süper Hız)!",
         perkDesc: "👢 +%14 Kalıcı Koşu Hızı Artışı",
         vipMk2Desc: "👢 +%24 Süper Koşu Hızı & Yüksek Hız Tavanı",
-        cost: 50
+        cost: 120,
+        reqWorld: 2
     },
     {
         id: "emeraldMagnet",
@@ -288,7 +343,8 @@ const SHOP_CATALOG = [
         desc: "Yakındaki tüm gerçek Kristal, Coin ve Antik Zümrütleri otomatik kendine çeker!",
         perkDesc: "🧲 160px Hazine Mıknatısı (Sahte Zümrütleri Çekmez)",
         vipMk2Desc: "🧲 260px Geniş Alan Süper Hazine Mıknatısı",
-        cost: 70
+        cost: 260,
+        reqWorld: 4
     },
     {
         id: "tripleJump",
@@ -298,7 +354,8 @@ const SHOP_CATALOG = [
         desc: "Havada 2 yerine tam 3 kez zıplayabilme yeteneği!",
         perkDesc: "🚀 Havada 3 Kez Zıplama (Triple Jump)",
         vipMk2Desc: "🚀 Üçlü Zıplama + Havada Süzülme & +%4 İvme",
-        cost: 110
+        cost: 420,
+        reqWorld: 6
     },
     {
         id: "vip_quantum_core",
@@ -319,88 +376,98 @@ const SHOP_CATALOG = [
         perkDesc: "⚡ VIP Dahil (Aç/Kapat): +%10 Hız, +%15 Hava Kontrolü & -%16 Ateş Bekleme",
         cost: 0,
         vipOnly: true
+    },
+    {
+        id: "vip_phoenix_core",
+        type: "upgrade",
+        icon: "🐦‍🔥",
+        title: "VIP Anka Yeniden Doğuş Çekirdeği",
+        desc: "VIP Pass ile ücretsiz açılır; aktif ettiğinde bölüm başına 1 kez ölümcül darbede kalkanla küllerinden otomatik dirilirsin!",
+        perkDesc: "🐦‍🔥 VIP Dahil (Aç/Kapat): Bölüm Başı 1x Otomatik Anka Dirilişi + Kalkan",
+        cost: 0,
+        vipOnly: true
     }
 ];
 
-// 66 Visual Character Customization Items across 6 Visual Categories (+ 8 Upgrades = 74 Total)
+// 66 Visual Character Customization Items across 6 Visual Categories (+ 11 Upgrades = 77 Total)
 const CUSTOMIZE_CATALOG = [
     // ================= 1. HELMETS (12 Çeşit) =================
-    { id: "helmet_crest", category: "helmet", value: "crest", icon: "👑", title: "Şövalye Tepeliği", desc: "Klasik aerodinamik siber şövalye miğferi.", cost: 0 },
-    { id: "helmet_horns", category: "helmet", value: "horns", icon: "👹", title: "Samuray Boynuzları", desc: "Karanlık savaşçılara özel kıvrımlı neon boynuzlar.", cost: 1 },
-    { id: "helmet_viking", category: "helmet", value: "viking", icon: "🐂", title: "Kuzeyli Viking Boynuzu", desc: "Yana doğru açılan dev kemik savaş boynuzları.", cost: 2 },
-    { id: "helmet_ronin", category: "helmet", value: "ronin", icon: "⛩", title: "Gölge Ronin Şapkası", desc: "Geniş kenarlı neon bambu suikastçı şapkası.", cost: 2 },
-    { id: "helmet_wolf", category: "helmet", value: "wolf", icon: "🐺", title: "Siber Kurt Başlığı", desc: "Sivri kulaklı mekanik alfa kurt miğferi.", cost: 3 },
-    { id: "helmet_spartan", category: "helmet", value: "spartan", icon: "🏛", title: "Spartalı Komutan sorgucu", desc: "Gür kızıl tüylü antik gladyatör sorgucu.", cost: 3 },
-    { id: "helmet_antennas", category: "helmet", value: "antennas", icon: "🤖", title: "Siber Mecha Antenleri", desc: "Uçlarında enerji küreleri parlayan çift mecha anteni.", cost: 3 },
-    { id: "helmet_crown", category: "helmet", value: "crown", icon: "👑", title: "İmparatorluk Tacı", desc: "Parlayan saf altın ve yakut kraliyet tacı.", cost: 4 },
-    { id: "helmet_wizard", category: "helmet", value: "wizard", icon: "🧙", title: "Karanlık Büyücü Şapkası", desc: "Altın kemerli mistik büyücü şapkası.", cost: 4 },
-    { id: "helmet_skull", category: "helmet", value: "skull", icon: "💀", title: "Hayalet Kurukafa Maskesi", desc: "Korkutucu kemik zırhlı ölüm şövalyesi başlığı.", cost: 5 },
-    { id: "helmet_halo", category: "helmet", value: "halo", icon: "😇", title: "Siber Başmelek Halkası", desc: "Miğferin üstünde süzülen kutsal enerji halkası.", cost: 5 },
-    { id: "helmet_flames", category: "helmet", value: "flames", icon: "🔥", title: "Cehennem Alevi Tacı", desc: "Başı tamamen saran canlı plazma alevleri!", cost: 6 },
+    { id: "helmet_crest", category: "helmet", value: "crest", icon: "👑", title: "Şövalye Tepeliği", desc: "Klasik aerodinamik siber şövalye miğferi.", cost: 0, reqWorld: 1 },
+    { id: "helmet_horns", category: "helmet", value: "horns", icon: "👹", title: "Samuray Boynuzları", desc: "Karanlık savaşçılara özel kıvrımlı neon boynuzlar.", cost: 12, reqWorld: 1 },
+    { id: "helmet_viking", category: "helmet", value: "viking", icon: "🐂", title: "Kuzeyli Viking Boynuzu", desc: "Yana doğru açılan dev kemik savaş boynuzları.", cost: 25, reqWorld: 2 },
+    { id: "helmet_ronin", category: "helmet", value: "ronin", icon: "⛩", title: "Gölge Ronin Şapkası", desc: "Geniş kenarlı neon bambu suikastçı şapkası.", cost: 35, reqWorld: 3 },
+    { id: "helmet_wolf", category: "helmet", value: "wolf", icon: "🐺", title: "Siber Kurt Başlığı", desc: "Sivri kulaklı mekanik alfa kurt miğferi.", cost: 45, reqWorld: 4 },
+    { id: "helmet_spartan", category: "helmet", value: "spartan", icon: "🏛", title: "Spartalı Komutan sorgucu", desc: "Gür kızıl tüylü antik gladyatör sorgucu.", cost: 60, reqWorld: 5 },
+    { id: "helmet_antennas", category: "helmet", value: "antennas", icon: "🤖", title: "Siber Mecha Antenleri", desc: "Uçlarında enerji küreleri parlayan çift mecha anteni.", cost: 75, reqWorld: 6 },
+    { id: "helmet_crown", category: "helmet", value: "crown", icon: "👑", title: "İmparatorluk Tacı", desc: "Parlayan saf altın ve yakut kraliyet tacı.", cost: 95, reqWorld: 8 },
+    { id: "helmet_wizard", category: "helmet", value: "wizard", icon: "🧙", title: "Karanlık Büyücü Şapkası", desc: "Altın kemerli mistik büyücü şapkası.", cost: 110, reqWorld: 9 },
+    { id: "helmet_skull", category: "helmet", value: "skull", icon: "💀", title: "Hayalet Kurukafa Maskesi", desc: "Korkutucu kemik zırhlı ölüm şövalyesi başlığı.", cost: 125, reqWorld: 11 },
+    { id: "helmet_halo", category: "helmet", value: "halo", icon: "😇", title: "Siber Başmelek Halkası", desc: "Miğferin üstünde süzülen kutsal enerji halkası.", cost: 145, reqWorld: 13 },
+    { id: "helmet_flames", category: "helmet", value: "flames", icon: "🔥", title: "Cehennem Alevi Tacı", desc: "Başı tamamen saran canlı plazma alevleri!", cost: 165, reqWorld: 14 },
 
     // ================= 2. BACK WEAPONS & WINGS (12 Çeşit) =================
-    { id: "gear_katana", category: "backGear", value: "katana", icon: "🗡", title: "Plazma Katana", desc: "Sırtta taşınan keskin enerji kılıcı.", cost: 0 },
-    { id: "gear_dual", category: "backGear", value: "dual_blades", icon: "⚔️", title: "Çift Lazer Hançeri", desc: "Çapraz kuşanılmış çift suikastçı bıçağı.", cost: 1 },
-    { id: "gear_bow", category: "backGear", value: "bow", icon: "🏹", title: "Neon Avcı Yayı", desc: "Enerji kirişli siber okçu yayı.", cost: 2 },
-    { id: "gear_axe", category: "backGear", value: "axe", icon: "🪓", title: "Dev Savaş Baltası", desc: "Ağır zırhları parçalayan çift taraflı cellat baltası.", cost: 2 },
-    { id: "gear_greatsword", category: "backGear", value: "greatsword", icon: "🗡️", title: "Titan Dev Kılıcı", desc: "Boyundan büyük rün işlemeli devasa şövalye kılıcı.", cost: 3 },
-    { id: "gear_scythe", category: "backGear", value: "scythe", icon: "⚰️", title: "Ölüm Meleği Tırpanı", desc: "Karanlık enerji yayan dev hilal tırpan.", cost: 3 },
-    { id: "gear_shuriken", category: "backGear", value: "shuriken", icon: "✴️", title: "Dönen Dev Ninja Yıldızı", desc: "Sırtın arkasında sürekli dönen dev enerji shuriken'i!", cost: 4 },
-    { id: "gear_jetpack", category: "backGear", value: "jetpack", icon: "🚀", title: "Çift Türbinli Jetpack", desc: "Altından sürekli mavi-turuncu roket ateşi püskürten jet çantası!", cost: 4 },
-    { id: "gear_spider", category: "backGear", value: "spider_legs", icon: "🕷", title: "Mekanik Örümcek Kolları", desc: "Sırttan çıkan 4 adet hareketli biyo-mekanik pençe bacak!", cost: 5 },
-    { id: "gear_wings", category: "backGear", value: "wings", icon: "🪽", title: "Siber Enerji Kanatları", desc: "Koşarken ve zıplarken çırpınan plazma kanatlar.", cost: 5 },
-    { id: "gear_dragon", category: "backGear", value: "dragon_wings", icon: "🐲", title: "Kızıl Ejderha Kanatları", desc: "Pençeli ve zarlı devasa karanlık ejderha kanatları.", cost: 6 },
-    { id: "gear_angel", category: "backGear", value: "angel_wings", icon: "👼", title: "Kutsal Başmelek Kanatları", desc: "Altın ve saf beyaz tüylerden oluşan ihtişamlı melek kanatları.", cost: 7 },
+    { id: "gear_katana", category: "backGear", value: "katana", icon: "🗡", title: "Plazma Katana", desc: "Sırtta taşınan keskin enerji kılıcı.", cost: 0, reqWorld: 1 },
+    { id: "gear_dual", category: "backGear", value: "dual_blades", icon: "⚔️", title: "Çift Lazer Hançeri", desc: "Çapraz kuşanılmış çift suikastçı bıçağı.", cost: 15, reqWorld: 1 },
+    { id: "gear_bow", category: "backGear", value: "bow", icon: "🏹", title: "Neon Avcı Yayı", desc: "Enerji kirişli siber okçu yayı.", cost: 28, reqWorld: 2 },
+    { id: "gear_axe", category: "backGear", value: "axe", icon: "🪓", title: "Dev Savaş Baltası", desc: "Ağır zırhları parçalayan çift taraflı cellat baltası.", cost: 40, reqWorld: 3 },
+    { id: "gear_greatsword", category: "backGear", value: "greatsword", icon: "🗡️", title: "Titan Dev Kılıcı", desc: "Boyundan büyük rün işlemeli devasa şövalye kılıcı.", cost: 55, reqWorld: 4 },
+    { id: "gear_scythe", category: "backGear", value: "scythe", icon: "⚰️", title: "Ölüm Meleği Tırpanı", desc: "Karanlık enerji yayan dev hilal tırpan.", cost: 70, reqWorld: 5 },
+    { id: "gear_shuriken", category: "backGear", value: "shuriken", icon: "✴️", title: "Dönen Dev Ninja Yıldızı", desc: "Sırtın arkasında sürekli dönen dev enerji shuriken'i!", cost: 85, reqWorld: 7 },
+    { id: "gear_jetpack", category: "backGear", value: "jetpack", icon: "🚀", title: "Çift Türbinli Jetpack", desc: "Altından sürekli mavi-turuncu roket ateşi püskürten jet çantası!", cost: 105, reqWorld: 8 },
+    { id: "gear_spider", category: "backGear", value: "spider_legs", icon: "🕷", title: "Mekanik Örümcek Kolları", desc: "Sırttan çıkan 4 adet hareketli biyo-mekanik pençe bacak!", cost: 120, reqWorld: 10 },
+    { id: "gear_wings", category: "backGear", value: "wings", icon: "🪽", title: "Siber Enerji Kanatları", desc: "Koşarken ve zıplarken çırpınan plazma kanatlar.", cost: 140, reqWorld: 11 },
+    { id: "gear_dragon", category: "backGear", value: "dragon_wings", icon: "🐲", title: "Kızıl Ejderha Kanatları", desc: "Pençeli ve zarlı devasa karanlık ejderha kanatları.", cost: 160, reqWorld: 13 },
+    { id: "gear_angel", category: "backGear", value: "angel_wings", icon: "👼", title: "Kutsal Başmelek Kanatları", desc: "Altın ve saf beyaz tüylerden oluşan ihtişamlı melek kanatları.", cost: 180, reqWorld: 15 },
 
     // ================= 3. ARMOR SKINS (12 Çeşit) =================
-    { id: "skin_cyan", category: "skin", value: "cyan", icon: "💠", title: "Gölge Mavisi", desc: "Klasik neon mavi mağara şövalyesi zırhı.", cost: 0 },
-    { id: "skin_crimson", category: "skin", value: "crimson", icon: "🩸", title: "Kızıl Baron", desc: "Kızıl neon ve koyu yakut zırh kaplaması.", cost: 1 },
-    { id: "skin_emerald", category: "skin", value: "emerald", icon: "❇️", title: "Zümrüt Suikastçı", desc: "Antik zümrüt parıltılı orman muhafızı zırhı.", cost: 2 },
-    { id: "skin_arctic", category: "skin", value: "arctic", icon: "❄️", title: "Buzul Şövalyesi", desc: "Saf beyaz ve buz mavisi kristal zırh.", cost: 2 },
-    { id: "skin_toxic", category: "skin", value: "toxic", icon: "☣️", title: "Radyoaktif Biyo-Zırh", desc: "Fosforlu asit yeşili siber-simbiyot zırhı.", cost: 2 },
-    { id: "skin_sakura", category: "skin", value: "sakura", icon: "🌸", title: "Pembe Samuray (Sakura)", desc: "Kiraz çiçeği pembesi ve bordo samuray zırhı.", cost: 3 },
-    { id: "skin_stealth", category: "skin", value: "stealth", icon: "⚔️", title: "Gece Hayaleti (Stealth)", desc: "Mat karbon siyahı ve gümüş gizli operasyon zırhı.", cost: 3 },
-    { id: "skin_violet", category: "skin", value: "violet", icon: "🔮", title: "Boşluk Muhafızı", desc: "Derin mor neon enerji zırhı.", cost: 3 },
-    { id: "skin_magma", category: "skin", value: "magma", icon: "🌋", title: "Magma Titanı", desc: "Erimiş lav turuncusu ve volkanik kaya zırhı.", cost: 4 },
-    { id: "skin_galaxy", category: "skin", value: "galaxy", icon: "🌌", title: "Kozmik Galaksi", desc: "Yıldız tozu pembesi ve derin uzay laciverti zırh.", cost: 4 },
-    { id: "skin_gold", category: "skin", value: "gold", icon: "🌟", title: "Altın Hükümdar", desc: "Efsanevi 24 ayar altın kaplama imparator zırhı.", cost: 5 },
-    { id: "skin_rainbow", category: "skin", value: "rainbow", icon: "🌈", title: "RGB Gökkuşağı (Canlı Renk)", desc: "Oyun içinde saniye saniye renk değiştiren efsanevi RGB zırh!", cost: 7 },
+    { id: "skin_cyan", category: "skin", value: "cyan", icon: "💠", title: "Gölge Mavisi", desc: "Klasik neon mavi mağara şövalyesi zırhı.", cost: 0, reqWorld: 1 },
+    { id: "skin_crimson", category: "skin", value: "crimson", icon: "🩸", title: "Kızıl Baron", desc: "Kızıl neon ve koyu yakut zırh kaplaması.", cost: 10, reqWorld: 1 },
+    { id: "skin_emerald", category: "skin", value: "emerald", icon: "❇️", title: "Zümrüt Suikastçı", desc: "Antik zümrüt parıltılı orman muhafızı zırhı.", cost: 22, reqWorld: 2 },
+    { id: "skin_arctic", category: "skin", value: "arctic", icon: "❄️", title: "Buzul Şövalyesi", desc: "Saf beyaz ve buz mavisi kristal zırh.", cost: 34, reqWorld: 3 },
+    { id: "skin_toxic", category: "skin", value: "toxic", icon: "☣️", title: "Radyoaktif Biyo-Zırh", desc: "Fosforlu asit yeşili siber-simbiyot zırhı.", cost: 48, reqWorld: 4 },
+    { id: "skin_sakura", category: "skin", value: "sakura", icon: "🌸", title: "Pembe Samuray (Sakura)", desc: "Kiraz çiçeği pembesi ve bordo samuray zırhı.", cost: 62, reqWorld: 5 },
+    { id: "skin_stealth", category: "skin", value: "stealth", icon: "⚔️", title: "Gece Hayaleti (Stealth)", desc: "Mat karbon siyahı ve gümüş gizli operasyon zırhı.", cost: 78, reqWorld: 6 },
+    { id: "skin_violet", category: "skin", value: "violet", icon: "🔮", title: "Boşluk Muhafızı", desc: "Derin mor neon enerji zırhı.", cost: 95, reqWorld: 8 },
+    { id: "skin_magma", category: "skin", value: "magma", icon: "🌋", title: "Magma Titanı", desc: "Erimiş lav turuncusu ve volkanik kaya zırhı.", cost: 115, reqWorld: 9 },
+    { id: "skin_galaxy", category: "skin", value: "galaxy", icon: "🌌", title: "Kozmik Galaksi", desc: "Yıldız tozu pembesi ve derin uzay laciverti zırh.", cost: 135, reqWorld: 11 },
+    { id: "skin_gold", category: "skin", value: "gold", icon: "🌟", title: "Altın Hükümdar", desc: "Efsanevi 24 ayar altın kaplama imparator zırhı.", cost: 155, reqWorld: 13 },
+    { id: "skin_rainbow", category: "skin", value: "rainbow", icon: "🌈", title: "RGB Gökkuşağı (Canlı Renk)", desc: "Oyun içinde saniye saniye renk değiştiren efsanevi RGB zırh!", cost: 175, reqWorld: 15 },
 
     // ================= 4. VISORS & EYES (10 Çeşit) =================
-    { id: "visor_slit", category: "visor", value: "slit", icon: "➖", title: "Klasik Şövalye Vizörü", desc: "Yatay keskin lazer vizör çizgisi.", cost: 0 },
-    { id: "visor_cyclops", category: "visor", value: "cyclops", icon: "🔴", title: "Tepegöz Lazer Merceği", desc: "Ortada parlayan tekil hedefleme merceği.", cost: 1 },
-    { id: "visor_dual", category: "visor", value: "dual_eyes", icon: "👀", title: "Çift Avcı Gözü", desc: "Karanlıkta parlayan yırtıcı çift göz.", cost: 1 },
-    { id: "visor_x", category: "visor", value: "x_visor", icon: "✖️", title: "X-Suikastçı Vizörü", desc: "Çapraz kesik neon X işareti.", cost: 2 },
-    { id: "visor_shades", category: "visor", value: "shades", icon: "🕶", title: "Siber Güneş Gözlüğü", desc: "Parlak yansımalı havalı siberpunk gözlük.", cost: 2 },
-    { id: "visor_robo", category: "visor", value: "robo_grid", icon: "📟", title: "Dijital Matrix Izgarası", desc: "4 noktalı taktiksel robotik sensör ekranı.", cost: 2 },
-    { id: "visor_heart", category: "visor", value: "heart_visor", icon: "💗", title: "Neon Kalp Gözü", desc: "Parlayan pembe kalp şeklinde vizör.", cost: 3 },
-    { id: "visor_sharingan", category: "visor", value: "sharingan", icon: "👁️", title: "Kızıl Mistik Göz", desc: "Hipnotize edici kızıl halka göz.", cost: 3 },
-    { id: "visor_flame", category: "visor", value: "flame_eyes", icon: "🔥", title: "Alev Saçan Gözler", desc: "Vizörden dışarı taşan öfkeli ateş izleri.", cost: 4 },
-    { id: "visor_void", category: "visor", value: "void_gaze", icon: "🕳", title: "Üçlü Boşluk Gözü", desc: "Alında üçüncü göz açan karanlık enerji bakışı.", cost: 5 },
+    { id: "visor_slit", category: "visor", value: "slit", icon: "➖", title: "Klasik Şövalye Vizörü", desc: "Yatay keskin lazer vizör çizgisi.", cost: 0, reqWorld: 1 },
+    { id: "visor_cyclops", category: "visor", value: "cyclops", icon: "🔴", title: "Tepegöz Lazer Merceği", desc: "Ortada parlayan tekil hedefleme merceği.", cost: 10, reqWorld: 1 },
+    { id: "visor_dual", category: "visor", value: "dual_eyes", icon: "👀", title: "Çift Avcı Gözü", desc: "Karanlıkta parlayan yırtıcı çift göz.", cost: 18, reqWorld: 2 },
+    { id: "visor_x", category: "visor", value: "x_visor", icon: "✖️", title: "X-Suikastçı Vizörü", desc: "Çapraz kesik neon X işareti.", cost: 30, reqWorld: 3 },
+    { id: "visor_shades", category: "visor", value: "shades", icon: "🕶", title: "Siber Güneş Gözlüğü", desc: "Parlak yansımalı havalı siberpunk gözlük.", cost: 44, reqWorld: 4 },
+    { id: "visor_robo", category: "visor", value: "robo_grid", icon: "📟", title: "Dijital Matrix Izgarası", desc: "4 noktalı taktiksel robotik sensör ekranı.", cost: 58, reqWorld: 5 },
+    { id: "visor_heart", category: "visor", value: "heart_visor", icon: "💗", title: "Neon Kalp Gözü", desc: "Parlayan pembe kalp şeklinde vizör.", cost: 75, reqWorld: 7 },
+    { id: "visor_sharingan", category: "visor", value: "sharingan", icon: "👁️", title: "Kızıl Mistik Göz", desc: "Hipnotize edici kızıl halka göz.", cost: 95, reqWorld: 9 },
+    { id: "visor_flame", category: "visor", value: "flame_eyes", icon: "🔥", title: "Alev Saçan Gözler", desc: "Vizörden dışarı taşan öfkeli ateş izleri.", cost: 115, reqWorld: 11 },
+    { id: "visor_void", category: "visor", value: "void_gaze", icon: "🕳", title: "Üçlü Boşluk Gözü", desc: "Alında üçüncü göz açan karanlık enerji bakışı.", cost: 140, reqWorld: 13 },
 
     // ================= 5. AURAS & EFFECTS (10 Çeşit) =================
-    { id: "aura_none", category: "aura", value: "none", icon: "⭕", title: "Aura Yok", desc: "Sade görünüm, ekstra efekt yok.", cost: 0 },
-    { id: "aura_stars", category: "aura", value: "stars", icon: "✨", title: "Yıldız Tozu Parıltısı", desc: "Karakterin etrafında dönen altın yıldız kristalleri.", cost: 2 },
-    { id: "aura_sakura", category: "aura", value: "sakura_petals", icon: "🌸", title: "Sakura Yaprak Fırtınası", desc: "Etrafında uçuşan pembe kiraz çiçeği yaprakları.", cost: 2 },
-    { id: "aura_dark", category: "aura", value: "dark_mist", icon: "🌑", title: "Karanlık Gölge Sisi", desc: "Ayaklardan yükselen gizemli mor-siyah gölge dumanı.", cost: 3 },
-    { id: "aura_emerald", category: "aura", value: "emerald_rain", icon: "❖", title: "Antik Zümrüt Yağmuru", desc: "Karakterin etrafında süzülen mini zümrüt kristalleri.", cost: 3 },
-    { id: "aura_fire", category: "aura", value: "fire_aura", icon: "🔥", title: "Süper Saiyan Alev Aurası", desc: "Karakteri tamamen saran yükselen alev dalgaları!", cost: 4 },
-    { id: "aura_lightning", category: "aura", value: "lightning", icon: "⚡", title: "Yıldırım & Elektrik Alanı", desc: "Zırhın etrafında çakan yüksek voltajlı şimşekler!", cost: 4 },
-    { id: "aura_souls", category: "aura", value: "soul_orbs", icon: "🔮", title: "Mistik Ruh Küreleri", desc: "Yörüngede dönen 3 adet koruyucu hayalet küresi.", cost: 5 },
-    { id: "aura_cyber", category: "aura", value: "cyber_rings", icon: "🪐", title: "Hologram Siber Halkalar", desc: "Karakteri tarayan çift katmanlı neon enerji çemberi.", cost: 5 },
-    { id: "aura_rainbow", category: "aura", value: "rainbow_trail", icon: "🌈", title: "Kozmik Gökkuşağı Aurası", desc: "Renk değiştiren üçlü prizma enerji halkası!", cost: 6 },
+    { id: "aura_none", category: "aura", value: "none", icon: "⭕", title: "Aura Yok", desc: "Sade görünüm, ekstra efekt yok.", cost: 0, reqWorld: 1 },
+    { id: "aura_stars", category: "aura", value: "stars", icon: "✨", title: "Yıldız Tozu Parıltısı", desc: "Karakterin etrafında dönen altın yıldız kristalleri.", cost: 16, reqWorld: 1 },
+    { id: "aura_sakura", category: "aura", value: "sakura_petals", icon: "🌸", title: "Sakura Yaprak Fırtınası", desc: "Etrafında uçuşan pembe kiraz çiçeği yaprakları.", cost: 28, reqWorld: 2 },
+    { id: "aura_dark", category: "aura", value: "dark_mist", icon: "🌑", title: "Karanlık Gölge Sisi", desc: "Ayaklardan yükselen gizemli mor-siyah gölge dumanı.", cost: 42, reqWorld: 3 },
+    { id: "aura_emerald", category: "aura", value: "emerald_rain", icon: "❖", title: "Antik Zümrüt Yağmuru", desc: "Karakterin etrafında süzülen mini zümrüt kristalleri.", cost: 58, reqWorld: 5 },
+    { id: "aura_fire", category: "aura", value: "fire_aura", icon: "🔥", title: "Süper Saiyan Alev Aurası", desc: "Karakteri tamamen saran yükselen alev dalgaları!", cost: 76, reqWorld: 7 },
+    { id: "aura_lightning", category: "aura", value: "lightning", icon: "⚡", title: "Yıldırım & Elektrik Alanı", desc: "Zırhın etrafında çakan yüksek voltajlı şimşekler!", cost: 95, reqWorld: 9 },
+    { id: "aura_souls", category: "aura", value: "soul_orbs", icon: "🔮", title: "Mistik Ruh Küreleri", desc: "Yörüngede dönen 3 adet koruyucu hayalet küresi.", cost: 115, reqWorld: 11 },
+    { id: "aura_cyber", category: "aura", value: "cyber_rings", icon: "🪐", title: "Hologram Siber Halkalar", desc: "Karakteri tarayan çift katmanlı neon enerji çemberi.", cost: 140, reqWorld: 13 },
+    { id: "aura_rainbow", category: "aura", value: "rainbow_trail", icon: "🌈", title: "Kozmik Gökkuşağı Aurası", desc: "Renk değiştiren üçlü prizma enerji halkası!", cost: 165, reqWorld: 15 },
 
     // ================= 6. CAPES (10 Çeşit) =================
-    { id: "cape_pink", category: "cape", value: "#ff2a85", icon: "🧣", title: "Neon Pembe Pelerin", desc: "Klasik yüksek kontrastlı pembe pelerin.", cost: 0 },
-    { id: "cape_gold", category: "cape", value: "#ffd166", icon: "🔥", title: "Altın Alev Pelerin", desc: "Parlayan altın sarısı kraliyet pelerini.", cost: 1 },
-    { id: "cape_emerald", category: "cape", value: "#06d6a0", icon: "🍃", title: "Zümrüt Yeşili Pelerin", desc: "Biyolüminesan yeşil pelerin.", cost: 1 },
-    { id: "cape_cyan", category: "cape", value: "#00f2fe", icon: "❄️", title: "Buz Mavisi Pelerin", desc: "Soğuk plazma mavisi pelerin.", cost: 2 },
-    { id: "cape_purple", category: "cape", value: "#b537f2", icon: "⚡", title: "Mor Fırtına Pelerin", desc: "Karanlık enerji moru pelerin.", cost: 2 },
-    { id: "cape_orange", category: "cape", value: "#ff5400", icon: "🌋", title: "Volkanik Turuncu Pelerin", desc: "Kızgın lav turuncusu pelerin.", cost: 2 },
-    { id: "cape_crimson", category: "cape", value: "#ef233c", icon: "🩸", title: "Kan Kırmızısı Pelerin", desc: "Asil şövalye kırmızısı pelerin.", cost: 2 },
-    { id: "cape_white", category: "cape", value: "#ffffff", icon: "🕊", title: "Saf Beyaz Işık Pelerini", desc: "Karanlıkta parlayan bembeyaz pelerin.", cost: 3 },
-    { id: "cape_toxic", category: "cape", value: "#aacc00", icon: "☣️", title: "Neon Asit Pelerini", desc: "Parlak fıstık yeşili siber pelerin.", cost: 3 },
-    { id: "cape_rainbow", category: "cape", value: "rainbow", icon: "🌈", title: "Gökkuşağı Tayf Pelerini", desc: "Dalgalandıkça renk değiştiren efsanevi RGB pelerin!", cost: 5 },
+    { id: "cape_pink", category: "cape", value: "#ff2a85", icon: "🧣", title: "Neon Pembe Pelerin", desc: "Klasik yüksek kontrastlı pembe pelerin.", cost: 0, reqWorld: 1 },
+    { id: "cape_gold", category: "cape", value: "#ffd166", icon: "🔥", title: "Altın Alev Pelerin", desc: "Parlayan altın sarısı kraliyet pelerini.", cost: 10, reqWorld: 1 },
+    { id: "cape_emerald", category: "cape", value: "#06d6a0", icon: "🍃", title: "Zümrüt Yeşili Pelerin", desc: "Biyolüminesan yeşil pelerin.", cost: 20, reqWorld: 2 },
+    { id: "cape_cyan", category: "cape", value: "#00f2fe", icon: "❄️", title: "Buz Mavisi Pelerin", desc: "Soğuk plazma mavisi pelerin.", cost: 32, reqWorld: 3 },
+    { id: "cape_purple", category: "cape", value: "#b537f2", icon: "⚡", title: "Mor Fırtına Pelerin", desc: "Karanlık enerji moru pelerin.", cost: 45, reqWorld: 4 },
+    { id: "cape_orange", category: "cape", value: "#ff5400", icon: "🌋", title: "Volkanik Turuncu Pelerin", desc: "Kızgın lav turuncusu pelerin.", cost: 60, reqWorld: 6 },
+    { id: "cape_crimson", category: "cape", value: "#ef233c", icon: "🩸", title: "Kan Kırmızısı Pelerin", desc: "Asil şövalye kırmızısı pelerin.", cost: 78, reqWorld: 8 },
+    { id: "cape_white", category: "cape", value: "#ffffff", icon: "🕊", title: "Saf Beyaz Işık Pelerini", desc: "Karanlıkta parlayan bembeyaz pelerin.", cost: 95, reqWorld: 10 },
+    { id: "cape_toxic", category: "cape", value: "#aacc00", icon: "☣️", title: "Neon Asit Pelerini", desc: "Parlak fıstık yeşili siber pelerin.", cost: 118, reqWorld: 12 },
+    { id: "cape_rainbow", category: "cape", value: "rainbow", icon: "🌈", title: "Gökkuşağı Tayf Pelerini", desc: "Dalgalandıkça renk değiştiren efsanevi RGB pelerin!", cost: 155, reqWorld: 15 },
     { id: "helmet_vip_quantum_crown", category: "helmet", value: "vip_quantum_crown", icon: "👑", title: "VIP Kuantum İmparator Tacı", desc: "VIP Pass'e özel yüzen 3 sivri uçlu holografik altın-turkuaz taç.", cost: 0, vipOnly: true },
     { id: "helmet_vip_dragon_helm", category: "helmet", value: "vip_dragon_helm", icon: "🐉", title: "VIP Ejder Lordu Boynuzu", desc: "VIP Pass'e özel mor-altın kıvrımlı zümrüt mücevherli ejder miğferi.", cost: 0, vipOnly: true },
     { id: "gear_vip_phoenix_wings", category: "backGear", value: "vip_phoenix_wings", icon: "🔥", title: "VIP Anka Alev Kanatları", desc: "VIP Pass'e özel köz alevli siber anka kanatları (Süzülüş + Zıplama).", cost: 0, vipOnly: true },
@@ -574,7 +641,7 @@ const LANG_DICT = {
             "Radyoaktif Mağara", "Başa Sar!", "Görünmez Çukur", "Üçlü İhanet", "Nükleer Cellat ☠",
             "Sinir Krizi", "Atom Yağmuru", "Sabır Testi", "Son Şaka", "Trol İmparator 👑"
         ],
-        tabs: ["👑 Miğfer (14)", "⚔️ Silah & Kanat (14)", "🛡 Zırh (14)", "👁 Göz & Vizör (12)", "✨ Aura & Efekt (12)", "🧣 Pelerin (12)", "⚡ Güçlendirme (10)"]
+        tabs: ["👑 Miğfer (14)", "⚔️ Silah & Kanat (14)", "🛡 Zırh (14)", "👁 Göz & Vizör (12)", "✨ Aura & Efekt (12)", "🧣 Pelerin (12)", "⚡ Güçlendirme (11)"]
     },
     ru: {
         gameTitle: "Marinext 2100",
@@ -665,7 +732,7 @@ const LANG_DICT = {
             "Радио-Пещера", "Назад на Старт!", "Невидимая Яма", "Тройной Обман", "Ядерный Палач ☠",
             "Нервный Срыв", "Атомный Дождь", "Тест Терпения", "Последняя Шутка", "Тролль-Император 👑"
         ],
-        tabs: ["👑 Шлем (14)", "⚔️ Оружие и Крылья (14)", "🛡 Броня (14)", "👁 Визор (12)", "✨ Аура (12)", "🧣 Плащ (12)", "⚡ Улучшения (10)"]
+        tabs: ["👑 Шлем (14)", "⚔️ Оружие и Крылья (14)", "🛡 Броня (14)", "👁 Визор (12)", "✨ Аура (12)", "🧣 Плащ (12)", "⚡ Улучшения (11)"]
     },
     en: {
         gameTitle: "Marinext 2100",
@@ -756,7 +823,7 @@ const LANG_DICT = {
             "Radioactive Cave", "Back to Start!", "Hidden Pit", "Triple Betrayal", "Nuclear Boss ☠",
             "Rage Quit", "Atom Rain", "Patience Test", "Final Prank", "Troll Emperor 👑"
         ],
-        tabs: ["👑 Helmet (14)", "⚔️ Weapon & Wings (14)", "🛡 Armor (14)", "👁 Visor (12)", "✨ Aura (12)", "🧣 Cape (12)", "⚡ Upgrades (10)"]
+        tabs: ["👑 Helmet (14)", "⚔️ Weapon & Wings (14)", "🛡 Armor (14)", "👁 Visor (12)", "✨ Aura (12)", "🧣 Cape (12)", "⚡ Upgrades (11)"]
     },
     it: {
         gameTitle: "Marinext 2100",
@@ -847,7 +914,7 @@ const LANG_DICT = {
             "Grotta Radio", "Torna all'Inizio!", "Fossa Invisibile", "Triplo Inganno", "Boia Nucleare ☠",
             "Crisi di Nervi", "Pioggia Atomica", "Test Pazienza", "Ultimo Scherzo", "Imperatore Troll 👑"
         ],
-        tabs: ["👑 Elmo (14)", "⚔️ Armi e Ali (14)", "🛡 Armatura (14)", "👁 Visiera (12)", "✨ Aura (12)", "🧣 Mantello (12)", "⚡ Potenziamenti (10)"]
+        tabs: ["👑 Elmo (14)", "⚔️ Armi e Ali (14)", "🛡 Armatura (14)", "👁 Visiera (12)", "✨ Aura (12)", "🧣 Mantello (12)", "⚡ Potenziamenti (11)"]
     },
     es: {
         gameTitle: "Marinext 2100",
@@ -938,7 +1005,7 @@ const LANG_DICT = {
             "Cueva Radio", "¡Al Inicio!", "Foso Oculto", "Triple Traición", "Verdugo Nuclear ☠",
             "Crisis Nerviosa", "Lluvia Atómica", "Test Paciencia", "Broma Final", "Emperador Trol 👑"
         ],
-        tabs: ["👑 Casco (14)", "⚔️ Armas y Alas (14)", "🛡 Armadura (14)", "👁 Visor (12)", "✨ Aura (12)", "🧣 Capa (12)", "⚡ Mejoras (10)"]
+        tabs: ["👑 Casco (14)", "⚔️ Armas y Alas (14)", "🛡 Armadura (14)", "👁 Visor (12)", "✨ Aura (12)", "🧣 Capa (12)", "⚡ Mejoras (11)"]
     },
     fr: {
         gameTitle: "Marinext 2100",
@@ -1029,7 +1096,7 @@ const LANG_DICT = {
             "Grotte Radio", "Retour Départ !", "Fosse Cachée", "Triple Trahison", "Bourreau Nucléaire ☠",
             "Crise de Nerfs", "Pluie Atomique", "Test Patience", "Farce Finale", "Empereur Troll 👑"
         ],
-        tabs: ["👑 Casque (14)", "⚔️ Armes & Ailes (14)", "🛡 Armure (14)", "👁 Visière (12)", "✨ Aura (12)", "🧣 Cape (12)", "⚡ Améliorations (10)"]
+        tabs: ["👑 Casque (14)", "⚔️ Armes & Ailes (14)", "🛡 Armure (14)", "👁 Visière (12)", "✨ Aura (12)", "🧣 Cape (12)", "⚡ Améliorations (11)"]
     },
     ko: {
         gameTitle: "Marinext 2100",
@@ -1120,7 +1187,7 @@ const LANG_DICT = {
             "방사능 동굴", "처음으로!", "보이지 않는 구덩이", "삼중 배신", "핵 처형자 ☠",
             "분노 폭발", "우라늄 폭우", "인내심 테스트", "마지막 장난", "트롤 황제 👑"
         ],
-        tabs: ["👑 투구 (14)", "⚔️ 무기 & 날개 (14)", "🛡 갑옷 (14)", "👁 바이저 (12)", "✨ 오라 (12)", "🧣 망토 (12)", "⚡ 강화 (10)"]
+        tabs: ["👑 투구 (14)", "⚔️ 무기 & 날개 (14)", "🛡 갑옷 (14)", "👁 바이저 (12)", "✨ 오라 (12)", "🧣 망토 (12)", "⚡ 강화 (11)"]
     },
     zh: {
         gameTitle: "Marinext 2100",
@@ -1211,7 +1278,7 @@ const LANG_DICT = {
             "辐射洞穴", "回到起点！", "隐形深坑", "三重背叛", "核能行刑者 ☠",
             "暴怒崩溃", "原子暴雨", "耐心测试", "终极恶作剧", "整蛊大帝 👑"
         ],
-        tabs: ["👑 头盔 (14)", "⚔️ 武器与翅膀 (14)", "🛡 装甲 (14)", "👁 面罩 (12)", "✨ 光环 (12)", "🧣 披风 (12)", "⚡ 强化 (10)"]
+        tabs: ["👑 头盔 (14)", "⚔️ 武器与翅膀 (14)", "🛡 装甲 (14)", "👁 面罩 (12)", "✨ 光环 (12)", "🧣 披风 (12)", "⚡ 强化 (11)"]
     },
     ja: {
         gameTitle: "Marinext 2100",
@@ -1302,7 +1369,7 @@ const LANG_DICT = {
             "放射能の洞窟", "振り出しへ！", "見えない落とし穴", "三重の裏切り", "核の処刑人 ☠",
             "激怒の陸橋", "アトムの豪雨", "忍耐テスト", "最後の悪戯", "トロール皇帝 👑"
         ],
-        tabs: ["👑 兜 (14)", "⚔️ 武器＆翼 (14)", "🛡 鎧 (14)", "👁 バイザー (12)", "✨ オーラ (12)", "🧣 マント (12)", "⚡ 強化 (10)"]
+        tabs: ["👑 兜 (14)", "⚔️ 武器＆翼 (14)", "🛡 鎧 (14)", "👁 バイザー (12)", "✨ オーラ (12)", "🧣 マント (12)", "⚡ 強化 (11)"]
     }
 };
 if (typeof window !== "undefined" && typeof window.ensureFullLangDict === "function") {
@@ -1597,9 +1664,11 @@ class Game {
         this.uraniumExplosions = [];
         this.pendingTrollDeathTimer = 0;
 
-        this.walletCoins = 0;
-        this.walletEmeralds = 8; // Give 8 starter Ancient Emeralds so player can immediately try multiple items!
-        this.walletGoldCoins = 30; // Starter Coin (🪙) for Character Changing!
+        this.walletCoins = 10;
+        this.walletEmeralds = 8; // Starter Ancient Emeralds for early studio try-out
+        this.walletGoldCoins = 40; // Starter Coin for Hero Character studio
+        this.economyVersion = CURRENT_ECONOMY_VERSION;
+        this.claimedMilestones = [];
         this.collectedGoldCoins = 0;
         this.ownedCharacters = ["default"];
         this.equippedHeroChar = "default";
@@ -1674,6 +1743,7 @@ class Game {
         this.risingHazard = null;
         this.phaseBlocks = [];
         this.crackedBlocks = [];
+        this.gravityZones = [];
         this.reverseGravityZones = [];
         this.relicChests = [];
         this.sealKeys = [];
@@ -2188,9 +2258,11 @@ class Game {
         this.act2UnlockedAbilities = { dash: false, slam: false, timeSlow: false, companionDrone: false };
         this.act2RelicsOpened = {};
         this._devAct2Override = false;
-        this.walletCoins = 0;
+        this.walletCoins = 10;
         this.walletEmeralds = 8;
-        this.walletGoldCoins = 30;
+        this.walletGoldCoins = 40;
+        this.economyVersion = CURRENT_ECONOMY_VERSION;
+        this.claimedMilestones = [];
         this.collectedGoldCoins = 0;
         this.totalCampaignScore = 0;
         this.bestSpeedrunMs = 0;
@@ -2431,26 +2503,59 @@ class Game {
         }
         const loadedStars = Array.isArray(data.starsPerLevel) ? data.starsPerLevel : [];
         this.starsPerLevel = Array.from({ length: 100 }, (_, i) => Math.max(0, Math.min(3, Number(loadedStars[i]) || 0)));
-        this.walletCoins = Math.max(0, Number(data.walletCoins ?? 0));
-        this.walletEmeralds = Math.max(0, Number(data.walletEmeralds ?? 8));
-        this.walletGoldCoins = Math.max(0, Number(data.walletGoldCoins ?? 30));
-        this.ownedCharacters = Array.isArray(data.ownedCharacters) && data.ownedCharacters.length > 0
-            ? Array.from(new Set(["default", ...data.ownedCharacters]))
-            : ["default"];
-        this.equippedHeroChar = data.equippedHeroChar || "default";
         const defaultItems = ["skin_cyan", "helmet_crest", "gear_katana", "visor_slit", "aura_none", "cape_pink"];
-        this.ownedItems = Array.isArray(data.ownedItems) && data.ownedItems.length > 0
-            ? Array.from(new Set([...defaultItems, ...data.ownedItems]))
-            : defaultItems;
-        this.disabledUpgrades = Array.isArray(data.disabledUpgrades) ? Array.from(new Set(data.disabledUpgrades)) : [];
-        this.enabledVipUpgrades = Array.isArray(data.enabledVipUpgrades) ? Array.from(new Set(data.enabledVipUpgrades)) : [];
-        this.enabledVipMk2 = Array.isArray(data.enabledVipMk2) ? Array.from(new Set(data.enabledVipMk2)) : [];
-        this.equippedSkin = data.equippedSkin || "cyan";
-        this.equippedHelmet = data.equippedHelmet || "crest";
-        this.equippedBackGear = data.equippedBackGear || "katana";
-        this.equippedVisor = data.equippedVisor || "slit";
-        this.equippedAura = data.equippedAura || "none";
-        this.equippedCape = data.equippedCape || "#ff2a85";
+        const incomingEconVer = Number(data.economyVersion) || 1;
+        this.act2Unlocked = Boolean(data.act2Unlocked);
+        this.act2CelebrationClaimed = Boolean(data.act2CelebrationClaimed);
+        this.unlockedAct2Levels = Math.max(1, Math.min(50, Number(data.unlockedAct2Levels) || 1));
+
+        if (incomingEconVer < CURRENT_ECONOMY_VERSION) {
+            // Clean Economy v2 migration: preserve progression/stars/entitlements/profile, reset old trivial unlocks
+            this.economyVersion = CURRENT_ECONOMY_VERSION;
+            this.walletCoins = 10;
+            this.walletEmeralds = 8;
+            this.walletGoldCoins = 40;
+            this.ownedCharacters = ["default"];
+            this.equippedHeroChar = "default";
+            this.ownedItems = [...defaultItems];
+            this.disabledUpgrades = [];
+            this.enabledVipUpgrades = [];
+            this.enabledVipMk2 = [];
+            this.equippedSkin = "cyan";
+            this.equippedHelmet = "crest";
+            this.equippedBackGear = "katana";
+            this.equippedVisor = "slit";
+            this.equippedAura = "none";
+            this.equippedCape = "#ff2a85";
+            const maxClearedCamp = Math.max(0, this.unlockedLevels - 1);
+            const maxClearedAll = this.act2Unlocked ? (100 + Math.max(0, this.unlockedAct2Levels - 1)) : maxClearedCamp;
+            this.claimedMilestones = TOURNAMENT_MILESTONES
+                .filter((m) => m.level <= maxClearedAll)
+                .map((m) => m.id);
+            this._needsHealedCloudResync = true;
+        } else {
+            this.economyVersion = incomingEconVer;
+            this.walletCoins = Math.max(0, Number(data.walletCoins ?? 10));
+            this.walletEmeralds = Math.max(0, Number(data.walletEmeralds ?? 8));
+            this.walletGoldCoins = Math.max(0, Number(data.walletGoldCoins ?? 40));
+            this.ownedCharacters = Array.isArray(data.ownedCharacters) && data.ownedCharacters.length > 0
+                ? Array.from(new Set(["default", ...data.ownedCharacters]))
+                : ["default"];
+            this.equippedHeroChar = data.equippedHeroChar || "default";
+            this.ownedItems = Array.isArray(data.ownedItems) && data.ownedItems.length > 0
+                ? Array.from(new Set([...defaultItems, ...data.ownedItems]))
+                : [...defaultItems];
+            this.disabledUpgrades = Array.isArray(data.disabledUpgrades) ? Array.from(new Set(data.disabledUpgrades)) : [];
+            this.enabledVipUpgrades = Array.isArray(data.enabledVipUpgrades) ? Array.from(new Set(data.enabledVipUpgrades)) : [];
+            this.enabledVipMk2 = Array.isArray(data.enabledVipMk2) ? Array.from(new Set(data.enabledVipMk2)) : [];
+            this.equippedSkin = data.equippedSkin || "cyan";
+            this.equippedHelmet = (typeof data.equippedHelmet === "string" && data.equippedHelmet.length) ? data.equippedHelmet : "crest";
+            this.equippedBackGear = (typeof data.equippedBackGear === "string" && data.equippedBackGear.length) ? data.equippedBackGear : "katana";
+            this.equippedVisor = (typeof data.equippedVisor === "string" && data.equippedVisor.length) ? data.equippedVisor : "slit";
+            this.equippedAura = (typeof data.equippedAura === "string" && data.equippedAura.length) ? data.equippedAura : "none";
+            this.equippedCape = (typeof data.equippedCape === "string" && data.equippedCape.length) ? data.equippedCape : "#ff2a85";
+            this.claimedMilestones = Array.isArray(data.claimedMilestones) ? Array.from(new Set(data.claimedMilestones)) : [];
+        }
         this.playerName = data.playerName || "Gölge Şövalye";
         this.selectedAvatarId = data.selectedAvatarId || "av_1";
         if (data.langManual === true && data.lang && LANG_DICT[data.lang]) {
@@ -2592,12 +2697,30 @@ class Game {
             ...(a.act2RelicsOpened && typeof a.act2RelicsOpened === "object" ? a.act2RelicsOpened : {}),
             ...(b.act2RelicsOpened && typeof b.act2RelicsOpened === "object" ? b.act2RelicsOpened : {})
         };
-        const chars = Array.from(new Set(["default", ...(a.ownedCharacters || []), ...(b.ownedCharacters || [])]));
-        const items = Array.from(new Set([
-            "skin_cyan", "helmet_crest", "gear_katana", "visor_slit", "aura_none", "cape_pink",
-            ...(a.ownedItems || []),
-            ...(b.ownedItems || [])
-        ]));
+        const econA = Number(a.economyVersion) || 1;
+        const econB = Number(b.economyVersion) || 1;
+        const useV2FromA = econA >= CURRENT_ECONOMY_VERSION && econB < CURRENT_ECONOMY_VERSION;
+        const useV2FromB = econB >= CURRENT_ECONOMY_VERSION && econA < CURRENT_ECONOMY_VERSION;
+        const defaultStartItems = ["skin_cyan", "helmet_crest", "gear_katana", "visor_slit", "aura_none", "cape_pink"];
+        let chars, items, mergedWalletCoins, mergedWalletEmeralds, mergedWalletGold, mergedMilestones, mergedEconVer;
+        if (useV2FromA || useV2FromB) {
+            const v2Src = useV2FromA ? a : b;
+            mergedEconVer = Number(v2Src.economyVersion) || CURRENT_ECONOMY_VERSION;
+            chars = Array.from(new Set(["default", ...(v2Src.ownedCharacters || [])]));
+            items = Array.from(new Set([...defaultStartItems, ...(v2Src.ownedItems || [])]));
+            mergedWalletCoins = Number(v2Src.walletCoins ?? 10);
+            mergedWalletEmeralds = Number(v2Src.walletEmeralds ?? 8);
+            mergedWalletGold = Number(v2Src.walletGoldCoins ?? 40);
+            mergedMilestones = Array.isArray(v2Src.claimedMilestones) ? Array.from(new Set(v2Src.claimedMilestones)) : [];
+        } else {
+            mergedEconVer = Math.max(econA, econB, CURRENT_ECONOMY_VERSION);
+            chars = Array.from(new Set(["default", ...(a.ownedCharacters || []), ...(b.ownedCharacters || [])]));
+            items = Array.from(new Set([...defaultStartItems, ...(a.ownedItems || []), ...(b.ownedItems || [])]));
+            mergedWalletCoins = Math.max(Number(a.walletCoins ?? 10), Number(b.walletCoins ?? 10));
+            mergedWalletEmeralds = Math.max(Number(a.walletEmeralds ?? 8), Number(b.walletEmeralds ?? 8));
+            mergedWalletGold = Math.max(Number(a.walletGoldCoins ?? 40), Number(b.walletGoldCoins ?? 40));
+            mergedMilestones = Array.from(new Set([...(a.claimedMilestones || []), ...(b.claimedMilestones || [])]));
+        }
         const speedA = Number(a.bestSpeedrunMs) || 0;
         const speedB = Number(b.bestSpeedrunMs) || 0;
         const mergedSpeed = (speedA > 0 && speedB > 0) ? Math.min(speedA, speedB) : Math.max(speedA, speedB);
@@ -2605,6 +2728,8 @@ class Game {
         const mergedObj = {
             ...newer,
             schemaVersion: 5,
+            economyVersion: mergedEconVer,
+            claimedMilestones: mergedMilestones,
             unlockedLevels: Math.max(Number(a.unlockedLevels) || 1, Number(b.unlockedLevels) || 1),
             starsPerLevel: mergedStars,
             unlockedTrollLevels: Math.max(Number(a.unlockedTrollLevels) || 1, Number(b.unlockedTrollLevels) || 1),
@@ -2615,9 +2740,9 @@ class Game {
             starsPerAct2Level: mergedAct2Stars,
             act2UnlockedAbilities: mergedAbilities,
             act2RelicsOpened: mergedRelics,
-            walletCoins: Math.max(Number(a.walletCoins ?? 0), Number(b.walletCoins ?? 0)),
-            walletEmeralds: Math.max(Number(a.walletEmeralds ?? 8), Number(b.walletEmeralds ?? 8)),
-            walletGoldCoins: Math.max(Number(a.walletGoldCoins ?? 30), Number(b.walletGoldCoins ?? 30)),
+            walletCoins: mergedWalletCoins,
+            walletEmeralds: mergedWalletEmeralds,
+            walletGoldCoins: mergedWalletGold,
             totalCampaignScore: Math.max(Number(a.totalCampaignScore) || 0, Number(b.totalCampaignScore) || 0),
             bestSpeedrunMs: mergedSpeed,
             claimedLbLeagues: claimedLeagues,
@@ -2648,6 +2773,8 @@ class Game {
         return {
             appId: "com.cgstudiohome.marinext2100",
             schemaVersion: 5,
+            economyVersion: this.economyVersion || CURRENT_ECONOMY_VERSION,
+            claimedMilestones: Array.isArray(this.claimedMilestones) ? this.claimedMilestones : [],
             updatedAt: Date.now(),
             unlockedLevels: this.unlockedLevels,
             starsPerLevel: this.starsPerLevel,
@@ -3106,52 +3233,28 @@ class Game {
     }
 
     getItemMilestoneUnlockLevel(item) {
-        if (!item || item.cost === 0) return 0;
-        const milestoneMap = {
-            helmet_horns: 3,
-            helmet_viking: 8,
-            helmet_ronin: 12,
-            helmet_wolf: 18,
-            helmet_spartan: 25,
-            helmet_crown: 35,
-            gear_dual: 4,
-            gear_bow: 9,
-            gear_axe: 14,
-            gear_greatsword: 20,
-            gear_jetpack: 28,
-            gear_wings: 40,
-            skin_crimson: 2,
-            skin_emerald: 6,
-            skin_arctic: 11,
-            skin_sakura: 16,
-            skin_stealth: 22,
-            skin_gold: 30,
-            visor_cyclops: 3,
-            visor_dual: 7,
-            visor_shades: 13,
-            visor_sharingan: 21,
-            aura_stars: 5,
-            aura_sakura: 10,
-            aura_emerald: 15,
-            aura_fire: 24,
-            aura_lightning: 32,
-            cape_gold: 2,
-            cape_emerald: 5,
-            cape_cyan: 10,
-            cape_crimson: 17,
-            cape_rainbow: 38
-        };
-        return milestoneMap[item.id] || 0;
+        if (!item) return 0;
+        const m = TOURNAMENT_MILESTONES.find((x) => x.itemId === item.id || x.heroId === item.id);
+        return m ? m.level : 0;
     }
 
     syncMilestoneCustomizationUnlocks() {
         let changed = false;
-        const maxCleared = Math.max(0, (this.unlockedLevels || 1) - 1);
-        for (const item of CUSTOMIZE_CATALOG) {
-            const reqLvl = this.getItemMilestoneUnlockLevel(item);
-            if (reqLvl > 0 && maxCleared >= reqLvl && !this.ownedItems.includes(item.id)) {
-                this.ownedItems.push(item.id);
-                changed = true;
+        const maxClearedCamp = Math.max(0, (this.unlockedLevels || 1) - 1);
+        const maxClearedAll = this.act2Unlocked
+            ? (100 + Math.max(0, (this.unlockedAct2Levels || 1) - 1))
+            : maxClearedCamp;
+        for (const m of TOURNAMENT_MILESTONES) {
+            if (maxClearedAll >= m.level) {
+                if (m.itemId && !this.ownedItems.includes(m.itemId)) {
+                    this.ownedItems.push(m.itemId);
+                    changed = true;
+                }
+                if (m.heroId && !(this.ownedCharacters || []).includes(m.heroId)) {
+                    if (!Array.isArray(this.ownedCharacters)) this.ownedCharacters = ["default"];
+                    this.ownedCharacters.push(m.heroId);
+                    changed = true;
+                }
             }
         }
         if (changed) {
@@ -3159,64 +3262,74 @@ class Game {
         }
     }
 
+    isWorldReachable(reqWorld) {
+        const rw = Number(reqWorld) || 1;
+        if (rw <= 1 || this._devAct2Override) return true;
+        if (rw <= 10) {
+            const neededLevel = (rw - 1) * 10 + 1;
+            return this.getEffectiveUnlockedLevels() >= neededLevel;
+        }
+        const neededAct2 = (rw - 11) * 10 + 1;
+        return Boolean(this.act2Unlocked) && this.getEffectiveUnlockedAct2Levels() >= neededAct2;
+    }
+
+    getDefaultSlotValue(category) {
+        if (category === "skin") return "cyan";
+        return "none";
+    }
+
     getItemGameplayPerk(item) {
         if (!item) return { desc: "⚡ Standart Siber Donanım", bonuses: {} };
-        const tier = item.vipOnly ? 6 : Math.max(1, Number(item.cost) || 1);
+        const tier = item.vipOnly ? 6 : Math.max(1, Math.min(6, Math.round((Number(item.cost) || 10) / 25)));
         if (item.category === "helmet") {
-            const inv = 6 + tier * 3;
-            const spd = +(0.08 + tier * 0.03).toFixed(2);
+            const scMult = +(tier * 0.025).toFixed(3);
+            const coinCh = +(tier * 0.02).toFixed(2);
             return {
-                desc: `🛡️ Zırh Koruması: +${inv} Kare Dokunulmazlık & +%${Math.round(spd * 18)} Hız`,
-                bonuses: { invulnBonus: inv, speedBonus: spd }
+                desc: `👑 Koleksiyon Prestiji: +%${Math.round(scMult * 100)} Skor & +%${Math.round(coinCh * 100)} Coin Şansı`,
+                bonuses: { scoreMult: scMult, coinBonusChance: coinCh }
             };
         }
         if (item.category === "backGear") {
-            const isWingOrJet = ["jetpack", "wings", "dragon_wings", "angel_wings", "vip_phoenix_wings"].includes(item.value);
-            if (isWingOrJet) {
-                return {
-                    desc: `🪽 Hava Süzülüşü (Glide) & +%${4 + tier} Yüksek Zıplama Gücü`,
-                    bonuses: { hasGlide: true, jumpMultBonus: 0.03 + tier * 0.008, airControlBonus: 0.22 }
-                };
-            }
-            const cdRed = Math.min(6, 1 + Math.floor(tier * 0.8));
+            const scMult = +(tier * 0.03).toFixed(3);
+            const coinCh = +(tier * 0.025).toFixed(2);
             return {
-                desc: `⚔️ Saldırı Hızı: -%${cdRed * 4} Ateş Topu Bekleme Süresi & +%${tier * 5} Skor`,
-                bonuses: { fireCooldownReduction: cdRed, scoreMult: tier * 0.05 }
+                desc: `✨ Sırt Ekipmanı Prestiji: +%${Math.round(scMult * 100)} Skor & +%${Math.round(coinCh * 100)} Coin Şansı`,
+                bonuses: { scoreMult: scMult, coinBonusChance: coinCh }
             };
         }
         if (item.category === "skin") {
-            const extraHp = tier >= 5 ? 1 : 0;
-            const inv = 8 + tier * 3;
+            const scMult = +(tier * 0.025).toFixed(3);
+            const coinCh = +(tier * 0.02).toFixed(2);
             return {
-                desc: extraHp > 0
-                    ? `❤️ Efsanevi Zırh: +1 Maksimum Can (♥) & +${inv} Kare Koruma`
-                    : `🛡️ Siber Zırh Kaplama: +${inv} Kare Koruma & +%${tier * 4} Skor`,
-                bonuses: { extraHearts: extraHp, invulnBonus: inv, scoreMult: tier * 0.04 }
+                desc: `🛡️ Zırh Koleksiyonu: +%${Math.round(scMult * 100)} Skor & +%${Math.round(coinCh * 100)} Coin Şansı`,
+                bonuses: { scoreMult: scMult, coinBonusChance: coinCh }
             };
         }
         if (item.category === "visor") {
-            const magBonus = 20 + tier * 12;
+            const magBonus = 12 + tier * 8;
+            const coinCh = +(tier * 0.025).toFixed(2);
             return {
-                desc: `👁️ Hedefleme Vizörü: +${magBonus}px Hazine Algılama & +%${tier * 6} Coin Şansı`,
-                bonuses: { magnetRadiusBonus: magBonus, coinBonusChance: tier * 0.06 }
+                desc: `👁️ Hazine Tarayıcı: +${magBonus}px Algılama Alanı & +%${Math.round(coinCh * 100)} Coin Şansı`,
+                bonuses: { magnetRadiusBonus: magBonus, coinBonusChance: coinCh }
             };
         }
         if (item.category === "aura") {
-            if (item.cost === 0 && !item.vipOnly) {
+            if (item.value === "none") {
                 return { desc: "⭕ Sade Görünüm (Ekstra Aura Yok)", bonuses: {} };
             }
-            const scMult = +(tier * 0.06).toFixed(2);
+            const scMult = +(tier * 0.035).toFixed(3);
+            const magBonus = tier * 7;
             return {
-                desc: `✨ Enerji Aurası: +%${Math.round(scMult * 100)} Skor Çarpanı & +${tier * 12}px Mıknatıs Alanı`,
-                bonuses: { scoreMult: scMult, hasMagnet: tier >= 3, magnetRadiusBonus: tier * 12 }
+                desc: `✨ Enerji Aurası: +%${Math.round(scMult * 100)} Skor Çarpanı & +${magBonus}px Mıknatıs Alanı`,
+                bonuses: { scoreMult: scMult, magnetRadiusBonus: magBonus }
             };
         }
         if (item.category === "cape") {
-            const airBonus = +(0.12 + tier * 0.04).toFixed(2);
-            const jmp = +(0.02 + tier * 0.008).toFixed(3);
+            const scMult = +(tier * 0.025).toFixed(3);
+            const coinCh = +(tier * 0.03).toFixed(2);
             return {
-                desc: `🧣 Aerodinamik Pelerin: +%${Math.round(airBonus * 100)} Hava Manevrası & +%${Math.round(jmp * 100)} Zıplama`,
-                bonuses: { airControlBonus: airBonus, jumpMultBonus: jmp, hasGlide: tier >= 4 }
+                desc: `🧣 Pelerin Prestiji: +%${Math.round(scMult * 100)} Skor & +%${Math.round(coinCh * 100)} Coin Şansı`,
+                bonuses: { scoreMult: scMult, coinBonusChance: coinCh }
             };
         }
         return { desc: "⚡ Özel Siber Donanım", bonuses: {} };
@@ -3352,6 +3465,9 @@ class Game {
             airControlBonus += 0.15;
             fireCooldownReduction += 4;
         }
+        if (this.isUpgradeActive("vip_phoenix_core")) {
+            phoenixAutoRevive = true;
+        }
 
         const applyBonusObj = (b) => {
             if (!b) return;
@@ -3406,6 +3522,7 @@ class Game {
         const hasAnyVipBoost = isVipActive && (
             this.isUpgradeActive("vip_quantum_core") ||
             this.isUpgradeActive("vip_plasma_overdrive") ||
+            this.isUpgradeActive("vip_phoenix_core") ||
             SHOP_CATALOG.some((it) => !it.vipOnly && this.isVipMk2Active(it.id)) ||
             hasVipHeroEquipped ||
             hasVipCustEquipped
@@ -4870,6 +4987,10 @@ class Game {
         });
 
         const closeCustomizeHandler = () => {
+            if (this.previewDummy) {
+                this.previewDummy.previewFx = null;
+                this.previewDummy.previewCustCategory = null;
+            }
             document.getElementById("screen-customize").classList.add("hidden");
             // Apply changes live if player exists!
             if (this.player) {
@@ -5469,6 +5590,66 @@ class Game {
         };
         const btnMapVip = document.getElementById("btn-map-vip");
         if (btnMapVip) btnMapVip.addEventListener("click", () => openVipWithSource("map"));
+        const btnMapVipChest = document.getElementById("btn-map-vip-chest");
+        if (btnMapVipChest) {
+            btnMapVipChest.addEventListener("click", () => {
+                window.sfx.coin();
+                this.claimDailyVipChest();
+            });
+        }
+        const mapTournStrip = document.getElementById("map-tournament-strip");
+        if (mapTournStrip) {
+            mapTournStrip.addEventListener("click", () => {
+                window.sfx.coin();
+                const summary = this.getNextTournamentMilestoneSummary();
+                if (summary) this.showQuickToast(summary, "#ffd166", 3800);
+            });
+        }
+        const btnTournInspect = document.getElementById("btn-tournament-inspect");
+        if (btnTournInspect) {
+            btnTournInspect.addEventListener("click", () => {
+                window.sfx.coin();
+                const m = this._activeTournamentMilestone;
+                const tModal = document.getElementById("screen-tournament-reward");
+                if (tModal) tModal.classList.add("hidden");
+                const vModal = document.getElementById("screen-modal");
+                if (vModal) vModal.classList.add("hidden");
+                if (m) this.openRewardDestination(m);
+            });
+        }
+        const closeTournModal = () => {
+            window.sfx.coin();
+            const tModal = document.getElementById("screen-tournament-reward");
+            if (tModal) tModal.classList.add("hidden");
+            if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                window.MarinextTV.scheduleFocusSync(35);
+            }
+        };
+        const btnTournContinue = document.getElementById("btn-tournament-continue");
+        if (btnTournContinue) btnTournContinue.addEventListener("click", closeTournModal);
+        const btnCloseTournX = document.getElementById("btn-close-tournament-x");
+        if (btnCloseTournX) btnCloseTournX.addEventListener("click", closeTournModal);
+        const btnCoachActivate = document.getElementById("btn-coach-activate");
+        if (btnCoachActivate) {
+            btnCoachActivate.addEventListener("click", () => {
+                const upgId = this._pendingCoachUpgradeId;
+                if (!upgId) return;
+                const nowOn = this.toggleUpgradeActive(upgId);
+                if (nowOn) {
+                    if (window.MarinextAnalytics) {
+                        window.MarinextAnalytics.logEvent("ability_coach_activated", { upgrade_id: upgId, level_fail_streak: this.levelFailStreak || 0 });
+                    }
+                    const box = document.getElementById("gameover-coach-box");
+                    if (box) box.classList.add("hidden");
+                    const tUi = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
+                    const rawUpg = SHOP_CATALOG.find((u) => u.id === upgId);
+                    const locUpg = rawUpg && window.getLocalizedShopItem ? window.getLocalizedShopItem(rawUpg, this.lang) : rawUpg;
+                    this.showQuickToast(tUi("coachActivatedToast", { item: (locUpg && locUpg.title) || upgId }) || `⚡ ${(locUpg && locUpg.title) || upgId} aktif edildi!`, "#06d6a0", 3400);
+                    this._pendingCoachUpgradeId = null;
+                }
+            });
+        }
+
         const btnSettingsVip = document.getElementById("btn-settings-vip");
         if (btnSettingsVip) btnSettingsVip.addEventListener("click", () => openVipWithSource("settings"));
         const btnShopVip = document.getElementById("btn-shop-vip");
@@ -6749,6 +6930,9 @@ class Game {
             window.applyMarinextExtendedUI(this);
         }
 
+        this.updateTournamentStripUI();
+        this.updateVipEntryButtonsUI();
+
         this.buildWorldFilterTabs();
         this.buildTrollTierFilterTabs();
 
@@ -6789,20 +6973,26 @@ class Game {
             this.updateHUD();
         }
         this.updateGuideToggleUI();
+        if (window.MarinextTvPad && typeof window.MarinextTvPad.syncAllLocalizedLabels === "function") {
+            window.MarinextTvPad.syncAllLocalizedLabels();
+        }
+        const achToastEl = document.getElementById("achievement-toast");
+        if (achToastEl && !achToastEl.classList.contains("hidden") && this._lastAchievementShown) {
+            this.showAchievementBanner(this._lastAchievementShown);
+        }
     }
 
     updateGuideToggleUI() {
         const btn = document.getElementById("btn-toggle-guide");
         if (!btn) return;
-        const showBtn = !this.isTrollMode && !this.isAct2Mode && this.selectedLevel === 0 && this.state === "playing";
-        btn.classList.toggle("hidden", !showBtn);
-        if (!showBtn) return;
         const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
         const hidden = Boolean(this.guideHidden);
         btn.classList.toggle("guide-collapsed", hidden);
         btn.textContent = hidden
             ? (t("guideOpenBtn") || "💡 Rehberi Aç")
             : (t("guideCloseBtn") || "💡 Rehberi Kapat ✕");
+        const showBtn = !this.isTrollMode && !this.isAct2Mode && this.selectedLevel === 0 && this.state === "playing";
+        btn.classList.toggle("hidden", !showBtn);
     }
 
     applyRateModalLanguage() {
@@ -7204,23 +7394,23 @@ class Game {
             if (titleEl) titleEl.textContent = t("insuffEmeraldTitle") || "ANTİK ZÜMRÜT (❖) BAKİYESİ YETERSİZ!";
             if (descEl) {
                 descEl.innerHTML = t("insuffEmeraldDesc", { item: itemTitle, missing: missingAmount }) ||
-                    `<strong>${itemTitle}</strong> özelliğini açmak için <strong>${missingAmount} ❖ Antik Zümrüt</strong> eksik.<br>Kısa bir ödüllü reklam izleyerek anında <strong>+10 ❖ Antik Zümrüt + 25 ✪ Coin</strong> hediye alabilir veya bölümleri geçerek kazanabilirsin!`;
+                    `<strong>${itemTitle}</strong> özelliğini açmak için <strong>${missingAmount} ❖ Antik Zümrüt</strong> eksik.<br>Kısa bir ödüllü reklam izleyerek anında <strong>+15 ❖ Antik Zümrüt + 25 ✪ Coin</strong> hediye alabilir veya bölümleri geçerek kazanabilirsin!`;
             }
             if (watchBtn) {
                 watchBtn.disabled = false;
                 watchBtn.style.opacity = "1";
                 watchBtn.classList.toggle("tv-hide-ad-btn", this.isAndroidTvMode() && !vipInstantReady);
                 watchBtn.textContent = vipInstantReady
-                    ? ((t("insuffEmeraldBtn") || "🎬 Reklam İzle & +10 ❖ Zümrüt Hediye Al").replace(/^🎬\s*/, "⚡ ") + vipSuffix)
-                    : (t("insuffEmeraldBtn") || "🎬 Reklam İzle & +10 ❖ Zümrüt Hediye Al");
+                    ? ((t("insuffEmeraldBtn") || "❖ +15 Zümrüt Hediye Al & Reklam İzle").replace(/^(?:🎬|❖|◆|✪)\s*/, "⚡ ") + vipSuffix)
+                    : (t("insuffEmeraldBtn") || "❖ +15 Zümrüt Hediye Al & Reklam İzle");
                 watchBtn.onclick = () => {
                     this.triggerOptionalRewardOrVipSkip(
                         "insufficient_emerald",
-                        t("adRewardEmeraldTitle") || "🎁 Hediye Antik Zümrüt Paketi (+10 ❖ Zümrüt & +25 ✪ Coin)",
-                        t("adRewardEmeraldDesc") || "Reklam tamamlandığında anında +10 ❖ Antik Zümrüt ve +25 ✪ Coin hesabına eklenecek!",
+                        t("adRewardEmeraldTitle") || "🎁 Hediye Antik Zümrüt Paketi (+15 ❖ Zümrüt & +25 ✪ Coin)",
+                        t("adRewardEmeraldDesc") || "Reklam tamamlandığında anında +15 ❖ Antik Zümrüt ve +25 ✪ Coin hesabına eklenecek!",
                         () => {
                             modal.classList.add("hidden");
-                            this.addEmeralds(10, true);
+                            this.addEmeralds(15, true);
                             this.addGoldCoins(25, true);
                             this.renderCustomizeItems();
                             this.renderCharacterItems();
@@ -7235,23 +7425,23 @@ class Game {
             if (titleEl) titleEl.textContent = t("insuffCrystalTitle") || "MAVİ KRİSTAL (◆) BAKİYESİ YETERSİZ!";
             if (descEl) {
                 descEl.innerHTML = t("insuffCrystalDesc", { item: itemTitle, missing: missingAmount }) ||
-                    `<strong>${itemTitle}</strong> güçlendirmesini açmak için <strong>${missingAmount} ◆ Kristal</strong> eksik.<br>Kısa bir ödüllü reklam izleyerek anında <strong>+80 ◆ Mavi Kristal + 5 ❖ Zümrüt</strong> hediye alabilir veya vazgeçebilirsin!`;
+                    `<strong>${itemTitle}</strong> güçlendirmesini açmak için <strong>${missingAmount} ◆ Kristal</strong> eksik.<br>Kısa bir ödüllü reklam izleyerek anında <strong>+50 ◆ Mavi Kristal + 5 ❖ Zümrüt</strong> hediye alabilir veya vazgeçebilirsin!`;
             }
             if (watchBtn) {
                 watchBtn.disabled = false;
                 watchBtn.style.opacity = "1";
                 watchBtn.classList.toggle("tv-hide-ad-btn", this.isAndroidTvMode() && !vipInstantReady);
                 watchBtn.textContent = vipInstantReady
-                    ? ((t("insuffCrystalBtn") || "🎬 Reklam İzle & +80 ◆ Kristal Hediye Al").replace(/^🎬\s*/, "⚡ ") + vipSuffix)
-                    : (t("insuffCrystalBtn") || "🎬 Reklam İzle & +80 ◆ Kristal Hediye Al");
+                    ? ((t("insuffCrystalBtn") || "◆ +50 Kristal Hediye Al & Reklam İzle").replace(/^(?:🎬|❖|◆|✪)\s*/, "⚡ ") + vipSuffix)
+                    : (t("insuffCrystalBtn") || "◆ +50 Kristal Hediye Al & Reklam İzle");
                 watchBtn.onclick = () => {
                     this.triggerOptionalRewardOrVipSkip(
                         "insufficient_crystal",
-                        t("adRewardCrystalTitle") || "🎁 Hediye Kristal Paketi (+80 ◆ Kristal & +5 ❖ Zümrüt)",
-                        t("adRewardCrystalDesc") || "Reklam tamamlandığında anında +80 ◆ Mavi Kristal ve +5 ❖ Antik Zümrüt hesabına eklenecek!",
+                        t("adRewardCrystalTitle") || "🎁 Hediye Kristal Paketi (+50 ◆ Kristal & +5 ❖ Zümrüt)",
+                        t("adRewardCrystalDesc") || "Reklam tamamlandığında anında +50 ◆ Mavi Kristal ve +5 ❖ Antik Zümrüt hesabına eklenecek!",
                         () => {
                             modal.classList.add("hidden");
-                            this.addCrystals(80, true);
+                            this.addCrystals(50, true);
                             this.addEmeralds(5, true);
                             this.renderCustomizeItems();
                             const shopScreen = document.getElementById("screen-shop");
@@ -7269,23 +7459,23 @@ class Game {
             if (titleEl) titleEl.textContent = t("insuffGoldTitle") || "ALTIN COİN (✪) BAKİYESİ YETERSİZ!";
             if (descEl) {
                 descEl.innerHTML = t("insuffGoldDesc", { item: itemTitle, missing: missingAmount }) ||
-                    `<strong>${itemTitle}</strong> karakterini açmak için <strong>${missingAmount} ✪ Coin</strong> eksik.<br>İstersen kısa bir reklam izleyip anında <strong>+50 ✪ Altın Coin Hediye</strong> alabilir, istersen vazgeçebilirsin!`;
+                    `<strong>${itemTitle}</strong> karakterini açmak için <strong>${missingAmount} ✪ Coin</strong> eksik.<br>İstersen kısa bir reklam izleyip anında <strong>+80 ✪ Altın Coin Hediye</strong> alabilir, istersen vazgeçebilirsin!`;
             }
             if (watchBtn) {
                 watchBtn.disabled = false;
                 watchBtn.style.opacity = "1";
                 watchBtn.classList.toggle("tv-hide-ad-btn", this.isAndroidTvMode() && !vipInstantReady);
                 watchBtn.textContent = vipInstantReady
-                    ? ((t("insuffGoldBtn") || "🎬 Reklam İzle & +50 ✪ Coin Hediye Al").replace(/^🎬\s*/, "⚡ ") + vipSuffix)
-                    : (t("insuffGoldBtn") || "🎬 Reklam İzle & +50 ✪ Coin Hediye Al");
+                    ? ((t("insuffGoldBtn") || "✪ +80 Coin Hediye Al & Reklam İzle").replace(/^(?:🎬|❖|◆|✪)\s*/, "⚡ ") + vipSuffix)
+                    : (t("insuffGoldBtn") || "✪ +80 Coin Hediye Al & Reklam İzle");
                 watchBtn.onclick = () => {
                     this.triggerOptionalRewardOrVipSkip(
                         "insufficient_gold",
-                        t("adRewardGoldTitle") || "🪙 Hediye Karakter Coin Paketi (+50 ✪ Coin & +5 ❖ Zümrüt)",
-                        t("adRewardGoldDesc") || "Reklam tamamlandığında anında +50 ✪ Altın Coin ve +5 ❖ Antik Zümrüt cüzdanına eklenecek!",
+                        t("adRewardGoldTitle") || "🪙 Hediye Karakter Coin Paketi (+80 ✪ Coin & +5 ❖ Zümrüt)",
+                        t("adRewardGoldDesc") || "Reklam tamamlandığında anında +80 ✪ Altın Coin ve +5 ❖ Antik Zümrüt cüzdanına eklenecek!",
                         () => {
                             modal.classList.add("hidden");
-                            this.addGoldCoins(50, true);
+                            this.addGoldCoins(80, true);
                             this.addEmeralds(5, true);
                             this.renderCharacterItems();
                             this.renderCustomizeItems();
@@ -7300,7 +7490,7 @@ class Game {
         const insuffVipBtn = document.getElementById("btn-insuff-vip");
         if (insuffVipBtn) {
             const bt = (k) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k) : "");
-            insuffVipBtn.textContent = bt("btnInsuffVip") || "👑 VIP PASS • GÜNLÜK +1000 ✪ & +100 ❖ + REKLAMSIZ";
+            insuffVipBtn.textContent = bt("btnInsuffVip") || "👑 VIP PASS • GÜNLÜK +250 ✪ / +20 ❖ / +40 ◆ + REKLAMSIZ";
             insuffVipBtn.classList.toggle("hidden", this.hasVipPass());
         }
 
@@ -7344,8 +7534,9 @@ class Game {
             const rawActiveHero = HERO_CHARACTERS_CATALOG.find((c) => c.id === (this.equippedHeroChar || "default")) || HERO_CHARACTERS_CATALOG[0];
             const activeHeroObj = window.getLocalizedHeroItem ? window.getLocalizedHeroItem(rawActiveHero, this.lang) : rawActiveHero;
             const getLocCust = (cat, val) => {
+                if (!val || val === "none") return t("custSlotEmpty") || "Yok";
                 const found = CUSTOMIZE_CATALOG.find((i) => i.category === cat && i.value === val);
-                if (!found) return "";
+                if (!found) return t("custSlotEmpty") || "Yok";
                 return (window.getLocalizedCustomizeItem ? window.getLocalizedCustomizeItem(found, this.lang) : found).title || "";
             };
             const skinTitle = getLocCust("skin", this.equippedSkin);
@@ -7381,6 +7572,8 @@ class Game {
                 this.previewDummy.auraId = this.equippedAura;
                 this.previewDummy.capeColor = this.equippedCape;
                 this.previewDummy.forceCustOverlay = true;
+                this.previewDummy.previewFx = null;
+                this.previewDummy.previewCustCategory = null;
             }
             container.querySelectorAll(".shop-card.previewing-card").forEach((c) => c.classList.remove("previewing-card"));
             updateCustomizeSummaryLabels();
@@ -7406,6 +7599,10 @@ class Game {
                 card._applyPreview = () => {
                     container.querySelectorAll(".shop-card.previewing-card").forEach((c) => c.classList.remove("previewing-card"));
                     card.classList.add("previewing-card");
+                    if (this.previewDummy) {
+                        this.previewDummy.previewFx = rawItem.id;
+                        this.previewDummy.previewCustCategory = null;
+                    }
                     const summaryEl = document.getElementById("preview-summary-text");
                     if (summaryEl) summaryEl.textContent = `${locUpg.icon} ${locUpg.title}`;
                     const perkBadgeEl = document.getElementById("cust-preview-perk-badge");
@@ -7445,6 +7642,8 @@ class Game {
             const milestoneLvl = this.getItemMilestoneUnlockLevel(item);
             const isVipItem = Boolean(rawItem.vipOnly);
             const isOwned = isVipItem ? isVipActive : (this.ownedItems.includes(item.id) || item.cost === 0);
+            const reqWorld = Number(rawItem.reqWorld) || 1;
+            const isWorldLocked = Boolean(!isOwned && !isVipItem && reqWorld > 1 && !this.isWorldReachable(reqWorld));
             let isEquipped = false;
             if (item.category === "helmet") isEquipped = this.equippedHelmet === item.value;
             if (item.category === "backGear") isEquipped = this.equippedBackGear === item.value;
@@ -7453,12 +7652,15 @@ class Game {
             if (item.category === "aura") isEquipped = this.equippedAura === item.value;
             if (item.category === "cape") isEquipped = this.equippedCape === item.value;
 
+            const defSlotVal = this.getDefaultSlotValue(item.category);
+            const canUnequip = Boolean(isEquipped && item.value !== defSlotVal);
             const canAfford = this.walletEmeralds >= item.cost;
             const rawPerk = this.getItemGameplayPerk(rawItem);
             const perkDesc = window.getLocalizedPerkDesc ? window.getLocalizedPerkDesc(rawItem, rawPerk, this.lang) : rawPerk.desc;
 
             const card = document.createElement("div");
-            card.className = `shop-card ${isOwned ? "owned" : ""} ${isEquipped ? "equipped" : ""} ${isVipItem ? `vip-exclusive-card ${isVipActive ? "vip-ready" : "vip-locked"}` : ""}`.replace(/\s+/g, " ").trim();
+            card.dataset.itemId = rawItem.id;
+            card.className = `shop-card ${isOwned ? "owned" : ""} ${isEquipped ? "equipped" : ""} ${isWorldLocked ? "world-locked-card" : ""} ${isVipItem ? `vip-exclusive-card ${isVipActive ? "vip-ready" : "vip-locked"}` : ""}`.replace(/\s+/g, " ").trim();
             if (isEquipped) {
                 card.style.borderColor = "#06d6a0";
                 card.style.boxShadow = "0 0 16px rgba(6, 214, 160, 0.35)";
@@ -7470,13 +7672,20 @@ class Game {
             let btnClass = "shop-buy-btn emerald-buy";
             let disabled = false;
 
-            if (isEquipped) {
+            if (isEquipped && canUnequip) {
+                btnLabel = t("custUnequipBtn") || "✕ Çıkar";
+                btnClass = "shop-buy-btn equipped unequip-btn";
+                disabled = false;
+            } else if (isEquipped) {
                 btnLabel = t("custEquippedBtn") || "✓ KUŞANILDI (AKTİF)";
                 btnClass = "shop-buy-btn equipped";
                 disabled = true;
             } else if (isVipItem && !isVipActive) {
                 btnLabel = bt("btnUnlockWithVip") || "👑 VIP PASS İLE AÇ";
                 btnClass = "shop-buy-btn vip-unlock-btn";
+            } else if (isWorldLocked) {
+                btnLabel = t("worldLockedBtn", { w: reqWorld }) || `🔒 Dünya ${reqWorld} Gerekli`;
+                btnClass = "shop-buy-btn world-lock-btn";
             } else if (isOwned) {
                 btnLabel = t("custEquipBtn") || "KUŞAN & AKTİF ET";
             }
@@ -7491,6 +7700,9 @@ class Game {
                     milestoneHtml = `<div style="font-size:10px;font-weight:800;color:#ffd166;margin-top:2px;">${mTxt}</div>`;
                 }
             }
+            const worldReqHtml = (!isOwned && !isVipItem && reqWorld > 1)
+                ? `<span class="world-req-badge">${t("worldLockedBadge", { w: reqWorld }) || `🌍 Dünya ${reqWorld}+`}</span>`
+                : "";
 
             const badgeClass = isEquipped
                 ? "equipped"
@@ -7510,6 +7722,7 @@ class Game {
                             <span class="char-status-badge ${badgeClass}">
                                 ${badgeTxt}
                             </span>
+                            ${worldReqHtml}
                             ${milestoneHtml}
                         </div>
                     </div>
@@ -7531,6 +7744,8 @@ class Game {
                 this.previewDummy.auraId = targetItem.category === "aura" ? targetItem.value : this.equippedAura;
                 this.previewDummy.capeColor = targetItem.category === "cape" ? targetItem.value : this.equippedCape;
                 this.previewDummy.forceCustOverlay = true;
+                this.previewDummy.previewFx = null;
+                this.previewDummy.previewCustCategory = targetItem.category;
                 const summaryEl = document.getElementById("preview-summary-text");
                 if (summaryEl && targetLocItem) {
                     summaryEl.textContent = `${targetLocItem.icon || ""} ${targetLocItem.title}`;
@@ -7552,9 +7767,41 @@ class Game {
 
             const btn = card.querySelector("button");
             btn.addEventListener("click", () => {
-                applyPreviewItem(rawItem);
+                if (isEquipped && canUnequip) {
+                    if (item.category === "helmet") this.equippedHelmet = defSlotVal;
+                    if (item.category === "backGear") this.equippedBackGear = defSlotVal;
+                    if (item.category === "skin") this.equippedSkin = defSlotVal;
+                    if (item.category === "visor") this.equippedVisor = defSlotVal;
+                    if (item.category === "aura") this.equippedAura = defSlotVal;
+                    if (item.category === "cape") this.equippedCape = defSlotVal;
+                    window.sfx.coin();
+                    if (window.MarinextAnalytics) {
+                        window.MarinextAnalytics.logEvent("item_unequipped", {
+                            item_id: item.id,
+                            category: item.category || "customize"
+                        });
+                    }
+                    if (this.previewDummy) {
+                        this.previewDummy.skinId = this.equippedSkin;
+                        this.previewDummy.helmetId = this.equippedHelmet;
+                        this.previewDummy.backGearId = this.equippedBackGear;
+                        this.previewDummy.visorId = this.equippedVisor;
+                        this.previewDummy.auraId = this.equippedAura;
+                        this.previewDummy.capeColor = this.equippedCape;
+                        this.previewDummy.previewCustCategory = null;
+                    }
+                    this.saveProgress();
+                    this.renderCustomizeItems(true, { itemId: rawItem.id });
+                    return;
+                }
+
+                applyPreviewItem(rawItem, item, isEquipped);
                 if (isVipItem && !isVipActive) {
                     this.openVipStore("customize_vip_item");
+                    return;
+                }
+                if (isWorldLocked) {
+                    this.showQuickToast(t("worldLockedToast", { w: reqWorld }) || `🔒 Bu ekipmanı açmak için Dünya ${reqWorld}'e ulaşmalısın!`, "#ffd166", 3200);
                     return;
                 }
                 if (!isOwned) {
@@ -7599,17 +7846,25 @@ class Game {
                     this.previewDummy.auraId = this.equippedAura;
                     this.previewDummy.capeColor = this.equippedCape;
                     this.previewDummy.forceCustOverlay = true;
+                    this.previewDummy.previewCustCategory = item.category;
                 }
 
                 this.saveProgress();
-                this.renderCustomizeItems();
+                this.renderCustomizeItems(true, { itemId: rawItem.id });
             });
 
             container.appendChild(card);
         });
 
         updateCustomizeSummaryLabels();
+        if (preserveScroll) container.scrollTop = prevScroll;
         this.syncStudioScrollHint("cust-items-container", "cust-scroll-hint");
+        if (focusMeta && focusMeta.itemId && window.MarinextTV && typeof window.MarinextTV.setFocus === "function") {
+            const targetBtn = container.querySelector(`[data-item-id="${focusMeta.itemId}"] button`);
+            if (targetBtn && !targetBtn.disabled && (this.isAndroidTvMode() || document.getElementById("screen-customize")?.contains(window.MarinextTV.focusedEl))) {
+                window.MarinextTV.setFocus(targetBtn, false);
+            }
+        }
     }
 
     drawCustomizePreview() {
@@ -7731,12 +7986,15 @@ class Game {
         this.syncStudioScrollHint("char-items-container", "char-scroll-hint");
     }
 
-    renderCharacterItems() {
+    renderCharacterItems(preserveScroll = false, focusMeta = null) {
+        this.syncMilestoneCustomizationUnlocks();
         const walletEl = document.getElementById("char-wallet-goldcoins");
         if (walletEl) walletEl.textContent = this.walletGoldCoins || 0;
         const container = document.getElementById("char-items-container");
         if (!container) return;
+        const prevScroll = preserveScroll ? container.scrollTop : 0;
         container.innerHTML = "";
+        if (!preserveScroll) container.scrollTop = 0;
         const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
 
         const ownedSet = new Set(["default", ...(this.ownedCharacters || [])]);
@@ -7785,10 +8043,13 @@ class Game {
             const isEarlyActive = Boolean(rawItem.vipEarlyAccess && isVipActive && !ownedSet.has(rawItem.id));
             const isOwned = isVipOnlyHero ? isVipActive : (isEarlyActive || ownedSet.has(item.id) || item.cost === 0);
             const isEquipped = (this.equippedHeroChar || "default") === item.id;
+            const reqWorld = Number(rawItem.reqWorld) || 1;
+            const isWorldLocked = Boolean(!isOwned && !isVipOnlyHero && !isEarlyActive && reqWorld > 1 && !this.isWorldReachable(reqWorld));
             const canAfford = (this.walletGoldCoins || 0) >= item.cost;
 
             const card = document.createElement("div");
-            card.className = `shop-card ${isOwned ? "owned" : ""} ${isVipOnlyHero ? `vip-exclusive-card ${isVipActive ? "vip-ready" : "vip-locked"}` : ""}`.trim();
+            card.dataset.heroId = rawItem.id;
+            card.className = `shop-card ${isOwned ? "owned" : ""} ${isWorldLocked ? "world-locked-card" : ""} ${isVipOnlyHero ? `vip-exclusive-card ${isVipActive ? "vip-ready" : "vip-locked"}` : ""}`.replace(/\s+/g, " ").trim();
             if (isEquipped) {
                 card.style.borderColor = "#ffd166";
                 card.style.boxShadow = "0 0 18px rgba(255, 209, 102, 0.35)";
@@ -7800,13 +8061,20 @@ class Game {
             let btnClass = "shop-buy-btn";
             let disabled = false;
 
-            if (isEquipped) {
-                btnLabel = t("charEquippedBtn") || "👑 AKTİF KARAKTER (SEÇİLİ)";
+            if (isEquipped && item.id !== "default") {
+                btnLabel = t("charUnequipBtn") || "✕ Karakteri Çıkar (Varsayılan)";
+                btnClass = "shop-buy-btn equipped unequip-btn";
+                disabled = false;
+            } else if (isEquipped) {
+                btnLabel = t("charDefaultActiveBtn") || "✓ VARSAYILAN ŞÖVALYE";
                 btnClass = "shop-buy-btn equipped";
                 disabled = true;
             } else if (isVipOnlyHero && !isVipActive) {
                 btnLabel = bt("btnUnlockWithVip") || "👑 VIP PASS İLE AÇ";
                 btnClass = "shop-buy-btn vip-unlock-btn";
+            } else if (isWorldLocked) {
+                btnLabel = t("worldLockedBtn", { w: reqWorld }) || `🔒 Dünya ${reqWorld} Gerekli`;
+                btnClass = "shop-buy-btn world-lock-btn";
             } else if (isOwned) {
                 btnLabel = t("charEquipBtn") || "✓ KARAKTERİ SEÇ VE GİYDİR";
             }
@@ -7826,6 +8094,13 @@ class Game {
                 statusBadgeText = bt("vipBadgeEarlyActive") || "👑 VIP ERKEN ERİŞİM (0 ✪)";
             }
 
+            const worldReqHtml = (!isOwned && !isVipOnlyHero && !isEarlyActive && reqWorld > 1)
+                ? `<span class="world-req-badge">${t("worldLockedBadge", { w: reqWorld }) || `🌍 Dünya ${reqWorld}+`}</span>`
+                : "";
+            const milestoneHeroLvl = this.getItemMilestoneUnlockLevel(rawItem);
+            const milestoneHeroHtml = milestoneHeroLvl > 0
+                ? `<div style="font-size:10px;font-weight:800;color:${ownedSet.has(rawItem.id) ? "#6ee7b7" : "#ffd166"};margin-top:2px;">${ownedSet.has(rawItem.id) ? (t("custMilestoneUnlocked", { lvl: milestoneHeroLvl }) || `🏆 Bölüm ${milestoneHeroLvl} Hediyesi (Açıldı ✓)`) : (t("custMilestoneLocked", { lvl: milestoneHeroLvl, cost: item.cost }) || `🏆 Bölüm ${milestoneHeroLvl} Hediyesi veya ${item.cost} ✪`)}</div>`
+                : "";
             const earlyHintHtml = (rawItem.vipEarlyAccess && !isOwned && !isVipActive)
                 ? `<div class="vip-early-hint">${bt("vipEarlyHint") || "👑 VIP Pass ile 0 ✪ anında dene"}</div>`
                 : "";
@@ -7837,6 +8112,8 @@ class Game {
                         <div>
                             <h4 style="color:#ffd166;">${item.title}</h4>
                             <span class="char-status-badge ${statusBadgeClass}">${statusBadgeText}</span>
+                            ${worldReqHtml}
+                            ${milestoneHeroHtml}
                         </div>
                     </div>
                     <div class="item-perk-pill">${item.perkDesc || "⚡"}</div>
@@ -7890,9 +8167,28 @@ class Game {
 
             const btn = card.querySelector("button");
             btn.addEventListener("click", () => {
-                updatePreviewForChar(rawItem);
+                if (isEquipped && item.id !== "default") {
+                    this.equippedHeroChar = "default";
+                    window.sfx.coin();
+                    if (window.MarinextAnalytics) {
+                        window.MarinextAnalytics.logEvent("item_unequipped", { item_id: item.id, category: "hero" });
+                    }
+                    this.syncAnalyticsUserProperties();
+                    if (this.charPreviewDummy) this.charPreviewDummy.heroCharId = "default";
+                    if (this.previewDummy) this.previewDummy.heroCharId = "default";
+                    if (this.player) this.player.heroCharId = "default";
+                    this.saveProgress();
+                    this.renderCharacterItems(true, { heroId: rawItem.id });
+                    this.updateMapUI();
+                    return;
+                }
+                updatePreviewForChar(rawItem, isEquipped);
                 if (isVipOnlyHero && !isVipActive) {
                     this.openVipStore("char_vip_hero");
+                    return;
+                }
+                if (isWorldLocked) {
+                    this.showQuickToast(t("worldLockedToast", { w: reqWorld }) || `🔒 Bu kahramanı açmak için Dünya ${reqWorld}'e ulaşmalısın!`, "#ffd166", 3200);
                     return;
                 }
                 if (!isOwned) {
@@ -7934,7 +8230,7 @@ class Game {
                 }
 
                 this.saveProgress();
-                this.renderCharacterItems();
+                this.renderCharacterItems(true, { heroId: rawItem.id });
                 this.updateMapUI();
             });
 
@@ -7965,7 +8261,14 @@ class Game {
             }
         };
         this._resetCharPreviewFn();
+        if (preserveScroll) container.scrollTop = prevScroll;
         this.syncStudioScrollHint("char-items-container", "char-scroll-hint");
+        if (focusMeta && focusMeta.heroId && window.MarinextTV && typeof window.MarinextTV.setFocus === "function") {
+            const targetBtn = container.querySelector(`[data-hero-id="${focusMeta.heroId}"] button`);
+            if (targetBtn && !targetBtn.disabled && (this.isAndroidTvMode() || document.getElementById("screen-character")?.contains(window.MarinextTV.focusedEl))) {
+                window.MarinextTV.setFocus(targetBtn, false);
+            }
+        }
     }
 
     drawCharacterPreview() {
@@ -8011,10 +8314,13 @@ class Game {
         const isOwned = isVipModule ? isVipActive : this.ownedItems.includes(item.id);
         const isActive = this.isUpgradeActive(item.id);
         const isMk2On = !isVipModule && this.isVipMk2Active(item.id);
+        const reqWorld = Number(rawItem.reqWorld) || 1;
+        const isWorldLocked = Boolean(!isOwned && !isVipModule && reqWorld > 1 && !this.isWorldReachable(reqWorld));
         const canAfford = this.walletCoins >= item.cost;
 
         const card = document.createElement("div");
-        card.className = `shop-card ${isOwned ? "owned" : ""} ${isActive ? "equipped" : ""} ${isVipModule ? `vip-exclusive-card ${isVipActive ? "vip-ready" : "vip-locked"}` : ""}`.replace(/\s+/g, " ").trim();
+        card.dataset.upgradeId = item.id;
+        card.className = `shop-card ${isOwned ? "owned" : ""} ${isActive ? "equipped" : ""} ${isWorldLocked ? "world-locked-card" : ""} ${isVipModule ? `vip-exclusive-card ${isVipActive ? "vip-ready" : "vip-locked"}` : ""}`.replace(/\s+/g, " ").trim();
         if (isActive) {
             card.style.borderColor = "#06d6a0";
             card.style.boxShadow = "0 0 14px rgba(6, 214, 160, 0.28)";
@@ -8028,6 +8334,9 @@ class Game {
         if (isVipModule && !isVipActive) {
             btnLabel = bt("btnUnlockWithVip") || "👑 VIP PASS İLE AÇ";
             btnClass = "shop-buy-btn vip-unlock-btn";
+        } else if (isWorldLocked) {
+            btnLabel = t("worldLockedBtn", { w: reqWorld }) || `🔒 Dünya ${reqWorld} Gerekli`;
+            btnClass = "shop-buy-btn world-lock-btn";
         } else if ((isVipModule && isVipActive) || (!isVipModule && isOwned)) {
             if (isActive) {
                 btnLabel = bt("shopDeactivateBtn") || "✓ AKTİF — KAPAT";
@@ -8092,6 +8401,10 @@ class Game {
             ? `<div class="item-perk-pill">${item.perkDesc || "⚡"}</div>`
             : mk2SectionHtml;
 
+        const worldReqHtml = (!isOwned && !isVipModule && reqWorld > 1)
+            ? `<span class="world-req-badge">${t("worldLockedBadge", { w: reqWorld }) || `🌍 Dünya ${reqWorld}+`}</span>`
+            : "";
+
         card.innerHTML = `
             <div>
                 <div class="shop-card-top">
@@ -8099,6 +8412,7 @@ class Game {
                     <div>
                         <h4>${item.title}</h4>
                         <span class="char-status-badge ${statusClass}">${statusTxt}</span>
+                        ${worldReqHtml}
                     </div>
                 </div>
                 ${perkSectionHtml}
@@ -8137,6 +8451,10 @@ class Game {
             if ((isVipModule && isVipActive) || (!isVipModule && isOwned)) {
                 this.toggleUpgradeActive(item.id);
                 if (typeof onRefresh === "function") onRefresh({ itemId: item.id, btnRole: "main" });
+                return;
+            }
+            if (isWorldLocked) {
+                this.showQuickToast(t("worldLockedToast", { w: reqWorld }) || `🔒 Bu modülü açmak için Dünya ${reqWorld}'e ulaşmalısın!`, "#ffd166", 3200);
                 return;
             }
             if (this.walletCoins < item.cost) {
@@ -8216,8 +8534,197 @@ class Game {
         }
     }
 
+    getNextTournamentMilestone() {
+        const claimedSet = new Set(Array.isArray(this.claimedMilestones) ? this.claimedMilestones : []);
+        const maxClearedCamp = Math.max(0, (this.unlockedLevels || 1) - 1);
+        const maxClearedAll = this.act2Unlocked
+            ? (100 + Math.max(0, (this.unlockedAct2Levels || 1) - 1))
+            : maxClearedCamp;
+        return TOURNAMENT_MILESTONES.find((m) => !claimedSet.has(m.id) && m.level > maxClearedAll)
+            || TOURNAMENT_MILESTONES.find((m) => !claimedSet.has(m.id))
+            || null;
+    }
+
+    getMilestoneRewardItemTitle(m) {
+        if (!m) return "";
+        if (m.heroId) {
+            const rawH = HERO_CHARACTERS_CATALOG.find((h) => h.id === m.heroId);
+            if (rawH) return (window.getLocalizedHeroItem ? window.getLocalizedHeroItem(rawH, this.lang) : rawH).title || m.heroId;
+        }
+        if (m.itemId) {
+            const rawI = CUSTOMIZE_CATALOG.find((c) => c.id === m.itemId);
+            if (rawI) return (window.getLocalizedCustomizeItem ? window.getLocalizedCustomizeItem(rawI, this.lang) : rawI).title || m.itemId;
+        }
+        return "";
+    }
+
+    getNextTournamentMilestoneSummary() {
+        const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
+        const nextM = this.getNextTournamentMilestone();
+        if (!nextM) {
+            return t("tournamentAllDoneToast") || "🏆 Tebrikler! 30 Etaplık Turnuvanın tamamını fethettin!";
+        }
+        const itemTitle = this.getMilestoneRewardItemTitle(nextM);
+        const parts = [];
+        if (nextM.coins > 0) parts.push(`+${nextM.coins} ✪`);
+        if (nextM.emeralds > 0) parts.push(`+${nextM.emeralds} ❖`);
+        if (nextM.crystals > 0) parts.push(`+${nextM.crystals} ◆`);
+        if (itemTitle) parts.push(`${nextM.icon || "🎁"} ${itemTitle}`);
+        return t("tournamentNextLabel", { lvl: nextM.level, reward: parts.join(" • ") })
+            || `🎯 Sonraki Hedef: Bölüm ${nextM.level} — ${parts.join(" • ")}`;
+    }
+
+    updateTournamentStripUI() {
+        const strip = document.getElementById("map-tournament-strip");
+        if (!strip) return;
+        const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
+        const total = TOURNAMENT_MILESTONES.length;
+        const maxClearedCamp = Math.max(0, (this.unlockedLevels || 1) - 1);
+        const maxClearedAll = this.act2Unlocked
+            ? (100 + Math.max(0, (this.unlockedAct2Levels || 1) - 1))
+            : maxClearedCamp;
+        const claimedSet = new Set(Array.isArray(this.claimedMilestones) ? this.claimedMilestones : []);
+        const doneCount = TOURNAMENT_MILESTONES.filter((m) => claimedSet.has(m.id) || maxClearedAll >= m.level).length;
+        const pct = Math.min(100, Math.round((doneCount / total) * 100));
+
+        const lblEl = document.getElementById("tournament-strip-label");
+        const nextEl = document.getElementById("tournament-strip-next");
+        const fillEl = document.getElementById("tournament-strip-fill");
+        if (lblEl) {
+            lblEl.textContent = t("tournamentStripLabel", { done: doneCount, total }) || `🏆 TURNUVA ETABI ${doneCount}/${total}`;
+        }
+        if (nextEl) {
+            nextEl.textContent = this.getNextTournamentMilestoneSummary();
+        }
+        if (fillEl) {
+            fillEl.style.width = `${pct}%`;
+        }
+    }
+
+    checkAndClaimTournamentMilestoneOnVictory() {
+        if (this.isTrollMode) return null;
+        const completedLvl = this.isAct2Mode ? (101 + (this.selectedAct2Level || 0)) : ((this.selectedLevel || 0) + 1);
+        const m = TOURNAMENT_MILESTONES.find((x) => x.level === completedLvl);
+        if (!m) return null;
+        if (!Array.isArray(this.claimedMilestones)) this.claimedMilestones = [];
+        if (this.claimedMilestones.includes(m.id)) return null;
+
+        this.claimedMilestones.push(m.id);
+        if (m.coins > 0) this.addGoldCoins(m.coins, false);
+        if (m.emeralds > 0) this.addEmeralds(m.emeralds, false);
+        if (m.crystals > 0) this.addCrystals(m.crystals, false);
+        if (m.itemId && !this.ownedItems.includes(m.itemId)) {
+            this.ownedItems.push(m.itemId);
+        }
+        if (m.heroId) {
+            if (!Array.isArray(this.ownedCharacters)) this.ownedCharacters = ["default"];
+            if (!this.ownedCharacters.includes(m.heroId)) {
+                this.ownedCharacters.push(m.heroId);
+            }
+        }
+        if (window.MarinextAnalytics) {
+            window.MarinextAnalytics.logEvent("tournament_milestone_claimed", {
+                milestone_id: m.id,
+                level: m.level,
+                stage: m.stage,
+                reward_id: m.itemId || m.heroId || "currency"
+            });
+        }
+        return m;
+    }
+
+    openTournamentRewardModal(milestone) {
+        if (!milestone) return;
+        const modal = document.getElementById("screen-tournament-reward");
+        if (!modal) return;
+        this._activeTournamentMilestone = milestone;
+        const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
+        const itemTitle = this.getMilestoneRewardItemTitle(milestone);
+
+        const iconEl = document.getElementById("tournament-reward-icon");
+        const badgeEl = document.getElementById("tournament-reward-badge");
+        const titleEl = document.getElementById("tournament-reward-title");
+        const subEl = document.getElementById("tournament-reward-sub");
+        const pillsEl = document.getElementById("tournament-reward-pills");
+        const inspectBtn = document.getElementById("btn-tournament-inspect");
+        const contBtn = document.getElementById("btn-tournament-continue");
+
+        if (iconEl) iconEl.textContent = milestone.icon || "🏆";
+        if (badgeEl) badgeEl.textContent = t("tournamentModalBadge", { stage: milestone.stage, total: TOURNAMENT_MILESTONES.length }) || `🏆 TURNUVA ETABI ${milestone.stage}/${TOURNAMENT_MILESTONES.length}`;
+        if (titleEl) titleEl.textContent = t("tournamentModalTitle", { lvl: milestone.level }) || `Bölüm ${milestone.level} Turnuva Ödülü Açıldı!`;
+        if (subEl) {
+            subEl.textContent = itemTitle
+                ? (t("tournamentModalSubItem", { item: itemTitle }) || `Harika ilerleme! "${itemTitle}" ve turnuva ganimetlerin hesabına tanımlandı. Hemen önizleyip kuşanabilirsin!`)
+                : (t("tournamentModalSub") || "Harika ilerleme! Turnuva ganimetlerin cüzdanına eklendi.");
+        }
+        if (pillsEl) {
+            const pills = [];
+            if (milestone.coins > 0) pills.push(`<span class="tournament-reward-pill">+${milestone.coins} ✪</span>`);
+            if (milestone.emeralds > 0) pills.push(`<span class="tournament-reward-pill">+${milestone.emeralds} ❖</span>`);
+            if (milestone.crystals > 0) pills.push(`<span class="tournament-reward-pill">+${milestone.crystals} ◆</span>`);
+            if (itemTitle) pills.push(`<span class="tournament-reward-pill" style="border-color:#ffd166;color:#ffd166;">${milestone.icon || "✨"} ${itemTitle}</span>`);
+            pillsEl.innerHTML = pills.join("");
+        }
+        if (inspectBtn) {
+            inspectBtn.textContent = t("tournamentInspectBtn") || "✨ Ödülü İncele & Aktif Et →";
+            inspectBtn.classList.toggle("hidden", !(milestone.heroId || milestone.itemId || milestone.crystals > 0));
+        }
+        if (contBtn) {
+            contBtn.textContent = t("tournamentContinueBtn") || "▶ Sonraki Bölüme Geç";
+        }
+
+        if (window.sfx && typeof window.sfx.emerald === "function") window.sfx.emerald();
+        modal.classList.remove("hidden");
+        if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+            window.MarinextTV.scheduleFocusSync(40);
+        }
+    }
+
+    openRewardDestination(milestone) {
+        if (!milestone) return;
+        const highlightAndFocus = (containerId, selector, focusTargetSelector) => {
+            requestAnimationFrame(() => {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+                const card = container.querySelector(selector);
+                if (!card) return;
+                card.classList.add("reward-highlight-card");
+                if (typeof card._applyPreview === "function") card._applyPreview();
+                try {
+                    card.scrollIntoView({ behavior: "smooth", block: "center" });
+                } catch (e) {}
+                const fBtn = card.querySelector(focusTargetSelector || "button");
+                if (fBtn && window.MarinextTV && typeof window.MarinextTV.setFocus === "function") {
+                    window.MarinextTV.setFocus(fBtn, false);
+                }
+                setTimeout(() => card.classList.remove("reward-highlight-card"), 3200);
+            });
+        };
+
+        if (milestone.heroId) {
+            this.activeCharFilter = "all";
+            document.querySelectorAll("#char-filter-tabs .char-filter-tab").forEach((b) => {
+                b.classList.toggle("active", b.getAttribute("data-char-filter") === "all");
+            });
+            this.openCharacterStudio();
+            highlightAndFocus("char-items-container", `[data-hero-id="${milestone.heroId}"]`);
+        } else if (milestone.itemId) {
+            const targetTab = milestone.category || "skin";
+            this.activeCustTab = targetTab;
+            document.querySelectorAll("#screen-customize .cust-tab").forEach((b) => {
+                b.classList.toggle("active", b.getAttribute("data-tab") === targetTab);
+            });
+            this.openCustomizeStudio();
+            highlightAndFocus("cust-items-container", `[data-item-id="${milestone.itemId}"]`);
+        } else {
+            this.openShop();
+            highlightAndFocus("shop-items-container", ".shop-card:not(.world-locked-card)");
+        }
+    }
+
     updateMapUI() {
         this.syncAct2Milestones();
+        this.updateTournamentStripUI();
         const isUnlocked = Boolean(this.act2Unlocked || this._devAct2Override);
         const effCampUnlocked = this.getEffectiveUnlockedLevels();
         const effAct2Unlocked = this.getEffectiveUnlockedAct2Levels();
@@ -8272,7 +8779,7 @@ class Game {
             } else if (this.isAct2Mode) {
                 badgeEl.textContent = t("act2SeasonBadge") || "🌌 ÖTE EVREN • DÜNYA 11–15 (BÖLÜM 101–150)";
             } else {
-                badgeEl.textContent = d.mapSeasonBadge || "100 BÖLÜM • 10 DÜNYA TAM SÜRÜM";
+                badgeEl.textContent = d.seasonBadge || d.mapSeasonBadge || "100 BÖLÜM • 10 DÜNYA TAM SÜRÜM";
             }
         }
 
@@ -9422,6 +9929,8 @@ class Game {
         document.getElementById("btn-resume").classList.remove("hidden");
         const pauseAct2Banner = document.getElementById("modal-act2-banner");
         if (pauseAct2Banner) pauseAct2Banner.classList.add("hidden");
+        const pauseCoachBox = document.getElementById("gameover-coach-box");
+        if (pauseCoachBox) pauseCoachBox.classList.add("hidden");
         const pauseNextBtn = document.getElementById("btn-next-level");
         if (pauseNextBtn) {
             pauseNextBtn.classList.remove("btn-next-act2-cta");
@@ -9500,6 +10009,42 @@ class Game {
             ? ` — ${bt("gameOverRepeatTip") || "💡 İpucu: Kalkan/Hız güçlendirmesi veya VIP MK-II (Otomatik Dirilme + Süper Mıknatıs) ile çok daha rahat geçebilirsin!"}`
             : "";
         document.getElementById("modal-subtitle").textContent = `${d.gameOverSub || ""}${repeatTip}`;
+
+        // Contextual Ability Coach when failing >= 2 times with an unlocked inactive upgrade
+        const coachBox = document.getElementById("gameover-coach-box");
+        const coachTextEl = document.getElementById("gameover-coach-text");
+        const coachBtnEl = document.getElementById("btn-coach-activate");
+        this._pendingCoachUpgradeId = null;
+        if (coachBox) {
+            let coachUpgrade = null;
+            if (this.levelFailStreak >= 2) {
+                const coachPriority = ["startShield", "heart1", "speedBoots", "tripleJump", "startFire", "vip_phoenix_core", "vip_quantum_core"];
+                for (const uid of coachPriority) {
+                    const rawU = SHOP_CATALOG.find((u) => u.id === uid);
+                    if (!rawU) continue;
+                    const available = rawU.vipOnly ? this.hasVipPass() : (Array.isArray(this.ownedItems) && this.ownedItems.includes(uid));
+                    if (available && !this.isUpgradeActive(uid)) {
+                        coachUpgrade = rawU;
+                        break;
+                    }
+                }
+            }
+            if (coachUpgrade) {
+                const tUi = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
+                const locU = window.getLocalizedShopItem ? window.getLocalizedShopItem(coachUpgrade, this.lang) : coachUpgrade;
+                this._pendingCoachUpgradeId = coachUpgrade.id;
+                if (coachTextEl) {
+                    coachTextEl.textContent = tUi("coachSuggestText", { item: `${locU.icon || "⚡"} ${locU.title}` })
+                        || `💡 İpucu: Sahip olduğun "${locU.icon || "⚡"} ${locU.title}" güçlendirmesi şu an kapalı! Açarak çok daha rahat geçebilirsin.`;
+                }
+                if (coachBtnEl) {
+                    coachBtnEl.textContent = tUi("coachActivateBtn") || "⚡ ŞİMDİ AKTİF ET";
+                }
+                coachBox.classList.remove("hidden");
+            } else {
+                coachBox.classList.add("hidden");
+            }
+        }
         document.getElementById("modal-stats").classList.remove("hidden");
         document.getElementById("stat-emeralds").textContent = `${this.collectedEmeralds}/${this.totalLevelEmeralds}`;
         document.getElementById("stat-coins").textContent = this.collectedCoins;
@@ -9533,8 +10078,8 @@ class Game {
                 } else {
                     const btnKey = curRevives === 0 ? "btnReviveAd1" : "btnReviveAd2";
                     const fallbackText = curRevives === 0
-                        ? "🎬 Reklam İzle & Canlan (1/2) (+3 ♥ + 🛡)"
-                        : "🎬 Reklam İzle & Son Şans Canlan (2/2) (+3 ♥ + 🛡)";
+                        ? "❤️ Kaldığın Yerden Canlan & Reklam İzle (1/2) (+3 ♥ + 🛡)"
+                        : "❤️ Kaldığın Yerden Canlan (Son Şans) & Reklam İzle (2/2) (+3 ♥ + 🛡)";
                     revBtn.textContent = t(btnKey, { cur: curRevives + 1, max: maxRevives }) || fallbackText;
                     revBtn.classList.remove("hidden");
                     revBtn.classList.toggle("tv-hide-ad-btn", isTv);
@@ -9608,6 +10153,7 @@ class Game {
 
     showAchievementBanner(ach) {
         if (!ach) return;
+        this._lastAchievementShown = ach;
         const banner = document.getElementById("achievement-toast");
         if (!banner) return;
 
@@ -9790,6 +10336,10 @@ class Game {
                 this._pendingResumeCampLevel = Math.min(99, this.selectedLevel + 1);
             }
         }
+        let claimedMilestoneNow = null;
+        if (!isSandboxPlay) {
+            claimedMilestoneNow = this.checkAndClaimTournamentMilestoneOnVictory();
+        }
         this.savedCheckpoint = null;
         this.activeCheckpoint = null;
         this.syncMilestoneCustomizationUnlocks();
@@ -9798,6 +10348,8 @@ class Game {
         this.syncLeaderboardToPlayGames();
         }
 
+        const victoryCoachBox = document.getElementById("gameover-coach-box");
+        if (victoryCoachBox) victoryCoachBox.classList.add("hidden");
         const modal = document.getElementById("screen-modal");
         const isFinal = this.isAct2Mode
             ? (this.selectedAct2Level === 49)
@@ -9827,7 +10379,7 @@ class Game {
                     dblBtn.classList.remove("hidden", "tv-hide-ad-btn");
                 } else {
                     const tUi = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
-                    dblBtn.textContent = tUi("btnDoubleAd") || "🎬 REKLAM İZLE & BÖLÜM ÖDÜLLERİNİ 2'YE KATLA (2x ✪❖◆)";
+                    dblBtn.textContent = tUi("btnDoubleAd") || "⭐ Bölüm Ödüllerini 2'ye Katla & Reklam İzle (2x ✪❖◆)";
                     dblBtn.classList.remove("hidden");
                     dblBtn.classList.toggle("tv-hide-ad-btn", isTvVictory);
                 }
@@ -9901,13 +10453,20 @@ class Game {
         }
 
         modal.classList.remove("hidden");
+        if (claimedMilestoneNow) {
+            setTimeout(() => {
+                if (this.state === "victory") {
+                    this.openTournamentRewardModal(claimedMilestoneNow);
+                }
+            }, 380);
+        }
         if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
             window.MarinextTV.scheduleFocusSync(35);
         }
         if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
             window.MarinextTvPad.pushHostContextIfChanged(false);
         }
-        // Check Smart Non-Intrusive Interstitial (Only every 3 victories & never after a recent Rewarded Ad)
+        // Check Smart Non-Intrusive Interstitial (Every 2 victories & respects cooldown)
         this.checkSmartInterstitialOnVictory();
 
         // Smart Milestone In-App Rating prompt:
@@ -11603,11 +12162,11 @@ class Game {
         const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
         this.triggerOptionalRewardOrVipSkip(
             "chest",
-            t("adChestTitle") || "🎁 Ücretsiz Hazine Sandığı (+50 ✪ Coin & +10 ❖ Zümrüt)",
-            t("adChestDesc") || "Tamamlandığında anında +50 ✪ Coin ve +10 ❖ Antik Zümrüt cüzdanına eklenecek!",
+            t("adChestTitle") || "🎁 Ücretsiz Hazine Sandığı (+60 ✪ Coin & +15 ❖ Zümrüt)",
+            t("adChestDesc") || "Tamamlandığında anında +60 ✪ Coin ve +15 ❖ Antik Zümrüt cüzdanına eklenecek!",
             () => {
-                this.addGoldCoins(50, true);
-                this.addEmeralds(10, true);
+                this.addGoldCoins(60, true);
+                this.addEmeralds(15, true);
                 this.renderCharacterItems();
                 this.renderCustomizeItems();
                 this.updateMapUI();
@@ -13578,7 +14137,7 @@ class Game {
         this.drawSubChamberZone(ctx, viewMinX, viewMaxX, renderCamY);
 
         const d = LANG_DICT[this.lang] || LANG_DICT.tr;
-        for (const gz of this.gravityZones) {
+        for (const gz of (this.gravityZones || [])) {
             if (gz.x + gz.w < viewMinX || gz.x > viewMaxX || gz.y + gz.h < viewMinY || gz.y > viewMaxY) continue;
             ctx.save();
             ctx.fillStyle = "rgba(181, 55, 242, 0.12)";
@@ -15579,38 +16138,77 @@ class Game {
         this.showRewardedAd(adTitle, adDesc, onGrant);
     }
 
+    canClaimDailyVipChest() {
+        if (!this.hasVipPass()) return false;
+        const today = this.getLocalDateKey();
+        return this.vipDailySalaryDate !== today;
+    }
+
+    claimDailyVipChest() {
+        const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
+        if (!this.hasVipPass()) {
+            this.openVipStore("vip_daily_chest");
+            return false;
+        }
+        const today = this.getLocalDateKey();
+        if (this.vipDailySalaryDate === today) {
+            this.showQuickToast(t("toastVipChestAlready") || "✅ Bugünkü VIP Hazine Sandığını zaten aldın! Yarın tekrar gel.", "#6ee7b7", 3000);
+            return false;
+        }
+        const cfg = window.MARINEXT_BILLING_CONFIG || {
+            vipDailyCoins: 250,
+            vipDailyEmeralds: 20,
+            vipDailyCrystals: 40
+        };
+        const coins = cfg.vipDailyCoins || 250;
+        const emeralds = cfg.vipDailyEmeralds || 20;
+        const crystals = cfg.vipDailyCrystals || 40;
+        this.vipDailySalaryDate = today;
+        this.addGoldCoins(coins, true);
+        this.addEmeralds(emeralds, true);
+        this.addCrystals(crystals, true);
+        if (window.sfx && typeof window.sfx.victory === "function") window.sfx.victory();
+        if (window.MarinextAnalytics) {
+            window.MarinextAnalytics.logEvent("vip_daily_chest_claimed", { coins, emeralds, crystals });
+        }
+        const msg = t("toastVipChestClaimed", { coins, emeralds, crystals })
+            || `🎁 Günlük VIP Sandığı açıldı: +${coins} ✪ Coin, +${emeralds} ❖ Zümrüt & +${crystals} ◆ Kristal!`;
+        this.showQuickToast(msg, "#ffd166", 4200);
+        this.saveProgress(true);
+        this.updateVipEntryButtonsUI();
+        this.updateMapUI();
+        this.renderCustomizeItems();
+        this.renderCharacterItems();
+        if (document.getElementById("screen-vip-store") && !document.getElementById("screen-vip-store").classList.contains("hidden")) {
+            this.renderVipStoreUI();
+        }
+        if (this.player) this.updateHUD();
+        return true;
+    }
+
     checkAndGrantEntitlementBonuses() {
         const cfg = window.MARINEXT_BILLING_CONFIG || {
-            vipDailyCoins: 1000,
-            vipDailyEmeralds: 100,
-            lifetimeCoins: 1500,
-            lifetimeEmeralds: 50
+            vipDailyCoins: 250,
+            vipDailyEmeralds: 20,
+            vipDailyCrystals: 40,
+            lifetimeCoins: 400,
+            lifetimeEmeralds: 30,
+            lifetimeCrystals: 60
         };
         let grantedAny = false;
 
         if (this.billingEntitlements && (this.billingEntitlements.removeAdsLifetime || this.billingEntitlements.tvVipLifetime) && !this.lifetimeBonusClaimed) {
             this.lifetimeBonusClaimed = true;
-            this.addGoldCoins(cfg.lifetimeCoins || 1500, false);
-            this.addEmeralds(cfg.lifetimeEmeralds || 50, false);
+            this.addGoldCoins(cfg.lifetimeCoins || 400, false);
+            this.addEmeralds(cfg.lifetimeEmeralds || 30, false);
+            this.addCrystals(cfg.lifetimeCrystals || 60, false);
             grantedAny = true;
             const msg = (window.getMarinextBillingText && window.getMarinextBillingText(this.lang, "toastLifetimeBonus", {
-                coins: cfg.lifetimeCoins || 1500,
-                emeralds: cfg.lifetimeEmeralds || 50
-            })) || `🛡️ Ömür Boyu Reklamsız Paket aktif! +${cfg.lifetimeCoins} ✪ Coin & +${cfg.lifetimeEmeralds} ❖ Zümrüt!`;
+                coins: cfg.lifetimeCoins || 400,
+                emeralds: cfg.lifetimeEmeralds || 30,
+                crystals: cfg.lifetimeCrystals || 60
+            })) || `🛡️ Ömür Boyu Reklamsız Paket aktif! +${cfg.lifetimeCoins || 400} ✪ Coin, +${cfg.lifetimeEmeralds || 30} ❖ Zümrüt & +${cfg.lifetimeCrystals || 60} ◆ Kristal!`;
             setTimeout(() => this.showQuickToast(msg, "#06d6a0"), 600);
-        }
-
-        const today = this.getLocalDateKey();
-        if (this.hasVipPass() && this.vipDailySalaryDate !== today) {
-            this.vipDailySalaryDate = today;
-            this.addGoldCoins(cfg.vipDailyCoins || 1000, false);
-            this.addEmeralds(cfg.vipDailyEmeralds || 100, false);
-            grantedAny = true;
-            const msg = (window.getMarinextBillingText && window.getMarinextBillingText(this.lang, "toastVipDailySalary", {
-                coins: cfg.vipDailyCoins || 1000,
-                emeralds: cfg.vipDailyEmeralds || 100
-            })) || `👑 Günlük VIP Maaşı yattı: +${cfg.vipDailyCoins} ✪ Coin & +${cfg.vipDailyEmeralds} ❖ Zümrüt!`;
-            setTimeout(() => this.showQuickToast(msg, "#ffd166"), 1100);
         }
 
         if (grantedAny) {
@@ -15618,6 +16216,7 @@ class Game {
             this.updateMapUI();
             if (this.player) this.updateHUD();
         }
+        this.updateVipEntryButtonsUI();
     }
 
     getVipPriceDisplay(planKey) {
@@ -15659,6 +16258,21 @@ class Game {
                 btnMapVip.classList.add("vip-state-lifetime");
             } else {
                 btnMapVip.textContent = bt("btnMapVip") || "👑 VIP / REKLAMSIZ";
+            }
+        }
+
+        const btnMapVipChest = document.getElementById("btn-map-vip-chest");
+        if (btnMapVipChest) {
+            const tUi = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
+            if (this.hasVipPass()) {
+                btnMapVipChest.classList.remove("hidden");
+                const ready = this.canClaimDailyVipChest();
+                btnMapVipChest.classList.toggle("chest-claimed", !ready);
+                btnMapVipChest.textContent = ready
+                    ? (tUi("btnMapVipChestReady") || "🎁 VIP SANDIK AL")
+                    : (tUi("btnMapVipChestDone") || "✓ VIP SANDIK");
+            } else {
+                btnMapVipChest.classList.add("hidden");
             }
         }
 
@@ -15709,8 +16323,8 @@ class Game {
                 btnChestCust.classList.remove("tv-hide-ad-btn");
             }
         } else {
-            const defaultChar = (window.getMarinextUiText && window.getMarinextUiText(this.lang, "btnAdChestChar")) || "🎬 Reklam İzle (+50 ✪ Coin)";
-            const defaultCust = (window.getMarinextUiText && window.getMarinextUiText(this.lang, "btnAdChestCust")) || "🎬 Reklam İzle (+10 ❖ Zümrüt & +50 ✪ Coin)";
+            const defaultChar = (window.getMarinextUiText && window.getMarinextUiText(this.lang, "btnAdChestChar")) || "✪ +80 Coin Kazan & Reklam İzle";
+            const defaultCust = (window.getMarinextUiText && window.getMarinextUiText(this.lang, "btnAdChestCust")) || "🎁 +15 ❖ Zümrüt & +60 ✪ Coin Kazan • Reklam İzle";
             if (btnChestChar) {
                 btnChestChar.textContent = defaultChar;
                 btnChestChar.classList.toggle("tv-hide-ad-btn", isTv);
@@ -15774,6 +16388,7 @@ class Game {
         const activeBanner = document.getElementById("vip-active-banner");
         const activeBannerTxt = document.getElementById("vip-active-banner-text");
         if (activeBanner && activeBannerTxt) {
+            let bannerChestBtn = document.getElementById("btn-vip-banner-daily-chest");
             if (this.billingEntitlements && this.billingEntitlements.tvVipLifetime) {
                 activeBannerTxt.textContent = bt("tvActiveBannerVipLifetime") || "💎 Ömür Boyu VIP & Tam Sürüm Aktif";
                 activeBanner.classList.remove("hidden");
@@ -15791,6 +16406,24 @@ class Game {
                 activeBanner.classList.remove("hidden");
             } else {
                 activeBanner.classList.add("hidden");
+            }
+            if (this.hasVipPass() && !activeBanner.classList.contains("hidden")) {
+                if (!bannerChestBtn) {
+                    bannerChestBtn = document.createElement("button");
+                    bannerChestBtn.id = "btn-vip-banner-daily-chest";
+                    bannerChestBtn.type = "button";
+                    bannerChestBtn.style.marginLeft = "auto";
+                    bannerChestBtn.addEventListener("click", () => this.claimDailyVipChest());
+                    activeBanner.appendChild(bannerChestBtn);
+                }
+                const tUi = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
+                const chestReady = this.canClaimDailyVipChest();
+                bannerChestBtn.className = `vip-daily-chest-btn ${chestReady ? "" : "chest-claimed"}`.trim();
+                bannerChestBtn.textContent = chestReady
+                    ? (tUi("btnMapVipChestReady") || "🎁 VIP SANDIK AL")
+                    : (tUi("btnMapVipChestDone") || "✓ VIP SANDIK");
+            } else if (bannerChestBtn) {
+                bannerChestBtn.remove();
             }
         }
 
