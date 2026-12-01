@@ -45,14 +45,29 @@ html, body {
 }
 
 #gameCanvas {
-    width: 100%;
-    height: 100%;
     max-width: 100%;
     max-height: 100%;
-    object-fit: fill;
+    flex-shrink: 0;
     display: block;
     box-shadow: 0 0 50px rgba(0, 242, 254, 0.15);
     touch-action: none;
+}
+
+/* Styled Cyber Letterbox (Tier 2/3 — Animated/Textured Cyber Frame for 3:4 Foldables & 50/50 Split-Screen) */
+body.marinext-styled-letterbox #game-wrapper {
+    background-color: #050714;
+    background-image:
+        radial-gradient(circle at 50% 18%, rgba(0, 242, 254, 0.16), transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(181, 55, 242, 0.16), transparent 48%),
+        linear-gradient(rgba(0, 242, 254, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(181, 55, 242, 0.045) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+body.marinext-styled-letterbox #gameCanvas {
+    border: 1.5px solid rgba(0, 242, 254, 0.42);
+    border-radius: 12px;
+    box-shadow: 0 0 38px rgba(0, 242, 254, 0.24), 0 0 70px rgba(181, 55, 242, 0.16);
 }
 
 .hidden {
@@ -62,9 +77,9 @@ html, body {
 /* HUD */
 #hud {
     position: absolute;
-    top: max(10px, env(safe-area-inset-top));
-    left: max(14px, calc(env(safe-area-inset-left) + 8px));
-    right: max(14px, calc(env(safe-area-inset-right) + 8px));
+    top: max(10px, env(safe-area-inset-top), var(--native-inset-top, 0px));
+    left: max(14px, calc(env(safe-area-inset-left) + 8px), calc(var(--native-inset-left, 0px) + 8px));
+    right: max(14px, calc(env(safe-area-inset-right) + 8px), calc(var(--native-inset-right, 0px) + 8px));
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -334,9 +349,9 @@ html, body {
     --touch-jump-font-base: 28px;
     --touch-ability-font-base: 20px;
     position: absolute;
-    bottom: max(18px, env(safe-area-inset-bottom));
-    left: max(22px, calc(env(safe-area-inset-left) + 14px));
-    right: max(22px, calc(env(safe-area-inset-right) + 14px));
+    bottom: max(18px, env(safe-area-inset-bottom), var(--native-inset-bottom, 0px));
+    left: max(22px, calc(env(safe-area-inset-left) + 14px), calc(var(--native-inset-left, 0px) + 14px));
+    right: max(22px, calc(env(safe-area-inset-right) + 14px), calc(var(--native-inset-right, 0px) + 14px));
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -505,7 +520,7 @@ body.perf-balanced .hud-stat {
     align-items: center;
     justify-content: center;
     z-index: 40;
-    padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    padding: max(8px, env(safe-area-inset-top), var(--native-inset-top, 0px)) max(12px, env(safe-area-inset-right), var(--native-inset-right, 0px)) max(8px, env(safe-area-inset-bottom), var(--native-inset-bottom, 0px)) max(12px, env(safe-area-inset-left), var(--native-inset-left, 0px));
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
@@ -1350,6 +1365,7 @@ body.perf-balanced .hud-stat {
 }
 
 #btn-ad-revive,
+#btn-ad-time-ext,
 #btn-ad-double,
 #btn-resume,
 #btn-next-level,
@@ -2456,13 +2472,13 @@ body.perf-balanced .hud-stat {
 @media (max-height: 600px) {
     .overlay-screen {
         align-items: center;
-        padding: max(4px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+        padding: max(4px, env(safe-area-inset-top), var(--native-inset-top, 0px)) max(10px, env(safe-area-inset-right), var(--native-inset-right, 0px)) max(4px, env(safe-area-inset-bottom), var(--native-inset-bottom, 0px)) max(10px, env(safe-area-inset-left), var(--native-inset-left, 0px));
         overflow-x: hidden;
     }
     .troll-modal-card,
     .modal-card {
-        width: min(96vw, 1140px);
-        max-width: 1140px;
+        width: min(94vw, 680px);
+        max-width: 680px;
         max-height: calc(100vh - 10px);
         max-height: calc(100dvh - 10px);
         overflow-y: auto;
@@ -6153,4 +6169,108 @@ body.tv-mode .mobile-only-row {
 @media (max-width: 680px) and (orientation: landscape) {
     .tournament-strip { padding: 3px 8px; margin: 2px 0 4px; gap: 6px; }
     .tournament-strip-track { width: 78px; height: 6px; }
+}
+
+/* Tier 2 & Foldables Adaptive UX: Hardware Input Auto-Hide, Hinge Ergonomics, Bounded Modals & 50/50 Split-Screen */
+.hud-input-pill {
+    border-color: rgba(6, 214, 160, 0.72) !important;
+    color: #6ee7b7 !important;
+    background: rgba(6, 24, 34, 0.92) !important;
+    font-size: 11.5px;
+    white-space: nowrap;
+}
+
+body.marinext-hw-input-active:not(.tv-mode) #touch-controls {
+    display: none !important;
+}
+
+body.marinext-foldable-unfolded #touch-controls {
+    bottom: max(22px, env(safe-area-inset-bottom), var(--native-inset-bottom, 0px));
+    left: max(26px, calc(env(safe-area-inset-left) + 18px), calc(var(--native-inset-left, 0px) + 18px));
+    right: max(26px, calc(env(safe-area-inset-right) + 18px), calc(var(--native-inset-right, 0px) + 18px));
+}
+
+body.marinext-foldable-unfolded #touch-controls .dpad-group {
+    max-width: 39%;
+    justify-content: flex-start;
+}
+
+body.marinext-foldable-unfolded #touch-controls .right-touch-cluster {
+    max-width: 41%;
+    align-items: flex-end;
+}
+
+@media (min-width: 720px) {
+    #screen-modal .modal-card {
+        max-width: min(92vw, 560px);
+    }
+    .modal-card {
+        max-width: min(92vw, 620px);
+    }
+    .troll-modal-card,
+    .settings-modal-card,
+    .lang-modal-card {
+        max-width: min(94vw, 920px);
+    }
+}
+
+body.marinext-compact-split #hud {
+    top: max(6px, env(safe-area-inset-top), var(--native-inset-top, 0px));
+    left: max(8px, env(safe-area-inset-left), var(--native-inset-left, 0px));
+    right: max(8px, env(safe-area-inset-right), var(--native-inset-right, 0px));
+    gap: 4px;
+}
+
+body.marinext-compact-split .hud-left,
+body.marinext-compact-split .hud-right {
+    gap: 4px;
+}
+
+body.marinext-compact-split .hud-stat {
+    padding: 3px 8px;
+    font-size: 11px;
+}
+
+body.marinext-compact-split .hud-level-title {
+    font-size: 12px;
+    padding: 3px 10px;
+}
+
+body.marinext-compact-split #touch-controls {
+    --touch-base: 58px;
+    --touch-jump-base: 64px;
+    --touch-ability-base: 42px;
+    --touch-gap-base: 10px;
+    --touch-font-base: 22px;
+    --touch-jump-font-base: 22px;
+    --touch-ability-font-base: 16px;
+    bottom: max(10px, env(safe-area-inset-bottom), var(--native-inset-bottom, 0px));
+    left: max(10px, env(safe-area-inset-left), var(--native-inset-left, 0px));
+    right: max(10px, env(safe-area-inset-right), var(--native-inset-right, 0px));
+}
+
+body.marinext-compact-split .touch-btn {
+    max-width: 14.5vw;
+    max-height: 14.5vw;
+}
+
+body.marinext-compact-split .btn-jump {
+    max-width: 16vw;
+    max-height: 16vw;
+}
+
+body.marinext-compact-split .touch-btn.btn-ability {
+    max-width: 11vw;
+    max-height: 11vw;
+}
+
+body.marinext-compact-split .modal-card,
+body.marinext-compact-split .map-container,
+body.marinext-compact-split .customize-container,
+body.marinext-compact-split .shop-container,
+body.marinext-compact-split .settings-modal-card,
+body.marinext-compact-split .lang-modal-card {
+    width: calc(100vw - 12px);
+    max-width: calc(100vw - 12px);
+    padding: 10px 12px;
 }
