@@ -13,318 +13,215 @@ Bu rehber, **Marinext 2100 (`com.cgstudiohome.marinext2100`)** oyununun Google P
 
 ## 1. TÜRKÇE (Türkçe - `tr-TR`) [Varsayılan / Default]
 * **Başlık (Maks 30 kr):** `Marinext 2100: Siber Platform` (29 / 30)
-* **Kısa Açıklama (Maks 80 kr):** `Retro 2D siber platform oyunu! 100 bölüm, 50 trol etabı, 120 FPS ve internetsiz.` (80 / 80)
+* **Kısa Açıklama (Maks 80 kr):** `200 bölüm 120 FPS! Telefon, Tablet, Android TV & Telefon Oyun Kolu desteği!` (75 / 80)
 * **Tam Açıklama:**
 ```text
-⚔️ MARINEXT 2100: SİBER GELECEK VE TARİHİ KAHRAMANLARIN BULUŞTUĞU 2D PLATFORM DESTANI!
+⚔️ MARINEXT 2100: TELEFON, TABLET & ANDROID TV İÇİN 200 BÖLÜMLÜK SİBER PLATFORM DESTANI!
 
-Reflekslerinizi sınayan, yüksek tempolu ve bol ödüllü retro-fütüristik bir 2D platform oyunu macerasına hazır olun! 10 yaşındaki bir bağımsız geliştiricinin hayal ettiği, aile dayanışmasıyla test edilen eşsiz bir serüven.
+10 yaşındaki genç bir tasarımcının hayalinden doğan, 120 FPS akıcılıkta çevrimdışı aksiyon platform macerası!
 
-🌌 10 Benzersiz Aksiyon Dünyası ve 100 Bölüm:
-Siber Zindan, Kristal Mağara, Magma Çekirdeği, Sıfır Yerçekimi İstasyonu, Lazer Kalesi ve Kuantum Boşluğu'nda geçen 100 ana görev bölümü ve her dünyanın sonunda 20 dev mekanik Boss savaşı sizi bekliyor! Dinamik tuzaklar, 3D süper trambolinler, yön değiştiren hava akımları ve zamanlamalı lazer kapıları ile saf arcade platform deneyimini yaşayın.
+🌌 100 Ana + 50 Öte Evren + 50 Trol Bölümü (Toplam 200 Bölüm):
+15 benzersiz aksiyon dünyası, 25 dev Boss savaşı, yeraltı asansörlü alt odalar ve her 5 bölümde bir sürpriz ödüller açan 30 Etaplı Turnuva Yolculuğu!
 
-🧩 50 Özel Zorlu Trol Modu (Refleks & Zeka Sınavı):
-Gerçek platform ustaları için tasarlanmış yanıltıcı zeminler, sürpriz tuzaklar ve refleks gerektiren özel trol oyunu bulmacaları! Bu bölümleri geçmek için kusursuz zamanlama şart.
+⚔️ 19 Efsanevi Kahraman, 78 Atölye Ekipmanı & 11 Güçlendirme:
+Fatih Sultan Mehmet Han, Yavuz Sultan Selim Han, Mete Han ve siber savaşçılar! Canlı önizlemeli Stüdyo, tek tıkla ekipman çıkarma (varsayılana dönme) ve tamamen isteğe bağlı aç/kapat VIP güç modülleri.
 
-⚔️ 14 Efsanevi Tarihi Kahraman & Siber Savaşçı:
-Fatih Sultan Mehmet Han, Yavuz Sultan Selim Han, Kanuni Sultan Süleyman Han, Osmanlı Paşası, Yeniçeri Ağası, Siber Samuray, Modern Özel Kuvvetler ve Siber Şövalye ile oynayın! Her karakter kendine has hız, zıplama ve dayanıklılık avantajlarına sahiptir.
-
-🛡️ Gelişmiş Karakter Stüdyosu & Özelleştirme:
-Süzülme yeteneği veren kanatlar, kasklar, vizörler, zırh işlemeleri ve parıltılı auralar! Bölümlerde topladığınız altın ve zümrütlerle kahramanınızı tepeden tırnağa donatın.
-
-⚡ Teknik Üstünlük ve Özellikler:
-• 120 FPS Akıcı Motor: Ultra akıcı kare hızı desteği.
-• İnternetsiz (Çevrimdışı) Oyun: Her yerde kesintisiz macera.
-• Google Play Games Entegrasyonu: Skor, Zümrüt ve Speedrun (Hız Rekoru) liderlik tabloları.
-• 9 Dil Desteği: Türkçe, İngilizce ve küresel dillerde tam yerelleştirme.
-
-Retro platform ve klasik atari oyunlarını seviyorsanız, Marinext 2100 tam size göre! Hemen indirin ve 2100 macerasına katılın!
+📺 Android TV + QR/PIN Telefon Oyun Kolu & ☁️ Google Play Bulut Kayıt:
+Uygulama indirmeden telefonunu kablosuz oyun koluna dönüştür, 11 Resmi Başarım (1.000 XP) ve 4 Liderlik Tablosunda 9 dilde yarış!
 ```
 
 ---
 
 ## 2. ENGLISH (English - `en-US` / Global)
 * **Title (Max 30 char):** `Marinext 2100: 2D Platformer` (28 / 30)
-* **Short Description (Max 80 char):** `2D retro cyber platformer! 100 levels, 50 troll stages, 120 FPS & offline play.` (79 / 80)
+* **Short Description (Max 80 char):** `200 levels at 120 FPS! Play on Phone, Tablet, Android TV + Phone Gamepad!` (73 / 80)
 * **Full Description:**
 ```text
-⚔️ MARINEXT 2100: A 2D RETRO CYBERPUNK PLATFORMER MEETS HISTORICAL LEGENDS!
+⚔️ MARINEXT 2100: 200 LEVELS OF CYBER ACTION ACROSS PHONE, TABLET & ANDROID TV!
 
-Get ready for a high-octane, reflex-testing retro-futuristic 2D platformer adventure designed by an indie 10-year-old creator and crafted with family dedication!
+Conceived by a 10-year-old indie creator and crafted with family dedication—120 FPS action offline or synced everywhere!
 
-🌌 10 Unique Worlds & 100 Handcrafted Stages:
-Explore Cyber Dungeons, Crystal Caverns, Magma Cores, Zero-Gravity Stations, Laser Citadels, and Quantum Voids! Battle through 100 story levels and conquer 20 giant mechanical Bosses. Features dynamic bounce trampolines, directional wind streams, and precision laser gates.
+🌌 100 Story + 50 Beyondverse + 50 Troll Levels (200 Stages):
+Conquer 15 unique worlds, 25 Bosses, underground elevator sub-chambers, and the 30-Stage Tournament Journey unlocking curated gear every 5 levels!
 
-🧩 50 Rage-Inducing Troll Mode Levels:
-Designed for hardcore precision platformer enthusiasts! Fake floors, deceptive checkpoints, sudden ceiling drops, and invisible obstacles will push your reflexes to the limit.
+⚔️ 19 Heroes, 78 Workshop Gear Items & 11 Live-Preview Upgrades:
+Unlock Sultan Mehmed II, Selim I, Mete Han & cyber warriors with 1-tap unequip back to default and opt-in VIP power modules.
 
-⚔️ 14 Historical Legends & Cyber Warriors:
-Unlock Mehmed the Conqueror, Selim I, Suleiman the Magnificent, Cyber Samurai, Imperial Guard, and Special Forces! Each hero features distinctive movement physics, jump heights, and armor resilience.
-
-🛡️ Glider Wings & Customization Studio:
-Equip mechanical gliding wings, cyber visors, helmets, and glowing energy auras using earned coins and emeralds.
-
-⚡ Technical Excellence:
-• 120 FPS Ultra-Smooth Engine for fluid responsiveness.
-• 100% Offline Playable - no internet required.
-• Google Play Games Integration: Global leaderboards for High Score, Emeralds, and Speedrun.
-• 9 Languages Supported: English, Turkish, Spanish, French, German, Russian, Korean, Japanese, and Chinese.
-
-Download Marinext 2100 today and test your arcade skills in the year 2100!
+📺 Android TV + QR/PIN Phone Gamepad & ☁️ Cloud Sync:
+Turn your phone into a wireless gamepad without installing an app, chase 11 Achievements (1,000 XP) & 4 Leaderboards across 9 languages!
 ```
 
 ---
 
 ## 3. JAPONCA (Japanese - `ja-JP`)
 * **Uygulama Adı (Maks 30):** `Marinext 2100: 2Dアクション` (22 / 30)
-* **Kısa Açıklama (Maks 80):** `レトロ2Dサイバーアクション！100ステージ、50の激ムズトロール、120FPS対応。` (43 / 80)
+* **Kısa Açıklama (Maks 80):** `全200面120FPS！スマホ・タブレット・Android TV＆スマホコントローラー対応！` (46 / 80)
 * **Tam Açıklama:**
 ```text
-⚔️ MARINEXT 2100：サイバーパンクの世界で歴史の英雄たちが舞う2Dレトロアクション！
+⚔️ MARINEXT 2100：スマホ・タブレット・Android TV対応の全200ステージ2Dアクション！
 
-10歳の天才クリエイターの情熱と家族の絆から生まれた、超高速・反射神経系2Dプラットフォーマー！
+10歳のクリエイターの発想と家族の情熱で誕生！120FPSの滑らかさと完全オフライン対応でいつでもどこでも楽しめます。
 
-🌌 10のサイバーワールド＆100のステージ：
-サイバーダンジョン、水晶洞窟、マグマコア、無重力ステーション、レーザー要塞、量子ボイド！全100ステージと20体の巨大メカボスが待ち受ける。スーパー跳躍台、方向転換気流、精密レーザーゲートを攻略せよ！
+🌌 本編100＋ビヨンドバース50＋トロール50（全200ステージ）：
+15のワールド、25体のボス、地下エレベーター密室、5ステージごとに豪華報酬が解放される30段階トーナメントに挑戦しよう！
 
-🧩 50の激ムズ・トロールステージ：
-死にゲー・精密アクションファン必見！消える床、ダミーのチェックポイント、突如落下する天井、見えない罠がプレイヤーを翻弄する！
+⚔️ 19人の英雄・78種装備＆11種リアルタイム強化プレビュー：
+ワンタップ装備解除、洗練された英雄デザイン、オン／オフ自由なVIPパワーモジュールを搭載。
 
-⚔️ 14体の伝説的英雄＆サイバー戦士：
-メフメト2世、セリム1世、スレイマン大帝、サイバーサムライ、近衛兵、特殊部隊が登場！各キャラクター固有の移動速度、ジャンプ力、耐久性を使いこなせ。
-
-🛡️ グライダー翼＆カスタマイズスタジオ：
-コインやエメラルドを集めて、滑空できるメカニカル翼、サイバーバイザー、ヘルメット、輝くオーラを装備可能！
-
-⚡ 技術仕様＆特徴：
-• 120FPS超高フレームレート対応の滑らかな操作感。
-• 完全オフライン対応（ネット環境不要）。
-• Google Play Gamesリーダーボード（スコア、エメラルド、スピードラン）。
-• 日本語を含む9言語に完全対応。
-
-今すぐ『Marinext 2100』をダウンロードして、西暦2100年のサイバー世界へ飛び込もう！
+📺 Android TV（QR/PINスマホゲームパッド対応）＆☁️ クラウドセーブ＆9言語完全対応！
 ```
 
 ---
 
 ## 4. KORECE (Korean - `ko-KR`)
 * **Uygulama Adı (Maks 30):** `Marinext 2100: 2D 플랫포머` (22 / 30)
-* **Kısa Açıklama (Maks 80):** `레트로 2D 사이버 플랫포머! 100개 스테이지, 50개 트롤 모드, 120FPS 오프라인.` (51 / 80)
+* **Kısa Açıklama (Maks 80):** `총 200탄 120FPS! 폰·태블릿·Android TV & 무선 폰 게임패드 완벽 지원!` (48 / 80)
 * **Tam Açıklama:**
 ```text
-⚔️ MARINEXT 2100: 사이버 세계와 역사적 영웅이 만난 2D 레트로 플랫포머!
+⚔️ MARINEXT 2100: 200스테이지, 15개 사이버 월드 & 역사적 영웅의 만남!
 
-10세 소년 기획자의 번뜩이는 아이디어와 온 가족의 사랑으로 탄생한 초고속 반사신경 액션 어드벤처!
+10세 크리에이터의 아이디어와 온 가족의 열정으로 탄생한 120FPS 초고속 2D 액션 어드벤처!
 
-🌌 10개의 고유한 월드 & 100개 스테이지:
-사이버 던전, 크리스탈 동굴, 마그마 코어, 무중력 스테이션, 레이저 요새, 퀀텀 보이드! 100개의 미션 스테이지와 각 월드 끝에서 펼쳐지는 20개의 거대 메카 보스전!
+🌌 100 본편 + 50 비욘드버스 + 50 트롤 모드 (총 200스테이지):
+15개의 고유한 사이버 및 비욘드버스 월드, 25대 거대 보스, 지하 엘리베이터 서브 스테이지와 30단계 토너먼트 보상 여정!
 
-🧩 50개의 극악 난이도 트롤 모드:
-진정한 플랫포머 고수들을 위한 함정 퍼즐! 사라지는 발판, 기만적인 함정, 방향 전환 기류, 급습 레이저가 선사하는 짜릿한 긴장감!
-
-⚔️ 14인의 전설적 영웅 & 사이버 전사:
-정복자 메흐메트 2世, 셀림 1世, 쉴레이만 대제, 사이버 사무라이, 특수부대 등 다채로운 영웅 플레이 가능!
-
-🛡️ 활공 날개 & 캐릭터 커스터마이징 스튜디오:
-스테이지에서 획득한 골드와 에메랄드로 글라이딩 날개, 사이버 바이저, 헬멧, 화려한 오라를 장착하세요.
+⚔️ 19인의 전설적 영웅 & 78종 커스터마이징 + 11종 강화:
+정복자 메흐메트 2세, 셀림 1세, 메테 칸, 15명의 메인 영웅, 4명의 VIP 영웅과 78종 장비/11종 실시간 미리보기 강화 스튜디오!
 
 ⚡ 기술적 강점:
-• 120 FPS 울트라 스무스 엔진 탑재.
-• 인터넷 연결이 필요 없는 100% 완전 오프라인 지원.
-• Google Play Games 순위표 (스코어, 에메랄드, 타임어택 스피드런).
+• 120 FPS 울트라 스무스 엔진 & 100% 오프라인 지원.
+• Android TV 지원 (무선 스마트폰 게임패드 QR/PIN & 블루투스 패드).
+• Google Play Games 11종 공식 업적 (1,000 XP) & 4개 글로벌 순위표.
 • 한국어 포함 글로벌 9개 언어 완벽 지원.
 
-지금 바로 Marinext 2100을 다운로드하고 2100년의 전장에 도전하세요!`
+지금 바로 Marinext 2100을 다운로드하고 2100년의 전장에 도전하세요!
 ```
 
 ---
 
 ## 5. RUSÇA (Russian - `ru-RU`)
 * **Uygulama Adı (Maks 30):** `Marinext 2100: 2D Платформер` (28 / 30)
-* **Kısa Açıklama (Maks 80):** `Ретро 2D кибер-платформер! 100 уровней, 50 тролл-этапов, 120 FPS и оффлайн.` (75 / 80)
+* **Kısa Açıklama (Maks 80):** `200 уровней и 120 FPS! Смартфон, планшет, Android TV и телефон-геймпад!` (73 / 80)
 * **Tam Açıklama:**
 ```text
-⚔️ MARINEXT 2100: 2D КИБЕРПАНК-ПЛАТФОРМЕР И ЛЕГЕНДАРНЫЕ СУЛТАНЫ!
+⚔️ MARINEXT 2100: 200 УРОВНЕЙ КИБЕРПАНК-ПЛАТФОРМЕРА И ЛЕГЕНДАРНЫХ ГЕРОЕВ!
 
-Приготовьтесь к захватывающему аркадному приключению, созданному по задумке 10-летнего разработчика при поддержке всей семьи!
+Динамичный 2D-платформер, придуманный 10-летним автором и созданный всей семьёй!
 
-🌌 10 Уникальных Миров и 100 Уровней:
-Кибер-подземелья, Кристальные пещеры, Магматическое ядро, Станция невесомости и Квантовая пустота! 100 сюжетных уровней и 20 битв с гигантскими механическими боссами.
+🌌 100 Сюжетных + 50 Запределья + 50 Тролл-этапов (200 уровней):
+15 уникальных миров, 25 боссов, подземные лифты и Турнир из 30 этапов с поэтапными наградами!
 
-🧩 50 Хардкорных Тролл-Этапов:
-Испытание для мастеров жанра: ломающиеся полы, скрытые лазеры и хитрые ловушки проверят вашу реакцию на прочность!
-
-⚔️ 14 Исторических Героев и Кибер-Воинов:
-Фатих Султан Мехмед, Явуз Султан Селим, Сулейман Великолепный, Кибер-Самурай и Спецназ!
-
-🛡️ Крылья для Планирования и Кастомизация:
-Снаряжайте героев кибер-крыльями, неоновыми шлемами и светящимися аурами за найденные изумруды и золото.
+⚔️ 19 Героев, 78 Предметов Экипировки и 11 Усилений:
+Фатих Султан Мехмед, Явуз Султан Селим, Мете Хан и кибер-воины с живой студией предпросмотра и полным снятием экипировки.
 
 ⚡ Технические Особенности:
-• Поддержка ультра-плавного режима 120 FPS.
-• Полная игра без интернета (Оффлайн).
-• Таблицы лидеров Google Play Games (Очки, Изумруды, Скоростное прохождение).
-• Полная локализация на 9 языков, включая русский.
-
-Скачайте Marinext 2100 прямо сейчас и покажите высший класс платформинга!
+• Ультра-плавный движок 120 FPS и 100% оффлайн-режим.
+• Android TV, Bluetooth-геймпады и телефон как беспроводной пульт (QR / PIN).
+• 11 официальных достижений (1000 XP), 4 таблицы лидеров и 9 языков!
 ```
 
 ---
 
 ## 6. İSPANYOLCA (Spanish - `es-ES` & `es-419`)
 * **Uygulama Adı (Maks 30):** `Marinext 2100: Plataformas 2D` (29 / 30)
-* **Kısa Açıklama (Maks 80):** `¡Plataformas 2D ciberpunk! 100 niveles, 50 fases troll, 120 FPS y sin conexión.` (79 / 80)
+* **Kısa Açıklama (Maks 80):** `¡200 niveles a 120 FPS! Móvil, Tablet y Android TV con Mando en tu Móvil.` (73 / 80)
 * **Tam Açıklama:**
 ```text
-⚔️ ¡MARINEXT 2100: EL PLATAFORMAS 2D RETRO DONDE LA HISTORIA SE UNE AL CIBERPUNK!
+⚔️ ¡MARINEXT 2100: 200 NIVELES DE PLATAFORMAS CIBERPUNK EN MÓVIL, TABLET Y TV!
 
-¡Prepárate para un desafío de acción trepidante diseñado por un creador de 10 años y desarrollado en familia!
+¡Aventura de acción a 120 FPS diseñada por un creador de 10 años junto a su familia!
 
-🌌 10 Mundos de Acción y 100 Niveles:
-Mazmorras Cibernéticas, Cuevas de Cristal, Núcleo de Magma y Vacío Cuántico. ¡100 niveles de historia y 20 batallas épicas contra Jefes mecánicos!
+🌌 100 Historia + 50 Más Allá + 50 Fases Troll (200 Niveles):
+15 mundos únicos, 25 jefes, subniveles en ascensor y Torneo de 30 etapas desbloqueables.
 
-🧩 50 Desafiantes Fases Troll:
-¡Suelos que desaparecen, trampas sorpresa y rayos láser para los auténticos expertos en plataformas!
-
-⚔️ 14 Héroes Históricos y Guerreros Cíber:
-Mehmed el Conquistador, Selim I, Solimán el Magnífico, Cíber Samurái y Soldados de Élite.
-
-🛡️ Alas de Planeo y Estudio de Personalización:
-Equipa alas cibernéticas, cascos luminosos y auras de energía con las monedas y esmeraldas conseguidas.
+⚔️ 19 Héroes, 78 Objetos de Estudio y 11 Mejoras:
+Mehmed el Conquistador, Selim I, Mete Han y guerreros cíber con Estudio en vivo.
 
 ⚡ Características Técnicas:
-• Motor ultra fluido a 120 FPS.
-• Jugable 100% sin conexión a internet (offline).
-• Integración con Google Play Games (Clasificaciones globales).
-• Soporte completo para 9 idiomas.
-
-¡Descarga Marinext 2100 hoy mismo y domina las plataformas en el año 2100!
+• Motor a 120 FPS, 100% offline y Mando en tu Móvil (QR/PIN) para Android TV.
+• 11 Logros (1.000 XP), 4 Clasificaciones Google Play Games y 9 idiomas.
 ```
 
 ---
 
 ## 7. ALMANCA (German - `de-DE`)
 * **Uygulama Adı (Maks 30):** `Marinext 2100: 2D Plattformer` (29 / 30)
-* **Kısa Açıklama (Maks 80):** `2D Cyber-Plattformer! 100 Level, 50 Troll-Stufen, 120 FPS & komplett offline.` (77 / 80)
+* **Kısa Açıklama (Maks 80):** `200 Level, 120 FPS & offline! Handy, Tablet & Android TV inkl. Handy-Gamepad.` (77 / 80)
 * **Tam Açıklama:**
 ```text
-⚔️ MARINEXT 2100: RETRO 2D-CYBERPUNK-PLATFORMER TRIFFT HISTORISCHE HELDEN!
+⚔️ MARINEXT 2100: 200 LEVEL CYBERPUNK-ACTION FÜR HANDY, TABLET & ANDROID TV!
 
-Entwickelt nach den Ideen eines 10-jährigen Spieledesigners gemeinsam mit der ganzen Familie!
+Entwickelt nach den Ideen eines 10-jährigen Entwicklers gemeinsam mit der ganzen Familie!
 
-🌌 10 Einzigartige Welten & 100 Level:
-Cyber-Verliese, Kristallhöhlen, Magmakern und Quantenleere. 100 packende Level und 20 gigantische Bosse!
+🌌 100 Story + 50 Jenseits + 50 Troll-Level (200 Level):
+15 Welten, 25 Bosse, Aufzug-Kammern & 30-Stufen-Turnier mit Belohnungsmeilensteinen.
 
-🧩 50 Knifflige Troll-Level:
-Verschwindende Böden, versteckte Laser und unvorhersehbare Fallen fordern deine blitzschnellen Reflexe!
+⚔️ 19 Helden, 78 Studio-Gegenstände & 11 Upgrades:
+Live-Vorschau, vollständiges Ablegen und frei aktivierbare VIP-Module.
 
-⚔️ 14 Historische Helden & Cyber-Krieger:
-Mehmed der Eroberer, Selim I., Süleyman der Prächtige, Cyber-Samurai und Spezialeinheiten!
-
-🛡️ Gleitflügel & Anpassungs-Studio:
-Rüste Gleitflügel, Cyber-Helme und leuchtende Auren mit gesammelten Münzen und Smaragden aus.
-
-⚡ Technische Highlights:
-• 120 FPS Ultra-Flüssigkeitsmotor.
-• 100% offline spielbar ohne Internetverbindung.
-• Google Play Games Bestenlisten (Highscore, Smaragde, Speedrun).
-• Vollständige Unterstützung für 9 Sprachen.
-
-Lade Marinext 2100 jetzt herunter und meistere das Abenteuer im Jahr 2100!
+⚡ Highlights:
+• 120 FPS, offline spielbar, Handy-Gamepad (QR/PIN) für Android TV & 9 Sprachen.
 ```
 
 ---
 
 ## 8. FRANSIZCA (French - `fr-FR`)
 * **Uygulama Adı (Maks 30):** `Marinext 2100: Jeu Plateforme` (29 / 30)
-* **Kısa Açıklama (Maks 80):** `Jeu de plateforme 2D rétro! 100 niveaux, 50 étapes troll, 120 FPS et hors-ligne.` (80 / 80)
+* **Kısa Açıklama (Maks 80):** `200 niveaux à 120 FPS ! Mobile, Tablette, Android TV et Manette sur Mobile.` (76 / 80)
 * **Tam Açıklama:**
 ```text
-⚔️ MARINEXT 2100 : LE JEU DE PLATEFORME 2D RÉTRO CYBERPUNK ET LÉGENDES HISTORIQUES !
+⚔️ MARINEXT 2100 : 200 NIVEAUX D'ACTION RÉTRO SUR MOBILE, TABLETTE & ANDROID TV !
 
-Une aventure haute en couleur conçue par un créateur de 10 ans avec toute son équipe familiale !
+Imaginé par un créateur de 10 ans et développé en famille !
 
-🌌 10 Mondes Uniques & 100 Niveaux :
-Donjons Cyber, Grottes de Cristal, Cœur de Magma et Vide Quantique. 100 niveaux et 20 combats de Boss colossaux !
+🌌 100 Histoire + 50 Au-Delà + 50 Troll (200 Niveaux) :
+15 mondes uniques, 25 boss, ascenseurs souterrains et Tournoi en 30 étapes.
 
-🧩 50 Niveaux Troll Retors :
-Plateformes piégées, lasers surprises et énigmes réflexes pour les passionnés de précision !
+⚔️ 19 Héros, 78 Objets d'Atelier & 11 Améliorations :
+Aperçu en direct, retrait d'équipement et modules VIP activables au choix.
 
-⚔️ 14 Héros Historiques & Guerriers Cyber :
-Mehmed le Conquérant, Selim Ier, Soliman le Magnifique, Cyber Samouraï et Forces Spéciales.
-
-🛡️ Ailes de Planage & Studio de Personnalisation :
-Débloquez des ailes mécaniques, des casques futuristes et des auras lumineuses avec votre butin.
-
-⚡ Atouts Techniques :
-• Moteur ultra-fluide à 120 FPS.
-• Jouable 100% hors-ligne sans connexion internet.
-• Classements mondiaux Google Play Games (Score, Émeraudes, Speedrun).
-• Entièrement traduit en 9 langues.
-
-Téléchargez Marinext 2100 dès aujourd'hui et plongez dans l'arcade en 2100 !
+⚡ Atouts :
+• 120 FPS, hors-ligne, manette mobile LAN P2P (QR/PIN) pour Android TV & 9 langues.
 ```
 
 ---
 
 ## 9. İTALYANCA (Italian - `it-IT`)
 * **Uygulama Adı (Maks 30):** `Marinext 2100: Platform 2D` (26 / 30)
-* **Kısa Açıklama (Maks 80):** `Platform 2D cyberpunk rétro! 100 livelli, 50 stage troll, 120 FPS e offline.` (76 / 80)
+* **Kısa Açıklama (Maks 80):** `200 livelli a 120 FPS offline! Mobile, Tablet e Android TV + Telefono-Gamepad.` (78 / 80)
 * **Tam Açıklama:**
 ```text
-⚔️ MARINEXT 2100: IL PLATFORM 2D RETRÒ TRA CYBERPUNK E GRANDI EROI STORICI!
+⚔️ MARINEXT 2100: 200 LIVELLI DI PLATFORM 2D SU TELEFONO, TABLET E ANDROID TV!
 
-Un'avventura reflex ideata da un creatore di 10 anni e realizzata con passione da tutta la famiglia!
+Ideato da un creatore di 10 anni e realizzato in famiglia!
 
-🌌 10 Mondi d'Azione e 100 Livelli:
-Dungeon Cibernetici, Caverne di Cristallo, Cuore di Magma e Vuoto Quantico. 100 livelli e 20 spettacolari Boss!
+🌌 100 Storia + 50 Oltremondo + 50 Livelli Troll:
+15 mondi, 25 Boss, ascensori sotterranei e Torneo in 30 tappe con premi progressivi.
 
-🧩 50 Ostici Livelli Troll:
-Piattaforme invisibili, trappole ingannevoli e laser improvvisi per veri esperti di precisione!
+⚔️ 19 Eroi, 78 Oggetti Officina & 11 Potenziamenti:
+Anteprima in tempo reale, rimozione libera e moduli VIP attivabili a scelta.
 
-⚔️ 14 Eroi Storici e Guerrieri Cyber:
-Maometto il Conquistatore, Selim I, Solimano il Magnifico, Cyber Samurai e Forze Speciali.
-
-🛡️ Ali per Planare e Personalizzazione:
-Equipaggia ali cibernetiche, visori e aure luminose collezionando monete e smeraldi.
-
-⚡ Eccellenza Tecnica:
-• Motore a 120 FPS per la massima fluidità di gioco.
-• 100% giocabile offline senza connessione internet.
-• Classifiche Google Play Games (Punteggio, Smeraldi, Speedrun).
-• Localizzazione completa in 9 lingue.
-
-Scarica subito Marinext 2100 e dimostra i tuoi riflessi nell'anno 2100!
+⚡ Tecnica:
+• 120 FPS, offline, Telefono-Gamepad QR/PIN per Android TV, 11 Obiettivi & 9 lingue.
 ```
 
 ---
 
 ## 10. ÇİNCE (Chinese Simplified - `zh-CN`)
 * **Uygulama Adı (Maks 30):** `Marinext 2100: 2D赛博平台` (21 / 30)
-* **Kısa Açıklama (Maks 80):** `复古2D赛博朋克平台跳跃！100个关卡，50个恶搞关卡，120帧单机畅玩。` (37 / 80)
+* **Kısa Açıklama (Maks 80):** `200关120帧单机佳作！手机、平板与Android TV通用，支持手机扫码无线手柄！` (43 / 80)
 * **Tam Açıklama:**
 ```text
-⚔️ MARINEXT 2100：复古赛博朋克风2D平台跳跃与历史苏丹传奇！
+⚔️ MARINEXT 2100：200道关卡横跨手机、平板与 ANDROID TV！
 
-由10岁独立小制作人与全家人共同打造的高速硬核平台跳跃力作！
+由10岁独立小制作人构想并与全家人共同打造的高速2D平台动作佳作！
 
-🌌 10大独特主题世界与100个冒险关卡：
-探索赛博地牢、水晶洞窟、岩浆核心、失重空间站、激光要塞与量子虚空！包含100个精心设计的主线关卡和20场史诗级机械巨型Boss战。
+🌌 100主线 + 50超维宇宙 + 50恶搞关卡（总计200关）：
+15大世界、25位Boss、地下电梯密室与30阶锦标赛奖励之旅！
 
-🧩 50个极具挑战的恶搞搞怪关卡（Troll Mode）：
-专为硬核平台玩家量身打造！虚假落脚点、突发落顶陷阱、逆向气流与致命激光全面考验你的极限反应！
+⚔️ 19位英雄、78款工坊装扮与11项能力强化：
+支持一键卸下装扮、实时战斗特效预览与可选开关VIP模块。
 
-⚔️ 14位历史传奇帝王与赛博勇士：
-征服者穆罕默德二世、塞利姆一世、苏莱曼大帝、赛博武士、近卫军统领与现代特种部队！
-
-🛡️ 滑翔机翼与个性化装扮工坊：
-使用关卡中收集的金币与绿宝石，装配高科技机械滑翔翼、全息战术头盔与炫酷能量光环。
-
-⚡ 卓越性能与技术亮点：
-• 支持120 FPS超高帧率，丝滑操控。
-• 100%纯单机，完全无需网络连接。
-• 深度集成Google Play Games全球排行榜。
-• 全面支持包括中文在内的9种国际主流语言。
-
-立即下载 Marinext 2100，在公元2100年的赛博战场上挑战反应极限！
+⚡ 技术亮点：
+• 120 FPS丝滑体验、纯离线畅玩、扫码无线手机手柄支持及9国语言。
 ```
