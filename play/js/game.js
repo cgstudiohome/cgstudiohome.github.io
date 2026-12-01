@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 79;
-const MARINEXT_APP_VERSION_NAME = "1.8.2";
+const MARINEXT_APP_VERSION_CODE = 80;
+const MARINEXT_APP_VERSION_NAME = "1.8.3";
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
 
@@ -1595,6 +1595,10 @@ class Game {
             bgSporesCount: 22
         };
         this._hwProfile = null;
+        this._nativeDisplayMetrics = null;
+        this._thermalScaleMult = 1;
+        this._multiWindowAutoPaused = false;
+        this._styledLetterboxActive = false;
         this._cachedSafeTopThreshold = null;
         this._bgSkyGrad = null;
         this._bgSkyGradKey = "";
@@ -1607,6 +1611,7 @@ class Game {
 
         this.initPerformanceEngine();
         this.installCanvasPerfInterceptor(this.ctx);
+        this.applyNativeDisplayMetricsFromBridge();
         this.resizeCanvas();
         this.initTouchControlsScale();
         window.addEventListener("resize", () => this.resizeCanvas());
@@ -1911,6 +1916,59 @@ class Game {
         setTimeout(dismissSplash, 1450);
     }
 
+    applyNativeDisplayMetricsFromBridge() {
+        try {
+            if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.getDisplayMetricsJson === "function") {
+                const raw = window.MarinextCloudBridge.getDisplayMetricsJson();
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    this.applyNativeDisplayMetrics(parsed);
+                }
+            }
+        } catch (e) {}
+    }
+
+    applyNativeDisplayMetrics(metrics) {
+        if (!metrics || typeof metrics !== "object") return;
+        this._nativeDisplayMetrics = metrics;
+        const ins = metrics.insets || {};
+        const root = document.documentElement;
+        if (root && root.style) {
+            root.style.setProperty("--native-inset-top", `${Math.max(0, Math.round(Number(ins.top) || 0))}px`);
+            root.style.setProperty("--native-inset-right", `${Math.max(0, Math.round(Number(ins.right) || 0))}px`);
+            root.style.setProperty("--native-inset-bottom", `${Math.max(0, Math.round(Number(ins.bottom) || 0))}px`);
+            root.style.setProperty("--native-inset-left", `${Math.max(0, Math.round(Number(ins.left) || 0))}px`);
+        }
+        if (Number(metrics.thermalStatus) > 0) {
+            const st = Number(metrics.thermalStatus);
+            this._thermalScaleMult = st >= 4 ? 0.68 : (st === 3 ? 0.76 : (st === 2 ? 0.88 : 1.0));
+        }
+    }
+
+    getDefaultMainCameraY() {
+        const extraH = Math.max(0, (this.viewH || 720) - 720);
+        if (extraH <= 0) return 0;
+        return -Math.round(extraH * 0.82);
+    }
+
+    syncInputModeHUD(forcedMode) {
+        const pill = document.getElementById("hud-input-pill");
+        if (!pill) return;
+        const tv = window.MarinextTV;
+        const mode = forcedMode || (tv && tv.inputMode) || "touch";
+        const isTv = this.isAndroidTvMode();
+        const t = (k) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k) : "");
+        if (!isTv && mode === "gamepad") {
+            pill.textContent = t("hudGamepadBadge") || "🎮 Oyun Kolu • A: Zıpla • X: Ateş";
+            pill.classList.remove("hidden");
+        } else if (!isTv && mode === "keyboard") {
+            pill.textContent = t("hudKeyboardBadge") || "⌨️ Klavye • Space: Zıpla • F: Ateş";
+            pill.classList.remove("hidden");
+        } else {
+            pill.classList.add("hidden");
+        }
+    }
+
     resizeCanvas() {
         if (!this.canvas) return;
         try {
@@ -1925,33 +1983,74 @@ class Game {
             }
         } catch (e) {}
         const vv = window.visualViewport;
-        const vpW = (vv && vv.width ? Math.round(vv.width) : 0) || window.innerWidth || (document.documentElement ? document.documentElement.clientWidth : 1280);
-        const vpH = (vv && vv.height ? Math.round(vv.height) : 0) || window.innerHeight || (document.documentElement ? document.documentElement.clientHeight : 720);
+        const vpW = Math.max(240, (vv && vv.width ? Math.round(vv.width) : 0) || window.innerWidth || (document.documentElement ? document.documentElement.clientWidth : 1280));
+        const vpH = Math.max(240, (vv && vv.height ? Math.round(vv.height) : 0) || window.innerHeight || (document.documentElement ? document.documentElement.clientHeight : 720));
         const screenRatio = vpW / Math.max(1, vpH);
+        const isTv = this.isAndroidTvMode();
 
         let targetW = 1280;
         let targetH = 720;
+        let stageW = vpW;
+        let stageH = vpH;
+        let styledLetterbox = false;
 
         if (screenRatio >= 16 / 9) {
-            // Modern wide phones (18:9, 19.5:9, 20:9, 21:9)
+            // Mode A: Wide Landscape (16:9, 19.5:9, 20:9, 21:9, ultra-wide desktop)
             targetH = 720;
-            targetW = Math.round(720 * screenRatio);
-            targetW = Math.max(1280, Math.min(1850, targetW));
+            targetW = Math.max(1280, Math.min(2050, Math.round(720 * screenRatio)));
+        } else if (screenRatio >= 0.88) {
+            // Mode B: Tablets & Unfolded Foldables Full-Screen Anchor Ratios (16:10, 3:2, 4:3, 6:5, 10:9, 1:1, 9:10)
+            if (screenRatio >= 4 / 3) {
+                targetW = 1280;
+                targetH = Math.round(1280 / screenRatio);
+            } else {
+                const tInterp = Math.max(0, Math.min(1, (screenRatio - 0.88) / ((4 / 3) - 0.88)));
+                targetW = Math.round(1080 + tInterp * 200);
+                targetH = Math.round(targetW / screenRatio);
+            }
         } else {
-            // Tablets & taller viewports (16:10, 3:2, 4:3)
+            // Mode C: Rotated 3:4 Foldable Inner Displays, 10:16 Portrait Tablets & Narrow Split-Screen (Styled Cyber Letterboxing)
+            styledLetterbox = true;
+            const letterboxRatio = (vpH / Math.max(1, vpW) >= 1.55) ? (10 / 9) : (4 / 3);
+            const topPad = Math.max(58, Math.min(116, Math.round(vpH * 0.13)));
+            const botPad = isTv ? 42 : Math.max(118, Math.min(220, Math.round(vpH * 0.24)));
+            const availH = Math.max(200, vpH - topPad - botPad);
+            stageW = vpW;
+            stageH = Math.round(stageW / letterboxRatio);
+            if (stageH > availH) {
+                stageH = availH;
+                stageW = Math.min(vpW, Math.round(stageH * letterboxRatio));
+            }
             targetW = 1280;
-            targetH = Math.round(1280 / screenRatio);
-            targetH = Math.max(720, Math.min(960, targetH));
+            targetH = Math.round(1280 * (stageH / Math.max(1, stageW)));
         }
 
         this.viewW = targetW;
         this.viewH = targetH;
-        const maxPx = (this.perfConfig && this.perfConfig.maxPixels) || 1250000;
-        const rawRs = this.renderScale || 1;
+        this._styledLetterboxActive = styledLetterbox;
+        if (this.canvas.style) {
+            this.canvas.style.width = `${stageW}px`;
+            this.canvas.style.height = `${stageH}px`;
+        }
+
+        if (document.body) {
+            document.body.classList.toggle("marinext-styled-letterbox", styledLetterbox);
+            const unfoldedFoldable = !isTv && vpW >= 560 && vpH >= 560 && screenRatio >= 0.85 && screenRatio <= 1.50;
+            document.body.classList.toggle("marinext-foldable-unfolded", unfoldedFoldable);
+            document.body.classList.toggle("marinext-compact-split", !isTv && (vpW < 560 || vpH < 430));
+        }
+
+        const maxPxCfg = (this.perfConfig && this.perfConfig.maxPixels) || 1250000;
+        const thermalMult = Math.max(0.65, Math.min(1, Number(this._thermalScaleMult) || 1));
+        const dpr = (typeof window !== "undefined" && Number(window.devicePixelRatio)) || 1;
+        const clampedDpr = Math.min(2.2, Math.max(1, dpr));
+        const coverStepMaxPx = Math.max(360000, Math.round(stageW * stageH * clampedDpr * clampedDpr));
+        const maxPx = Math.round(Math.min(maxPxCfg, coverStepMaxPx) * thermalMult * thermalMult);
+        const rawRs = (this.renderScale || 1) * thermalMult;
         const budgetRs = Math.sqrt(maxPx / Math.max(1, targetW * targetH));
-        const effRs = Math.max(0.65, Math.min(rawRs, budgetRs));
+        const effRs = Math.max(0.55, Math.min(rawRs, budgetRs));
         this._effectiveRenderScale = effRs;
-        const pxW = Math.max(640, Math.round(targetW * effRs));
+        const pxW = Math.max(480, Math.round(targetW * effRs));
         const pxH = Math.max(360, Math.round(targetH * effRs));
 
         if (this.canvas.width !== pxW || this.canvas.height !== pxH) {
@@ -2895,6 +2994,10 @@ class Game {
                     window.sfx.resumeAfterAd();
                 }
             }
+            setTimeout(() => {
+                this.resizeCanvas();
+                this.invalidateSafeTopCache();
+            }, 60);
             const now = Date.now();
             if (
                 window.MarinextCloudBridge &&
@@ -2904,6 +3007,63 @@ class Game {
                 this._lastResumeBillingSync = now;
                 try { window.MarinextCloudBridge.queryBillingPurchases(false); } catch (e) {}
             }
+        };
+
+        window.onMarinextConfigChanged = (metrics) => {
+            try {
+                this.applyNativeDisplayMetrics(metrics);
+                this.resizeCanvas();
+                this.invalidateSafeTopCache();
+                if (typeof this.ensureActiveStudioTabVisible === "function") {
+                    this.ensureActiveStudioTabVisible();
+                }
+            } catch (e) {}
+        };
+
+        window.onMarinextWindowFocusChanged = (hasFocus, isMultiWindow) => {
+            try {
+                if (!hasFocus) {
+                    this.resetInputs();
+                    if (window.sfx && typeof window.sfx.pauseForAd === "function") {
+                        window.sfx.pauseForAd();
+                    }
+                    if (isMultiWindow && this.state === "playing" && !this._adActivityShowing) {
+                        this._multiWindowAutoPaused = true;
+                        const tMw = (k) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k) : "");
+                        this.showQuickToast(tMw("multiWindowPausedToast") || "⏸️ Çoklu pencere odağı değişti — oyun güvenle duraklatıldı", "#38bdf8", 2200);
+                    }
+                } else {
+                    const wasMwPaused = Boolean(this._multiWindowAutoPaused);
+                    this._multiWindowAutoPaused = false;
+                    if (!this._adActivityShowing && !this.isAdPaused) {
+                        if (window.sfx && typeof window.sfx.resumeAfterAd === "function") {
+                            window.sfx.resumeAfterAd();
+                        }
+                    }
+                    if (wasMwPaused) {
+                        this.accumulator = 0;
+                        this.lastTime = performance.now();
+                    }
+                    setTimeout(() => {
+                        this.resizeCanvas();
+                        this.invalidateSafeTopCache();
+                    }, 40);
+                }
+            } catch (e) {}
+        };
+
+        window.onMarinextThermalStatus = (status) => {
+            try {
+                const st = Number(status) || 0;
+                const nextMult = st >= 4 ? 0.68 : (st === 3 ? 0.76 : (st === 2 ? 0.88 : 1.0));
+                if (Math.abs((this._thermalScaleMult || 1) - nextMult) > 0.02) {
+                    this._thermalScaleMult = nextMult;
+                    if (st >= 3 && Array.isArray(this.particles) && this.particles.length > 18) {
+                        this.particles.length = 18;
+                    }
+                    this.resizeCanvas();
+                }
+            } catch (e) {}
         };
 
         window.onMarinextPlayGamesAuth = (authed, playerName, playerId, statusMsg) => {
@@ -4524,6 +4684,10 @@ class Game {
         if (window.sfx && typeof window.sfx.resumeAfterAd === "function") {
             window.sfx.resumeAfterAd();
         }
+        setTimeout(() => {
+            this.resizeCanvas();
+            this.invalidateSafeTopCache();
+        }, 80);
     }
 
     showQuickToast(text, color = "#ffd166", durationMs = 3400) {
@@ -7268,6 +7432,7 @@ class Game {
         if (this.player) {
             this.updateHUD();
         }
+        this.syncInputModeHUD();
         this.updateGuideToggleUI();
         if (window.MarinextTvPad && typeof window.MarinextTvPad.syncAllLocalizedLabels === "function") {
             window.MarinextTvPad.syncAllLocalizedLabels();
@@ -9488,10 +9653,11 @@ class Game {
         this._lastFrozenDrawKey = "";
         this._mapBgDirty = true;
         const lvViewW = this.viewW || 1280;
+        const lvDefaultCamY = this.getDefaultMainCameraY();
         this.camera.x = Math.max(0, this.player.x - lvViewW * 0.35);
-        this.camera.y = 0;
+        this.camera.y = lvDefaultCamY;
         this.camera.prevX = this.camera.x;
-        this.camera.prevY = 0;
+        this.camera.prevY = lvDefaultCamY;
         this.camera.shake = 0;
         this.accumulator = 0;
         this.lastTime = performance.now();
@@ -10209,8 +10375,9 @@ class Game {
             this.player.dashTimer = 0;
             if (this.chaseWall) this.chaseWall.x = Math.min(this.chaseWall.x, Math.max(this.chaseWall.startX || -240, this.player.x - 420));
             if (this.risingHazard) this.risingHazard.y = Math.max(this.risingHazard.y, this.player.y + 220);
-            this.camera.y = 0;
-            this.camera.prevY = 0;
+            const phCamY = this.getDefaultMainCameraY();
+            this.camera.y = phCamY;
+            this.camera.prevY = phCamY;
             this.pendingTrollDeathTimer = 0;
             this.uraniumBombs = [];
 
@@ -10258,8 +10425,9 @@ class Game {
             this.player.dashTimer = 0;
             if (this.chaseWall) this.chaseWall.x = Math.min(this.chaseWall.x, Math.max(this.chaseWall.startX || -240, this.player.x - 420));
             if (this.risingHazard) this.risingHazard.y = Math.max(this.risingHazard.y, this.player.y + 220);
-            this.camera.y = 0;
-            this.camera.prevY = 0;
+            const cpCamY = this.getDefaultMainCameraY();
+            this.camera.y = cpCamY;
+            this.camera.prevY = cpCamY;
             if (upgrades.startShield) this.player.hasShield = true;
             if (upgrades.startFire) this.player.hasFire = true;
             this.spawnParticles(this.player.x + 16, this.player.y + 20, 28, "#06d6a0", 5);
@@ -10626,7 +10794,7 @@ class Game {
                 } else {
                     timeExtBtn.textContent = t("btnTimeExtAd", { sec: nextSec, step: stepIdx + 1, max: maxSteps })
                         || `⏱️ +${nextSec} sn Ek Süre Al & Devam Et • Reklam İzle (${stepIdx + 1}/${maxSteps})`;
-                    timeExtBtn.classList.remove("hidden");
+                    timeExtBtn.classList.toggle("hidden", isTv);
                     timeExtBtn.classList.toggle("tv-hide-ad-btn", isTv);
                     if (!isTv) this.preloadRewardedAd();
                 }
@@ -12296,6 +12464,7 @@ class Game {
         // Instant visual feedback on single tap (prevents user feeling they need to click 2-3 times!)
         const activeAdButtons = [
             document.getElementById("btn-ad-revive"),
+            document.getElementById("btn-ad-time-ext"),
             document.getElementById("btn-ad-double"),
             document.getElementById("btn-insuff-watch-ad"),
             document.getElementById("btn-ad-chest-char"),
@@ -13083,7 +13252,7 @@ class Game {
     }
 
     update() {
-        if (this.isAdPaused || (window.sfx && window.sfx.adPlaying)) return;
+        if (this.isAdPaused || this._multiWindowAutoPaused || (window.sfx && window.sfx.adPlaying)) return;
         const isLiteOrTv = (this.perfConfig && this.perfConfig.tier === "lite") || this.isAndroidTvMode();
         this._previewTickToggle = !this._previewTickToggle;
         if (!isLiteOrTv || this._previewTickToggle) {
@@ -13698,10 +13867,11 @@ class Game {
                     this.player.prevY = this.player.y;
                     this.player.vx = 0;
                     this.player.vy = 0;
+                    const tpDefCamY = this.getDefaultMainCameraY();
                     this.camera.x = 0;
-                    this.camera.y = 0;
+                    this.camera.y = tpDefCamY;
                     this.camera.prevX = 0;
-                    this.camera.prevY = 0;
+                    this.camera.prevY = tpDefCamY;
                     this.spawnParticles(this.player.x + 16, this.player.y + 20, 26, "#b537f2", 5);
                     this.floatingTexts.push(
                         new window.FloatingText(
@@ -13975,16 +14145,17 @@ class Game {
             this.camera.x += (targetCamX - this.camera.x) * 0.1;
 
             // Vertical camera tracking across all stages/heights (keeps character comfortably below top HUD)
-            const targetCamY = Math.min(0, this.player.y - safeTopThreshold);
-            const curCamY = this.camera.y || 0;
+            const defaultMainCamY = this.getDefaultMainCameraY();
+            const targetCamY = Math.min(defaultMainCamY, this.player.y - safeTopThreshold);
+            const curCamY = this.camera.y !== undefined ? this.camera.y : defaultMainCamY;
             const lerpY = targetCamY < curCamY ? 0.22 : 0.14;
             this.camera.y = curCamY + (targetCamY - curCamY) * lerpY;
             const maxAllowedCamY = this.player.y - hardTopGuard;
             if (this.camera.y > maxAllowedCamY) {
                 this.camera.y = maxAllowedCamY;
             }
-            if (Math.abs(this.camera.y) < 0.25 && targetCamY === 0) {
-                this.camera.y = 0;
+            if (Math.abs(this.camera.y - defaultMainCamY) < 0.25 && targetCamY === defaultMainCamY) {
+                this.camera.y = defaultMainCamY;
             }
         }
 
@@ -15184,6 +15355,35 @@ class Game {
                     }
                 }
                 ctx.restore();
+            }
+        }
+
+        // Subterranean cyber-bedrock extension on tall unfolded foldable/tablet screens (keeps ground solid below y=720 while leaving pit chasms open)
+        if ((this.viewH || 720) > 720 && !this.inSubChamber && viewMaxY > 712 && this.solids) {
+            const abyssTop = 716;
+            const abyssH = Math.max(40, Math.ceil(viewMaxY - abyssTop + 24));
+            ctx.fillStyle = "rgba(4, 6, 16, 0.78)";
+            ctx.fillRect(viewMinX, abyssTop, viewMaxX - viewMinX, abyssH);
+            for (const s of this.solids) {
+                if (s.isTrollTrapFloor || s.type === "wall") continue;
+                if (s.x + s.w < viewMinX || s.x > viewMaxX) continue;
+                if (s.y < 11.5 * window.TILE_SIZE || s.y + s.h < 680) continue;
+                const colTop = Math.max(abyssTop - 4, s.y + s.h - 2);
+                const colH = Math.max(24, viewMaxY - colTop + 24);
+                ctx.fillStyle = "#090d1e";
+                ctx.fillRect(s.x, colTop, s.w, colH);
+                ctx.strokeStyle = "rgba(0, 242, 254, 0.22)";
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(s.x + 1, colTop);
+                ctx.lineTo(s.x + 1, colTop + colH);
+                ctx.moveTo(s.x + s.w - 1, colTop);
+                ctx.lineTo(s.x + s.w - 1, colTop + colH);
+                for (let sy = colTop + 24; sy < colTop + colH - 12; sy += 38) {
+                    ctx.moveTo(s.x + 10, sy);
+                    ctx.lineTo(s.x + s.w - 10, sy);
+                }
+                ctx.stroke();
             }
         }
 
