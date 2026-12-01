@@ -2535,13 +2535,13 @@ class Player {
         this.maxJumps = 2 + (upgrades.extraJumps || 0);
         this.speedMult = 1.0 + (upgrades.speedBonus || 0);
         this.airControlBonus = upgrades.airControlBonus || 0;
-        this.jumpMult = 1.0 + (upgrades.jumpBonus || 0);
+        this.jumpMult = upgrades.jumpMult || (1.0 + (upgrades.jumpBonus || 0));
         this.hasGlide = Boolean(upgrades.hasGlide);
         this.invulnBonus = upgrades.invulnBonus || 0;
-        this.fireCooldownMax = Math.max(8, 18 - (upgrades.fireRateBonus || 0));
+        this.fireCooldownMax = upgrades.fireCooldownMax || Math.max(8, 18 - (upgrades.fireRateBonus || 0));
         this.hasMagnet = !!upgrades.hasMagnet;
-        this.magnetRadius = 155 + (upgrades.magnetRadiusBonus || 0);
-        this.scoreMult = 1.0 + (upgrades.scoreBonus || 0);
+        this.magnetRadius = upgrades.magnetRadius || (155 + (upgrades.magnetRadiusBonus || 0));
+        this.scoreMult = upgrades.scoreMult || (1.0 + (upgrades.scoreBonus || 0));
         this.coinBonusChance = upgrades.coinBonusChance || 0;
 
         this.skinId = upgrades.skinId || "cyan";
@@ -2551,6 +2551,8 @@ class Player {
         this.auraId = upgrades.auraId || "none";
         this.capeColor = upgrades.capeColor || "#ff2a85";
         this.heroCharId = upgrades.heroCharId || "default";
+        this.previewFx = null;
+        this.previewCustCategory = null;
         this.speedTimer = 0;
 
         this.onGround = false;
@@ -3287,56 +3289,82 @@ class Player {
 
         const chosenCape = this.capeColor === "rainbow"
             ? `hsl(${(rainbowHue + 90) % 360}, 100%, 60%)`
-            : (this.capeColor === "vip_imperial" ? "#7c3aed" : (this.capeColor === "vip_phoenix_flame" ? "#ff5400" : (this.capeColor || palette.scarf)));
+            : (this.capeColor === "vip_imperial" ? "#7c3aed" : (this.capeColor === "vip_phoenix_flame" ? "#ff5400" : (this.capeColor === "none" ? "none" : (this.capeColor || palette.scarf))));
         const scarfColor = this.hasFire ? "#ff5400" : (this.speedTimer > 0 ? "#06d6a0" : chosenCape);
         const eyeColor = palette.isRainbow ? rainbowColor : palette.eye;
 
         if (this.heroCharId && this.heroCharId !== "default") {
-            // 1. Custom Cape & Custom Back Weapons/Wings rendered behind the active Hero Character!
-            if ((this.capeColor && this.capeColor !== "#ff2a85") || this.forceCustOverlay) {
-                this.drawCustomCapeLayer(ctx, bodyBob, scarfColor);
+            const pCat = this.previewCustCategory;
+            // 1. Custom Cape & Custom Back Weapons/Wings rendered behind the active Hero Character (honors "none")
+            if (this.capeColor && this.capeColor !== "none" && (this.capeColor !== "#ff2a85" || pCat === "cape")) {
+                this.drawCustomCapeLayer(ctx, bodyBob, scarfColor === "none" ? "#ff2a85" : scarfColor);
             }
-            if ((this.backGearId && this.backGearId !== "katana") || this.forceCustOverlay) {
-                this.drawCustomBackGearLayer(ctx, bodyBob, primary, scarfColor);
+            if (this.backGearId && this.backGearId !== "none" && (this.backGearId !== "katana" || pCat === "backGear")) {
+                this.drawCustomBackGearLayer(ctx, bodyBob, primary, scarfColor === "none" ? "#ff2a85" : scarfColor);
             }
 
             // 2. Base Hero Character (Historical / Modern Outfit & Face)
             this.drawHeroCharacter(ctx, bodyBob, runSwing, airTuck);
 
-            // 3. Custom Armor Palette Trim & Chest Core Glow on Hero Character
-            if ((this.skinId && this.skinId !== "cyan") || this.forceCustOverlay) {
+            // 3. Cohesive Shoulder Pauldron & Waist Trim Aura (Replaces crude chest box)
+            if (this.skinId && (this.skinId !== "cyan" || pCat === "skin")) {
                 ctx.save();
                 ctx.strokeStyle = primary;
                 ctx.fillStyle = primary;
                 ctx.shadowColor = primary;
-                ctx.shadowBlur = 8;
-                ctx.lineWidth = 1.8;
-                ctx.strokeRect(-8.5, -34 + bodyBob, 17, 17);
+                ctx.shadowBlur = 9;
+                ctx.globalAlpha = 0.72;
+                ctx.lineWidth = 2;
+                // Dual contoured shoulder trim arcs
                 ctx.beginPath();
-                ctx.arc(1.5, -26.5 + bodyBob, 3.2, 0, Math.PI * 2);
+                ctx.ellipse(-9.2, -33.5 + bodyBob, 3.6, 2.1, -0.35, 0, Math.PI * 2);
                 ctx.fill();
+                ctx.beginPath();
+                ctx.ellipse(9.2, -33.5 + bodyBob, 3.6, 2.1, 0.35, 0, Math.PI * 2);
+                ctx.fill();
+                // Sleek sash energy piping & underfoot prism ring
+                ctx.beginPath();
+                ctx.moveTo(-8.5, -19.5 + bodyBob);
+                ctx.quadraticCurveTo(0, -17 + bodyBob, 8.5, -19.5 + bodyBob);
+                ctx.stroke();
+                ctx.globalAlpha = 0.38;
+                ctx.beginPath();
+                ctx.ellipse(0, -1, 14, 3.5, 0, 0, Math.PI * 2);
+                ctx.stroke();
                 ctx.restore();
             }
 
-            // 4. Custom Helmet / Crown / Horns / Halo on Hero Character
-            if (this.helmetId && this.helmetId !== "crest") {
-                this.drawCustomHelmetLayer(ctx, bodyBob - 5, primary, palette);
+            // 4. Custom Helmet / Crown / Horns / Halo aligned cleanly for tall hero headgear
+            if (this.helmetId && this.helmetId !== "none" && (this.helmetId !== "crest" || pCat === "helmet")) {
+                const tallHeadgearHeroes = [
+                    "yavuz_sultan_selim", "fatih_sultan_mehmet", "vip_celestial_sultan",
+                    "rich_tycoon", "cosmic_astronaut", "golden_pharaoh", "spartan_gladiator"
+                ];
+                const helmOffset = tallHeadgearHeroes.includes(this.heroCharId) ? -8.5 : -5.5;
+                this.drawCustomHelmetLayer(ctx, bodyBob + helmOffset, primary, palette);
             }
 
             // 5. Custom Visor / Eye Effects on Hero Character
-            if (this.visorId && this.visorId !== "slit") {
+            if (this.visorId && this.visorId !== "none" && (this.visorId !== "slit" || pCat === "visor")) {
                 this.drawCustomVisorLayer(ctx, bodyBob - 4.5, eyeColor);
             }
 
+            if (this.previewFx) {
+                this.drawUpgradePreviewFx(ctx, bodyBob, primary);
+            }
             ctx.restore();
             return;
         }
 
-        // 1. Flowing Multi-Segment Ninja Scarf / Cape
-        this.drawCustomCapeLayer(ctx, bodyBob, scarfColor);
+        // 1. Flowing Multi-Segment Ninja Scarf / Cape (honors "none")
+        if (this.capeColor && this.capeColor !== "none") {
+            this.drawCustomCapeLayer(ctx, bodyBob, scarfColor);
+        }
 
-        // 2. Custom Back Weapons & Wings (12 Types!)
-        this.drawCustomBackGearLayer(ctx, bodyBob, primary, scarfColor);
+        // 2. Custom Back Weapons & Wings (honors "none")
+        if (this.backGearId && this.backGearId !== "none") {
+            this.drawCustomBackGearLayer(ctx, bodyBob, primary, scarfColor === "none" ? primary : scarfColor);
+        }
 
         // 3. Articulated Back Leg & Armored Boot
         ctx.lineCap = "round";
@@ -3397,10 +3425,12 @@ class Player {
         ctx.fill();
         ctx.stroke();
 
-        // 7. Custom Helmets & Headgear (12 Types!)
-        this.drawCustomHelmetLayer(ctx, bodyBob, primary, palette);
+        // 7. Custom Helmets & Headgear (12 Types, respects "none"!)
+        if (this.helmetId && this.helmetId !== "none") {
+            this.drawCustomHelmetLayer(ctx, bodyBob, primary, palette);
+        }
 
-        // 8. Custom Visors & Eyes (10 Types!)
+        // 8. Custom Visors & Eyes (respects "none"!)
         this.drawCustomVisorLayer(ctx, bodyBob, eyeColor);
 
         // 9. Articulated Front Arm & Plasma Gauntlet
@@ -3416,10 +3446,15 @@ class Player {
         ctx.arc(7 - runSwing * 0.8, -20 + bodyBob, 4, 0, Math.PI * 2);
         ctx.fill();
 
+        if (this.previewFx) {
+            this.drawUpgradePreviewFx(ctx, bodyBob, primary);
+        }
+
         ctx.restore();
     }
 
     drawCustomCapeLayer(ctx, bodyBob, scarfColor) {
+        if (!this.capeColor || this.capeColor === "none") return;
         ctx.save();
         if (this.capeColor === "vip_imperial") {
             const impGrad = ctx.createLinearGradient(-6, -34 + bodyBob, -28, -16 + bodyBob);
@@ -3468,6 +3503,7 @@ class Player {
     }
 
     drawCustomBackGearLayer(ctx, bodyBob, primary, scarfColor) {
+        if (!this.backGearId || this.backGearId === "none") return;
         ctx.save();
         ctx.strokeStyle = primary;
         ctx.fillStyle = primary;
@@ -3653,6 +3689,7 @@ class Player {
     }
 
     drawCustomHelmetLayer(ctx, bodyBob, primary, palette) {
+        if (!this.helmetId || this.helmetId === "none") return;
         ctx.save();
         if (this.helmetId === "horns") {
             ctx.fillStyle = "#ff2a85";
@@ -3749,10 +3786,24 @@ class Player {
             ctx.lineTo(14, -59 + bodyBob);
             ctx.stroke();
         } else if (this.helmetId === "skull") {
-            ctx.fillStyle = "#f8f9fa";
+            ctx.fillStyle = "#eef2f7";
+            ctx.strokeStyle = primary;
+            ctx.lineWidth = 1.4;
             ctx.beginPath();
-            ctx.arc(1, -40 + bodyBob, 8.5, 0, Math.PI * 2);
+            ctx.arc(1, -40 + bodyBob, 8.2, Math.PI * 0.9, Math.PI * 2.15);
+            ctx.lineTo(6.5, -33 + bodyBob);
+            ctx.lineTo(1, -32 + bodyBob);
+            ctx.lineTo(-4.5, -33 + bodyBob);
+            ctx.closePath();
             ctx.fill();
+            ctx.stroke();
+            // Dark Cyber Skull Eye Sockets & Nasal Slit
+            ctx.fillStyle = "#0b0f19";
+            ctx.beginPath();
+            ctx.ellipse(-1.8, -40.5 + bodyBob, 2.0, 2.3, 0, 0, Math.PI * 2);
+            ctx.ellipse(4.4, -40.5 + bodyBob, 2.0, 2.3, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillRect(0.6, -37.2 + bodyBob, 1.4, 2.5);
         } else if (this.helmetId === "flames") {
             ctx.fillStyle = "#ff6d00";
             const flick = Math.sin(this.animTime * 2) * 3;
@@ -3816,6 +3867,13 @@ class Player {
     }
 
     drawCustomVisorLayer(ctx, bodyBob, eyeColor) {
+        if (!this.visorId || this.visorId === "none") {
+            ctx.save();
+            ctx.fillStyle = "rgba(8, 12, 26, 0.72)";
+            ctx.fillRect(2, -41 + bodyBob, 7.5, 2.6);
+            ctx.restore();
+            return;
+        }
         ctx.save();
         ctx.fillStyle = eyeColor;
         ctx.strokeStyle = eyeColor;
@@ -3876,10 +3934,20 @@ class Player {
             ctx.fillRect(1, -43 + bodyBob, 9, 2);
             ctx.fillRect(1, -39 + bodyBob, 9, 2);
         } else if (this.visorId === "void_gaze") {
-            ctx.fillStyle = "#ffffff";
-            ctx.shadowColor = "#ffffff";
+            ctx.fillStyle = "#160a2c";
+            ctx.strokeStyle = "#c77dff";
+            ctx.shadowColor = "#c77dff";
+            ctx.shadowBlur = 8;
+            ctx.lineWidth = 1.6;
             ctx.beginPath();
-            ctx.arc(4, -40 + bodyBob, 5, 0, Math.PI * 2);
+            ctx.arc(4.5, -40 + bodyBob, 4.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#e0aaff";
+            ctx.beginPath();
+            ctx.arc(2.5, -40 + bodyBob, 1.3, 0, Math.PI * 2);
+            ctx.arc(6.5, -40 + bodyBob, 1.3, 0, Math.PI * 2);
+            ctx.arc(4.5, -42.5 + bodyBob, 1.1, 0, Math.PI * 2);
             ctx.fill();
         } else if (this.visorId === "vip_phoenix_eyes") {
             ctx.fillStyle = "#ffd166";
@@ -3917,6 +3985,142 @@ class Player {
             ctx.lineTo(2, -38 + bodyBob);
             ctx.closePath();
             ctx.fill();
+        }
+        ctx.restore();
+    }
+
+    drawUpgradePreviewFx(ctx, bodyBob, primary) {
+        const fx = this.previewFx;
+        if (!fx) return;
+        const t = this.animTime * 0.45;
+        ctx.save();
+        if (fx === "heart1" || fx === "heart2" || fx === "heart3") {
+            const count = fx === "heart1" ? 1 : (fx === "heart2" ? 2 : 3);
+            const col = fx === "heart3" ? "#ffd166" : (fx === "heart2" ? "#06d6a0" : "#ff4d6d");
+            ctx.fillStyle = col;
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 1.2;
+            ctx.shadowColor = col;
+            ctx.shadowBlur = 10;
+            for (let i = 0; i < count; i++) {
+                const ang = t + (i * Math.PI * 2) / count;
+                const ox = Math.cos(ang) * 24;
+                const oy = -28 + bodyBob + Math.sin(ang * 1.4) * 9;
+                ctx.beginPath();
+                ctx.arc(ox - 2.3, oy - 1.5, 2.8, 0, Math.PI * 2);
+                ctx.arc(ox + 2.3, oy - 1.5, 2.8, 0, Math.PI * 2);
+                ctx.moveTo(ox - 5, oy);
+                ctx.lineTo(ox, oy + 5.5);
+                ctx.lineTo(ox + 5, oy);
+                ctx.closePath();
+                ctx.fill();
+            }
+        } else if (fx === "startShield") {
+            const pulse = 1 + Math.sin(t * 2) * 0.06;
+            ctx.strokeStyle = "#00f2fe";
+            ctx.fillStyle = "rgba(0, 242, 254, 0.14)";
+            ctx.shadowColor = "#00f2fe";
+            ctx.shadowBlur = 12;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.ellipse(0, -25 + bodyBob, 25 * pulse, 32 * pulse, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+        } else if (fx === "startFire") {
+            const ox = 15 + Math.cos(t * 2) * 3;
+            const oy = -22 + bodyBob + Math.sin(t * 2.4) * 4;
+            ctx.fillStyle = "#ff5400";
+            ctx.shadowColor = "#ff9e00";
+            ctx.shadowBlur = 12;
+            ctx.beginPath();
+            ctx.arc(ox, oy, 6.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#fffbeb";
+            ctx.beginPath();
+            ctx.arc(ox, oy, 2.8, 0, Math.PI * 2);
+            ctx.fill();
+        } else if (fx === "speedBoots") {
+            ctx.strokeStyle = "#ffd166";
+            ctx.lineWidth = 2.4;
+            ctx.shadowColor = "#ff9e00";
+            ctx.shadowBlur = 8;
+            for (let i = 0; i < 3; i++) {
+                const yOff = -4 - i * 5 + Math.sin(t * 3 + i) * 1.5;
+                ctx.beginPath();
+                ctx.moveTo(-26 + i * 3, yOff);
+                ctx.lineTo(-9, yOff);
+                ctx.stroke();
+            }
+            ctx.fillStyle = "#00f2fe";
+            ctx.beginPath();
+            ctx.arc(-8, -3, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+        } else if (fx === "emeraldMagnet") {
+            for (let i = 0; i < 2; i++) {
+                const r = 18 + ((t * 10 + i * 11) % 16);
+                ctx.strokeStyle = "#06d6a0";
+                ctx.globalAlpha = Math.max(0.15, 1 - (r - 18) / 16);
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(0, -24 + bodyBob, r, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+        } else if (fx === "tripleJump") {
+            ctx.strokeStyle = "#00f2fe";
+            ctx.lineWidth = 2.2;
+            ctx.shadowColor = "#00f2fe";
+            ctx.shadowBlur = 8;
+            for (let i = 0; i < 3; i++) {
+                const cy = 2 + i * 5 + Math.sin(t * 2.5 + i) * 1.4;
+                ctx.beginPath();
+                ctx.moveTo(-10, cy);
+                ctx.lineTo(0, cy - 4);
+                ctx.lineTo(10, cy);
+                ctx.stroke();
+            }
+        } else if (fx === "vip_quantum_core") {
+            const ox = Math.cos(t * 1.7) * 20;
+            const oy = -42 + bodyBob + Math.sin(t * 1.7) * 5;
+            ctx.strokeStyle = "#00f2fe";
+            ctx.fillStyle = "#a855f7";
+            ctx.shadowColor = "#00f2fe";
+            ctx.shadowBlur = 12;
+            ctx.lineWidth = 1.8;
+            ctx.save();
+            ctx.translate(ox, oy);
+            ctx.rotate(t);
+            ctx.fillRect(-5, -5, 10, 10);
+            ctx.strokeRect(-5, -5, 10, 10);
+            ctx.restore();
+        } else if (fx === "vip_plasma_overdrive") {
+            ctx.strokeStyle = "#ffd166";
+            ctx.fillStyle = "#ff2a85";
+            ctx.shadowColor = "#ffd166";
+            ctx.shadowBlur = 12;
+            ctx.lineWidth = 2;
+            for (let s of [-1, 1]) {
+                const px = s * 17;
+                const py = -31 + bodyBob + Math.sin(t * 3 + s) * 3;
+                ctx.beginPath();
+                ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+            }
+        } else if (fx === "vip_phoenix_core") {
+            ctx.strokeStyle = "#ff5400";
+            ctx.shadowColor = "#ffd166";
+            ctx.shadowBlur = 14;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.ellipse(0, -25 + bodyBob, 23, 30, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.fillStyle = "#ffd166";
+            for (let i = 0; i < 4; i++) {
+                const a = t * 1.8 + (i * Math.PI) / 2;
+                ctx.beginPath();
+                ctx.arc(Math.cos(a) * 23, -25 + bodyBob + Math.sin(a) * 28, 3, 0, Math.PI * 2);
+                ctx.fill();
+            }
         }
         ctx.restore();
     }
