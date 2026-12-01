@@ -300,8 +300,8 @@
     // 2. Akıllı Uzaktan Yapılandırma (Remote Config) Motoru
     const MarinextRemoteConfig = {
         config: {
-            interstitialEveryNLevels: 3,
-            minSecondsBetweenInterstitials: 180,
+            interstitialEveryNLevels: 2,
+            minSecondsBetweenInterstitials: 150,
             skipInterstitialAfterRewardedSeconds: 120,
             doubleCrystalsEvent: false,
             bannerAnnouncement: ""
