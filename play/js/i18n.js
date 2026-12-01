@@ -7301,123 +7301,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.0" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.1" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🚀 v1.8.0 — 30 Etaplık Turnuva, Tam Kontrollü VIP & Atölye Yenilemesi",
-        "subtitle": "Her 5 bölümde dev turnuva ödülleri, ekipman çıkarma özgürlüğü, canlı güçlendirme önizlemesi ve akıllı bölüm sonu koçu şimdi oyunda!",
+        "title": "🚀 v1.8.1 — Kozmik Gökkuşağı Aurası & Kesintisiz Bölüm Geçişi",
+        "subtitle": "Canlı atölye gökkuşağı efekti yenilendi, 24. bölüm sonrası boss geçişi ve turnuva/atölye dönüşleri kusursuzlaştırıldı!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🏆", "title": "30 Etaplık Turnuva & İlerleme Ödülleri (Bölüm 5–150)", "desc": "Her 5. ve 10. bölümde özel kahramanlar, efsanevi ekipmanlar, Coin, Zümrüt ve Kristal ödülleri kazanıp tek dokunuşla önizleyebilirsin." },
-            { "icon": "🎭", "title": "Ekipman Çıkarma & Kusursuz Canlı Önizleme", "desc": "Artık dilediğin kask, silah, vizör, pelerin, aura ve kahramanı ✕ Çıkar ile çıkarabilir; güçlendirme efektlerini önizlemede canlı görebilirsin." },
-            { "icon": "👑", "title": "100% İsteğe Bağlı VIP & Günlük VIP Hazine Sandığı", "desc": "Anka Yeniden Doğuş Çekirdeği dahil 3 VIP modülü de mağazadan aç/kapat; günlük VIP sandığını dilediğinde haritadan kendin aç!" },
-            { "icon": "🗺️", "title": "15 Dünyalık Dengeli Ekonomi & İlerleme Kilitleri", "desc": "Mağaza eşyaları artık Dünya 1–15 ilerlemene paralel açılır; kazandığın ödül ve sandıklar her dünyada çok daha değerli." },
-            { "icon": "💡", "title": "Testere Dişi Tempo & Akıllı Yetenek Koçu", "desc": "Bölüm temposu 15 dünyaya göre dengelendi; zorlandığın bölümlerde açık ama kapalı duran güçlendirmelerini tek tuşla aktif edebilirsin." }
+            { "icon": "🌈", "title": "Kozmik Gökkuşağı Aurası Canlı Önizleme", "desc": "Kişiselleştirme Atölyesinde dururken ve bölüm içinde beklerken dönen kozmik gökkuşağı halkası ve yıldız tozu küreleri artık anında görünür!" },
+            { "icon": "⚡", "title": "Kesintisiz Bölüm Geçişi & Reklam Koruması", "desc": "Bölüm sonu ekranında Sonraki Bölüme Geç'e bastığınızda geçiş reklamı yüklemeleri yeni bölümü asla kilitlemez veya dondurmaz." },
+            { "icon": "🏆", "title": "Turnuva & Atölye Dönüş Akışı İyileştirildi", "desc": "Zafer sonrası Turnuva Ödülü penceresinden Sonraki Bölüme Geç doğrudan sıradaki etaba geçirir; atölyeden çıkınca zafer ekranına güvenle dönersiniz." },
+            { "icon": "👑", "title": "30 Etaplı Turnuva & Tam İsteğe Bağlı VIP", "desc": "Her 5 bölümde yeni ödüller kazanın, dilediğiniz ekipmanı çıkarın, 3 VIP modülünü seçerek açın ve günlük VIP sandığınızı toplayın." },
+            { "icon": "🌌", "title": "Öte Evren HUD & Testere Dişi Tempo", "desc": "Öte Evren bölüm isimleri üst göstergede her zaman doğru görünür ve 2 zaferde 1 akıllı mola kuralı tüm dillerde eşit çalışır." }
         ]
     },
     "en": {
-        "title": "🚀 v1.8.0 — 30-Stage Tournament, Full VIP Control & Studio Polish",
-        "subtitle": "Earn epic rewards every 5 stages, unequip any item freely, preview upgrade FX live on your hero, and master a balanced 15-world economy!",
+        "title": "🚀 v1.8.1 — Cosmic Rainbow Aura & Seamless Stage Transitions",
+        "subtitle": "Live rainbow halo preview in the Studio, rock-solid Boss stage transitions after Level 24, and smooth Tournament/Studio navigation!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🏆", "title": "30-Stage Tournament Milestone Rewards (Levels 5–150)", "desc": "Clear every 5th and 10th level to unlock Coins, Emeralds, Crystals, Heroes, and rare gear—inspect & equip in one tap!" },
-            { "icon": "🎭", "title": "Free Unequip & Live Upgrade Preview FX", "desc": "Remove any helmet, weapon, visor, cape, aura, or hero anytime with Unequip, and see every upgrade effect animated live in the studio." },
-            { "icon": "👑", "title": "100% Opt-In VIP Control & Claimable Daily VIP Chest", "desc": "Toggle all 3 VIP modules including Phoenix Rebirth Core whenever you want, and claim your daily VIP Chest on the map at your own pace." },
-            { "icon": "🗺️", "title": "Balanced 15-World Economy & Progression Gates", "desc": "Upgrades, heroes, and cosmetics now unlock alongside your World 1–15 journey, making chests and victories truly rewarding." },
-            { "icon": "💡", "title": "Dynamic Pacing & Smart Ability Coach", "desc": "Enjoy smoother rhythm across stages plus a helpful Coach hint whenever you have an unlocked upgrade turned off." }
+            { "icon": "🌈", "title": "Live Cosmic Rainbow Aura Halo & Stardust", "desc": "Cosmic Rainbow Aura now displays a rotating prismatic ring, ground glow, and orbiting stardust live in both the Studio preview and idle stance!" },
+            { "icon": "⚡", "title": "Zero-Lockup Next Stage Transitions", "desc": "Tapping Next Stage right after clearing a level cleanly cancels pending ad pauses so Level 25 Boss and beyond start smoothly every time." },
+            { "icon": "🏆", "title": "Seamless Tournament & Victory Return Flow", "desc": "Next Stage on Tournament milestone cards jumps straight into the next level, and closing the Studio returns reliably to your Victory screen." },
+            { "icon": "👑", "title": "30-Stage Tournament & 100% Opt-In VIP", "desc": "Unlock curated rewards every 5 stages, unequip any gear freely, toggle all 3 VIP modules yourself, and claim your Daily VIP Chest." },
+            { "icon": "🌌", "title": "Beyondverse HUD & Balanced Pacing", "desc": "Beyondverse HUD stage banners and the 2-victory player-friendly ad cadence stay consistent across all 9 languages." }
         ]
     },
     "ko": {
-        "title": "🚀 v1.8.0 — 30단계 토너먼트, 자유 해제 & 완벽한 VIP 제어",
-        "subtitle": "5레벨마다 찾아오는 토너먼트 보상, 자유로운 장비 해제, 실시간 강화 이펙트 미리보기 및 15개 월드 밸런스 개편!",
+        "title": "🚀 v1.8.1 — 코스믹 레인보우 오라 & 매끄러운 스테이지 전환",
+        "subtitle": "스튜디오 레인보우 오라 실시간 미리보기 강화, 24스테이지 이후 보스 전환 오류 해결 및 토너먼트 이동 흐름 개선!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🏆", "title": "30단계 토너먼트 마일스톤 보상 (5–150레벨)", "desc": "5번째·10번째 스테이지마다 코인, 에메랄드, 크리스탈, 영웅과 희귀 장비를 획득하고 원터치로 바로 착용하세요!" },
-            { "icon": "🎭", "title": "자유로운 장비 해제 & 실시간 강화 이펙트", "desc": "투구, 무기, 바이저, 망토, 오라, 영웅까지 언제든 해제 가능하며 모든 강화 효과를 실시간 미리보기에서 확인할 수 있습니다." },
-            { "icon": "👑", "title": "100% 선택형 VIP & 매일 직접 여는 VIP 보물 상자", "desc": "불사조 부활 코어를 포함한 3종 VIP 모듈을 자유롭게 켜고 끄며 지도에서 일일 VIP 상자를 직접 수령하세요." },
-            { "icon": "🗺️", "title": "15개 월드 밸런스 경제 & 단계별 해금", "desc": "영웅, 강화, 장식 아이템이 월드 1–15 여정에 맞춰 균형 있게 개방되어 성장의 재미가 배가됩니다." },
-            { "icon": "💡", "title": "리듬감 있는 난이도 곡선 & 스마트 능력 코치", "desc": "월드마다 완급 조절이 적용되며 재도전 시 꺼진 강화가 있다면 한 번의 탭으로 바로 활성화할 수 있습니다." }
+            { "icon": "🌈", "title": "코스믹 레인보우 오라 실시간 효과", "desc": "스튜디오 미리보기와 대기 자세에서도 회전하는 무지개 링과 별빛 입자가 선명하게 빛납니다." },
+            { "icon": "⚡", "title": "막힘 없는 다음 스테이지 전환", "desc": "승리 화면에서 다음 스테이지로 이동할 때 광고 일시정지 경합으로 화면이 멈추지 않도록 완벽히 보호합니다." },
+            { "icon": "🏆", "title": "토너먼트 및 스튜디오 복귀 흐름 개선", "desc": "토너먼트 보상 창에서 다음 스테이지가 즉시 이어지며, 스튜디오를 닫으면 승리 화면으로 안전하게 복귀합니다." },
+            { "icon": "👑", "title": "30단계 토너먼트 & 100% 선택형 VIP", "desc": "5레벨마다 보상을 획득하고 자유롭게 장비를 해제하며 3종 VIP 모듈과 일일 VIP 상자를 직접 제어하세요." },
+            { "icon": "🌌", "title": "비욘드버스 HUD & 균형 잡힌 난이도", "desc": "비욘드버스 스테이지 이름 표시와 2승당 1회 광고 규칙이 9개 언어 전체에 일관되게 적용됩니다." }
         ]
     },
     "ja": {
-        "title": "🚀 v1.8.0 — 30段階トーナメント、自由着脱＆完全選択制VIPアップデート",
-        "subtitle": "5ステージごとの豪華トーナメント報酬、装備の自由な取り外し、強化エフェクトのライブ試着＆15ワールド経済刷新が登場！",
+        "title": "🚀 v1.8.1 — コズミック・レインボーオーラ＆スムーズ進行アップデート",
+        "subtitle": "スタジオでの虹オーラ常時表示、24面クリア後のボス進行フリーズ修正、トーナメント＆スタジオ遷移を徹底改善！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🏆", "title": "全30段階トーナメント報酬（レベル5〜150）", "desc": "5の倍数・10の倍数ステージ突破でコイン・エメラルド・クリスタル・ヒーローや限定装備を解放し、ワンタップで即装備！" },
-            { "icon": "🎭", "title": "全スロット取り外し対応＆強化FXライブ試着", "desc": "兜・背中装備・バイザー・マント・オーラ・ヒーローをいつでも外せ、強化効果のオーラやシールドもその場で確認できます。" },
-            { "icon": "👑", "title": "100%任意VIPコントロール＆毎日開けるVIP宝箱", "desc": "不死鳥リバースコアを含む3種のVIPモジュールを自在にON/OFFでき、デイリーVIP宝箱もマップから自分で受け取れます。" },
-            { "icon": "🗺️", "title": "15ワールド対応の成長バランス＆段階アンロック", "desc": "ヒーロー・強化・装飾品がワールド1〜15の冒険に合わせて順序よく開放され、報酬の達成感がアップしました。" },
-            { "icon": "💡", "title": "メリハリのある難易度＆スマート能力コーチ", "desc": "ステージごとに緩急あるペース配分と、OFFのままの強化をすぐ有効化できる親切コーチ機能を追加しました。" }
+            { "icon": "🌈", "title": "コズミック・レインボーオーラのライブ演出", "desc": "カスタマイズ工房の試着中や待機中でも、回転する虹色リングと星屑オーブがリアルタイムに輝きます！" },
+            { "icon": "⚡", "title": "次ステージ進行のフリーズ完全防止", "desc": "クリア直後に「次のステージへ」を押しても広告準備による一時停止が競合せず、スムーズに次のボス戦へ進めます。" },
+            { "icon": "🏆", "title": "トーナメント＆工房からの確実な復帰", "desc": "報酬画面の「次のステージへ」で即座に進行でき、勝利画面から工房を開いて閉じても進行不能になりません。" },
+            { "icon": "👑", "title": "30段階トーナメント＆100%任意VIP", "desc": "5面ごとの豪華報酬、自由な装備解除、3種VIPモジュールのON/OFFと毎日のVIP宝箱を楽しめます。" },
+            { "icon": "🌌", "title": "ビヨンドバースHUD＆全9言語対応", "desc": "ビヨンドバースのステージ表記と2勝ごと1回の広告ルールが9言語すべてで正しく動作します。" }
         ]
     },
     "zh": {
-        "title": "🚀 v1.8.0 — 30 阶段锦标赛、自由卸下与全掌控 VIP 系统",
-        "subtitle": "每 5 关解锁锦标赛豪礼、随时卸下任何外观或英雄、强化特效实时预览以及 15 世界平衡经济重塑现已上线！",
+        "title": "🚀 v1.8.1 — 宇宙彩虹光环实时特效与无缝关卡切换",
+        "subtitle": "全面升级工坊彩虹光环动态预览，修复第 24 关通关后进入下一关的卡顿锁死问题，并优化锦标赛跳转体验！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🏆", "title": "30 阶段锦标赛里程碑奖励（第 5–150 关）", "desc": "每逢第 5 关和第 10 关即可解锁金币、翡翠、水晶、英雄或稀有饰品，点击即可跳转预览并立即装备！" },
-            { "icon": "🎭", "title": "自由卸下装备与强化特效实时预览", "desc": "随时卸下任意头盔、背饰、面罩、披风、光环与英雄；护盾、火焰、磁铁与 VIP 核心特效均可在预览窗实时展示。" },
-            { "icon": "👑", "title": "100% 自主开启 VIP 模块与每日 VIP 宝箱", "desc": "包含凤凰涅槃核心在内的 3 大 VIP 模块完全由你按需开关，每日 VIP 宝箱可在地图上自由领取。" },
-            { "icon": "🗺️", "title": "15 世界平衡经济与进度解锁门槛", "desc": "商店物品随世界 1–15 冒险进度逐步开放，宝箱与关卡奖励价值全面提升。" },
-            { "icon": "💡", "title": "张弛有度的关卡节奏与智能能力教练", "desc": "优化 15 世界节奏波峰与缓冲关，并在卡关时贴心提示一键开启已拥有但未启用的强化！" }
+            { "icon": "🌈", "title": "宇宙彩虹光环实时动态光效", "desc": "无论在个性工坊预览还是站立待机状态，旋转七彩光环与星尘粒子都会实时炫目呈现！" },
+            { "icon": "⚡", "title": "零卡顿下一关跳转保护", "desc": "通关后点击进入下一关时自动取消挂起的广告暂停锁，彻底杜绝第 24 关等关卡切换卡住的情况。" },
+            { "icon": "🏆", "title": "锦标赛与工坊返回流程升级", "desc": "锦标赛领奖弹窗点击继续下一关可直接开玩，在结算弹窗进入工坊后再关闭也能准确回到结算界面。" },
+            { "icon": "👑", "title": "30 阶段锦标赛与自主 VIP 控制", "desc": "每 5 关解锁珍稀奖励，支持自由卸下装扮、独立开关 3 大 VIP 模块并每日手动开启 VIP 宝箱。" },
+            { "icon": "🌌", "title": "超维宇宙 HUD 与 9 国语言同步", "desc": "超维宇宙关卡名称显示与每 2 场胜利最多 1 次的温和广告节奏在全部 9 种语言中保持一致。" }
         ]
     },
     "ru": {
-        "title": "🚀 v1.8.0 — Турнир из 30 этапов, снятие экипировки и полный контроль VIP",
-        "subtitle": "Крупные награды каждые 5 уровней, свободное снятие любых предметов, предпросмотр эффектов улучшений и сбалансированная экономика!",
+        "title": "🚀 v1.8.1 — Космическая радужная аура и плавный переход уровней",
+        "subtitle": "Добавлено живое свечение радужной ауры в мастерской, устранён зависший переход после 24 уровня и улучшен возврат из окон!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🏆", "title": "Турнир на 30 этапов и награды прогресса (Уровни 5–150)", "desc": "На каждом 5-м и 10-м уровне открывайте монеты, изумруды, кристаллы, героев и снаряжение с быстрой примеркой!" },
-            { "icon": "🎭", "title": "Свободное снятие предметов и предпросмотр эффектов", "desc": "Снимайте шлем, крылья, визор, плащ, ауру или героя в один клик и наблюдайте эффекты модулей прямо в окне героя." },
-            { "icon": "👑", "title": "100% добровольный VIP и ежедневный VIP-сундук", "desc": "Все 3 VIP-модуля (включая Ядро Феникса) включаются только по вашему желанию, а сундук на карте открывается вручную." },
-            { "icon": "🗺️", "title": "Экономика 15 миров с поэтапным открытием", "desc": "Герои, улучшения и косметика открываются по мере покорения миров 1–15, делая каждую победу ценнее." },
-            { "icon": "💡", "title": "Пилообразный ритм сложности и умный тренер", "desc": "Плавные перепады темпа и подсказка тренера для мгновенного включения неактивного улучшения после поражений." }
+            { "icon": "🌈", "title": "Живой эффект Космической радужной ауры", "desc": "Вращающееся радужное кольцо, ореол и звёздные сферы теперь ярко отображаются в превью мастерской и в состоянии покоя!" },
+            { "icon": "⚡", "title": "Надёжный переход на следующий уровень", "desc": "Нажатие «Следующий уровень» больше не конфликтует с фоновой загрузкой рекламы — переход к 25-му боссу и далее работает мгновенно." },
+            { "icon": "🏆", "title": "Плавная навигация в турнире и мастерской", "desc": "Кнопка «Следующий уровень» в окне турнира сразу запускает этап, а выход из мастерской корректно возвращает на экран победы." },
+            { "icon": "👑", "title": "Турнир на 30 этапов и 100% добровольный VIP", "desc": "Открывайте награды каждые 5 уровней, свободно снимайте экипировку, управляйте 3 VIP-модулями и открывайте VIP-сундук." },
+            { "icon": "🌌", "title": "Интерфейс Запределья и баланс рекламы", "desc": "Названия этапов Запределья в HUD и щадящее правило «1 пауза за 2 победы» работают единым образом во всех 9 языках." }
         ]
     },
     "it": {
-        "title": "🚀 v1.8.0 — Torneo in 30 Tappe, Rimozione Libera & VIP su Misura",
-        "subtitle": "Premi epici ogni 5 livelli, libertà di rimuovere ogni accessorio, anteprima live degli effetti potenziamento ed economia su 15 mondi!",
+        "title": "🚀 v1.8.1 — Aura Arcobaleno Live e Transizioni Fluide",
+        "subtitle": "Effetto live dell'Aura Arcobaleno Cosmica nell'Officina, risolto il blocco tra il livello 24 e 25 e ritorno perfetto da Torneo e Studio!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🏆", "title": "Torneo a 30 Tappe & Premi Progressivi (Livelli 5–150)", "desc": "Completa ogni 5° e 10° livello per ottenere Monete, Smeraldi, Cristalli, Eroi ed equipaggiamento da provare subito!" },
-            { "icon": "🎭", "title": "Rimozione Libera & Anteprima Effetti Potenziamento", "desc": "Rimuovi elmi, ali, visori, mantelli, aure o eroi quando vuoi e osserva gli effetti dei moduli direttamente nell'anteprima." },
-            { "icon": "👑", "title": "VIP 100% Opzionale & Forziere VIP Giornaliero", "desc": "Tutti e 3 i moduli VIP (incluso Nucleo Fenice) si attivano solo a tua scelta, e il Forziere VIP si apre manualmente dalla mappa." },
-            { "icon": "🗺️", "title": "Economia Bilanciata su 15 Mondi", "desc": "Eroi, potenziamenti e personalizzazioni seguono ora la progressione nei Mondi 1–15 con premi più soddisfacenti." },
-            { "icon": "💡", "title": "Ritmo a Dente di Sega & Coach Abilità", "desc": "Pacing equilibrato tra livelli respiro e sfide boss, più un suggerimento rapido per attivare i moduli spenti." }
+            { "icon": "🌈", "title": "Aura Arcobaleno Cosmica Visibile in Anteprima", "desc": "Anello prismatico rotante, alone a terra e particelle stellari ora risplendono dal vivo nell'Officina e anche da fermo!" },
+            { "icon": "⚡", "title": "Passaggio al Livello Successivo Senza Blocchi", "desc": "Il caricamento in background degli annunci non blocca più il passaggio al Boss successivo dopo il livello 24." },
+            { "icon": "🏆", "title": "Ritorno Sicuro da Torneo e Officina", "desc": "Premendo Prossimo Livello dal premio Torneo si avvia subito lo stage seguente, e chiudendo l'Officina torni al riepilogo vittoria." },
+            { "icon": "👑", "title": "Torneo 30 Tappe & VIP 100% Opzionale", "desc": "Premi ogni 5 livelli, rimozione libera di ogni accessorio, 3 moduli VIP a scelta e Forziere VIP giornaliero sulla mappa." },
+            { "icon": "🌌", "title": "HUD Oltremondo e Ritmo Bilanciato", "desc": "Titoli Oltremondo corretti nell'HUD e pausa amichevole ogni 2 vittorie allineate in tutte le 9 lingue." }
         ]
     },
     "es": {
-        "title": "🚀 v1.8.0 — Torneo de 30 Etapas, Desequipado Libre y Control VIP Total",
-        "subtitle": "¡Grandes premios cada 5 niveles, quita cualquier accesorio cuando quieras, previsualiza mejoras en vivo y disfruta una economía equilibrada!",
+        "title": "🚀 v1.8.1 — Aura Arcoíris en Vivo y Transición Sin Bloqueos",
+        "subtitle": "¡Nueva vista previa en vivo del Aura Arcoíris Cósmica, corrección de bloqueo tras el nivel 24 y retorno perfecto entre Torneo y Estudio!",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🏆", "title": "Torneo de 30 Etapas y Recompensas (Niveles 5–150)", "desc": "Supera cada 5º y 10º nivel para desbloquear Monedas, Esmeraldas, Cristales, Héroes y equipo con acceso directo al estudio." },
-            { "icon": "🎭", "title": "Desequipado Libre y Vista Previa de Mejoras", "desc": "Quita cascos, alas, visores, capas, auras o héroes en un toque y contempla escudos, fuego o núcleos VIP en vivo." },
-            { "icon": "👑", "title": "VIP 100% a Tu Elección y Cofre VIP Diario", "desc": "Activa o apaga los 3 módulos VIP (incluido Núcleo Fénix) libremente y abre tu Cofre VIP diario cuando quieras en el mapa." },
-            { "icon": "🗺️", "title": "Economía Equilibrada por Mundos 1–15", "desc": "Los objetos ahora avanzan junto a tu progreso por los 15 mundos para que cada recompensa se sienta especial." },
-            { "icon": "💡", "title": "Ritmo Dinámico y Entrenador Inteligente", "desc": "Curva de dificultad equilibrada y aviso rápido para encender tus mejoras guardadas tras varios intentos." }
+            { "icon": "🌈", "title": "Aura Arcoíris Cósmica Visible en el Estudio", "desc": "Ahora muestra un anillo prismático giratorio, halo brillante y chispas estelares en tiempo real incluso al estar quieto." },
+            { "icon": "⚡", "title": "Avance al Siguiente Nivel Sin Congelamientos", "desc": "Pulsa Siguiente Nivel tras ganar el nivel 24 sin que la precarga de anuncios interrumpa ni congele la batalla de Jefe." },
+            { "icon": "🏆", "title": "Navegación Fluida en Torneo y Estudio", "desc": "Continuar desde el premio del Torneo lanza el siguiente nivel directamente y salir del Estudio devuelve al panel de Victoria." },
+            { "icon": "👑", "title": "Torneo de 30 Etapas y VIP 100% Opcional", "desc": "Desbloquea premios cada 5 niveles, quita accesorios libremente, activa los 3 módulos VIP cuando quieras y abre tu Cofre VIP." },
+            { "icon": "🌌", "title": "HUD del Más Allá y Ritmo Equilibrado", "desc": "Los nombres del Más Allá en el marcador y la regla amigable de 1 anuncio cada 2 victorias funcionan en los 9 idiomas." }
         ]
     },
     "fr": {
-        "title": "🚀 v1.8.0 — Tournoi en 30 Étapes, Retrait Libre & Contrôle VIP Total",
-        "subtitle": "Récompenses tous les 5 niveaux, retrait libre de tout équipement, aperçu en direct des effets et économie rééquilibrée sur 15 mondes !",
+        "title": "🚀 v1.8.1 — Aura Arc-en-Ciel en Direct & Transitions Fluides",
+        "subtitle": "Effet animé de l'Aura Arc-en-Ciel Cosmique dans l'Atelier, correction du blocage après le niveau 24 et navigation Tournoi optimisée !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🏆", "title": "Tournoi en 30 Étapes & Paliers de Récompenses (Niv. 5–150)", "desc": "Gagnez pièces, émeraudes, cristaux, héros et équipements rares tous les 5 et 10 niveaux avec aperçu instantané !" },
-            { "icon": "🎭", "title": "Retrait Libre & Aperçu Animé des Améliorations", "desc": "Retirez casques, ailes, visières, capes, auras ou héros d'un clic et visualisez boucliers, feu et cœurs VIP en direct." },
-            { "icon": "👑", "title": "VIP 100% À la Carte & Coffre VIP Quotidien", "desc": "Activez librement les 3 modules VIP (dont Cœur Phénix) et ouvrez vous-même votre Coffre VIP quotidien sur la carte." },
-            { "icon": "🗺️", "title": "Économie Équilibrée sur les 15 Mondes", "desc": "Les objets se débloquent au rythme de votre progression dans les Mondes 1–15 pour valoriser chaque victoire." },
-            { "icon": "💡", "title": "Courbe de Difficulté Rythmée & Coach Tactique", "desc": "Un rythme plus naturel entre niveaux de répit et boss, plus un conseil rapide pour activer vos bonus éteints." }
+            { "icon": "🌈", "title": "Aura Arc-en-Ciel Cosmique Visible en Direct", "desc": "Un anneau prismatique rotatif, un halo lumineux et des éclats d'étoiles s'affichent désormais en direct dans l'Atelier et au repos !" },
+            { "icon": "⚡", "title": "Enchaînement de Niveaux Sans Blocage", "desc": "Passer au niveau suivant après le niveau 24 annule proprement toute attente publicitaire afin de démarrer le Boss sans blocage." },
+            { "icon": "🏆", "title": "Retour Fiable entre Tournoi, Atelier & Victoire", "desc": "Niveau Suivant depuis une récompense Tournoi lance l'étape suivante, et fermer l'Atelier ramène correctement sur l'écran Victoire." },
+            { "icon": "👑", "title": "Tournoi 30 Étapes & Contrôle VIP Total", "desc": "Gagnez des lots tous les 5 niveaux, retirez tout équipement librement, gérez les 3 modules VIP et ouvrez votre Coffre VIP." },
+            { "icon": "🌌", "title": "HUD Au-Delà & Cadence Équilibrée", "desc": "Les titres de l'Au-Delà en jeu et la règle d'une courte pause toutes les 2 victoires sont harmonisés dans les 9 langues." }
         ]
     }
 };
