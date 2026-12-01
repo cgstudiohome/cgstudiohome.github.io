@@ -253,6 +253,7 @@
                 "screen-customize": ["#cust-items-container button:not([disabled])", "#btn-close-customize"],
                 "screen-shop": ["#shop-items-container button:not([disabled])", "#btn-close-shop"],
                 "screen-troll": [".troll-node.unlocked", "#troll-nodes-container .map-node", "#btn-close-troll"],
+                "screen-tournament-reward": ["#btn-tournament-inspect:not(.hidden)", "#btn-tournament-continue", "#btn-close-tournament-x"],
                 "screen-leaderboard": [".lb-tab-btn.active", ".lb-tab-btn", "#btn-close-leaderboard-x"],
                 "screen-insufficient-balance": ["#btn-insuff-vip:not(.hidden)", "#btn-insuff-watch-ad:not(.hidden)", "#btn-insuff-cancel"],
                 "screen-rate-app": ["#btn-action-rate-now", "#btn-action-rate-feedback", "#btn-action-rate-later", "#btn-close-rate-x"],
