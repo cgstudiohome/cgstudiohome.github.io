@@ -399,6 +399,73 @@
             }
         },
 
+        syncAllLocalizedLabels() {
+            const setTxtIf = (id, key, useClient = false) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const val = useClient ? this.clientTxt(key) : txt(key);
+                if (val && val !== key) el.textContent = val;
+            };
+            this.syncTvPadMapButtonUI();
+            this.renderIntroShowcaseTexts();
+
+            // TV Host modal labels
+            setTxtIf("tv-pad-modal-title", "tvPadModalTitle");
+            setTxtIf("tv-pad-modal-sub", "tvPadModalSub");
+            setTxtIf("tv-pad-pin-label", "tvPadPinLabel");
+            setTxtIf("tv-pad-url-label", "tvPadUrlLabel");
+            setTxtIf("btn-tv-pad-newcode", "tvPadNewCodeBtn");
+            setTxtIf("btn-tv-pad-show-guide", "tvPadReplayGuideBtn");
+            setTxtIf("btn-tv-pad-disconnect", "tvPadDisconnectBtn");
+            setTxtIf("tv-pad-wifi-text", "tvPadWifiWarning");
+            if (this.hostState === "idle" || this.hostState === "waiting") {
+                setTxtIf("tv-pad-status-pill", "tvPadStatusWaiting");
+            }
+            setTxtIf("tv-remote-typing-pill", "tvRemoteTypingBadge");
+
+            // Mobile Companion setup & deck labels
+            setTxtIf("mobile-pad-title", "mobilePadTitle", true);
+            setTxtIf("mobile-pad-sub", "mobilePadSub", true);
+            setTxtIf("mpad-wifi-text", "mpadWifiWarn", true);
+            setTxtIf("btn-mpad-connect", "mobilePadConnectBtn", true);
+            setTxtIf("btn-mpad-disconnect", "mobilePadDisconnectBtn", true);
+            setTxtIf("btn-mpad-open-kb", "mpadKbOpenBtn", true);
+            setTxtIf("btn-mpad-size-toggle", "mpadSizeBtn", true);
+            setTxtIf("btn-mpad-menu-toggle", "mobilePadMenuBtn", true);
+            setTxtIf("mpad-pause", "mobilePadPauseBtn", true);
+            setTxtIf("mpad-nav-back", "mobilePadBackBtn", true);
+            setTxtIf("mpad-relay-warn-text", "mpadRelayWarn", true);
+            setTxtIf("mpad-size-title", "mpadSizeTitle", true);
+            setTxtIf("btn-mpad-size-reset", "mpadSizeReset", true);
+            setTxtIf("btn-mpad-size-done", "mpadSizeDone", true);
+            setTxtIf("mpad-modal-restart", "mpadModalRestart", true);
+            setTxtIf("mpad-modal-map", "mpadModalMap", true);
+            setTxtIf("mpad-modal-next", "mpadModalNext", true);
+            setTxtIf("mpad-modal-resume", "mpadModalResume", true);
+            setTxtIf("btn-mpad-kb-clear", "mpadKbClearBtn", true);
+            setTxtIf("btn-mpad-kb-cancel", "mpadKbCancelBtn", true);
+            setTxtIf("btn-mpad-kb-done", "mpadKbDoneBtn", true);
+            const kbLbl = document.getElementById("mpad-kb-field-label");
+            if (kbLbl && !this._clientKbOpen) {
+                const fieldVal = txt("mpadKbFieldLabel");
+                if (fieldVal && fieldVal !== "mpadKbFieldLabel") kbLbl.textContent = `⌨️ ${fieldVal}`;
+            }
+            const kbInp = document.getElementById("mpad-remote-kb-input");
+            if (kbInp) {
+                const ph = txt("mpadKbPlaceholder");
+                if (ph && ph !== "mpadKbPlaceholder") kbInp.setAttribute("placeholder", ph);
+            }
+            if (this.clientState === "idle") {
+                setTxtIf("mobile-pad-status", "mobilePadStatusEnterCode", true);
+                setTxtIf("mobile-pad-status-deck", "mobilePadStatusEnterCode", true);
+            }
+            const reconBtn = document.getElementById("btn-mpad-reconnect");
+            if (reconBtn) {
+                const recCode = this._clientLastCode || "----";
+                reconBtn.textContent = this.clientTxt("mpadReconnectBtn", { code: recCode }) || `🔄 (${recCode})`;
+            }
+        },
+
         setIntroStage(stageNum) {
             const n = Math.max(1, Math.min(3, Number(stageNum) || 1));
             this._introStage = n;
@@ -1513,7 +1580,7 @@
                 inp.value = String(ctx.value || "").slice(0, maxL);
                 this._clientKbLastVal = inp.value;
             }
-            if (lbl) lbl.textContent = `⌨️ ${ctx.label || "TV Text"}`;
+            if (lbl) lbl.textContent = `⌨️ ${ctx.label || txt("mpadKbFieldLabel") || "TV Text Field"}`;
             const btnOpen = document.getElementById("btn-mpad-open-kb");
             if (btnOpen) btnOpen.textContent = txt("mpadKbOpenBtn") || "⌨️ Klavyeyi Aç";
             const btnClear = document.getElementById("btn-mpad-kb-clear");
@@ -1705,6 +1772,7 @@
             this.initMobilePadControls();
             this.applyMobileDpadScale(this.loadMobileDpadScale(), false);
             this.setMobileSizePanelOpen(false);
+            this.syncAllLocalizedLabels();
             const wifiTxt = document.getElementById("mpad-wifi-text");
             if (wifiTxt) wifiTxt.textContent = txt("mpadWifiWarn");
             this.updateMobileReconnectUI();
