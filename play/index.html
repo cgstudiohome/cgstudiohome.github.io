@@ -172,6 +172,7 @@
 
                     <div class="top-buttons-group">
                         <button id="btn-map-vip" class="vip-top-pill-btn" type="button" title="VIP Pass &amp; Reklamsız Deneyim">👑 VIP / REKLAMSIZ</button>
+                        <button id="btn-map-vip-chest" class="vip-daily-chest-btn hidden" type="button" title="Günlük VIP Hazine Sandığı">🎁 VIP SANDIK</button>
                         <button id="btn-map-leaderboard" class="customize-btn" style="background: linear-gradient(135deg, #eab308, #ca8a04); border-color: #fef08a; color: #0f172a; font-weight: 900; box-shadow: 0 0 16px rgba(234, 179, 8, 0.45);" title="Küresel & Play Games Liderlik Tablosu">🏆 LİDERLİK</button>
                         <button id="btn-open-character" class="customize-btn hidden" style="display:none;">👤 KARAKTER DEĞİŞTİR (✪)</button>
                         <button id="btn-open-customize" class="customize-btn hidden" style="display:none;">🎨 KARAKTERİ KİŞİSELLEŞTİR</button>
@@ -191,6 +192,12 @@
                         <button id="btn-map-tv-pad" class="customize-btn tv-only-btn" style="background: linear-gradient(135deg, #0ea5e9, #2563eb); border-color: #7dd3fc; color: #fff; font-weight: 900;" type="button" title="Telefon veya Tableti Oyun Kolu Yap">📱 TELEFON KUMANDASI</button>
                         <button id="btn-map-settings" class="icon-btn" style="width:42px;height:42px;font-size:20px;" title="Ayarlar Menüsü">⚙️</button>
                     </div>
+                </div>
+
+                <div id="map-tournament-strip" class="tournament-strip" role="button" tabindex="0" title="30 Etaplık Turnuva İlerlemesi">
+                    <span id="tournament-strip-label" class="tournament-strip-badge">🏆 TURNUVA ETABI 0/30</span>
+                    <span id="tournament-strip-next" class="tournament-strip-next">🎯 Sonraki Hedef: Bölüm 5 — +60 ✪ &amp; +12 ❖</span>
+                    <div class="tournament-strip-track"><div id="tournament-strip-fill" class="tournament-strip-fill" style="width: 0%;"></div></div>
                 </div>
 
                 <!-- 10 World / Action Zone Filter Bar (Dünya 1..10 & Tümü) -->
@@ -243,7 +250,7 @@
                     </div>
                     <div style="display:flex; align-items:center; gap:8px; flex-wrap:nowrap; flex-shrink:0;">
                         <button id="btn-ad-chest-char" class="customize-btn" style="background: linear-gradient(135deg, #10b981, #059669); border-color: #6ee7b7; color: #fff; padding: 8px 14px; font-size: 13px;">
-                            🎬 Reklam İzle (+50 ✪ Coin)
+                            ✪ +80 Coin Kazan &amp; Reklam İzle
                         </button>
                         <div class="wallet-pill" style="border-color: rgba(255, 209, 102, 0.85); background: rgba(255, 209, 102, 0.16);">
                             <span class="icon-goldcoin" style="color:#ffd166;">✪</span>
@@ -302,7 +309,7 @@
                     </div>
                     <div style="display:flex; align-items:center; gap:8px; flex-wrap:nowrap; flex-shrink:0;">
                         <button id="btn-ad-chest-cust" class="customize-btn" style="background: linear-gradient(135deg, #10b981, #059669); border-color: #6ee7b7; color: #fff; padding: 8px 14px; font-size: 13px;">
-                            🎬 Reklam İzle (+10 ❖ Zümrüt & +50 ✪ Coin)
+                            🎁 +15 ❖ Zümrüt &amp; +60 ✪ Coin Kazan • Reklam İzle
                         </button>
                         <div class="wallet-pill emerald-pill">
                             <span class="icon-emerald">❖</span>
@@ -336,7 +343,7 @@
                                 <button class="cust-tab" data-tab="visor">👁 Göz & Vizör (12)</button>
                                 <button class="cust-tab" data-tab="aura">✨ Aura & Efekt (12)</button>
                                 <button class="cust-tab" data-tab="cape">🧣 Pelerin (12)</button>
-                                <button class="cust-tab" data-tab="upgrade">⚡ Güçlendirme (10)</button>
+                                <button class="cust-tab" data-tab="upgrade">⚡ Güçlendirme (11)</button>
                             </div>
                             <button type="button" class="scroll-more-hint scroll-status-pill hidden" id="cust-scroll-hint">⬇ Daha fazla seçenek için aşağı kaydır</button>
                         </div>
@@ -412,15 +419,19 @@
                     <div id="modal-act2-banner-title" class="modal-act2-banner-title">🌌 YENİ EVREN AKTİF! 50 BÖLÜMLÜK ÖTE EVREN AÇILDI</div>
                     <div id="modal-act2-banner-sub" class="modal-act2-banner-sub">5 yeni dünya, gizli yadigar sandıkları ve ⚡ Faz Atılması seni bekliyor — hemen keşfet!</div>
                 </div>
+                <div id="gameover-coach-box" class="gameover-coach-box hidden">
+                    <div id="gameover-coach-text" class="gameover-coach-text">💡 İpucu: Kuşanabileceğin güçlü bir modül hazır bekliyor!</div>
+                    <button id="btn-coach-activate" type="button" class="primary-btn coach-activate-btn">⚡ ŞİMDİ AKTİF ET</button>
+                </div>
                 <div class="modal-buttons">
                     <button id="btn-ad-revive" class="primary-btn hidden" style="background: linear-gradient(135deg, #10b981, #059669); border: 2px solid #6ee7b7; box-shadow: 0 0 22px rgba(16, 185, 129, 0.55);">
-                        🎬 REKLAM İZLE & KALDIĞIN YERDEN CANLAN (3 ♥ + 🛡)
+                        ❤️ Kaldığın Yerden Canlan &amp; Reklam İzle (+3 ♥ + 🛡)
                     </button>
                     <button id="btn-gameover-vip-revive" class="primary-btn vip-action-cta hidden" type="button">
                         👑 VIP OL • REKLAMSIZ ANINDA CANLAN (+4 KAHRAMAN &amp; MK-II)
                     </button>
                     <button id="btn-ad-double" class="primary-btn hidden" style="background: linear-gradient(135deg, #f59e0b, #d97706); border: 2px solid #fde047; box-shadow: 0 0 22px rgba(245, 158, 11, 0.55);">
-                        🎬 REKLAM İZLE & BÖLÜM ÖDÜLLERİNİ 2'YE KATLA (2x ✪❖◆)
+                        ⭐ Bölüm Ödüllerini 2'ye Katla &amp; Reklam İzle (2x ✪❖◆)
                     </button>
                     <button id="btn-victory-vip-double" class="primary-btn vip-action-cta hidden" type="button">
                         👑 VIP OL • HER ZAFERDE REKLAMSIZ ANINDA 2x ÖDÜL
@@ -440,7 +451,7 @@
             <div class="modal-card" style="max-width: 540px; border: 2px solid #ffd166; box-shadow: 0 0 45px rgba(255, 209, 102, 0.35); text-align: center;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
                     <span style="background: rgba(255, 209, 102, 0.2); border: 1px solid #ffd166; color: #ffd166; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;">
-                        🎁 OYUN İÇİ BONUS • <span id="ad-overlay-badge">ÖDÜLLÜ VİDEO</span>
+                        <span id="ad-overlay-prefix">🎁 OYUN İÇİ BONUS •</span> <span id="ad-overlay-badge">ÖDÜLLÜ VİDEO</span>
                     </span>
                     <span id="ad-overlay-timer" style="color: #06d6a0; font-weight: 800; font-size: 14px;">⏳ 5 sn</span>
                 </div>
@@ -562,7 +573,7 @@
                         AYARLARI KAYDET VE DÖN ✓
                     </button>
                 </div>
-                <button id="settings-version-badge" type="button" class="settings-version-badge" title="Yüklü Sürüm & Profil">v1.7.2 (73)</button>
+                <button id="settings-version-badge" type="button" class="settings-version-badge" title="Yüklü Sürüm & Profil">v1.8.0 (77)</button>
             </div>
         </div>
 
@@ -582,7 +593,7 @@
                     <div id="ad-consent-rules-box" style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(0, 242, 254, 0.3); border-radius: 10px; padding: 10px 14px; font-size: 12.5px; color: #cbd5e1; line-height: 1.5;">
                         <strong style="color:#00f2fe;">📺 Akıllı &amp; Kullanıcı Dostu Reklam Kuralımız:</strong><br>
                         • Oyun sırasında asla tam ekran zorunlu reklam çıkmaz.<br>
-                        • Bölüm sonu geçiş reklamları en fazla <strong>3 bölüm zaferinde 1 kez</strong> (en az 3 dakika arayla) gösterilir.<br>
+                        • Bölüm sonu geçiş reklamları en fazla <strong>2 bölüm zaferinde 1 kez</strong> (en az 2.5 dakika arayla) gösterilir.<br>
                         • Ödüllü videolar (Canlanma, 2x Ödül, Hazine Sandığı) tamamen <strong>isteğe bağlıdır</strong>.
                     </div>
 
@@ -956,6 +967,26 @@
             </div>
         </div>
 
+        <!-- 🏆 30-Stage Tournament Milestone Celebration Modal -->
+        <div id="screen-tournament-reward" class="overlay-screen hidden" style="z-index: 9997; background: rgba(4, 6, 18, 0.94); backdrop-filter: blur(8px);">
+            <div class="modal-card tournament-reward-card" style="max-width: 520px; border: 2px solid #ffd166; box-shadow: 0 0 46px rgba(255, 209, 102, 0.38); text-align: center; position: relative;">
+                <button id="btn-close-tournament-x" class="modal-close-x" title="Kapat (ESC)">✕</button>
+                <div id="tournament-reward-icon" class="tournament-reward-icon">🏆</div>
+                <div id="tournament-reward-badge" class="tournament-reward-badge">🏆 TURNUVA ETABI TAMAMLANDI</div>
+                <h2 id="tournament-reward-title" style="color: #ffd166; font-size: 21px; margin: 6px 0;">Bölüm 5 Hediyesi Açıldı!</h2>
+                <p id="tournament-reward-sub" style="color: #e2e8f0; font-size: 13.5px; line-height: 1.5; margin-bottom: 12px;">Harika ilerleme! Kazandığın turnuva ödüllerini hemen inceleyip kuşanabilirsin.</p>
+                <div id="tournament-reward-pills" class="tournament-reward-pills"></div>
+                <div class="modal-buttons" style="display:flex; flex-direction:column; gap:10px; margin-top: 14px;">
+                    <button id="btn-tournament-inspect" type="button" class="primary-btn" style="background: linear-gradient(135deg, #06d6a0, #00b4d8); color: #041418; font-weight: 900;">
+                        ✨ Ödülü İncele &amp; Aktif Et →
+                    </button>
+                    <button id="btn-tournament-continue" type="button" class="secondary-btn">
+                        ▶ Sonraki Bölüme Geç
+                    </button>
+                </div>
+            </div>
+        </div>
+
         <!-- ❓ Mystery Act II Locked Teaser Modal -->
         <div id="screen-act2-locked" class="overlay-screen hidden" style="z-index: 9996;">
             <div class="modal-card act2-modal-card" style="max-width: 560px; border-color: #c77dff; box-shadow: 0 0 44px rgba(181, 55, 242, 0.35); position: relative; text-align: center;">
@@ -1156,10 +1187,10 @@
                 </p>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <button id="btn-insuff-watch-ad" type="button" class="primary-btn" style="background: linear-gradient(135deg, #10b981, #059669); border: 1.5px solid #6ee7b7; color: #fff; font-size: 14px; padding: 12px 18px; box-shadow: 0 0 22px rgba(16, 185, 129, 0.5);">
-                        🎬 REKLAM İZLE &amp; +50 ✪ COİN HEDİYE AL
+                        ✪ +80 Coin Hediye Al &amp; Reklam İzle
                     </button>
                     <button id="btn-insuff-vip" type="button" class="primary-btn vip-action-cta hidden">
-                        👑 VIP PASS • GÜNLÜK +1000 ✪ &amp; +100 ❖ + REKLAMSIZ
+                        👑 VIP PASS • GÜNLÜK +250 ✪ / +20 ❖ / +40 ◆ + REKLAMSIZ
                     </button>
                     <button id="btn-insuff-cancel" type="button" class="secondary-btn" style="padding: 10px 16px; font-size: 13px;">
                         Vazgeç
