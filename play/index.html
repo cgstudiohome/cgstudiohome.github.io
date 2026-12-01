@@ -68,7 +68,10 @@
 
             <div class="hud-center">
                 <div class="hud-level-title" id="hud-level-name">Bölüm 1: Kristal Mağaralar</div>
-                <div id="hud-portal-quota" class="hud-portal-quota hidden">🔒 ❖ 0/0 • ◆ 0/0</div>
+                <div style="display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap;">
+                    <div id="hud-portal-quota" class="hud-portal-quota hidden">🔒 ❖ 0/0 • ◆ 0/0</div>
+                    <div id="hud-timer-badge" class="hud-timer-badge hidden">⏱️ 01:30</div>
+                </div>
                 <button id="btn-toggle-guide" class="hud-guide-toggle hidden" type="button" title="Başlangıç rehber balonlarını aç/kapat">💡 Rehberi Kapat ✕</button>
                 <!-- Boss Health Bar -->
                 <div id="boss-hud" class="hidden">
@@ -277,18 +280,18 @@
                     <!-- Right: Character Outfit & Face Cards + Ownership Filter Tabs -->
                     <div class="customize-options-panel">
                         <div class="cust-tabs-bar">
-                            <div class="cust-tabs" id="char-filter-tabs" style="margin-bottom: 0; flex: 1;">
+                            <div class="cust-tabs" id="char-filter-tabs" style="margin-bottom: 0;">
                                 <button type="button" class="cust-tab char-filter-tab active" data-char-filter="all" id="char-tab-all">🌟 Tüm Karakterler (19)</button>
                                 <button type="button" class="cust-tab char-filter-tab vip-filter-tab" data-char-filter="vip" id="char-tab-vip">👑 VIP Özel (8)</button>
                                 <button type="button" class="cust-tab char-filter-tab" data-char-filter="owned" id="char-tab-owned">✅ Satın Alınanlar</button>
                                 <button type="button" class="cust-tab char-filter-tab" data-char-filter="locked" id="char-tab-locked">🔒 Satın Alınabilir</button>
                             </div>
-                            <button type="button" class="scroll-more-hint scroll-status-pill hidden" id="char-scroll-hint">⬇ Daha fazla seçenek için aşağı kaydır</button>
                         </div>
                         <div class="scroll-grid-wrap">
                             <div class="cust-grid" id="char-items-container" style="grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px;">
                                 <!-- Populated dynamically by game.js -->
                             </div>
+                            <button type="button" class="scroll-more-hint scroll-status-pill hidden" id="char-scroll-hint" tabindex="-1">⬇ Daha fazla seçenek için aşağı kaydır</button>
                         </div>
                     </div>
                 </div>
@@ -336,7 +339,7 @@
                     <!-- Right: Customization Categories & Options -->
                     <div class="customize-options-panel">
                         <div class="cust-tabs-bar">
-                            <div class="cust-tabs" style="margin-bottom: 0; flex: 1;">
+                            <div class="cust-tabs" style="margin-bottom: 0;">
                                 <button class="cust-tab active" data-tab="helmet">👑 Miğfer (14)</button>
                                 <button class="cust-tab" data-tab="backGear">⚔️ Silah & Kanat (14)</button>
                                 <button class="cust-tab" data-tab="skin">🛡 Zırh (14)</button>
@@ -345,12 +348,12 @@
                                 <button class="cust-tab" data-tab="cape">🧣 Pelerin (12)</button>
                                 <button class="cust-tab" data-tab="upgrade">⚡ Güçlendirme (11)</button>
                             </div>
-                            <button type="button" class="scroll-more-hint scroll-status-pill hidden" id="cust-scroll-hint">⬇ Daha fazla seçenek için aşağı kaydır</button>
                         </div>
                         <div class="scroll-grid-wrap">
                             <div class="cust-grid" id="cust-items-container">
                                 <!-- Populated dynamically -->
                             </div>
+                            <button type="button" class="scroll-more-hint scroll-status-pill hidden" id="cust-scroll-hint" tabindex="-1">⬇ Daha fazla seçenek için aşağı kaydır</button>
                         </div>
                     </div>
                 </div>
@@ -391,12 +394,12 @@
                         <span id="shop-preview-label">⚡ Seçili Güçlendirme Önizlemesi:</span>
                         <strong id="shop-preview-text" class="shop-preview-text">👁️ Satın almadan denemek için bir karta dokun</strong>
                     </div>
-                    <button type="button" class="scroll-more-hint scroll-status-pill hidden" id="shop-scroll-hint">⬇ Daha fazla seçenek için aşağı kaydır</button>
                 </div>
                 <div class="scroll-grid-wrap shop-scroll-wrap">
                     <div class="shop-grid" id="shop-items-container">
                         <!-- Populated dynamically by game.js -->
                     </div>
+                    <button type="button" class="scroll-more-hint scroll-status-pill hidden" id="shop-scroll-hint" tabindex="-1">⬇ Daha fazla seçenek için aşağı kaydır</button>
                 </div>
 
                 <div class="shop-footer">
@@ -426,6 +429,9 @@
                 <div class="modal-buttons">
                     <button id="btn-ad-revive" class="primary-btn hidden" style="background: linear-gradient(135deg, #10b981, #059669); border: 2px solid #6ee7b7; box-shadow: 0 0 22px rgba(16, 185, 129, 0.55);">
                         ❤️ Kaldığın Yerden Canlan &amp; Reklam İzle (+3 ♥ + 🛡)
+                    </button>
+                    <button id="btn-ad-time-ext" class="primary-btn hidden" style="background: linear-gradient(135deg, #0ea5e9, #2563eb); border: 2px solid #7dd3fc; box-shadow: 0 0 22px rgba(14, 165, 233, 0.55);">
+                        ⏱️ +15 sn Ek Süre Al &amp; Devam Et • Reklam İzle (1/4)
                     </button>
                     <button id="btn-gameover-vip-revive" class="primary-btn vip-action-cta hidden" type="button">
                         👑 VIP OL • REKLAMSIZ ANINDA CANLAN (+4 KAHRAMAN &amp; MK-II)
@@ -573,7 +579,7 @@
                         AYARLARI KAYDET VE DÖN ✓
                     </button>
                 </div>
-                <button id="settings-version-badge" type="button" class="settings-version-badge" title="Yüklü Sürüm & Profil">v1.8.1 (78)</button>
+                <button id="settings-version-badge" type="button" class="settings-version-badge" title="Yüklü Sürüm & Profil">v1.8.2 (79)</button>
             </div>
         </div>
 
