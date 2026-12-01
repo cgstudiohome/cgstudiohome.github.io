@@ -1,6 +1,17 @@
 // 10-Level Progressive Difficulty Campaign (No Bats, Clear Scaling 1 -> 10)
 const TILE_SIZE = 48;
 
+const SAWTOOTH_CURVE = [0.85, 0.90, 0.96, 1.01, 1.08, 0.93, 1.00, 1.07, 1.14, 1.18];
+function getSawtoothDifficultyFactor(worldIdx, subIdx) {
+    const s = Math.max(0, Math.min(9, Number(subIdx) || 0));
+    const w = Math.max(0, Number(worldIdx) || 0);
+    const worldStep = Math.min(0.14, w * 0.01);
+    return +(SAWTOOTH_CURVE[s] + worldStep).toFixed(3);
+}
+if (typeof window !== 'undefined') {
+    window.getSawtoothDifficultyFactor = getSawtoothDifficultyFactor;
+}
+
 const LEVEL_INFO = [
     {
         id: 0,
@@ -1573,6 +1584,36 @@ function createLevelData(levelIndex) {
         portal
     });
 
+    // Sawtooth Pacing Curve (Safe enemy/trap cadence modulation without changing jump distances)
+    const diffFactor = getSawtoothDifficultyFactor(Math.floor(levelIndex / 10), levelIndex % 10);
+    const speedMult = 0.72 + 0.28 * diffFactor;
+    if (Array.isArray(enemies)) {
+        for (const e of enemies) {
+            if (typeof e.speed === 'number' && Number.isFinite(e.speed)) {
+                e.speed = Math.max(0.85, Math.min(6.2, +(e.speed * speedMult).toFixed(2)));
+            }
+            if (typeof e.shootInterval === 'number' && Number.isFinite(e.shootInterval)) {
+                e.shootInterval = Math.max(44, Math.round(e.shootInterval / speedMult));
+            }
+        }
+    }
+    if (Array.isArray(saws)) {
+        for (const sw of saws) {
+            if (typeof sw.speed === 'number' && Number.isFinite(sw.speed)) {
+                sw.speed = Math.max(0.9, Math.min(5.8, +(sw.speed * (0.76 + 0.24 * diffFactor)).toFixed(2)));
+            }
+        }
+    }
+    if (Array.isArray(laserGates)) {
+        for (const lg of laserGates) {
+            if (typeof lg.period === 'number' && lg.period >= 80 && typeof lg.onDuration === 'number') {
+                const scale = 1 / (0.86 + 0.14 * diffFactor);
+                lg.period = Math.max(70, Math.round(lg.period * scale));
+                lg.onDuration = Math.max(30, Math.round(lg.onDuration * scale));
+            }
+        }
+    }
+
     return {
         info,
         solids,
@@ -2826,6 +2867,36 @@ function createTrollLevelData(trollIndex) {
         trollSpringTraps,
         portal
     });
+
+    // Sawtooth Pacing Curve (Safe enemy/trap cadence modulation without changing jump distances)
+    const diffFactor = getSawtoothDifficultyFactor(Math.floor(trollIndex / 10), trollIndex % 10);
+    const speedMult = 0.72 + 0.28 * diffFactor;
+    if (Array.isArray(enemies)) {
+        for (const e of enemies) {
+            if (typeof e.speed === 'number' && Number.isFinite(e.speed)) {
+                e.speed = Math.max(0.85, Math.min(6.2, +(e.speed * speedMult).toFixed(2)));
+            }
+            if (typeof e.shootInterval === 'number' && Number.isFinite(e.shootInterval)) {
+                e.shootInterval = Math.max(44, Math.round(e.shootInterval / speedMult));
+            }
+        }
+    }
+    if (Array.isArray(saws)) {
+        for (const sw of saws) {
+            if (typeof sw.speed === 'number' && Number.isFinite(sw.speed)) {
+                sw.speed = Math.max(0.9, Math.min(5.8, +(sw.speed * (0.76 + 0.24 * diffFactor)).toFixed(2)));
+            }
+        }
+    }
+    if (Array.isArray(laserGates)) {
+        for (const lg of laserGates) {
+            if (typeof lg.period === 'number' && lg.period >= 80 && typeof lg.onDuration === 'number') {
+                const scale = 1 / (0.86 + 0.14 * diffFactor);
+                lg.period = Math.max(70, Math.round(lg.period * scale));
+                lg.onDuration = Math.max(30, Math.round(lg.onDuration * scale));
+            }
+        }
+    }
 
     return {
         info,
