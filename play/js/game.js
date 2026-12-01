@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 77;
-const MARINEXT_APP_VERSION_NAME = "1.8.0";
+const MARINEXT_APP_VERSION_CODE = 78;
+const MARINEXT_APP_VERSION_NAME = "1.8.1";
 const CURRENT_ECONOMY_VERSION = 2;
 
 const TOURNAMENT_MILESTONES = [
@@ -1639,6 +1639,10 @@ class Game {
         this.cloudLeaderboardEntries = [];
         this.savedCheckpoint = null;
         this.isAdPaused = false;
+        this._interstitialInFlight = false;
+        this._victoryEpoch = 0;
+        this._studioReturnModalState = null;
+        this._lastNextLevelClickMs = 0;
         this.jumpPads = [];
         this.windZones = [];
         this.laserGates = [];
@@ -2869,7 +2873,8 @@ class Game {
         };
 
         window.onMarinextNativeResume = () => {
-            if (!this._adActivityShowing) {
+            if (!this._adActivityShowing || (!this._adRequestInFlight && !this._interstitialInFlight)) {
+                this._adActivityShowing = false;
                 this.isAdPaused = false;
                 if (window.sfx && typeof window.sfx.resumeAfterAd === "function") {
                     window.sfx.resumeAfterAd();
@@ -3800,8 +3805,8 @@ class Game {
             }
         }
         const d = LANG_DICT[this.lang] || LANG_DICT.tr;
-        const idx = this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel;
-        const loc = this.getLocalizedLevelInfo(idx, this.isTrollMode);
+        const idx = this.isAct2Mode ? this.selectedAct2Level : (this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel);
+        const loc = this.getLocalizedLevelInfo(idx, this.isTrollMode, this.isAct2Mode);
         if (this.isTrollMode) {
             return `😡 ${loc.name} — ${d.trollSignHint || ""}`;
         }
@@ -4336,6 +4341,7 @@ class Game {
 
     clearAdPauseState() {
         this._adRequestInFlight = false;
+        this._interstitialInFlight = false;
         this._adActivityShowing = false;
         this.isAdPaused = false;
         if (window.sfx && typeof window.sfx.resumeAfterAd === "function") {
@@ -4462,6 +4468,13 @@ class Game {
         if (custScreen && !custScreen.classList.contains("hidden")) {
             const closeBtn = document.getElementById("btn-close-customize");
             if (closeBtn) closeBtn.click();
+            return true;
+        }
+        const tournScreen = document.getElementById("screen-tournament-reward");
+        if (tournScreen && !tournScreen.classList.contains("hidden")) {
+            const closeBtn = document.getElementById("btn-close-tournament-x");
+            if (closeBtn) closeBtn.click();
+            else tournScreen.classList.add("hidden");
             return true;
         }
         const shopScreen = document.getElementById("screen-shop");
@@ -4866,8 +4879,13 @@ class Game {
         const openCharacterHandler = () => {
             this.resetInputs();
             window.sfx.coin();
-            if (this.state === "playing") {
-                this.state = "character_in_game";
+            if (this.state === "victory" || this.state === "gameover" || this.state === "paused") {
+                this._studioReturnModalState = this.state;
+            } else {
+                this._studioReturnModalState = null;
+                if (this.state === "playing") {
+                    this.state = "character_in_game";
+                }
             }
             this.openCharacterStudio();
         };
@@ -4930,7 +4948,16 @@ class Game {
                 if (upg.startFire) this.player.hasFire = true;
                 this.syncFireButtonUI();
             }
-            if (this.state === "character_in_game") {
+            const retModalState = this._studioReturnModalState;
+            this._studioReturnModalState = null;
+            if (retModalState === "victory" || retModalState === "gameover" || retModalState === "paused") {
+                this.state = retModalState;
+                const modalScreen = document.getElementById("screen-modal");
+                if (modalScreen) modalScreen.classList.remove("hidden");
+                if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                    window.MarinextTV.scheduleFocusSync(35);
+                }
+            } else if (this.state === "character_in_game") {
                 this.state = "playing";
                 this.updateHUD();
             } else {
@@ -4964,8 +4991,13 @@ class Game {
         const openCustomizeHandler = () => {
             this.resetInputs();
             window.sfx.emerald();
-            if (this.state === "playing") {
-                this.state = "customizing_in_game";
+            if (this.state === "victory" || this.state === "gameover" || this.state === "paused") {
+                this._studioReturnModalState = this.state;
+            } else {
+                this._studioReturnModalState = null;
+                if (this.state === "playing") {
+                    this.state = "customizing_in_game";
+                }
             }
             this.openCustomizeStudio();
         };
@@ -4981,8 +5013,11 @@ class Game {
         if (mapEmeraldPill) mapEmeraldPill.addEventListener("click", openCustomizeHandler);
 
         document.getElementById("btn-modal-customize").addEventListener("click", () => {
+            this._studioReturnModalState = (this.state === "victory" || this.state === "gameover" || this.state === "paused") ? this.state : null;
             document.getElementById("screen-modal").classList.add("hidden");
-            this.state = "customizing_in_game";
+            if (!this._studioReturnModalState) {
+                this.state = "customizing_in_game";
+            }
             this.openCustomizeStudio();
         });
 
@@ -5019,7 +5054,16 @@ class Game {
                 if (upg.startFire) this.player.hasFire = true;
                 this.syncFireButtonUI();
             }
-            if (this.state === "customizing_in_game") {
+            const retModalState = this._studioReturnModalState;
+            this._studioReturnModalState = null;
+            if (retModalState === "victory" || retModalState === "gameover" || retModalState === "paused") {
+                this.state = retModalState;
+                const modalScreen = document.getElementById("screen-modal");
+                if (modalScreen) modalScreen.classList.remove("hidden");
+                if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                    window.MarinextTV.scheduleFocusSync(35);
+                }
+            } else if (this.state === "customizing_in_game") {
                 this.state = "playing";
                 this.updateHUD();
             } else {
@@ -5056,14 +5100,35 @@ class Game {
 
         const closeShopHandler = () => {
             document.getElementById("screen-shop").classList.add("hidden");
-            this.updateMapUI();
+            const retModalState = this._studioReturnModalState;
+            this._studioReturnModalState = null;
+            if (retModalState === "victory" || retModalState === "gameover" || retModalState === "paused") {
+                this.state = retModalState;
+                const modalScreen = document.getElementById("screen-modal");
+                if (modalScreen) modalScreen.classList.remove("hidden");
+                if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                    window.MarinextTV.scheduleFocusSync(35);
+                }
+            } else {
+                this.updateMapUI();
+            }
         };
         document.getElementById("btn-close-shop").addEventListener("click", closeShopHandler);
         const btnCloseShopX = document.getElementById("btn-close-shop-x");
         if (btnCloseShopX) btnCloseShopX.addEventListener("click", closeShopHandler);
 
         document.getElementById("btn-pause").addEventListener("click", () => {
-            if (this.state === "playing") this.pauseGame();
+            if (this.state === "playing") {
+                this.pauseGame();
+            } else if (this.state === "victory" || this.state === "gameover") {
+                const modalScreen = document.getElementById("screen-modal");
+                if (modalScreen && modalScreen.classList.contains("hidden")) {
+                    modalScreen.classList.remove("hidden");
+                    if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                        window.MarinextTV.scheduleFocusSync(35);
+                    }
+                }
+            }
         });
 
         const btnToggleGuide = document.getElementById("btn-toggle-guide");
@@ -5610,6 +5675,7 @@ class Game {
             btnTournInspect.addEventListener("click", () => {
                 window.sfx.coin();
                 const m = this._activeTournamentMilestone;
+                this._studioReturnModalState = (this.state === "victory" || this.state === "gameover" || this.state === "paused") ? this.state : null;
                 const tModal = document.getElementById("screen-tournament-reward");
                 if (tModal) tModal.classList.add("hidden");
                 const vModal = document.getElementById("screen-modal");
@@ -5621,12 +5687,33 @@ class Game {
             window.sfx.coin();
             const tModal = document.getElementById("screen-tournament-reward");
             if (tModal) tModal.classList.add("hidden");
+            if (this.state === "victory") {
+                const vModal = document.getElementById("screen-modal");
+                if (vModal) vModal.classList.remove("hidden");
+            }
+            if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                window.MarinextTV.scheduleFocusSync(35);
+            }
+        };
+        const continueFromTournModal = () => {
+            window.sfx.coin();
+            const tModal = document.getElementById("screen-tournament-reward");
+            if (tModal) tModal.classList.add("hidden");
+            const nextBtn = document.getElementById("btn-next-level");
+            if (this.state === "victory" && nextBtn && !nextBtn.classList.contains("hidden")) {
+                nextBtn.click();
+                return;
+            }
+            if (this.state === "victory") {
+                const vModal = document.getElementById("screen-modal");
+                if (vModal) vModal.classList.remove("hidden");
+            }
             if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
                 window.MarinextTV.scheduleFocusSync(35);
             }
         };
         const btnTournContinue = document.getElementById("btn-tournament-continue");
-        if (btnTournContinue) btnTournContinue.addEventListener("click", closeTournModal);
+        if (btnTournContinue) btnTournContinue.addEventListener("click", continueFromTournModal);
         const btnCloseTournX = document.getElementById("btn-close-tournament-x");
         if (btnCloseTournX) btnCloseTournX.addEventListener("click", closeTournModal);
         const btnCoachActivate = document.getElementById("btn-coach-activate");
@@ -6484,6 +6571,11 @@ class Game {
             }
         });
         document.getElementById("btn-next-level").addEventListener("click", () => {
+            const nowClick = Date.now();
+            if (nowClick - (this._lastNextLevelClickMs || 0) < 250) return;
+            this._lastNextLevelClickMs = nowClick;
+            this._studioReturnModalState = null;
+            this.clearAdPauseState();
             if (this.isAct2Mode) {
                 const next = Math.min(49, this.selectedAct2Level + 1);
                 if (this.isLevelLockedByTvDemo(next, false, true)) {
@@ -9160,7 +9252,9 @@ class Game {
         this.stopAct2CelebrationAnim();
         this._pendingLevel100VictoryModal = false;
         this._celFromLevel100Victory = false;
-        ["screen-map", "screen-shop", "screen-customize", "screen-character", "screen-modal", "screen-settings", "screen-profile", "screen-avatar-picker", "screen-insufficient-balance", "screen-language", "screen-troll", "screen-ad-overlay", "screen-ad-consent", "screen-feedback", "screen-leaderboard", "screen-rate-app", "screen-tutorial", "screen-vip-store", "screen-act2-locked", "screen-act2-celebration", "screen-tv-pad", "screen-tv-pad-intro", "screen-mobile-pad"].forEach((id) => {
+        this._studioReturnModalState = null;
+        this._victoryEpoch = (this._victoryEpoch || 0) + 1;
+        ["screen-map", "screen-shop", "screen-customize", "screen-character", "screen-modal", "screen-settings", "screen-profile", "screen-avatar-picker", "screen-insufficient-balance", "screen-language", "screen-troll", "screen-tournament-reward", "screen-ad-overlay", "screen-ad-consent", "screen-privacy", "screen-terms", "screen-whats-new", "screen-feedback", "screen-leaderboard", "screen-rate-app", "screen-tutorial", "screen-update", "screen-vip-store", "screen-act2-locked", "screen-act2-celebration", "screen-tv-pad", "screen-tv-pad-intro", "screen-mobile-pad"].forEach((id) => {
             const el = document.getElementById(id);
             if (el) el.classList.add("hidden");
         });
@@ -9191,7 +9285,7 @@ class Game {
         } else {
             document.getElementById("hud-checkpoint").classList.add("hidden");
         }
-        const locInfo = this.getLocalizedLevelInfo(levelIdx, this.isTrollMode);
+        const locInfo = this.getLocalizedLevelInfo(levelIdx, this.isTrollMode, this.isAct2Mode);
         const hudLvlEl = document.getElementById("hud-level-name");
         if (hudLvlEl) {
             hudLvlEl.textContent = locInfo.name;
@@ -9201,7 +9295,7 @@ class Game {
         const bossHud = document.getElementById("boss-hud");
         if (this.boss) {
             bossHud.classList.remove("hidden");
-            document.getElementById("boss-hud-name").textContent = locInfo.shortName.toUpperCase();
+            document.getElementById("boss-hud-name").textContent = String(locInfo.shortName || locInfo.name || "BOSS").toUpperCase();
         } else {
             bossHud.classList.add("hidden");
         }
@@ -9856,6 +9950,8 @@ class Game {
         }
         this.stopAct2CelebrationAnim();
         this._pendingLevel100VictoryModal = false;
+        this._studioReturnModalState = null;
+        this._victoryEpoch = (this._victoryEpoch || 0) + 1;
         this.state = "map";
         this._mapBgDirty = true;
         this._lastFrozenDrawKey = "";
@@ -9981,6 +10077,8 @@ class Game {
     triggerGameOver() {
         this.clearAdPauseState();
         this.resetInputs();
+        this._studioReturnModalState = null;
+        this._victoryEpoch = (this._victoryEpoch || 0) + 1;
         this.state = "gameover";
         const failKey = this.isAct2Mode
             ? `a2_${this.selectedAct2Level}`
@@ -10250,6 +10348,8 @@ class Game {
 
     triggerVictory() {
         this.resetInputs();
+        this._studioReturnModalState = null;
+        this._victoryEpoch = (this._victoryEpoch || 0) + 1;
         this.state = "victory";
         this.levelFailStreak = 0;
         window.sfx.victory();
@@ -10285,67 +10385,65 @@ class Game {
         }
 
         let triggerAct2CelebrationNow = false;
+        let claimedMilestoneNow = null;
         const isLevel100Victory = !isSandboxPlay && !this.isAct2Mode && !this.isTrollMode && this.selectedLevel === 99;
         if (!isSandboxPlay) {
             if (this.isAct2Mode) {
-            const aIdx = this.selectedAct2Level || 0;
-            this.starsPerAct2Level[aIdx] = Math.max(this.starsPerAct2Level[aIdx] || 0, earnedStars);
-            if (aIdx + 1 >= this.unlockedAct2Levels && this.unlockedAct2Levels < 50) {
-                this.unlockedAct2Levels = aIdx + 2;
-            }
-            this._pendingResumeAfterVictoryMode = "act2";
-            this._pendingResumeAct2Level = Math.min(49, aIdx + 1);
-            if (!this.act2UnlockedAbilities) this.act2UnlockedAbilities = {};
-            if (aIdx === 9 && !this.act2UnlockedAbilities.slam) {
-                this.act2UnlockedAbilities.slam = true;
-                this.showQuickToast("💥 YENİ YETENEK: ZEMİN DARBESİ (S / Havada Aşağı)!", "#ffd166", 4800);
-                if (window.MarinextAnalytics) window.MarinextAnalytics.logEvent("ability_unlocked", { ability_id: "slam", level: 110 });
-            } else if (aIdx === 19 && !this.act2UnlockedAbilities.timeSlow) {
-                this.act2UnlockedAbilities.timeSlow = true;
-                this.showQuickToast("⏱️ YENİ YETENEK: KRONO-FREN ZAMAN YAVAŞLATMA (Q / E)!", "#e0aaff", 4800);
-                if (window.MarinextAnalytics) window.MarinextAnalytics.logEvent("ability_unlocked", { ability_id: "timeSlow", level: 120 });
-            } else if (aIdx === 29 && !this.act2UnlockedAbilities.companionDrone) {
-                this.act2UnlockedAbilities.companionDrone = true;
-                this.showQuickToast("🤖 YENİ YOLDAŞ: SİBER MİNİ-DRONE AKTİF!", "#00f2fe", 4800);
-                if (window.MarinextAnalytics) window.MarinextAnalytics.logEvent("ability_unlocked", { ability_id: "companionDrone", level: 130 });
-            }
-        } else if (this.isTrollMode) {
-            this.starsPerTrollLevel[this.selectedTrollLevel] = Math.max(this.starsPerTrollLevel[this.selectedTrollLevel] || 0, earnedStars);
-            if (this.selectedTrollLevel + 1 >= this.unlockedTrollLevels && this.unlockedTrollLevels < 50) {
-                this.unlockedTrollLevels = this.selectedTrollLevel + 2;
-            }
-        } else {
-            this.starsPerLevel[this.selectedLevel] = Math.max(this.starsPerLevel[this.selectedLevel] || 0, earnedStars);
-            if (this.selectedLevel + 1 >= this.unlockedLevels && this.unlockedLevels < 100) {
-                this.unlockedLevels = this.selectedLevel + 2;
-            }
-            if (this.selectedLevel === 99) {
-                const firstTimeAct2 = !this.act2Unlocked;
-                this.act2Unlocked = true;
-                if (!this.act2UnlockedAbilities) this.act2UnlockedAbilities = {};
-                this.act2UnlockedAbilities.dash = true;
-                this._pendingResumeAfterVictoryMode = "act2";
-                this._pendingResumeAct2Level = Math.max(0, Math.min(49, (this.unlockedAct2Levels || 1) - 1));
-                if (firstTimeAct2 && window.MarinextAnalytics) {
-                    window.MarinextAnalytics.logEvent("act2_unlocked", { level: 100 });
-                    window.MarinextAnalytics.logEvent("ability_unlocked", { ability_id: "dash", level: 100 });
+                const aIdx = this.selectedAct2Level || 0;
+                this.starsPerAct2Level[aIdx] = Math.max(this.starsPerAct2Level[aIdx] || 0, earnedStars);
+                if (aIdx + 1 >= this.unlockedAct2Levels && this.unlockedAct2Levels < 50) {
+                    this.unlockedAct2Levels = aIdx + 2;
                 }
-                triggerAct2CelebrationNow = true;
+                this._pendingResumeAfterVictoryMode = "act2";
+                this._pendingResumeAct2Level = Math.min(49, aIdx + 1);
+                if (!this.act2UnlockedAbilities) this.act2UnlockedAbilities = {};
+                if (aIdx === 9 && !this.act2UnlockedAbilities.slam) {
+                    this.act2UnlockedAbilities.slam = true;
+                    this.showQuickToast("💥 YENİ YETENEK: ZEMİN DARBESİ (S / Havada Aşağı)!", "#ffd166", 4800);
+                    if (window.MarinextAnalytics) window.MarinextAnalytics.logEvent("ability_unlocked", { ability_id: "slam", level: 110 });
+                } else if (aIdx === 19 && !this.act2UnlockedAbilities.timeSlow) {
+                    this.act2UnlockedAbilities.timeSlow = true;
+                    this.showQuickToast("⏱️ YENİ YETENEK: KRONO-FREN ZAMAN YAVAŞLATMA (Q / E)!", "#e0aaff", 4800);
+                    if (window.MarinextAnalytics) window.MarinextAnalytics.logEvent("ability_unlocked", { ability_id: "timeSlow", level: 120 });
+                } else if (aIdx === 29 && !this.act2UnlockedAbilities.companionDrone) {
+                    this.act2UnlockedAbilities.companionDrone = true;
+                    this.showQuickToast("🤖 YENİ YOLDAŞ: SİBER MİNİ-DRONE AKTİF!", "#00f2fe", 4800);
+                    if (window.MarinextAnalytics) window.MarinextAnalytics.logEvent("ability_unlocked", { ability_id: "companionDrone", level: 130 });
+                }
+            } else if (this.isTrollMode) {
+                this.starsPerTrollLevel[this.selectedTrollLevel] = Math.max(this.starsPerTrollLevel[this.selectedTrollLevel] || 0, earnedStars);
+                if (this.selectedTrollLevel + 1 >= this.unlockedTrollLevels && this.unlockedTrollLevels < 50) {
+                    this.unlockedTrollLevels = this.selectedTrollLevel + 2;
+                }
             } else {
-                this._pendingResumeAfterVictoryMode = "campaign";
-                this._pendingResumeCampLevel = Math.min(99, this.selectedLevel + 1);
+                this.starsPerLevel[this.selectedLevel] = Math.max(this.starsPerLevel[this.selectedLevel] || 0, earnedStars);
+                if (this.selectedLevel + 1 >= this.unlockedLevels && this.unlockedLevels < 100) {
+                    this.unlockedLevels = this.selectedLevel + 2;
+                }
+                if (this.selectedLevel === 99) {
+                    const firstTimeAct2 = !this.act2Unlocked;
+                    this.act2Unlocked = true;
+                    if (!this.act2UnlockedAbilities) this.act2UnlockedAbilities = {};
+                    this.act2UnlockedAbilities.dash = true;
+                    this._pendingResumeAfterVictoryMode = "act2";
+                    this._pendingResumeAct2Level = Math.max(0, Math.min(49, (this.unlockedAct2Levels || 1) - 1));
+                    if (firstTimeAct2 && window.MarinextAnalytics) {
+                        window.MarinextAnalytics.logEvent("act2_unlocked", { level: 100 });
+                        window.MarinextAnalytics.logEvent("ability_unlocked", { ability_id: "dash", level: 100 });
+                    }
+                    triggerAct2CelebrationNow = true;
+                } else {
+                    this._pendingResumeAfterVictoryMode = "campaign";
+                    this._pendingResumeCampLevel = Math.min(99, this.selectedLevel + 1);
+                }
             }
-        }
-        let claimedMilestoneNow = null;
-        if (!isSandboxPlay) {
             claimedMilestoneNow = this.checkAndClaimTournamentMilestoneOnVictory();
-        }
-        this.savedCheckpoint = null;
-        this.activeCheckpoint = null;
-        this.syncMilestoneCustomizationUnlocks();
-        this.syncAnalyticsUserProperties();
-        this.saveProgress(true);
-        this.syncLeaderboardToPlayGames();
+            this.savedCheckpoint = null;
+            this.activeCheckpoint = null;
+            this.syncMilestoneCustomizationUnlocks();
+            this.syncAnalyticsUserProperties();
+            this.saveProgress(true);
+            this.syncLeaderboardToPlayGames();
         }
 
         const victoryCoachBox = document.getElementById("gameover-coach-box");
@@ -11917,6 +12015,8 @@ class Game {
     async checkSmartInterstitialOnVictory() {
         if (this.isAndroidTvMode()) return;
         if (this.hasNoForcedAds()) return;
+        if (this._interstitialInFlight) return;
+        const myEpoch = this._victoryEpoch;
         const now = performance.now();
         const isTesting = this.isAdTestingActive();
         const reqLevels = isTesting ? 1 : ADMOB_CONFIG.interstitialEveryNLevels;
@@ -11924,47 +12024,103 @@ class Game {
         if (this.lastInterstitialTime > 0 && (now - this.lastInterstitialTime) < (isTesting ? 30 : ADMOB_CONFIG.minSecondsBetweenInterstitials) * 1000) return;
         if (this.lastRewardedAdTime > 0 && (now - this.lastRewardedAdTime) < (isTesting ? 20 : ADMOB_CONFIG.skipInterstitialAfterRewardedSeconds) * 1000) return;
 
-        this.levelsCompletedSinceLastAd = 0;
-        this.lastInterstitialTime = now;
-
         const capAdMob = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
         if (capAdMob && typeof capAdMob.prepareInterstitial === "function") {
+            let dismissedListener = null;
+            let failedListener = null;
+            let listenersCleaned = false;
+            const cleanupListeners = async () => {
+                if (listenersCleaned) return;
+                listenersCleaned = true;
+                if (dismissedListener && typeof dismissedListener.remove === "function") {
+                    try { await dismissedListener.remove(); } catch (e) {}
+                }
+                if (failedListener && typeof failedListener.remove === "function") {
+                    try { await failedListener.remove(); } catch (e) {}
+                }
+            };
+
             try {
-                this.isAdPaused = true;
+                await this._ensureAdMobReady();
+                await this._awaitWithTimeout(
+                    capAdMob.prepareInterstitial({
+                        adId: this.getInterstitialAdUnitId(),
+                        isTesting: isTesting,
+                        npa: Boolean(!this.personalizedAds || this._forceChildSafeAdConfig)
+                    }),
+                    8000
+                );
+                if (this.state !== "victory" || this._victoryEpoch !== myEpoch) {
+                    return;
+                }
+
+                this.levelsCompletedSinceLastAd = 0;
+                this.lastInterstitialTime = performance.now();
+                this._interstitialInFlight = true;
                 this._adActivityShowing = true;
+                this.isAdPaused = true;
                 if (window.sfx && typeof window.sfx.pauseForAd === "function") {
                     window.sfx.pauseForAd();
                 }
-                await this._ensureAdMobReady();
-                await capAdMob.prepareInterstitial({
-                    adId: this.getInterstitialAdUnitId(),
-                    isTesting: isTesting,
-                    npa: !this.personalizedAds
+
+                await new Promise(async (resolve) => {
+                    let watchdog = null;
+                    let settled = false;
+                    const settle = () => {
+                        if (settled) return;
+                        settled = true;
+                        if (watchdog) clearTimeout(watchdog);
+                        resolve();
+                    };
+                    try {
+                        if (typeof capAdMob.addListener === "function") {
+                            dismissedListener = await capAdMob.addListener("onInterstitialAdDismissed", settle);
+                            failedListener = await capAdMob.addListener("onInterstitialAdFailedToShow", settle);
+                        }
+                    } catch (lErr) {}
+                    watchdog = setTimeout(settle, 45000);
+                    try {
+                        const res = capAdMob.showInterstitial();
+                        if (res && typeof res.then === "function") {
+                            res.then(() => settle()).catch(() => settle());
+                        } else {
+                            settle();
+                        }
+                    } catch (showErr) {
+                        settle();
+                    }
                 });
-                await capAdMob.showInterstitial();
+
                 if (window.MarinextAnalytics) {
                     window.MarinextAnalytics.logEvent('ad_interstitial_shown', { placement: 'victory' });
                 }
                 return;
             } catch (e) {
-                // Silently skip if no interstitial ad is available
                 if (this.isNativeAndroid()) {
                     return;
                 }
             } finally {
+                await cleanupListeners();
+                this._interstitialInFlight = false;
                 this.clearAdPauseState();
             }
         } else if (this.isNativeAndroid()) {
+            this._interstitialInFlight = false;
             this.clearAdPauseState();
             return;
         }
 
+        if (this.state !== "victory" || this._victoryEpoch !== myEpoch) {
+            return;
+        }
+        this.levelsCompletedSinceLastAd = 0;
+        this.lastInterstitialTime = performance.now();
         const trTxt = (msg) => (typeof window.translateMarinextGameText === "function" ? window.translateMarinextGameText(msg, this.lang) : msg);
         this.playInteractiveAdOverlay(
             trTxt("BÖLÜM ARASI MOLA"),
             "📺",
             trTxt("Bölüm Sonu Kısa Mola"),
-            trTxt("Kullanıcı dostu mod: Sadece 3 bölüm kazanıldığında 1 kez gösterilir!"),
+            trTxt("Kullanıcı dostu mod: Sadece 2 bölüm kazanıldığında 1 kez gösterilir!"),
             3,
             () => {}
         );
