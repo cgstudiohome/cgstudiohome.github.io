@@ -3269,6 +3269,33 @@ class Player {
                     ctx.arc(cx + Math.cos(ang) * r, py, 2.3, 0, Math.PI * 2);
                     ctx.fill();
                 }
+            } else if (this.auraId === "rainbow_trail") {
+                const rot = this.animTime * 0.55;
+                ctx.fillStyle = `hsla(${rainbowHue}, 95%, 60%, 0.22)`;
+                ctx.beginPath();
+                ctx.ellipse(cx, bottomY - 4, 24, 7, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.lineWidth = 2.4;
+                for (let i = 0; i < 6; i++) {
+                    const segStart = rot + (i * Math.PI) / 3;
+                    ctx.strokeStyle = `hsla(${(rainbowHue + i * 60) % 360}, 100%, 62%, 0.92)`;
+                    ctx.beginPath();
+                    ctx.arc(cx, midY, 24, segStart, segStart + Math.PI / 3.8);
+                    ctx.stroke();
+                }
+                for (let i = 0; i < 6; i++) {
+                    const orbAng = this.animTime * 0.9 + (i * Math.PI) / 3;
+                    const ox = cx + Math.cos(orbAng) * 21;
+                    const oy = midY + Math.sin(orbAng * 1.15) * 19;
+                    ctx.fillStyle = `hsl(${(rainbowHue + i * 60) % 360}, 100%, 62%)`;
+                    ctx.beginPath();
+                    ctx.arc(ox, oy, 3.3, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+                    ctx.beginPath();
+                    ctx.arc(ox, oy, 1.3, 0, Math.PI * 2);
+                    ctx.fill();
+                }
             }
             ctx.restore();
         }
