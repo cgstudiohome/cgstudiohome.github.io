@@ -2575,6 +2575,61 @@
             es: "⏱️ ¡FRENO TEMPORAL ACTIVO!",
             fr: "⏱️ RALENTI CHRONO ACTIF !",
             it: "⏱️ FRENO TEMPORALE ATTIVO!"
+        },
+        hudGamepadBadge: {
+            tr: "🎮 Oyun Kolu • A: Zıpla • X: Ateş",
+            en: "🎮 Gamepad • A: Jump • X: Fire",
+            ko: "🎮 게임패드 • A: 점프 • X: 발사",
+            ja: "🎮 ゲームパッド • A: ジャンプ • X: 攻撃",
+            zh: "🎮 手柄 • A: 跳跃 • X: 发射",
+            ru: "🎮 Геймпад • A: Прыжок • X: Выстрел",
+            es: "🎮 Mando • A: Saltar • X: Disparar",
+            fr: "🎮 Manette • A : Sauter • X : Tirer",
+            it: "🎮 Gamepad • A: Salta • X: Spara"
+        },
+        hudKeyboardBadge: {
+            tr: "⌨️ Klavye • Space: Zıpla • F: Ateş",
+            en: "⌨️ Keyboard • Space: Jump • F: Fire",
+            ko: "⌨️ 키보드 • Space: 점프 • F: 발사",
+            ja: "⌨️ キーボード • Space: ジャンプ • F: 攻撃",
+            zh: "⌨️ 键盘 • 空格: 跳跃 • F: 发射",
+            ru: "⌨️ Клавиатура • Пробел: Прыжок • F: Огонь",
+            es: "⌨️ Teclado • Espacio: Saltar • F: Disparar",
+            fr: "⌨️ Clavier • Espace : Sauter • F : Tirer",
+            it: "⌨️ Tastiera • Spazio: Salta • F: Spara"
+        },
+        toastGamepadConnected: {
+            tr: "🎮 Oyun kolu bağlandı — dokunmatik tuşlar gizlendi",
+            en: "🎮 Gamepad connected — touch buttons hidden",
+            ko: "🎮 게임패드 연결됨 — 터치 버튼 숨겨짐",
+            ja: "🎮 ゲームパッド接続 — タッチボタン非表示",
+            zh: "🎮 手柄已连接 — 触控按键已隐藏",
+            ru: "🎮 Геймпад подключён — сенсорные кнопки скрыты",
+            es: "🎮 Mando conectado — botones táctiles ocultos",
+            fr: "🎮 Manette connectée — boutons tactiles masqués",
+            it: "🎮 Gamepad connesso — tasti touch nascosti"
+        },
+        toastGamepadDisconnected: {
+            tr: "📱 Dokunmatik kontroller yeniden etkinleştirildi",
+            en: "📱 Touch controls re-enabled",
+            ko: "📱 터치 조작이 다시 활성화되었습니다",
+            ja: "📱 タッチ操作が再有効化されました",
+            zh: "📱 已重新启用触控操作",
+            ru: "📱 Сенсорное управление снова активно",
+            es: "📱 Controles táctiles reactivados",
+            fr: "📱 Commandes tactiles réactivées",
+            it: "📱 Comandi touch riattivati"
+        },
+        multiWindowPausedToast: {
+            tr: "⏸️ Çoklu pencere odağı değişti — oyun güvenle duraklatıldı",
+            en: "⏸️ Multi-window focus shifted — game safely paused",
+            ko: "⏸️ 멀티 윈도우 포커스 변경 — 게임이 안전하게 일시정지됨",
+            ja: "⏸️ マルチウィンドウ切替 — ゲームを一時停止しました",
+            zh: "⏸️ 多窗口焦点切换 — 游戏已安全暂停",
+            ru: "⏸️ Смена фокуса окна — игра безопасно приостановлена",
+            es: "⏸️ Cambio de ventana — partida pausada con seguridad",
+            fr: "⏸️ Fenêtre inactive — partie mise en pause",
+            it: "⏸️ Cambio finestra — partita in pausa sicura"
         }
     };
 
@@ -7488,123 +7543,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.2" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.3" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🚀 v1.8.2 — 200 Bölümlük Dengeli Hedefler & Zaman Yarışları",
-        "subtitle": "Kayıt noktası 1 ücretsiz can kuralı, 200 bölümde kolaydan zora hedefler, süreli boss/etap yarışları ve kusursuz kategori sekmeleri!",
+        "title": "📱 v1.8.3 — Katlanabilir & Büyük Ekran Uyarlanabilir Sürümü",
+        "subtitle": "Katlanabilir telefonlarda sıfır esnemeli 1:1 / 4:3 / 16:10 uyumu, kesintisiz katla-aç deneyimi, akıllı kumanda gizleme ve gelişmiş ekran sürekliliği!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🚩", "title": "Adil Kayıt Noktası Kuralı (1/1 Ücretsiz)", "desc": "Ara kayıt bayrağında 1 kez ücretsiz dirilirsiniz. İkinci düşüşte devam etmek için ödüllü canlanma veya baştan başlama ekranı gelir." },
-            { "icon": "🎯", "title": "200 Bölümde Kolaydan Zora Geçiş Hedefleri", "desc": "1. bölümden 200. bölüme kadar tüm dünyalar, Öte Evren ve Trol etapları kolaydan zora toplanacak ganimet ve düşman hedefleriyle dengelendi." },
-            { "icon": "⏱️", "title": "Süreli Etaplar & Kademeli Ek Süre (+15/+20/+25/+30 sn)", "desc": "Her 5. etap ve Boss savaşında canlı geri sayım eklendi; süre biterse +15 sn'den +30 sn'ye kademeli ek süreyle yarışa dönebilirsiniz." },
-            { "icon": "🎨", "title": "Atölye Sekmeleri Tam Odaklı & Net", "desc": "Daha fazla seçenek bildirimi artık kategori sekme butonlarını daraltmaz veya arkaya gizlemez; aktif sekme her ekranda net kalır." },
-            { "icon": "🛡️", "title": "Sıkı Bölüm & Dünya Hediye Güvenliği", "desc": "Tüm turnuva hediyeleri ve özel güçler yalnızca hak edilen bölüm ve dünya açıldığında aktif olur; hiçbir özellik erken devreye girmez." }
+            { "icon": "📱", "title": "Katlanabilir & Büyük Ekran Tam Uyum", "desc": "1:1, 10:9, 4:3, 16:10 ve 21:9 tüm ekran oranlarında görüntü esnemeden veya kesilmeden tam ekran ölçeklenir; 3:4 ve bölünmüş ekranda şık siber çerçeve açılır." },
+            { "icon": "🔄", "title": "Kesintisiz Katla / Aç & Çoklu Pencere Sürekliliği", "desc": "Bölüm ortasında ekranı katlayıp açarken veya bölünmüş ekranda yan uygulamaya geçerken bölüm sıfırlanmaz, dokunma noktaları kaymaz." },
+            { "icon": "🎮", "title": "Akıllı Kumanda & Klavye Modu", "desc": "Oyun kolu veya klavye bağlandığında ekrandaki gereksiz dokunmatik butonlar gizlenir; ekrana dokununca anında geri gelir." },
+            { "icon": "🌡️", "title": "Isınma Koruması & Pürüzsüz Geçişler", "desc": "Uzun katlanabilir ekran oturumlarında akıllı çözünürlük dengesi kare hızını korur ve tam ekran sahnelerden sonra ekran yönü anında toparlanır." },
+            { "icon": "🛡️", "title": "Menteşe Güvenli Dokunmatik Ergonomi", "desc": "Kontroller alt köşe başparmak yaylarına dengelenir, katlanma hattına denk gelmez ve çentik/görev çubuğu boşluklarını korur." }
         ]
     },
     "en": {
-        "title": "🚀 v1.8.2 — 200-Stage Balanced Quotas & Timed Challenges",
-        "subtitle": "Single free checkpoint respawn, easy-to-hard objectives across all 200 stages, timed Boss & milestone sprints, and clean category tabs!",
+        "title": "📱 v1.8.3 — Foldables & Large-Screen Adaptive Edition",
+        "subtitle": "Zero-stretch 1:1, 4:3 & 16:10 foldable support, seamless fold/unfold continuity, smart controller auto-hide, and crisp split-screen ergonomics!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🚩", "title": "Fair 1/1 Free Checkpoint Respawn", "desc": "Mid-level checkpoints grant 1 free respawn. On a second fall, choose to revive from where you left off or restart cleanly from the beginning." },
-            { "icon": "🎯", "title": "Unified Easy-to-Hard Quotas Across 200 Levels", "desc": "Required gems and enemy defeats now scale progressively from Level 1 through World 15 and all 50 Troll stages." },
-            { "icon": "⏱️", "title": "Timed Stages & +15s to +30s Extension Ladder", "desc": "Boss battles and every 5th stage feature a countdown timer with progressive +15s, +20s, +25s, and +30s extensions (ad-free for VIPs!)." },
-            { "icon": "🎨", "title": "Always-Visible Studio Category Tabs", "desc": "The scroll hint floats cleanly at the bottom of the grid so category tab buttons never squeeze or lose focus on any screen." },
-            { "icon": "🛡️", "title": "Verified Level & World Gift Unlocks", "desc": "All 30 Tournament gifts and Beyondverse abilities stay strictly locked until their exact required stage and world are cleared." }
+            { "icon": "📱", "title": "Foldables & Large-Screen Adaptive Display", "desc": "Renders full screen without stretching across 1:1, 10:9, 4:3, 16:10, and 21:9 panels, with styled cyber framing in 3:4 and split-screen modes." },
+            { "icon": "🔄", "title": "Instant Fold/Unfold & Multi-Resume Continuity", "desc": "Unfold, rotate, or switch apps in 50/50 split-screen mid-stage without level restarts, lost progress, or touch misalignment." },
+            { "icon": "🎮", "title": "Smart Gamepad & Keyboard Auto-Hide", "desc": "Connect a hardware controller or keyboard to automatically hide touch buttons and navigate every menu end-to-end; tap screen anytime to restore touch." },
+            { "icon": "🌡️", "title": "Thermal Stability & Smooth Post-Overlay Recovery", "desc": "Proactive resolution scaling preserves 60/120 FPS comfort during long unfolded sessions and snaps compact phones right back to landscape." },
+            { "icon": "🛡️", "title": "Hinge-Safe Ergonomics & Cutout Protection", "desc": "Thumb controls stay anchored cleanly away from the center fold crease, system gesture bars, persistent taskbars, and camera cutouts." }
         ]
     },
     "ko": {
-        "title": "🚀 v1.8.2 — 200스테이지 통합 목표 & 타임 어택 업데이트",
-        "subtitle": "체크포인트 1회 무료 부활, 200개 전체 스테이지 난이도 재배치, 보스/5배수 제한 시간 도전과 깔끔한 카테고리 탭!",
+        "title": "📱 v1.8.3 — 폴더블 & 대화면 어댑티브 에디션",
+        "subtitle": "1:1 · 4:3 · 16:10 폴더블 화면 왜곡 없는 최적화, 끊김 없는 접기/펼치기 전환, 스마트 컨트롤러 자동 숨김 및 분할 화면 완벽 지원!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🚩", "title": "체크포인트 1회 무료 부활 규칙", "desc": "중간 깃발에서 1회 무료 부활이 제공되며, 두 번째 실패 시 부활 또는 처음부터 다시 시작 선택 화면이 표시됩니다." },
-            { "icon": "🎯", "title": "200개 전 스테이지 단계별 필수 목표", "desc": "캠페인 1~100, 비욘드버스, 트롤 모드까지 수집품 및 적 처치 목표가 월드 난이도에 맞춰 쉬움에서 어려움 순으로 조정되었습니다." },
-            { "icon": "⏱️", "title": "제한 시간 챌린지 & +15/+20/+25/+30초 연장", "desc": "보스전과 매 5스테이지마다 타이머가 작동하며 시간 종료 시 +15초부터 +30초까지 단계적으로 시간을 추가할 수 있습니다." },
-            { "icon": "🎨", "title": "스튜디오 카테고리 탭 가림 완벽 수정", "desc": "스크롤 안내 배너가 그리드 하단으로 분리되어 활성화된 탭 버튼이 절대 가려지거나 포커스를 잃지 않습니다." },
-            { "icon": "🛡️", "title": "스테이지·월드 보상 잠금 무결성 검증", "desc": "모든 토너먼트 선물과 특수 능력은 해당 스테이지 및 월드를 클리어하기 전에는 절대 미리 활성화되지 않습니다." }
+            { "icon": "📱", "title": "폴더블 및 대화면 완벽 비율 적응", "desc": "1:1, 10:9, 4:3, 16:10, 21:9 화면에서 늘어나지 않는 꽉 찬 화면과 3:4/분할 화면 전용 사이버 프레임을 제공합니다." },
+            { "icon": "🔄", "title": "끊김 없는 폴드 전환 & 멀티 윈도우 유지", "desc": "플레이 중 화면을 접거나 펼치고 회전하거나 50/50 분할 화면으로 전환해도 스테이지가 초기화되지 않습니다." },
+            { "icon": "🎮", "title": "게임패드·키보드 스마트 터치 자동 숨김", "desc": "외부 컨트롤러나 키보드 연결 시 화면 터치 버튼이 자동으로 숨겨지며, 화면을 터치하면 즉시 다시 나타납니다." },
+            { "icon": "🌡️", "title": "발열 케어 & 깔끔한 화면 복귀", "desc": "장시간 펼친 화면 플레이 시 해상도를 지능적으로 조절해 프레임을 유지하고, 화면 전환 후 가로 모드로 깔끔히 복귀합니다." },
+            { "icon": "🛡️", "title": "힌지 안전 배치 & 노치·작업표시줄 보호", "desc": "조작 버튼이 중앙 접힘선을 피하여 양쪽 엄지 영역에 배치되며 노치와 하단 작업 표시줄에 가려지지 않습니다." }
         ]
     },
     "ja": {
-        "title": "🚀 v1.8.2 — 全200ステージ目標調整＆タイムチャレンジ",
-        "subtitle": "チェックポイント無料復活1回制限、全200面の段階的クリア目標、ボス＆5面ごとの制限時間バトル、見やすいタブUI！",
+        "title": "📱 v1.8.3 — 折りたたみ＆大画面アダプティブ版",
+        "subtitle": "1:1・4:3・16:10の歪みゼロ表示、シームレスな開閉・分割画面対応、コントローラー接続時の自動UI最適化が登場！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🚩", "title": "チェックポイント無料復活 (1/1)", "desc": "中間地点での無料復活は1回限り。2回目のミスでは続きから復活するか最初からやり直すかを選択できます。" },
-            { "icon": "🎯", "title": "全200ステージで段階的に難化する目標", "desc": "レベル1から全ワールド・トロールモードまで、収集アイテムや敵撃破ノルマが易から難へバランスよく再構築されました。" },
-            { "icon": "⏱️", "title": "制限時間ステージ＆+15〜+30秒延長ラダー", "desc": "ボス戦と5ステージごとにタイマーが登場！時間切れでも +15秒→+20秒→+25秒→+30秒 と段階延長できます。" },
-            { "icon": "🎨", "title": "スタジオのカテゴリタブ重なり修正", "desc": "スクロールヒントがカード一覧の下部に独立配置され、選択中のカテゴリタブが隠れたりフォーカスを失わなくなりました。" },
-            { "icon": "🛡️", "title": "ステージ＆ワールド報酬の厳格なアンロック監査", "desc": "トーナメント報酬や特殊スキルは条件ステージをクリアするまで一切早期発動しないよう徹底検証しました。" }
+            { "icon": "📱", "title": "折りたたみ＆大画面フルアダプティブ対応", "desc": "1:1・10:9・4:3・16:10・21:9の全画面表示に加え、3:4縦回転や分割画面では洗練されたサイバーフレームで歪みなく描画します。" },
+            { "icon": "🔄", "title": "開閉・回転・マルチウィンドウの完全継続", "desc": "プレイ中に端末を折りたたんだり開いたり、50/50分割画面で別アプリに切り替えてもステージがリセットされません。" },
+            { "icon": "🎮", "title": "ゲームパッド＆キーボード自動切替", "desc": "コントローラーやキーボード操作時はタッチボタンを自動非表示にし、画面タッチで即座にタッチ操作へ戻せます。" },
+            { "icon": "🌡️", "title": "発熱制御＆全画面オーバーレイ復帰強化", "desc": "長時間の展開プレイでも温度状態に応じて負荷を自動調整し、安定した60/120FPSと横画面復帰を実現しました。" },
+            { "icon": "🛡️", "title": "ヒンジ回避エルゴノミクス＆安全領域", "desc": "操作ボタンが中央の折り目を避けて左右の親指ゾーンに配置され、ノッチやタスクバーとも重なりません。" }
         ]
     },
     "zh": {
-        "title": "🚀 v1.8.2 — 全 200 关平衡目标与限时挑战上线",
-        "subtitle": "存档点 1 次免费复活、全 200 关由易到难通关目标、Boss 与每 5 关限时竞速及清晰无遮挡分类标签！",
+        "title": "📱 v1.8.3 — 折叠屏与大屏自适应专业版",
+        "subtitle": "零拉伸 1:1 / 4:3 / 16:10 折叠屏全屏适配、开合分屏无缝续玩、外设手柄智能隐藏触控与温控稳帧全面升级！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🚩", "title": "公平存档点 1/1 免费复活规则", "desc": "触发中间存档旗后可免费复活 1 次；第 2 次阵亡将弹出继续复活或重开本关菜单。" },
-            { "icon": "🎯", "title": "全 200 关渐进式收集与击杀目标", "desc": "从第 1 关起覆盖普通、超维宇宙与恶搞模式，全部 200 关的收集与清敌要求均按世界难度平滑递增。" },
-            { "icon": "⏱️", "title": "限时关卡与 +15/+20/+25/+30 秒阶梯加时", "desc": "Boss 战和每 5 关开启关卡倒计时，超时后可按 +15秒→+20秒→+25秒→+30秒 阶梯领取加时继续闯关（VIP 免广告）。" },
-            { "icon": "🎨", "title": "工坊分类标签始终清晰可见", "desc": "滚动提示胶囊移至列表底部悬浮，不再挤压或遮挡当前选中的分类标签按钮。" },
-            { "icon": "🛡️", "title": "关卡与世界赠礼严格解锁校验", "desc": "所有锦标赛里程碑礼物与特殊技能均严格绑定对应关卡解锁，绝不会提前生效。" }
+            { "icon": "📱", "title": "折叠屏与大屏全比例零拉伸适配", "desc": "完美覆盖 1:1、10:9、4:3、16:10 与 21:9 屏幕全屏视野；在 3:4 竖屏与分屏下呈现精美赛博边框。" },
+            { "icon": "🔄", "title": "折叠展开与多窗口无缝连续体验", "desc": "关卡进行中折叠、展开、旋转屏幕或切换 50/50 分屏焦点，绝不重启关卡、丢失进度或触控错位。" },
+            { "icon": "🎮", "title": "外接手柄与键盘智能隐藏触控", "desc": "连接手柄或键盘时自动隐藏屏幕虚拟按键并支持全菜单操控，轻触屏幕即可随时恢复触控按钮。" },
+            { "icon": "🌡️", "title": "智能温控稳帧与横屏平滑恢复", "desc": "大屏长时游玩自动调节渲染负载防过热掉帧，全屏弹层关闭后立即稳定恢复舒适横屏视野。" },
+            { "icon": "🛡️", "title": "折痕避让布局与挖孔任务栏安全区", "desc": "按键稳固分布于左右拇指舒适区并避开中央折痕，同时全面适配刘海挖孔、手势条与常驻任务栏。" }
         ]
     },
     "ru": {
-        "title": "🚀 v1.8.2 — Баланс 200 уровней и испытания на время",
-        "subtitle": "1 бесплатное возрождение на чекпоинте, прогрессия целей во всех 200 уровнях, таймер у боссов и чистые вкладки категорий!",
+        "title": "📱 v1.8.3 — Адаптация для складных и больших экранов",
+        "subtitle": "Идеальная картинка без растяжения на 1:1, 4:3 и 16:10, плавный переход при раскрытии экрана и умное скрытие сенсорных кнопок!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🚩", "title": "Правило чекпоинта: 1/1 бесплатно", "desc": "Чекпоинт даёт ровно 1 бесплатное возрождение. При второй гибели можно продолжить за награду или начать уровень заново." },
-            { "icon": "🎯", "title": "Единые цели от простого к сложному на 200 уровнях", "desc": "Сбор предметов и победа над врагами теперь плавно усложняются от 1 уровня до Запределья и Тролль-режима." },
-            { "icon": "⏱️", "title": "Таймеры и бонусы времени +15/+20/+25/+30 сек", "desc": "На боссах и каждом 5-м уровне действует таймер. Когда время выйдет, добавляйте +15, +20, +25 и +30 сек (VIP — мгновенно)." },
-            { "icon": "🎨", "title": "Чёткие вкладки категорий в Мастерской", "desc": "Подсказка прокрутки перенесена вниз списка и больше не скрывает и не сдвигает выбранную вкладку категории." },
-            { "icon": "🛡️", "title": "Точная проверка открытых подарков и навыков", "desc": "Все турнирные подарки и способности Запределья гарантированно активируются только после открытия нужного уровня и мира." }
+            { "icon": "📱", "title": "Полная поддержка складных экранов 1:1, 4:3 и 16:10", "desc": "Чёткая картинка без искажений на любых пропорциях, а в 3:4 и разделённом экране — стильная кибер-рамка вместо чёрных полос." },
+            { "icon": "🔄", "title": "Непрерывная игра при складывании и мультиокне", "desc": "Складывайте, раскрывайте и поворачивайте устройство прямо на уровне без перезапуска игры и смещения касаний." },
+            { "icon": "🎮", "title": "Автоскрытие кнопок для геймпада и клавиатуры", "desc": "При подключении геймпада или клавиатуры сенсорные кнопки автоматически скрываются и возвращаются при касании экрана." },
+            { "icon": "🌡️", "title": "Контроль нагрева и чёткий возврат в альбом", "desc": "Умное масштабирование бережёт стабильные 60/120 FPS на большом экране и мгновенно возвращает горизонтальный вид." },
+            { "icon": "🛡️", "title": "Безопасная зона сгиба и вырезов экрана", "desc": "Кнопки управления удобно размещены по краям вдали от линии сгиба и никогда не перекрываются вырезами или панелью задач." }
         ]
     },
     "it": {
-        "title": "🚀 v1.8.2 — Obiettivi su 200 Livelli e Sfide a Tempo",
-        "subtitle": "1 rinascita gratuita al checkpoint, progressione dal facile al difficile su tutti i 200 livelli, timer sui Boss e schede sempre visibili!",
+        "title": "📱 v1.8.3 — Edizione Adattiva Pieghevoli e Grandi Schermi",
+        "subtitle": "Supporto perfetto 1:1, 4:3 e 16:10 senza distorsioni, continuità piega/apri e controlli intelligenti per controller!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🚩", "title": "Regola Checkpoint 1/1 Gratis", "desc": "Ogni checkpoint offre 1 sola rinascita gratuita. Alla seconda sconfitta puoi scegliere se rianimarti o ricominciare il livello." },
-            { "icon": "🎯", "title": "Obiettivi Progressivi su Tutti i 200 Livelli", "desc": "Gemme richieste e nemici da sconfiggere crescono in modo equilibrato dal Livello 1 fino all'Oltremondo e alla Modalità Troll." },
-            { "icon": "⏱️", "title": "Livelli a Tempo e Bonus +15/+20/+25/+30s", "desc": "I boss e ogni 5º livello includono un conto alla rovescia con estensioni progressive +15s, +20s, +25s e +30s (istantanee per VIP)." },
-            { "icon": "🎨", "title": "Schede Categoria Sempre Visibili nello Studio", "desc": "L'avviso di scorrimento ora resta in basso nella griglia senza mai coprire o spostare la scheda selezionata." },
-            { "icon": "🛡️", "title": "Sblocco Regali e Abilità Verificato", "desc": "Tutti i regali del Torneo e i poteri speciali restano rigorosamente bloccati fino al completamento del livello richiesto." }
+            { "icon": "📱", "title": "Schermi Pieghevoli & Grandi Senza Distorsioni", "desc": "Visualizzazione a tutto schermo su 1:1, 10:9, 4:3, 16:10 e 21:9, con cornice cyber stilizzata in 3:4 e split-screen." },
+            { "icon": "🔄", "title": "Continuità Istantanea Piega, Ruota e Split-Screen", "desc": "Passa tra schermo esterno, interno e finestra 50/50 durante la partita senza mai riavviare il livello." },
+            { "icon": "🎮", "title": "Gamepad & Tastiera: Nascondi Touch Automatico", "desc": "Collega controller o tastiera per nascondere i tasti touch su schermo; tocca lo schermo in ogni momento per riattivarli." },
+            { "icon": "🌡️", "title": "Controllo Termico & Ritorno Fluido in Orizzontale", "desc": "Scala la risoluzione in modo intelligente nelle sessioni lunghe e ripristina subito l'orientamento orizzontale sui telefoni." },
+            { "icon": "🛡️", "title": "Ergonomia Anti-Piega & Protezione Notch/Barre", "desc": "Controlli posizionati lontano dalla piega centrale e protetti da fori fotocamera, barra dei gesti e taskbar." }
         ]
     },
     "es": {
-        "title": "🚀 v1.8.2 — Metas en 200 Niveles y Desafíos con Tiempo",
-        "subtitle": "¡1 reaparición gratis por punto de control, dificultad gradual en 200 niveles, cronómetro en jefes y pestañas siempre visibles!",
+        "title": "📱 v1.8.3 — Edición Adaptativa para Plegables y Pantallas Grandes",
+        "subtitle": "Soporte sin deformación en 1:1, 4:3 y 16:10, continuidad al plegar/desplegar, mando inteligente y pantalla dividida impecable.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🚩", "title": "Regla Justa de Punto de Control (1/1 Gratis)", "desc": "Consigue 1 reaparición gratuita al tocar una bandera. En la segunda caída podrás revivir o reiniciar desde el principio." },
-            { "icon": "🎯", "title": "Metas Progresivas en los 200 Niveles", "desc": "Los objetivos de objetos y enemigos ahora escalan de fácil a difícil desde el Nivel 1 hasta el Más Allá y el Modo Trol." },
-            { "icon": "⏱️", "title": "Niveles Cronometrados y +15/+20/+25/+30s Extra", "desc": "Los jefes y cada 5º nivel añaden cronómetro con extensiones progresivas de +15s, +20s, +25s y +30s (sin anuncios para VIP)." },
-            { "icon": "🎨", "title": "Pestañas de Categoría Siempre Enfocadas", "desc": "El aviso de desplazamiento ahora flota al pie de la lista sin tapar ni estrechar el botón de la pestaña activa." },
-            { "icon": "🛡️", "title": "Auditoría Estricta de Regalos y Poderes", "desc": "Ningún regalo de torneo ni habilidad especial se activa antes de desbloquear su nivel o mundo correspondiente." }
+            { "icon": "📱", "title": "Pantallas Plegables y Grandes Sin Estiramientos", "desc": "Pantalla completa real en 1:1, 10:9, 4:3, 16:10 y 21:9, y marco ciber estilizado al rotar a 3:4 o en pantalla dividida." },
+            { "icon": "🔄", "title": "Continuidad Total al Plegar y Multiventana", "desc": "Pliega, despliega, gira o cambia de app en vista 50/50 sin reiniciar el nivel ni desalinear los controles." },
+            { "icon": "🎮", "title": "Ocultado Automático con Mando o Teclado", "desc": "Al usar mando o teclado se ocultan los botones táctiles automáticamente; toca la pantalla cuando quieras para recuperarlos." },
+            { "icon": "🌡️", "title": "Estabilidad Térmica y Recuperación Horizontal", "desc": "Mantiene 60/120 FPS estables en sesiones largas desplegadas y devuelve el móvil al instante al modo horizontal." },
+            { "icon": "🛡️", "title": "Ergonomía Lejos del Pliegue y Muescas", "desc": "Controles cómodos en las esquinas inferiores lejos de la bisagra central, barras del sistema y cámaras." }
         ]
     },
     "fr": {
-        "title": "🚀 v1.8.2 — Objectifs sur 200 Niveaux & Défis Chrono",
-        "subtitle": "1 réapparition gratuite au point de contrôle, objectifs progressifs sur les 200 niveaux, boss chronométrés et onglets toujours nets !",
+        "title": "📱 v1.8.3 — Édition Adaptative Pliables & Grands Écrans",
+        "subtitle": "Affichage sans étirement en 1:1, 4:3 et 16:10, continuité pliage/dépliage instantanée et masquage tactile avec manette !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🚩", "title": "Règle Équitable du Point de Contrôle (1/1 Gratuit)", "desc": "Le drapeau offre 1 réapparition gratuite. À la deuxième chute, choisissez de réanimer ou de recommencer le niveau." },
-            { "icon": "🎯", "title": "Objectifs Équilibrés sur les 200 Niveaux", "desc": "Les gemmes et ennemis requis progressent de façon fluide du Niveau 1 jusqu'à l'Au-Delà et aux 50 niveaux Troll." },
-            { "icon": "⏱️", "title": "Niveaux Chronométrés & Bonus +15/+20/+25/+30s", "desc": "Chaque 5e niveau et combat de Boss dispose d'un chrono avec prolongation progressive (+15s à +30s), instantanée en VIP." },
-            { "icon": "🎨", "title": "Onglets de Catégorie Toujours Visibles", "desc": "L'indicateur de défilement flotte au bas de la grille et ne masque ni ne compresse jamais l'onglet actif." },
-            { "icon": "🛡️", "title": "Cadeaux et Pouvoirs Strictement Vérifiés", "desc": "Aucun cadeau de tournoi ni pouvoir spécial ne peut s'activer avant d'avoir terminé le niveau ou le monde requis." }
+            { "icon": "📱", "title": "Pliables & Grands Écrans Sans Déformation", "desc": "Plein écran fluide en 1:1, 10:9, 4:3, 16:10 et 21:9, avec encadrement cyber soigné en portrait 3:4 et écran partagé." },
+            { "icon": "🔄", "title": "Continuité Pliage, Rotation & Multi-Fenêtre", "desc": "Pliez, dépliez, tournez ou utilisez le partage 50/50 en plein niveau sans redémarrer ni perdre vos commandes." },
+            { "icon": "🎮", "title": "Manette & Clavier : Masquage Tactile Auto", "desc": "Branchez une manette ou un clavier pour masquer les boutons tactiles et naviguez partout ; touchez l'écran pour les réafficher." },
+            { "icon": "🌡️", "title": "Gestion Thermique & Retour Paysage Fluide", "desc": "Ajuste la charge graphique lors des longues sessions dépliées et rétablit instantanément le paysage après chaque fenêtre." },
+            { "icon": "🛡️", "title": "Ergonomie Hors Pliure & Zones Sûres", "desc": "Commandes ancrées loin de la charnière centrale et respectant encoches, barres de gestes et barres des tâches." }
         ]
     }
 };
