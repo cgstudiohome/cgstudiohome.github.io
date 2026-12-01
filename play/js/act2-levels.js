@@ -860,6 +860,25 @@
             }
         }
 
+        // Sawtooth Pacing Curve across Beyondverse Worlds 11-15
+        const diffFactor = typeof window.getSawtoothDifficultyFactor === 'function'
+            ? window.getSawtoothDifficultyFactor(10 + wIdx, subIdx)
+            : (0.95 + (subIdx / 9) * 0.2);
+        const speedMult = 0.72 + 0.28 * diffFactor;
+        for (const e of enemies) {
+            if (typeof e.speed === 'number' && Number.isFinite(e.speed)) {
+                e.speed = Math.max(0.85, Math.min(6.4, +(e.speed * speedMult).toFixed(2)));
+            }
+            if (typeof e.shootInterval === 'number' && Number.isFinite(e.shootInterval)) {
+                e.shootInterval = Math.max(44, Math.round(e.shootInterval / speedMult));
+            }
+        }
+        for (const sw of saws) {
+            if (typeof sw.speed === 'number' && Number.isFinite(sw.speed)) {
+                sw.speed = Math.max(0.9, Math.min(5.8, +(sw.speed * (0.76 + 0.24 * diffFactor)).toFixed(2)));
+            }
+        }
+
         return {
             info,
             solids,
