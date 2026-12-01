@@ -15,9 +15,10 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 78;
-const MARINEXT_APP_VERSION_NAME = "1.8.1";
+const MARINEXT_APP_VERSION_CODE = 79;
+const MARINEXT_APP_VERSION_NAME = "1.8.2";
 const CURRENT_ECONOMY_VERSION = 2;
+const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
 
 const TOURNAMENT_MILESTONES = [
     { id: "m_5", level: 5, stage: 1, coins: 60, emeralds: 12, crystals: 0, itemId: "skin_crimson", category: "skin", icon: "🩸" },
@@ -73,7 +74,7 @@ const HERO_CHARACTERS_CATALOG = [
         bonuses: { invulnBonus: 20, speedBonus: 0.2 },
         desc: "1950 dönemi haki yün üniforma, çapraz deri kayış, fileli M1 çelik miğfer ve ahşap dipçikli tüfek.",
         cost: 120,
-        reqWorld: 1
+        reqWorld: 2
     },
     {
         id: "soldier_modern",
@@ -394,28 +395,28 @@ const CUSTOMIZE_CATALOG = [
     // ================= 1. HELMETS (12 Çeşit) =================
     { id: "helmet_crest", category: "helmet", value: "crest", icon: "👑", title: "Şövalye Tepeliği", desc: "Klasik aerodinamik siber şövalye miğferi.", cost: 0, reqWorld: 1 },
     { id: "helmet_horns", category: "helmet", value: "horns", icon: "👹", title: "Samuray Boynuzları", desc: "Karanlık savaşçılara özel kıvrımlı neon boynuzlar.", cost: 12, reqWorld: 1 },
-    { id: "helmet_viking", category: "helmet", value: "viking", icon: "🐂", title: "Kuzeyli Viking Boynuzu", desc: "Yana doğru açılan dev kemik savaş boynuzları.", cost: 25, reqWorld: 2 },
+    { id: "helmet_viking", category: "helmet", value: "viking", icon: "🐂", title: "Kuzeyli Viking Boynuzu", desc: "Yana doğru açılan dev kemik savaş boynuzları.", cost: 25, reqWorld: 4 },
     { id: "helmet_ronin", category: "helmet", value: "ronin", icon: "⛩", title: "Gölge Ronin Şapkası", desc: "Geniş kenarlı neon bambu suikastçı şapkası.", cost: 35, reqWorld: 3 },
     { id: "helmet_wolf", category: "helmet", value: "wolf", icon: "🐺", title: "Siber Kurt Başlığı", desc: "Sivri kulaklı mekanik alfa kurt miğferi.", cost: 45, reqWorld: 4 },
-    { id: "helmet_spartan", category: "helmet", value: "spartan", icon: "🏛", title: "Spartalı Komutan sorgucu", desc: "Gür kızıl tüylü antik gladyatör sorgucu.", cost: 60, reqWorld: 5 },
+    { id: "helmet_spartan", category: "helmet", value: "spartan", icon: "🏛", title: "Spartalı Komutan sorgucu", desc: "Gür kızıl tüylü antik gladyatör sorgucu.", cost: 60, reqWorld: 7 },
     { id: "helmet_antennas", category: "helmet", value: "antennas", icon: "🤖", title: "Siber Mecha Antenleri", desc: "Uçlarında enerji küreleri parlayan çift mecha anteni.", cost: 75, reqWorld: 6 },
-    { id: "helmet_crown", category: "helmet", value: "crown", icon: "👑", title: "İmparatorluk Tacı", desc: "Parlayan saf altın ve yakut kraliyet tacı.", cost: 95, reqWorld: 8 },
+    { id: "helmet_crown", category: "helmet", value: "crown", icon: "👑", title: "İmparatorluk Tacı", desc: "Parlayan saf altın ve yakut kraliyet tacı.", cost: 95, reqWorld: 10 },
     { id: "helmet_wizard", category: "helmet", value: "wizard", icon: "🧙", title: "Karanlık Büyücü Şapkası", desc: "Altın kemerli mistik büyücü şapkası.", cost: 110, reqWorld: 9 },
-    { id: "helmet_skull", category: "helmet", value: "skull", icon: "💀", title: "Hayalet Kurukafa Maskesi", desc: "Korkutucu kemik zırhlı ölüm şövalyesi başlığı.", cost: 125, reqWorld: 11 },
+    { id: "helmet_skull", category: "helmet", value: "skull", icon: "💀", title: "Hayalet Kurukafa Maskesi", desc: "Korkutucu kemik zırhlı ölüm şövalyesi başlığı.", cost: 125, reqWorld: 12 },
     { id: "helmet_halo", category: "helmet", value: "halo", icon: "😇", title: "Siber Başmelek Halkası", desc: "Miğferin üstünde süzülen kutsal enerji halkası.", cost: 145, reqWorld: 13 },
     { id: "helmet_flames", category: "helmet", value: "flames", icon: "🔥", title: "Cehennem Alevi Tacı", desc: "Başı tamamen saran canlı plazma alevleri!", cost: 165, reqWorld: 14 },
 
     // ================= 2. BACK WEAPONS & WINGS (12 Çeşit) =================
     { id: "gear_katana", category: "backGear", value: "katana", icon: "🗡", title: "Plazma Katana", desc: "Sırtta taşınan keskin enerji kılıcı.", cost: 0, reqWorld: 1 },
-    { id: "gear_dual", category: "backGear", value: "dual_blades", icon: "⚔️", title: "Çift Lazer Hançeri", desc: "Çapraz kuşanılmış çift suikastçı bıçağı.", cost: 15, reqWorld: 1 },
-    { id: "gear_bow", category: "backGear", value: "bow", icon: "🏹", title: "Neon Avcı Yayı", desc: "Enerji kirişli siber okçu yayı.", cost: 28, reqWorld: 2 },
+    { id: "gear_dual", category: "backGear", value: "dual_blades", icon: "⚔️", title: "Çift Lazer Hançeri", desc: "Çapraz kuşanılmış çift suikastçı bıçağı.", cost: 15, reqWorld: 3 },
+    { id: "gear_bow", category: "backGear", value: "bow", icon: "🏹", title: "Neon Avcı Yayı", desc: "Enerji kirişli siber okçu yayı.", cost: 28, reqWorld: 5 },
     { id: "gear_axe", category: "backGear", value: "axe", icon: "🪓", title: "Dev Savaş Baltası", desc: "Ağır zırhları parçalayan çift taraflı cellat baltası.", cost: 40, reqWorld: 3 },
-    { id: "gear_greatsword", category: "backGear", value: "greatsword", icon: "🗡️", title: "Titan Dev Kılıcı", desc: "Boyundan büyük rün işlemeli devasa şövalye kılıcı.", cost: 55, reqWorld: 4 },
+    { id: "gear_greatsword", category: "backGear", value: "greatsword", icon: "🗡️", title: "Titan Dev Kılıcı", desc: "Boyundan büyük rün işlemeli devasa şövalye kılıcı.", cost: 55, reqWorld: 8 },
     { id: "gear_scythe", category: "backGear", value: "scythe", icon: "⚰️", title: "Ölüm Meleği Tırpanı", desc: "Karanlık enerji yayan dev hilal tırpan.", cost: 70, reqWorld: 5 },
     { id: "gear_shuriken", category: "backGear", value: "shuriken", icon: "✴️", title: "Dönen Dev Ninja Yıldızı", desc: "Sırtın arkasında sürekli dönen dev enerji shuriken'i!", cost: 85, reqWorld: 7 },
-    { id: "gear_jetpack", category: "backGear", value: "jetpack", icon: "🚀", title: "Çift Türbinli Jetpack", desc: "Altından sürekli mavi-turuncu roket ateşi püskürten jet çantası!", cost: 105, reqWorld: 8 },
+    { id: "gear_jetpack", category: "backGear", value: "jetpack", icon: "🚀", title: "Çift Türbinli Jetpack", desc: "Altından sürekli mavi-turuncu roket ateşi püskürten jet çantası!", cost: 105, reqWorld: 11 },
     { id: "gear_spider", category: "backGear", value: "spider_legs", icon: "🕷", title: "Mekanik Örümcek Kolları", desc: "Sırttan çıkan 4 adet hareketli biyo-mekanik pençe bacak!", cost: 120, reqWorld: 10 },
-    { id: "gear_wings", category: "backGear", value: "wings", icon: "🪽", title: "Siber Enerji Kanatları", desc: "Koşarken ve zıplarken çırpınan plazma kanatlar.", cost: 140, reqWorld: 11 },
+    { id: "gear_wings", category: "backGear", value: "wings", icon: "🪽", title: "Siber Enerji Kanatları", desc: "Koşarken ve zıplarken çırpınan plazma kanatlar.", cost: 140, reqWorld: 14 },
     { id: "gear_dragon", category: "backGear", value: "dragon_wings", icon: "🐲", title: "Kızıl Ejderha Kanatları", desc: "Pençeli ve zarlı devasa karanlık ejderha kanatları.", cost: 160, reqWorld: 13 },
     { id: "gear_angel", category: "backGear", value: "angel_wings", icon: "👼", title: "Kutsal Başmelek Kanatları", desc: "Altın ve saf beyaz tüylerden oluşan ihtişamlı melek kanatları.", cost: 180, reqWorld: 15 },
 
@@ -423,22 +424,22 @@ const CUSTOMIZE_CATALOG = [
     { id: "skin_cyan", category: "skin", value: "cyan", icon: "💠", title: "Gölge Mavisi", desc: "Klasik neon mavi mağara şövalyesi zırhı.", cost: 0, reqWorld: 1 },
     { id: "skin_crimson", category: "skin", value: "crimson", icon: "🩸", title: "Kızıl Baron", desc: "Kızıl neon ve koyu yakut zırh kaplaması.", cost: 10, reqWorld: 1 },
     { id: "skin_emerald", category: "skin", value: "emerald", icon: "❇️", title: "Zümrüt Suikastçı", desc: "Antik zümrüt parıltılı orman muhafızı zırhı.", cost: 22, reqWorld: 2 },
-    { id: "skin_arctic", category: "skin", value: "arctic", icon: "❄️", title: "Buzul Şövalyesi", desc: "Saf beyaz ve buz mavisi kristal zırh.", cost: 34, reqWorld: 3 },
+    { id: "skin_arctic", category: "skin", value: "arctic", icon: "❄️", title: "Buzul Şövalyesi", desc: "Saf beyaz ve buz mavisi kristal zırh.", cost: 34, reqWorld: 5 },
     { id: "skin_toxic", category: "skin", value: "toxic", icon: "☣️", title: "Radyoaktif Biyo-Zırh", desc: "Fosforlu asit yeşili siber-simbiyot zırhı.", cost: 48, reqWorld: 4 },
     { id: "skin_sakura", category: "skin", value: "sakura", icon: "🌸", title: "Pembe Samuray (Sakura)", desc: "Kiraz çiçeği pembesi ve bordo samuray zırhı.", cost: 62, reqWorld: 5 },
-    { id: "skin_stealth", category: "skin", value: "stealth", icon: "⚔️", title: "Gece Hayaleti (Stealth)", desc: "Mat karbon siyahı ve gümüş gizli operasyon zırhı.", cost: 78, reqWorld: 6 },
+    { id: "skin_stealth", category: "skin", value: "stealth", icon: "⚔️", title: "Gece Hayaleti (Stealth)", desc: "Mat karbon siyahı ve gümüş gizli operasyon zırhı.", cost: 78, reqWorld: 8 },
     { id: "skin_violet", category: "skin", value: "violet", icon: "🔮", title: "Boşluk Muhafızı", desc: "Derin mor neon enerji zırhı.", cost: 95, reqWorld: 8 },
-    { id: "skin_magma", category: "skin", value: "magma", icon: "🌋", title: "Magma Titanı", desc: "Erimiş lav turuncusu ve volkanik kaya zırhı.", cost: 115, reqWorld: 9 },
+    { id: "skin_magma", category: "skin", value: "magma", icon: "🌋", title: "Magma Titanı", desc: "Erimiş lav turuncusu ve volkanik kaya zırhı.", cost: 115, reqWorld: 11 },
     { id: "skin_galaxy", category: "skin", value: "galaxy", icon: "🌌", title: "Kozmik Galaksi", desc: "Yıldız tozu pembesi ve derin uzay laciverti zırh.", cost: 135, reqWorld: 11 },
     { id: "skin_gold", category: "skin", value: "gold", icon: "🌟", title: "Altın Hükümdar", desc: "Efsanevi 24 ayar altın kaplama imparator zırhı.", cost: 155, reqWorld: 13 },
     { id: "skin_rainbow", category: "skin", value: "rainbow", icon: "🌈", title: "RGB Gökkuşağı (Canlı Renk)", desc: "Oyun içinde saniye saniye renk değiştiren efsanevi RGB zırh!", cost: 175, reqWorld: 15 },
 
     // ================= 4. VISORS & EYES (10 Çeşit) =================
     { id: "visor_slit", category: "visor", value: "slit", icon: "➖", title: "Klasik Şövalye Vizörü", desc: "Yatay keskin lazer vizör çizgisi.", cost: 0, reqWorld: 1 },
-    { id: "visor_cyclops", category: "visor", value: "cyclops", icon: "🔴", title: "Tepegöz Lazer Merceği", desc: "Ortada parlayan tekil hedefleme merceği.", cost: 10, reqWorld: 1 },
+    { id: "visor_cyclops", category: "visor", value: "cyclops", icon: "🔴", title: "Tepegöz Lazer Merceği", desc: "Ortada parlayan tekil hedefleme merceği.", cost: 10, reqWorld: 3 },
     { id: "visor_dual", category: "visor", value: "dual_eyes", icon: "👀", title: "Çift Avcı Gözü", desc: "Karanlıkta parlayan yırtıcı çift göz.", cost: 18, reqWorld: 2 },
     { id: "visor_x", category: "visor", value: "x_visor", icon: "✖️", title: "X-Suikastçı Vizörü", desc: "Çapraz kesik neon X işareti.", cost: 30, reqWorld: 3 },
-    { id: "visor_shades", category: "visor", value: "shades", icon: "🕶", title: "Siber Güneş Gözlüğü", desc: "Parlak yansımalı havalı siberpunk gözlük.", cost: 44, reqWorld: 4 },
+    { id: "visor_shades", category: "visor", value: "shades", icon: "🕶", title: "Siber Güneş Gözlüğü", desc: "Parlak yansımalı havalı siberpunk gözlük.", cost: 44, reqWorld: 6 },
     { id: "visor_robo", category: "visor", value: "robo_grid", icon: "📟", title: "Dijital Matrix Izgarası", desc: "4 noktalı taktiksel robotik sensör ekranı.", cost: 58, reqWorld: 5 },
     { id: "visor_heart", category: "visor", value: "heart_visor", icon: "💗", title: "Neon Kalp Gözü", desc: "Parlayan pembe kalp şeklinde vizör.", cost: 75, reqWorld: 7 },
     { id: "visor_sharingan", category: "visor", value: "sharingan", icon: "👁️", title: "Kızıl Mistik Göz", desc: "Hipnotize edici kızıl halka göz.", cost: 95, reqWorld: 9 },
@@ -447,12 +448,12 @@ const CUSTOMIZE_CATALOG = [
 
     // ================= 5. AURAS & EFFECTS (10 Çeşit) =================
     { id: "aura_none", category: "aura", value: "none", icon: "⭕", title: "Aura Yok", desc: "Sade görünüm, ekstra efekt yok.", cost: 0, reqWorld: 1 },
-    { id: "aura_stars", category: "aura", value: "stars", icon: "✨", title: "Yıldız Tozu Parıltısı", desc: "Karakterin etrafında dönen altın yıldız kristalleri.", cost: 16, reqWorld: 1 },
-    { id: "aura_sakura", category: "aura", value: "sakura_petals", icon: "🌸", title: "Sakura Yaprak Fırtınası", desc: "Etrafında uçuşan pembe kiraz çiçeği yaprakları.", cost: 28, reqWorld: 2 },
+    { id: "aura_stars", category: "aura", value: "stars", icon: "✨", title: "Yıldız Tozu Parıltısı", desc: "Karakterin etrafında dönen altın yıldız kristalleri.", cost: 16, reqWorld: 4 },
+    { id: "aura_sakura", category: "aura", value: "sakura_petals", icon: "🌸", title: "Sakura Yaprak Fırtınası", desc: "Etrafında uçuşan pembe kiraz çiçeği yaprakları.", cost: 28, reqWorld: 7 },
     { id: "aura_dark", category: "aura", value: "dark_mist", icon: "🌑", title: "Karanlık Gölge Sisi", desc: "Ayaklardan yükselen gizemli mor-siyah gölge dumanı.", cost: 42, reqWorld: 3 },
     { id: "aura_emerald", category: "aura", value: "emerald_rain", icon: "❖", title: "Antik Zümrüt Yağmuru", desc: "Karakterin etrafında süzülen mini zümrüt kristalleri.", cost: 58, reqWorld: 5 },
-    { id: "aura_fire", category: "aura", value: "fire_aura", icon: "🔥", title: "Süper Saiyan Alev Aurası", desc: "Karakteri tamamen saran yükselen alev dalgaları!", cost: 76, reqWorld: 7 },
-    { id: "aura_lightning", category: "aura", value: "lightning", icon: "⚡", title: "Yıldırım & Elektrik Alanı", desc: "Zırhın etrafında çakan yüksek voltajlı şimşekler!", cost: 95, reqWorld: 9 },
+    { id: "aura_fire", category: "aura", value: "fire_aura", icon: "🔥", title: "Süper Saiyan Alev Aurası", desc: "Karakteri tamamen saran yükselen alev dalgaları!", cost: 76, reqWorld: 9 },
+    { id: "aura_lightning", category: "aura", value: "lightning", icon: "⚡", title: "Yıldırım & Elektrik Alanı", desc: "Zırhın etrafında çakan yüksek voltajlı şimşekler!", cost: 95, reqWorld: 12 },
     { id: "aura_souls", category: "aura", value: "soul_orbs", icon: "🔮", title: "Mistik Ruh Küreleri", desc: "Yörüngede dönen 3 adet koruyucu hayalet küresi.", cost: 115, reqWorld: 11 },
     { id: "aura_cyber", category: "aura", value: "cyber_rings", icon: "🪐", title: "Hologram Siber Halkalar", desc: "Karakteri tarayan çift katmanlı neon enerji çemberi.", cost: 140, reqWorld: 13 },
     { id: "aura_rainbow", category: "aura", value: "rainbow_trail", icon: "🌈", title: "Kozmik Gökkuşağı Aurası", desc: "Renk değiştiren üçlü prizma enerji halkası!", cost: 165, reqWorld: 15 },
@@ -462,9 +463,9 @@ const CUSTOMIZE_CATALOG = [
     { id: "cape_gold", category: "cape", value: "#ffd166", icon: "🔥", title: "Altın Alev Pelerin", desc: "Parlayan altın sarısı kraliyet pelerini.", cost: 10, reqWorld: 1 },
     { id: "cape_emerald", category: "cape", value: "#06d6a0", icon: "🍃", title: "Zümrüt Yeşili Pelerin", desc: "Biyolüminesan yeşil pelerin.", cost: 20, reqWorld: 2 },
     { id: "cape_cyan", category: "cape", value: "#00f2fe", icon: "❄️", title: "Buz Mavisi Pelerin", desc: "Soğuk plazma mavisi pelerin.", cost: 32, reqWorld: 3 },
-    { id: "cape_purple", category: "cape", value: "#b537f2", icon: "⚡", title: "Mor Fırtına Pelerin", desc: "Karanlık enerji moru pelerin.", cost: 45, reqWorld: 4 },
+    { id: "cape_purple", category: "cape", value: "#b537f2", icon: "⚡", title: "Mor Fırtına Pelerin", desc: "Karanlık enerji moru pelerin.", cost: 45, reqWorld: 6 },
     { id: "cape_orange", category: "cape", value: "#ff5400", icon: "🌋", title: "Volkanik Turuncu Pelerin", desc: "Kızgın lav turuncusu pelerin.", cost: 60, reqWorld: 6 },
-    { id: "cape_crimson", category: "cape", value: "#ef233c", icon: "🩸", title: "Kan Kırmızısı Pelerin", desc: "Asil şövalye kırmızısı pelerin.", cost: 78, reqWorld: 8 },
+    { id: "cape_crimson", category: "cape", value: "#ef233c", icon: "🩸", title: "Kan Kırmızısı Pelerin", desc: "Asil şövalye kırmızısı pelerin.", cost: 78, reqWorld: 10 },
     { id: "cape_white", category: "cape", value: "#ffffff", icon: "🕊", title: "Saf Beyaz Işık Pelerini", desc: "Karanlıkta parlayan bembeyaz pelerin.", cost: 95, reqWorld: 10 },
     { id: "cape_toxic", category: "cape", value: "#aacc00", icon: "☣️", title: "Neon Asit Pelerini", desc: "Parlak fıstık yeşili siber pelerin.", cost: 118, reqWorld: 12 },
     { id: "cape_rainbow", category: "cape", value: "rainbow", icon: "🌈", title: "Gökkuşağı Tayf Pelerini", desc: "Dalgalandıkça renk değiştiren efsanevi RGB pelerin!", cost: 155, reqWorld: 15 },
@@ -1638,6 +1639,12 @@ class Game {
         this.realPlayGamesLeaderboardEntries = [];
         this.cloudLeaderboardEntries = [];
         this.savedCheckpoint = null;
+        this.checkpointFreeReviveUsed = false;
+        this.levelTimeLimitSec = 0;
+        this.levelTimeLeftSec = 0;
+        this.timeExtensionsUsed = 0;
+        this._isTimeExpiredModal = false;
+        this._lastTimerWarnSec = -1;
         this.isAdPaused = false;
         this._interstitialInFlight = false;
         this._victoryEpoch = 0;
@@ -2273,6 +2280,12 @@ class Game {
         this.claimedLbLeagues = [];
         this.savedCheckpoint = null;
         this.activeCheckpoint = null;
+        this.checkpointFreeReviveUsed = false;
+        this.levelTimeLimitSec = 0;
+        this.levelTimeLeftSec = 0;
+        this.timeExtensionsUsed = 0;
+        this._isTimeExpiredModal = false;
+        this._lastTimerWarnSec = -1;
         this.ownedCharacters = ["default"];
         this.equippedHeroChar = "default";
         this.ownedItems = [
@@ -2531,8 +2544,7 @@ class Game {
             this.equippedVisor = "slit";
             this.equippedAura = "none";
             this.equippedCape = "#ff2a85";
-            const maxClearedCamp = Math.max(0, this.unlockedLevels - 1);
-            const maxClearedAll = this.act2Unlocked ? (100 + Math.max(0, this.unlockedAct2Levels - 1)) : maxClearedCamp;
+            const maxClearedAll = this.getHighestClearedGlobalLevel();
             this.claimedMilestones = TOURNAMENT_MILESTONES
                 .filter((m) => m.level <= maxClearedAll)
                 .map((m) => m.id);
@@ -2604,6 +2616,9 @@ class Game {
             this._devAct2Override = localStorage.getItem("marinext_dev_act2_test") === "1";
         } catch (e) {}
         this.syncAct2Milestones();
+        if (this.sanitizeUnlockedInventory()) {
+            this._needsHealedCloudResync = true;
+        }
 
         const frontierCampIdx = Math.max(0, Math.min(99, (this.unlockedLevels || 1) - 1));
         const frontierAct2Idx = Math.max(0, Math.min(49, (this.unlockedAct2Levels || 1) - 1));
@@ -3237,18 +3252,159 @@ class Game {
         } catch (e) {}
     }
 
+    getHighestClearedCampaignLevel() {
+        const lvl100Cleared = Array.isArray(this.starsPerLevel) && (Number(this.starsPerLevel[99]) || 0) > 0;
+        if (lvl100Cleared) return 100;
+        return Math.max(0, (Number(this.unlockedLevels) || 1) - 1);
+    }
+
+    getHighestClearedGlobalLevel() {
+        const campCleared = this.getHighestClearedCampaignLevel();
+        if (!this.act2Unlocked || campCleared < 100) return campCleared;
+        const lvl150Cleared = Array.isArray(this.starsPerAct2Level) && (Number(this.starsPerAct2Level[49]) || 0) > 0;
+        if (lvl150Cleared) return 150;
+        return 100 + Math.max(0, (Number(this.unlockedAct2Levels) || 1) - 1);
+    }
+
     getItemMilestoneUnlockLevel(item) {
         if (!item) return 0;
         const m = TOURNAMENT_MILESTONES.find((x) => x.itemId === item.id || x.heroId === item.id);
         return m ? m.level : 0;
     }
 
+    sanitizeUnlockedInventory() {
+        if (this._devAct2Override) return false;
+        const defaultItems = ["skin_cyan", "helmet_crest", "gear_katana", "visor_slit", "aura_none", "cape_pink"];
+        const maxClearedAll = this.getHighestClearedGlobalLevel();
+        const isVipActive = this.hasVipPass();
+        let changed = false;
+
+        if (Array.isArray(this.claimedMilestones)) {
+            const validClaimed = this.claimedMilestones.filter((mid) => {
+                const m = TOURNAMENT_MILESTONES.find((x) => x.id === mid);
+                return m && maxClearedAll >= m.level;
+            });
+            if (validClaimed.length !== this.claimedMilestones.length) {
+                this.claimedMilestones = validClaimed;
+                changed = true;
+            }
+        }
+
+        if (Array.isArray(this.ownedItems)) {
+            const nextOwned = [];
+            for (const id of this.ownedItems) {
+                if (defaultItems.includes(id)) {
+                    if (!nextOwned.includes(id)) nextOwned.push(id);
+                    continue;
+                }
+                const custItem = CUSTOMIZE_CATALOG.find((c) => c.id === id);
+                if (custItem) {
+                    if (custItem.vipOnly) {
+                        if (!isVipActive) { changed = true; continue; }
+                    } else {
+                        const mLvl = this.getItemMilestoneUnlockLevel(custItem);
+                        if (mLvl > 0 && maxClearedAll < mLvl) { changed = true; continue; }
+                        if ((Number(custItem.reqWorld) || 1) > 1 && !this.isWorldReachable(custItem.reqWorld)) {
+                            changed = true;
+                            continue;
+                        }
+                    }
+                    if (!nextOwned.includes(id)) nextOwned.push(id);
+                    continue;
+                }
+                const shopItem = SHOP_CATALOG.find((s) => s.id === id);
+                if (shopItem) {
+                    if (!shopItem.vipOnly && (Number(shopItem.reqWorld) || 1) > 1 && !this.isWorldReachable(shopItem.reqWorld)) {
+                        changed = true;
+                        continue;
+                    }
+                    if (!nextOwned.includes(id)) nextOwned.push(id);
+                }
+            }
+            for (const dId of defaultItems) {
+                if (!nextOwned.includes(dId)) { nextOwned.push(dId); changed = true; }
+            }
+            if (nextOwned.length !== this.ownedItems.length) changed = true;
+            this.ownedItems = nextOwned;
+        }
+
+        if (Array.isArray(this.ownedCharacters)) {
+            const nextChars = ["default"];
+            for (const hid of this.ownedCharacters) {
+                if (hid === "default") continue;
+                const hero = HERO_CHARACTERS_CATALOG.find((h) => h.id === hid);
+                if (!hero) { changed = true; continue; }
+                if (hero.vipOnly) {
+                    if (!isVipActive) { changed = true; continue; }
+                } else {
+                    const mLvl = this.getItemMilestoneUnlockLevel(hero);
+                    if (mLvl > 0 && maxClearedAll < mLvl) { changed = true; continue; }
+                    if ((Number(hero.reqWorld) || 1) > 1 && !this.isWorldReachable(hero.reqWorld)) {
+                        changed = true;
+                        continue;
+                    }
+                }
+                if (!nextChars.includes(hid)) nextChars.push(hid);
+            }
+            if (nextChars.length !== this.ownedCharacters.length) changed = true;
+            this.ownedCharacters = nextChars;
+        }
+
+        const vipBillingPending = !this.billingEntitlements || (!this.billingEntitlements.verifiedOnline && !isVipActive);
+
+        // Verify active hero and equipped slots are genuinely permitted
+        const activeHero = HERO_CHARACTERS_CATALOG.find((h) => h.id === (this.equippedHeroChar || "default"));
+        const activeHeroMLvl = this.getItemMilestoneUnlockLevel(activeHero);
+        const heroPermitted = activeHero && (
+            activeHero.id === "default" ||
+            ((activeHero.vipOnly || activeHero.vipEarlyAccess) && (isVipActive || vipBillingPending)) ||
+            (
+                Array.isArray(this.ownedCharacters) &&
+                this.ownedCharacters.includes(activeHero.id) &&
+                this.isWorldReachable(activeHero.reqWorld) &&
+                (activeHeroMLvl === 0 || maxClearedAll >= activeHeroMLvl)
+            )
+        );
+        if (!heroPermitted) {
+            this.equippedHeroChar = "default";
+            changed = true;
+        }
+
+        const slotDefs = [
+            ["skin", "equippedSkin", "cyan"],
+            ["helmet", "equippedHelmet", "crest"],
+            ["backGear", "equippedBackGear", "katana"],
+            ["visor", "equippedVisor", "slit"],
+            ["aura", "equippedAura", "none"],
+            ["cape", "equippedCape", "#ff2a85"]
+        ];
+        for (const [cat, prop, defVal] of slotDefs) {
+            const curVal = this[prop];
+            if (!curVal || curVal === defVal) continue;
+            const itemObj = CUSTOMIZE_CATALOG.find((c) => c.category === cat && c.value === curVal);
+            const itemMLvl = this.getItemMilestoneUnlockLevel(itemObj);
+            const permitted = itemObj && (
+                itemObj.cost === 0 ||
+                (itemObj.vipOnly && (isVipActive || vipBillingPending)) ||
+                (
+                    !itemObj.vipOnly &&
+                    Array.isArray(this.ownedItems) &&
+                    this.ownedItems.includes(itemObj.id) &&
+                    this.isWorldReachable(itemObj.reqWorld) &&
+                    (itemMLvl === 0 || maxClearedAll >= itemMLvl)
+                )
+            );
+            if (!permitted) {
+                this[prop] = defVal;
+                changed = true;
+            }
+        }
+        return changed;
+    }
+
     syncMilestoneCustomizationUnlocks() {
         let changed = false;
-        const maxClearedCamp = Math.max(0, (this.unlockedLevels || 1) - 1);
-        const maxClearedAll = this.act2Unlocked
-            ? (100 + Math.max(0, (this.unlockedAct2Levels || 1) - 1))
-            : maxClearedCamp;
+        const maxClearedAll = this.getHighestClearedGlobalLevel();
         for (const m of TOURNAMENT_MILESTONES) {
             if (maxClearedAll >= m.level) {
                 if (m.itemId && !this.ownedItems.includes(m.itemId)) {
@@ -3262,6 +3418,7 @@ class Game {
                 }
             }
         }
+        if (this.sanitizeUnlockedInventory()) changed = true;
         if (changed) {
             this.saveProgress();
         }
@@ -3345,6 +3502,9 @@ class Game {
         const rawItem = SHOP_CATALOG.find((i) => i.id === id);
         if (rawItem && rawItem.vipOnly) {
             return Boolean(this.hasVipPass() && Array.isArray(this.enabledVipUpgrades) && this.enabledVipUpgrades.includes(id));
+        }
+        if (rawItem && (Number(rawItem.reqWorld) || 1) > 1 && !this.isWorldReachable(rawItem.reqWorld)) {
+            return false;
         }
         return Boolean(
             Array.isArray(this.ownedItems) &&
@@ -3495,12 +3655,22 @@ class Game {
 
         // 2. Active Hero Character Perks
         const heroObj = HERO_CHARACTERS_CATALOG.find((h) => h.id === (this.equippedHeroChar || "default"));
-        if (
-            heroObj &&
-            heroObj.bonuses &&
-            (!heroObj.vipOnly || isVipActive) &&
-            (!heroObj.vipEarlyAccess || isVipActive || (this.ownedCharacters || []).includes(heroObj.id))
-        ) {
+        const maxClearedAll = this.getHighestClearedGlobalLevel();
+        const heroMilestoneLvl = this.getItemMilestoneUnlockLevel(heroObj);
+        const heroPermitted = Boolean(
+            heroObj && (
+                heroObj.id === "default" ||
+                (heroObj.vipOnly && isVipActive) ||
+                (heroObj.vipEarlyAccess && isVipActive) ||
+                this._devAct2Override ||
+                (
+                    (this.ownedCharacters || []).includes(heroObj.id) &&
+                    this.isWorldReachable(heroObj.reqWorld) &&
+                    (heroMilestoneLvl === 0 || maxClearedAll >= heroMilestoneLvl)
+                )
+            )
+        );
+        if (heroPermitted && heroObj && heroObj.bonuses) {
             applyBonusObj(heroObj.bonuses);
         }
 
@@ -3516,7 +3686,19 @@ class Game {
         let hasVipCustEquipped = false;
         for (const ep of equippedPairs) {
             const itemObj = CUSTOMIZE_CATALOG.find((i) => i.category === ep.cat && i.value === ep.val);
-            if (itemObj && (!itemObj.vipOnly || isVipActive)) {
+            if (!itemObj) continue;
+            const itemMilestoneLvl = this.getItemMilestoneUnlockLevel(itemObj);
+            const itemPermitted = itemObj.cost === 0 ||
+                (itemObj.vipOnly && isVipActive) ||
+                Boolean(this._devAct2Override) ||
+                (
+                    !itemObj.vipOnly &&
+                    Array.isArray(this.ownedItems) &&
+                    this.ownedItems.includes(itemObj.id) &&
+                    this.isWorldReachable(itemObj.reqWorld) &&
+                    (itemMilestoneLvl === 0 || maxClearedAll >= itemMilestoneLvl)
+                );
+            if (itemPermitted) {
                 if (itemObj.vipOnly && isVipActive) hasVipCustEquipped = true;
                 const perk = this.getItemGameplayPerk(itemObj);
                 if (perk && perk.bonuses) applyBonusObj(perk.bonuses);
@@ -3593,21 +3775,14 @@ class Game {
 
     syncAct2Milestones() {
         const lvl100Stars = Array.isArray(this.starsPerLevel) ? (Number(this.starsPerLevel[99]) || 0) : 0;
-        if (lvl100Stars > 0) {
-            this.act2Unlocked = true;
-            if (!this.act2UnlockedAbilities) this.act2UnlockedAbilities = {};
-            this.act2UnlockedAbilities.dash = true;
-        }
         const a2Stars = Array.isArray(this.starsPerAct2Level) ? this.starsPerAct2Level : [];
-        if (this.unlockedAct2Levels >= 11 || (Number(a2Stars[9]) || 0) > 0) {
-            this.act2UnlockedAbilities.slam = true;
-        }
-        if (this.unlockedAct2Levels >= 21 || (Number(a2Stars[19]) || 0) > 0) {
-            this.act2UnlockedAbilities.timeSlow = true;
-        }
-        if (this.unlockedAct2Levels >= 31 || (Number(a2Stars[29]) || 0) > 0) {
-            this.act2UnlockedAbilities.companionDrone = true;
-        }
+        this.act2Unlocked = Boolean(lvl100Stars > 0);
+        this.act2UnlockedAbilities = {
+            dash: Boolean(this.act2Unlocked),
+            slam: Boolean(this.act2Unlocked && ((Number(this.unlockedAct2Levels) || 1) >= 11 || (Number(a2Stars[9]) || 0) > 0)),
+            timeSlow: Boolean(this.act2Unlocked && ((Number(this.unlockedAct2Levels) || 1) >= 21 || (Number(a2Stars[19]) || 0) > 0)),
+            companionDrone: Boolean(this.act2Unlocked && ((Number(this.unlockedAct2Levels) || 1) >= 31 || (Number(a2Stars[29]) || 0) > 0))
+        };
     }
 
     getEffectiveUnlockedLevels() {
@@ -3643,7 +3818,9 @@ class Game {
         if (window.sfx && typeof window.sfx.timeSlow === "function") window.sfx.timeSlow();
         if (this.player) {
             this.spawnParticles(this.player.x + this.player.w / 2, this.player.y + this.player.h / 2, 20, "#e0aaff", 4.5);
-            this.floatingTexts.push(new window.FloatingText(this.player.x + 16, this.player.y - 16, "⏱️ KRONO-FREN AKTİF!", "#e0aaff"));
+            const tChrono = (window.getMarinextUiText && window.getMarinextUiText(this.lang, "toastTimeSlowActive"))
+                || "⏱️ KRONO-FREN AKTİF!";
+            this.floatingTexts.push(new window.FloatingText(this.player.x + 16, this.player.y - 16, tChrono, "#e0aaff"));
         }
         this.logAbilityUsed("timeSlow");
         return true;
@@ -4904,6 +5081,7 @@ class Game {
                 const cg = document.getElementById("char-items-container");
                 if (cg) cg.scrollTop = 0;
                 this.renderCharacterItems();
+                this.ensureActiveStudioTabVisible("#char-filter-tabs");
             });
         });
 
@@ -4981,6 +5159,10 @@ class Game {
         const btnAdRevive = document.getElementById("btn-ad-revive");
         if (btnAdRevive) {
             btnAdRevive.addEventListener("click", () => this.revivePlayerWithAd());
+        }
+        const btnAdTimeExt = document.getElementById("btn-ad-time-ext");
+        if (btnAdTimeExt) {
+            btnAdTimeExt.addEventListener("click", () => this.extendLevelTimeWithAd());
         }
         const btnAdDouble = document.getElementById("btn-ad-double");
         if (btnAdDouble) {
@@ -5083,6 +5265,7 @@ class Game {
                 const kg = document.getElementById("cust-items-container");
                 if (kg) kg.scrollTop = 0;
                 this.renderCustomizeItems();
+                this.ensureActiveStudioTabVisible("#screen-customize .cust-tabs");
             });
         });
 
@@ -5501,6 +5684,8 @@ class Game {
                         localStorage.removeItem("marinext_dev_act2_backup_v1");
                     } catch (e) {}
                     this.syncAct2Milestones();
+                    this.sanitizeUnlockedInventory();
+                    this.saveProgress();
                     this.selectedLevel = Math.max(0, Math.min((this.unlockedLevels || 1) - 1, Number(this.selectedLevel) || 0));
                     this.selectedAct2Level = Math.max(0, Math.min((this.unlockedAct2Levels || 1) - 1, Number(this.selectedAct2Level) || 0));
                     if (!this.act2Unlocked) this.isAct2Mode = false;
@@ -5523,6 +5708,15 @@ class Game {
         document.getElementById("btn-settings-restart-level").addEventListener("click", () => {
             document.getElementById("screen-settings").classList.add("hidden");
             window.sfx.coin();
+            this.savedCheckpoint = null;
+            this.activeCheckpoint = null;
+            this.checkpointFreeReviveUsed = false;
+            this.levelTimeLimitSec = 0;
+            this.levelTimeLeftSec = 0;
+            this.timeExtensionsUsed = 0;
+            this._isTimeExpiredModal = false;
+            this._lastTimerWarnSec = -1;
+            this.saveProgress();
             if (this.isAct2Mode) {
                 this.startLevel(this.selectedAct2Level, false, true);
             } else {
@@ -5747,11 +5941,12 @@ class Game {
         const btnGameOverVipRevive = document.getElementById("btn-gameover-vip-revive");
         if (btnGameOverVipRevive) {
             btnGameOverVipRevive.addEventListener("click", () => {
+                const isTimeExt = Boolean(this._isTimeExpiredModal);
                 if (window.MarinextAnalytics) {
-                    window.MarinextAnalytics.logEvent("vip_cta_click", { placement: "gameover_revive" });
+                    window.MarinextAnalytics.logEvent("vip_cta_click", { placement: isTimeExt ? "time_expired_ext" : "gameover_revive" });
                 }
-                this.pendingVipPostPurchaseAction = "revive";
-                openVipWithSource("gameover_revive");
+                this.pendingVipPostPurchaseAction = isTimeExt ? "time_ext" : "revive";
+                openVipWithSource(isTimeExt ? "time_expired_ext" : "gameover_revive");
             });
         }
         const btnVictoryVipDouble = document.getElementById("btn-victory-vip-double");
@@ -6562,6 +6757,15 @@ class Game {
 
         document.getElementById("btn-resume").addEventListener("click", () => this.resumeGame());
         document.getElementById("btn-restart").addEventListener("click", () => {
+            this.savedCheckpoint = null;
+            this.activeCheckpoint = null;
+            this.checkpointFreeReviveUsed = false;
+            this.levelTimeLimitSec = 0;
+            this.levelTimeLeftSec = 0;
+            this.timeExtensionsUsed = 0;
+            this._isTimeExpiredModal = false;
+            this._lastTimerWarnSec = -1;
+            this.saveProgress();
             if (this.isAct2Mode) {
                 this.startLevel(this.selectedAct2Level, false, true);
             } else if (this.isTrollMode) {
@@ -7599,6 +7803,7 @@ class Game {
         this.renderCustomizeItems(false, null);
         document.getElementById("screen-customize").classList.remove("hidden");
         this.syncStudioScrollHint("cust-items-container", "cust-scroll-hint");
+        this.ensureActiveStudioTabVisible("#screen-customize .cust-tabs");
     }
 
     renderCustomizeItems(preserveScroll = false, focusMeta = null) {
@@ -7608,7 +7813,7 @@ class Game {
         const prevScroll = preserveScroll && container ? container.scrollTop : 0;
         container.innerHTML = "";
         if (!preserveScroll && container) container.scrollTop = 0;
-        const maxClearedLevel = Math.max(0, (this.unlockedLevels || 1) - 1);
+        const maxClearedLevel = this.getHighestClearedGlobalLevel();
         const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
 
         const setCustPreviewStatus = (isEquippedState) => {
@@ -7734,8 +7939,9 @@ class Game {
             const milestoneLvl = this.getItemMilestoneUnlockLevel(item);
             const isVipItem = Boolean(rawItem.vipOnly);
             const isOwned = isVipItem ? isVipActive : (this.ownedItems.includes(item.id) || item.cost === 0);
+            const isMilestoneLocked = Boolean(!isOwned && !isVipItem && milestoneLvl > 0 && maxClearedLevel < milestoneLvl && !this._devAct2Override);
             const reqWorld = Number(rawItem.reqWorld) || 1;
-            const isWorldLocked = Boolean(!isOwned && !isVipItem && reqWorld > 1 && !this.isWorldReachable(reqWorld));
+            const isWorldLocked = Boolean(!isOwned && !isVipItem && !isMilestoneLocked && reqWorld > 1 && !this.isWorldReachable(reqWorld));
             let isEquipped = false;
             if (item.category === "helmet") isEquipped = this.equippedHelmet === item.value;
             if (item.category === "backGear") isEquipped = this.equippedBackGear === item.value;
@@ -7752,7 +7958,7 @@ class Game {
 
             const card = document.createElement("div");
             card.dataset.itemId = rawItem.id;
-            card.className = `shop-card ${isOwned ? "owned" : ""} ${isEquipped ? "equipped" : ""} ${isWorldLocked ? "world-locked-card" : ""} ${isVipItem ? `vip-exclusive-card ${isVipActive ? "vip-ready" : "vip-locked"}` : ""}`.replace(/\s+/g, " ").trim();
+            card.className = `shop-card ${isOwned ? "owned" : ""} ${isEquipped ? "equipped" : ""} ${(isWorldLocked || isMilestoneLocked) ? "world-locked-card" : ""} ${isVipItem ? `vip-exclusive-card ${isVipActive ? "vip-ready" : "vip-locked"}` : ""}`.replace(/\s+/g, " ").trim();
             if (isEquipped) {
                 card.style.borderColor = "#06d6a0";
                 card.style.boxShadow = "0 0 16px rgba(6, 214, 160, 0.35)";
@@ -7775,6 +7981,9 @@ class Game {
             } else if (isVipItem && !isVipActive) {
                 btnLabel = bt("btnUnlockWithVip") || "👑 VIP PASS İLE AÇ";
                 btnClass = "shop-buy-btn vip-unlock-btn";
+            } else if (isMilestoneLocked) {
+                btnLabel = t("milestoneLockedBtn", { lvl: milestoneLvl }) || `🔒 🏆 Bölüm ${milestoneLvl} Hediyesi`;
+                btnClass = "shop-buy-btn world-lock-btn";
             } else if (isWorldLocked) {
                 btnLabel = t("worldLockedBtn", { w: reqWorld }) || `🔒 Dünya ${reqWorld} Gerekli`;
                 btnClass = "shop-buy-btn world-lock-btn";
@@ -7890,6 +8099,10 @@ class Game {
                 applyPreviewItem(rawItem, item, isEquipped);
                 if (isVipItem && !isVipActive) {
                     this.openVipStore("customize_vip_item");
+                    return;
+                }
+                if (isMilestoneLocked) {
+                    this.showQuickToast(t("toastMilestoneLocked", { lvl: milestoneLvl }) || `🏆 Bu özel hediye Bölüm ${milestoneLvl} tamamlandığında ücretsiz açılır!`, "#ffd166", 3400);
                     return;
                 }
                 if (isWorldLocked) {
@@ -8051,6 +8264,28 @@ class Game {
         this.syncStudioScrollHint("shop-items-container", "shop-scroll-hint");
     }
 
+    ensureActiveStudioTabVisible(containerSelector) {
+        try {
+            const bar = document.querySelector(containerSelector);
+            if (!bar) return;
+            const activeTab = bar.querySelector(".cust-tab.active, .char-filter-tab.active");
+            if (!activeTab) return;
+            const centerNow = () => {
+                if (bar.scrollWidth > bar.clientWidth + 2) {
+                    const barRect = bar.getBoundingClientRect();
+                    const tabRect = activeTab.getBoundingClientRect();
+                    const delta = (tabRect.left + tabRect.width / 2) - (barRect.left + barRect.width / 2);
+                    const maxScroll = Math.max(0, bar.scrollWidth - bar.clientWidth);
+                    bar.scrollLeft = Math.max(0, Math.min(maxScroll, Math.round(bar.scrollLeft + delta)));
+                } else if (typeof activeTab.scrollIntoView === "function") {
+                    activeTab.scrollIntoView({ behavior: "auto", block: "nearest", inline: "center" });
+                }
+            };
+            centerNow();
+            requestAnimationFrame(centerNow);
+        } catch (e) {}
+    }
+
     resetStudioPreview(screenId) {
         if (screenId === "screen-customize" && typeof this._resetCustPreviewFn === "function") {
             this._resetCustPreviewFn();
@@ -8068,6 +8303,7 @@ class Game {
     }
 
     openCharacterStudio() {
+        this.syncMilestoneCustomizationUnlocks();
         this.charPreviewDummy = new window.Player(0, 0, this.getPlayerUpgrades());
         this.charPreviewDummy.vx = 2.2;
         this.charPreviewDummy.onGround = true;
@@ -8076,6 +8312,7 @@ class Game {
         const modal = document.getElementById("screen-character");
         if (modal) modal.classList.remove("hidden");
         this.syncStudioScrollHint("char-items-container", "char-scroll-hint");
+        this.ensureActiveStudioTabVisible("#char-filter-tabs");
     }
 
     renderCharacterItems(preserveScroll = false, focusMeta = null) {
@@ -8129,19 +8366,22 @@ class Game {
             container.appendChild(emptyBox);
         }
 
+        const maxClearedAllChars = this.getHighestClearedGlobalLevel();
         filteredList.forEach((rawItem) => {
             const item = window.getLocalizedHeroItem ? window.getLocalizedHeroItem(rawItem, this.lang) : rawItem;
+            const milestoneHeroLvl = this.getItemMilestoneUnlockLevel(rawItem);
             const isVipOnlyHero = Boolean(rawItem.vipOnly);
             const isEarlyActive = Boolean(rawItem.vipEarlyAccess && isVipActive && !ownedSet.has(rawItem.id));
             const isOwned = isVipOnlyHero ? isVipActive : (isEarlyActive || ownedSet.has(item.id) || item.cost === 0);
             const isEquipped = (this.equippedHeroChar || "default") === item.id;
+            const isMilestoneHeroLocked = Boolean(!isOwned && !isVipOnlyHero && !isEarlyActive && milestoneHeroLvl > 0 && maxClearedAllChars < milestoneHeroLvl && !this._devAct2Override);
             const reqWorld = Number(rawItem.reqWorld) || 1;
-            const isWorldLocked = Boolean(!isOwned && !isVipOnlyHero && !isEarlyActive && reqWorld > 1 && !this.isWorldReachable(reqWorld));
+            const isWorldLocked = Boolean(!isOwned && !isVipOnlyHero && !isEarlyActive && !isMilestoneHeroLocked && reqWorld > 1 && !this.isWorldReachable(reqWorld));
             const canAfford = (this.walletGoldCoins || 0) >= item.cost;
 
             const card = document.createElement("div");
             card.dataset.heroId = rawItem.id;
-            card.className = `shop-card ${isOwned ? "owned" : ""} ${isWorldLocked ? "world-locked-card" : ""} ${isVipOnlyHero ? `vip-exclusive-card ${isVipActive ? "vip-ready" : "vip-locked"}` : ""}`.replace(/\s+/g, " ").trim();
+            card.className = `shop-card ${isOwned ? "owned" : ""} ${(isWorldLocked || isMilestoneHeroLocked) ? "world-locked-card" : ""} ${isVipOnlyHero ? `vip-exclusive-card ${isVipActive ? "vip-ready" : "vip-locked"}` : ""}`.replace(/\s+/g, " ").trim();
             if (isEquipped) {
                 card.style.borderColor = "#ffd166";
                 card.style.boxShadow = "0 0 18px rgba(255, 209, 102, 0.35)";
@@ -8164,6 +8404,9 @@ class Game {
             } else if (isVipOnlyHero && !isVipActive) {
                 btnLabel = bt("btnUnlockWithVip") || "👑 VIP PASS İLE AÇ";
                 btnClass = "shop-buy-btn vip-unlock-btn";
+            } else if (isMilestoneHeroLocked) {
+                btnLabel = t("milestoneLockedBtn", { lvl: milestoneHeroLvl }) || `🔒 🏆 Bölüm ${milestoneHeroLvl} Hediyesi`;
+                btnClass = "shop-buy-btn world-lock-btn";
             } else if (isWorldLocked) {
                 btnLabel = t("worldLockedBtn", { w: reqWorld }) || `🔒 Dünya ${reqWorld} Gerekli`;
                 btnClass = "shop-buy-btn world-lock-btn";
@@ -8189,9 +8432,8 @@ class Game {
             const worldReqHtml = (!isOwned && !isVipOnlyHero && !isEarlyActive && reqWorld > 1)
                 ? `<span class="world-req-badge">${t("worldLockedBadge", { w: reqWorld }) || `🌍 Dünya ${reqWorld}+`}</span>`
                 : "";
-            const milestoneHeroLvl = this.getItemMilestoneUnlockLevel(rawItem);
             const milestoneHeroHtml = milestoneHeroLvl > 0
-                ? `<div style="font-size:10px;font-weight:800;color:${ownedSet.has(rawItem.id) ? "#6ee7b7" : "#ffd166"};margin-top:2px;">${ownedSet.has(rawItem.id) ? (t("custMilestoneUnlocked", { lvl: milestoneHeroLvl }) || `🏆 Bölüm ${milestoneHeroLvl} Hediyesi (Açıldı ✓)`) : (t("custMilestoneLocked", { lvl: milestoneHeroLvl, cost: item.cost }) || `🏆 Bölüm ${milestoneHeroLvl} Hediyesi veya ${item.cost} ✪`)}</div>`
+                ? `<div style="font-size:10px;font-weight:800;color:${(ownedSet.has(rawItem.id) || maxClearedAllChars >= milestoneHeroLvl) ? "#6ee7b7" : "#ffd166"};margin-top:2px;">${(ownedSet.has(rawItem.id) || maxClearedAllChars >= milestoneHeroLvl) ? (t("custMilestoneUnlocked", { lvl: milestoneHeroLvl }) || `🏆 Bölüm ${milestoneHeroLvl} Hediyesi (Açıldı ✓)`) : (t("custMilestoneLocked", { lvl: milestoneHeroLvl, cost: item.cost }) || `🏆 Bölüm ${milestoneHeroLvl} Hediyesi veya ${item.cost} ✪`)}</div>`
                 : "";
             const earlyHintHtml = (rawItem.vipEarlyAccess && !isOwned && !isVipActive)
                 ? `<div class="vip-early-hint">${bt("vipEarlyHint") || "👑 VIP Pass ile 0 ✪ anında dene"}</div>`
@@ -8277,6 +8519,10 @@ class Game {
                 updatePreviewForChar(rawItem, isEquipped);
                 if (isVipOnlyHero && !isVipActive) {
                     this.openVipStore("char_vip_hero");
+                    return;
+                }
+                if (isMilestoneHeroLocked) {
+                    this.showQuickToast(t("toastMilestoneLocked", { lvl: milestoneHeroLvl }) || `🏆 Bu özel hediye Bölüm ${milestoneHeroLvl} tamamlandığında ücretsiz açılır!`, "#ffd166", 3400);
                     return;
                 }
                 if (isWorldLocked) {
@@ -8628,10 +8874,7 @@ class Game {
 
     getNextTournamentMilestone() {
         const claimedSet = new Set(Array.isArray(this.claimedMilestones) ? this.claimedMilestones : []);
-        const maxClearedCamp = Math.max(0, (this.unlockedLevels || 1) - 1);
-        const maxClearedAll = this.act2Unlocked
-            ? (100 + Math.max(0, (this.unlockedAct2Levels || 1) - 1))
-            : maxClearedCamp;
+        const maxClearedAll = this.getHighestClearedGlobalLevel();
         return TOURNAMENT_MILESTONES.find((m) => !claimedSet.has(m.id) && m.level > maxClearedAll)
             || TOURNAMENT_MILESTONES.find((m) => !claimedSet.has(m.id))
             || null;
@@ -8671,10 +8914,7 @@ class Game {
         if (!strip) return;
         const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
         const total = TOURNAMENT_MILESTONES.length;
-        const maxClearedCamp = Math.max(0, (this.unlockedLevels || 1) - 1);
-        const maxClearedAll = this.act2Unlocked
-            ? (100 + Math.max(0, (this.unlockedAct2Levels || 1) - 1))
-            : maxClearedCamp;
+        const maxClearedAll = this.getHighestClearedGlobalLevel();
         const claimedSet = new Set(Array.isArray(this.claimedMilestones) ? this.claimedMilestones : []);
         const doneCount = TOURNAMENT_MILESTONES.filter((m) => claimedSet.has(m.id) || maxClearedAll >= m.level).length;
         const pct = Math.min(100, Math.round((doneCount / total) * 100));
@@ -8807,6 +9047,7 @@ class Game {
                 b.classList.toggle("active", b.getAttribute("data-tab") === targetTab);
             });
             this.openCustomizeStudio();
+            this.ensureActiveStudioTabVisible("#screen-customize .cust-tabs");
             highlightAndFocus("cust-items-container", `[data-item-id="${milestone.itemId}"]`);
         } else {
             this.openShop();
@@ -9072,6 +9313,12 @@ class Game {
             isTrollFakeCheckpoint: Boolean(cp.isTrollFakeCheckpoint)
         }));
         this.activeCheckpoint = null;
+        this.checkpointFreeReviveUsed = false;
+        this.levelTimeLimitSec = 0;
+        this.levelTimeLeftSec = 0;
+        this.timeExtensionsUsed = 0;
+        this._isTimeExpiredModal = false;
+        this._lastTimerWarnSec = -1;
 
         this.mysteryBlocks = data.mysteryBlocks.map((b) => ({
             x: b.x,
@@ -9159,10 +9406,13 @@ class Game {
             Number.isFinite(Number(this.savedCheckpoint.x)) &&
             Number.isFinite(Number(this.savedCheckpoint.y))
         ) {
+            const cpFreeUsed = Boolean(this.savedCheckpoint.freeReviveUsed);
             this.activeCheckpoint = {
                 x: Number(this.savedCheckpoint.x),
-                y: Number(this.savedCheckpoint.y)
+                y: Number(this.savedCheckpoint.y),
+                freeReviveUsed: cpFreeUsed
             };
+            this.checkpointFreeReviveUsed = cpFreeUsed;
             this.player.x = this.activeCheckpoint.x;
             this.player.y = this.activeCheckpoint.y - 10;
             for (const cp of this.checkpoints) {
@@ -9311,6 +9561,11 @@ class Game {
         }
         window.sfx.startBGM(this.levelInfo.isBossLevel);
         this.computeLevelPortalQuota();
+        this.levelTimeLimitSec = this.computeLevelTimeLimitSec();
+        this.levelTimeLeftSec = this.levelTimeLimitSec;
+        this.timeExtensionsUsed = 0;
+        this._isTimeExpiredModal = false;
+        this._lastTimerWarnSec = -1;
         this.invalidateSafeTopCache();
         this.updateHUD();
         this.accumulator = 0;
@@ -9330,8 +9585,9 @@ class Game {
         const mainKeys = (this.sealKeys || []).length;
         const mainEnemies = (this.enemies || []).filter((e) => !e.isSubMissionEnemy && !e.isSplitChild).length;
         const mainRelics = (this.relicChests || []).length;
+        const isBossStage = Boolean(this.boss) || Boolean(this.levelInfo && this.levelInfo.isBossLevel);
 
-        if (this.isTrollMode || (this.levelInfo && this.levelInfo.isBossLevel) || !this.portal) {
+        if (isBossStage || !this.portal) {
             this.portalQuotaConfig = {
                 enabled: false,
                 reqEmeralds: 0,
@@ -9350,30 +9606,69 @@ class Game {
             return;
         }
 
+        const safeReq = (total, ratio, minWhenActive = 1, margin = 1) => {
+            if (total <= 0 || ratio <= 0) return 0;
+            const maxAllowed = total >= 5
+                ? Math.max(1, total - Math.max(margin, 2))
+                : Math.max(1, total - (total >= 2 ? 1 : 0));
+            return Math.min(maxAllowed, Math.max(minWhenActive, Math.round(total * ratio)));
+        };
+
+        if (this.isTrollMode) {
+            const trollIdx = Math.max(0, Math.min(49, Number(this.selectedTrollLevel) || 0));
+            const tier = Math.floor(trollIdx / 10) + 1;
+            const emR = Math.min(0.65, 0.25 + (tier - 1) * 0.09);
+            const crR = Math.min(0.58, 0.20 + (tier - 1) * 0.08);
+            const gcR = tier >= 2 ? Math.min(0.50, 0.22 + (tier - 2) * 0.08) : 0;
+            const enR = Math.min(0.85, 0.50 + (tier - 1) * 0.10);
+
+            const reqEmeralds = safeReq(mainEmeralds, emR, 2, 2);
+            const reqCrystals = safeReq(mainCrystals, crR, 4, 3);
+            const reqGold = tier >= 2 ? safeReq(mainGold, gcR, 2, 2) : 0;
+            const reqEnemies = mainEnemies >= 1
+                ? Math.max(1, Math.min(mainEnemies, Math.round(mainEnemies * enR)))
+                : 0;
+
+            this.portalQuotaConfig = {
+                enabled: reqEmeralds > 0 || reqCrystals > 0 || reqGold > 0 || reqEnemies > 0,
+                reqEmeralds,
+                reqCrystals,
+                reqGold,
+                reqKeys: 0,
+                reqEnemies,
+                reqRelics: 0,
+                mainEmeralds,
+                mainCrystals,
+                mainGold,
+                mainKeys: 0,
+                mainEnemies,
+                mainRelics: 0
+            };
+            if (this.getPortalQuotaStatus().unlocked) {
+                this.portalQuotaUnlockedNotified = true;
+            }
+            return;
+        }
+
         if (this.isAct2Mode) {
-            const act2Idx = Number(this.selectedAct2Level) || 0;
-            const wIdx = Math.min(4, Math.max(0, Math.floor(act2Idx / 10)));
-            const subIdx = act2Idx % 10;
+            const act2Idx = Math.max(0, Math.min(49, Number(this.selectedAct2Level) || 0));
+            const a2World = Math.floor(act2Idx / 10) + 1;
+            const pos = (act2Idx % 10) + 1;
             const scenario = (this.levelInfo && this.levelInfo.scenarioType) || "standard_act2";
             const isRush = scenario === "escape_chase" || scenario === "vertical_ascent";
 
-            const emTable = [0.42, 0.50, 0.58, 0.64, 0.70];
-            const crTable = [0.40, 0.48, 0.55, 0.60, 0.66];
-            const gcTable = [0, 0.35, 0.45, 0.52, 0.60];
-            const enTable = [0.25, 0.35, 0.45, 0.55, 0.65];
+            const emR = Math.min(0.78, (isRush ? 0.45 : 0.62) + (a2World - 1) * 0.04);
+            const crR = Math.min(0.72, (isRush ? 0.40 : 0.55) + (a2World - 1) * 0.04);
+            const gcR = Math.min(0.68, (isRush ? 0.38 : 0.52) + (a2World - 1) * 0.04);
+            const enR = Math.min(0.84, (isRush ? 0.45 : 0.72) + (a2World - 1) * 0.03);
 
-            const emR = emTable[wIdx] * (isRush ? 0.55 : 1);
-            const crR = crTable[wIdx] * (isRush ? 0.55 : 1);
-            const gcR = gcTable[wIdx] * (isRush ? 0.55 : 1);
-            const enR = isRush ? (wIdx >= 2 ? 0.25 : 0) : enTable[wIdx];
-
-            const reqEmeralds = mainEmeralds >= 2 ? Math.max(1, Math.min(mainEmeralds - 1, Math.round(mainEmeralds * emR))) : 0;
-            const reqCrystals = mainCrystals >= 3 ? Math.max(1, Math.min(mainCrystals - 2, Math.round(mainCrystals * crR))) : 0;
-            const reqGold = (gcR > 0 && mainGold >= 3) ? Math.max(1, Math.min(mainGold - 2, Math.round(mainGold * gcR))) : 0;
-            const reqEnemies = (enR > 0 && mainEnemies >= 2) ? Math.max(1, Math.min(mainEnemies - 1, Math.round(mainEnemies * enR))) : 0;
-            const reqKeys = Math.min((this.portal && this.portal.requiredKeys) || 0, mainKeys);
-            const requireRelicHere = (wIdx === 1 && subIdx === 8) || (wIdx >= 2 && mainRelics > 0);
-            const reqRelics = (requireRelicHere && mainRelics > 0) ? mainRelics : 0;
+            const reqEmeralds = safeReq(mainEmeralds, emR, 4, 2);
+            const reqCrystals = safeReq(mainCrystals, crR, 6, 3);
+            const reqGold = safeReq(mainGold, gcR, 4, 2);
+            const reqEnemies = mainEnemies >= 2 ? safeReq(mainEnemies, enR, 2, 1) : mainEnemies;
+            const reqKeys = Math.min((this.portal && this.portal.requiredKeys) || mainKeys, mainKeys);
+            const requireRelicHere = (a2World === 2 && pos === 9) || (a2World >= 3 && mainRelics > 0);
+            const reqRelics = (requireRelicHere && mainRelics > 0) ? 1 : 0;
 
             this.portalQuotaConfig = {
                 enabled: reqEmeralds > 0 || reqCrystals > 0 || reqGold > 0 || reqKeys > 0 || reqEnemies > 0 || reqRelics > 0,
@@ -9396,45 +9691,81 @@ class Game {
             return;
         }
 
-        const idx = Number(this.selectedLevel) || 0;
-        let emR = 0.25;
-        let crR = 0.25;
-        let gcR = 0;
-        if (idx >= 69) {
-            emR = 0.68;
-            crR = 0.55;
-            gcR = 0.45;
-        } else if (idx >= 35) {
-            emR = 0.55;
-            crR = 0.45;
-            gcR = 0.35;
-        } else if (idx >= 10) {
-            emR = 0.40;
-            crR = 0.35;
-        }
+        const idx = Math.max(0, Math.min(99, Number(this.selectedLevel) || 0));
+        const lvlNum = idx + 1;
+        const world = Math.floor(idx / 10) + 1;
+        const pos = (idx % 10) + 1;
 
-        const reqEmeralds = mainEmeralds >= 2 ? Math.max(1, Math.min(mainEmeralds - 1, Math.round(mainEmeralds * emR))) : 0;
-        const reqCrystals = mainCrystals >= 3 ? Math.max(1, Math.min(mainCrystals - 2, Math.round(mainCrystals * crR))) : 0;
-        const reqGold = (gcR > 0 && mainGold >= 3) ? Math.max(1, Math.min(mainGold - 2, Math.round(mainGold * gcR))) : 0;
+        const emR = Math.min(0.64, 0.22 + (world - 1) * 0.045 + (pos >= 7 ? 0.03 : 0));
+        const crR = Math.min(0.56, 0.18 + (world - 1) * 0.04 + (pos >= 7 ? 0.03 : 0));
+        const gcR = world >= 2 ? Math.min(0.52, 0.20 + (world - 2) * 0.04) : 0;
+        const enR = lvlNum === 1 ? 0.30 : Math.min(0.75, 0.36 + (world - 1) * 0.042 + (pos >= 8 ? 0.04 : 0));
+
+        const reqEmeralds = safeReq(mainEmeralds, emR, lvlNum === 1 ? 2 : 3, 2);
+        const reqCrystals = safeReq(mainCrystals, crR, lvlNum === 1 ? 4 : 5, 3);
+        const reqGold = world >= 2 ? safeReq(mainGold, gcR, 2, 2) : 0;
+        const reqEnemies = mainEnemies >= 2
+            ? safeReq(mainEnemies, enR, 1, 1)
+            : ((mainEnemies === 1 && world >= 2) ? 1 : 0);
 
         this.portalQuotaConfig = {
-            enabled: reqEmeralds > 0 || reqCrystals > 0 || reqGold > 0,
+            enabled: reqEmeralds > 0 || reqCrystals > 0 || reqGold > 0 || reqEnemies > 0,
             reqEmeralds,
             reqCrystals,
             reqGold,
             reqKeys: 0,
-            reqEnemies: 0,
+            reqEnemies,
             reqRelics: 0,
             mainEmeralds,
             mainCrystals,
             mainGold,
             mainKeys: 0,
-            mainEnemies: 0,
+            mainEnemies,
             mainRelics: 0
         };
         if (this.getPortalQuotaStatus().unlocked) {
             this.portalQuotaUnlockedNotified = true;
         }
+    }
+
+    computeLevelTimeLimitSec() {
+        const isBossStage = Boolean(this.boss) || Boolean(this.levelInfo && this.levelInfo.isBossLevel);
+        let baseSec = 0;
+
+        if (this.isTrollMode) {
+            const trollIdx = Math.max(0, Math.min(49, Number(this.selectedTrollLevel) || 0));
+            const trollNum = trollIdx + 1;
+            if (isBossStage || trollNum % 5 === 0) {
+                const tier = Math.floor(trollIdx / 10) + 1;
+                baseSec = 80 + (tier - 1) * 7;
+            }
+        } else if (this.isAct2Mode) {
+            const a2Idx = Math.max(0, Math.min(49, Number(this.selectedAct2Level) || 0));
+            const a2Num = 101 + a2Idx;
+            if (isBossStage || a2Num % 5 === 0) {
+                const a2World = Math.floor(a2Idx / 10) + 1;
+                baseSec = isBossStage ? (105 + (a2World - 1) * 7) : (120 + (a2World - 1) * 5);
+            }
+        } else {
+            const idx = Math.max(0, Math.min(99, Number(this.selectedLevel) || 0));
+            const lvlNum = idx + 1;
+            if (isBossStage || lvlNum % 5 === 0) {
+                const world = Math.floor(idx / 10) + 1;
+                baseSec = isBossStage ? (75 + (world - 1) * 4) : 95;
+            }
+        }
+
+        if (baseSec > 0 && this.isAndroidTvMode() && !this.hasVipPass()) {
+            baseSec += 20;
+        }
+        return baseSec;
+    }
+
+    formatTimeMMSS(totalSec) {
+        const clamped = Math.max(0, Math.ceil(Number(totalSec) || 0));
+        const mins = Math.floor(clamped / 60);
+        const secs = clamped % 60;
+        return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
     }
 
     getPortalQuotaStatus() {
@@ -9581,10 +9912,11 @@ class Game {
         if (window.MarinextAnalytics) {
             const analyticsLevel = this.isAct2Mode
                 ? (101 + (Number(this.selectedAct2Level) || 0))
-                : ((Number(this.selectedLevel) || 0) + 1);
+                : ((Number(this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel) || 0) + 1);
             window.MarinextAnalytics.logEvent("portal_quota_unlocked", {
                 level: analyticsLevel,
-                is_act2: Boolean(this.isAct2Mode)
+                is_act2: Boolean(this.isAct2Mode),
+                is_troll: Boolean(this.isTrollMode)
             });
         }
     }
@@ -9903,7 +10235,13 @@ class Game {
             this.updateHUD();
             return;
         }
-        if (this.activeCheckpoint) {
+        if (this.activeCheckpoint && !this.activeCheckpoint.freeReviveUsed) {
+            this.activeCheckpoint.freeReviveUsed = true;
+            this.checkpointFreeReviveUsed = true;
+            if (this.savedCheckpoint) {
+                this.savedCheckpoint.freeReviveUsed = true;
+                this.saveProgress(true);
+            }
             this.inSubChamber = false;
             window.sfx.checkpoint();
             const upgrades = this.getPlayerUpgrades();
@@ -9925,7 +10263,14 @@ class Game {
             if (upgrades.startShield) this.player.hasShield = true;
             if (upgrades.startFire) this.player.hasFire = true;
             this.spawnParticles(this.player.x + 16, this.player.y + 20, 28, "#06d6a0", 5);
-            this.floatingTexts.push(new window.FloatingText(this.player.x + 16, this.player.y - 15, "🚩 KAYIT NOKTASINDAN DOĞDUN!", "#06d6a0"));
+            const tUiCp = (k) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k) : "");
+            this.floatingTexts.push(new window.FloatingText(
+                this.player.x + 16,
+                this.player.y - 15,
+                tUiCp("toastCheckpointFreeRevive") || "🚩 Kayıt Noktasından Ücretsiz Dirildin (1/1)!",
+                "#06d6a0"
+            ));
+            this.updateHUD();
             return;
         }
         this.triggerGameOver();
@@ -10034,6 +10379,9 @@ class Game {
         }
         const revBtn = document.getElementById("btn-ad-revive");
         if (revBtn) revBtn.classList.add("hidden");
+        const timeExtBtn = document.getElementById("btn-ad-time-ext");
+        if (timeExtBtn) timeExtBtn.classList.add("hidden");
+        this._isTimeExpiredModal = false;
         const dblBtn = document.getElementById("btn-ad-double");
         if (dblBtn) dblBtn.classList.add("hidden");
         const vipRevBtn = document.getElementById("btn-gameover-vip-revive");
@@ -10078,6 +10426,7 @@ class Game {
         this.clearAdPauseState();
         this.resetInputs();
         this._studioReturnModalState = null;
+        this._isTimeExpiredModal = false;
         this._victoryEpoch = (this._victoryEpoch || 0) + 1;
         this.state = "gameover";
         const failKey = this.isAct2Mode
@@ -10161,6 +10510,8 @@ class Game {
         if (vipDblBtn) vipDblBtn.classList.add("hidden");
         const maxRevives = this.isTrollMode ? 1 : 2;
         const curRevives = Number(this.reviveCountInLevel) || 0;
+        const timeExtBtn = document.getElementById("btn-ad-time-ext");
+        if (timeExtBtn) timeExtBtn.classList.add("hidden");
         const revBtn = document.getElementById("btn-ad-revive");
         const isTv = this.isAndroidTvMode();
         if (revBtn) {
@@ -10209,6 +10560,166 @@ class Game {
         if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
             window.MarinextTvPad.pushHostContextIfChanged(false);
         }
+    }
+
+    triggerTimeExpired() {
+        this.clearAdPauseState();
+        this.resetInputs();
+        this._studioReturnModalState = null;
+        this._victoryEpoch = (this._victoryEpoch || 0) + 1;
+        this._isTimeExpiredModal = true;
+        this._lastFailReason = "time_expired";
+        this.state = "gameover";
+
+        if (window.MarinextAnalytics) {
+            window.MarinextAnalytics.logEvent("time_expired", {
+                level: this.isAct2Mode ? (101 + (this.selectedAct2Level || 0)) : ((this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel) + 1),
+                is_troll: Boolean(this.isTrollMode),
+                is_act2: Boolean(this.isAct2Mode),
+                extensions_used: this.timeExtensionsUsed || 0
+            });
+        }
+        window.sfx.hurt();
+
+        const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
+        const bt = (k, v) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k, v) : "");
+        const modal = document.getElementById("screen-modal");
+        document.getElementById("modal-title").textContent = t("timeExpiredTitle") || "⏰ SÜRE DOLDU!";
+        document.getElementById("modal-subtitle").textContent = t("timeExpiredSub") || "Süre bitti! Ek süre alarak kaldığın yerden devam edebilirsin.";
+
+        const coachBox = document.getElementById("gameover-coach-box");
+        if (coachBox) coachBox.classList.add("hidden");
+        const act2Banner = document.getElementById("modal-act2-banner");
+        if (act2Banner) act2Banner.classList.add("hidden");
+        document.getElementById("modal-stats").classList.remove("hidden");
+        document.getElementById("stat-emeralds").textContent = `${this.collectedEmeralds}/${this.totalLevelEmeralds}`;
+        document.getElementById("stat-coins").textContent = this.collectedCoins;
+        document.getElementById("stat-score").textContent = this.score;
+
+        const hideIds = ["btn-resume", "btn-next-level", "btn-ad-revive", "btn-ad-double", "btn-victory-vip-double"];
+        hideIds.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.remove("btn-next-act2-cta");
+                el.classList.add("hidden");
+            }
+        });
+
+        const stepIdx = Number(this.timeExtensionsUsed) || 0;
+        const maxSteps = TIME_EXTENSION_LADDER.length;
+        const hasExtLeft = stepIdx < maxSteps;
+        const nextSec = hasExtLeft ? TIME_EXTENSION_LADDER[stepIdx] : 0;
+        const isTv = this.isAndroidTvMode();
+
+        const timeExtBtn = document.getElementById("btn-ad-time-ext");
+        if (timeExtBtn) {
+            timeExtBtn.disabled = false;
+            timeExtBtn.style.opacity = "1";
+            if (hasExtLeft) {
+                if (this.hasVipPass()) {
+                    const vipExtKey = isTv ? "tvBtnVipTimeExt" : "btnVipTimeExt";
+                    timeExtBtn.textContent = bt(vipExtKey, { sec: nextSec, step: stepIdx + 1, max: maxSteps })
+                        || (isTv
+                            ? `⚡ VIP ANINDA +${nextSec} sn EK SÜRE AL (${stepIdx + 1}/${maxSteps})`
+                            : `⚡ VIP ANINDA +${nextSec} sn EK SÜRE AL (REKLAMSIZ • ${stepIdx + 1}/${maxSteps})`);
+                    timeExtBtn.classList.remove("hidden", "tv-hide-ad-btn");
+                } else {
+                    timeExtBtn.textContent = t("btnTimeExtAd", { sec: nextSec, step: stepIdx + 1, max: maxSteps })
+                        || `⏱️ +${nextSec} sn Ek Süre Al & Devam Et • Reklam İzle (${stepIdx + 1}/${maxSteps})`;
+                    timeExtBtn.classList.remove("hidden");
+                    timeExtBtn.classList.toggle("tv-hide-ad-btn", isTv);
+                    if (!isTv) this.preloadRewardedAd();
+                }
+            } else {
+                timeExtBtn.classList.add("hidden");
+            }
+        }
+
+        const vipRevBtn = document.getElementById("btn-gameover-vip-revive");
+        if (vipRevBtn) {
+            vipRevBtn.textContent = isTv
+                ? (bt("tvBtnTimeExtVipCta") || "👑 TV + MOBİL VIP OL • ANINDA +15/+20/+25/+30 sn EK SÜRE")
+                : (bt("btnTimeExtVipCta") || "👑 VIP OL • REKLAMSIZ ANINDA +15/+20/+25/+30 sn EK SÜRE");
+            vipRevBtn.classList.toggle("hidden", this.hasVipPass() || !hasExtLeft);
+        }
+
+        const vipNudge = document.getElementById("btn-modal-vip-nudge");
+        if (vipNudge) {
+            vipNudge.textContent = isTv
+                ? (bt("tvModalVipNudge") || "📺 TV Tam Sürüm & TV + Mobil Ömür Boyu VIP Seçenekleri")
+                : (bt("modalVipNudge") || "🛡️ Reklamsız oyna • VIP ve Ömür Boyu seçenekler");
+            vipNudge.classList.toggle("hidden", isTv ? this.hasVipPass() : this.hasNoForcedAds());
+        }
+
+        modal.classList.remove("hidden");
+        if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+            window.MarinextTV.scheduleFocusSync(35);
+        }
+        if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
+            window.MarinextTvPad.pushHostContextIfChanged(false);
+        }
+    }
+
+    extendLevelTimeWithAd() {
+        const stepIdx = Number(this.timeExtensionsUsed) || 0;
+        if (stepIdx >= TIME_EXTENSION_LADDER.length || !this.player) return;
+        const addSec = TIME_EXTENSION_LADDER[stepIdx];
+        const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
+        const bt = (k, v) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k, v) : "");
+        const isTv = this.isAndroidTvMode();
+
+        const executeTimeGrant = (viaVip = false) => {
+            this.timeExtensionsUsed = stepIdx + 1;
+            this.levelTimeLeftSec = addSec;
+            this._isTimeExpiredModal = false;
+            this._lastTimerWarnSec = -1;
+            document.getElementById("screen-modal").classList.add("hidden");
+            const timeExtBtn = document.getElementById("btn-ad-time-ext");
+            if (timeExtBtn) timeExtBtn.classList.add("hidden");
+
+            this.player.hp = Math.max(1, this.player.hp || 1);
+            this.player.invulnTimer = Math.max(this.player.invulnTimer || 0, 90);
+            if (this.risingHazard) this.risingHazard.y = Math.max(this.risingHazard.y, this.player.y + 180);
+            this.state = "playing";
+            this.accumulator = 0;
+            this.lastTime = performance.now();
+
+            this.spawnParticles(this.player.x + 16, this.player.y + 16, 22, "#38bdf8", 4.5);
+            const extMsg = t("toastTimeExtended", { sec: addSec }) || `⏱️ +${addSec} sn EK SÜRE EKLENDİ!`;
+            this.floatingTexts.push(new window.FloatingText(this.player.x + 16, this.player.y - 20, extMsg, "#38bdf8"));
+            if (window.sfx && typeof window.sfx.powerup === "function") {
+                window.sfx.powerup();
+            }
+            if (window.MarinextAnalytics) {
+                window.MarinextAnalytics.logEvent("time_extension_claimed", {
+                    seconds: addSec,
+                    step: this.timeExtensionsUsed,
+                    via_vip: Boolean(viaVip),
+                    level: this.isAct2Mode ? (101 + (this.selectedAct2Level || 0)) : ((this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel) + 1)
+                });
+            }
+            this.updateHUD();
+        };
+
+        if (this.hasVipPass()) {
+            executeTimeGrant(true);
+            const vipMsg = isTv
+                ? (bt("toastTvVipInstantUsed") || "👑 VIP ayrıcalığı kullanıldı! Ek süre anında tanımlandı.")
+                : (bt("toastVipInstantUsed") || "👑 VIP ayrıcalığı kullanıldı! Reklamsız anında ödül hesaba eklendi.");
+            this.showQuickToast(vipMsg, "#ffd166");
+            if (window.MarinextAnalytics) {
+                window.MarinextAnalytics.logEvent("vip_instant_reward_used", { placement: "time_extension" });
+            }
+            return;
+        }
+
+        if (isTv) return;
+
+        this.showRewardedAd(
+            t("adTimeExtTitle", { sec: addSec }) || `⏱️ +${addSec} Saniye Ek Süre Kazan`,
+            t("adTimeExtDesc", { sec: addSec }) || `Reklam sonunda süre göstergene anında +${addSec} saniye eklenecek ve kaldığın yerden devam edeceksin!`,
+            () => executeTimeGrant(false)
+        );
     }
 
     
@@ -10349,6 +10860,7 @@ class Game {
     triggerVictory() {
         this.resetInputs();
         this._studioReturnModalState = null;
+        this._isTimeExpiredModal = false;
         this._victoryEpoch = (this._victoryEpoch || 0) + 1;
         this.state = "victory";
         this.levelFailStreak = 0;
@@ -10397,17 +10909,18 @@ class Game {
                 this._pendingResumeAfterVictoryMode = "act2";
                 this._pendingResumeAct2Level = Math.min(49, aIdx + 1);
                 if (!this.act2UnlockedAbilities) this.act2UnlockedAbilities = {};
+                const tAbility = (k) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k) : "");
                 if (aIdx === 9 && !this.act2UnlockedAbilities.slam) {
                     this.act2UnlockedAbilities.slam = true;
-                    this.showQuickToast("💥 YENİ YETENEK: ZEMİN DARBESİ (S / Havada Aşağı)!", "#ffd166", 4800);
+                    this.showQuickToast(tAbility("toastAbilitySlam") || "💥 YENİ YETENEK: ZEMİN DARBESİ (S / Havada Aşağı)!", "#ffd166", 4800);
                     if (window.MarinextAnalytics) window.MarinextAnalytics.logEvent("ability_unlocked", { ability_id: "slam", level: 110 });
                 } else if (aIdx === 19 && !this.act2UnlockedAbilities.timeSlow) {
                     this.act2UnlockedAbilities.timeSlow = true;
-                    this.showQuickToast("⏱️ YENİ YETENEK: KRONO-FREN ZAMAN YAVAŞLATMA (Q / E)!", "#e0aaff", 4800);
+                    this.showQuickToast(tAbility("toastAbilityTimeSlow") || "⏱️ YENİ YETENEK: KRONO-FREN ZAMAN YAVAŞLATMA (Q / E)!", "#e0aaff", 4800);
                     if (window.MarinextAnalytics) window.MarinextAnalytics.logEvent("ability_unlocked", { ability_id: "timeSlow", level: 120 });
                 } else if (aIdx === 29 && !this.act2UnlockedAbilities.companionDrone) {
                     this.act2UnlockedAbilities.companionDrone = true;
-                    this.showQuickToast("🤖 YENİ YOLDAŞ: SİBER MİNİ-DRONE AKTİF!", "#00f2fe", 4800);
+                    this.showQuickToast(tAbility("toastAbilityDrone") || "🤖 YENİ YOLDAŞ: SİBER MİNİ-DRONE AKTİF!", "#00f2fe", 4800);
                     if (window.MarinextAnalytics) window.MarinextAnalytics.logEvent("ability_unlocked", { ability_id: "companionDrone", level: 130 });
                 }
             } else if (this.isTrollMode) {
@@ -10440,6 +10953,13 @@ class Game {
             claimedMilestoneNow = this.checkAndClaimTournamentMilestoneOnVictory();
             this.savedCheckpoint = null;
             this.activeCheckpoint = null;
+            this.checkpointFreeReviveUsed = false;
+            this.levelTimeLimitSec = 0;
+            this.levelTimeLeftSec = 0;
+            this.timeExtensionsUsed = 0;
+            this._isTimeExpiredModal = false;
+            this._lastTimerWarnSec = -1;
+            this.syncAct2Milestones();
             this.syncMilestoneCustomizationUnlocks();
             this.syncAnalyticsUserProperties();
             this.saveProgress(true);
@@ -10461,6 +10981,9 @@ class Game {
         document.getElementById("btn-resume").classList.add("hidden");
         const revBtn = document.getElementById("btn-ad-revive");
         if (revBtn) revBtn.classList.add("hidden");
+        const timeExtBtn = document.getElementById("btn-ad-time-ext");
+        if (timeExtBtn) timeExtBtn.classList.add("hidden");
+        this._isTimeExpiredModal = false;
         const vipRevBtn = document.getElementById("btn-gameover-vip-revive");
         if (vipRevBtn) vipRevBtn.classList.add("hidden");
         const dblBtn = document.getElementById("btn-ad-double");
@@ -12257,6 +12780,9 @@ class Game {
             }
 
             this.state = "playing";
+            if (this.levelTimeLimitSec > 0 && this.levelTimeLeftSec < 12) {
+                this.levelTimeLeftSec = 12;
+            }
             this.spawnParticles(safeX + 16, safeY + 20, 32, "#06d6a0", 5);
             const reviveMsg = window.translateMarinextGameText ? window.translateMarinextGameText("❤️ CANLANDIN! + KALKAN AKTİF 🛡️", this.lang) : "❤️ CANLANDIN! + KALKAN AKTİF 🛡️";
             this.floatingTexts.push(new window.FloatingText(safeX + 16, safeY - 20, reviveMsg, "#06d6a0"));
@@ -12442,10 +12968,28 @@ class Game {
         const collectedKeysCount = (this.sealKeys || []).filter((k) => k.collected).length;
         const openedRelicsCount = (this.relicChests || []).filter((r) => r.opened).length;
         const tsSec = Math.ceil((this.timeSlowTimer || 0) / 60);
+        const timerSec = this.levelTimeLimitSec > 0 ? Math.max(0, Math.ceil(this.levelTimeLeftSec || 0)) : -1;
+        const cpState = this.activeCheckpoint ? (this.activeCheckpoint.freeReviveUsed ? "spent" : "ready") : "none";
         const bossKey = this.boss ? `${this.boss.hp}_${this.boss.statusText}` : "noboss";
-        const hudKey = `${this.lang}_${this.isAct2Mode}_${this.selectedAct2Level}_${keysReq}_${this.collectedSealKeys}_${collectedKeysCount}_${openedRelicsCount}_${this.act2EnemiesDefeated || 0}_${qHud.unlocked}_${tsSec}_${this.player.hp}/${this.player.maxHp}_${this.player.hasShield}_${powerStr}_${this.walletEmeralds}_${this.collectedEmeralds}_${this.walletCoins}_${this.walletGoldCoins}_${this.score}_${bossKey}`;
+        const hudKey = `${this.lang}_${this.isAct2Mode}_${this.selectedAct2Level}_${keysReq}_${this.collectedSealKeys}_${collectedKeysCount}_${openedRelicsCount}_${this.act2EnemiesDefeated || 0}_${qHud.unlocked}_${tsSec}_${timerSec}_${cpState}_${this.player.hp}/${this.player.maxHp}_${this.player.hasShield}_${powerStr}_${this.walletEmeralds}_${this.collectedEmeralds}_${this.walletCoins}_${this.walletGoldCoins}_${this.score}_${bossKey}`;
         if (this._lastHudKey === hudKey) return;
         this._lastHudKey = hudKey;
+
+        const cpBadge = document.getElementById("hud-checkpoint");
+        if (cpBadge) {
+            if (this.activeCheckpoint) {
+                const tCp = (k) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k) : "");
+                const spent = Boolean(this.activeCheckpoint.freeReviveUsed);
+                cpBadge.classList.remove("hidden");
+                cpBadge.classList.toggle("checkpoint-spent", spent);
+                cpBadge.textContent = spent
+                    ? (tCp("checkpointSpentBadge") || "🚩 Kayıt Noktası (0/1)")
+                    : (tCp("checkpointReadyBadge") || "🚩 Kayıt Noktası (1/1 Ücretsiz)");
+            } else {
+                cpBadge.classList.add("hidden");
+                cpBadge.classList.remove("checkpoint-spent");
+            }
+        }
 
         const heartsEl = document.getElementById("hud-hearts");
         let heartsHTML = "";
@@ -12508,6 +13052,20 @@ class Game {
             }
         }
 
+        const timerPill = document.getElementById("hud-timer-badge");
+        if (timerPill) {
+            if (this.levelTimeLimitSec > 0) {
+                const secLeft = Math.max(0, Math.ceil(this.levelTimeLeftSec || 0));
+                timerPill.textContent = `⏱️ ${this.formatTimeMMSS(secLeft)}`;
+                timerPill.classList.remove("hidden");
+                timerPill.classList.toggle("timer-warn", secLeft <= 20 && secLeft > 10);
+                timerPill.classList.toggle("timer-danger", secLeft <= 10);
+            } else {
+                timerPill.classList.add("hidden");
+                timerPill.classList.remove("timer-warn", "timer-danger");
+            }
+        }
+
         const hudGoldEl = document.getElementById("hud-goldcoins");
         if (hudGoldEl) hudGoldEl.textContent = this.walletGoldCoins || 0;
         document.getElementById("hud-coins").textContent = this.walletCoins;
@@ -12550,6 +13108,22 @@ class Game {
         const worldTs = (this.timeSlowTimer > 0) ? 0.45 : 1.0;
         this.worldEffectTick = (this.worldEffectTick || 0) + worldTs;
         this.syncAbilityTouchButtonsUI();
+
+        if (this.levelTimeLimitSec > 0) {
+            this.levelTimeLeftSec = Math.max(0, (this.levelTimeLeftSec || 0) - (1 / 60) * worldTs);
+            const curSec = Math.max(0, Math.ceil(this.levelTimeLeftSec));
+            if (curSec !== this._lastTimerWarnSec) {
+                this._lastTimerWarnSec = curSec;
+                this.updateHUD();
+                if (curSec > 0 && curSec <= 5 && window.sfx && !window.sfx.sfxMuted && typeof window.sfx.playRawTone === "function") {
+                    window.sfx.playRawTone(880, "sine", 0.045, 0.06, 660);
+                }
+            }
+            if (this.levelTimeLeftSec <= 0) {
+                this.triggerTimeExpired();
+                return;
+            }
+        }
 
         if (this.player) {
             this.player.prevX = this.player.x;
@@ -12919,16 +13493,18 @@ class Game {
         for (const cp of this.checkpoints) {
             if (!cp.activated && this.player.intersects(cp)) {
                 cp.activated = true;
+                const tCp = (k) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k) : "");
                 if (cp.isTrollFakeCheckpoint) {
                     // 🤡 TROLL TRAP #6: Fake Decoy Checkpoint Flag!
                     window.sfx.hurt();
                     this.player.vy = -12.5;
                     this.shakeScreen(10);
                     this.spawnParticles(cp.x + 18, cp.y + 20, 24, "#ff2a85", 4.8);
-                    this.floatingTexts.push(new window.FloatingText(cp.x + 18, cp.y - 12, "🤡 SAHTE KAYIT BAYRAĞI! GERÇEĞİ İLERİDE!", "#ff2a85"));
+                    this.floatingTexts.push(new window.FloatingText(cp.x + 18, cp.y - 12, tCp("toastFakeCheckpoint") || "🤡 SAHTE KAYIT BAYRAĞI! GERÇEĞİ İLERİDE!", "#ff2a85"));
                     continue;
                 }
-                this.activeCheckpoint = { x: cp.x, y: cp.y };
+                this.activeCheckpoint = { x: cp.x, y: cp.y, freeReviveUsed: false };
+                this.checkpointFreeReviveUsed = false;
                 const cpQuota = this.getPortalQuotaStatus();
                 this.savedCheckpoint = {
                     level: this.isAct2Mode ? this.selectedAct2Level : (this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel),
@@ -12936,6 +13512,7 @@ class Game {
                     isAct2: Boolean(this.isAct2Mode),
                     x: cp.x,
                     y: cp.y,
+                    freeReviveUsed: false,
                     quotaEm: cpQuota.gotEmeralds || 0,
                     quotaCr: cpQuota.gotCrystals || 0,
                     quotaGc: cpQuota.gotGold || 0,
@@ -12944,9 +13521,9 @@ class Game {
                     quotaRelics: cpQuota.gotRelics || 0
                 };
                 window.sfx.checkpoint();
-                document.getElementById("hud-checkpoint").classList.remove("hidden");
                 this.spawnParticles(cp.x + 18, cp.y + 20, 22, "#06d6a0", 4);
-                this.floatingTexts.push(new window.FloatingText(cp.x + 18, cp.y - 10, "🚩 KAYIT NOKTASI AKTİF! (PLAY GAMES SENKRONİZE ✓)", "#06d6a0"));
+                this.floatingTexts.push(new window.FloatingText(cp.x + 18, cp.y - 10, tCp("toastCheckpointActivated") || "🚩 KAYIT NOKTASI AKTİF! (1/1 ÜCRETSİZ DİRİLME HAZIR)", "#06d6a0"));
+                this.updateHUD();
                 this.saveProgress(true);
                 this.syncLeaderboardToPlayGames();
             }
@@ -15983,7 +16560,12 @@ class Game {
                     const action = this.pendingVipPostPurchaseAction;
                     this.pendingVipPostPurchaseAction = null;
                     if (vipScreen) vipScreen.classList.add("hidden");
-                    if (action === "revive" && this.state === "gameover") {
+                    if (action === "time_ext" && this.state === "gameover" && this._isTimeExpiredModal) {
+                        this.extendLevelTimeWithAd();
+                        if (window.MarinextAnalytics) {
+                            window.MarinextAnalytics.logEvent("vip_post_purchase_action", { action: "time_ext" });
+                        }
+                    } else if (action === "revive" && this.state === "gameover") {
                         this.revivePlayerWithAd();
                         if (window.MarinextAnalytics) {
                             window.MarinextAnalytics.logEvent("vip_post_purchase_action", { action: "revive" });
