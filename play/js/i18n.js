@@ -2388,7 +2388,194 @@
         toastVipChestAlready: { tr: "✅ Bugünkü VIP Hazine Sandığını zaten aldın! Yarın tekrar gel.", en: "✅ You already claimed today's VIP Chest! Come back tomorrow.", ko: "✅ 오늘의 VIP 보물 상자를 이미 받았습니다! 내일 다시 오세요.", ja: "✅ 本日のVIP宝箱は受取済みです。明日またお越しください！", zh: "✅ 今日 VIP 宝箱已领取，明天再来吧！", ru: "✅ Вы уже получили сегодняшний VIP-сундук! Возвращайтесь завтра.", es: "✅ ¡Ya recogiste tu Cofre VIP de hoy! Vuelve mañana.", fr: "✅ Coffre VIP déjà récupéré aujourd'hui ! Revenez demain.", it: "✅ Hai già ritirato il Forziere VIP di oggi! Torna domani." },
         coachSuggestText: { tr: "💡 İpucu: Sahip olduğun \"{item}\" güçlendirmesi şu an kapalı! Açarak bu bölümü çok daha rahat geçebilirsin.", en: "💡 Tip: Your unlocked upgrade \"{item}\" is currently OFF! Activate it now to breeze through this stage.", ko: "💡 팁: 보유 중인 \"{item}\" 강화가 꺼져 있습니다! 지금 켜면 훨씬 수월하게 통과할 수 있습니다.", ja: "💡 ヒント: 所持中の強化「{item}」がOFFになっています！ONにするとクリアがぐっと楽になります。", zh: "💡 提示：你已拥有的强化「{item}」目前处于关闭状态！立即开启可轻松通关。", ru: "💡 Совет: У вас есть улучшение «{item}», но оно выключено! Включите его, чтобы легко пройти уровень.", es: "💡 Consejo: Tu mejora \"{item}\" está desactivada. ¡Actívala ahora para superar el nivel!", fr: "💡 Astuce : Votre amélioration « {item} » est désactivée ! Activez-la pour passer facilement.", it: "💡 Suggerimento: Il potenziamento \"{item}\" è disattivato! Attivalo ora per superare il livello." },
         coachActivateBtn: { tr: "⚡ ŞİMDİ AKTİF ET", en: "⚡ ACTIVATE NOW", ko: "⚡ 지금 활성화", ja: "⚡ 今すぐONにする", zh: "⚡ 立即激活", ru: "⚡ ВКЛЮЧИТЬ СЕЙЧАС", es: "⚡ ACTIVAR AHORA", fr: "⚡ ACTIVER", it: "⚡ ATTIVA ORA" },
-        coachActivatedToast: { tr: "⚡ {item} aktif edildi!", en: "⚡ {item} activated!", ko: "⚡ {item} 활성화됨!", ja: "⚡ {item} が有効になりました！", zh: "⚡ {item} 已激活！", ru: "⚡ {item} активировано!", es: "⚡ ¡{item} activado!", fr: "⚡ {item} activé !", it: "⚡ {item} attivato!" }
+        coachActivatedToast: { tr: "⚡ {item} aktif edildi!", en: "⚡ {item} activated!", ko: "⚡ {item} 활성화됨!", ja: "⚡ {item} が有効になりました！", zh: "⚡ {item} 已激活！", ru: "⚡ {item} активировано!", es: "⚡ ¡{item} activado!", fr: "⚡ {item} activé !", it: "⚡ {item} attivato!" },
+        checkpointReadyBadge: {
+            tr: "🚩 Kayıt Noktası (1/1 Ücretsiz)",
+            en: "🚩 Checkpoint (1/1 Free)",
+            ko: "🚩 체크포인트 (1/1 무료)",
+            ja: "🚩 チェックポイント (1/1 無料)",
+            zh: "🚩 存档点 (1/1 免费)",
+            ru: "🚩 Чекпоинт (1/1 Бесплатно)",
+            es: "🚩 Punto de Control (1/1 Gratis)",
+            fr: "🚩 Point de Contrôle (1/1 Gratuit)",
+            it: "🚩 Checkpoint (1/1 Gratis)"
+        },
+        checkpointSpentBadge: {
+            tr: "🚩 Kayıt Noktası (0/1)",
+            en: "🚩 Checkpoint (0/1)",
+            ko: "🚩 체크포인트 (0/1)",
+            ja: "🚩 チェックポイント (0/1)",
+            zh: "🚩 存档点 (0/1)",
+            ru: "🚩 Чекпоинт (0/1)",
+            es: "🚩 Punto de Control (0/1)",
+            fr: "🚩 Point de Contrôle (0/1)",
+            it: "🚩 Checkpoint (0/1)"
+        },
+        toastCheckpointActivated: {
+            tr: "🚩 KAYIT NOKTASI AKTİF! (1/1 ÜCRETSİZ DİRİLME HAZIR)",
+            en: "🚩 CHECKPOINT ACTIVE! (1/1 FREE RESPAWN READY)",
+            ko: "🚩 체크포인트 활성화! (무료 부활 1/1 준비됨)",
+            ja: "🚩 チェックポイント有効！(1/1 無料復活準備完了)",
+            zh: "🚩 存档点已激活！(1/1 免费复活就绪)",
+            ru: "🚩 ЧЕКПОИНТ АКТИВЕН! (1/1 БЕСПЛАТНОЕ ВОЗРОЖДЕНИЕ)",
+            es: "🚩 ¡PUNTO DE CONTROL ACTIVO! (1/1 RESPAWN GRATIS)",
+            fr: "🚩 POINT DE CONTRÔLE ACTIF ! (1/1 RÉAPPARITION GRATUITE)",
+            it: "🚩 CHECKPOINT ATTIVO! (1/1 RINASCITA GRATIS PRONTA)"
+        },
+        toastCheckpointFreeRevive: {
+            tr: "🚩 Kayıt Noktasından Ücretsiz Dirildin (1/1)!",
+            en: "🚩 Free Checkpoint Respawn Used (1/1)!",
+            ko: "🚩 체크포인트 무료 부활 사용됨 (1/1)!",
+            ja: "🚩 チェックポイント無料復活を使用 (1/1)！",
+            zh: "🚩 已使用存档点免费复活 (1/1)！",
+            ru: "🚩 Использовано бесплатное возрождение на чекпоинте (1/1)!",
+            es: "🚩 ¡Reaparición gratuita en el punto de control usada (1/1)!",
+            fr: "🚩 Réapparition gratuite utilisée au point de contrôle (1/1) !",
+            it: "🚩 Rinascita gratuita al checkpoint usata (1/1)!"
+        },
+        toastFakeCheckpoint: {
+            tr: "🤡 SAHTE KAYIT BAYRAĞI! GERÇEĞİ İLERİDE!",
+            en: "🤡 FAKE CHECKPOINT FLAG! REAL ONE IS AHEAD!",
+            ko: "🤡 가짜 체크포인트 깃발! 진짜는 더 앞에 있습니다!",
+            ja: "🤡 ニセのチェックポイント旗！本物はこの先だ！",
+            zh: "🤡 假存档旗！真正的存档点在前方！",
+            ru: "🤡 ЛОЖНЫЙ ЧЕКПОИНТ! НАСТОЯЩИЙ ДАЛЬШЕ!",
+            es: "🤡 ¡BANDERA FALSA! ¡EL REAL ESTÁ MÁS ADELANTE!",
+            fr: "🤡 FAUX DRAPEAU DE CONTRÔLE ! LE VRAI EST PLUS LOIN !",
+            it: "🤡 FINTA BANDIERA CHECKPOINT! QUELLA VERA È AVANTI!"
+        },
+        timeExpiredTitle: {
+            tr: "⏰ SÜRE DOLDU!",
+            en: "⏰ TIME'S UP!",
+            ko: "⏰ 시간 초과!",
+            ja: "⏰ タイムアップ！",
+            zh: "⏰ 时间到！",
+            ru: "⏰ ВРЕМЯ ВЫШЛО!",
+            es: "⏰ ¡SE ACABÓ EL TIEMPO!",
+            fr: "⏰ TEMPS ÉCOULÉ !",
+            it: "⏰ TEMPO SCADUTO!"
+        },
+        timeExpiredSub: {
+            tr: "Bölüm süresi bitti! Ek süre alarak kaldığın yerden hemen devam edebilirsin.",
+            en: "Stage timer ended! Get bonus seconds to continue right where you stopped.",
+            ko: "스테이지 제한 시간이 끝났습니다! 추가 시간을 받아 바로 이어서 플레이하세요.",
+            ja: "ステージの制限時間が終了しました！延長時間を追加してその場から続行できます。",
+            zh: "本关倒计时已结束！领取额外时间即可从当前位置继续挑战。",
+            ru: "Время уровня истекло! Получите дополнительное время и продолжайте с того же места.",
+            es: "¡Se acabó el tiempo del nivel! Consigue tiempo extra para seguir donde te quedaste.",
+            fr: "Le chrono du niveau est terminé ! Ajoutez du temps bonus pour continuer sur place.",
+            it: "Tempo del livello scaduto! Ottieni secondi extra per continuare subito da qui."
+        },
+        btnTimeExtAd: {
+            tr: "⏱️ +{sec} sn Ek Süre Al & Devam Et • Reklam İzle ({step}/{max})",
+            en: "⏱️ Get +{sec}s Extra Time & Continue • Watch Ad ({step}/{max})",
+            ko: "⏱️ +{sec}초 추가 시간 받고 계속하기 • 광고 보기 ({step}/{max})",
+            ja: "⏱️ +{sec}秒 延長タイムを獲得して続行 • 広告を見る ({step}/{max})",
+            zh: "⏱️ 领取 +{sec}秒 加时并继续 • 观看广告 ({step}/{max})",
+            ru: "⏱️ Получить +{sec} сек и продолжить • Смотреть рекламу ({step}/{max})",
+            es: "⏱️ Obtener +{sec}s Extra y Seguir • Ver Anuncio ({step}/{max})",
+            fr: "⏱️ Obtenir +{sec}s Bonus & Continuer • Voir Pub ({step}/{max})",
+            it: "⏱️ Ottieni +{sec}s Extra e Continua • Guarda Annuncio ({step}/{max})"
+        },
+        adTimeExtTitle: {
+            tr: "⏱️ +{sec} Saniye Ek Süre Kazan",
+            en: "⏱️ Get +{sec}s Bonus Timer",
+            ko: "⏱️ +{sec}초 추가 시간 받기",
+            ja: "⏱️ +{sec}秒ボーナス時間を獲得",
+            zh: "⏱️ 领取 +{sec} 秒额外时间",
+            ru: "⏱️ Получить +{sec} сек времени",
+            es: "⏱️ Consigue +{sec}s de Tiempo Extra",
+            fr: "⏱️ Obtenir +{sec}s Bonus",
+            it: "⏱️ Ottieni +{sec}s Tempo Extra"
+        },
+        adTimeExtDesc: {
+            tr: "Kısa ödül videosu sonunda süre göstergene anında +{sec} sn eklenecek ve devam edeceksin!",
+            en: "+{sec}s will be added to your stage timer right after the reward video completes!",
+            ko: "보상형 영상이 끝나면 스테이지 타이머에 즉시 +{sec}초가 추가됩니다!",
+            ja: "動画視聴後、ステージタイマーに +{sec}秒 が即座に追加されます！",
+            zh: "奖励视频结束后将立即为您的关卡倒计时增加 +{sec} 秒！",
+            ru: "После просмотра видео к таймеру уровня мгновенно добавится +{sec} сек!",
+            es: "¡Se añadirán +{sec}s a tu cronómetro nada más terminar el video!",
+            fr: "+{sec}s seront ajoutées à votre chrono dès la fin de la vidéo !",
+            it: "+{sec}s verranno aggiunti subito al timer al termine del video!"
+        },
+        toastTimeExtended: {
+            tr: "⏱️ +{sec} sn EK SÜRE EKLENDİ!",
+            en: "⏱️ +{sec}s EXTRA TIME ADDED!",
+            ko: "⏱️ +{sec}초 추가 시간 지급!",
+            ja: "⏱️ +{sec}秒 延長！",
+            zh: "⏱️ +{sec}秒 加时成功！",
+            ru: "⏱️ ДОБАВЛЕНО +{sec} СЕК!",
+            es: "⏱️ ¡+{sec}s EXTRA AÑADIDOS!",
+            fr: "⏱️ +{sec}s BONUS AJOUTÉES !",
+            it: "⏱️ +{sec}s EXTRA AGGIUNTI!"
+        },
+        milestoneLockedBtn: {
+            tr: "🔒 🏆 Bölüm {lvl} Hediyesi",
+            en: "🔒 🏆 Stage {lvl} Gift",
+            ko: "🔒 🏆 {lvl}레벨 보상 선물",
+            ja: "🔒 🏆 ステージ{lvl} 報酬ギフト",
+            zh: "🔒 🏆 第 {lvl} 关成就礼物",
+            ru: "🔒 🏆 Подарок этапа {lvl}",
+            es: "🔒 🏆 Regalo Nivel {lvl}",
+            fr: "🔒 🏆 Cadeau Niveau {lvl}",
+            it: "🔒 🏆 Regalo Livello {lvl}"
+        },
+        toastMilestoneLocked: {
+            tr: "🏆 Bu özel hediye Bölüm {lvl} tamamlandığında ücretsiz açılır!",
+            en: "🏆 This special gift unlocks for free once you clear Level {lvl}!",
+            ko: "🏆 이 특별 선물은 {lvl}레벨을 클리어하면 무료로 잠금 해제됩니다!",
+            ja: "🏆 この特別ギフトはレベル{lvl}をクリアすると無料で解放されます！",
+            zh: "🏆 这份专属礼物将在通关第 {lvl} 关后免费解锁！",
+            ru: "🏆 Этот особый подарок откроется бесплатно после прохождения {lvl} уровня!",
+            es: "🏆 ¡Este regalo especial se desbloquea gratis al superar el Nivel {lvl}!",
+            fr: "🏆 Ce cadeau spécial se débloque gratuitement en terminant le Niveau {lvl} !",
+            it: "🏆 Questo regalo speciale si sblocca gratis superando il Livello {lvl}!"
+        },
+        toastAbilitySlam: {
+            tr: "💥 YENİ YETENEK: ZEMİN DARBESİ (S / Havada Aşağı)!",
+            en: "💥 NEW ABILITY: GROUND SLAM (Down / S in mid-air)!",
+            ko: "💥 신규 능력: 그라운드 슬램 (공중에서 S / 아래키)!",
+            ja: "💥 新能力: グラウンドスラム (空中で下 / S)！",
+            zh: "💥 新能力解锁：震地重击（空中按 下 / S）！",
+            ru: "💥 НОВЫЙ НАВЫК: УДАР О ЗЕМЛЮ (Вниз / S в воздухе)!",
+            es: "💥 NUEVA HABILIDAD: IMPACTO SÍSMICO (Abajo / S en el aire)!",
+            fr: "💥 NOUVEAU POUVOIR : FRAPPE AU SOL (Bas / S en plein air) !",
+            it: "💥 NUOVA ABILITÀ: SCHIANTO A TERRA (Giù / S in volo)!"
+        },
+        toastAbilityTimeSlow: {
+            tr: "⏱️ YENİ YETENEK: KRONO-FREN ZAMAN YAVAŞLATMA (Q / E)!",
+            en: "⏱️ NEW ABILITY: CHRONO-BRAKE TIME SLOW (Q / E)!",
+            ko: "⏱️ 신규 능력: 크로노 브레이크 시간 감속 (Q / E)!",
+            ja: "⏱️ 新能力: クロノブレーキ 時間減速 (Q / E)！",
+            zh: "⏱️ 新能力解锁：时空缓速（Q / E）！",
+            ru: "⏱️ НОВЫЙ НАВЫК: ЗАМЕДЛЕНИЕ ВРЕМЕНИ (Q / E)!",
+            es: "⏱️ NUEVA HABILIDAD: FRENO TEMPORAL (Q / E)!",
+            fr: "⏱️ NOUVEAU POUVOIR : RALENTI CHRONO (Q / E) !",
+            it: "⏱️ NUOVA ABILITÀ: FRENO TEMPORALE (Q / E)!"
+        },
+        toastAbilityDrone: {
+            tr: "🤖 YENİ YOLDAŞ: SİBER MİNİ-DRONE AKTİF!",
+            en: "🤖 NEW COMPANION: CYBER MINI-DRONE ACTIVE!",
+            ko: "🤖 신규 동료: 사이버 미니 드론 가동!",
+            ja: "🤖 新たな相棒: サイバーミニドローン起動！",
+            zh: "🤖 新伙伴激活：赛博迷你无人机！",
+            ru: "🤖 НОВЫЙ НАПАРНИК: КИБЕР МИНИ-ДРОН АКТИВЕН!",
+            es: "🤖 NUEVO COMPAÑERO: ¡MINI-DRON CIBER ACTIVO!",
+            fr: "🤖 NOUVEAU COMPAGNON : MINI-DRONE CYBER ACTIF !",
+            it: "🤖 NUOVO ALLEATO: MINI-DRONE CYBER ATTIVO!"
+        },
+        toastTimeSlowActive: {
+            tr: "⏱️ KRONO-FREN AKTİF!",
+            en: "⏱️ CHRONO-BRAKE ACTIVE!",
+            ko: "⏱️ 크로노 브레이크 발동!",
+            ja: "⏱️ クロノブレーキ発動！",
+            zh: "⏱️ 时空缓速激活！",
+            ru: "⏱️ ХРОНО-ТОРМОЗ АКТИВЕН!",
+            es: "⏱️ ¡FRENO TEMPORAL ACTIVO!",
+            fr: "⏱️ RALENTI CHRONO ACTIF !",
+            it: "⏱️ FRENO TEMPORALE ATTIVO!"
+        }
     };
 
     window.getMarinextUiText = function (lang, key, vars) {
@@ -7301,123 +7488,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.1" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.2" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🚀 v1.8.1 — Kozmik Gökkuşağı Aurası & Kesintisiz Bölüm Geçişi",
-        "subtitle": "Canlı atölye gökkuşağı efekti yenilendi, 24. bölüm sonrası boss geçişi ve turnuva/atölye dönüşleri kusursuzlaştırıldı!",
+        "title": "🚀 v1.8.2 — 200 Bölümlük Dengeli Hedefler & Zaman Yarışları",
+        "subtitle": "Kayıt noktası 1 ücretsiz can kuralı, 200 bölümde kolaydan zora hedefler, süreli boss/etap yarışları ve kusursuz kategori sekmeleri!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🌈", "title": "Kozmik Gökkuşağı Aurası Canlı Önizleme", "desc": "Kişiselleştirme Atölyesinde dururken ve bölüm içinde beklerken dönen kozmik gökkuşağı halkası ve yıldız tozu küreleri artık anında görünür!" },
-            { "icon": "⚡", "title": "Kesintisiz Bölüm Geçişi & Reklam Koruması", "desc": "Bölüm sonu ekranında Sonraki Bölüme Geç'e bastığınızda geçiş reklamı yüklemeleri yeni bölümü asla kilitlemez veya dondurmaz." },
-            { "icon": "🏆", "title": "Turnuva & Atölye Dönüş Akışı İyileştirildi", "desc": "Zafer sonrası Turnuva Ödülü penceresinden Sonraki Bölüme Geç doğrudan sıradaki etaba geçirir; atölyeden çıkınca zafer ekranına güvenle dönersiniz." },
-            { "icon": "👑", "title": "30 Etaplı Turnuva & Tam İsteğe Bağlı VIP", "desc": "Her 5 bölümde yeni ödüller kazanın, dilediğiniz ekipmanı çıkarın, 3 VIP modülünü seçerek açın ve günlük VIP sandığınızı toplayın." },
-            { "icon": "🌌", "title": "Öte Evren HUD & Testere Dişi Tempo", "desc": "Öte Evren bölüm isimleri üst göstergede her zaman doğru görünür ve 2 zaferde 1 akıllı mola kuralı tüm dillerde eşit çalışır." }
+            { "icon": "🚩", "title": "Adil Kayıt Noktası Kuralı (1/1 Ücretsiz)", "desc": "Ara kayıt bayrağında 1 kez ücretsiz dirilirsiniz. İkinci düşüşte devam etmek için ödüllü canlanma veya baştan başlama ekranı gelir." },
+            { "icon": "🎯", "title": "200 Bölümde Kolaydan Zora Geçiş Hedefleri", "desc": "1. bölümden 200. bölüme kadar tüm dünyalar, Öte Evren ve Trol etapları kolaydan zora toplanacak ganimet ve düşman hedefleriyle dengelendi." },
+            { "icon": "⏱️", "title": "Süreli Etaplar & Kademeli Ek Süre (+15/+20/+25/+30 sn)", "desc": "Her 5. etap ve Boss savaşında canlı geri sayım eklendi; süre biterse +15 sn'den +30 sn'ye kademeli ek süreyle yarışa dönebilirsiniz." },
+            { "icon": "🎨", "title": "Atölye Sekmeleri Tam Odaklı & Net", "desc": "Daha fazla seçenek bildirimi artık kategori sekme butonlarını daraltmaz veya arkaya gizlemez; aktif sekme her ekranda net kalır." },
+            { "icon": "🛡️", "title": "Sıkı Bölüm & Dünya Hediye Güvenliği", "desc": "Tüm turnuva hediyeleri ve özel güçler yalnızca hak edilen bölüm ve dünya açıldığında aktif olur; hiçbir özellik erken devreye girmez." }
         ]
     },
     "en": {
-        "title": "🚀 v1.8.1 — Cosmic Rainbow Aura & Seamless Stage Transitions",
-        "subtitle": "Live rainbow halo preview in the Studio, rock-solid Boss stage transitions after Level 24, and smooth Tournament/Studio navigation!",
+        "title": "🚀 v1.8.2 — 200-Stage Balanced Quotas & Timed Challenges",
+        "subtitle": "Single free checkpoint respawn, easy-to-hard objectives across all 200 stages, timed Boss & milestone sprints, and clean category tabs!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🌈", "title": "Live Cosmic Rainbow Aura Halo & Stardust", "desc": "Cosmic Rainbow Aura now displays a rotating prismatic ring, ground glow, and orbiting stardust live in both the Studio preview and idle stance!" },
-            { "icon": "⚡", "title": "Zero-Lockup Next Stage Transitions", "desc": "Tapping Next Stage right after clearing a level cleanly cancels pending ad pauses so Level 25 Boss and beyond start smoothly every time." },
-            { "icon": "🏆", "title": "Seamless Tournament & Victory Return Flow", "desc": "Next Stage on Tournament milestone cards jumps straight into the next level, and closing the Studio returns reliably to your Victory screen." },
-            { "icon": "👑", "title": "30-Stage Tournament & 100% Opt-In VIP", "desc": "Unlock curated rewards every 5 stages, unequip any gear freely, toggle all 3 VIP modules yourself, and claim your Daily VIP Chest." },
-            { "icon": "🌌", "title": "Beyondverse HUD & Balanced Pacing", "desc": "Beyondverse HUD stage banners and the 2-victory player-friendly ad cadence stay consistent across all 9 languages." }
+            { "icon": "🚩", "title": "Fair 1/1 Free Checkpoint Respawn", "desc": "Mid-level checkpoints grant 1 free respawn. On a second fall, choose to revive from where you left off or restart cleanly from the beginning." },
+            { "icon": "🎯", "title": "Unified Easy-to-Hard Quotas Across 200 Levels", "desc": "Required gems and enemy defeats now scale progressively from Level 1 through World 15 and all 50 Troll stages." },
+            { "icon": "⏱️", "title": "Timed Stages & +15s to +30s Extension Ladder", "desc": "Boss battles and every 5th stage feature a countdown timer with progressive +15s, +20s, +25s, and +30s extensions (ad-free for VIPs!)." },
+            { "icon": "🎨", "title": "Always-Visible Studio Category Tabs", "desc": "The scroll hint floats cleanly at the bottom of the grid so category tab buttons never squeeze or lose focus on any screen." },
+            { "icon": "🛡️", "title": "Verified Level & World Gift Unlocks", "desc": "All 30 Tournament gifts and Beyondverse abilities stay strictly locked until their exact required stage and world are cleared." }
         ]
     },
     "ko": {
-        "title": "🚀 v1.8.1 — 코스믹 레인보우 오라 & 매끄러운 스테이지 전환",
-        "subtitle": "스튜디오 레인보우 오라 실시간 미리보기 강화, 24스테이지 이후 보스 전환 오류 해결 및 토너먼트 이동 흐름 개선!",
+        "title": "🚀 v1.8.2 — 200스테이지 통합 목표 & 타임 어택 업데이트",
+        "subtitle": "체크포인트 1회 무료 부활, 200개 전체 스테이지 난이도 재배치, 보스/5배수 제한 시간 도전과 깔끔한 카테고리 탭!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🌈", "title": "코스믹 레인보우 오라 실시간 효과", "desc": "스튜디오 미리보기와 대기 자세에서도 회전하는 무지개 링과 별빛 입자가 선명하게 빛납니다." },
-            { "icon": "⚡", "title": "막힘 없는 다음 스테이지 전환", "desc": "승리 화면에서 다음 스테이지로 이동할 때 광고 일시정지 경합으로 화면이 멈추지 않도록 완벽히 보호합니다." },
-            { "icon": "🏆", "title": "토너먼트 및 스튜디오 복귀 흐름 개선", "desc": "토너먼트 보상 창에서 다음 스테이지가 즉시 이어지며, 스튜디오를 닫으면 승리 화면으로 안전하게 복귀합니다." },
-            { "icon": "👑", "title": "30단계 토너먼트 & 100% 선택형 VIP", "desc": "5레벨마다 보상을 획득하고 자유롭게 장비를 해제하며 3종 VIP 모듈과 일일 VIP 상자를 직접 제어하세요." },
-            { "icon": "🌌", "title": "비욘드버스 HUD & 균형 잡힌 난이도", "desc": "비욘드버스 스테이지 이름 표시와 2승당 1회 광고 규칙이 9개 언어 전체에 일관되게 적용됩니다." }
+            { "icon": "🚩", "title": "체크포인트 1회 무료 부활 규칙", "desc": "중간 깃발에서 1회 무료 부활이 제공되며, 두 번째 실패 시 부활 또는 처음부터 다시 시작 선택 화면이 표시됩니다." },
+            { "icon": "🎯", "title": "200개 전 스테이지 단계별 필수 목표", "desc": "캠페인 1~100, 비욘드버스, 트롤 모드까지 수집품 및 적 처치 목표가 월드 난이도에 맞춰 쉬움에서 어려움 순으로 조정되었습니다." },
+            { "icon": "⏱️", "title": "제한 시간 챌린지 & +15/+20/+25/+30초 연장", "desc": "보스전과 매 5스테이지마다 타이머가 작동하며 시간 종료 시 +15초부터 +30초까지 단계적으로 시간을 추가할 수 있습니다." },
+            { "icon": "🎨", "title": "스튜디오 카테고리 탭 가림 완벽 수정", "desc": "스크롤 안내 배너가 그리드 하단으로 분리되어 활성화된 탭 버튼이 절대 가려지거나 포커스를 잃지 않습니다." },
+            { "icon": "🛡️", "title": "스테이지·월드 보상 잠금 무결성 검증", "desc": "모든 토너먼트 선물과 특수 능력은 해당 스테이지 및 월드를 클리어하기 전에는 절대 미리 활성화되지 않습니다." }
         ]
     },
     "ja": {
-        "title": "🚀 v1.8.1 — コズミック・レインボーオーラ＆スムーズ進行アップデート",
-        "subtitle": "スタジオでの虹オーラ常時表示、24面クリア後のボス進行フリーズ修正、トーナメント＆スタジオ遷移を徹底改善！",
+        "title": "🚀 v1.8.2 — 全200ステージ目標調整＆タイムチャレンジ",
+        "subtitle": "チェックポイント無料復活1回制限、全200面の段階的クリア目標、ボス＆5面ごとの制限時間バトル、見やすいタブUI！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🌈", "title": "コズミック・レインボーオーラのライブ演出", "desc": "カスタマイズ工房の試着中や待機中でも、回転する虹色リングと星屑オーブがリアルタイムに輝きます！" },
-            { "icon": "⚡", "title": "次ステージ進行のフリーズ完全防止", "desc": "クリア直後に「次のステージへ」を押しても広告準備による一時停止が競合せず、スムーズに次のボス戦へ進めます。" },
-            { "icon": "🏆", "title": "トーナメント＆工房からの確実な復帰", "desc": "報酬画面の「次のステージへ」で即座に進行でき、勝利画面から工房を開いて閉じても進行不能になりません。" },
-            { "icon": "👑", "title": "30段階トーナメント＆100%任意VIP", "desc": "5面ごとの豪華報酬、自由な装備解除、3種VIPモジュールのON/OFFと毎日のVIP宝箱を楽しめます。" },
-            { "icon": "🌌", "title": "ビヨンドバースHUD＆全9言語対応", "desc": "ビヨンドバースのステージ表記と2勝ごと1回の広告ルールが9言語すべてで正しく動作します。" }
+            { "icon": "🚩", "title": "チェックポイント無料復活 (1/1)", "desc": "中間地点での無料復活は1回限り。2回目のミスでは続きから復活するか最初からやり直すかを選択できます。" },
+            { "icon": "🎯", "title": "全200ステージで段階的に難化する目標", "desc": "レベル1から全ワールド・トロールモードまで、収集アイテムや敵撃破ノルマが易から難へバランスよく再構築されました。" },
+            { "icon": "⏱️", "title": "制限時間ステージ＆+15〜+30秒延長ラダー", "desc": "ボス戦と5ステージごとにタイマーが登場！時間切れでも +15秒→+20秒→+25秒→+30秒 と段階延長できます。" },
+            { "icon": "🎨", "title": "スタジオのカテゴリタブ重なり修正", "desc": "スクロールヒントがカード一覧の下部に独立配置され、選択中のカテゴリタブが隠れたりフォーカスを失わなくなりました。" },
+            { "icon": "🛡️", "title": "ステージ＆ワールド報酬の厳格なアンロック監査", "desc": "トーナメント報酬や特殊スキルは条件ステージをクリアするまで一切早期発動しないよう徹底検証しました。" }
         ]
     },
     "zh": {
-        "title": "🚀 v1.8.1 — 宇宙彩虹光环实时特效与无缝关卡切换",
-        "subtitle": "全面升级工坊彩虹光环动态预览，修复第 24 关通关后进入下一关的卡顿锁死问题，并优化锦标赛跳转体验！",
+        "title": "🚀 v1.8.2 — 全 200 关平衡目标与限时挑战上线",
+        "subtitle": "存档点 1 次免费复活、全 200 关由易到难通关目标、Boss 与每 5 关限时竞速及清晰无遮挡分类标签！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🌈", "title": "宇宙彩虹光环实时动态光效", "desc": "无论在个性工坊预览还是站立待机状态，旋转七彩光环与星尘粒子都会实时炫目呈现！" },
-            { "icon": "⚡", "title": "零卡顿下一关跳转保护", "desc": "通关后点击进入下一关时自动取消挂起的广告暂停锁，彻底杜绝第 24 关等关卡切换卡住的情况。" },
-            { "icon": "🏆", "title": "锦标赛与工坊返回流程升级", "desc": "锦标赛领奖弹窗点击继续下一关可直接开玩，在结算弹窗进入工坊后再关闭也能准确回到结算界面。" },
-            { "icon": "👑", "title": "30 阶段锦标赛与自主 VIP 控制", "desc": "每 5 关解锁珍稀奖励，支持自由卸下装扮、独立开关 3 大 VIP 模块并每日手动开启 VIP 宝箱。" },
-            { "icon": "🌌", "title": "超维宇宙 HUD 与 9 国语言同步", "desc": "超维宇宙关卡名称显示与每 2 场胜利最多 1 次的温和广告节奏在全部 9 种语言中保持一致。" }
+            { "icon": "🚩", "title": "公平存档点 1/1 免费复活规则", "desc": "触发中间存档旗后可免费复活 1 次；第 2 次阵亡将弹出继续复活或重开本关菜单。" },
+            { "icon": "🎯", "title": "全 200 关渐进式收集与击杀目标", "desc": "从第 1 关起覆盖普通、超维宇宙与恶搞模式，全部 200 关的收集与清敌要求均按世界难度平滑递增。" },
+            { "icon": "⏱️", "title": "限时关卡与 +15/+20/+25/+30 秒阶梯加时", "desc": "Boss 战和每 5 关开启关卡倒计时，超时后可按 +15秒→+20秒→+25秒→+30秒 阶梯领取加时继续闯关（VIP 免广告）。" },
+            { "icon": "🎨", "title": "工坊分类标签始终清晰可见", "desc": "滚动提示胶囊移至列表底部悬浮，不再挤压或遮挡当前选中的分类标签按钮。" },
+            { "icon": "🛡️", "title": "关卡与世界赠礼严格解锁校验", "desc": "所有锦标赛里程碑礼物与特殊技能均严格绑定对应关卡解锁，绝不会提前生效。" }
         ]
     },
     "ru": {
-        "title": "🚀 v1.8.1 — Космическая радужная аура и плавный переход уровней",
-        "subtitle": "Добавлено живое свечение радужной ауры в мастерской, устранён зависший переход после 24 уровня и улучшен возврат из окон!",
+        "title": "🚀 v1.8.2 — Баланс 200 уровней и испытания на время",
+        "subtitle": "1 бесплатное возрождение на чекпоинте, прогрессия целей во всех 200 уровнях, таймер у боссов и чистые вкладки категорий!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🌈", "title": "Живой эффект Космической радужной ауры", "desc": "Вращающееся радужное кольцо, ореол и звёздные сферы теперь ярко отображаются в превью мастерской и в состоянии покоя!" },
-            { "icon": "⚡", "title": "Надёжный переход на следующий уровень", "desc": "Нажатие «Следующий уровень» больше не конфликтует с фоновой загрузкой рекламы — переход к 25-му боссу и далее работает мгновенно." },
-            { "icon": "🏆", "title": "Плавная навигация в турнире и мастерской", "desc": "Кнопка «Следующий уровень» в окне турнира сразу запускает этап, а выход из мастерской корректно возвращает на экран победы." },
-            { "icon": "👑", "title": "Турнир на 30 этапов и 100% добровольный VIP", "desc": "Открывайте награды каждые 5 уровней, свободно снимайте экипировку, управляйте 3 VIP-модулями и открывайте VIP-сундук." },
-            { "icon": "🌌", "title": "Интерфейс Запределья и баланс рекламы", "desc": "Названия этапов Запределья в HUD и щадящее правило «1 пауза за 2 победы» работают единым образом во всех 9 языках." }
+            { "icon": "🚩", "title": "Правило чекпоинта: 1/1 бесплатно", "desc": "Чекпоинт даёт ровно 1 бесплатное возрождение. При второй гибели можно продолжить за награду или начать уровень заново." },
+            { "icon": "🎯", "title": "Единые цели от простого к сложному на 200 уровнях", "desc": "Сбор предметов и победа над врагами теперь плавно усложняются от 1 уровня до Запределья и Тролль-режима." },
+            { "icon": "⏱️", "title": "Таймеры и бонусы времени +15/+20/+25/+30 сек", "desc": "На боссах и каждом 5-м уровне действует таймер. Когда время выйдет, добавляйте +15, +20, +25 и +30 сек (VIP — мгновенно)." },
+            { "icon": "🎨", "title": "Чёткие вкладки категорий в Мастерской", "desc": "Подсказка прокрутки перенесена вниз списка и больше не скрывает и не сдвигает выбранную вкладку категории." },
+            { "icon": "🛡️", "title": "Точная проверка открытых подарков и навыков", "desc": "Все турнирные подарки и способности Запределья гарантированно активируются только после открытия нужного уровня и мира." }
         ]
     },
     "it": {
-        "title": "🚀 v1.8.1 — Aura Arcobaleno Live e Transizioni Fluide",
-        "subtitle": "Effetto live dell'Aura Arcobaleno Cosmica nell'Officina, risolto il blocco tra il livello 24 e 25 e ritorno perfetto da Torneo e Studio!",
+        "title": "🚀 v1.8.2 — Obiettivi su 200 Livelli e Sfide a Tempo",
+        "subtitle": "1 rinascita gratuita al checkpoint, progressione dal facile al difficile su tutti i 200 livelli, timer sui Boss e schede sempre visibili!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🌈", "title": "Aura Arcobaleno Cosmica Visibile in Anteprima", "desc": "Anello prismatico rotante, alone a terra e particelle stellari ora risplendono dal vivo nell'Officina e anche da fermo!" },
-            { "icon": "⚡", "title": "Passaggio al Livello Successivo Senza Blocchi", "desc": "Il caricamento in background degli annunci non blocca più il passaggio al Boss successivo dopo il livello 24." },
-            { "icon": "🏆", "title": "Ritorno Sicuro da Torneo e Officina", "desc": "Premendo Prossimo Livello dal premio Torneo si avvia subito lo stage seguente, e chiudendo l'Officina torni al riepilogo vittoria." },
-            { "icon": "👑", "title": "Torneo 30 Tappe & VIP 100% Opzionale", "desc": "Premi ogni 5 livelli, rimozione libera di ogni accessorio, 3 moduli VIP a scelta e Forziere VIP giornaliero sulla mappa." },
-            { "icon": "🌌", "title": "HUD Oltremondo e Ritmo Bilanciato", "desc": "Titoli Oltremondo corretti nell'HUD e pausa amichevole ogni 2 vittorie allineate in tutte le 9 lingue." }
+            { "icon": "🚩", "title": "Regola Checkpoint 1/1 Gratis", "desc": "Ogni checkpoint offre 1 sola rinascita gratuita. Alla seconda sconfitta puoi scegliere se rianimarti o ricominciare il livello." },
+            { "icon": "🎯", "title": "Obiettivi Progressivi su Tutti i 200 Livelli", "desc": "Gemme richieste e nemici da sconfiggere crescono in modo equilibrato dal Livello 1 fino all'Oltremondo e alla Modalità Troll." },
+            { "icon": "⏱️", "title": "Livelli a Tempo e Bonus +15/+20/+25/+30s", "desc": "I boss e ogni 5º livello includono un conto alla rovescia con estensioni progressive +15s, +20s, +25s e +30s (istantanee per VIP)." },
+            { "icon": "🎨", "title": "Schede Categoria Sempre Visibili nello Studio", "desc": "L'avviso di scorrimento ora resta in basso nella griglia senza mai coprire o spostare la scheda selezionata." },
+            { "icon": "🛡️", "title": "Sblocco Regali e Abilità Verificato", "desc": "Tutti i regali del Torneo e i poteri speciali restano rigorosamente bloccati fino al completamento del livello richiesto." }
         ]
     },
     "es": {
-        "title": "🚀 v1.8.1 — Aura Arcoíris en Vivo y Transición Sin Bloqueos",
-        "subtitle": "¡Nueva vista previa en vivo del Aura Arcoíris Cósmica, corrección de bloqueo tras el nivel 24 y retorno perfecto entre Torneo y Estudio!",
+        "title": "🚀 v1.8.2 — Metas en 200 Niveles y Desafíos con Tiempo",
+        "subtitle": "¡1 reaparición gratis por punto de control, dificultad gradual en 200 niveles, cronómetro en jefes y pestañas siempre visibles!",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🌈", "title": "Aura Arcoíris Cósmica Visible en el Estudio", "desc": "Ahora muestra un anillo prismático giratorio, halo brillante y chispas estelares en tiempo real incluso al estar quieto." },
-            { "icon": "⚡", "title": "Avance al Siguiente Nivel Sin Congelamientos", "desc": "Pulsa Siguiente Nivel tras ganar el nivel 24 sin que la precarga de anuncios interrumpa ni congele la batalla de Jefe." },
-            { "icon": "🏆", "title": "Navegación Fluida en Torneo y Estudio", "desc": "Continuar desde el premio del Torneo lanza el siguiente nivel directamente y salir del Estudio devuelve al panel de Victoria." },
-            { "icon": "👑", "title": "Torneo de 30 Etapas y VIP 100% Opcional", "desc": "Desbloquea premios cada 5 niveles, quita accesorios libremente, activa los 3 módulos VIP cuando quieras y abre tu Cofre VIP." },
-            { "icon": "🌌", "title": "HUD del Más Allá y Ritmo Equilibrado", "desc": "Los nombres del Más Allá en el marcador y la regla amigable de 1 anuncio cada 2 victorias funcionan en los 9 idiomas." }
+            { "icon": "🚩", "title": "Regla Justa de Punto de Control (1/1 Gratis)", "desc": "Consigue 1 reaparición gratuita al tocar una bandera. En la segunda caída podrás revivir o reiniciar desde el principio." },
+            { "icon": "🎯", "title": "Metas Progresivas en los 200 Niveles", "desc": "Los objetivos de objetos y enemigos ahora escalan de fácil a difícil desde el Nivel 1 hasta el Más Allá y el Modo Trol." },
+            { "icon": "⏱️", "title": "Niveles Cronometrados y +15/+20/+25/+30s Extra", "desc": "Los jefes y cada 5º nivel añaden cronómetro con extensiones progresivas de +15s, +20s, +25s y +30s (sin anuncios para VIP)." },
+            { "icon": "🎨", "title": "Pestañas de Categoría Siempre Enfocadas", "desc": "El aviso de desplazamiento ahora flota al pie de la lista sin tapar ni estrechar el botón de la pestaña activa." },
+            { "icon": "🛡️", "title": "Auditoría Estricta de Regalos y Poderes", "desc": "Ningún regalo de torneo ni habilidad especial se activa antes de desbloquear su nivel o mundo correspondiente." }
         ]
     },
     "fr": {
-        "title": "🚀 v1.8.1 — Aura Arc-en-Ciel en Direct & Transitions Fluides",
-        "subtitle": "Effet animé de l'Aura Arc-en-Ciel Cosmique dans l'Atelier, correction du blocage après le niveau 24 et navigation Tournoi optimisée !",
+        "title": "🚀 v1.8.2 — Objectifs sur 200 Niveaux & Défis Chrono",
+        "subtitle": "1 réapparition gratuite au point de contrôle, objectifs progressifs sur les 200 niveaux, boss chronométrés et onglets toujours nets !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🌈", "title": "Aura Arc-en-Ciel Cosmique Visible en Direct", "desc": "Un anneau prismatique rotatif, un halo lumineux et des éclats d'étoiles s'affichent désormais en direct dans l'Atelier et au repos !" },
-            { "icon": "⚡", "title": "Enchaînement de Niveaux Sans Blocage", "desc": "Passer au niveau suivant après le niveau 24 annule proprement toute attente publicitaire afin de démarrer le Boss sans blocage." },
-            { "icon": "🏆", "title": "Retour Fiable entre Tournoi, Atelier & Victoire", "desc": "Niveau Suivant depuis une récompense Tournoi lance l'étape suivante, et fermer l'Atelier ramène correctement sur l'écran Victoire." },
-            { "icon": "👑", "title": "Tournoi 30 Étapes & Contrôle VIP Total", "desc": "Gagnez des lots tous les 5 niveaux, retirez tout équipement librement, gérez les 3 modules VIP et ouvrez votre Coffre VIP." },
-            { "icon": "🌌", "title": "HUD Au-Delà & Cadence Équilibrée", "desc": "Les titres de l'Au-Delà en jeu et la règle d'une courte pause toutes les 2 victoires sont harmonisés dans les 9 langues." }
+            { "icon": "🚩", "title": "Règle Équitable du Point de Contrôle (1/1 Gratuit)", "desc": "Le drapeau offre 1 réapparition gratuite. À la deuxième chute, choisissez de réanimer ou de recommencer le niveau." },
+            { "icon": "🎯", "title": "Objectifs Équilibrés sur les 200 Niveaux", "desc": "Les gemmes et ennemis requis progressent de façon fluide du Niveau 1 jusqu'à l'Au-Delà et aux 50 niveaux Troll." },
+            { "icon": "⏱️", "title": "Niveaux Chronométrés & Bonus +15/+20/+25/+30s", "desc": "Chaque 5e niveau et combat de Boss dispose d'un chrono avec prolongation progressive (+15s à +30s), instantanée en VIP." },
+            { "icon": "🎨", "title": "Onglets de Catégorie Toujours Visibles", "desc": "L'indicateur de défilement flotte au bas de la grille et ne masque ni ne compresse jamais l'onglet actif." },
+            { "icon": "🛡️", "title": "Cadeaux et Pouvoirs Strictement Vérifiés", "desc": "Aucun cadeau de tournoi ni pouvoir spécial ne peut s'activer avant d'avoir terminé le niveau ou le monde requis." }
         ]
     }
 };
