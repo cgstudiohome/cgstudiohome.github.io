@@ -115,6 +115,7 @@
                 const applyTvBodyClass = () => {
                     if (document.body) {
                         document.body.classList.add("tv-mode");
+                        document.body.classList.add("marinext-hw-input-active");
                     }
                 };
                 applyTvBodyClass();
@@ -148,13 +149,18 @@
         setInputMode(mode) {
             if (!mode || this.inputMode === mode) return;
             this.inputMode = mode;
-            if (mode === "gamepad" || mode === "tv_remote" || mode === "phone_pad" || mode === "app_pad") {
+            if (mode === "gamepad" || mode === "tv_remote" || mode === "phone_pad" || mode === "app_pad" || mode === "keyboard") {
                 if (typeof this.ensureFocusObserverAttached === "function") {
                     this.ensureFocusObserverAttached();
                 }
             }
             if (document.body) {
                 document.body.classList.toggle("tv-gamepad-active", mode === "gamepad");
+                const hwActive = (mode === "gamepad" || mode === "tv_remote" || mode === "phone_pad" || mode === "app_pad" || mode === "keyboard");
+                document.body.classList.toggle("marinext-hw-input-active", hwActive);
+            }
+            if (window.game && typeof window.game.syncInputModeHUD === "function") {
+                window.game.syncInputModeHUD(mode);
             }
             if (window.game && typeof window.game.syncAnalyticsUserProperties === "function") {
                 window.game.syncAnalyticsUserProperties();
@@ -989,7 +995,14 @@
                 }
             });
 
-            // Browser / Desktop keyboard menu D-Pad support (especially for ?tv=1 testing & TV USB keyboards)
+            // Restore touch controls immediately when user taps screen on non-TV devices
+            window.addEventListener("touchstart", () => {
+                if (!this.isTvMode && !this._phonePadActive && this.inputMode !== "touch") {
+                    this.setInputMode("touch");
+                }
+            }, { passive: true });
+
+            // Browser / Desktop / Foldable Hardware Keyboard D-Pad & Gameplay support
             window.addEventListener("keydown", (e) => {
                 const active = document.activeElement;
                 if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA")) {
@@ -1003,6 +1016,10 @@
                 const game = window.game;
                 const isPlaying = this.isGameplayActive();
                 if (isPlaying) {
+                    const kbGameCodes = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "KeyA", "KeyD", "KeyW", "KeyS", "Space", "KeyF", "ShiftLeft", "ShiftRight", "KeyQ", "KeyE"]);
+                    if (!this.isTvMode && kbGameCodes.has(e.code) && this.inputMode !== "gamepad") {
+                        this.setInputMode("keyboard");
+                    }
                     if (this.isTvMode && !e.repeat && (e.code === "Enter" || e.code === "NumpadEnter") && game) {
                         if (game.player && game.player.hasFire) {
                             game.input.firePressed = true;
@@ -1013,8 +1030,17 @@
                     return;
                 }
 
-                // Menu navigation in TV mode (or anytime gamepad/keyboard navigates overlays on TV)
-                if (!this.isTvMode) return;
+                // Menu navigation via Keyboard (TV + Foldables/Tablets/Desktop Tier 2 Compliance)
+                const isNavCode = (e.code === "ArrowUp" || e.code === "ArrowDown" || e.code === "ArrowLeft" || e.code === "ArrowRight" || e.code === "Enter" || e.code === "NumpadEnter" || e.code === "Space" || e.code === "Escape" || e.code === "Backspace");
+                if (!isNavCode) return;
+                if (!this.isTvMode) {
+                    if (!this.focusedEl && (e.code === "Space" || e.code === "Enter" || e.code === "NumpadEnter")) {
+                        return;
+                    }
+                    if (this.inputMode !== "gamepad") {
+                        this.setInputMode("keyboard");
+                    }
+                }
 
                 if (e.code === "ArrowUp") {
                     e.preventDefault();
@@ -1032,11 +1058,11 @@
                     e.preventDefault();
                     e.stopPropagation();
                     this.moveFocus("right");
-                } else if (e.code === "Enter" || e.code === "NumpadEnter" || e.code === "Space") {
+                } else if (e.code === "Enter" || e.code === "NumpadEnter" || (this.isTvMode && e.code === "Space")) {
                     e.preventDefault();
                     e.stopPropagation();
                     this.activateFocused();
-                } else if (e.code === "Escape" || e.code === "Backspace") {
+                } else if (e.code === "Escape" || (this.isTvMode && e.code === "Backspace")) {
                     e.preventDefault();
                     e.stopPropagation();
                     this.triggerBack();
