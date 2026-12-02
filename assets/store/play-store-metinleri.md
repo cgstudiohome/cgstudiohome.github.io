@@ -228,13 +228,11 @@ Anteprima in tempo reale, rimozione libera e moduli VIP attivabili a scelta.
 
 ---
 
-## 📱 Katlanabilir Cihazlar & Büyük Ekran Kalite Paketi (`v1.8.3+` / Google Play Nisan–Ağustos 2027 Uyumlu)
+## 📱 Katlanabilir Cihazlar & Büyük Ekran Kalite Paketi (`v1.8.4` / Google Play Nisan–Ağustos 2027 Uyumlu)
 
-* **Uyumluluk Seviyesi:** Google Play Tier 3 (Hazır) + Tier 2 (Optimize Edilmiş) uyarlanabilir kalite + ADPF termal ölçekleme & kapak ekranı çözünürlük düşürme.
+* **Uyumluluk Seviyesi:** Google Play Tier 3 (Hazır) + Tier 2 (Optimize Edilmiş) uyarlanabilir kalite + ADPF termal ölçekleme & kapak ekranı çözünürlük düşürme + `50/50` bölünmüş ekran Boss HUD sarma (`body.marinext-compact-split`).
 * **Desteklenen Ekran Oranları:** `1:1`, `10:9`, `9:10`, `4:3`, `16:10`, `6:5`, `16:9`, `21:9` tam ekran (`Hor+/Vert+` sıfır uzama) + `3:4` dikey katlanma ve `50/50` bölünmüş ekranda stilize siber çerçeve.
 * **Google Play Console Yükleme Yolu:** `Büyüme > Play Store'daki varlığı > Mağaza girişleri` ➔ Katlanabilir cihaz ekran görüntüleri bölümü (Not: `androidpublisher` v3 API'si henüz katlanabilir görsel türünü desteklemediği için yükleme Play Console web panelinden yapılır).
 * **Hazır Katlanabilir Ekran Görüntüsü Paketleri (`assets/store/screenshots/foldable/`):**
-  * `tr-TR/` ve `en-US/` (Ayrıca ham canlı motor yakalamaları `raw/` klasöründe):
-    * **Katlanabilir `1:1` Açık İç Ekran:** `2106x2106` px (4 sahne)
-    * **Katlanabilir `4:3` Açık İç Ekran (Yatay):** `2688x2016` px (4 sahne)
-    * **Katlanabilir `16:10` Kapalı Dış Ekran (Yatay):** `2016x1260` px (2 sahne)
+  * `tr-TR/` ve `en-US/`: Tam 10 görsellik set (`4x 1:1 2106x2106`, `4x 4:3 2688x2016`, `2x 16:10 2016x1260`) + `raw/` canlı motor yakalamaları.
+  * Diğer 10 küresel dil (`ja-JP`, `ko-KR`, `ru-RU`, `es-ES`, `es-419`, `de-DE`, `fr-FR`, `it-IT`, `zh-CN`, `ar`): Her dilde 4 Play uyumlu görsel (`1:1`, `4:3`, `16:10`).
