@@ -1,18 +1,18 @@
 {
-  "versionCode": 58,
-  "versionName": "1.5.7",
+  "versionCode": 81,
+  "versionName": "1.8.4",
   "channels": {
-    "production": 58,
-    "alpha": 58,
-    "internal": 80
+    "production": 81,
+    "alpha": 81,
+    "internal": 81
   },
   "channelNames": {
-    "production": "1.5.7",
-    "alpha": "1.5.7",
-    "internal": "1.8.3"
+    "production": "1.8.4",
+    "alpha": "1.8.4",
+    "internal": "1.8.4"
   },
   "storeUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.marinext2100",
-  "notes": "v1.5.7 Büyük Öte Evren & 11 Başarım Sürümü: 100 Ana + 50 Öte Evren + 50 Trol (200 bölüm), 11 resmi Google Play Games Başarımı (1.000 XP), 9 dilde %100 eksiksiz arayüz ve 120 FPS akıcı oynanış!",
+  "notes": "v1.8.4 Katlanabilir, Bölünmüş Ekran, Tablet, Android TV & Küresel Yayın Sürümü: 200 bölüm, 120 FPS, 1:1/4:3/16:10 katlanabilir ekran uyumu, QR/PIN telefon oyun kolu, adil 1/1 kayıt noktaları ve 11 Play Games başarımı!",
   "remoteConfig": {
     "ga4MeasurementId": "G-7ER5HLQSNZ",
     "ga4ApiSecret": "TEfBtYYTQO6_Xd1N25r9hw",
