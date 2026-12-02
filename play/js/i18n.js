@@ -7543,123 +7543,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.3" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.4" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "📱 v1.8.3 — Katlanabilir & Büyük Ekran Uyarlanabilir Sürümü",
-        "subtitle": "Katlanabilir telefonlarda sıfır esnemeli 1:1 / 4:3 / 16:10 uyumu, kesintisiz katla-aç deneyimi, akıllı kumanda gizleme ve gelişmiş ekran sürekliliği!",
+        "title": "🚀 v1.8.4 — Katlanabilir, Tablet, TV & Küresel Yayın Sürümü",
+        "subtitle": "50/50 bölünmüş ekranda net Boss göstergesi, 1:1 / 4:3 / 16:10 katlanabilir ekran optimizasyonu, süreli bölümler ve tam çoklu cihaz senkronizasyonu!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "📱", "title": "Katlanabilir & Büyük Ekran Tam Uyum", "desc": "1:1, 10:9, 4:3, 16:10 ve 21:9 tüm ekran oranlarında görüntü esnemeden veya kesilmeden tam ekran ölçeklenir; 3:4 ve bölünmüş ekranda şık siber çerçeve açılır." },
-            { "icon": "🔄", "title": "Kesintisiz Katla / Aç & Çoklu Pencere Sürekliliği", "desc": "Bölüm ortasında ekranı katlayıp açarken veya bölünmüş ekranda yan uygulamaya geçerken bölüm sıfırlanmaz, dokunma noktaları kaymaz." },
-            { "icon": "🎮", "title": "Akıllı Kumanda & Klavye Modu", "desc": "Oyun kolu veya klavye bağlandığında ekrandaki gereksiz dokunmatik butonlar gizlenir; ekrana dokununca anında geri gelir." },
-            { "icon": "🌡️", "title": "Isınma Koruması & Pürüzsüz Geçişler", "desc": "Uzun katlanabilir ekran oturumlarında akıllı çözünürlük dengesi kare hızını korur ve tam ekran sahnelerden sonra ekran yönü anında toparlanır." },
-            { "icon": "🛡️", "title": "Menteşe Güvenli Dokunmatik Ergonomi", "desc": "Kontroller alt köşe başparmak yaylarına dengelenir, katlanma hattına denk gelmez ve çentik/görev çubuğu boşluklarını korur." }
+            { "icon": "📱", "title": "Katlanabilir & Bölünmüş Ekran Boss Göstergesi", "desc": "50/50 bölünmüş pencerede ve tüm katlanabilir ekran oranlarında (1:1, 4:3, 16:10) Boss can çubuğu, duraklatma ve skorlar tam ortalanır." },
+            { "icon": "🔄", "title": "Kesintisiz Katla / Aç Sürekliliği", "desc": "Bölüm ortasında ekranı katlayıp açarken veya döndürürken bölüm sıfırlanmaz, dokunma hedefleri daima yerinde kalır." },
+            { "icon": "🎮", "title": "Akıllı Kumanda, Klavye & Telefon Oyun Kolu", "desc": "Bluetooth/USB kol, klavye veya Android TV QR telefon kolu bağlandığında dokunmatik tuşlar gizlenir; ekrana dokununca geri gelir." },
+            { "icon": "🚩", "title": "Adil 1/1 Kayıt Noktası & Süreli Zorluklar", "desc": "Her ara kayıt noktasında 1 ücretsiz dirilme hakkı, 200 bölümde dengeli hedefler ve boss kapışmalarında taktiksel ek süre sistemi." },
+            { "icon": "🌡️", "title": "Isınma Koruması & Menteşe Güvenli Kontrol", "desc": "Uzun oturumlarda akıcı 60/120 FPS performans, çentik koruması ve menteşe çizgisinden uzak konforlu başparmak yerleşimi." }
         ]
     },
     "en": {
-        "title": "📱 v1.8.3 — Foldables & Large-Screen Adaptive Edition",
-        "subtitle": "Zero-stretch 1:1, 4:3 & 16:10 foldable support, seamless fold/unfold continuity, smart controller auto-hide, and crisp split-screen ergonomics!",
+        "title": "🚀 v1.8.4 — Foldables, Tablet, TV & Global Release Edition",
+        "subtitle": "Crisp 50/50 split-screen Boss HUD, 1:1 / 4:3 / 16:10 foldable display optimization, timed boss runs & seamless cross-device sync!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "📱", "title": "Foldables & Large-Screen Adaptive Display", "desc": "Renders full screen without stretching across 1:1, 10:9, 4:3, 16:10, and 21:9 panels, with styled cyber framing in 3:4 and split-screen modes." },
-            { "icon": "🔄", "title": "Instant Fold/Unfold & Multi-Resume Continuity", "desc": "Unfold, rotate, or switch apps in 50/50 split-screen mid-stage without level restarts, lost progress, or touch misalignment." },
-            { "icon": "🎮", "title": "Smart Gamepad & Keyboard Auto-Hide", "desc": "Connect a hardware controller or keyboard to automatically hide touch buttons and navigate every menu end-to-end; tap screen anytime to restore touch." },
-            { "icon": "🌡️", "title": "Thermal Stability & Smooth Post-Overlay Recovery", "desc": "Proactive resolution scaling preserves 60/120 FPS comfort during long unfolded sessions and snaps compact phones right back to landscape." },
-            { "icon": "🛡️", "title": "Hinge-Safe Ergonomics & Cutout Protection", "desc": "Thumb controls stay anchored cleanly away from the center fold crease, system gesture bars, persistent taskbars, and camera cutouts." }
+            { "icon": "📱", "title": "Refined Split-Screen & Foldable Boss HUD", "desc": "Boss health bar, pause controls, and live stats wrap cleanly inside 50/50 split-screen and 1:1 / 4:3 / 16:10 foldable layouts without clipping." },
+            { "icon": "🔄", "title": "Instant Fold/Unfold Continuity", "desc": "Unfold, rotate, or switch apps mid-stage without level restarts, lost progress, or touch misalignment." },
+            { "icon": "🎮", "title": "Smart Gamepad, Keyboard & QR Phone Controller", "desc": "Connect any hardware gamepad, keyboard, or QR phone controller to auto-hide touch buttons; tap screen anytime to restore touch." },
+            { "icon": "🚩", "title": "Fair 1/1 Checkpoints & Timed Sprints", "desc": "1 free checkpoint respawn per run, balanced 200-level progression goals, and tactical bonus time extensions on timed stages." },
+            { "icon": "🌡️", "title": "Thermal Stability & Hinge-Safe Ergonomics", "desc": "Proactive resolution scaling preserves 60/120 FPS comfort while thumb clusters steer clear of center creases and cutouts." }
         ]
     },
     "ko": {
-        "title": "📱 v1.8.3 — 폴더블 & 대화면 어댑티브 에디션",
-        "subtitle": "1:1 · 4:3 · 16:10 폴더블 화면 왜곡 없는 최적화, 끊김 없는 접기/펼치기 전환, 스마트 컨트롤러 자동 숨김 및 분할 화면 완벽 지원!",
+        "title": "🚀 v1.8.4 — 폴더블 · 태블릿 · TV 글로벌 정식 에디션",
+        "subtitle": "50/50 분할 화면 보스 HUD 개선, 1:1 · 4:3 · 16:10 폴더블 최적화, 타임어택 스테이지 및 기기 간 완벽 동기화!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "📱", "title": "폴더블 및 대화면 완벽 비율 적응", "desc": "1:1, 10:9, 4:3, 16:10, 21:9 화면에서 늘어나지 않는 꽉 찬 화면과 3:4/분할 화면 전용 사이버 프레임을 제공합니다." },
-            { "icon": "🔄", "title": "끊김 없는 폴드 전환 & 멀티 윈도우 유지", "desc": "플레이 중 화면을 접거나 펼치고 회전하거나 50/50 분할 화면으로 전환해도 스테이지가 초기화되지 않습니다." },
-            { "icon": "🎮", "title": "게임패드·키보드 스마트 터치 자동 숨김", "desc": "외부 컨트롤러나 키보드 연결 시 화면 터치 버튼이 자동으로 숨겨지며, 화면을 터치하면 즉시 다시 나타납니다." },
-            { "icon": "🌡️", "title": "발열 케어 & 깔끔한 화면 복귀", "desc": "장시간 펼친 화면 플레이 시 해상도를 지능적으로 조절해 프레임을 유지하고, 화면 전환 후 가로 모드로 깔끔히 복귀합니다." },
-            { "icon": "🛡️", "title": "힌지 안전 배치 & 노치·작업표시줄 보호", "desc": "조작 버튼이 중앙 접힘선을 피하여 양쪽 엄지 영역에 배치되며 노치와 하단 작업 표시줄에 가려지지 않습니다." }
+            { "icon": "📱", "title": "분할 화면 & 폴더블 보스 HUD 정밀 개선", "desc": "50/50 분할 화면 및 1:1 · 4:3 · 16:10 폴더블 비율에서도 보스 체력바와 일시정지 버튼이 잘리지 않고 깔끔하게 배치됩니다." },
+            { "icon": "🔄", "title": "끊김 없는 폴드 전환 & 멀티 윈도우 유지", "desc": "플레이 중 화면을 접거나 펼치고 회전해도 스테이지가 초기화되지 않습니다." },
+            { "icon": "🎮", "title": "게임패드 · 키보드 · QR 폰 컨트롤러 지원", "desc": "외부 컨트롤러 연결 시 터치 버튼이 자동 숨김되며 화면을 터치하면 즉시 복구됩니다." },
+            { "icon": "🚩", "title": "공정한 1/1 체크포인트 & 타임어택 보스전", "desc": "체크포인트당 무료 부활 1회와 200스테이지 균형 목표, 보스전 추가 시간 옵션을 제공합니다." },
+            { "icon": "🌡️", "title": "발열 케어 & 힌지 안전 터치 배치", "desc": "장시간 플레이에서도 부드러운 60/120FPS와 중앙 힌지를 피한 편안한 조작감을 유지합니다." }
         ]
     },
     "ja": {
-        "title": "📱 v1.8.3 — 折りたたみ＆大画面アダプティブ版",
-        "subtitle": "1:1・4:3・16:10の歪みゼロ表示、シームレスな開閉・分割画面対応、コントローラー接続時の自動UI最適化が登場！",
+        "title": "🚀 v1.8.4 — 折りたたみ・タブレット・TV 正式リリース版",
+        "subtitle": "50/50分割画面でのボスHUD最適化、1:1・4:3・16:10歪みゼロ表示、タイムアタック＆全端末クラウド同期！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "📱", "title": "折りたたみ＆大画面フルアダプティブ対応", "desc": "1:1・10:9・4:3・16:10・21:9の全画面表示に加え、3:4縦回転や分割画面では洗練されたサイバーフレームで歪みなく描画します。" },
-            { "icon": "🔄", "title": "開閉・回転・マルチウィンドウの完全継続", "desc": "プレイ中に端末を折りたたんだり開いたり、50/50分割画面で別アプリに切り替えてもステージがリセットされません。" },
-            { "icon": "🎮", "title": "ゲームパッド＆キーボード自動切替", "desc": "コントローラーやキーボード操作時はタッチボタンを自動非表示にし、画面タッチで即座にタッチ操作へ戻せます。" },
-            { "icon": "🌡️", "title": "発熱制御＆全画面オーバーレイ復帰強化", "desc": "長時間の展開プレイでも温度状態に応じて負荷を自動調整し、安定した60/120FPSと横画面復帰を実現しました。" },
-            { "icon": "🛡️", "title": "ヒンジ回避エルゴノミクス＆安全領域", "desc": "操作ボタンが中央の折り目を避けて左右の親指ゾーンに配置され、ノッチやタスクバーとも重なりません。" }
+            { "icon": "📱", "title": "分割画面＆折りたたみ対応ボスHUD強化", "desc": "50/50分割ウィンドウや1:1・4:3・16:10大画面でもボスHPバーやポーズボタンが画面外にはみ出さず美しく配置されます。" },
+            { "icon": "🔄", "title": "開閉・回転の完全シームレス継続", "desc": "プレイ中に画面を開閉・回転してもステージがリセットされません。" },
+            { "icon": "🎮", "title": "ゲームパッド＆QRスマホコントローラー対応", "desc": "コントローラーやキーボード操作時はタッチボタンを自動非表示にし、画面タッチで即戻せます。" },
+            { "icon": "🚩", "title": "公平な1/1チェックポイント＆制限時間ステージ", "desc": "各旗で1回の無料復活、全200面のバランス目標、ボス戦の戦略的延長ボーナスを搭載。" },
+            { "icon": "🌡️", "title": "発熱制御＆ヒンジ回避エルゴノミクス", "desc": "長時間の展開プレイでも安定した60/120FPSと中央折り目を避けた操作配置を実現。" }
         ]
     },
     "zh": {
-        "title": "📱 v1.8.3 — 折叠屏与大屏自适应专业版",
-        "subtitle": "零拉伸 1:1 / 4:3 / 16:10 折叠屏全屏适配、开合分屏无缝续玩、外设手柄智能隐藏触控与温控稳帧全面升级！",
+        "title": "🚀 v1.8.4 — 折叠屏 · 平板 · Android TV 正式版",
+        "subtitle": "优化 50/50 分屏 Boss 血条布局、1:1 / 4:3 / 16:10 折叠屏零拉伸视野、限时首领战与跨设备云端同步！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "📱", "title": "折叠屏与大屏全比例零拉伸适配", "desc": "完美覆盖 1:1、10:9、4:3、16:10 与 21:9 屏幕全屏视野；在 3:4 竖屏与分屏下呈现精美赛博边框。" },
-            { "icon": "🔄", "title": "折叠展开与多窗口无缝连续体验", "desc": "关卡进行中折叠、展开、旋转屏幕或切换 50/50 分屏焦点，绝不重启关卡、丢失进度或触控错位。" },
-            { "icon": "🎮", "title": "外接手柄与键盘智能隐藏触控", "desc": "连接手柄或键盘时自动隐藏屏幕虚拟按键并支持全菜单操控，轻触屏幕即可随时恢复触控按钮。" },
-            { "icon": "🌡️", "title": "智能温控稳帧与横屏平滑恢复", "desc": "大屏长时游玩自动调节渲染负载防过热掉帧，全屏弹层关闭后立即稳定恢复舒适横屏视野。" },
-            { "icon": "🛡️", "title": "折痕避让布局与挖孔任务栏安全区", "desc": "按键稳固分布于左右拇指舒适区并避开中央折痕，同时全面适配刘海挖孔、手势条与常驻任务栏。" }
+            { "icon": "📱", "title": "分屏与折叠屏 Boss 界面全面优化", "desc": "在 50/50 并排分屏与 1:1 / 4:3 / 16:10 屏幕中自动折叠换行，确保 Boss 血条与暂停按钮清晰不遮挡。" },
+            { "icon": "🔄", "title": "折叠展开与旋转屏幕无缝续航", "desc": "关卡进行中折叠、展开或旋转设备绝不重启关卡、不丢失进度。" },
+            { "icon": "🎮", "title": "手柄 · 键盘 · 二维码手机手柄智能切换", "desc": "连接手柄或键盘自动隐藏虚拟按键，轻触屏幕随时一键恢复触控操作。" },
+            { "icon": "🚩", "title": "公平 1/1 存档点与限时首领挑战", "desc": "每个存档旗享 1 次免费复活，全 200 关目标均衡并支持限时关卡策略延长时间。" },
+            { "icon": "🌡️", "title": "智能温控稳帧与折痕避让触控", "desc": "大屏长时游玩智能保护 60/120 帧流畅度，按键贴合左右拇指避开中央折痕。" }
         ]
     },
     "ru": {
-        "title": "📱 v1.8.3 — Адаптация для складных и больших экранов",
-        "subtitle": "Идеальная картинка без растяжения на 1:1, 4:3 и 16:10, плавный переход при раскрытии экрана и умное скрытие сенсорных кнопок!",
+        "title": "🚀 v1.8.4 — Релиз для складных экранов, планшетов и TV",
+        "subtitle": "Улучшенный HUD босса для режима разделённого экрана 50/50, чёткая картинка 1:1 / 4:3 / 16:10 и облачная синхронизация!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "📱", "title": "Полная поддержка складных экранов 1:1, 4:3 и 16:10", "desc": "Чёткая картинка без искажений на любых пропорциях, а в 3:4 и разделённом экране — стильная кибер-рамка вместо чёрных полос." },
-            { "icon": "🔄", "title": "Непрерывная игра при складывании и мультиокне", "desc": "Складывайте, раскрывайте и поворачивайте устройство прямо на уровне без перезапуска игры и смещения касаний." },
-            { "icon": "🎮", "title": "Автоскрытие кнопок для геймпада и клавиатуры", "desc": "При подключении геймпада или клавиатуры сенсорные кнопки автоматически скрываются и возвращаются при касании экрана." },
-            { "icon": "🌡️", "title": "Контроль нагрева и чёткий возврат в альбом", "desc": "Умное масштабирование бережёт стабильные 60/120 FPS на большом экране и мгновенно возвращает горизонтальный вид." },
-            { "icon": "🛡️", "title": "Безопасная зона сгиба и вырезов экрана", "desc": "Кнопки управления удобно размещены по краям вдали от линии сгиба и никогда не перекрываются вырезами или панелью задач." }
+            { "icon": "📱", "title": "Чёткий HUD босса для разделённого экрана 50/50", "desc": "Полоса здоровья босса, счёт и кнопка паузы компактно переносятся и всегда видны на складных экранах 1:1, 4:3, 16:10 и в мультиокне." },
+            { "icon": "🔄", "title": "Непрерывная игра при складывании и повороте", "desc": "Складывайте, раскрывайте и поворачивайте устройство прямо на уровне без перезапуска." },
+            { "icon": "🎮", "title": "Умный геймпад, клавиатура и QR-контроллер", "desc": "При использовании геймпада или клавиатуры сенсорные кнопки скрываются, а при касании экрана возвращаются." },
+            { "icon": "🚩", "title": "Честные чекпоинты 1/1 и таймер боссов", "desc": "1 бесплатное возрождение на флаге, сбалансированные 200 уровней и тактическое продление времени." },
+            { "icon": "🌡️", "title": "Контроль нагрева и безопасная зона сгиба", "desc": "Стабильные 60/120 FPS в долгих сессиях и удобное расположение кнопок вдали от линии сгиба." }
         ]
     },
     "it": {
-        "title": "📱 v1.8.3 — Edizione Adattiva Pieghevoli e Grandi Schermi",
-        "subtitle": "Supporto perfetto 1:1, 4:3 e 16:10 senza distorsioni, continuità piega/apri e controlli intelligenti per controller!",
+        "title": "🚀 v1.8.4 — Edizione Globale Pieghevoli, Tablet & Android TV",
+        "subtitle": "HUD Boss ottimizzato per split-screen 50/50, supporto 1:1 / 4:3 / 16:10 senza distorsioni e sincronizzazione cloud completa!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "📱", "title": "Schermi Pieghevoli & Grandi Senza Distorsioni", "desc": "Visualizzazione a tutto schermo su 1:1, 10:9, 4:3, 16:10 e 21:9, con cornice cyber stilizzata in 3:4 e split-screen." },
-            { "icon": "🔄", "title": "Continuità Istantanea Piega, Ruota e Split-Screen", "desc": "Passa tra schermo esterno, interno e finestra 50/50 durante la partita senza mai riavviare il livello." },
-            { "icon": "🎮", "title": "Gamepad & Tastiera: Nascondi Touch Automatico", "desc": "Collega controller o tastiera per nascondere i tasti touch su schermo; tocca lo schermo in ogni momento per riattivarli." },
-            { "icon": "🌡️", "title": "Controllo Termico & Ritorno Fluido in Orizzontale", "desc": "Scala la risoluzione in modo intelligente nelle sessioni lunghe e ripristina subito l'orientamento orizzontale sui telefoni." },
-            { "icon": "🛡️", "title": "Ergonomia Anti-Piega & Protezione Notch/Barre", "desc": "Controlli posizionati lontano dalla piega centrale e protetti da fori fotocamera, barra dei gesti e taskbar." }
+            { "icon": "📱", "title": "HUD Boss Perfezionato per Split-Screen 50/50", "desc": "Barra vita Boss, punteggio e pulsante pausa si adattano in modo ordinato in finestra divisa 50/50 e su schermi pieghevoli 1:1, 4:3 e 16:10." },
+            { "icon": "🔄", "title": "Continuità Istantanea Piega & Ruota", "desc": "Apri, chiudi o ruota il dispositivo durante la partita senza mai riavviare il livello." },
+            { "icon": "🎮", "title": "Controller, Tastiera & Gamepad QR Smart", "desc": "Connessione automatica per gamepad o tastiera con tasti touch a scomparsa istantanea." },
+            { "icon": "🚩", "title": "Checkpoint Equi 1/1 & Sfide a Tempo", "desc": "1 rinascita gratuita per bandierina, 200 livelli ribilanciati e bonus tempo strategici contro i Boss." },
+            { "icon": "🌡️", "title": "Stabilità Termica & Ergonomia Anti-Piega", "desc": "Framerate fluido a 60/120 FPS e comandi posizionati lontano dalla piega centrale." }
         ]
     },
     "es": {
-        "title": "📱 v1.8.3 — Edición Adaptativa para Plegables y Pantallas Grandes",
-        "subtitle": "Soporte sin deformación en 1:1, 4:3 y 16:10, continuidad al plegar/desplegar, mando inteligente y pantalla dividida impecable.",
+        "title": "🚀 v1.8.4 — Edición Global para Plegables, Tablet y Android TV",
+        "subtitle": "HUD de Jefes optimizado en pantalla dividida 50/50, formato 1:1 / 4:3 / 16:10 sin estiramientos y sincronización en la nube.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "📱", "title": "Pantallas Plegables y Grandes Sin Estiramientos", "desc": "Pantalla completa real en 1:1, 10:9, 4:3, 16:10 y 21:9, y marco ciber estilizado al rotar a 3:4 o en pantalla dividida." },
-            { "icon": "🔄", "title": "Continuidad Total al Plegar y Multiventana", "desc": "Pliega, despliega, gira o cambia de app en vista 50/50 sin reiniciar el nivel ni desalinear los controles." },
-            { "icon": "🎮", "title": "Ocultado Automático con Mando o Teclado", "desc": "Al usar mando o teclado se ocultan los botones táctiles automáticamente; toca la pantalla cuando quieras para recuperarlos." },
-            { "icon": "🌡️", "title": "Estabilidad Térmica y Recuperación Horizontal", "desc": "Mantiene 60/120 FPS estables en sesiones largas desplegadas y devuelve el móvil al instante al modo horizontal." },
-            { "icon": "🛡️", "title": "Ergonomía Lejos del Pliegue y Muescas", "desc": "Controles cómodos en las esquinas inferiores lejos de la bisagra central, barras del sistema y cámaras." }
+            { "icon": "📱", "title": "HUD de Jefes Perfecto en Pantalla Dividida 50/50", "desc": "La barra del Jefe, la puntuación y el botón de pausa se ajustan limpiamente en vista 50/50 y pantallas plegables 1:1, 4:3 y 16:10." },
+            { "icon": "🔄", "title": "Continuidad Total al Plegar y Rotar", "desc": "Pliega, despliega o gira tu dispositivo en medio de un nivel sin perder tu progreso ni reiniciar." },
+            { "icon": "🎮", "title": "Mando, Teclado y Control QR Inteligente", "desc": "Oculta los botones táctiles automáticamente al usar mando o teclado; toca la pantalla para recuperarlos." },
+            { "icon": "🚩", "title": "Puntos de Control 1/1 y Jefes Contrarreloj", "desc": "1 reaparición gratuita por bandera, 200 niveles equilibrados y extensiones de tiempo tácticas." },
+            { "icon": "🌡️", "title": "Control Térmico y Ergonomía sin Pliegue", "desc": "Rendimiento estable a 60/120 FPS con botones alejados de la bisagra central y recortes." }
         ]
     },
     "fr": {
-        "title": "📱 v1.8.3 — Édition Adaptative Pliables & Grands Écrans",
-        "subtitle": "Affichage sans étirement en 1:1, 4:3 et 16:10, continuité pliage/dépliage instantanée et masquage tactile avec manette !",
+        "title": "🚀 v1.8.4 — Édition Mondiale Pliables, Tablettes & Android TV",
+        "subtitle": "HUD Boss ajusté pour l'écran partagé 50/50, affichage 1:1 / 4:3 / 16:10 sans déformation et synchronisation cloud complète !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "📱", "title": "Pliables & Grands Écrans Sans Déformation", "desc": "Plein écran fluide en 1:1, 10:9, 4:3, 16:10 et 21:9, avec encadrement cyber soigné en portrait 3:4 et écran partagé." },
-            { "icon": "🔄", "title": "Continuité Pliage, Rotation & Multi-Fenêtre", "desc": "Pliez, dépliez, tournez ou utilisez le partage 50/50 en plein niveau sans redémarrer ni perdre vos commandes." },
-            { "icon": "🎮", "title": "Manette & Clavier : Masquage Tactile Auto", "desc": "Branchez une manette ou un clavier pour masquer les boutons tactiles et naviguez partout ; touchez l'écran pour les réafficher." },
-            { "icon": "🌡️", "title": "Gestion Thermique & Retour Paysage Fluide", "desc": "Ajuste la charge graphique lors des longues sessions dépliées et rétablit instantanément le paysage après chaque fenêtre." },
-            { "icon": "🛡️", "title": "Ergonomie Hors Pliure & Zones Sûres", "desc": "Commandes ancrées loin de la charnière centrale et respectant encoches, barres de gestes et barres des tâches." }
+            { "icon": "📱", "title": "HUD Boss Optimisé en Écran Partagé 50/50", "desc": "La jauge du Boss, le score et le bouton pause s'organisent proprement en vue 50/50 et sur écrans pliables 1:1, 4:3 et 16:10." },
+            { "icon": "🔄", "title": "Continuité Instantanée Pliage & Rotation", "desc": "Pliez, dépliez ou pivotez votre appareil en plein niveau sans jamais redémarrer la partie." },
+            { "icon": "🎮", "title": "Manette, Clavier & Contrôleur QR Intelligent", "desc": "Masquage automatique des touches tactiles avec une manette ou un clavier ; touchez l'écran pour les réafficher." },
+            { "icon": "🚩", "title": "Points de Contrôle 1/1 & Défis Chronométrés", "desc": "1 réapparition gratuite par drapeau, 200 niveaux équilibrés et bonus de temps tactiques face aux Boss." },
+            { "icon": "🌡️", "title": "Stabilité Thermique & Ergonomie Hors Pliure", "desc": "Fluidité constante à 60/120 FPS avec commandes éloignées de la charnière centrale." }
         ]
     }
 };
