@@ -7587,123 +7587,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.6" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.7" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🚀 v1.8.6 — Tablet Asansör Kamerası, TV Duvar & Kumanda İyileştirmesi",
-        "subtitle": "Tabletlerde ve katlanabilir cihazlarda alt bölüm asansörü artık ipeksi kayıyor; Android TV kumanda zıplaması, duvar tırmanışı ve menü geçişleri kusursuzlaştı!",
+        "title": "🚀 v1.8.7 — Akıllı Güncelleme Doğrulama, TV Rehberi & iPhone Kumandası",
+        "subtitle": "Sürüm güncellemeleri artık yalnızca mağazada gerçekten hazır olduğunda bildirilir; Philips & Android TV başlangıç rehberi güçlendirildi ve iPhone Safari telefon kumandası tam ekranla kusursuzlaştı!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🛗", "title": "Tablet & Katlanabilir Alt Bölüm Asansör Kamerası", "desc": "Tabletlerde asansörle yeraltı görev odasına inip çıkarken kamera artık alt kontrollerin arkasında kaymaz; üst kat görüntüsü taşmaz ve geçiş pürüzsüz olur." },
-            { "icon": "📺", "title": "Android TV Akıllı Zıplama & Çift Duvar Zıplaması", "desc": "Kumandada tek başparmakla yön + ▲ zıplama belleği uzatıldı; iki duvar arası dikey bacalarda duvarlar arası sekme, tek duvarlarda ise kolay tırmanış ayrıştırıldı." },
-            { "icon": "🛡️", "title": "Oyun Sonu & Zafer Ekranında Kazara Tıklama Koruması", "desc": "Bölüm bittiğinde veya kalbin bittiğinde yarım saniyelik kumanda/gamepad koruması sayesinde kazara Yeniden Dene veya Çıkış'a basılmaz." },
-            { "icon": "🎯", "title": "Yeraltı Görev Odasında Üst Kat Düşman Disiplini", "desc": "Karakter yeraltı görev sahnesindeyken üst kattaki düşmanlar ateş etmez ve gizli tuzaklar yeraltına sızmaz." },
-            { "icon": "🌍", "title": "Küresel Varsayılan Dil & Katlanabilir Uyum", "desc": "Tüm arayüz yedek metinleri uluslararası İngilizce ile bütünleştirildi ve ekran boyutu değişimlerinde sahne daima tam ortalanır." }
+            { "icon": "🛡️", "title": "Resmi Mağaza Güncelleme Doğrulaması", "desc": "Güncelleme penceresi artık yalnızca sizin cihazınız ve dağıtım kanalınız için mağazada gerçekten yeni sürüm indirilmeye hazır olduğunda görünür; erken veya yanlış yönlendirme olmaz." },
+            { "icon": "📺", "title": "Philips & Tüm Android TV'lerde Güvenilir Kumanda Rehberi", "desc": "Telefon Oyun Kolu başlangıç kılavuzu artık her uyumlu Android TV'de güvenle görünür; 'Daha Sonra Hatırlat' veya 'Bir Daha Sorma' seçenekleriyle kolayca yönetilir." },
+            { "icon": "📱", "title": "iPhone Safari Yatay Telefon Kumandası Hizalaması", "desc": "iPhone'u yan tutarken yön ve aksiyon tuşları artık tam alt köşelere sabitlenir ve kontrol alanı en ergonomik konuma yerleşir." },
+            { "icon": "🔄", "title": "Animasyonlu Yatay Tutma Hatırlatıcısı", "desc": "Telefon kumandasına dikey konumda bağlandığınızda üstte zarif ve kapanabilir dönen telefon rehberi görünür; yataya çevirdiğiniz an otomatik gizlenir." },
+            { "icon": "⛶", "title": "Her An Erişilebilir Tam Ekran Düğmesi", "desc": "Telefon kumandasının üst çubuğuna hem web tarayıcısı hem iPhone Safari uyumlu Tam Ekran Aç / Kapat düğmesi ve tam ekran ipucu eklendi." }
         ]
     },
     "en": {
-        "title": "🚀 v1.8.6 — Tablet Elevator Camera & TV Control Precision",
-        "subtitle": "Subterranean elevator rides on tablets and foldables now glide with crystal clarity, alongside smarter Android TV wall jumps, remote arcs & anti-misclick menu guards!",
+        "title": "🚀 v1.8.7 — Verified Updates, TV Pairing Guide & iPhone Gamepad Polish",
+        "subtitle": "Update alerts now appear strictly when your Play Store update is truly ready, Android TV pairing prompts reliably show across Philips & Smart TVs, and the iPhone Safari gamepad fits like a native controller!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🛗", "title": "Seamless Tablet & Foldable Sub-Chamber Elevator", "desc": "Descending or ascending the elevator on tablets now smoothly tracks your cabin and frames the underground chamber cleanly above touch controls with zero upper-floor bleed." },
-            { "icon": "📺", "title": "Refined Android TV Remote Arc & Smart Wall Jump", "desc": "Single-thumb direction memory before ▲ Jump reaches higher, while dual-wall shafts rebound wall-to-wall cleanly and single walls climb smoothly." },
-            { "icon": "🛡️", "title": "Anti-Misclick Menu Guard on Result Screens", "desc": "A brief grace shield and held-button latch on Victory, Pause, and Retry screens prevent accidental clicks from TV remotes or gamepads." },
-            { "icon": "🎯", "title": "Clean Floor Isolation Underground", "desc": "Surface sentinels and drones wait above ground while you complete underground missions, and collapsed traps stay out of the cavern." },
-            { "icon": "🌍", "title": "Unified Global Language & Foldable Alignment", "desc": "Consistent English fallbacks across all UI views and instant camera framing whenever unfolding or resizing your screen." }
+            { "icon": "🛡️", "title": "Verified Store Update Matching", "desc": "Update prompts now appear strictly when Google Play confirms an update is live for your account and channel — zero premature redirects." },
+            { "icon": "📺", "title": "Reliable Android TV Phone-Gamepad Welcome", "desc": "Philips and Smart Android TVs now reliably show the Phone Gamepad pairing showcase with clear 'Remind Me Later' and 'Don't Ask Again' options." },
+            { "icon": "📱", "title": "iPhone Safari Landscape Button Anchoring", "desc": "Directional arrows and action buttons stay locked cleanly to the lower corners in iPhone Safari landscape instead of drifting toward the center." },
+            { "icon": "🔄", "title": "Animated Landscape Rotation Prompt", "desc": "Entering the phone gamepad in portrait displays a sleek, dismissible rotating-phone animation that hides automatically as soon as you turn sideways." },
+            { "icon": "⛶", "title": "Always-Visible Fullscreen Toggle", "desc": "The top bar now features an accessible Enter / Exit Fullscreen button across mobile browsers along with a handy Safari fullscreen tip for iPhone." }
         ]
     },
     "ko": {
-        "title": "🚀 v1.8.6 — 태블릿 엘리베이터 카메라 & TV 조작 정밀 업그레이드",
-        "subtitle": "태블릿 및 폴더블 기기에서 지하 엘리베이터 카메라가 매끄럽게 고정되며, Android TV 벽 점프·아크 점프·메뉴 오작동 방지가 강화되었습니다!",
+        "title": "🚀 v1.8.7 — 스토어 업데이트 정밀 확인, TV 안내 및 iPhone 패드 개선",
+        "subtitle": "실제 다운로드 가능한 업데이트만 안내하며, Philips 등 Android TV 폰 게임패드 시작 안내와 iPhone Safari 가로 배치 및 전체 화면 버튼이 강화되었습니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🛗", "title": "태블릿·폴더블 지하 엘리베이터 카메라 개선", "desc": "지하 미션 방 이동 시 화면이 터치 버튼 아래로 밀리거나 윗층 배경이 겹치지 않고 부드럽게 이어집니다." },
-            { "icon": "📺", "title": "Android TV 스마트 아크 & 이중 벽 점프 분리", "desc": "한 손가락 방향 + ▲ 점프 기억 시간이 넉넉해졌고, 양벽 수직 통로 반동과 단일 벽 오르기가 정확히 구분됩니다." },
-            { "icon": "🛡️", "title": "결과 화면 실수 클릭 방지 보호막", "desc": "게임 오버나 클리어 순간 0.48초 보호와 버튼 홀드 방지로 리모컨/패드 오입력을 막아줍니다." },
-            { "icon": "🎯", "title": "지하 미션 층간 적 공격 격리", "desc": "지하 구역에 있을 때 지상 적이 쏘거나 천장 트랩이 지하로 침범하지 않습니다." },
-            { "icon": "🌍", "title": "글로벌 영어 폴백 통일 & 폴더블 정렬", "desc": "모든 UI 기본 언어가 깔끔한 영어로 통일되고 화면 전환 시 카메라가 즉시 정렬됩니다." }
+            { "icon": "🛡️", "title": "정확한 스토어 업데이트 확인", "desc": "Google Play에 실제 업데이트가 준비된 경우에만 알림을 표시하여 잘못된 업데이트 안내를 완전히 방지합니다." },
+            { "icon": "📺", "title": "Philips 등 모든 Android TV 폰 게임패드 안내", "desc": "TV 첫 실행 시 폰 게임패드 연결 안내가 안정적으로 표시되며 '나중에 알림'과 '다시 묻지 않기'를 간편하게 선택할 수 있습니다." },
+            { "icon": "📱", "title": "iPhone Safari 가로 방향 버튼 하단 고정", "desc": "iPhone Safari 가로 모드에서 방향키와 액션 버튼이 화면 중앙으로 밀리지 않고 좌우 하단 모서리에 깔끔하게 고정됩니다." },
+            { "icon": "🔄", "title": "가로 회전 애니메이션 가이드", "desc": "세로로 폰 게임패드에 접속하면 회전 애니메이션 안내가 나타나고, 가로로 돌리면 자동으로 사라집니다." },
+            { "icon": "⛶", "title": "상시 전체 화면 전환 버튼", "desc": "모든 모바일 브라우저에서 사용할 수 있는 전체 화면 열기/닫기 버튼과 iPhone Safari 전용 전체 화면 팁이 추가되었습니다." }
         ]
     },
     "ja": {
-        "title": "🚀 v1.8.6 — タブレット昇降機カメラ＆TV操作精密アップデート",
-        "subtitle": "タブレットや折りたたみ端末での地下エレベーター移動が滑らかになり、Android TVの壁ジャンプや誤操作防止もさらに洗練されました！",
+        "title": "🚀 v1.8.7 — 更新確認の最適化・TVガイド＆iPhoneコントローラー刷新",
+        "subtitle": "実際にストアで更新可能な時だけお知らせし、Philips等のAndroid TVでの案内表示とiPhone Safariの横向き操作・全画面ボタンを大幅に改善しました！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🛗", "title": "タブレット＆折りたたみ向け地下昇降機カメラ", "desc": "地下エリアへの移動時にカメラがタッチ操作の裏へズレたり地上層が映り込む問題を解消し、滑らかに追従します。" },
-            { "icon": "📺", "title": "Android TV スマートジャンプ＆壁キック改善", "desc": "方向キー＋▲の記憶時間を最適化し、狭い二枚壁では左右へ大きく跳ね、単一の壁では登りやすくなりました。" },
-            { "icon": "🛡️", "title": "リザルト画面での誤クリック防止ガード", "desc": "クリアやゲームオーバー直後のボタン連打・長押しによる意図しない決定を自動で防ぎます。" },
-            { "icon": "🎯", "title": "地下ミッション中の階層分離を徹底", "desc": "地下探索中に地上の敵が攻撃したり崩落床が地下へ落ち込むことがなくなりました。" },
-            { "icon": "🌍", "title": "グローバル標準言語の統一＆画面追従", "desc": "すべてのUIフォールバック表示が英語基準で統一され、画面サイズ変更時もカメラが即座に安定します。" }
+            { "icon": "🛡️", "title": "正確なストア更新チェック", "desc": "Google Playで実際にアップデートが配信されている時のみ通知を表示し、早すぎる更新案内を防ぎます。" },
+            { "icon": "📺", "title": "Philips対応・Android TVスマホゲームパッド案内", "desc": "起動時のスマホゲームパッド紹介が確実に表示され、「あとで通知」「今後表示しない」から自由に選べます。" },
+            { "icon": "📱", "title": "iPhone Safari横向きレイアウト修正", "desc": "iPhoneを横向きにした際、十字キーやアクションボタンが中央へ寄らず左右下隅にしっかり配置されます。" },
+            { "icon": "🔄", "title": "横向き推奨アニメーションガイド", "desc": "縦向きで接続すると回転アニメ付きの控えめな案内を表示し、横向きにした瞬間に自動で非表示になります。" },
+            { "icon": "⛶", "title": "いつでも使える全画面切替ボタン", "desc": "上部バーに全画面の開始・終了ボタンとiPhone Safari向けのすっきり全画面ヒントを搭載しました。" }
         ]
     },
     "zh": {
-        "title": "🚀 v1.8.6 — 平板升降机镜头与 TV 操控精调版",
-        "subtitle": "全面修复平板与折叠屏进入地下室时的镜头偏移，并精细调校 Android TV 墙跳、单手弧线跳及防误触菜单！",
+        "title": "🚀 v1.8.7 — 精准更新校验、TV 引导与 iPhone 手柄横屏优化",
+        "subtitle": "仅在商店真正可下载更新时才提示，修复 Philips 等 Android TV 手机手柄引导显示，并全面优化 iPhone Safari 横屏布局与全屏按钮！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🛗", "title": "平板与折叠屏地下升降机丝滑镜头", "desc": "乘坐升降机前往地下任务区时镜头平稳过渡，不会滑入触控按键下方，也彻底屏蔽地上层杂影。" },
-            { "icon": "📺", "title": "Android TV 智能弧线与双墙跳优化", "desc": "延长遥控器单手按方向后跳起的记忆窗口，双墙竖井爽快对蹬，单面墙攀爬更稳健。" },
-            { "icon": "🛡️", "title": "结算界面防误触与手柄锁防连点", "desc": "通关或失败瞬间加入短暂防护并锁定长按状态，避免手柄或遥控器误点重开或退出。" },
-            { "icon": "🎯", "title": "地下空间纯净战斗隔离", "desc": "玩家身处地下任务房时，地上哨兵与无人机不会隔层开火，塌陷陷阱也不会落入地下。" },
-            { "icon": "🌍", "title": "全局默认英语统一与画面居中", "desc": "统一界面英文后备文本，折叠开合与切换尺寸时镜头自动居中不偏移。" }
+            { "icon": "🛡️", "title": "商店更新精准校验", "desc": "仅当 Google Play 确认当前频道与设备确实可更新时才弹出更新提醒，彻底杜绝误报。" },
+            { "icon": "📺", "title": "Philips 及 Android TV 手机手柄引导", "desc": "开机更稳定地展示手机手柄连接引导，并提供清晰的“稍后提醒”与“不再提示”按钮。" },
+            { "icon": "📱", "title": "iPhone Safari 横屏按键边角锁定", "desc": "修复 iPhone Safari 横屏握持时方向键与技能键向屏幕中间漂移的问题，按键稳稳贴合底部两侧。" },
+            { "icon": "🔄", "title": "横屏旋转动画提醒", "desc": "竖屏进入手机手柄时会显示精致的旋转手机动画提示，横屏后自动隐藏。" },
+            { "icon": "⛶", "title": "便捷全屏切换按钮", "desc": "顶部栏新增全屏进入/退出按钮，并为 iPhone Safari 提供直观的隐藏工具栏全屏提示。" }
         ]
     },
     "ru": {
-        "title": "🚀 v1.8.6 — Камера лифта на планшетах и точность TV-пульта",
-        "subtitle": "Плавный спуск и подъём камеры в подземную зону на планшетах и складных экранах, улучшенные прыжки от стен на Android TV и защита меню от случайных нажатий!",
+        "title": "🚀 v1.8.7 — Точная проверка обновлений, ТВ-гид и геймпад для iPhone",
+        "subtitle": "Окно обновления теперь появляется только при реальной доступности в магазине; улучшен запуск подсказки на Philips и Android TV, а также раскладка и полный экран в Safari на iPhone!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🛗", "title": "Безупречная камера лифта на планшетах", "desc": "При спуске в подземную миссию сцена больше не уезжает под сенсорные кнопки и не перекрывается верхним ярусом." },
-            { "icon": "📺", "title": "Умный прыжок с пульта и отскок от стен", "desc": "Расширена память направления перед прыжком ▲, а в двойных шахтах герой уверенно отталкивается между стенами." },
-            { "icon": "🛡️", "title": "Защита от случайного нажатия в меню", "desc": "Краткая задержка при появлении экрана победы или поражения защищает пульт и геймпад от ложного выбора." },
-            { "icon": "🎯", "title": "Чистая изоляция подземной зоны", "desc": "Враги на поверхности не стреляют сквозь потолок в пещеру, а ловушки не падают на нижний уровень." },
-            { "icon": "🌍", "title": "Единый международный английский и баланс экрана", "desc": "Резервные строки интерфейса приведены к английскому, а камера мгновенно подстраивается под любое соотношение сторон." }
+            { "icon": "🛡️", "title": "Надёжная проверка обновлений Google Play", "desc": "Уведомление об обновлении показывается только тогда, когда новая версия действительно готова к загрузке для вашего канала и устройства." },
+            { "icon": "📺", "title": "Стабильная подсказка геймпада на Philips и Android TV", "desc": "Приветственное окно телефонного геймпада надёжно появляется на ТВ с кнопками «Напомнить позже» и «Больше не спрашивать»." },
+            { "icon": "📱", "title": "Идеальная горизонтальная раскладка на iPhone Safari", "desc": "Стрелки и кнопки действий в альбомной ориентации Safari теперь чётко закреплены в нижних углах и не смещаются к центру." },
+            { "icon": "🔄", "title": "Анимация поворота телефона", "desc": "При открытии пульта в портретной ориентации появляется аккуратная анимация поворота, которая автоматически исчезает при перевороте." },
+            { "icon": "⛶", "title": "Кнопка полного экрана всегда под рукой", "desc": "В верхнюю панель добавлена кнопка входа и выхода из полноэкранного режима вместе с понятным советом для iPhone Safari." }
         ]
     },
     "it": {
-        "title": "🚀 v1.8.6 — Fotocamera Ascensore Tablet & Precisione Controlli TV",
-        "subtitle": "Discesa fluida nell'area sotterranea su tablet e pieghevoli, salto tra doppie pareti ottimizzato su Android TV e protezione anti-clic accidentali nei menu!",
+        "title": "🚀 v1.8.7 — Verifica Aggiornamenti, Guida TV & Gamepad iPhone",
+        "subtitle": "Gli avvisi di aggiornamento appaiono solo quando pronti nello Store; guida Gamepad TV più affidabile su Philips e layout orizzontale perfetto su iPhone Safari!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🛗", "title": "Ascensore Sotterraneo Fluido su Tablet", "desc": "La visuale segue dolcemente la cabina senza scivolare sotto i comandi touch né mostrare il livello superiore." },
-            { "icon": "📺", "title": "Salto Smart Arc e Doppie Pareti su Android TV", "desc": "Memoria direzionale potenziata per il telecomando e distinzione netta tra arrampicata su muro singolo e rimbalzo tra due pareti." },
-            { "icon": "🛡️", "title": "Protezione Anti-Errore nei Menu Finali", "desc": "Un breve blocco e il filtro sui tasti tenuti premuti evitano conferme involontarie a fine partita su gamepad o telecomando." },
-            { "icon": "🎯", "title": "Isolamento Pulito delle Aree Sotterranee", "desc": "I nemici in superficie non attaccano attraverso i piani mentre esplori le caverne." },
-            { "icon": "🌍", "title": "Lingua Inglese Globale Coerente", "desc": "Testi di riserva unificati in inglese internazionale e inquadratura sempre centrata su schermi pieghevoli." }
+            { "icon": "🛡️", "title": "Verifica Reale nello Store", "desc": "La finestra di aggiornamento compare solo quando Google Play conferma che una nuova versione è effettivamente disponibile per il tuo canale." },
+            { "icon": "📺", "title": "Guida Gamepad Smartphone Affidabile su TV", "desc": "I TV Philips e Android TV mostrano in modo affidabile l'invito iniziale con le opzioni 'Ricordamelo dopo' e 'Non chiedere più'." },
+            { "icon": "📱", "title": "Comandi Ancorati su iPhone Safari Orizzontale", "desc": "Frecce e tasti azione restano saldamente negli angoli inferiori in modalità orizzontale senza scivolare verso il centro." },
+            { "icon": "🔄", "title": "Promemoria Animato di Rotazione", "desc": "Aprendo il gamepad in verticale appare una elegante animazione di rotazione che scompare automaticamente girando il telefono." },
+            { "icon": "⛶", "title": "Pulsante Schermo Intero Sempre Visibile", "desc": "La barra superiore include ora un pratico pulsante Entra / Esci da schermo intero con suggerimento dedicato per iPhone Safari." }
         ]
     },
     "es": {
-        "title": "🚀 v1.8.6 — Cámara de Ascensor en Tablets y Precisión Android TV",
-        "subtitle": "Descenso y ascenso sin saltos en la zona subterránea para tablets y plegables, rebote en paredes dobles refinado en Android TV y escudo antitoques accidentales!",
+        "title": "🚀 v1.8.7 — Verificación de Tienda, Guía TV y Mando en iPhone",
+        "subtitle": "Los avisos de actualización solo salen cuando ya está lista en Google Play; guía TV más fiable en Philips y diseño horizontal + pantalla completa perfectos en iPhone Safari!",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🛗", "title": "Ascensor Subterráneo Fluido en Tablets", "desc": "Al bajar en ascensor la cámara encuadra la caverna por encima de los controles táctiles sin mostrar el nivel superior." },
-            { "icon": "📺", "title": "Salto Smart Arc y Paredes Dobles en TV", "desc": "Mayor memoria direccional con un pulgar y rebote limpio entre paredes dobles frente a escalada en muro simple." },
-            { "icon": "🛡️", "title": "Escudo Anti-Pulsación en Pantallas Finales", "desc": "Evita reintentos o salidas accidentales con el mando o gamepad justo al ganar o perder un nivel." },
-            { "icon": "🎯", "title": "Aislamiento de Enemigos por Piso", "desc": "Los enemigos de la superficie ya no disparan hacia abajo ni caen trampas mientras estás en la misión subterránea." },
-            { "icon": "🌍", "title": "Inglés Global Unificado y Encuadre Plegable", "desc": "Textos globales coherentes y reajuste inmediato de cámara al abrir o rotar cualquier tablet o plegable." }
+            { "icon": "🛡️", "title": "Comprobación Real en Google Play", "desc": "El aviso de actualización solo aparece cuando la tienda confirma que la descarga ya está disponible para tu cuenta y canal." },
+            { "icon": "📺", "title": "Guía de Mando Móvil Fiable en Android TV", "desc": "Los televisores Philips y Android TV muestran de forma fiable el aviso inicial con botones claros de 'Recordar más tarde' y 'No volver a preguntar'." },
+            { "icon": "📱", "title": "Botones Anclados en iPhone Safari Horizontal", "desc": "Las direcciones y acciones permanecen en las esquinas inferiores en horizontal sin desplazarse hacia el centro." },
+            { "icon": "🔄", "title": "Recordatorio Animado para Girar el Móvil", "desc": "Al abrir el mando en vertical verás una animación elegante para girar el teléfono que se oculta sola al ponerlo en horizontal." },
+            { "icon": "⛶", "title": "Botón de Pantalla Completa Siempre Accesible", "desc": "La barra superior añade un botón claro para entrar o salir de pantalla completa y una práctica guía para iPhone Safari." }
         ]
     },
     "fr": {
-        "title": "🚀 v1.8.6 — Caméra Ascenseur Tablette & Précision Contrôles TV",
-        "subtitle": "Descente fluide vers la zone souterraine sur tablettes et pliables, rebond sur double paroi optimisé sur Android TV et protection anti-clic dans les menus !",
+        "title": "🚀 v1.8.7 — Vérification Store, Guide TV & Manette iPhone Safari",
+        "subtitle": "Les avis de mise à jour n'apparaissent que si la version est prête sur Google Play ; invite TV plus fiable sur Philips et ergonomie horizontale + plein écran sur iPhone Safari !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🛗", "title": "Ascenseur Souterrain Impeccable sur Tablette", "desc": "La caméra suit la cabine en douceur et cadre la grotte au-dessus des contrôles tactiles sans chevaucher la surface." },
-            { "icon": "📺", "title": "Saut Smart Arc & Double Paroi sur Android TV", "desc": "Mémoire directionnelle prolongée à un pouce et distinction nette entre escalade d'un mur et rebond entre deux parois." },
-            { "icon": "🛡️", "title": "Garde Anti-Erreur sur Écrans de Fin", "desc": "Une courte sécurité empêche les validations accidentelles avec la télécommande ou la manette en fin de niveau." },
-            { "icon": "🎯", "title": "Isolation Propre des Étages Souterrains", "desc": "Les ennemis de la surface cessent d'attaquer à travers le sol durant vos missions souterraines." },
-            { "icon": "🌍", "title": "Anglais International Cohérent", "desc": "Textes de secours harmonisés en anglais et recadrage fluide sur appareils pliables et tablettes." }
+            { "icon": "🛡️", "title": "Vérification Officielle sur Google Play", "desc": "La fenêtre de mise à jour s'affiche uniquement lorsque la boutique confirme qu'elle est réellement disponible pour votre canal." },
+            { "icon": "📺", "title": "Invite Manette Mobile Fiable sur Android TV", "desc": "Les TV Philips et Android TV affichent de façon fiable l'accueil Manette Mobile avec 'Rappeler plus tard' et 'Ne plus demander'." },
+            { "icon": "📱", "title": "Boutons Ancrés sur iPhone Safari Paysage", "desc": "Les touches directionnelles et d'action restent bien calées dans les coins inférieurs en mode paysage au lieu de dériver au centre." },
+            { "icon": "🔄", "title": "Rappel Animé d'Orientation Paysage", "desc": "En ouvrant la manette en portrait, une icône animée vous invite à pivoter le téléphone puis disparaît dès le passage à l'horizontale." },
+            { "icon": "⛶", "title": "Bouton Plein Écran Toujours Accessible", "desc": "La barre supérieure propose un bouton Entrer / Quitter le plein écran ainsi qu'une astuce dédiée pour iPhone Safari." }
         ]
     }
 };
