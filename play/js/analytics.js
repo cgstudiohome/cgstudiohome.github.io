@@ -355,6 +355,7 @@
             bannerAnnouncement: ""
         },
         lastFetchTime: 0,
+        rawVersionData: null,
 
         async fetchConfig() {
             const urls = [
@@ -366,6 +367,7 @@
                     const res = await fetch(url, { cache: 'no-store' });
                     if (!res.ok) continue;
                     const data = await res.json();
+                    this.rawVersionData = data;
                     if (data && data.remoteConfig) {
                         this.config = { ...this.config, ...data.remoteConfig };
                         console.log('[RemoteConfig] ✅ Canlı parametreler güncellendi:', this.config);
