@@ -5362,7 +5362,7 @@ window.MARINEXT_TUTORIAL_DATA = {
 
     window.applyMarinextExtendedUI = function (game) {
         if (!game) return;
-        const lang = game.lang || "tr";
+        const lang = game.lang || "en";
         const t = (key, vars) => window.getMarinextUiText(lang, key, vars);
         const setTxt = (id, txt) => {
             const el = document.getElementById(id);
@@ -7214,7 +7214,7 @@ window.MARINEXT_TUTORIAL_DATA = {
     window.translateMarinextGameText = function (rawText, langOverride) {
         if (rawText === undefined || rawText === null) return "";
         const str = String(rawText);
-        const lang = langOverride || (window.game && window.game.lang) || "tr";
+        const lang = langOverride || (window.game && window.game.lang) || "en";
         if (lang === "tr") {
             if (INGAME_TEXT_TABLE[str] && INGAME_TEXT_TABLE[str].tr) {
                 return INGAME_TEXT_TABLE[str].tr;
@@ -7587,123 +7587,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.5" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.6" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "📺 v1.8.5 — Android TV Akıcı Oynanış & Küresel İyileştirme",
-        "subtitle": "Android TV kumandalarında akıllı zıplama desteği eksiksiz geri döndü, gerçek oyun kolları hassaslaştı, Smart TV akıcılığı arttı ve katlanabilir geçişler pürüzsüzleşti!",
+        "title": "🚀 v1.8.6 — Tablet Asansör Kamerası, TV Duvar & Kumanda İyileştirmesi",
+        "subtitle": "Tabletlerde ve katlanabilir cihazlarda alt bölüm asansörü artık ipeksi kayıyor; Android TV kumanda zıplaması, duvar tırmanışı ve menü geçişleri kusursuzlaştı!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "📺", "title": "Android TV Kumandada Gerçek Akıllı Kavis Zıplaması", "desc": "Sesli/kızılötesi TV kumandaları artık yanlışlıkla oyun kolu sanılmaz; tek başparmakla yön + ▲ zıplama ve OK tuşu tam hassasiyetle çalışır." },
-            { "icon": "🎮", "title": "Gerçek Oyun Kolu D-Pad & Kesintisiz Geçiş", "desc": "Bluetooth/USB oyun kollarında yön tuşlarıyla zıplama ve Zemin Darbesi kusursuz işler; TV kumandasına dönüldüğünde kontroller anında uyum sağlar." },
-            { "icon": "⚡", "title": "Smart TV Donanımlarında Çok Daha Akıcı Kare Hızı", "desc": "Giriş ve orta segment Android TV kutularında efekt ve çözünürlük dengesi optimize edilerek daha yüksek ve kararlı FPS elde edildi." },
-            { "icon": "🌍", "title": "Küresel Varsayılan Dil & TV Kontrol İpuçları", "desc": "Desteklenen yerel dil dışında açılan tüm yeni cihazlar doğrudan İngilizce başlar; TV ekranında aktif kumanda ipuçları daima görünür." },
-            { "icon": "📱", "title": "Katlanabilir Cihazlarda İpeksi Açılma / Kapanma", "desc": "Katlanabilir telefonlarda ekran açılıp kapandığında görüntü ve stüdyo sekmeleri saniyesinde hatasız yeniden hizalanır." }
+            { "icon": "🛗", "title": "Tablet & Katlanabilir Alt Bölüm Asansör Kamerası", "desc": "Tabletlerde asansörle yeraltı görev odasına inip çıkarken kamera artık alt kontrollerin arkasında kaymaz; üst kat görüntüsü taşmaz ve geçiş pürüzsüz olur." },
+            { "icon": "📺", "title": "Android TV Akıllı Zıplama & Çift Duvar Zıplaması", "desc": "Kumandada tek başparmakla yön + ▲ zıplama belleği uzatıldı; iki duvar arası dikey bacalarda duvarlar arası sekme, tek duvarlarda ise kolay tırmanış ayrıştırıldı." },
+            { "icon": "🛡️", "title": "Oyun Sonu & Zafer Ekranında Kazara Tıklama Koruması", "desc": "Bölüm bittiğinde veya kalbin bittiğinde yarım saniyelik kumanda/gamepad koruması sayesinde kazara Yeniden Dene veya Çıkış'a basılmaz." },
+            { "icon": "🎯", "title": "Yeraltı Görev Odasında Üst Kat Düşman Disiplini", "desc": "Karakter yeraltı görev sahnesindeyken üst kattaki düşmanlar ateş etmez ve gizli tuzaklar yeraltına sızmaz." },
+            { "icon": "🌍", "title": "Küresel Varsayılan Dil & Katlanabilir Uyum", "desc": "Tüm arayüz yedek metinleri uluslararası İngilizce ile bütünleştirildi ve ekran boyutu değişimlerinde sahne daima tam ortalanır." }
         ]
     },
     "en": {
-        "title": "📺 v1.8.5 — Android TV Precision Controls & Smoothness",
-        "subtitle": "Smart Arc jumping restored on all Android TV remotes, sharper real gamepad D-Pad response, faster Smart TV framerate & silky foldable transitions!",
+        "title": "🚀 v1.8.6 — Tablet Elevator Camera & TV Control Precision",
+        "subtitle": "Subterranean elevator rides on tablets and foldables now glide with crystal clarity, alongside smarter Android TV wall jumps, remote arcs & anti-misclick menu guards!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "📺", "title": "Genuine Smart Arc Jump on Android TV Remotes", "desc": "Voice and IR TV remotes are never misread as gamepads anymore—single-thumb direction + ▲ Jump, OK Fireball, and helpful on-screen TV tips work cleanly." },
-            { "icon": "🎮", "title": "Full Real Gamepad D-Pad & Seamless Switching", "desc": "Bluetooth and USB controllers now support D-Pad Hat jumping and Ground Slam seamlessly, and switch smoothly back to your TV remote anytime." },
-            { "icon": "⚡", "title": "Noticeably Smoother Framerates on Smart TVs", "desc": "Streamlined TV lighting and smart resolution scaling deliver faster, steadier gameplay on Android TV boxes and smart televisions." },
-            { "icon": "🌍", "title": "Global English Default Language", "desc": "Devices running languages outside our 9 localized interfaces now welcome players in clean global English on first launch." },
-            { "icon": "📱", "title": "Silky Smooth Foldable Open / Close Transitions", "desc": "Opening or folding your screen cleanly realigns the playfield, camera view, and workshop tabs with zero flicker." }
+            { "icon": "🛗", "title": "Seamless Tablet & Foldable Sub-Chamber Elevator", "desc": "Descending or ascending the elevator on tablets now smoothly tracks your cabin and frames the underground chamber cleanly above touch controls with zero upper-floor bleed." },
+            { "icon": "📺", "title": "Refined Android TV Remote Arc & Smart Wall Jump", "desc": "Single-thumb direction memory before ▲ Jump reaches higher, while dual-wall shafts rebound wall-to-wall cleanly and single walls climb smoothly." },
+            { "icon": "🛡️", "title": "Anti-Misclick Menu Guard on Result Screens", "desc": "A brief grace shield and held-button latch on Victory, Pause, and Retry screens prevent accidental clicks from TV remotes or gamepads." },
+            { "icon": "🎯", "title": "Clean Floor Isolation Underground", "desc": "Surface sentinels and drones wait above ground while you complete underground missions, and collapsed traps stay out of the cavern." },
+            { "icon": "🌍", "title": "Unified Global Language & Foldable Alignment", "desc": "Consistent English fallbacks across all UI views and instant camera framing whenever unfolding or resizing your screen." }
         ]
     },
     "ko": {
-        "title": "📺 v1.8.5 — Android TV 스마트 조작 & 프레임 최적화",
-        "subtitle": "Android TV 리모컨 스마트 아크 점프 완벽 복원, 실제 게임패드 D패드 정밀 반응, 스마트 TV 프레임 향상 및 폴더블 전환 최적화!",
+        "title": "🚀 v1.8.6 — 태블릿 엘리베이터 카메라 & TV 조작 정밀 업그레이드",
+        "subtitle": "태블릿 및 폴더블 기기에서 지하 엘리베이터 카메라가 매끄럽게 고정되며, Android TV 벽 점프·아크 점프·메뉴 오작동 방지가 강화되었습니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "📺", "title": "Android TV 리모컨 스마트 아크 점프 복원", "desc": "TV 리모컨을 게임패드로 오인하던 문제를 해결해 방향키 + ▲ 점프와 OK 파이어볼이 정확하게 작동합니다." },
-            { "icon": "🎮", "title": "실제 게임패드 D패드 및 원활한 전환", "desc": "블루투스/USB 게임패드의 방향키 점프·지면 강타와 TV 리모컨 복귀 전환이 매끄럽게 동작합니다." },
-            { "icon": "⚡", "title": "스마트 TV 환경 초고속 프레임 개선", "desc": "TV 화면에 맞춘 스마트 해상도와 이펙트 경량화로 저사양 TV에서도 한층 부드러운 화면을 제공합니다." },
-            { "icon": "🌍", "title": "글로벌 기본 언어 영어 적용 & TV 가이드", "desc": "9개 지원 언어 외 지역에서 첫 실행 시 영어로 깔끔하게 시작되며, TV 화면에 조작 배지가 표시됩니다." },
-            { "icon": "📱", "title": "폴더블 기기 화면 개폐 즉시 정렬", "desc": "폴더블 폰을 펼치거나 접을 때 화면 크기와 상점 탭이 지연이나 깜빡임 없이 정확히 맞춰집니다." }
+            { "icon": "🛗", "title": "태블릿·폴더블 지하 엘리베이터 카메라 개선", "desc": "지하 미션 방 이동 시 화면이 터치 버튼 아래로 밀리거나 윗층 배경이 겹치지 않고 부드럽게 이어집니다." },
+            { "icon": "📺", "title": "Android TV 스마트 아크 & 이중 벽 점프 분리", "desc": "한 손가락 방향 + ▲ 점프 기억 시간이 넉넉해졌고, 양벽 수직 통로 반동과 단일 벽 오르기가 정확히 구분됩니다." },
+            { "icon": "🛡️", "title": "결과 화면 실수 클릭 방지 보호막", "desc": "게임 오버나 클리어 순간 0.48초 보호와 버튼 홀드 방지로 리모컨/패드 오입력을 막아줍니다." },
+            { "icon": "🎯", "title": "지하 미션 층간 적 공격 격리", "desc": "지하 구역에 있을 때 지상 적이 쏘거나 천장 트랩이 지하로 침범하지 않습니다." },
+            { "icon": "🌍", "title": "글로벌 영어 폴백 통일 & 폴더블 정렬", "desc": "모든 UI 기본 언어가 깔끔한 영어로 통일되고 화면 전환 시 카메라가 즉시 정렬됩니다." }
         ]
     },
     "ja": {
-        "title": "📺 v1.8.5 — Android TV 操作精度＆フレームレート強化版",
-        "subtitle": "Android TVリモコンのスマートアークジャンプ復活、実ゲームパッド十字キー強化、スマートTV軽量化＆折りたたみ切り替え最適化！",
+        "title": "🚀 v1.8.6 — タブレット昇降機カメラ＆TV操作精密アップデート",
+        "subtitle": "タブレットや折りたたみ端末での地下エレベーター移動が滑らかになり、Android TVの壁ジャンプや誤操作防止もさらに洗練されました！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "📺", "title": "Android TV リモコンのスマートジャンプ完全復活", "desc": "音声・IRリモコンが誤ってゲームパッド認識される問題を解消し、▲ジャンプとOKファイアが快適に動作します。" },
-            { "icon": "🎮", "title": "ゲームパッド十字キー対応＆シームレス切替", "desc": "Bluetooth/USBパッドの十字キージャンプや急降下に完全対応し、TVリモコンへの切り替えも自然です。" },
-            { "icon": "⚡", "title": "スマートTV向けの軽快で安定したFPS", "desc": "TV専用パフォーマンス最適化により、テレビやTVボックスでより滑らかにプレイできます。" },
-            { "icon": "🌍", "title": "グローバル標準英語＆TV操作ヒント表示", "desc": "非対応言語の端末では初回から英語で表示され、TV画面上にわかりやすい操作ガイドが出ます。" },
-            { "icon": "📱", "title": "折りたたみ画面の滑らかなサイズ追従", "desc": "折りたたみ端末を開閉した際も、画面とカスタマイズタブがチラつきなく即座に整います。" }
+            { "icon": "🛗", "title": "タブレット＆折りたたみ向け地下昇降機カメラ", "desc": "地下エリアへの移動時にカメラがタッチ操作の裏へズレたり地上層が映り込む問題を解消し、滑らかに追従します。" },
+            { "icon": "📺", "title": "Android TV スマートジャンプ＆壁キック改善", "desc": "方向キー＋▲の記憶時間を最適化し、狭い二枚壁では左右へ大きく跳ね、単一の壁では登りやすくなりました。" },
+            { "icon": "🛡️", "title": "リザルト画面での誤クリック防止ガード", "desc": "クリアやゲームオーバー直後のボタン連打・長押しによる意図しない決定を自動で防ぎます。" },
+            { "icon": "🎯", "title": "地下ミッション中の階層分離を徹底", "desc": "地下探索中に地上の敵が攻撃したり崩落床が地下へ落ち込むことがなくなりました。" },
+            { "icon": "🌍", "title": "グローバル標準言語の統一＆画面追従", "desc": "すべてのUIフォールバック表示が英語基準で統一され、画面サイズ変更時もカメラが即座に安定します。" }
         ]
     },
     "zh": {
-        "title": "📺 v1.8.5 — Android TV 精准操控与流畅升级版",
-        "subtitle": "全面恢复电视遥控器智能弧线跳跃、增强实体手柄十字键响应、大幅提升智能电视帧率，并优化折叠屏开合过渡！",
+        "title": "🚀 v1.8.6 — 平板升降机镜头与 TV 操控精调版",
+        "subtitle": "全面修复平板与折叠屏进入地下室时的镜头偏移，并精细调校 Android TV 墙跳、单手弧线跳及防误触菜单！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "📺", "title": "Android TV 遥控器智能弧线跳跃回归", "desc": "不再将电视遥控器误判为游戏手柄，方向键 + ▲ 跳跃与 OK 键火球在第一关及后续关卡精准响应。" },
-            { "icon": "🎮", "title": "实体手柄十字键完善 & 自由切换", "desc": "蓝牙和 USB 手柄现已支持十字键跳跃与重击下坠，切回电视遥控器时操控立刻无缝适配。" },
-            { "icon": "⚡", "title": "智能电视设备帧率显著提升", "desc": "专为电视优化的画质与动态分辨率平衡，让各类电视盒子和智能电视运行更流畅稳定。" },
-            { "icon": "🌍", "title": "全球默认英语及 TV 实时按键提示", "desc": "未匹配 9 种内置语言的全球设备首次启动默认使用英语，并在电视屏幕上清晰展示当前按键提示。" },
-            { "icon": "📱", "title": "折叠屏开合切换丝滑对齐", "desc": "折叠手机展开或合上时画面无黑闪，工作坊标签页也自动居中对齐。" }
+            { "icon": "🛗", "title": "平板与折叠屏地下升降机丝滑镜头", "desc": "乘坐升降机前往地下任务区时镜头平稳过渡，不会滑入触控按键下方，也彻底屏蔽地上层杂影。" },
+            { "icon": "📺", "title": "Android TV 智能弧线与双墙跳优化", "desc": "延长遥控器单手按方向后跳起的记忆窗口，双墙竖井爽快对蹬，单面墙攀爬更稳健。" },
+            { "icon": "🛡️", "title": "结算界面防误触与手柄锁防连点", "desc": "通关或失败瞬间加入短暂防护并锁定长按状态，避免手柄或遥控器误点重开或退出。" },
+            { "icon": "🎯", "title": "地下空间纯净战斗隔离", "desc": "玩家身处地下任务房时，地上哨兵与无人机不会隔层开火，塌陷陷阱也不会落入地下。" },
+            { "icon": "🌍", "title": "全局默认英语统一与画面居中", "desc": "统一界面英文后备文本，折叠开合与切换尺寸时镜头自动居中不偏移。" }
         ]
     },
     "ru": {
-        "title": "📺 v1.8.5 — Точное управление на Android TV и плавный FPS",
-        "subtitle": "Восстановлен умный прыжок с ТВ-пульта, улучшена крестовина геймпада, ускорен рендеринг на Smart TV и сглажены переходы складных экранов!",
+        "title": "🚀 v1.8.6 — Камера лифта на планшетах и точность TV-пульта",
+        "subtitle": "Плавный спуск и подъём камеры в подземную зону на планшетах и складных экранах, улучшенные прыжки от стен на Android TV и защита меню от случайных нажатий!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "📺", "title": "Умный прыжок с пульта Android TV", "desc": "Пульты TV больше не определяются ошибочно как геймпады: бег стрелками, прыжок ▲ и кнопка OK срабатывают точно и отзывчиво." },
-            { "icon": "🎮", "title": "Крестовина геймпада и плавный переход", "desc": "Реальные Bluetooth/USB-геймпады поддерживают прыжок и удар сверху с крестовины, а при возврате к пульту режим сразу переключается." },
-            { "icon": "⚡", "title": "Выше и стабильнее FPS на Smart TV", "desc": "Облегчённые эффекты и умное масштабирование заметно ускоряют игру на телевизорах и ТВ-приставках." },
-            { "icon": "🌍", "title": "Международный английский по умолчанию", "desc": "Устройства на прочих мировых языках при первом запуске открываются на английском, а на ТВ видны подсказки кнопок." },
-            { "icon": "📱", "title": "Плавное раскрытие складных смартфонов", "desc": "При раскрытии или складывании устройства экран игры и вкладки мастерской мгновенно выравниваются без мерцания." }
+            { "icon": "🛗", "title": "Безупречная камера лифта на планшетах", "desc": "При спуске в подземную миссию сцена больше не уезжает под сенсорные кнопки и не перекрывается верхним ярусом." },
+            { "icon": "📺", "title": "Умный прыжок с пульта и отскок от стен", "desc": "Расширена память направления перед прыжком ▲, а в двойных шахтах герой уверенно отталкивается между стенами." },
+            { "icon": "🛡️", "title": "Защита от случайного нажатия в меню", "desc": "Краткая задержка при появлении экрана победы или поражения защищает пульт и геймпад от ложного выбора." },
+            { "icon": "🎯", "title": "Чистая изоляция подземной зоны", "desc": "Враги на поверхности не стреляют сквозь потолок в пещеру, а ловушки не падают на нижний уровень." },
+            { "icon": "🌍", "title": "Единый международный английский и баланс экрана", "desc": "Резервные строки интерфейса приведены к английскому, а камера мгновенно подстраивается под любое соотношение сторон." }
         ]
     },
     "it": {
-        "title": "📺 v1.8.5 — Controlli Android TV di Precisione & Fluidità",
-        "subtitle": "Salto Smart Arc ripristinato sui telecomandi Android TV, D-Pad dei gamepad potenziato, FPS migliorati sulle Smart TV e transizioni pieghevoli fluide!",
+        "title": "🚀 v1.8.6 — Fotocamera Ascensore Tablet & Precisione Controlli TV",
+        "subtitle": "Discesa fluida nell'area sotterranea su tablet e pieghevoli, salto tra doppie pareti ottimizzato su Android TV e protezione anti-clic accidentali nei menu!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "📺", "title": "Salto Smart Arc Autentico su Telecomando TV", "desc": "I telecomandi vocali e IR non vengono più scambiati per gamepad: direzione, salto ▲ e fuoco OK rispondono con massima precisione." },
-            { "icon": "🎮", "title": "D-Pad Gamepad Completo e Cambio Fluido", "desc": "I controller Bluetooth e USB supportano salto e schianto dalla croce direzionale e tornano al telecomando TV in un istante." },
-            { "icon": "⚡", "title": "Più FPS e Scorrevolezza sulle Smart TV", "desc": "Effetti ottimizzati e scalatura intelligente garantiscono partite molto più fluide su Smart TV e TV Box." },
-            { "icon": "🌍", "title": "Inglese Globale Predefinito e Suggerimenti TV", "desc": "I dispositivi con altre lingue partono subito in inglese internazionale con badge comandi chiaro su TV." },
-            { "icon": "📱", "title": "Transizioni Pieghevoli Senza Sfarfallio", "desc": "Aprire o chiudere il dispositivo pieghevole riallinea subito campo di gioco e schede officina." }
+            { "icon": "🛗", "title": "Ascensore Sotterraneo Fluido su Tablet", "desc": "La visuale segue dolcemente la cabina senza scivolare sotto i comandi touch né mostrare il livello superiore." },
+            { "icon": "📺", "title": "Salto Smart Arc e Doppie Pareti su Android TV", "desc": "Memoria direzionale potenziata per il telecomando e distinzione netta tra arrampicata su muro singolo e rimbalzo tra due pareti." },
+            { "icon": "🛡️", "title": "Protezione Anti-Errore nei Menu Finali", "desc": "Un breve blocco e il filtro sui tasti tenuti premuti evitano conferme involontarie a fine partita su gamepad o telecomando." },
+            { "icon": "🎯", "title": "Isolamento Pulito delle Aree Sotterranee", "desc": "I nemici in superficie non attaccano attraverso i piani mentre esplori le caverne." },
+            { "icon": "🌍", "title": "Lingua Inglese Globale Coerente", "desc": "Testi di riserva unificati in inglese internazionale e inquadratura sempre centrata su schermi pieghevoli." }
         ]
     },
     "es": {
-        "title": "📺 v1.8.5 — Precisión Android TV y Mayor Fluidez",
-        "subtitle": "Salto Smart Arc restaurado en mandos de TV, D-Pad real mejorado para gamepads, mayor tasa de FPS en Smart TV y pliegue fluido!",
+        "title": "🚀 v1.8.6 — Cámara de Ascensor en Tablets y Precisión Android TV",
+        "subtitle": "Descenso y ascenso sin saltos en la zona subterránea para tablets y plegables, rebote en paredes dobles refinado en Android TV y escudo antitoques accidentales!",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "📺", "title": "Salto Smart Arc Real en Controles Remotos de TV", "desc": "Los controles remotos de voz e IR ya no se confunden con gamepads: dirección, salto ▲ y disparo OK funcionan con total suavidad." },
-            { "icon": "🎮", "title": "D-Pad de Gamepad Completo y Cambio Instantáneo", "desc": "Los mandos Bluetooth/USB ahora admiten salto y golpe aéreo con la cruceta y regresan al control del TV sin trabas." },
-            { "icon": "⚡", "title": "FPS Más Rápidos y Estables en Smart TV", "desc": "Gráficos optimizados y escalado inteligente brindan mucha mayor fluidez en televisores y TV Box." },
-            { "icon": "🌍", "title": "Inglés Global por Defecto y Ayudas en TV", "desc": "Los dispositivos en idiomas adicionales inician en inglés internacional claro e incluyen guía rápida en pantalla." },
-            { "icon": "📱", "title": "Transiciones Suaves al Abrir y Plegar", "desc": "Al desplegar o cerrar un teléfono plegable, la pantalla y las pestañas se ajustan al instante sin parpadeos." }
+            { "icon": "🛗", "title": "Ascensor Subterráneo Fluido en Tablets", "desc": "Al bajar en ascensor la cámara encuadra la caverna por encima de los controles táctiles sin mostrar el nivel superior." },
+            { "icon": "📺", "title": "Salto Smart Arc y Paredes Dobles en TV", "desc": "Mayor memoria direccional con un pulgar y rebote limpio entre paredes dobles frente a escalada en muro simple." },
+            { "icon": "🛡️", "title": "Escudo Anti-Pulsación en Pantallas Finales", "desc": "Evita reintentos o salidas accidentales con el mando o gamepad justo al ganar o perder un nivel." },
+            { "icon": "🎯", "title": "Aislamiento de Enemigos por Piso", "desc": "Los enemigos de la superficie ya no disparan hacia abajo ni caen trampas mientras estás en la misión subterránea." },
+            { "icon": "🌍", "title": "Inglés Global Unificado y Encuadre Plegable", "desc": "Textos globales coherentes y reajuste inmediato de cámara al abrir o rotar cualquier tablet o plegable." }
         ]
     },
     "fr": {
-        "title": "📺 v1.8.5 — Précision Android TV & Fluidité Renforcée",
-        "subtitle": "Saut Smart Arc rétabli sur télécommandes Android TV, croix directionnelle manette améliorée, FPS boosté sur Smart TV et pliage fluide !",
+        "title": "🚀 v1.8.6 — Caméra Ascenseur Tablette & Précision Contrôles TV",
+        "subtitle": "Descente fluide vers la zone souterraine sur tablettes et pliables, rebond sur double paroi optimisé sur Android TV et protection anti-clic dans les menus !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "📺", "title": "Vrai Saut Smart Arc sur Télécommande TV", "desc": "Les télécommandes vocales et IR ne sont plus prises à tort pour des manettes : ▲ Saut et OK Feu répondent parfaitement." },
-            { "icon": "🎮", "title": "Croix Directionnelle Manette & Retour Fluide", "desc": "Les manettes Bluetooth/USB gèrent désormais le saut et l'onde de choc au D-Pad et basculent sans accroc vers la télécommande." },
-            { "icon": "⚡", "title": "Fluidité Nettement Accrue sur Smart TV", "desc": "Les effets optimisés et la mise à l'échelle dynamique assurent un framerate bien plus stable sur téléviseurs et boîtiers TV." },
-            { "icon": "🌍", "title": "Anglais International par Défaut", "desc": "Les appareils hors des 9 langues intégrées démarrent désormais en anglais clair, avec un repère de touches à l'écran sur TV." },
-            { "icon": "📱", "title": "Ouverture et Fermeture Fluides sur Pliables", "desc": "Déplier ou fermer votre smartphone réaligne instantanément le jeu et les onglets de l'atelier sans scintillement." }
+            { "icon": "🛗", "title": "Ascenseur Souterrain Impeccable sur Tablette", "desc": "La caméra suit la cabine en douceur et cadre la grotte au-dessus des contrôles tactiles sans chevaucher la surface." },
+            { "icon": "📺", "title": "Saut Smart Arc & Double Paroi sur Android TV", "desc": "Mémoire directionnelle prolongée à un pouce et distinction nette entre escalade d'un mur et rebond entre deux parois." },
+            { "icon": "🛡️", "title": "Garde Anti-Erreur sur Écrans de Fin", "desc": "Une courte sécurité empêche les validations accidentelles avec la télécommande ou la manette en fin de niveau." },
+            { "icon": "🎯", "title": "Isolation Propre des Étages Souterrains", "desc": "Les ennemis de la surface cessent d'attaquer à travers le sol durant vos missions souterraines." },
+            { "icon": "🌍", "title": "Anglais International Cohérent", "desc": "Textes de secours harmonisés en anglais et recadrage fluide sur appareils pliables et tablettes." }
         ]
     }
 };
