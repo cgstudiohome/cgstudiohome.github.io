@@ -42,6 +42,7 @@
         _phonePadActive: false,
         _phonePadState: { left: false, right: false, jump: false },
         _inputIgnoreUntil: 0,
+        _menuInputIgnoreUntil: 0,
         _lastReportedGameplay: null,
 
         // Native Android Key/Axis state (for Mi Box remotes & Android gamepads)
@@ -146,6 +147,12 @@
 
         getFormFactor() {
             if (this.isTvMode) return "android_tv";
+            if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.getDeviceFormFactor === "function") {
+                try {
+                    const nativeFf = window.MarinextCloudBridge.getDeviceFormFactor();
+                    if (nativeFf) return nativeFf;
+                } catch (e) {}
+            }
             if (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()) {
                 return "mobile";
             }
@@ -457,6 +464,22 @@
             return Boolean(window.game && window.game.state === "playing" && !this.getActiveScreenContainer());
         },
 
+        armMenuInputGuard(ms = 480) {
+            const dur = Math.max(0, Number(ms) || 480);
+            const until = Date.now() + dur;
+            if (until > (this._menuInputIgnoreUntil || 0)) {
+                this._menuInputIgnoreUntil = until;
+            }
+            this._gpPrev.menuConfirm = true;
+            this._gpPrev.menuBack = true;
+        },
+
+        hasRecentRemoteDir(dir, windowMs = 450) {
+            if (this.inputMode !== "tv_remote") return false;
+            if (dir !== 1 && dir !== -1) return false;
+            return this._remoteLastDir === dir && (Date.now() - (this._remoteLastDirAt || 0)) <= windowMs;
+        },
+
         clearRuntimeInputs(graceMs) {
             this._nativeKeys = Object.create(null);
             this._nativeAxisX = 0;
@@ -471,6 +494,15 @@
             this._autoRunDir = 0;
             this._phonePadState = { left: false, right: false, jump: false };
             this._inputIgnoreUntil = Date.now() + (Number(graceMs) || 240);
+            const gpNow = this._hasHtml5Gamepad ? this.readHtml5GamepadState() : null;
+            this._gpPrev.jump = Boolean(gpNow && (gpNow.jump || gpNow.dpadUp));
+            this._gpPrev.fire = Boolean(gpNow && gpNow.fire);
+            this._gpPrev.dash = Boolean(gpNow && gpNow.dash);
+            this._gpPrev.slam = Boolean(gpNow && gpNow.slam);
+            this._gpPrev.slow = Boolean(gpNow && gpNow.slow);
+            this._gpPrev.pause = Boolean(gpNow && gpNow.pause);
+            this._gpPrev.menuConfirm = Boolean(gpNow && gpNow.confirm);
+            this._gpPrev.menuBack = Boolean(gpNow && gpNow.back);
             if (window.game && typeof window.game.setExternalControllerHeld === "function") {
                 window.game.setExternalControllerHeld(false, false, false);
             }
@@ -663,6 +695,7 @@
         },
 
         activateFocused() {
+            if (Date.now() < (this._menuInputIgnoreUntil || 0)) return;
             this.syncFocusToActiveScreen(false);
             const el = this.focusedEl;
             if (!el || !this.isVisibleElement(el)) return;
@@ -869,7 +902,13 @@
                     return;
                 }
                 if (keyName === "BACK" || keyName === "ESCAPE" || keyName === "BUTTON_B") {
-                    if (!isPlaying || keyName === "BACK" || keyName === "ESCAPE") {
+                    if (!isPlaying) {
+                        if (now >= (this._menuInputIgnoreUntil || 0)) {
+                            this.triggerBack();
+                        }
+                        return;
+                    }
+                    if (keyName === "BACK" || keyName === "ESCAPE") {
                         this.triggerBack();
                         return;
                     }
@@ -896,7 +935,9 @@
                     return;
                 }
                 if (!isRepeat && (keyName === "DPAD_CENTER" || keyName === "ENTER" || keyName === "BUTTON_A")) {
-                    this.activateFocused();
+                    if (now >= (this._menuInputIgnoreUntil || 0)) {
+                        this.activateFocused();
+                    }
                 }
                 return;
             }
@@ -912,6 +953,8 @@
                         game.input.jumpPressed = true;
                     }
                     if (this.inputMode === "tv_remote" && this.tvRemoteAssistMode !== "classic") {
+                        const p = game.player;
+                        const onMidairWall = Boolean(p && !p.onGround && (p.onWall !== 0 || p.wallCoyoteTimer > 0));
                         let arcDir = 0;
                         if (this._nativeKeys.DPAD_RIGHT && !this._nativeKeys.DPAD_LEFT) {
                             arcDir = 1;
@@ -919,15 +962,23 @@
                             arcDir = -1;
                         } else if (this.tvRemoteAssistMode === "auto_run" && this._autoRunDir !== 0) {
                             arcDir = this._autoRunDir;
-                        } else if (this._remoteLastDir !== 0 && (now - this._remoteLastDirAt) <= 240) {
-                            arcDir = this._remoteLastDir;
-                        } else if (game.player && Math.abs(game.player.vx) > 0.4) {
-                            arcDir = game.player.vx > 0 ? 1 : -1;
+                        } else if (!onMidairWall) {
+                            const tapElapsed = now - (this._remoteLastDirAt || 0);
+                            const hasMomentumInDir = Boolean(p && Math.abs(p.vx) > 0.65 && ((p.vx > 0 ? 1 : -1) === this._remoteLastDir));
+                            const allowedWindow = hasMomentumInDir ? 420 : 210;
+                            if (this._remoteLastDir !== 0 && tapElapsed <= allowedWindow) {
+                                arcDir = this._remoteLastDir;
+                            } else if (p && Math.abs(p.vx) > 0.4) {
+                                arcDir = p.vx > 0 ? 1 : -1;
+                            }
+                        }
+                        if (arcDir !== 0 && onMidairWall && p && (p.onWall === arcDir || p.lastWallDir === arcDir)) {
+                            arcDir = 0;
                         }
                         if (arcDir !== 0) {
                             this._remoteAirAssistDir = arcDir;
                             this._remoteAirAssistStartedAt = now;
-                            this._remoteAirAssistUntil = now + 380;
+                            this._remoteAirAssistUntil = now + 420;
                             this._remoteAirAssistLaunched = false;
                         }
                     }
@@ -1195,11 +1246,15 @@
                 } else if (e.code === "Enter" || e.code === "NumpadEnter" || (this.isTvMode && e.code === "Space")) {
                     e.preventDefault();
                     e.stopPropagation();
-                    this.activateFocused();
+                    if (!e.repeat) {
+                        this.activateFocused();
+                    }
                 } else if (e.code === "Escape" || (this.isTvMode && e.code === "Backspace")) {
                     e.preventDefault();
                     e.stopPropagation();
-                    this.triggerBack();
+                    if (!e.repeat && Date.now() >= (this._menuInputIgnoreUntil || 0)) {
+                        this.triggerBack();
+                    }
                 }
             }, true);
         },
@@ -1272,10 +1327,23 @@
                 return;
             }
 
+            const wasPlaying = this._lastReportedGameplay;
             const isPlaying = this.isGameplayActive();
             this.syncGameplayBridgeFlag(isPlaying);
             const now = Date.now();
             const suppressHtml5Dupes = (now - (this._lastNativeGamepadAt || 0)) < 1500;
+
+            if (wasPlaying === true && !isPlaying && gp) {
+                this._gpPrev.menuConfirm = Boolean(gp.confirm || gp.jump);
+                this._gpPrev.menuBack = Boolean(gp.back);
+            } else if (wasPlaying === false && isPlaying && gp) {
+                this._gpPrev.jump = Boolean(gp.jump || gp.dpadUp);
+                this._gpPrev.fire = Boolean(gp.fire);
+                this._gpPrev.dash = Boolean(gp.dash);
+                this._gpPrev.slam = Boolean(gp.slam);
+                this._gpPrev.slow = Boolean(gp.slow);
+                this._gpPrev.pause = Boolean(gp.pause);
+            }
 
             if (!isPlaying) {
                 // Menu navigation from Native Joystick Axes or (if native bridge inactive) HTML5 Gamepad
@@ -1305,13 +1373,13 @@
                 }
 
                 const confirmNow = Boolean(gp && gp.confirm);
-                if (!suppressHtml5Dupes && confirmNow && !this._gpPrev.menuConfirm) {
+                if (!suppressHtml5Dupes && confirmNow && !this._gpPrev.menuConfirm && now >= (this._menuInputIgnoreUntil || 0)) {
                     this.activateFocused();
                 }
                 this._gpPrev.menuConfirm = confirmNow;
 
                 const backNow = Boolean(gp && gp.back);
-                if (!suppressHtml5Dupes && backNow && !this._gpPrev.menuBack) {
+                if (!suppressHtml5Dupes && backNow && !this._gpPrev.menuBack && now >= (this._menuInputIgnoreUntil || 0)) {
                     this.triggerBack();
                 }
                 this._gpPrev.menuBack = backNow;
@@ -1406,7 +1474,7 @@
                     if (game.player && !game.player.onGround && vySigned < -6.5) {
                         this._remoteAirAssistLaunched = true;
                     }
-                    const reachedArcCutoff = Boolean(this._remoteAirAssistLaunched && game.player && (game.player.onGround || vySigned >= -7.8));
+                    const reachedArcCutoff = Boolean(this._remoteAirAssistLaunched && game.player && (game.player.onGround || vySigned >= -5.2));
                     const reversing = (this._remoteAirAssistDir > 0 && heldLeft) || (this._remoteAirAssistDir < 0 && heldRight);
                     const landedWithoutLaunch = Boolean(!this._remoteAirAssistLaunched && game.player && game.player.onGround && now > this._remoteAirAssistStartedAt + 200);
                     if (reachedArcCutoff || landedWithoutLaunch || now > this._remoteAirAssistUntil || reversing) {
