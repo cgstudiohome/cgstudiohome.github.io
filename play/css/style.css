@@ -4437,10 +4437,29 @@ body.perf-balanced #boss-bar-fill {
     box-shadow: none !important;
 }
 
+body.tv-mode #gameCanvas,
+body.perf-lite #gameCanvas {
+    box-shadow: none !important;
+}
+
 body.tv-mode #hud {
     top: 22px;
     left: 44px;
     right: 44px;
+}
+
+body.tv-mode #hud-input-pill {
+    position: fixed;
+    left: 48px;
+    bottom: 22px;
+    z-index: 21;
+    pointer-events: none;
+    box-shadow: none !important;
+    font-size: 12px;
+    padding: 5px 12px;
+    max-width: calc(100vw - 96px);
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 body.tv-mode .map-container,
@@ -4631,8 +4650,10 @@ body.tv-mode .map-fps-pill {
     box-shadow: none;
 }
 
-body.perf-lite .hud-guide-toggle {
-    animation-duration: 2.2s;
+body.perf-lite .hud-guide-toggle,
+body.tv-mode .hud-guide-toggle {
+    animation: none !important;
+    box-shadow: none !important;
 }
 
 @media (max-height: 440px) {
