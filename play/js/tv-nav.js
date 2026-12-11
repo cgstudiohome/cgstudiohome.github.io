@@ -246,7 +246,7 @@
             const unconditional = [
                 "virtual-search", "virtual-remote", "consumer control", "ir receiver",
                 "touchpad", "motion sensors", "headset", "audio", "avrcp", "hdmi",
-                "cec", "gpio", "power", "sensor", "accel", "gyro", "mic"
+                "cec", "gpio", "power", "sensor", "accel", "gyro"
             ];
             for (let i = 0; i < unconditional.length; i++) {
                 if (lower.includes(unconditional[i])) return true;
@@ -257,20 +257,25 @@
                 "steelseries", "gamesir", "ipega", "mocute", "moga", "nintendo",
                 "pro controller", "shield controller", "stadia", "luna", "gamepad",
                 "joystick", "hori", "powera", "flydigi", "backbone", "kishi",
-                "gulikit", "shanwan", "dragonrise", "betop", "easysmx"
+                "gulikit", "shanwan", "dragonrise", "betop", "easysmx",
+                "adt-1", "nexus", "nvidia", "sony", "microsoft", "asus",
+                "xiaomi", "redragon", "pusat", "monster", "nyko", "mad catz"
             ];
             for (let i = 0; i < allowlist.length; i++) {
                 if (lower.includes(allowlist[i])) return false;
             }
             const broad = [
                 "virtual", "search", "remote", "rcu", "mi rc", "xiaomi rc",
-                "tv_rc", "bt_rc", "uinput", "keyboard", "kbd", "mouse",
-                "touch", "trackpad"
+                "tv_rc", "bt_rc", "mtkbt", "mtk_rc", "ble_rc", "hid_rc",
+                "philips", "mediatek", "qwerty", "airmouse", "air mouse",
+                "pointer", "android tv remote", "smart tv remote",
+                "google tv remote", "voice remote", "tv remote",
+                "uinput", "keyboard", "kbd", "mouse", "touch", "trackpad"
             ];
             for (let i = 0; i < broad.length; i++) {
                 if (lower.includes(broad[i])) return true;
             }
-            return /\bir\b/i.test(lower);
+            return /\b(ir|mtk|tpv|mic|rc)\b/i.test(lower);
         },
 
         isRealHtml5Gamepad(gp) {
