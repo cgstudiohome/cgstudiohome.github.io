@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 84;
-const MARINEXT_APP_VERSION_NAME = "1.8.7";
+const MARINEXT_APP_VERSION_CODE = 85;
+const MARINEXT_APP_VERSION_NAME = "1.8.8";
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
 
@@ -10479,6 +10479,8 @@ class Game {
         if (p >= 1) {
             sc.rideState = "idle";
             sc.rideProgress = 0;
+            sc.rideStartCamX = undefined;
+            sc.rideStartCamY = undefined;
             sc.doorOpen = 1;
             sc.needsExitCabin = true;
             sc.cooldown = 45;
@@ -14475,7 +14477,12 @@ class Game {
         const camViewW = this.viewW || 1280;
         const camViewH = this.viewH || 720;
 
-        if (isRidingSubElevator && this.subChamber) {
+        const isActivelyRidingElevator = Boolean(
+            isRidingSubElevator &&
+            this.subChamber &&
+            (this.subChamber.rideState === "descending" || this.subChamber.rideState === "ascending")
+        );
+        if (isActivelyRidingElevator) {
             const sc = this.subChamber;
             const p = Number(sc.rideProgress) || 0;
             const isDown = sc.rideState === "descending";
@@ -14496,6 +14503,8 @@ class Game {
                 : this.getDefaultMainCameraY();
             this.camera.x = startCamX + (destCamX - startCamX) * rideEaseT;
             this.camera.y = startCamY + (destCamY - startCamY) * rideEaseT;
+        } else if (isRidingSubElevator) {
+            // Arrival frame (p >= 1): updateSubElevatorRide() already parked camera.x/y/prevX/prevY cleanly at destination.
         } else if (this.inSubChamber && this.subChamber) {
             const minCamX = this.subChamber.x;
             const maxCamX = Math.max(minCamX, this.subChamber.x + this.subChamber.w - camViewW);
