@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 82;
-const MARINEXT_APP_VERSION_NAME = "1.8.5";
+const MARINEXT_APP_VERSION_CODE = 83;
+const MARINEXT_APP_VERSION_NAME = "1.8.6";
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
 
@@ -1653,6 +1653,8 @@ class Game {
         this.timeExtensionsUsed = 0;
         this._isTimeExpiredModal = false;
         this._lastTimerWarnSec = -1;
+        this.inSubChamber = false;
+        this.subChamber = null;
         this.isAdPaused = false;
         this._interstitialInFlight = false;
         this._victoryEpoch = 0;
@@ -1954,6 +1956,24 @@ class Game {
         return -Math.round(extraH * 0.82);
     }
 
+    getDefaultSubCameraY(sc = this.subChamber) {
+        if (!sc) return this.getDefaultMainCameraY();
+        const vh = this.viewH || 720;
+        const extraH = Math.max(0, vh - 720);
+        const phoneBase = Math.min(sc.y - 68, (sc.y + sc.h) - Math.min(vh, 720) + 44);
+        return Math.max(sc.y - 340, phoneBase - Math.round(extraH * 0.50));
+    }
+
+    getCurrentLevelProgressPct() {
+        const portalX = (this.portal && Number.isFinite(Number(this.portal.x))) ? Number(this.portal.x) : 3200;
+        const rawPlayerX = this.player && Number.isFinite(Number(this.player.x)) ? Number(this.player.x) : 120;
+        const overworldX = this.inSubChamber
+            ? (this._maxOverworldX || (this.subChamber && this.subChamber.pipeIn ? Number(this.subChamber.pipeIn.x) : rawPlayerX))
+            : Math.max(this._maxOverworldX || 120, rawPlayerX);
+        const span = Math.max(400, portalX - 120);
+        return Math.max(0, Math.min(100, Math.round(((overworldX - 120) / span) * 100)));
+    }
+
     syncInputModeHUD(forcedMode) {
         const pill = document.getElementById("hud-input-pill");
         if (!pill) return;
@@ -2081,6 +2101,18 @@ class Game {
         this._bgSkyGradKey = "";
         this._mapBgDirty = true;
         this._lastFrozenDrawKey = "";
+        const isRidingSub = Boolean(this.subChamber && (this.subChamber.rideState === "descending" || this.subChamber.rideState === "ascending"));
+        if (this.player && this.camera && !isRidingSub) {
+            const baseCamY = (this.inSubChamber && this.subChamber)
+                ? this.getDefaultSubCameraY(this.subChamber)
+                : this.getDefaultMainCameraY();
+            if (this.state !== "playing") {
+                this.camera.y = baseCamY;
+                this.camera.prevY = baseCamY;
+            } else if ((this.camera.y || 0) > baseCamY) {
+                this.camera.y = baseCamY;
+            }
+        }
         if (dimChanged && this.state !== "playing") {
             try { this.draw(1); } catch (e) {}
         }
@@ -2422,6 +2454,8 @@ class Game {
         this.timeExtensionsUsed = 0;
         this._isTimeExpiredModal = false;
         this._lastTimerWarnSec = -1;
+        this.inSubChamber = false;
+        this.subChamber = null;
         this.ownedCharacters = ["default"];
         this.equippedHeroChar = "default";
         this.ownedItems = [
@@ -2788,23 +2822,30 @@ class Game {
                 : (ent.removeAdsLifetime
                     ? "lifetime"
                     : (ent.tvFullUnlock ? "tv_full_unlock" : "free")));
-        const formFactor = this.isAndroidTvMode()
-            ? "android_tv"
-            : (this.isNativeAndroid() ? "mobile" : "web");
-        const inputMode = (window.MarinextTV && window.MarinextTV.inputMode)
+        const ctrl = typeof window.MarinextAnalytics.getControllerContext === "function"
+            ? window.MarinextAnalytics.getControllerContext()
+            : null;
+        const formFactor = (ctrl && ctrl.device_form_factor)
+            || (typeof window.MarinextAnalytics.getDeviceFormFactor === "function"
+                ? window.MarinextAnalytics.getDeviceFormFactor()
+                : (this.isAndroidTvMode() ? "android_tv" : (this.isNativeAndroid() ? "mobile" : "web")));
+        const inputMode = (ctrl && ctrl.tv_input_mode)
+            || (window.MarinextTV && window.MarinextTV.inputMode)
             || (this.isAndroidTvMode() ? "tv_remote" : "touch");
-        const tvAssistMode = this.isAndroidTvMode()
-            ? ((window.MarinextTV && window.MarinextTV.tvRemoteAssistMode) || "smart_arc")
-            : "touch_native";
-        const perfTier = (this.perfConfig && this.perfConfig.tier) || this.autoPerfTier || "balanced";
+        const tvAssistMode = (ctrl && ctrl.tv_assist_mode)
+            || (formFactor === "android_tv" && (inputMode === "tv_remote" || inputMode === "dpad")
+                ? ((window.MarinextTV && window.MarinextTV.tvRemoteAssistMode) || "smart_arc")
+                : "off");
+        const perfTier = (ctrl && ctrl.perf_tier) || (this.perfConfig && this.perfConfig.tier) || this.autoPerfTier || "balanced";
+        const releaseTrack = (ctrl && ctrl.release_track) || this.getCurrentBuildTrack() || "production";
         window.MarinextAnalytics.setUserProperties({
             max_unlocked_level: String(this.unlockedLevels || 1),
             max_troll_level: String(this.unlockedTrollLevels || 1),
             max_act2_level: String(this.unlockedAct2Levels || 1),
             active_hero: String(this.equippedHeroChar || "default"),
             vip_tier: String(vipTier),
-            release_track: String(this.getCurrentBuildTrack() || "production"),
-            app_lang: String(this.lang || "tr"),
+            release_track: String(releaseTrack),
+            app_lang: String(this.lang || "en"),
             device_form_factor: String(formFactor),
             input_mode: String(inputMode),
             tv_input_mode: String(inputMode),
@@ -3046,6 +3087,7 @@ class Game {
         window.onMarinextConfigChanged = (metrics) => {
             try {
                 this.applyNativeDisplayMetrics(metrics);
+                this.syncAnalyticsUserProperties();
                 this.resizeCanvas();
                 if (typeof this.ensureActiveStudioTabVisible === "function") {
                     this.ensureActiveStudioTabVisible();
@@ -4103,12 +4145,12 @@ class Game {
     }
 
     getHitNowText() {
-        const d = LANG_DICT[this.lang] || LANG_DICT.tr;
+        const d = LANG_DICT[this.lang] || LANG_DICT.en || LANG_DICT.tr;
         return d.hitNowText || "🎯 ŞİMDİ VUR!";
     }
 
     getLocalizedLevelInfo(idx, isTroll = false, isAct2 = false) {
-        const d = LANG_DICT[this.lang] || LANG_DICT.tr;
+        const d = LANG_DICT[this.lang] || LANG_DICT.en || LANG_DICT.tr;
         if (isAct2) {
             const base = (window.ACT2_LEVEL_INFO && window.ACT2_LEVEL_INFO[idx]) || (window.ACT2_LEVEL_INFO && window.ACT2_LEVEL_INFO[0]) || {
                 id: idx,
@@ -4458,7 +4500,7 @@ class Game {
         const tabsBar = document.getElementById("troll-tier-tabs-bar");
         if (!tabsBar) return;
         tabsBar.innerHTML = "";
-        const d = LANG_DICT[this.lang] || LANG_DICT.tr;
+        const d = LANG_DICT[this.lang] || LANG_DICT.en || LANG_DICT.tr;
         const tWord = d.trollBadge || "TROL";
         const allTxtMap = {
             tr: "😡 Tümü (1-50)",
@@ -4589,7 +4631,7 @@ class Game {
         }
         const btnPlayTroll = document.getElementById("btn-play-troll");
         if (btnPlayTroll) {
-            const d = LANG_DICT[this.lang] || LANG_DICT.tr;
+            const d = LANG_DICT[this.lang] || LANG_DICT.en || LANG_DICT.tr;
             btnPlayTroll.textContent = `😡 ${d.trollBadge || "TROL"} ${this.selectedTrollLevel + 1}/50 • ${d.btnPlayTroll ? d.btnPlayTroll.replace(/^😡\s*/, "") : "BAŞLA ▶"}`;
         }
     }
@@ -7285,7 +7327,7 @@ class Game {
         if (document.documentElement) {
             document.documentElement.lang = this.lang;
         }
-        const d = LANG_DICT[this.lang] || LANG_DICT.tr;
+        const d = LANG_DICT[this.lang] || LANG_DICT.en || LANG_DICT.tr;
         const langMeta = LANGUAGES.find((l) => l.code === this.lang) || LANGUAGES[1];
 
         const setTxt = (id, txt) => {
@@ -7311,7 +7353,7 @@ class Game {
             zh: { open: "👤 更换角色 (✪)", main: "👤 更换角色 (✪ 金币)", hud: "👤 角色", title: "👤 角色服装与脸型更换工作室", preview: "服装与脸型实时预览", close: "保存并返回 ✓" },
             ja: { open: "👤 キャラ変更 (✪)", main: "👤 キャラ変更 (✪ コイン)", hud: "👤 キャラ", title: "👤 キャラクター衣装＆顔タイプ変更スタジオ", preview: "衣装＆顔ライブプレビュー", close: "保存して戻る ✓" }
         };
-        const cDict = charBtnMap[this.lang] || charBtnMap.tr;
+        const cDict = charBtnMap[this.lang] || charBtnMap.en || charBtnMap.tr;
         setTxt("btn-open-character", cDict.open);
         setTxt("btn-character-main", cDict.main);
         setTxt("btn-hud-character", cDict.hud);
@@ -7373,7 +7415,7 @@ class Game {
             fr: "📋 Notes de version et nouveautés",
             it: "📋 Note di rilascio e novità"
         };
-        setTxt("btn-open-changelog", changelogBtnMap[this.lang] || changelogBtnMap.tr);
+        setTxt("btn-open-changelog", changelogBtnMap[this.lang] || changelogBtnMap.en || changelogBtnMap.tr);
         const updateLinkMap = {
             tr: "📋 Tüm Sürüm Notlarını & Yenilikleri İncele ↗",
             en: "📋 View Full Release Notes & What's New ↗",
@@ -7385,7 +7427,7 @@ class Game {
             zh: "📋 查看完整更新日志与新特性 ↗",
             ja: "📋 すべての更新履歴と新機能を確認 ↗"
         };
-        setTxt("link-update-changelog", updateLinkMap[this.lang] || updateLinkMap.tr);
+        setTxt("link-update-changelog", updateLinkMap[this.lang] || updateLinkMap.en || updateLinkMap.tr);
         setTxt("btn-close-settings", d.btnCloseSettings);
 
         setTxt("lang-modal-title", d.langModalTitle);
@@ -7502,7 +7544,7 @@ class Game {
     }
 
     applyRateModalLanguage() {
-        const lang = this.lang || "tr";
+        const lang = this.lang || "en";
         const titleEl = document.getElementById("rate-modal-title");
         const descEl = document.getElementById("rate-modal-desc");
         const btnRate = document.getElementById("btn-action-rate-now");
@@ -7658,7 +7700,7 @@ class Game {
     }
 
     updateSettingsUI() {
-        const d = LANG_DICT[this.lang] || LANG_DICT.tr;
+        const d = LANG_DICT[this.lang] || LANG_DICT.en || LANG_DICT.tr;
         const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
         const sfxText = document.getElementById("sfx-status-text");
         if (sfxText) {
@@ -9293,7 +9335,7 @@ class Game {
         const mapGoldEl = document.getElementById("map-wallet-goldcoins");
         if (mapGoldEl) mapGoldEl.textContent = this.walletGoldCoins || 0;
 
-        const d = LANG_DICT[this.lang] || LANG_DICT.tr;
+        const d = LANG_DICT[this.lang] || LANG_DICT.en || LANG_DICT.tr;
         const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
         const act2Btn = document.getElementById("btn-map-act2");
         const act2Icon = document.getElementById("act2-btn-icon");
@@ -9432,7 +9474,8 @@ class Game {
         this._pendingResumeAfterVictoryMode = "";
         this.isTrollMode = Boolean(isTroll);
         this.isAct2Mode = !this.isTrollMode && Boolean(isAct2);
-        this._lastFailReason = "hazard_or_enemy";
+        this._lastFailReason = null;
+        this._maxOverworldX = 120;
         this._levelAttemptStartMs = Date.now();
         let data;
         if (this.isTrollMode) {
@@ -9458,6 +9501,7 @@ class Game {
                 level: this.isAct2Mode ? (101 + levelIdx) : (levelIdx + 1),
                 is_troll: this.isTrollMode,
                 is_act2: this.isAct2Mode,
+                in_sub_chamber: "0",
                 world_id: (data.info && data.info.worldId) || "",
                 scenario_type: (data.info && data.info.scenarioType) || "campaign"
             });
@@ -9676,6 +9720,7 @@ class Game {
         }
         this.player.prevX = this.player.x;
         this.player.prevY = this.player.y;
+        this._maxOverworldX = Math.max(120, this.player.x);
         this.player.inTeleporter = false;
         this.resetInputs();
         if (document.activeElement && document.activeElement.tagName === "BUTTON") {
@@ -10143,12 +10188,16 @@ class Game {
             window.MarinextAnalytics.logEvent("elevator_reuse", {
                 direction: "down",
                 cabin: "pipeIn",
-                level: (this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel) + 1
+                level: this.isAct2Mode ? (101 + (this.selectedAct2Level || 0)) : ((this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel) + 1),
+                is_troll: Boolean(this.isTrollMode),
+                is_act2: Boolean(this.isAct2Mode)
             });
         }
         sc.activeEntryCabin = "pipeIn";
         sc.rideState = "descending";
         sc.rideProgress = 0;
+        sc.rideStartCamX = this.camera.x || 0;
+        sc.rideStartCamY = this.camera.y !== undefined ? this.camera.y : this.getDefaultMainCameraY();
         sc.cooldown = 35;
         sc.exitHoldTimer = 0;
         sc.cabinX = startBox.x;
@@ -10187,12 +10236,16 @@ class Game {
             window.MarinextAnalytics.logEvent("elevator_reuse", {
                 direction: "up",
                 cabin: "pipeOut",
-                level: (this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel) + 1
+                level: this.isAct2Mode ? (101 + (this.selectedAct2Level || 0)) : ((this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel) + 1),
+                is_troll: Boolean(this.isTrollMode),
+                is_act2: Boolean(this.isAct2Mode)
             });
         }
         sc.activeExitCabin = "pipeOut";
         sc.rideState = "ascending";
         sc.rideProgress = 0;
+        sc.rideStartCamX = this.camera.x || 0;
+        sc.rideStartCamY = this.camera.y !== undefined ? this.camera.y : this.getDefaultSubCameraY(sc);
         sc.cooldown = 45;
         sc.cabinX = startBox.x;
         sc.cabinY = startBox.y;
@@ -10274,6 +10327,7 @@ class Game {
             sc.doorOpen = 1;
             sc.needsExitCabin = true;
             sc.cooldown = 45;
+            const arrViewW = this.viewW || 1280;
             if (isDown) {
                 this.inSubChamber = true;
                 this.player.x = sc.spawnX;
@@ -10283,6 +10337,11 @@ class Game {
                 this.player.prevY = this.player.y;
                 this.player.vy = 0;
                 this.player.invulnTimer = 70;
+                const subMaxCamX = Math.max(sc.x, sc.x + sc.w - arrViewW);
+                this.camera.x = Math.max(sc.x, Math.min(subMaxCamX, sc.spawnX - arrViewW * 0.35));
+                this.camera.y = this.getDefaultSubCameraY(sc);
+                this.camera.prevX = this.camera.x;
+                this.camera.prevY = this.camera.y;
                 window.sfx.checkpoint();
                 this.shakeScreen(5);
                 this.spawnParticles(this.player.x + 16, this.player.y + 20, 24, "#10b981", 4.8);
@@ -10306,6 +10365,10 @@ class Game {
                 this.player.onGround = false;
                 this.player.jumpsLeft = this.player.maxJumps;
                 this.player.invulnTimer = 85;
+                this.camera.x = Math.max(0, this.player.x - arrViewW * 0.35);
+                this.camera.y = this.getDefaultMainCameraY();
+                this.camera.prevX = this.camera.x;
+                this.camera.prevY = this.camera.y;
                 window.sfx.checkpoint();
                 this.shakeScreen(5);
                 this.spawnParticles(this.player.x + 16, this.player.y + 24, 26, "#06d6a0", 5.0);
@@ -10366,9 +10429,6 @@ class Game {
     }
 
     handlePlayerDeath(reason = null) {
-        if (reason) {
-            this._lastFailReason = reason;
-        }
         this.resetInputs();
         if (this.subChamber) {
             this.subChamber.rideState = "idle";
@@ -10378,6 +10438,7 @@ class Game {
         const deathUpgrades = this.getPlayerUpgrades();
         if (deathUpgrades.phoenixAutoRevive && this.hasVipPass() && !this.phoenixAutoReviveUsedInLevel) {
             this.phoenixAutoReviveUsedInLevel = true;
+            this._lastFailReason = null;
             this.inSubChamber = false;
             if (window.sfx && typeof window.sfx.powerUpCollect === "function") window.sfx.powerUpCollect();
 
@@ -10444,7 +10505,11 @@ class Game {
                 || "🔥 ANKA KÜLLERİNDEN DOĞDU! (+3 ♥ + 🛡)";
             this.floatingTexts.push(new window.FloatingText(safeX + 16, safeY - 18, phoenixMsg, "#ffd166"));
             if (window.MarinextAnalytics) {
-                window.MarinextAnalytics.logEvent("phoenix_auto_revive", { level: this.currentLevelIndex || 0 });
+                window.MarinextAnalytics.logEvent("phoenix_auto_revive", {
+                    level: this.isAct2Mode ? (101 + (this.selectedAct2Level || 0)) : ((this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel) + 1),
+                    is_troll: Boolean(this.isTrollMode),
+                    is_act2: Boolean(this.isAct2Mode)
+                });
             }
             this.updateHUD();
             return;
@@ -10452,6 +10517,7 @@ class Game {
         if (this.activeCheckpoint && !this.activeCheckpoint.freeReviveUsed) {
             this.activeCheckpoint.freeReviveUsed = true;
             this.checkpointFreeReviveUsed = true;
+            this._lastFailReason = null;
             if (this.savedCheckpoint) {
                 this.savedCheckpoint.freeReviveUsed = true;
                 this.saveProgress(true);
@@ -10488,6 +10554,11 @@ class Game {
             this.updateHUD();
             return;
         }
+        if (reason) {
+            this._lastFailReason = reason;
+        } else if (!this._lastFailReason) {
+            this._lastFailReason = "hazard_or_enemy";
+        }
         this.triggerGameOver();
     }
 
@@ -10496,12 +10567,21 @@ class Game {
         this._pausedByRateModal = false;
         this.clearAdPauseState();
         this.resetInputs();
+        const wasInSub = Boolean(this.inSubChamber);
+        const curProgressPct = this.getCurrentLevelProgressPct();
+        this.inSubChamber = false;
+        if (this.subChamber) {
+            this.subChamber.rideState = "idle";
+            this.subChamber.rideProgress = 0;
+        }
         if (this.state === "paused" || this.state === "playing") {
             if (window.MarinextAnalytics) {
                 window.MarinextAnalytics.logEvent("level_abandon", {
                     level: this.isAct2Mode ? (101 + (this.selectedAct2Level || 0)) : ((this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel) + 1),
                     is_troll: this.isTrollMode,
                     is_act2: Boolean(this.isAct2Mode),
+                    in_sub_chamber: wasInSub ? "1" : "0",
+                    progress_pct: curProgressPct,
                     scenario_type: (this.levelInfo && this.levelInfo.scenarioType) || "campaign",
                     elapsed_sec: Math.max(0, Math.round((Date.now() - (this._levelAttemptStartMs || Date.now())) / 1000)),
                     fail_count: this.levelFailStreak || 0
@@ -10577,7 +10657,7 @@ class Game {
     pauseGame() {
         this.resetInputs();
         this.state = "paused";
-        const d = LANG_DICT[this.lang] || LANG_DICT.tr;
+        const d = LANG_DICT[this.lang] || LANG_DICT.en || LANG_DICT.tr;
         const modal = document.getElementById("screen-modal");
         document.getElementById("modal-title").textContent = d.pauseTitle;
         document.getElementById("modal-subtitle").textContent = d.pauseSub;
@@ -10640,6 +10720,9 @@ class Game {
     triggerGameOver() {
         this.clearAdPauseState();
         this.resetInputs();
+        if (window.MarinextTV && typeof window.MarinextTV.armMenuInputGuard === "function") {
+            window.MarinextTV.armMenuInputGuard(480);
+        }
         this._studioReturnModalState = null;
         this._isTimeExpiredModal = false;
         this._victoryEpoch = (this._victoryEpoch || 0) + 1;
@@ -10654,6 +10737,8 @@ class Game {
                 level: this.isAct2Mode ? (101 + (this.selectedAct2Level || 0)) : ((this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel) + 1),
                 is_troll: this.isTrollMode,
                 is_act2: Boolean(this.isAct2Mode),
+                in_sub_chamber: this.inSubChamber ? "1" : "0",
+                progress_pct: this.getCurrentLevelProgressPct(),
                 scenario_type: (this.levelInfo && this.levelInfo.scenarioType) || "campaign",
                 score: this.score || 0,
                 fail_reason: this._lastFailReason || "hazard_or_enemy",
@@ -10662,7 +10747,7 @@ class Game {
             });
         }
         window.sfx.hurt();
-        const d = LANG_DICT[this.lang] || LANG_DICT.tr;
+        const d = LANG_DICT[this.lang] || LANG_DICT.en || LANG_DICT.tr;
 
         const bt = (k, v) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k, v) : "");
         const modal = document.getElementById("screen-modal");
@@ -10780,18 +10865,43 @@ class Game {
     triggerTimeExpired() {
         this.clearAdPauseState();
         this.resetInputs();
+        if (window.MarinextTV && typeof window.MarinextTV.armMenuInputGuard === "function") {
+            window.MarinextTV.armMenuInputGuard(480);
+        }
         this._studioReturnModalState = null;
         this._victoryEpoch = (this._victoryEpoch || 0) + 1;
         this._isTimeExpiredModal = true;
         this._lastFailReason = "time_expired";
         this.state = "gameover";
+        const failKey = this.isAct2Mode
+            ? `a2_${this.selectedAct2Level}`
+            : `${this.isTrollMode ? "t" : "c"}_${this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel}`;
+        this.levelFailStreak = (this.levelFailStreakKey === failKey) ? (this.levelFailStreak + 1) : 1;
+        this.levelFailStreakKey = failKey;
 
         if (window.MarinextAnalytics) {
+            const expLevel = this.isAct2Mode ? (101 + (this.selectedAct2Level || 0)) : ((this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel) + 1);
+            const inSubStr = this.inSubChamber ? "1" : "0";
+            const progPct = this.getCurrentLevelProgressPct();
             window.MarinextAnalytics.logEvent("time_expired", {
-                level: this.isAct2Mode ? (101 + (this.selectedAct2Level || 0)) : ((this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel) + 1),
+                level: expLevel,
                 is_troll: Boolean(this.isTrollMode),
                 is_act2: Boolean(this.isAct2Mode),
+                in_sub_chamber: inSubStr,
+                progress_pct: progPct,
                 extensions_used: this.timeExtensionsUsed || 0
+            });
+            window.MarinextAnalytics.logEvent("level_fail", {
+                level: expLevel,
+                is_troll: Boolean(this.isTrollMode),
+                is_act2: Boolean(this.isAct2Mode),
+                in_sub_chamber: inSubStr,
+                progress_pct: progPct,
+                scenario_type: (this.levelInfo && this.levelInfo.scenarioType) || "campaign",
+                score: this.score || 0,
+                fail_reason: "time_expired",
+                fail_count: this.levelFailStreak,
+                measured_fps: Math.max(1, Math.round(this._measuredFps || this.currentFps || 60))
             });
         }
         window.sfx.hurt();
@@ -11074,13 +11184,16 @@ class Game {
 
     triggerVictory() {
         this.resetInputs();
+        if (window.MarinextTV && typeof window.MarinextTV.armMenuInputGuard === "function") {
+            window.MarinextTV.armMenuInputGuard(480);
+        }
         this._studioReturnModalState = null;
         this._isTimeExpiredModal = false;
         this._victoryEpoch = (this._victoryEpoch || 0) + 1;
         this.state = "victory";
         this.levelFailStreak = 0;
         window.sfx.victory();
-        const d = LANG_DICT[this.lang] || LANG_DICT.tr;
+        const d = LANG_DICT[this.lang] || LANG_DICT.en || LANG_DICT.tr;
 
         const earnedStars = this.player.hp >= 3 ? 3 : (this.player.hp === 2 ? 2 : 1);
         const clearMs = Math.max(4200, Math.round(performance.now() - (this.levelStartTimeMs || (performance.now() - 24000))));
@@ -11102,6 +11215,8 @@ class Game {
                 level: this.isAct2Mode ? (101 + (this.selectedAct2Level || 0)) : ((this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel) + 1),
                 is_troll: this.isTrollMode,
                 is_act2: Boolean(this.isAct2Mode),
+                in_sub_chamber: "0",
+                progress_pct: 100,
                 world_id: (this.levelInfo && this.levelInfo.worldId) || "",
                 scenario_type: (this.levelInfo && this.levelInfo.scenarioType) || "campaign",
                 stars: earnedStars,
@@ -12943,32 +13058,37 @@ class Game {
         const executeReviveGrant = () => {
             this.reviveCountInLevel = (this.reviveCountInLevel || 0) + 1;
             this.reviveUsedInLevel = (this.reviveCountInLevel >= maxRevives);
+            this._lastFailReason = null;
             document.getElementById("screen-modal").classList.add("hidden");
 
             // Find the closest safe solid surface near the player's current X so they don't spawn over lava
             let safeX = this.player.x;
             let safeY = 12 * window.TILE_SIZE - 64;
-            if (this.inSubChamber && this.subChamber) {
+            const revInSub = Boolean(this.inSubChamber && this.subChamber);
+            if (revInSub) {
                 safeX = this.subChamber.spawnX;
                 safeY = this.subChamber.spawnY;
-            } else if (this.activeCheckpoint) {
-                safeX = this.activeCheckpoint.x;
-                safeY = this.activeCheckpoint.y - 12;
-            } else if (this.solids && this.solids.length > 0) {
-                const walkable = this.solids.filter((s) => s.type !== "wall" && !s.isTrollTrapFloor && s.y <= 12.5 * window.TILE_SIZE);
-                let best = walkable[0];
-                let bestDist = Infinity;
-                for (const s of walkable) {
-                    const cx = s.x + s.w / 2;
-                    const d = Math.abs(this.player.x - cx);
-                    if (d < bestDist) {
-                        bestDist = d;
-                        best = s;
+            } else {
+                this.inSubChamber = false;
+                if (this.activeCheckpoint) {
+                    safeX = this.activeCheckpoint.x;
+                    safeY = this.activeCheckpoint.y - 12;
+                } else if (this.solids && this.solids.length > 0) {
+                    const walkable = this.solids.filter((s) => s.type !== "wall" && !s.isTrollTrapFloor && s.y <= 12.5 * window.TILE_SIZE);
+                    let best = walkable[0];
+                    let bestDist = Infinity;
+                    for (const s of walkable) {
+                        const cx = s.x + s.w / 2;
+                        const d = Math.abs(this.player.x - cx);
+                        if (d < bestDist) {
+                            bestDist = d;
+                            best = s;
+                        }
                     }
-                }
-                if (best) {
-                    safeX = Math.max(best.x + 24, Math.min(best.x + best.w - 48, this.player.x));
-                    safeY = best.y - this.player.h - 6;
+                    if (best) {
+                        safeX = Math.max(best.x + 24, Math.min(best.x + best.w - 48, this.player.x));
+                        safeY = best.y - this.player.h - 6;
+                    }
                 }
             }
 
@@ -12983,6 +13103,17 @@ class Game {
             this.player.invulnTimer = 360;
             this.pendingTrollDeathTimer = 0;
             this.uraniumBombs = [];
+            const revViewW = this.viewW || 1280;
+            if (revInSub && this.subChamber) {
+                const subMaxCamX = Math.max(this.subChamber.x, this.subChamber.x + this.subChamber.w - revViewW);
+                this.camera.x = Math.max(this.subChamber.x, Math.min(subMaxCamX, safeX - revViewW * 0.35));
+                this.camera.y = this.getDefaultSubCameraY(this.subChamber);
+            } else {
+                this.camera.x = Math.max(0, safeX - revViewW * 0.35);
+                this.camera.y = this.getDefaultMainCameraY();
+            }
+            this.camera.prevX = this.camera.x;
+            this.camera.prevY = this.camera.y;
 
             // Clear nearby enemies within 350px so player is 100% safe
             if (this.enemies && this.enemies.length > 0) {
@@ -13169,7 +13300,7 @@ class Game {
 
     updateHUD() {
         this.syncFireButtonUI();
-        const d = LANG_DICT[this.lang] || LANG_DICT.tr;
+        const d = LANG_DICT[this.lang] || LANG_DICT.en || LANG_DICT.tr;
         const powerList = [];
         if (this.player.hasFire) powerList.push("🔥");
         if (this.player.hasShield) powerList.push("🛡");
@@ -13392,6 +13523,9 @@ class Game {
 
         const isRidingSubElevator = this.updateSubElevatorRide();
         if (!isRidingSubElevator) {
+            if (!this.inSubChamber && this.player) {
+                this._maxOverworldX = Math.max(this._maxOverworldX || 120, this.player.x);
+            }
             this.player.update(this.input, this.solids, this.movingPlatforms, activeCrumbles, this);
         }
 
@@ -13469,7 +13603,7 @@ class Game {
                 if (lg.active && this.player.intersects(lg)) {
                     const wasVuln = this.player.invulnTimer <= 0;
                     this.player.vy = -8.5;
-                    this.player.takeDamage(this);
+                    this.player.takeDamage(this, "laser_gate");
                     if (wasVuln) {
                         this.spawnParticles(lg.x + lg.w / 2, this.player.y + 20, 14, "#ff0055", 4.5);
                         this.floatingTexts.push(new window.FloatingText(lg.x + lg.w / 2, this.player.y - 12, "⚡ LAZER KAPISI!", "#ff0055"));
@@ -13491,7 +13625,7 @@ class Game {
                         pyBottom <= s.y + 24
                     ) {
                         s.trollCollapsed = true;
-                        s.y += 480;
+                        s.y = 99999;
                         window.sfx.crumble();
                         this.spawnParticles(pxCenter, pyBottom, 26, "#ff2a85", 5.5);
                         this.dealTrollThreeHeartsDamage("😡 TROL TUZAĞI! YER BİR ANDA ÇÖKTÜ (-3 ♥)!");
@@ -13693,7 +13827,7 @@ class Game {
                 return;
             }
         } else if (!isRidingSubElevator && this.subChamber && this.player.y > this.subChamber.y + this.subChamber.h + 60) {
-            this.player.takeDamage(this);
+            this.player.takeDamage(this, "sub_chamber_fall");
             if (this.state === "playing" && this.player.hp > 0) {
                 this.player.x = this.subChamber.spawnX;
                 this.player.y = this.subChamber.spawnY;
@@ -13702,6 +13836,12 @@ class Game {
                 this.player.vx = 0;
                 this.player.vy = 0;
                 this.player.invulnTimer = 70;
+                const pitViewW = this.viewW || 1280;
+                const pitMaxCamX = Math.max(this.subChamber.x, this.subChamber.x + this.subChamber.w - pitViewW);
+                this.camera.x = Math.max(this.subChamber.x, Math.min(pitMaxCamX, this.subChamber.spawnX - pitViewW * 0.35));
+                this.camera.y = this.getDefaultSubCameraY(this.subChamber);
+                this.camera.prevX = this.camera.x;
+                this.camera.prevY = this.camera.y;
             }
             return;
         }
@@ -13765,12 +13905,16 @@ class Game {
                     this.player.inTeleporter = true;
                     this.player.teleportCooldown = 45;
                     const tpViewW = this.viewW || 1280;
-                    const tpViewH = this.viewH || 720;
-                    this.camera.x = Math.max(0, this.player.x - tpViewW * 0.35);
+                    if (this.inSubChamber && this.subChamber) {
+                        const tpMaxX = Math.max(this.subChamber.x, this.subChamber.x + this.subChamber.w - tpViewW);
+                        this.camera.x = Math.max(this.subChamber.x, Math.min(tpMaxX, this.player.x - tpViewW * 0.35));
+                    } else {
+                        this.camera.x = Math.max(0, this.player.x - tpViewW * 0.35);
+                    }
                     const safeTopSnap1 = this.getSafeTopCameraThreshold();
                     const baseCap1 = (this.inSubChamber && this.subChamber)
-                        ? Math.min(this.subChamber.y - 68, (this.subChamber.y + this.subChamber.h) - tpViewH + 44)
-                        : 0;
+                        ? this.getDefaultSubCameraY(this.subChamber)
+                        : this.getDefaultMainCameraY();
                     this.camera.y = Math.min(baseCap1, this.player.y - safeTopSnap1);
                     this.camera.prevX = this.camera.x;
                     this.camera.prevY = this.camera.y;
@@ -13788,12 +13932,16 @@ class Game {
                     this.player.inTeleporter = true;
                     this.player.teleportCooldown = 45;
                     const tpViewW2 = this.viewW || 1280;
-                    const tpViewH2 = this.viewH || 720;
-                    this.camera.x = Math.max(0, this.player.x - tpViewW2 * 0.35);
+                    if (this.inSubChamber && this.subChamber) {
+                        const tpMaxX2 = Math.max(this.subChamber.x, this.subChamber.x + this.subChamber.w - tpViewW2);
+                        this.camera.x = Math.max(this.subChamber.x, Math.min(tpMaxX2, this.player.x - tpViewW2 * 0.35));
+                    } else {
+                        this.camera.x = Math.max(0, this.player.x - tpViewW2 * 0.35);
+                    }
                     const safeTopSnap2 = this.getSafeTopCameraThreshold();
                     const baseCap2 = (this.inSubChamber && this.subChamber)
-                        ? Math.min(this.subChamber.y - 68, (this.subChamber.y + this.subChamber.h) - tpViewH2 + 44)
-                        : 0;
+                        ? this.getDefaultSubCameraY(this.subChamber)
+                        : this.getDefaultMainCameraY();
                     this.camera.y = Math.min(baseCap2, this.player.y - safeTopSnap2);
                     this.camera.prevX = this.camera.x;
                     this.camera.prevY = this.camera.y;
@@ -13819,7 +13967,7 @@ class Game {
             const py = Math.max(this.player.y, Math.min(saw.y, this.player.y + this.player.h));
             if (Math.hypot(saw.x - px, saw.y - py) < saw.r - 3) {
                 this.player.vy = -9;
-                this.player.takeDamage(this);
+                this.player.takeDamage(this, "saw");
             }
         }
 
@@ -13840,7 +13988,7 @@ class Game {
                 st.y += st.vy;
 
                 if (this.player.intersects(st)) {
-                    this.player.takeDamage(this);
+                    this.player.takeDamage(this, "stalactite");
                     st.state = "gone";
                     this.spawnParticles(st.x + 14, st.y + 20, 12, "#00f2fe", 4);
                 } else if (st.y > (st.isSubChamberStalactite ? 1700 : 740)) {
@@ -13861,7 +14009,7 @@ class Game {
             if (this.player.intersects(hz)) {
                 const wasVulnerable = this.player.invulnTimer <= 0;
                 this.player.vy = -11.5;
-                this.player.takeDamage(this);
+                this.player.takeDamage(this, hz.hazardKind || "lava");
                 if (wasVulnerable) {
                     const cx = this.player.x + this.player.w / 2;
                     const cy = this.player.y + this.player.h / 2;
@@ -13991,7 +14139,7 @@ class Game {
                     fb.y - fb.r < this.player.y + this.player.h
                 ) {
                     fb.dead = true;
-                    this.player.takeDamage(this);
+                    this.player.takeDamage(this, "enemy_fireball");
                 }
             } else {
                 for (const en of this.enemies) {
@@ -14047,7 +14195,7 @@ class Game {
                     this.damageEnemy(en, 1, this.player.x + this.player.w / 2, false);
                     this.spawnParticles(en.x + en.w / 2, en.y, 10, "#b537f2", 4);
                 } else {
-                    this.player.takeDamage(this);
+                    this.player.takeDamage(this, en.type ? ("enemy_" + en.type) : "enemy");
                 }
             }
         }
@@ -14057,7 +14205,7 @@ class Game {
 
             for (const sw of this.boss.shockwaves) {
                 if (this.player.intersects(sw)) {
-                    this.player.takeDamage(this);
+                    this.player.takeDamage(this, "boss_shockwave");
                 }
             }
 
@@ -14086,7 +14234,7 @@ class Game {
                     const awayDir = (this.player.x + this.player.w / 2) < (this.boss.x + this.boss.w / 2) ? -1 : 1;
                     this.player.vx = awayDir * 6.5;
                     this.player.vy = -10.5;
-                    this.player.takeDamage(this);
+                    this.player.takeDamage(this, "boss_contact");
                 }
             }
         }
@@ -14125,10 +14273,12 @@ class Game {
                         this.portalQuotaBlockedLogged = true;
                         const analyticsLevel = this.isAct2Mode
                             ? (101 + (Number(this.selectedAct2Level) || 0))
-                            : ((Number(this.selectedLevel) || 0) + 1);
+                            : (((Number(this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel)) || 0) + 1);
                         window.MarinextAnalytics.logEvent("portal_quota_blocked", {
                             level: analyticsLevel,
+                            is_troll: Boolean(this.isTrollMode),
                             is_act2: Boolean(this.isAct2Mode),
+                            in_sub_chamber: "0",
                             missing_em: quotaState.missingEmeralds,
                             missing_cr: quotaState.missingCrystals,
                             missing_gc: quotaState.missingGold,
@@ -14171,17 +14321,31 @@ class Game {
 
         if (isRidingSubElevator && this.subChamber) {
             const sc = this.subChamber;
-            const targetCamX = Math.max(0, sc.cabinX - camViewW * 0.38);
-            const baseSubCamY = Math.min(sc.y - 68, (sc.y + sc.h) - camViewH + 44);
-            const targetCamY = Math.max(0, Math.min(baseSubCamY, sc.cabinY - Math.max(camViewH * 0.44, safeTopThreshold)));
-            this.camera.x += (targetCamX - this.camera.x) * 0.22;
-            this.camera.y = (this.camera.y || 0) + (targetCamY - (this.camera.y || 0)) * 0.24;
+            const p = Number(sc.rideProgress) || 0;
+            const isDown = sc.rideState === "descending";
+            let rideEaseT = 0;
+            if (p >= 0.88) {
+                rideEaseT = 1;
+            } else if (p >= 0.12) {
+                const travelT = (p - 0.12) / 0.76;
+                rideEaseT = 0.5 - 0.5 * Math.cos(travelT * Math.PI);
+            }
+            const startCamX = sc.rideStartCamX !== undefined ? sc.rideStartCamX : (this.camera.x || 0);
+            const startCamY = sc.rideStartCamY !== undefined ? sc.rideStartCamY : (this.camera.y || 0);
+            const destCamX = isDown
+                ? Math.max(sc.x, Math.min(Math.max(sc.x, sc.x + sc.w - camViewW), sc.spawnX - camViewW * 0.35))
+                : Math.max(0, sc.exitToMainX - camViewW * 0.35);
+            const destCamY = isDown
+                ? this.getDefaultSubCameraY(sc)
+                : this.getDefaultMainCameraY();
+            this.camera.x = startCamX + (destCamX - startCamX) * rideEaseT;
+            this.camera.y = startCamY + (destCamY - startCamY) * rideEaseT;
         } else if (this.inSubChamber && this.subChamber) {
             const minCamX = this.subChamber.x;
             const maxCamX = Math.max(minCamX, this.subChamber.x + this.subChamber.w - camViewW);
             const targetCamX = Math.max(minCamX, Math.min(maxCamX, this.player.x - camViewW * 0.35));
             this.camera.x += (targetCamX - this.camera.x) * 0.14;
-            const baseSubCamY = Math.min(this.subChamber.y - 68, (this.subChamber.y + this.subChamber.h) - camViewH + 44);
+            const baseSubCamY = this.getDefaultSubCameraY(this.subChamber);
             const targetCamY = Math.min(baseSubCamY, this.player.y - safeTopThreshold);
             const curCamY = (this.camera.y !== undefined ? this.camera.y : baseSubCamY);
             const lerpY = targetCamY < curCamY ? 0.22 : 0.14;
@@ -14189,6 +14353,9 @@ class Game {
             const maxAllowedCamY = this.player.y - hardTopGuard;
             if (this.camera.y > maxAllowedCamY) {
                 this.camera.y = maxAllowedCamY;
+            }
+            if (Math.abs(this.camera.y - baseSubCamY) < 0.25 && targetCamY === baseSubCamY) {
+                this.camera.y = baseSubCamY;
             }
         } else {
             const targetCamX = Math.max(0, this.player.x - camViewW * 0.35);
@@ -14714,16 +14881,22 @@ class Game {
         ctx.restore();
     }
 
-    drawSubChamberZone(ctx, viewMinX, viewMaxX, renderCamY) {
+    drawSubChamberZone(ctx, viewMinX, viewMaxX, renderCamY, viewMinY, viewMaxY) {
         if (!this.subChamber) return;
         const sc = this.subChamber;
         const isRiding = sc.rideState === "descending" || sc.rideState === "ascending";
-        if (!this.inSubChamber && !isRiding && renderCamY < sc.y - 680) return;
+        const effViewMinY = viewMinY !== undefined ? viewMinY : (renderCamY - 140);
+        const effViewMaxY = viewMaxY !== undefined ? viewMaxY : (renderCamY + (this.viewH || 720) + 140);
+        if (!this.inSubChamber && !isRiding && effViewMaxY < sc.y - 24) return;
 
         ctx.save();
-        // 0. Extend dark subterranean rock buffer above & around the cavern for high-jump vertical tracking
+        // 0. Extend dark subterranean rock buffer around/above the cavern only when inside or riding
+        const fillLeft = Math.min(sc.x - 420, viewMinX - 80);
+        const fillRight = Math.max(sc.x + sc.w + 420, viewMaxX + 80);
+        const fillTop = (this.inSubChamber && !isRiding) ? Math.min(sc.y - 420, effViewMinY - 120) : sc.y;
+        const fillBottom = Math.max(sc.y + sc.h + 240, effViewMaxY + 120);
         ctx.fillStyle = sc.themeBg0 || "#030b14";
-        ctx.fillRect(sc.x - 420, sc.y - 420, sc.w + 840, sc.h + 620);
+        ctx.fillRect(fillLeft, fillTop, fillRight - fillLeft, fillBottom - fillTop);
 
         // 1. Deep Subterranean Cyber-Brick Cavern Backdrop (Level-Specific Biome Theme!)
         const subGradKey = `${sc.y}_${sc.h}_${sc.themeBg0 || ""}_${sc.themeBg1 || ""}_${sc.themeBg2 || ""}`;
@@ -14793,11 +14966,13 @@ class Game {
         const now = performance.now();
         const pulse = Math.sin(now * 0.006) * 3.5;
         const trTxt = (msg) => (typeof window.translateMarinextGameText === "function" ? window.translateMarinextGameText(msg, this.lang) : msg);
+        const hideOverworldInSub = Boolean(this.inSubChamber && sc.rideState !== "descending" && sc.rideState !== "ascending");
+        const shaftMinY = hideOverworldInSub ? Math.max(viewMinY, sc.y) : viewMinY;
 
         // 1. Draw Vertical Cyber-Elevator Guide Shafts & Magnetic Cables (2D Viewport Clipped)
         const drawElevatorShaft = (sx, topY, botY, sw, isDownShaft) => {
             if (sx + sw < viewMinX - 80 || sx > viewMaxX + 80 || botY <= topY) return;
-            const visTop = Math.max(topY, viewMinY);
+            const visTop = Math.max(topY, shaftMinY);
             const visBot = Math.min(botY, viewMaxY);
             if (visBot <= visTop) return;
             ctx.save();
@@ -14967,14 +15142,14 @@ class Game {
         const isAsc = sc.rideState === "ascending";
 
         // Station 1: Main Stage Descent Elevator (pipeIn — always reusable)
-        if (!isDesc) {
+        if (!isDesc && !hideOverworldInSub) {
             const inBadge = sc.completed ? "✓ ALT GÖREV TAMAM • TEKRAR İN ▼" : "🛗 ALT BÖLÜM ASANSÖRÜ ▼";
             const inColor = sc.completed ? "#06d6a0" : "#00f2fe";
             drawCabinInterior(sc.pipeIn.x, sc.pipeIn.y, sc.pipeIn.w || 62, sc.pipeIn.h || 72, inBadge, inColor, "▼ B1", false);
         }
 
         // Station 2: Main Stage Return Elevator (pipeReturn)
-        if (!isAsc) {
+        if (!isAsc && !hideOverworldInSub) {
             drawCabinInterior(sc.pipeReturn.x, sc.pipeReturn.y, sc.pipeReturn.w || 62, sc.pipeReturn.h || 72, "🛗 ÇIKIŞ ASANSÖRÜ ▲", "#10b981", "▲ M1", false);
         }
 
@@ -15043,6 +15218,7 @@ class Game {
 
         const isDesc = sc.rideState === "descending";
         const isAsc = sc.rideState === "ascending";
+        const hideOverworldInSub = Boolean(this.inSubChamber && !isDesc && !isAsc);
 
         if (isDesc || isAsc) {
             const prevX = sc.prevCabinX !== undefined ? sc.prevCabinX : sc.cabinX;
@@ -15051,8 +15227,10 @@ class Game {
             const ry = prevY + (sc.cabinY - prevY) * alpha;
             drawDoors(rx, ry, 62, 72, sc.doorOpen ?? 0, isDesc ? "#00f2fe" : "#06d6a0");
         } else {
-            drawDoors(sc.pipeIn.x, sc.pipeIn.y, sc.pipeIn.w || 62, sc.pipeIn.h || 72, 1, sc.completed ? "#06d6a0" : "#00f2fe");
-            drawDoors(sc.pipeReturn.x, sc.pipeReturn.y, sc.pipeReturn.w || 62, sc.pipeReturn.h || 72, 1, "#10b981");
+            if (!hideOverworldInSub) {
+                drawDoors(sc.pipeIn.x, sc.pipeIn.y, sc.pipeIn.w || 62, sc.pipeIn.h || 72, 1, sc.completed ? "#06d6a0" : "#00f2fe");
+                drawDoors(sc.pipeReturn.x, sc.pipeReturn.y, sc.pipeReturn.w || 62, sc.pipeReturn.h || 72, 1, "#10b981");
+            }
             drawDoors(sc.pipeArrival.x, sc.pipeArrival.y, sc.pipeArrival.w || 62, sc.pipeArrival.h || 72, 1, "#00f2fe");
             drawDoors(sc.pipeOut.x, sc.pipeOut.y, sc.pipeOut.w || 62, sc.pipeOut.h || 72, sc.completed ? 1 : 0.35, sc.completed ? "#06d6a0" : "#ffd166");
         }
@@ -15096,11 +15274,15 @@ class Game {
         const viewMaxX = renderCamX + (this.viewW || 1280) + 160;
         const viewMinY = renderCamY - 140;
         const viewMaxY = renderCamY + (this.viewH || 720) + 140;
+        const isRidingSubNow = Boolean(this.subChamber && (this.subChamber.rideState === "descending" || this.subChamber.rideState === "ascending"));
+        const hideOverworldInSub = Boolean(this.inSubChamber && this.subChamber && !isRidingSubNow);
+        const subCutY = this.subChamber ? (this.subChamber.y - 20) : 99999;
 
-        this.drawSubChamberZone(ctx, viewMinX, viewMaxX, renderCamY);
+        this.drawSubChamberZone(ctx, viewMinX, viewMaxX, renderCamY, viewMinY, viewMaxY);
 
-        const d = LANG_DICT[this.lang] || LANG_DICT.tr;
+        const d = LANG_DICT[this.lang] || LANG_DICT.en || LANG_DICT.tr;
         for (const gz of (this.gravityZones || [])) {
+            if (hideOverworldInSub && gz.y + gz.h < subCutY) continue;
             if (gz.x + gz.w < viewMinX || gz.x > viewMaxX || gz.y + gz.h < viewMinY || gz.y > viewMaxY) continue;
             ctx.save();
             ctx.fillStyle = "rgba(181, 55, 242, 0.12)";
@@ -15161,6 +15343,7 @@ class Game {
             };
 
             for (const wz of this.windZones) {
+                if (hideOverworldInSub && wz.y + wz.h < subCutY) continue;
                 if (wz.x + wz.w < viewMinX || wz.x > viewMaxX || wz.y + wz.h < viewMinY || wz.y > viewMaxY) continue;
                 ctx.save();
                 const fx = wz.forceX || 0;
@@ -15330,6 +15513,7 @@ class Game {
             ctx.textBaseline = "middle";
             ctx.lineWidth = 1.5;
             for (const sg of this.signs) {
+                if (hideOverworldInSub && sg.y < subCutY) continue;
                 if (sg.x + 260 < viewMinX || sg.x - 260 > viewMaxX || sg.y + 30 < viewMinY || sg.y - 30 > viewMaxY) continue;
                 const signTxt = this.getLocalizedSignText(sg);
                 if (!sg._cachedW || sg._cachedTxt !== signTxt) {
@@ -15355,6 +15539,7 @@ class Game {
         }
 
         for (const hz of this.hazards) {
+            if (hideOverworldInSub && hz.y + hz.h < subCutY) continue;
             if (hz.x + hz.w < viewMinX || hz.x > viewMaxX || hz.y + hz.h + 40 < viewMinY || hz.y - 40 > viewMaxY) continue;
             this.drawHazardZone(ctx, hz, viewMinX, viewMaxX);
         }
@@ -15366,6 +15551,7 @@ class Game {
             ctx.textAlign = "center";
             ctx.textBaseline = "alphabetic";
             for (const s of this.solids) {
+                if (hideOverworldInSub && s.y + s.h < subCutY) continue;
                 if (s.x + s.w < viewMinX || s.x > viewMaxX || s.y + s.h < viewMinY || s.y > viewMaxY) continue;
                 const isIce = s.surfaceType === "ice";
                 const isBoost = s.surfaceType === "boost";
@@ -15389,6 +15575,7 @@ class Game {
             }
         } else {
             for (const s of this.solids) {
+                if (hideOverworldInSub && s.y + s.h < subCutY) continue;
                 if (s.x + s.w < viewMinX || s.x > viewMaxX || s.y + s.h < viewMinY || s.y > viewMaxY) continue;
                 ctx.save();
                 const isIce = s.surfaceType === "ice";
@@ -15419,17 +15606,21 @@ class Game {
         }
 
         // Subterranean cyber-bedrock extension on tall unfolded foldable/tablet screens (keeps ground solid below y=720 while leaving pit chasms open)
-        if ((this.viewH || 720) > 720 && !this.inSubChamber && viewMaxY > 712 && this.solids) {
+        if (((this.viewH || 720) > 720 || isRidingSubNow) && !hideOverworldInSub && viewMaxY > 712 && this.solids) {
             const abyssTop = 716;
-            const abyssH = Math.max(40, Math.ceil(viewMaxY - abyssTop + 24));
-            ctx.fillStyle = "rgba(4, 6, 16, 0.78)";
-            ctx.fillRect(viewMinX, abyssTop, viewMaxX - viewMinX, abyssH);
+            const maxBedrockY = this.subChamber ? Math.min(viewMaxY + 24, this.subChamber.y) : (viewMaxY + 24);
+            const abyssH = Math.max(0, Math.ceil(maxBedrockY - abyssTop));
+            if (abyssH > 0) {
+                ctx.fillStyle = "rgba(4, 6, 16, 0.78)";
+                ctx.fillRect(viewMinX, abyssTop, viewMaxX - viewMinX, abyssH);
+            }
             for (const s of this.solids) {
                 if (s.isTrollTrapFloor || s.type === "wall") continue;
                 if (s.x + s.w < viewMinX || s.x > viewMaxX) continue;
                 if (s.y < 11.5 * window.TILE_SIZE || s.y + s.h < 680) continue;
                 const colTop = Math.max(abyssTop - 4, s.y + s.h - 2);
-                const colH = Math.max(24, viewMaxY - colTop + 24);
+                const colH = Math.max(0, maxBedrockY - colTop);
+                if (colH <= 0) continue;
                 ctx.fillStyle = "#090d1e";
                 ctx.fillRect(s.x, colTop, s.w, colH);
                 ctx.strokeStyle = "rgba(0, 242, 254, 0.22)";
@@ -15458,6 +15649,7 @@ class Game {
             for (const jp of this.jumpPads) {
                 const padW = jp.w || 58;
                 const padH = jp.h || 22;
+                if (hideOverworldInSub && jp.y + padH < subCutY) continue;
                 if (jp.x + padW < viewMinX || jp.x > viewMaxX || jp.y + padH + 20 < viewMinY || jp.y - 30 > viewMaxY) continue;
                 ctx.save();
                 const bottomY = jp.y + padH;
@@ -15545,6 +15737,7 @@ class Game {
         // ⚡ Draw Timed Laser Gates (Lazer Kapıları)
         if (this.laserGates) {
             for (const lg of this.laserGates) {
+                if (hideOverworldInSub && lg.y + lg.h < subCutY) continue;
                 if (lg.x + lg.w < viewMinX || lg.x > viewMaxX || lg.y + lg.h < viewMinY || lg.y > viewMaxY) continue;
                 ctx.save();
                 ctx.fillStyle = "#1e293b";
@@ -15586,6 +15779,7 @@ class Game {
             for (const mp of this.movingPlatforms) {
                 const mpx = (mp.prevX !== undefined ? mp.prevX : mp.x) + (mp.x - (mp.prevX !== undefined ? mp.prevX : mp.x)) * alpha;
                 const mpy = (mp.prevY !== undefined ? mp.prevY : mp.y) + (mp.y - (mp.prevY !== undefined ? mp.prevY : mp.y)) * alpha;
+                if (hideOverworldInSub && mpy + mp.h < subCutY) continue;
                 if (mpx + mp.w < viewMinX || mpx > viewMaxX || mpy + mp.h < viewMinY || mpy > viewMaxY) continue;
                 ctx.fillStyle = "#171c3a";
                 ctx.strokeStyle = "#06d6a0";
@@ -15593,6 +15787,7 @@ class Game {
                 ctx.strokeRect(mpx, mpy, mp.w, mp.h);
             }
             for (const cp of this.crumblePlatforms) {
+                if (hideOverworldInSub && cp.y + cp.h < subCutY) continue;
                 if (cp.state === "gone" || cp.x + cp.w < viewMinX || cp.x > viewMaxX || cp.y + cp.h < viewMinY || cp.y > viewMaxY) continue;
                 const jitterX = cp.state === "shaking" ? (Math.random() - 0.5) * 6 : 0;
                 ctx.fillStyle = "#2b1d28";
@@ -15604,6 +15799,7 @@ class Game {
             for (const mp of this.movingPlatforms) {
                 const mpx = (mp.prevX !== undefined ? mp.prevX : mp.x) + (mp.x - (mp.prevX !== undefined ? mp.prevX : mp.x)) * alpha;
                 const mpy = (mp.prevY !== undefined ? mp.prevY : mp.y) + (mp.y - (mp.prevY !== undefined ? mp.prevY : mp.y)) * alpha;
+                if (hideOverworldInSub && mpy + mp.h < subCutY) continue;
                 if (mpx + mp.w < viewMinX || mpx > viewMaxX || mpy + mp.h < viewMinY || mpy > viewMaxY) continue;
                 ctx.save();
                 ctx.fillStyle = "#171c3a";
@@ -15617,6 +15813,7 @@ class Game {
             }
 
             for (const cp of this.crumblePlatforms) {
+                if (hideOverworldInSub && cp.y + cp.h < subCutY) continue;
                 if (cp.state === "gone" || cp.x + cp.w < viewMinX || cp.x > viewMaxX || cp.y + cp.h < viewMinY || cp.y > viewMaxY) continue;
                 ctx.save();
                 const jitterX = cp.state === "shaking" ? (Math.random() - 0.5) * 6 : 0;
@@ -15632,6 +15829,7 @@ class Game {
         }
 
         for (const st of this.stalactites) {
+            if (hideOverworldInSub && st.y + st.h < subCutY) continue;
             if (st.state === "gone" || st.x + st.w < viewMinX || st.x > viewMaxX || st.y + st.h < viewMinY || st.y > viewMaxY) continue;
             ctx.save();
             ctx.fillStyle = "#12263a";
@@ -15648,6 +15846,7 @@ class Game {
         }
 
         for (const saw of this.saws) {
+            if (hideOverworldInSub && saw.y + saw.r < subCutY) continue;
             if (saw.x + saw.r < viewMinX || saw.x - saw.r > viewMaxX || saw.y + saw.r < viewMinY || saw.y - saw.r > viewMaxY) continue;
             ctx.save();
             ctx.translate(saw.x, saw.y);
@@ -15675,6 +15874,7 @@ class Game {
         }
 
         for (const cp of this.checkpoints) {
+            if (hideOverworldInSub && cp.y + cp.h < subCutY) continue;
             if (cp.x + cp.w < viewMinX || cp.x > viewMaxX || cp.y + cp.h < viewMinY || cp.y - 16 > viewMaxY) continue;
             ctx.save();
             const isRevealedFake = cp.activated && cp.isTrollFakeCheckpoint;
@@ -15705,6 +15905,7 @@ class Game {
         // 🙃 Draw Revealed Surprise Troll Spring Traps
         if (this.trollSpringTraps) {
             for (const sp of this.trollSpringTraps) {
+                if (hideOverworldInSub && sp.y + sp.h < subCutY) continue;
                 if (!sp.revealed || sp.x + sp.w < viewMinX || sp.x > viewMaxX || sp.y + sp.h < viewMinY || sp.y - 24 > viewMaxY) continue;
                 ctx.save();
                 const lift = sp.anim > 0 ? Math.sin((sp.anim / 24) * Math.PI) * 14 : 0;
@@ -15736,6 +15937,7 @@ class Game {
                 { x: tp.x1, y: tp.y1 },
                 { x: tp.x2, y: tp.y2 }
             ].forEach((node) => {
+                if (hideOverworldInSub && node.y + 60 < subCutY) return;
                 if (node.x + 50 < viewMinX || node.x - 20 > viewMaxX || node.y + 60 < viewMinY || node.y - 20 > viewMaxY) return;
                 ctx.save();
                 ctx.strokeStyle = tp.color;
@@ -15758,6 +15960,7 @@ class Game {
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
             for (const mb of this.mysteryBlocks) {
+                if (hideOverworldInSub && mb.y + mb.h < subCutY) continue;
                 if (mb.x + mb.w < viewMinX || mb.x > viewMaxX || mb.y + mb.h < viewMinY || mb.y > viewMaxY) continue;
                 const isHitUranium = mb.hit && mb.content === "troll_uranium";
                 const color = isHitUranium ? "#70e000" : (mb.hit ? "#3b4266" : "#ffd166");
@@ -15770,6 +15973,7 @@ class Game {
             }
         } else {
             for (const mb of this.mysteryBlocks) {
+                if (hideOverworldInSub && mb.y + mb.h < subCutY) continue;
                 if (mb.x + mb.w < viewMinX || mb.x > viewMaxX || mb.y + mb.h < viewMinY || mb.y > viewMaxY) continue;
                 ctx.save();
                 const isHitUranium = mb.hit && mb.content === "troll_uranium";
@@ -15797,6 +16001,7 @@ class Game {
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         for (const c of this.coins) {
+            if (hideOverworldInSub && c.y + 24 < subCutY) continue;
             if (c.collected || c.x + 20 < viewMinX || c.x - 20 > viewMaxX || c.y + 24 < viewMinY || c.y - 24 > viewMaxY) continue;
             const bobY = c.y + Math.sin(c.anim) * 4;
             if (c.type === "emerald") {
@@ -15905,7 +16110,7 @@ class Game {
         ctx.restore();
 
         const portalUnlocked = !this.portal.lockedUntilBossDead || (this.boss && this.boss.dead);
-        if (portalUnlocked && this.portal.x + 80 >= viewMinX && this.portal.x - 20 <= viewMaxX && this.portal.y + 90 >= viewMinY && this.portal.y - 80 <= viewMaxY) {
+        if (!hideOverworldInSub && portalUnlocked && this.portal.x + 80 >= viewMinX && this.portal.x - 20 <= viewMaxX && this.portal.y + 90 >= viewMinY && this.portal.y - 80 <= viewMaxY) {
             ctx.save();
             const px = this.portal.x + 28;
             const py = this.portal.y + 43;
@@ -15983,12 +16188,14 @@ class Game {
         }
 
         for (const p of this.powerUps) {
+            if (hideOverworldInSub && p.y + p.h < subCutY) continue;
             if (p.x + p.w >= viewMinX && p.x <= viewMaxX && p.y + p.h >= viewMinY && p.y <= viewMaxY) p.draw(ctx);
         }
         for (const en of this.enemies) {
+            if (hideOverworldInSub && en.y + en.h < subCutY) continue;
             if (en.x + en.w >= viewMinX && en.x <= viewMaxX && en.y + en.h >= viewMinY && en.y <= viewMaxY) en.draw(ctx);
         }
-        if (this.boss) this.boss.draw(ctx);
+        if (!hideOverworldInSub && this.boss) this.boss.draw(ctx);
         for (const fb of this.fireballs) fb.draw(ctx);
 
         // Draw Raining Uranium Nuclear Warhead Bombs (☢️ U-235)
@@ -16063,7 +16270,7 @@ class Game {
                 const cyc = (effTick + (sc.phase || 0)) % (sc.period || 210);
                 sc.active = cyc < (sc.activeLen || 95);
                 if (sc.active && this.player.dashTimer <= 0 && this.player.intersects(sc)) {
-                    this.player.takeDamage(this);
+                    this.player.takeDamage(this, "spore_cloud");
                 }
             }
         }
