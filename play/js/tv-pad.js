@@ -309,7 +309,7 @@
     // Localized Strings Helper
     // ------------------------------------------------------------------------
     function txt(key, vars) {
-        const lang = (window.game && window.game.lang) || "tr";
+        const lang = (window.game && window.game.lang) || "en";
         if (window.getMarinextBillingText) {
             const res = window.getMarinextBillingText(lang, key, vars);
             if (res) return res;
@@ -1032,7 +1032,7 @@
             const game = window.game;
             const p = game && game.player;
             const tv = window.MarinextTV;
-            const activeLang = (game && game.lang) || "tr";
+            const activeLang = (game && game.lang) || "en";
             if (this._remoteEditingEl && (!this._remoteEditingEl.isConnected || !tv || !tv.isVisibleElement(this._remoteEditingEl))) {
                 this._remoteEditingEl.classList.remove("tv-remote-typing-active");
                 this._remoteEditingEl = null;
@@ -1416,7 +1416,7 @@
             const statusEl = document.getElementById("tv-pad-status-pill");
             const btnDisconnect = document.getElementById("btn-tv-pad-disconnect");
 
-            const langCode = (window.game && window.game.lang) || "tr";
+            const langCode = (window.game && window.game.lang) || "en";
             const qrUrl = `${KUMANDA_BASE_URL}?code=${this.hostCode || "0000"}&lang=${langCode}`;
             if (codeEl) codeEl.textContent = this.hostCode || "----";
             if (urlEl) urlEl.textContent = `${KUMANDA_BASE_URL}?code=${this.hostCode || "0000"}`;
@@ -1526,7 +1526,7 @@
         },
 
         clientTxt(key, vars) {
-            const langCode = this._clientHostLang || (window.game && window.game.lang) || "tr";
+            const langCode = this._clientHostLang || (window.game && window.game.lang) || "en";
             if (window.getMarinextBillingText) {
                 const res = window.getMarinextBillingText(langCode, key, vars);
                 if (res) return res;
