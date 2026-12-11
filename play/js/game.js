@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 83;
-const MARINEXT_APP_VERSION_NAME = "1.8.6";
+const MARINEXT_APP_VERSION_CODE = 84;
+const MARINEXT_APP_VERSION_NAME = "1.8.7";
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
 
@@ -1728,16 +1728,23 @@ class Game {
         this.pendingVipPostPurchaseAction = null;
         this.levelFailStreakKey = "";
         this.levelFailStreak = 0;
+        this._updateCheckInFlight = false;
+        this._lastUpdateCheckAt = 0;
+        this._updateModalDismissedThisSession = false;
+        this._playUpdateReqSeq = 0;
+        this._playUpdatePending = new Map();
+        this._isPreReleaseBuild = false;
+        this._splashDismissed = false;
         this.initBillingSystem();
 
         setTimeout(() => this.initAdMob(), 1200);
-        setTimeout(() => this.checkAppUpdateOnStartup(), 1600);
+        setTimeout(() => this.checkAppUpdateOnStartup({ force: false }), 1600);
         setTimeout(() => this.checkStartupWhatsNew(), 2600);
         setTimeout(() => {
-            if (window.MarinextTvPad && typeof window.MarinextTvPad.maybeShowStartupIntro === "function") {
-                window.MarinextTvPad.maybeShowStartupIntro();
+            if (window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
+                window.MarinextTvPad.scheduleStartupIntroCheck(0);
             }
-        }, 3200);
+        }, 3800);
         setTimeout(() => this.fetchLiveCloudLeaderboard(), 900);
         setTimeout(() => this.syncLiveCloudLeaderboard(), (typeof window !== "undefined" && window.MarinextCloudBridge) ? 5500 : 2400);
 
@@ -1908,13 +1915,17 @@ class Game {
         }
 
         const dismissSplash = () => {
-            if (splashEl.classList.contains("hidden")) return;
+            if (this._splashDismissed || splashEl.classList.contains("hidden")) return;
+            this._splashDismissed = true;
             splashEl.style.transition = "opacity 0.35s ease";
             splashEl.style.opacity = "0";
             setTimeout(() => {
                 splashEl.classList.add("hidden");
                 splashEl.style.opacity = "";
                 if (splashAnimId) cancelAnimationFrame(splashAnimId);
+                if (window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
+                    window.MarinextTvPad.scheduleStartupIntroCheck(900);
+                }
             }, 350);
         };
         splashEl.addEventListener("click", dismissSplash);
@@ -3271,9 +3282,8 @@ class Game {
         } catch (e) {}
     }
 
-    async checkAppUpdateOnStartup() {
-        const CURRENT_VERSION_CODE = MARINEXT_APP_VERSION_CODE;
-        let installedCode = CURRENT_VERSION_CODE;
+    getInstalledAppVersionCode() {
+        let installedCode = MARINEXT_APP_VERSION_CODE;
         if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.getAppVersionInfo === "function") {
             try {
                 const info = JSON.parse(window.MarinextCloudBridge.getAppVersionInfo());
@@ -3282,46 +3292,115 @@ class Game {
                 }
             } catch (e) {}
         }
+        return installedCode;
+    }
 
+    syncPreReleaseSafetyFromRemote(remote, installedCode) {
+        if (!remote || typeof remote !== "object") return false;
+        const code = Number.isFinite(Number(installedCode)) ? Number(installedCode) : this.getInstalledAppVersionCode();
+        const prodCode = Number(
+            remote.channels && remote.channels.production !== undefined
+                ? remote.channels.production
+                : remote.versionCode
+        );
+        const wasPreRelease = Boolean(this._isPreReleaseBuild);
+        const nextPreRelease = Number.isFinite(prodCode) && code > prodCode;
+        this._isPreReleaseBuild = nextPreRelease;
+        return !wasPreRelease && nextPreRelease;
+    }
+
+    queryPlayStoreUpdateInfo(timeoutMs = 4000) {
+        return new Promise((resolve) => {
+            const fallback = { ok: false, updateAvailability: 0, availableVersionCode: 0, error: "unavailable" };
+            if (!window.MarinextCloudBridge || typeof window.MarinextCloudBridge.checkPlayStoreUpdateAsync !== "function") {
+                resolve(fallback);
+                return;
+            }
+            if (!this._playUpdatePending) this._playUpdatePending = new Map();
+            if (!window.__marinextPlayUpdateListenerInstalled) {
+                window.__marinextPlayUpdateListenerInstalled = true;
+                window.onMarinextPlayUpdateInfo = (reqId, rawJson) => {
+                    try {
+                        const gameInst = window.game;
+                        const entry = gameInst && gameInst._playUpdatePending ? gameInst._playUpdatePending.get(reqId) : null;
+                        if (!entry) return;
+                        clearTimeout(entry.timer);
+                        gameInst._playUpdatePending.delete(reqId);
+                        let parsed = null;
+                        try {
+                            parsed = typeof rawJson === "string" ? JSON.parse(rawJson) : rawJson;
+                        } catch (parseErr) {
+                            parsed = { ok: false, updateAvailability: 0, availableVersionCode: 0, error: "parse_error" };
+                        }
+                        entry.resolve(parsed || fallback);
+                    } catch (e) {}
+                };
+            }
+            const reqId = ++this._playUpdateReqSeq;
+            const timer = setTimeout(() => {
+                if (this._playUpdatePending && this._playUpdatePending.has(reqId)) {
+                    this._playUpdatePending.delete(reqId);
+                    resolve({ ok: false, updateAvailability: 0, availableVersionCode: 0, error: "timeout" });
+                }
+            }, Math.max(500, Number(timeoutMs) || 4000));
+            this._playUpdatePending.set(reqId, { resolve, timer });
+            try {
+                window.MarinextCloudBridge.checkPlayStoreUpdateAsync(reqId);
+            } catch (err) {
+                clearTimeout(timer);
+                this._playUpdatePending.delete(reqId);
+                resolve({ ok: false, updateAvailability: 0, availableVersionCode: 0, error: "bridge_error" });
+            }
+        });
+    }
+
+    async checkAppUpdateOnStartup(opts = {}) {
+        const force = Boolean(opts && opts.force);
+        const isNativeAndroid = Boolean(
+            window.MarinextCloudBridge && typeof window.MarinextCloudBridge.getAppVersionInfo === "function"
+        );
+        // Never show a Google Play Store update prompt on Web / iOS browser builds
+        if (!isNativeAndroid) return;
+
+        if (force) {
+            this._updateModalDismissedThisSession = false;
+        } else if (this._updateModalDismissedThisSession) {
+            return;
+        }
+        if (this._updateCheckInFlight) return;
+        const now = Date.now();
+        if (!force && this._lastUpdateCheckAt && (now - this._lastUpdateCheckAt) < 300000) {
+            return;
+        }
+
+        const installedCode = this.getInstalledAppVersionCode();
         const updateScreen = document.getElementById("screen-update");
         const btnDoUpdate = document.getElementById("btn-do-update");
         const btnLater = document.getElementById("btn-later-update");
         const btnCloseX = document.getElementById("btn-close-update-x");
-        const newVerEl = document.getElementById("update-new-version");
         const storeUrlFallback = "https://play.google.com/store/apps/details?id=com.cgstudiohome.marinext2100";
 
         const closeUpdateModal = () => {
+            this._updateModalDismissedThisSession = true;
             if (updateScreen) updateScreen.classList.add("hidden");
+            setTimeout(() => {
+                this.checkStartupWhatsNew();
+                if (window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
+                    window.MarinextTvPad.scheduleStartupIntroCheck(400);
+                }
+            }, 180);
         };
         if (btnLater) btnLater.onclick = closeUpdateModal;
         if (btnCloseX) btnCloseX.onclick = closeUpdateModal;
 
-        try {
-            // Multi-tier synchronized endpoint check (cgstudiohome -> cevatturk fallback)
-            const versionEndpoints = [
-                "https://cgstudiohome.com/marinext2100/version.json?t=" + Date.now(),
-                "https://cgstudiohome.com/version.json?t=" + Date.now(),
-                "https://raw.githubusercontent.com/cgstudiohome/cgstudiohome.github.io/main/marinext2100/version.json?t=" + Date.now(),
-                "https://raw.githubusercontent.com/cevatturk/cevatturk.github.io/main/marinext2100/version.json?t=" + Date.now(),
-                "https://cevatturk.github.io/marinext2100/version.json?t=" + Date.now(),
-                "https://cevatturk.github.io/version.json?t=" + Date.now()
-            ];
-            let resp = null;
-            for (const endpoint of versionEndpoints) {
-                try {
-                    const r = await fetch(endpoint, { cache: "no-store" });
-                    if (r && r.ok) {
-                        resp = r;
-                        break;
-                    }
-                } catch (err) {}
-            }
-            if (!resp || !resp.ok) return;
-            const remote = await resp.json();
+        this._updateCheckInFlight = true;
+        this._lastUpdateCheckAt = now;
+        let openedUpdateModal = false;
 
-            // Track-Aware Channel resolution (internal vs alpha vs production)
+        try {
+            // Track comes strictly from explicit Settings choice (no silent escalation)
             let nativeTrack = "";
-            if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.getBuildTrack === "function") {
+            if (typeof window.MarinextCloudBridge.getBuildTrack === "function") {
                 try {
                     nativeTrack = window.MarinextCloudBridge.getBuildTrack();
                 } catch (e) {}
@@ -3330,76 +3409,149 @@ class Game {
             try {
                 savedTrack = localStorage.getItem("marinext_test_track") || "";
             } catch (e) {}
-            let currentTrack = nativeTrack || savedTrack || "production";
+            const currentTrack = nativeTrack || savedTrack || "production";
 
-            const prodCode = Number(remote && remote.channels && remote.channels.production !== undefined ? remote.channels.production : remote && remote.versionCode);
-            const alphaCode = Number(remote && remote.channels && remote.channels.alpha !== undefined ? remote.channels.alpha : prodCode);
-            // Auto-detect pre-release builds (internal/alpha) when device hasn't manually switched track in Settings
-            if (currentTrack === "production" && Number.isFinite(prodCode) && installedCode > prodCode) {
-                currentTrack = (Number.isFinite(alphaCode) && installedCode > alphaCode) ? "internal" : "alpha";
-                this._autoDetectedTrack = currentTrack;
+            // Reuse RemoteConfig cached version.json when already loaded, or fetch once
+            let remote = (window.MarinextRemoteConfig && window.MarinextRemoteConfig.rawVersionData) || null;
+            if (!remote) {
+                const versionEndpoints = [
+                    "https://cgstudiohome.com/marinext2100/version.json?t=" + Date.now(),
+                    "https://cgstudiohome.com/version.json?t=" + Date.now(),
+                    "https://raw.githubusercontent.com/cgstudiohome/cgstudiohome.github.io/main/marinext2100/version.json?t=" + Date.now(),
+                    "https://raw.githubusercontent.com/cevatturk/cevatturk.github.io/main/marinext2100/version.json?t=" + Date.now(),
+                    "https://cevatturk.github.io/marinext2100/version.json?t=" + Date.now(),
+                    "https://cevatturk.github.io/version.json?t=" + Date.now()
+                ];
+                for (const endpoint of versionEndpoints) {
+                    try {
+                        const r = await fetch(endpoint, { cache: "no-store" });
+                        if (r && r.ok) {
+                            remote = await r.json();
+                            if (window.MarinextRemoteConfig) {
+                                window.MarinextRemoteConfig.rawVersionData = remote;
+                            }
+                            break;
+                        }
+                    } catch (err) {}
+                }
             }
 
-            let remoteCode = Number(remote && remote.versionCode);
-            if (remote && remote.channels && typeof remote.channels === "object") {
-                const trackCode = Number(remote.channels[currentTrack]);
-                if (Number.isFinite(trackCode)) {
-                    remoteCode = trackCode;
+            // Keep AdMob test mode & internal sandbox safe on pre-release builds without affecting update prompts
+            if (remote) {
+                const enteredPreRelease = this.syncPreReleaseSafetyFromRemote(remote, installedCode);
+                if (enteredPreRelease && this.adMobInitialized && !this.isAndroidTvMode()) {
+                    this.reinitAdMobForCurrentTrack();
                 }
             }
 
-            if (Number.isFinite(remoteCode) && remoteCode > installedCode) {
-                // Sürüm güncelleme metinlerini ve bağlantılarını aktif dile göre anında güncelle
-                if (typeof window.applyMarinextExtendedUI === "function") {
-                    window.applyMarinextExtendedUI(this);
-                }
-                let newVerEl = document.getElementById("update-new-version");
-                const channelVerName = remote && remote.channelNames && remote.channelNames[currentTrack];
-                const resolvedVerName = channelVerName || (remote && remote.versionName);
-                if (resolvedVerName) {
-                    if (!newVerEl) {
-                        const descEl = document.getElementById("update-modal-desc");
-                        if (descEl) {
-                            newVerEl = document.createElement("strong");
-                            newVerEl.id = "update-new-version";
-                            newVerEl.style.color = "#ffd166";
-                            descEl.appendChild(document.createTextNode(" ("));
-                            descEl.appendChild(newVerEl);
-                            descEl.appendChild(document.createTextNode(")"));
-                        }
+            // HARD PLAY STORE VETO ON ANDROID:
+            // Never open the Play update modal unless Google Play Store confirms an actual update for this device/account/track
+            const hasPlayCoreBridge = typeof window.MarinextCloudBridge.checkPlayStoreUpdateAsync === "function";
+            let playConfirmed = false;
+            let playAvailableCode = 0;
+
+            if (hasPlayCoreBridge) {
+                const playInfo = await this.queryPlayStoreUpdateInfo(4000);
+                playAvailableCode = Number(playInfo && playInfo.availableVersionCode) || 0;
+                const availState = Number(playInfo && playInfo.updateAvailability);
+                // UpdateAvailability.UPDATE_AVAILABLE = 2, DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS = 3
+                playConfirmed = Boolean(
+                    playInfo &&
+                    playInfo.ok === true &&
+                    (availState === 2 || availState === 3) &&
+                    playAvailableCode > installedCode
+                );
+                if (!playConfirmed) return;
+            }
+
+            const trackCode = Number(
+                remote && remote.channels && remote.channels[currentTrack] !== undefined
+                    ? remote.channels[currentTrack]
+                    : (remote && remote.versionCode)
+            );
+            if (!hasPlayCoreBridge && (!Number.isFinite(trackCode) || trackCode <= installedCode)) {
+                return;
+            }
+            if (hasPlayCoreBridge && Number.isFinite(trackCode) && trackCode <= installedCode) {
+                // Tester explicitly selected an up-to-date channel (e.g. production) while enrolled in internal testing
+                return;
+            }
+
+            // Do not interrupt active or paused gameplay
+            if (this.state === "playing" || this.state === "paused") return;
+
+            if (typeof window.applyMarinextExtendedUI === "function") {
+                window.applyMarinextExtendedUI(this);
+            }
+
+            let resolvedVerName = "";
+            if (remote && remote.channels && remote.channelNames) {
+                const checkKeys = ["production", "alpha", "internal"];
+                for (let kIdx = 0; kIdx < checkKeys.length; kIdx++) {
+                    const k = checkKeys[kIdx];
+                    if (Number(remote.channels[k]) === playAvailableCode && remote.channelNames[k]) {
+                        resolvedVerName = String(remote.channelNames[k]);
+                        break;
                     }
-                    if (newVerEl) {
-                        newVerEl.textContent = "v" + resolvedVerName;
+                }
+                if (!resolvedVerName && Number.isFinite(trackCode) && playAvailableCode >= trackCode && remote.channelNames[currentTrack]) {
+                    resolvedVerName = String(remote.channelNames[currentTrack]);
+                }
+            }
+
+            let newVerEl = document.getElementById("update-new-version");
+            if (resolvedVerName) {
+                if (!newVerEl) {
+                    const descEl = document.getElementById("update-modal-desc");
+                    if (descEl) {
+                        newVerEl = document.createElement("strong");
+                        newVerEl.id = "update-new-version";
+                        newVerEl.style.color = "#ffd166";
+                        descEl.appendChild(document.createTextNode(" ("));
+                        descEl.appendChild(newVerEl);
+                        descEl.appendChild(document.createTextNode(")"));
                     }
                 }
-                const linkChangelog = document.getElementById("link-update-changelog");
-                if (linkChangelog) {
-                    linkChangelog.onclick = (e) => {
-                        e.preventDefault();
-                        if (window.sfx && typeof window.sfx.coin === "function") window.sfx.coin();
-                        this.openExternalUrlSafe("https://cgstudiohome.com/marinext2100/release-notes.html");
-                    };
+                if (newVerEl) {
+                    newVerEl.textContent = "v" + resolvedVerName;
                 }
-                if (btnDoUpdate) {
-                    btnDoUpdate.onclick = () => {
-                        if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.openPlayStoreUpdate === "function") {
-                            try {
-                                window.MarinextCloudBridge.openPlayStoreUpdate();
-                                return;
-                            } catch (e) {}
-                        }
-                        this.openExternalUrlSafe((remote && remote.storeUrl) || storeUrlFallback);
-                    };
-                }
-                if (updateScreen) {
-                    updateScreen.classList.remove("hidden");
-                    if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
-                        window.MarinextTV.scheduleFocusSync(80);
+            }
+
+            const linkChangelog = document.getElementById("link-update-changelog");
+            if (linkChangelog) {
+                linkChangelog.onclick = (e) => {
+                    e.preventDefault();
+                    if (window.sfx && typeof window.sfx.coin === "function") window.sfx.coin();
+                    this.openExternalUrlSafe("https://cgstudiohome.com/marinext2100/release-notes.html");
+                };
+            }
+            if (btnDoUpdate) {
+                btnDoUpdate.onclick = () => {
+                    if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.openPlayStoreUpdate === "function") {
+                        try {
+                            window.MarinextCloudBridge.openPlayStoreUpdate();
+                            return;
+                        } catch (e) {}
                     }
+                    this.openExternalUrlSafe((remote && remote.storeUrl) || storeUrlFallback);
+                };
+            }
+            if (updateScreen) {
+                updateScreen.classList.remove("hidden");
+                openedUpdateModal = true;
+                if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                    window.MarinextTV.scheduleFocusSync(80);
                 }
             }
         } catch (e) {
-            // Offline or unreachable — silently continue game
+            // Fail-closed: offline or unreachable -> silently continue game
+        } finally {
+            this._updateCheckInFlight = false;
+            if (!openedUpdateModal && updateScreen && updateScreen.classList.contains("hidden")) {
+                if (window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
+                    window.MarinextTvPad.scheduleStartupIntroCheck(350);
+                }
+            }
         }
     }
 
@@ -3441,11 +3593,9 @@ class Game {
             try {
                 localStorage.setItem("marinext2100_last_seen_version", String(MARINEXT_APP_VERSION_CODE));
             } catch (e) {}
-            setTimeout(() => {
-                if (window.MarinextTvPad && typeof window.MarinextTvPad.maybeShowStartupIntro === "function") {
-                    window.MarinextTvPad.maybeShowStartupIntro();
-                }
-            }, 350);
+            if (window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
+                window.MarinextTvPad.scheduleStartupIntroCheck(350);
+            }
         };
 
         if (btnOk) {
@@ -3477,9 +3627,13 @@ class Game {
                 const updateScreen = document.getElementById("screen-update");
                 const firstConsentScreen = document.getElementById("screen-first-consent");
                 const tutorialScreen = document.getElementById("screen-tutorial");
+                const tvIntroScreen = document.getElementById("screen-tv-pad-intro");
+                const tvPadScreen = document.getElementById("screen-tv-pad");
                 const isAnyModalOpen = (updateScreen && !updateScreen.classList.contains("hidden")) ||
                                        (firstConsentScreen && !firstConsentScreen.classList.contains("hidden")) ||
-                                       (tutorialScreen && !tutorialScreen.classList.contains("hidden"));
+                                       (tutorialScreen && !tutorialScreen.classList.contains("hidden")) ||
+                                       (tvIntroScreen && !tvIntroScreen.classList.contains("hidden")) ||
+                                       (tvPadScreen && !tvPadScreen.classList.contains("hidden"));
                 if (!isAnyModalOpen) {
                     this.showWhatsNewModal(false);
                 }
@@ -5007,7 +5161,9 @@ class Game {
                 if (window.sfx && typeof window.sfx.resumeAudio === "function") {
                     window.sfx.resumeAudio();
                 }
-                this.checkAppUpdateOnStartup();
+                if (this.state !== "playing" && this.state !== "paused") {
+                    this.checkAppUpdateOnStartup({ force: false });
+                }
             }
         });
         // Prevent Android long-press contextmenu from interrupting held touch buttons!
@@ -5839,7 +5995,7 @@ class Game {
                 this.cloudLeaderboardEntries = [];
                 this.fetchLiveCloudLeaderboard();
                 this.syncLeaderboardToPlayGames();
-                this.checkAppUpdateOnStartup();
+                this.checkAppUpdateOnStartup({ force: true });
             });
         }
 
@@ -6306,11 +6462,9 @@ class Game {
                         this.openTutorialModal(0);
                     }, 250);
                 } else {
-                    setTimeout(() => {
-                        if (window.MarinextTvPad && typeof window.MarinextTvPad.maybeShowStartupIntro === "function") {
-                            window.MarinextTvPad.maybeShowStartupIntro();
-                        }
-                    }, 350);
+                    if (window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
+                        window.MarinextTvPad.scheduleStartupIntroCheck(350);
+                    }
                 }
             });
         }
@@ -9468,6 +9622,7 @@ class Game {
         }
         this.cancelRatePromptTimer();
         this._pausedByRateModal = false;
+        if (window.MarinextTvPad) window.MarinextTvPad._introShownThisRun = true;
         this.clearAdPauseState();
         this.resetInputs();
         this.resizeCanvas();
@@ -11650,11 +11805,9 @@ class Game {
         } catch (e) {}
         const modal = document.getElementById("screen-tutorial");
         if (modal) modal.classList.add("hidden");
-        setTimeout(() => {
-            if (window.MarinextTvPad && typeof window.MarinextTvPad.maybeShowStartupIntro === "function") {
-                window.MarinextTvPad.maybeShowStartupIntro();
-            }
-        }, 350);
+        if (window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
+            window.MarinextTvPad.scheduleStartupIntroCheck(350);
+        }
     }
 
     // ============================================================================
@@ -11665,11 +11818,11 @@ class Game {
         if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.getBuildTrack === "function") {
             try { nativeTrack = window.MarinextCloudBridge.getBuildTrack(); } catch (e) {}
         }
-        return nativeTrack || localStorage.getItem("marinext_test_track") || this._autoDetectedTrack || "production";
+        return nativeTrack || localStorage.getItem("marinext_test_track") || "production";
     }
 
     isInternalLeaderboardMode() {
-        return this.getCurrentBuildTrack() === "internal";
+        return this.getCurrentBuildTrack() === "internal" || Boolean(this._isPreReleaseBuild);
     }
 
     getLeaderboardCacheKey() {
@@ -11679,12 +11832,15 @@ class Game {
     }
 
     isAdTestingActive() {
+        if (window.MarinextRemoteConfig && window.MarinextRemoteConfig.rawVersionData) {
+            this.syncPreReleaseSafetyFromRemote(window.MarinextRemoteConfig.rawVersionData);
+        }
         const track = this.getCurrentBuildTrack();
         const isDev = localStorage.getItem("marinext_dev_mode") === "1";
         // Google AdMob & Play Console Policy:
-        // internal & alpha tracks ALWAYS use Google official sample test ads (100% fill, zero ban risk)
+        // internal & alpha tracks AND pre-release builds ALWAYS use Google official sample test ads (100% fill, zero ban risk)
         // Only production track uses real monetization ads
-        return track !== "production" || isDev;
+        return track !== "production" || isDev || Boolean(this._isPreReleaseBuild);
     }
 
     getRewardedAdUnitId() {
