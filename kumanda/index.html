@@ -668,14 +668,97 @@
             gap: 12px;
             width: 100%;
             flex: 1;
-            padding-top: 8px;
+            min-height: 0;
+            padding-top: 6px;
             touch-action: none;
         }
         @media (orientation: landscape) {
-            #deck-screen.not-fullscreen .pad-area {
-                align-items: center;
-                padding-bottom: 10px;
+            #deck-screen {
+                padding-top: max(6px, env(safe-area-inset-top));
+                padding-right: max(12px, calc(env(safe-area-inset-right) + 6px));
+                padding-left: max(12px, calc(env(safe-area-inset-left) + 6px));
+                padding-bottom: max(8px, calc(env(safe-area-inset-bottom) + 4px));
             }
+            #deck-screen.is-fullscreen {
+                padding-bottom: max(10px, calc(env(safe-area-inset-bottom) + 6px));
+            }
+            #deck-screen .pad-area {
+                align-items: flex-end;
+                padding-top: 4px;
+            }
+            #deck-screen .deck-bottom-guard {
+                display: none;
+            }
+            .deck-topbar {
+                flex-wrap: nowrap;
+                gap: 6px;
+            }
+            .top-left-group {
+                flex-wrap: nowrap;
+                flex-shrink: 0;
+                gap: 6px;
+            }
+            .top-actions {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scrollbar-width: none;
+                -webkit-overflow-scrolling: touch;
+                min-width: 0;
+                gap: 5px;
+            }
+            .top-actions::-webkit-scrollbar {
+                display: none;
+            }
+            .mini-btn {
+                padding: 5px 8px;
+                font-size: 11px;
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+            .conn-pill {
+                padding: 4px 8px;
+                font-size: 11px;
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+            #deck-screen.menu-strip-open #menu-strip {
+                grid-template-columns: repeat(3, minmax(46px, 58px));
+                grid-template-rows: repeat(2, 42px);
+                gap: 5px;
+                padding: 6px;
+            }
+            #deck-screen.menu-strip-open .dpad-cluster .pad-btn,
+            #deck-screen.menu-strip-open .pad-btn.fire {
+                width: min(calc(var(--dpad-base) * var(--dpad-scale)), 15vw, calc(var(--vvh, 100vh) * 0.26));
+                height: min(calc(var(--dpad-base) * var(--dpad-scale)), 15vw, calc(var(--vvh, 100vh) * 0.26));
+            }
+            #deck-screen.menu-strip-open .pad-btn.jump {
+                width: min(calc(var(--jump-base) * var(--dpad-scale)), 16.5vw, calc(var(--vvh, 100vh) * 0.29));
+                height: min(calc(var(--jump-base) * var(--dpad-scale)), 16.5vw, calc(var(--vvh, 100vh) * 0.29));
+            }
+        }
+        @media (max-height: 400px) and (orientation: landscape) {
+            #pad-size-panel {
+                top: 38px;
+                padding: 6px 10px;
+            }
+            .deck-brand-icon {
+                width: 42px;
+                height: 42px;
+                border-radius: 12px;
+            }
+            .deck-brand-title { font-size: 10.5px; }
+            .deck-brand-sub { display: none; }
+            .right-cluster { gap: 6px; }
+            .ability-row, .main-action-row { gap: 8px; }
+        }
+        #deck-screen.ios-immersive {
+            padding-top: max(4px, env(safe-area-inset-top));
+            padding-bottom: max(6px, calc(env(safe-area-inset-bottom) + 2px));
+        }
+        #deck-screen.ios-immersive .deck-bottom-guard,
+        #deck-screen.ios-immersive .deck-center-brand {
+            display: none;
         }
         .dpad-cluster {
             display: flex;
@@ -684,23 +767,23 @@
             touch-action: none;
         }
         .dpad-cluster .pad-btn {
-            width: min(calc(var(--dpad-base) * var(--dpad-scale)), 19vw, 28vh);
-            height: min(calc(var(--dpad-base) * var(--dpad-scale)), 19vw, 28vh);
+            width: min(calc(var(--dpad-base) * var(--dpad-scale)), 18.5vw, calc(var(--vvh, 100vh) * 0.27));
+            height: min(calc(var(--dpad-base) * var(--dpad-scale)), 18.5vw, calc(var(--vvh, 100vh) * 0.27));
             font-size: clamp(20px, calc(var(--dpad-font-base) * var(--dpad-scale)), 48px);
         }
         .pad-btn.fire {
-            width: min(calc(var(--act-base) * var(--dpad-scale)), 19vw, 28vh);
-            height: min(calc(var(--act-base) * var(--dpad-scale)), 19vw, 28vh);
+            width: min(calc(var(--act-base) * var(--dpad-scale)), 18.5vw, calc(var(--vvh, 100vh) * 0.27));
+            height: min(calc(var(--act-base) * var(--dpad-scale)), 18.5vw, calc(var(--vvh, 100vh) * 0.27));
             font-size: clamp(20px, calc(var(--act-font-base) * var(--dpad-scale)), 48px);
         }
         .pad-btn.jump {
-            width: min(calc(var(--jump-base) * var(--dpad-scale)), 20.5vw, 31vh);
-            height: min(calc(var(--jump-base) * var(--dpad-scale)), 20.5vw, 31vh);
+            width: min(calc(var(--jump-base) * var(--dpad-scale)), 20vw, calc(var(--vvh, 100vh) * 0.30));
+            height: min(calc(var(--jump-base) * var(--dpad-scale)), 20vw, calc(var(--vvh, 100vh) * 0.30));
             font-size: clamp(22px, calc(var(--jump-font-base) * var(--dpad-scale)), 50px);
         }
         .pad-btn.sm {
-            width: min(calc(var(--ability-base) * var(--dpad-scale)), 14vw, 19vh);
-            height: min(calc(var(--ability-base) * var(--dpad-scale)), 14vw, 19vh);
+            width: min(calc(var(--ability-base) * var(--dpad-scale)), 13.5vw, calc(var(--vvh, 100vh) * 0.18));
+            height: min(calc(var(--ability-base) * var(--dpad-scale)), 13.5vw, calc(var(--vvh, 100vh) * 0.18));
             font-size: clamp(15px, calc(var(--ability-font-base) * var(--dpad-scale)), 32px);
         }
         .pad-btn::after {
@@ -898,14 +981,117 @@
         .pad-btn.fire.pressed {
             background: rgba(255, 109, 0, 0.45) !important;
         }
-        .portrait-tip {
-            text-align: center;
-            font-size: 11px;
-            color: var(--gold);
-            opacity: 0.9;
+        /* Animated Portrait-to-Landscape Orientation Reminder Toast + iOS Fullscreen Tip */
+        @keyframes rotatePhoneAnim {
+            0%, 16% { transform: rotate(0deg); }
+            46%, 76% { transform: rotate(-90deg); }
+            94%, 100% { transform: rotate(0deg); }
+        }
+        .rotate-hint-toast {
+            position: relative;
+            z-index: 45;
+            align-self: center;
+            margin: 6px auto 2px;
+            max-width: min(94vw, 440px);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 14px;
+            background: rgba(10, 18, 40, 0.94);
+            border: 1.5px solid rgba(0, 242, 254, 0.62);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 242, 254, 0.18);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #e0f2fe;
+            font-size: 12px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+        .rotate-phone-wrap {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: rgba(0, 242, 254, 0.12);
+            border: 1px solid rgba(0, 242, 254, 0.35);
+        }
+        .rotate-phone-anim {
+            width: 16px;
+            height: 26px;
+            border: 2px solid var(--cyan);
+            border-radius: 4px;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 2px;
+            transform-origin: center center;
+            animation: rotatePhoneAnim 2.5s ease-in-out infinite;
+        }
+        .rotate-phone-anim::before {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 2px;
+            border-radius: 2px;
+            background: rgba(0, 242, 254, 0.7);
+        }
+        .rotate-phone-dot {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+        .rotate-hint-text {
+            flex: 1;
+            min-width: 0;
+        }
+        .rotate-hint-close {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            background: rgba(15, 23, 42, 0.9);
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: 900;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .ios-fs-guide-banner {
+            position: relative;
+            z-index: 46;
+            align-self: center;
+            margin: 4px auto 0;
+            max-width: min(94vw, 620px);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.94);
+            border: 1.5px solid rgba(255, 209, 102, 0.62);
+            color: #fef08a;
+            font-size: 11.5px;
+            font-weight: 700;
+            line-height: 1.3;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
         }
         @media (orientation: landscape) {
-            .portrait-tip { display: none; }
+            #rotate-hint-toast {
+                display: none !important;
+            }
         }
 
         /* Contextual Death / Victory / Pause Modal Quick Actions */
@@ -1146,7 +1332,17 @@
             </div>
         </div>
 
-        <div id="portrait-tip" class="portrait-tip">💡 En rahat kontrol için telefonu yan çevirin</div>
+        <div id="rotate-hint-toast" class="rotate-hint-toast hidden" role="status" aria-live="polite">
+            <div class="rotate-phone-wrap" aria-hidden="true">
+                <div class="rotate-phone-anim"><span class="rotate-phone-dot"></span></div>
+            </div>
+            <span id="rotate-hint-text" class="rotate-hint-text">En rahat oyun kolu düzeni için telefonunu yan çevir!</span>
+            <button id="btn-dismiss-rotate-hint" class="rotate-hint-close" type="button" aria-label="Kapat">✕</button>
+        </div>
+        <div id="ios-fs-guide-banner" class="ios-fs-guide-banner hidden" role="status">
+            <span id="ios-fs-guide-text">📱 iPhone Safari tam ekran ipucu: Adres çubuğundaki 'aA' simgesinden 'Araç Çubuğunu Gizle' seçin veya Paylaş ⬆ → Ana Ekrana Ekle.</span>
+            <button id="btn-dismiss-ios-fs-guide" class="rotate-hint-close" type="button" aria-label="Kapat">✕</button>
+        </div>
 
         <div class="pad-area">
             <div class="dpad-cluster">
@@ -1225,11 +1421,12 @@
                 pause: "⏸ Duraklat",
                 disconnect: "✕ Kes",
                 back: "↩ Geri",
-                tip: "💡 En rahat kontrol için telefonu yan çevirin",
+                tip: "En rahat oyun kolu düzeni için telefonunu yan çevir!",
                 lan: "🟢 LAN P2P",
                 cloud: "🟡 Bulut Yedek",
                 fsBtn: "⛶ Tam Ekran",
-                fsExitBtn: "🗗 Küçült",
+                fsExitBtn: "🗗 Tam Ekrandan Çık",
+                iosFsGuide: "📱 iPhone Safari tam ekran ipucu: Adres çubuğundaki 'aA' simgesinden 'Araç Çubuğunu Gizle' seçin veya Paylaş ⬆ → Ana Ekrana Ekle.",
                 guardText: "🛡️ Tarayıcı çubuğu koruma boşluğu — yanlış basmayı önler",
                 fsCurtainTitle: "📺 TV Bağlantısı Hazır!",
                 fsCurtainSub: "Tarayıcı alt/üst çubuklarının elinize değmemesi için kumandayı tam ekran açın.",
@@ -1268,11 +1465,12 @@
                 pause: "⏸ Pause",
                 disconnect: "✕ Disconnect",
                 back: "↩ Back",
-                tip: "💡 Rotate phone horizontally for best console feel",
+                tip: "Rotate your phone sideways for the best gamepad layout!",
                 lan: "🟢 LAN P2P",
                 cloud: "🟡 Cloud Relay",
                 fsBtn: "⛶ Fullscreen",
                 fsExitBtn: "🗗 Exit Fullscreen",
+                iosFsGuide: "📱 iPhone Safari fullscreen tip: Tap 'aA' in the address bar → Hide Toolbar, or Share ⬆ → Add to Home Screen.",
                 guardText: "🛡️ Safe thumb cushion above browser bar",
                 fsCurtainTitle: "📺 TV Gamepad Ready!",
                 fsCurtainSub: "Launch edge-to-edge fullscreen so browser bars never get in the way of your thumbs.",
@@ -1311,11 +1509,12 @@
                 pause: "⏸ 일시정지",
                 disconnect: "✕ 연결 해제",
                 back: "↩ 뒤로",
-                tip: "💡 가로 화면으로 돌리면 더욱 편합니다",
+                tip: "최적의 게임패드 배치를 위해 휴대폰을 가로로 돌려주세요!",
                 lan: "🟢 LAN P2P",
                 cloud: "🟡 클라우드 릴레이",
                 fsBtn: "⛶ 전체 화면",
-                fsExitBtn: "🗗 창 모드",
+                fsExitBtn: "🗗 전체 화면 종료",
+                iosFsGuide: "📱 iPhone Safari 전체 화면 팁: 주소창의 '가/aA' → 도구 막대 가리기를 누르거나 공유 ⬆ → 홈 화면에 추가하세요.",
                 guardText: "🛡️ 브라우저 하단 바 오작동 방지 안전 영역",
                 fsCurtainTitle: "📺 TV 게임패드 준비 완료!",
                 fsCurtainSub: "브라우저 바가 손에 닿지 않도록 전체 화면으로 시작하세요.",
@@ -1354,11 +1553,12 @@
                 pause: "⏸ ポーズ",
                 disconnect: "✕ 切断",
                 back: "↩ 戻る",
-                tip: "💡 横向きにすると操作しやすくなります",
+                tip: "快適に操作するため、スマホを横向きにしてください！",
                 lan: "🟢 LAN P2P",
                 cloud: "🟡 クラウド中継",
-                fsBtn: "⛶ フルスクリーン",
-                fsExitBtn: "🗗 通常表示",
+                fsBtn: "⛶ 全画面",
+                fsExitBtn: "🗗 全画面終了",
+                iosFsGuide: "📱 iPhone Safari全画面ヒント：アドレスバーの「ぁあ/aA」→「ツールバーを非表示」、または共有 ⬆ →「ホーム画面に追加」。",
                 guardText: "🛡️ ブラウザバー誤タップ防止クッション",
                 fsCurtainTitle: "📺 TVゲームパッド準備完了！",
                 fsCurtainSub: "ブラウザのバーが指に当たらないよう全画面で起動できます。",
@@ -1397,11 +1597,12 @@
                 pause: "⏸ 暂停",
                 disconnect: "✕ 断开",
                 back: "↩ 返回",
-                tip: "💡 横屏握持可获得最佳手柄手感",
+                tip: "请将手机横屏放置，获得最佳手柄布局！",
                 lan: "🟢 局域网 P2P",
                 cloud: "🟡 云端中继",
                 fsBtn: "⛶ 全屏",
                 fsExitBtn: "🗗 退出全屏",
+                iosFsGuide: "📱 iPhone Safari 全屏提示：点击地址栏“大小/aA”→“隐藏工具栏”，或点分享 ⬆ →“添加到主屏幕”。",
                 guardText: "🛡️ 底部防误触安全间距",
                 fsCurtainTitle: "📺 电视手柄已就绪！",
                 fsCurtainSub: "一键全屏开启手柄，避免误触浏览器导航栏。",
@@ -1440,11 +1641,12 @@
                 pause: "⏸ Пауза",
                 disconnect: "✕ Откл.",
                 back: "↩ Назад",
-                tip: "💡 Поверните телефон горизонтально для удобства",
+                tip: "Поверните телефон горизонтально для удобного управления!",
                 lan: "🟢 LAN P2P",
                 cloud: "🟡 Облако",
-                fsBtn: "⛶ Во весь экран",
-                fsExitBtn: "🗗 Свернуть",
+                fsBtn: "⛶ Полный экран",
+                fsExitBtn: "🗗 Выйти из полного экрана",
+                iosFsGuide: "📱 Совет для Safari на iPhone: нажмите «aA» в адресной строке → Скрыть панель или Поделиться ⬆ → На экран «Домой».",
                 guardText: "🛡️ Защитный отступ от панели браузера",
                 fsCurtainTitle: "📺 Геймпад ТВ готов!",
                 fsCurtainSub: "Запустите полноэкранный режим, чтобы панели браузера не мешали игре.",
@@ -1483,11 +1685,12 @@
                 pause: "⏸ Pausa",
                 disconnect: "✕ Disconnetti",
                 back: "↩ Indietro",
-                tip: "💡 Ruota il telefono in orizzontale",
+                tip: "Ruota il telefono in orizzontale per il miglior layout del gamepad!",
                 lan: "🟢 LAN P2P",
                 cloud: "🟡 Cloud Relay",
                 fsBtn: "⛶ Schermo intero",
-                fsExitBtn: "🗗 Riduci",
+                fsExitBtn: "🗗 Esci schermo intero",
+                iosFsGuide: "📱 Suggerimento Safari iPhone: tocca 'aA' nella barra degli indirizzi → Nascondi barra, oppure Condividi ⬆ → Aggiungi alla schermata Home.",
                 guardText: "🛡️ Spazio di sicurezza sopra la barra del browser",
                 fsCurtainTitle: "📺 Gamepad TV pronto!",
                 fsCurtainSub: "Avvia a schermo intero per evitare tocchi accidentali sulle barre del browser.",
@@ -1526,11 +1729,12 @@
                 pause: "⏸ Pausa",
                 disconnect: "✕ Cortar",
                 back: "↩ Atrás",
-                tip: "💡 Gira el móvil en horizontal para jugar mejor",
+                tip: "¡Gira tu móvil en horizontal para el mejor diseño de mando!",
                 lan: "🟢 LAN P2P",
                 cloud: "🟡 Nube Relay",
                 fsBtn: "⛶ Pantalla completa",
-                fsExitBtn: "🗗 Ventana",
+                fsExitBtn: "🗗 Salir pantalla completa",
+                iosFsGuide: "📱 Consejo Safari iPhone: toca 'aA' en la barra → Ocultar barra de herramientas, o Compartir ⬆ → Añadir a pantalla de inicio.",
                 guardText: "🛡️ Margen seguro sobre la barra del navegador",
                 fsCurtainTitle: "📺 ¡Mando TV listo!",
                 fsCurtainSub: "Inicia en pantalla completa para que las barras del navegador no estorben.",
@@ -1569,11 +1773,12 @@
                 pause: "⏸ Pause",
                 disconnect: "✕ Quitter",
                 back: "↩ Retour",
-                tip: "💡 Tournez votre téléphone à l'horizontale",
+                tip: "Tournez votre téléphone à l'horizontale pour une prise en main idéale !",
                 lan: "🟢 LAN P2P",
                 cloud: "🟡 Relais Cloud",
                 fsBtn: "⛶ Plein écran",
-                fsExitBtn: "🗗 Réduire",
+                fsExitBtn: "🗗 Quitter plein écran",
+                iosFsGuide: "📱 Astuce Safari iPhone : touchez « aA » dans la barre d'adresse → Masquer la barre, ou Partager ⬆ → Sur l'écran d'accueil.",
                 guardText: "🛡️ Zone tampon au-dessus de la barre du navigateur",
                 fsCurtainTitle: "📺 Manette TV prête !",
                 fsCurtainSub: "Lancez en plein écran pour éviter tout appui involontaire sur la barre du navigateur.",
@@ -1650,6 +1855,9 @@
         let resumeCheckTimer = null;
         let pendingAutoReconnect = false;
         let wasHidden = false;
+        let iosImmersiveActive = false;
+        let rotateHintDismissed = false;
+        let viewportResyncTimers = [];
         const DPAD_SCALE_KEY = "marinext_tv_pad_dpad_scale";
         let kbLastSentAt = 0;
         let kbThrottleTimer = null;
@@ -1731,6 +1939,7 @@
             if (panel) panel.classList.toggle("hidden", !isOpen);
             if (btn) btn.classList.toggle("active", isOpen);
             if (deck) deck.classList.toggle("sizing-preview-active", isOpen);
+            syncCenterBrandVisibility();
         }
 
         function canUseFullscreen() {
@@ -1738,8 +1947,11 @@
             return Boolean(el && (el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen));
         }
 
-        function isFullscreenOrStandalone() {
-            const fsEl = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+        function isNativeFullscreen() {
+            return Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+        }
+
+        function isStandalonePwa() {
             let standalone = false;
             try {
                 standalone = Boolean(
@@ -1747,21 +1959,37 @@
                     window.navigator.standalone
                 );
             } catch (e) {}
-            return Boolean(fsEl || standalone);
+            return standalone;
         }
 
-        function resetViewportScaleIfNeeded() {
+        function isFullscreenOrStandalone() {
+            return isNativeFullscreen() || isStandalonePwa();
+        }
+
+        function updateRotateHintUI() {
+            const toast = $("rotate-hint-toast");
+            const deck = $("deck-screen");
+            if (!toast) return;
+            const deckVisible = Boolean(deck && !deck.classList.contains("hidden"));
+            const isPortrait = (window.innerHeight || 0) > (window.innerWidth || 0);
+            const shouldShow = Boolean(state === "connected" && deckVisible && !rotateHintDismissed && isPortrait);
+            toast.classList.toggle("hidden", !shouldShow);
+        }
+
+        function resetViewportScaleIfNeeded(isZoomed = false) {
             try {
                 if (!kbOpen && (window.scrollX !== 0 || window.scrollY !== 0)) {
                     window.scrollTo(0, 0);
                 }
-                const meta = document.querySelector('meta[name="viewport"]');
-                if (meta && !kbOpen) {
-                    const desired = "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover";
-                    meta.setAttribute("content", "width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover");
-                    requestAnimationFrame(() => {
-                        try { meta.setAttribute("content", desired); } catch (e2) {}
-                    });
+                if (isZoomed && !kbOpen) {
+                    const meta = document.querySelector('meta[name="viewport"]');
+                    if (meta) {
+                        const desired = "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover";
+                        meta.setAttribute("content", "width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover");
+                        requestAnimationFrame(() => {
+                            try { meta.setAttribute("content", desired); } catch (e2) {}
+                        });
+                    }
                 }
             } catch (e) {}
         }
@@ -1777,30 +2005,56 @@
                 document.documentElement.style.setProperty("--vvh", vvH + "px");
             }
             if (isZoomed || (!kbOpen && (window.scrollX !== 0 || window.scrollY !== 0))) {
-                resetViewportScaleIfNeeded();
+                resetViewportScaleIfNeeded(isZoomed);
             }
-            const isFs = isFullscreenOrStandalone();
+            const nativeFs = isNativeFullscreen();
+            const pwaStandalone = isStandalonePwa();
+            const isFs = nativeFs || pwaStandalone;
             const deck = $("deck-screen");
             if (deck) {
                 deck.classList.toggle("is-fullscreen", isFs);
                 deck.classList.toggle("not-fullscreen", !isFs);
+                deck.classList.toggle("ios-immersive", Boolean(iosImmersiveActive && !isFs));
             }
             const btnFs = $("btn-fullscreen");
-            const d = I18N[lang];
+            const d = I18N[lang] || I18N.en || I18N.tr;
             if (btnFs) {
-                const showFsBtn = canUseFullscreen();
-                btnFs.classList.toggle("hidden", !showFsBtn);
-                btnFs.textContent = isFs ? d.fsExitBtn : d.fsBtn;
+                // Hide only when already running inside an installed Home-Screen standalone PWA;
+                // always keep visible on mobile/desktop browsers including iPhone Safari.
+                btnFs.classList.toggle("hidden", pwaStandalone);
+                const isFsActive = canUseFullscreen() ? isFs : Boolean(iosImmersiveActive);
+                btnFs.textContent = isFsActive ? d.fsExitBtn : d.fsBtn;
+                btnFs.classList.toggle("active", isFsActive);
             }
             if (isFs && $("fs-curtain")) {
                 $("fs-curtain").classList.add("hidden");
             }
+            updateRotateHintUI();
+        }
+
+        function scheduleViewportResync() {
+            syncViewportAndFullscreenUI();
+            if (viewportResyncTimers.length) {
+                viewportResyncTimers.forEach((tid) => clearTimeout(tid));
+                viewportResyncTimers = [];
+            }
+            [120, 320, 600].forEach((ms) => {
+                viewportResyncTimers.push(setTimeout(() => syncViewportAndFullscreenUI(), ms));
+            });
         }
 
         async function enterFullscreenAndLandscape() {
+            if (!canUseFullscreen()) {
+                if (!isStandalonePwa()) {
+                    iosImmersiveActive = true;
+                }
+                acquireWakeLock();
+                syncViewportAndFullscreenUI();
+                return;
+            }
             const el = document.documentElement;
             try {
-                if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                if (!isNativeFullscreen()) {
                     if (el.requestFullscreen) {
                         await el.requestFullscreen({ navigationUI: "hide" });
                     } else if (el.webkitRequestFullscreen) {
@@ -1814,15 +2068,17 @@
                 }
             } catch (e) {}
             acquireWakeLock();
-            syncViewportAndFullscreenUI();
+            scheduleViewportResync();
         }
 
         function exitFullscreenMode() {
+            iosImmersiveActive = false;
+            if ($("ios-fs-guide-banner")) $("ios-fs-guide-banner").classList.add("hidden");
             try {
                 if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
                 else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
             } catch (e) {}
-            syncViewportAndFullscreenUI();
+            scheduleViewportResync();
         }
 
         function applyLang() {
@@ -1835,7 +2091,8 @@
             $("pad-pause").textContent = d.pause;
             $("btn-disconnect").textContent = d.disconnect;
             $("pad-nav-back").textContent = d.back;
-            $("portrait-tip").textContent = d.tip;
+            if ($("rotate-hint-text")) $("rotate-hint-text").textContent = d.tip;
+            if ($("ios-fs-guide-text") && d.iosFsGuide) $("ios-fs-guide-text").textContent = d.iosFsGuide;
             if ($("deck-bottom-guard")) $("deck-bottom-guard").textContent = d.guardText;
             if ($("fs-curtain-title")) $("fs-curtain-title").textContent = d.fsCurtainTitle;
             if ($("fs-curtain-sub")) $("fs-curtain-sub").textContent = d.fsCurtainSub;
@@ -1942,8 +2199,14 @@
         function syncCenterBrandVisibility() {
             const brand = $("deck-center-brand");
             const strip = $("menu-strip");
-            if (brand && strip) {
-                brand.classList.toggle("brand-hidden", !strip.classList.contains("hidden"));
+            const deck = $("deck-screen");
+            const sizePanel = $("pad-size-panel");
+            const menuOpen = Boolean(strip && !strip.classList.contains("hidden"));
+            const sizeOpen = Boolean(sizePanel && !sizePanel.classList.contains("hidden"));
+            const modalOpen = Boolean(deck && deck.classList.contains("deck-modal-active"));
+            if (deck) deck.classList.toggle("menu-strip-open", menuOpen);
+            if (brand) {
+                brand.classList.toggle("brand-hidden", menuOpen || sizeOpen || modalOpen);
             }
         }
 
@@ -2002,6 +2265,7 @@
 
             if (hasAnyModal) setSizePanelOpen(false);
             if (deck) deck.classList.toggle("deck-modal-active", hasAnyModal);
+            syncCenterBrandVisibility();
             if (btnRestart) btnRestart.classList.toggle("hidden", !showRestart);
             if (btnMap) btnMap.classList.toggle("hidden", !showMap);
             if (btnNext) btnNext.classList.toggle("hidden", !showNext);
@@ -2137,6 +2401,9 @@
             held = { l: 0, r: 0, j: 0 };
             touchMap.clear();
             lastTextInputCtx = null;
+            iosImmersiveActive = false;
+            if ($("ios-fs-guide-banner")) $("ios-fs-guide-banner").classList.add("hidden");
+            if ($("rotate-hint-toast")) $("rotate-hint-toast").classList.add("hidden");
             closeRemoteKb(false);
             setSizePanelOpen(false);
             applyHostContext({ mode: "menu", fire: false, dash: false, slam: false, slow: false, textInput: null, modalActions: null });
@@ -2222,9 +2489,10 @@
                     state = "connected";
                     transport = trMode;
                     latencyMs = trMode === "webrtc_lan" ? 10 : 45;
+                    rotateHintDismissed = false;
                     $("setup-screen").classList.add("hidden");
                     $("deck-screen").classList.remove("hidden");
-                    syncViewportAndFullscreenUI();
+                    scheduleViewportResync();
                     updateConnPill();
                     updateRelayWarningUI();
                     updateReconnectButtonUI();
@@ -2686,8 +2954,27 @@
         });
         if ($("btn-fullscreen")) {
             $("btn-fullscreen").addEventListener("click", () => {
-                if (isFullscreenOrStandalone()) exitFullscreenMode();
-                else enterFullscreenAndLandscape();
+                if (canUseFullscreen()) {
+                    if (isFullscreenOrStandalone()) exitFullscreenMode();
+                    else enterFullscreenAndLandscape();
+                } else if (!isStandalonePwa()) {
+                    iosImmersiveActive = !iosImmersiveActive;
+                    if ($("ios-fs-guide-banner")) {
+                        $("ios-fs-guide-banner").classList.toggle("hidden", !iosImmersiveActive);
+                    }
+                    syncViewportAndFullscreenUI();
+                }
+            });
+        }
+        if ($("btn-dismiss-rotate-hint")) {
+            $("btn-dismiss-rotate-hint").addEventListener("click", () => {
+                rotateHintDismissed = true;
+                updateRotateHintUI();
+            });
+        }
+        if ($("btn-dismiss-ios-fs-guide")) {
+            $("btn-dismiss-ios-fs-guide").addEventListener("click", () => {
+                if ($("ios-fs-guide-banner")) $("ios-fs-guide-banner").classList.add("hidden");
             });
         }
         if ($("btn-fs-launch")) {
@@ -2743,11 +3030,12 @@
                 state = "connected";
                 transport = trMode || "webrtc_lan";
                 relayWarnDismissed = false;
+                rotateHintDismissed = false;
                 $("setup-screen").classList.add("hidden");
                 $("deck-screen").classList.remove("hidden");
                 updateConnPill();
                 updateRelayWarningUI();
-                syncViewportAndFullscreenUI();
+                scheduleViewportResync();
             },
             setLang: (nextLang, manual = false) => {
                 if (LANG_ORDER.includes(nextLang)) {
@@ -2770,11 +3058,13 @@
             getLastCode: () => lastConnectedCode,
             getMenuPref: () => menuPadUserPref,
             getKbOpen: () => kbOpen,
+            getIosImmersive: () => iosImmersiveActive,
+            triggerRotateHintCheck: updateRotateHintUI,
             getSentLog: () => sentEventsLog.slice()
         };
         const deckScreenEl = $("deck-screen");
         if (deckScreenEl) {
-            const isSliderOrInput = (t) => Boolean(t && t.closest && t.closest(".pad-size-slider, input, textarea"));
+            const isSliderOrInput = (t) => Boolean(t && t.closest && t.closest(".pad-size-slider, .top-actions, input, textarea"));
             deckScreenEl.addEventListener("touchstart", (e) => {
                 if (isSliderOrInput(e.target)) return;
                 if (e.touches && e.touches.length >= 2 && e.cancelable) {
@@ -2823,14 +3113,30 @@
                 connect(lastConnectedCode, { isAutoReconnect: true });
             }
         });
-        window.addEventListener("resize", syncViewportAndFullscreenUI);
-        window.addEventListener("orientationchange", syncViewportAndFullscreenUI);
+        window.addEventListener("resize", scheduleViewportResync);
+        window.addEventListener("orientationchange", scheduleViewportResync);
         document.addEventListener("fullscreenchange", syncViewportAndFullscreenUI);
         document.addEventListener("webkitfullscreenchange", syncViewportAndFullscreenUI);
+        if (screen && screen.orientation && typeof screen.orientation.addEventListener === "function") {
+            try { screen.orientation.addEventListener("change", scheduleViewportResync); } catch (e) {}
+        }
+        if (window.matchMedia) {
+            try {
+                const mqLandscape = window.matchMedia("(orientation: landscape)");
+                if (typeof mqLandscape.addEventListener === "function") {
+                    mqLandscape.addEventListener("change", scheduleViewportResync);
+                } else if (typeof mqLandscape.addListener === "function") {
+                    mqLandscape.addListener(scheduleViewportResync);
+                }
+            } catch (e) {}
+        }
         if (window.visualViewport) {
-            window.visualViewport.addEventListener("resize", syncViewportAndFullscreenUI);
+            window.visualViewport.addEventListener("resize", scheduleViewportResync);
             window.visualViewport.addEventListener("scroll", () => {
-                if (!kbOpen) resetViewportScaleIfNeeded();
+                if (!kbOpen) {
+                    const vvS = (window.visualViewport && Number(window.visualViewport.scale) > 0) ? Number(window.visualViewport.scale) : 1;
+                    resetViewportScaleIfNeeded(vvS > 1.02);
+                }
             });
         }
         const onLeavePadPage = () => {
