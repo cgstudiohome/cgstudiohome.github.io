@@ -7587,123 +7587,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.7" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.8" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🚀 v1.8.7 — Akıllı Güncelleme Doğrulama, TV Rehberi & iPhone Kumandası",
-        "subtitle": "Sürüm güncellemeleri artık yalnızca mağazada gerçekten hazır olduğunda bildirilir; Philips & Android TV başlangıç rehberi güçlendirildi ve iPhone Safari telefon kumandası tam ekranla kusursuzlaştı!",
+        "title": "🚀 v1.8.8 — İpeksi Asansör, TV Kumanda Rahatlığı & iPhone Kumandası",
+        "subtitle": "Tek geçişli ipeksi asansör kamerası, TV'de oyun kolu zorunluluğu olmadan tam destek, Philips & Smart TV kumanda rehberi ve iPhone Safari yatay tam ekran iyileştirmeleri hazır!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🛡️", "title": "Resmi Mağaza Güncelleme Doğrulaması", "desc": "Güncelleme penceresi artık yalnızca sizin cihazınız ve dağıtım kanalınız için mağazada gerçekten yeni sürüm indirilmeye hazır olduğunda görünür; erken veya yanlış yönlendirme olmaz." },
-            { "icon": "📺", "title": "Philips & Tüm Android TV'lerde Güvenilir Kumanda Rehberi", "desc": "Telefon Oyun Kolu başlangıç kılavuzu artık her uyumlu Android TV'de güvenle görünür; 'Daha Sonra Hatırlat' veya 'Bir Daha Sorma' seçenekleriyle kolayca yönetilir." },
-            { "icon": "📱", "title": "iPhone Safari Yatay Telefon Kumandası Hizalaması", "desc": "iPhone'u yan tutarken yön ve aksiyon tuşları artık tam alt köşelere sabitlenir ve kontrol alanı en ergonomik konuma yerleşir." },
-            { "icon": "🔄", "title": "Animasyonlu Yatay Tutma Hatırlatıcısı", "desc": "Telefon kumandasına dikey konumda bağlandığınızda üstte zarif ve kapanabilir dönen telefon rehberi görünür; yataya çevirdiğiniz an otomatik gizlenir." },
-            { "icon": "⛶", "title": "Her An Erişilebilir Tam Ekran Düğmesi", "desc": "Telefon kumandasının üst çubuğuna hem web tarayıcısı hem iPhone Safari uyumlu Tam Ekran Aç / Kapat düğmesi ve tam ekran ipucu eklendi." }
+            { "icon": "🛗", "title": "Tek Geçişli İpeksi Asansör & Yeraltı Kamerası", "desc": "Telefon, tablet, katlanabilir cihaz ve TV'de yeraltı görev odasına inip çıkarken kamera artık varışta ikinci kez kaymaz; geçiş tek seferde ipeksi tamamlanır." },
+            { "icon": "📺", "title": "TV Kumandası, Telefon Kolu & Gamepad Özgürlüğü", "desc": "Android TV'de indirirken oyun kolu zorunluluğu uyarısı çıkmaz; hem standart TV kumandası duvar zıplaması hem Bluetooth gamepad akıcılığı güçlendirildi." },
+            { "icon": "🎮", "title": "Philips & Tüm Smart TV'lerde Telefon Kumandası Rehberi", "desc": "Telefon Oyun Kolu başlangıç rehberi tüm akıllı TV'lerde güvenle açılır; 'Daha Sonra Hatırlat' veya 'Bir Daha Sorma' seçenekleriyle kolayca yönetilir." },
+            { "icon": "📱", "title": "iPhone Safari Yatay Düzen, Animasyon & Tam Ekran", "desc": "Telefon kumandasında tuşlar yatayda alt köşelere tam oturur; dikeyde dönen telefon rehberi ve her tarayıcıda Tam Ekran Aç / Kapat düğmesi eklendi." },
+            { "icon": "🛡️", "title": "Doğrulanmış Google Play Güncelleme Kontrolü", "desc": "Güncelleme penceresi yalnızca kullandığınız kanal ve cihaz için Google Play Store'da indirilmeye hazır sürüm doğrulandığında gösterilir." }
         ]
     },
     "en": {
-        "title": "🚀 v1.8.7 — Verified Updates, TV Pairing Guide & iPhone Gamepad Polish",
-        "subtitle": "Update alerts now appear strictly when your Play Store update is truly ready, Android TV pairing prompts reliably show across Philips & Smart TVs, and the iPhone Safari gamepad fits like a native controller!",
+        "title": "🚀 v1.8.8 — Silky Elevator Camera, TV Freedom & iPhone Gamepad",
+        "subtitle": "Enjoy single-pass underground elevator camera glides, hassle-free Android TV installs without controller warnings, Philips TV pairing prompts, and iPhone Safari landscape perfection!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🛡️", "title": "Verified Store Update Matching", "desc": "Update prompts now appear strictly when Google Play confirms an update is live for your account and channel — zero premature redirects." },
-            { "icon": "📺", "title": "Reliable Android TV Phone-Gamepad Welcome", "desc": "Philips and Smart Android TVs now reliably show the Phone Gamepad pairing showcase with clear 'Remind Me Later' and 'Don't Ask Again' options." },
-            { "icon": "📱", "title": "iPhone Safari Landscape Button Anchoring", "desc": "Directional arrows and action buttons stay locked cleanly to the lower corners in iPhone Safari landscape instead of drifting toward the center." },
-            { "icon": "🔄", "title": "Animated Landscape Rotation Prompt", "desc": "Entering the phone gamepad in portrait displays a sleek, dismissible rotating-phone animation that hides automatically as soon as you turn sideways." },
-            { "icon": "⛶", "title": "Always-Visible Fullscreen Toggle", "desc": "The top bar now features an accessible Enter / Exit Fullscreen button across mobile browsers along with a handy Safari fullscreen tip for iPhone." }
+            { "icon": "🛗", "title": "Single-Pass Silky Elevator Camera", "desc": "Descending or ascending underground mission elevators across phones, tablets, foldables, and TV now lands cleanly in one glide with zero double-transition snap." },
+            { "icon": "📺", "title": "Play Free on Android TV — Remote, Phone or Gamepad", "desc": "Removed unnecessary Play Store controller warnings on TV while refining TV remote wall jumps, dual-wall rebounds, and menu misclick shields." },
+            { "icon": "🎮", "title": "Reliable Philips & Smart TV Phone-Gamepad Guide", "desc": "The Phone Gamepad onboarding showcase appears reliably across Android TVs with clear 'Remind Me Later' and 'Don't Ask Again' controls." },
+            { "icon": "📱", "title": "iPhone Safari Landscape Lock, Prompt & Fullscreen", "desc": "Controller buttons stay anchored cleanly at the bottom corners in Safari landscape, joined by an animated rotate prompt and a Fullscreen toggle button." },
+            { "icon": "🛡️", "title": "Verified Google Play Update Alerts", "desc": "Update notices only appear when Google Play confirms an update is live for your device and channel — zero premature store prompts." }
         ]
     },
     "ko": {
-        "title": "🚀 v1.8.7 — 스토어 업데이트 정밀 확인, TV 안내 및 iPhone 패드 개선",
-        "subtitle": "실제 다운로드 가능한 업데이트만 안내하며, Philips 등 Android TV 폰 게임패드 시작 안내와 iPhone Safari 가로 배치 및 전체 화면 버튼이 강화되었습니다!",
+        "title": "🚀 v1.8.8 — 매끄러운 엘리베이터 카메라, TV 자유 조작 & iPhone 패드",
+        "subtitle": "단일 전환 엘리베이터 카메라, Android TV 컨트롤러 경고 제거, Philips TV 폰 게임패드 안내 및 iPhone Safari 가로 전체 화면을 만나보세요!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🛡️", "title": "정확한 스토어 업데이트 확인", "desc": "Google Play에 실제 업데이트가 준비된 경우에만 알림을 표시하여 잘못된 업데이트 안내를 완전히 방지합니다." },
-            { "icon": "📺", "title": "Philips 등 모든 Android TV 폰 게임패드 안내", "desc": "TV 첫 실행 시 폰 게임패드 연결 안내가 안정적으로 표시되며 '나중에 알림'과 '다시 묻지 않기'를 간편하게 선택할 수 있습니다." },
-            { "icon": "📱", "title": "iPhone Safari 가로 방향 버튼 하단 고정", "desc": "iPhone Safari 가로 모드에서 방향키와 액션 버튼이 화면 중앙으로 밀리지 않고 좌우 하단 모서리에 깔끔하게 고정됩니다." },
-            { "icon": "🔄", "title": "가로 회전 애니메이션 가이드", "desc": "세로로 폰 게임패드에 접속하면 회전 애니메이션 안내가 나타나고, 가로로 돌리면 자동으로 사라집니다." },
-            { "icon": "⛶", "title": "상시 전체 화면 전환 버튼", "desc": "모든 모바일 브라우저에서 사용할 수 있는 전체 화면 열기/닫기 버튼과 iPhone Safari 전용 전체 화면 팁이 추가되었습니다." }
+            { "icon": "🛗", "title": "한 번에 매끄러운 지하 엘리베이터 카메라", "desc": "스마트폰, 태블릿, 폴더블, TV에서 엘리베이터 이동 후 카메라가 다시 튀지 않고 한 번에 깔끔하게 도착합니다." },
+            { "icon": "📺", "title": "컨트롤러 경고 없는 Android TV 리모컨·패드 플레이", "desc": "TV 스토어의 불필요한 게임패드 필수 경고를 없애고, TV 리모컨 벽 점프 및 메뉴 실수 방지 보호를 정밀하게 다듬었습니다." },
+            { "icon": "🎮", "title": "Philips 등 모든 Android TV 폰 게임패드 안내", "desc": "TV 첫 화면에서 폰 게임패드 안내가 안정적으로 표시되며 '나중에 알림'과 '다시 묻지 않기'를 간편하게 고를 수 있습니다." },
+            { "icon": "📱", "title": "iPhone Safari 가로 하단 고정 · 회전 안내 · 전체 화면", "desc": "Safari 가로 모드에서 버튼이 하단 양쪽에 깔끔하게 고정되고, 가로 회전 애니메이션과 전체 화면 버튼이 추가되었습니다." },
+            { "icon": "🛡️", "title": "정확한 Google Play 업데이트 확인", "desc": "Google Play에 내 기기용 업데이트가 실제로 준비된 경우에만 안내 창을 띄워 오작동을 방지합니다." }
         ]
     },
     "ja": {
-        "title": "🚀 v1.8.7 — 更新確認の最適化・TVガイド＆iPhoneコントローラー刷新",
-        "subtitle": "実際にストアで更新可能な時だけお知らせし、Philips等のAndroid TVでの案内表示とiPhone Safariの横向き操作・全画面ボタンを大幅に改善しました！",
+        "title": "🚀 v1.8.8 — 滑らか昇降機カメラ・TV快適操作＆iPhoneパッド進化",
+        "subtitle": "一度で決まる昇降機カメラ、TVでのコントローラー不要警告の解消、Philips対応スマホゲームパッド案内、iPhone Safari横向き全画面対応を搭載！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🛡️", "title": "正確なストア更新チェック", "desc": "Google Playで実際にアップデートが配信されている時のみ通知を表示し、早すぎる更新案内を防ぎます。" },
-            { "icon": "📺", "title": "Philips対応・Android TVスマホゲームパッド案内", "desc": "起動時のスマホゲームパッド紹介が確実に表示され、「あとで通知」「今後表示しない」から自由に選べます。" },
-            { "icon": "📱", "title": "iPhone Safari横向きレイアウト修正", "desc": "iPhoneを横向きにした際、十字キーやアクションボタンが中央へ寄らず左右下隅にしっかり配置されます。" },
-            { "icon": "🔄", "title": "横向き推奨アニメーションガイド", "desc": "縦向きで接続すると回転アニメ付きの控えめな案内を表示し、横向きにした瞬間に自動で非表示になります。" },
-            { "icon": "⛶", "title": "いつでも使える全画面切替ボタン", "desc": "上部バーに全画面の開始・終了ボタンとiPhone Safari向けのすっきり全画面ヒントを搭載しました。" }
+            { "icon": "🛗", "title": "1回で滑らかに着地する昇降機カメラ", "desc": "スマホ・タブレット・折りたたみ・TVで地下エリアへ昇降する際、到着後にカメラが二重に動く現象を解消しスムーズに追従します。" },
+            { "icon": "📺", "title": "TVリモコン・スマホ・ゲームパッドどれでも快適", "desc": "Android TVのストアインストール時の不要なゲームパッド必須警告を解消し、TVリモコンの壁ジャンプ操作もさらに磨きました。" },
+            { "icon": "🎮", "title": "Philips対応スマホゲームパッド案内", "desc": "各種Android TVで接続案内が確実に表示され、「あとで通知」「今後表示しない」で自由に選べます。" },
+            { "icon": "📱", "title": "iPhone Safari横向き固定・回転アニメ＆全画面", "desc": "Safari横向きでボタンを左下・右下へ確実に固定し、回転ガイドアニメと全画面切替ボタンを追加しました。" },
+            { "icon": "🛡️", "title": "確実なGoogle Play更新チェック", "desc": "ストアで実際にダウンロード可能な更新がある時だけ通知し、早すぎる案内を防ぎます。" }
         ]
     },
     "zh": {
-        "title": "🚀 v1.8.7 — 精准更新校验、TV 引导与 iPhone 手柄横屏优化",
-        "subtitle": "仅在商店真正可下载更新时才提示，修复 Philips 等 Android TV 手机手柄引导显示，并全面优化 iPhone Safari 横屏布局与全屏按钮！",
+        "title": "🚀 v1.8.8 — 丝滑单程升降机镜头、TV 自由操控与 iPhone 手柄",
+        "subtitle": "修复升降机到达二次镜头回拉，消除 Android TV 手柄必填弹窗，完善 Philips 手机手柄引导及 iPhone Safari 横屏全屏体验！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🛡️", "title": "商店更新精准校验", "desc": "仅当 Google Play 确认当前频道与设备确实可更新时才弹出更新提醒，彻底杜绝误报。" },
-            { "icon": "📺", "title": "Philips 及 Android TV 手机手柄引导", "desc": "开机更稳定地展示手机手柄连接引导，并提供清晰的“稍后提醒”与“不再提示”按钮。" },
-            { "icon": "📱", "title": "iPhone Safari 横屏按键边角锁定", "desc": "修复 iPhone Safari 横屏握持时方向键与技能键向屏幕中间漂移的问题，按键稳稳贴合底部两侧。" },
-            { "icon": "🔄", "title": "横屏旋转动画提醒", "desc": "竖屏进入手机手柄时会显示精致的旋转手机动画提示，横屏后自动隐藏。" },
-            { "icon": "⛶", "title": "便捷全屏切换按钮", "desc": "顶部栏新增全屏进入/退出按钮，并为 iPhone Safari 提供直观的隐藏工具栏全屏提示。" }
+            { "icon": "🛗", "title": "一次到位的丝滑升降机与地下镜头", "desc": "无论是手机、平板、折叠屏还是电视，乘坐升降机抵达后镜头均一次稳稳到位，彻底消除二次滑动感。" },
+            { "icon": "📺", "title": "告别电视安装手柄限制与壁跳精调", "desc": "Android TV 下载安装不再提示必须连接实体手柄，电视遥控器、手机手柄和蓝牙手柄均可畅玩。" },
+            { "icon": "🎮", "title": "Philips 及全品牌电视手机手柄引导", "desc": "开机稳定展示手机手柄引导，支持“稍后提醒”与“不再提示”清晰选择。" },
+            { "icon": "📱", "title": "iPhone Safari 横屏边角锁定与全屏切换", "desc": "横屏时按键稳贴底部左右角落，新增横屏旋转动画提醒与全屏开关按钮。" },
+            { "icon": "🛡️", "title": "Google Play 精准更新校验", "desc": "仅当商店确认当前账号与渠道确有可用更新时才弹出更新提醒。" }
         ]
     },
     "ru": {
-        "title": "🚀 v1.8.7 — Точная проверка обновлений, ТВ-гид и геймпад для iPhone",
-        "subtitle": "Окно обновления теперь появляется только при реальной доступности в магазине; улучшен запуск подсказки на Philips и Android TV, а также раскладка и полный экран в Safari на iPhone!",
+        "title": "🚀 v1.8.8 — Плавный лифт, свобода на TV и геймпад iPhone Safari",
+        "subtitle": "Идеальная камера лифта без повтора, установка на Android TV без обязательного геймпада, гид на Philips TV и горизонтальный полный экран в Safari!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🛡️", "title": "Надёжная проверка обновлений Google Play", "desc": "Уведомление об обновлении показывается только тогда, когда новая версия действительно готова к загрузке для вашего канала и устройства." },
-            { "icon": "📺", "title": "Стабильная подсказка геймпада на Philips и Android TV", "desc": "Приветственное окно телефонного геймпада надёжно появляется на ТВ с кнопками «Напомнить позже» и «Больше не спрашивать»." },
-            { "icon": "📱", "title": "Идеальная горизонтальная раскладка на iPhone Safari", "desc": "Стрелки и кнопки действий в альбомной ориентации Safari теперь чётко закреплены в нижних углах и не смещаются к центру." },
-            { "icon": "🔄", "title": "Анимация поворота телефона", "desc": "При открытии пульта в портретной ориентации появляется аккуратная анимация поворота, которая автоматически исчезает при перевороте." },
-            { "icon": "⛶", "title": "Кнопка полного экрана всегда под рукой", "desc": "В верхнюю панель добавлена кнопка входа и выхода из полноэкранного режима вместе с понятным советом для iPhone Safari." }
+            { "icon": "🛗", "title": "Единый плавный переход камеры лифта", "desc": "На телефонах, планшетах, складных экранах и TV камера после спуска или подъёма сразу остаётся на месте без повторного скачка." },
+            { "icon": "📺", "title": "Игра на Android TV без обязательного геймпада", "desc": "Убрано предупреждение Play Store об обязательном контроллере — удобно играть обычным пультом ТВ, телефоном или геймпадом." },
+            { "icon": "🎮", "title": "Стабильная подсказка пульта на Philips и Android TV", "desc": "Приветственное окно телефонного геймпада чётко появляется с кнопками «Напомнить позже» и «Больше не спрашивать»." },
+            { "icon": "📱", "title": "Горизонтальная раскладка и полный экран в Safari", "desc": "Кнопки на iPhone Safari закреплены в нижних углах; добавлены анимация поворота и кнопка полного экрана." },
+            { "icon": "🛡️", "title": "Честная проверка обновлений Google Play", "desc": "Уведомление об обновлении показывается только тогда, когда новая версия реально готова к загрузке." }
         ]
     },
     "it": {
-        "title": "🚀 v1.8.7 — Verifica Aggiornamenti, Guida TV & Gamepad iPhone",
-        "subtitle": "Gli avvisi di aggiornamento appaiono solo quando pronti nello Store; guida Gamepad TV più affidabile su Philips e layout orizzontale perfetto su iPhone Safari!",
+        "title": "🚀 v1.8.8 — Ascensore Fluido, Libertà TV & Gamepad iPhone Safari",
+        "subtitle": "Transizione singola della visuale ascensore, installazione Android TV senza obbligo gamepad, guida Philips TV e layout orizzontale perfetto su iPhone Safari!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🛡️", "title": "Verifica Reale nello Store", "desc": "La finestra di aggiornamento compare solo quando Google Play conferma che una nuova versione è effettivamente disponibile per il tuo canale." },
-            { "icon": "📺", "title": "Guida Gamepad Smartphone Affidabile su TV", "desc": "I TV Philips e Android TV mostrano in modo affidabile l'invito iniziale con le opzioni 'Ricordamelo dopo' e 'Non chiedere più'." },
-            { "icon": "📱", "title": "Comandi Ancorati su iPhone Safari Orizzontale", "desc": "Frecce e tasti azione restano saldamente negli angoli inferiori in modalità orizzontale senza scivolare verso il centro." },
-            { "icon": "🔄", "title": "Promemoria Animato di Rotazione", "desc": "Aprendo il gamepad in verticale appare una elegante animazione di rotazione che scompare automaticamente girando il telefono." },
-            { "icon": "⛶", "title": "Pulsante Schermo Intero Sempre Visibile", "desc": "La barra superiore include ora un pratico pulsante Entra / Esci da schermo intero con suggerimento dedicato per iPhone Safari." }
+            { "icon": "🛗", "title": "Visuale Ascensore Fluida in Un Solo Movimento", "desc": "Su telefoni, tablet, pieghevoli e TV la telecamera non ripete più lo scorrimento all'arrivo dell'ascensore." },
+            { "icon": "📺", "title": "Nessun Avviso Gamepad Obbligatorio su Android TV", "desc": "Puoi installare e giocare su TV con telecomando, smartphone o controller Bluetooth senza blocchi nello Store." },
+            { "icon": "🎮", "title": "Guida Gamepad Telefono Affidabile su Philips TV", "desc": "L'invito iniziale appare in modo affidabile con le opzioni chiare 'Ricordamelo dopo' e 'Non chiedere più'." },
+            { "icon": "📱", "title": "Comandi Ancorati & Schermo Intero su iPhone Safari", "desc": "Pulsanti ben posizionati negli angoli inferiori in orizzontale, promemoria animato e tasto schermo intero sempre visibile." },
+            { "icon": "🛡️", "title": "Verifica Aggiornamenti Google Play Reale", "desc": "L'avviso di aggiornamento compare solo quando la nuova versione è davvero disponibile sullo Store." }
         ]
     },
     "es": {
-        "title": "🚀 v1.8.7 — Verificación de Tienda, Guía TV y Mando en iPhone",
-        "subtitle": "Los avisos de actualización solo salen cuando ya está lista en Google Play; guía TV más fiable en Philips y diseño horizontal + pantalla completa perfectos en iPhone Safari!",
+        "title": "🚀 v1.8.8 — Ascensor Fluido, Libertad TV y Mando iPhone Safari",
+        "subtitle": "Cámara de ascensor en una sola pasada, Android TV sin aviso de mando obligatorio, guía en TV Philips y botones anclados + pantalla completa en iPhone Safari!",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🛡️", "title": "Comprobación Real en Google Play", "desc": "El aviso de actualización solo aparece cuando la tienda confirma que la descarga ya está disponible para tu cuenta y canal." },
-            { "icon": "📺", "title": "Guía de Mando Móvil Fiable en Android TV", "desc": "Los televisores Philips y Android TV muestran de forma fiable el aviso inicial con botones claros de 'Recordar más tarde' y 'No volver a preguntar'." },
-            { "icon": "📱", "title": "Botones Anclados en iPhone Safari Horizontal", "desc": "Las direcciones y acciones permanecen en las esquinas inferiores en horizontal sin desplazarse hacia el centro." },
-            { "icon": "🔄", "title": "Recordatorio Animado para Girar el Móvil", "desc": "Al abrir el mando en vertical verás una animación elegante para girar el teléfono que se oculta sola al ponerlo en horizontal." },
-            { "icon": "⛶", "title": "Botón de Pantalla Completa Siempre Accesible", "desc": "La barra superior añade un botón claro para entrar o salir de pantalla completa y una práctica guía para iPhone Safari." }
+            { "icon": "🛗", "title": "Cámara de Ascensor en Una Sola Transición", "desc": "En móviles, tablets, plegables y TV la cámara encuadra la planta de llegada en un único movimiento suave sin repetir el desplazamiento." },
+            { "icon": "📺", "title": "Android TV Libre Sin Exigir Mando Físico", "desc": "Se elimina el aviso de Google Play que exigía mando al instalar en TV; juega con mando de TV, móvil o gamepad." },
+            { "icon": "🎮", "title": "Guía de Mando Móvil Fiable en Philips y Android TV", "desc": "El aviso inicial aparece de forma fiable con opciones claras de 'Recordar más tarde' y 'No volver a preguntar'." },
+            { "icon": "📱", "title": "iPhone Safari Horizontal, Rotación y Pantalla Completa", "desc": "Botones fijados en las esquinas inferiores, recordatorio animado para girar el móvil y botón de pantalla completa." },
+            { "icon": "🛡️", "title": "Comprobación Oficial en Google Play", "desc": "Solo muestra aviso de actualización cuando Google Play confirma que está disponible para tu cuenta y canal." }
         ]
     },
     "fr": {
-        "title": "🚀 v1.8.7 — Vérification Store, Guide TV & Manette iPhone Safari",
-        "subtitle": "Les avis de mise à jour n'apparaissent que si la version est prête sur Google Play ; invite TV plus fiable sur Philips et ergonomie horizontale + plein écran sur iPhone Safari !",
+        "title": "🚀 v1.8.8 — Ascenseur Fluide, Liberté TV & Manette iPhone Safari",
+        "subtitle": "Caméra d'ascenseur en un seul glissement, Android TV sans alerte manette obligatoire, guide Philips TV et ergonomie horizontale + plein écran sur iPhone Safari !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🛡️", "title": "Vérification Officielle sur Google Play", "desc": "La fenêtre de mise à jour s'affiche uniquement lorsque la boutique confirme qu'elle est réellement disponible pour votre canal." },
-            { "icon": "📺", "title": "Invite Manette Mobile Fiable sur Android TV", "desc": "Les TV Philips et Android TV affichent de façon fiable l'accueil Manette Mobile avec 'Rappeler plus tard' et 'Ne plus demander'." },
-            { "icon": "📱", "title": "Boutons Ancrés sur iPhone Safari Paysage", "desc": "Les touches directionnelles et d'action restent bien calées dans les coins inférieurs en mode paysage au lieu de dériver au centre." },
-            { "icon": "🔄", "title": "Rappel Animé d'Orientation Paysage", "desc": "En ouvrant la manette en portrait, une icône animée vous invite à pivoter le téléphone puis disparaît dès le passage à l'horizontale." },
-            { "icon": "⛶", "title": "Bouton Plein Écran Toujours Accessible", "desc": "La barre supérieure propose un bouton Entrer / Quitter le plein écran ainsi qu'une astuce dédiée pour iPhone Safari." }
+            { "icon": "🛗", "title": "Caméra d'Ascenseur Fluide en Un Seul Trajet", "desc": "Sur téléphone, tablette, pliable et TV, la caméra se stabilise sans jamais rejouer la transition après l'arrivée." },
+            { "icon": "📺", "title": "Jeu Libre sur Android TV Sans Manette Requise", "desc": "Finie l'alerte Play Store imposant une manette sur TV ; jouez avec télécommande TV, manette mobile ou gamepad." },
+            { "icon": "🎮", "title": "Invite Manette Mobile Fiable sur Philips & Smart TV", "desc": "L'accueil initial s'affiche de manière fiable avec 'Rappeler plus tard' et 'Ne plus demander'." },
+            { "icon": "📱", "title": "iPhone Safari Paysage, Rotation Animée & Plein Écran", "desc": "Touches ancrées dans les coins inférieurs, rappel animé de rotation et bouton Plein Écran toujours accessible." },
+            { "icon": "🛡️", "title": "Vérification Officielle Google Play", "desc": "Les avis de mise à jour n'apparaissent que lorsque Google Play confirme leur disponibilité réelle." }
         ]
     }
 };
