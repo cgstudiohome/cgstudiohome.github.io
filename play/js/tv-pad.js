@@ -369,6 +369,7 @@
         _hostConnectedAt: 0,
         _hostStandbyInFlight: false,
         _introStageTimer: null,
+        _introCheckTimer: null,
         _introStage: 1,
         _introShownThisRun: false,
         _remoteEditingEl: null,
@@ -497,12 +498,27 @@
             this.setIntroStage(this._introStage || 1);
         },
 
+        scheduleStartupIntroCheck(delayMs = 350) {
+            if (this._introShownThisRun) return;
+            if (this._introCheckTimer) {
+                clearTimeout(this._introCheckTimer);
+                this._introCheckTimer = null;
+            }
+            this._introCheckTimer = setTimeout(() => {
+                this._introCheckTimer = null;
+                this.maybeShowStartupIntro();
+            }, Math.max(0, Number(delayMs) || 0));
+        },
+
         openIntroShowcase() {
             const modal = document.getElementById("screen-tv-pad-intro");
             if (!modal) return;
             this._introShownThisRun = true;
             this.renderIntroShowcaseTexts();
             this.setIntroStage(1);
+            if (window.MarinextTV && typeof window.MarinextTV.armMenuInputGuard === "function") {
+                window.MarinextTV.armMenuInputGuard(350);
+            }
             modal.classList.remove("hidden");
             if (this._introStageTimer) clearInterval(this._introStageTimer);
             this._introStageTimer = setInterval(() => {
@@ -543,12 +559,25 @@
             if (this.hostState === "connected" || tv._phonePadActive) return false;
             if (tv.inputMode === "gamepad" || (typeof tv.hasConnectedHtml5Gamepad === "function" && tv.hasConnectedHtml5Gamepad())) return false;
             if (tv._lastNativeGamepadAt && (Date.now() - tv._lastNativeGamepadAt) < 60000) return false;
-            if (window.game && window.game.state === "playing") return false;
+            if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.hasConnectedGamepad === "function") {
+                try {
+                    if (window.MarinextCloudBridge.hasConnectedGamepad()) return false;
+                } catch (e) {}
+            }
+            if (window.game && (window.game.state !== "map" || window.game._updateCheckInFlight)) return false;
 
-            const blockingIds = ["screen-splash-intro", "screen-first-consent", "screen-update", "screen-whats-new", "screen-tutorial", "screen-tv-pad"];
-            for (let i = 0; i < blockingIds.length; i++) {
-                const el = document.getElementById(blockingIds[i]);
-                if (el && !el.classList.contains("hidden")) return false;
+            const splashEl = document.getElementById("screen-splash-intro");
+            if (splashEl && !splashEl.classList.contains("hidden")) return false;
+
+            if (typeof tv.getActiveScreenContainer === "function") {
+                const activeContainer = tv.getActiveScreenContainer();
+                if (!activeContainer || activeContainer.id !== "screen-map") return false;
+            } else {
+                const blockingIds = ["screen-splash-intro", "screen-first-consent", "screen-update", "screen-whats-new", "screen-tutorial", "screen-tv-pad", "screen-troll", "screen-settings", "screen-shop", "screen-privacy"];
+                for (let i = 0; i < blockingIds.length; i++) {
+                    const el = document.getElementById(blockingIds[i]);
+                    if (el && !el.classList.contains("hidden")) return false;
+                }
             }
             this.openIntroShowcase();
             return true;
