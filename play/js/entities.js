@@ -508,7 +508,8 @@ class Enemy {
         if (this.type === 'sentinel') {
             this.shootTimer -= ts;
             const dist = Math.abs(game.player.x - this.x);
-            if (this.shootTimer <= 0 && dist < 520) {
+            const distY = Math.abs(game.player.y - this.y);
+            if (this.shootTimer <= 0 && dist < 520 && distY < 340) {
                 const dir = game.player.x > this.x ? 1 : -1;
                 game.fireballs.push(new Fireball(this.x + this.w / 2 + dir * 16, this.y + 24, dir, true, 0, 0.95 * ts));
                 this.shootTimer = Math.max(55, 115 - this.levelIndex * 5);
@@ -516,7 +517,8 @@ class Enemy {
         } else if (this.type === 'drone') {
             this.shootTimer -= ts;
             const dist = Math.abs(game.player.x - this.x);
-            if (this.shootTimer <= 0 && dist < 440) {
+            const distY = Math.abs(game.player.y - this.y);
+            if (this.shootTimer <= 0 && dist < 440 && distY < 340) {
                 const dir = game.player.x > this.x ? 1 : -1;
                 game.fireballs.push(new Fireball(this.x + this.w / 2 + dir * 14, this.y + 18, dir, true, 1.2, 0.9 * ts));
                 this.shootTimer = 115;
@@ -524,7 +526,8 @@ class Enemy {
         } else if (this.type === 'wraith') {
             this.blinkTimer -= ts;
             const dist = Math.abs(game.player.x - this.x);
-            if (this.blinkTimer <= 0 && dist < 420) {
+            const distY = Math.abs(game.player.y - this.y);
+            if (this.blinkTimer <= 0 && dist < 420 && distY < 340) {
                 const dir = game.player.x > this.x ? 1 : -1;
                 game.spawnParticles(this.x + this.w / 2, this.y + this.h / 2, 10, "#e0aaff", 3);
                 const blinkX = Math.max(this.minX, Math.min(this.maxX - this.w, this.x + dir * 120));
@@ -2647,7 +2650,7 @@ class Player {
         }
     }
 
-    takeDamage(game) {
+    takeDamage(game, reason = null) {
         if (this.invulnTimer > 0) return;
         window.sfx.hurt();
         game.shakeScreen(10);
@@ -2665,7 +2668,7 @@ class Player {
         game.spawnParticles(this.x + this.w / 2, this.y + this.h / 2, 20, "#ff2a85", 4);
 
         if (this.hp <= 0) {
-            game.handlePlayerDeath();
+            game.handlePlayerDeath(reason);
         }
     }
 
@@ -2905,7 +2908,26 @@ class Player {
                 window.sfx.jump();
                 game.spawnParticles(this.x + this.w / 2, this.y + (this.inReverseGravity ? 0 : this.h), 8, "#00f2fe", 3.5);
             } else if (activeWallDir !== 0 && !this.onGround) {
-                const isClimbingSameWall = (activeWallDir === 1 && input.right) || (activeWallDir === -1 && input.left);
+                const recentTowardWall = Boolean(
+                    tvMod
+                    && typeof tvMod.hasRecentRemoteDir === "function"
+                    && tvMod.hasRecentRemoteDir(activeWallDir, 450)
+                );
+                const pressingTowardWall = (activeWallDir === 1 && (input.right || recentTowardWall))
+                    || (activeWallDir === -1 && (input.left || recentTowardWall));
+                let hasOppositeWall = false;
+                const pTop = this.y + 4;
+                const pBot = this.y + this.h - 4;
+                for (let i = 0; i < allSolids.length; i++) {
+                    const s = allSolids[i];
+                    if (!s || s.y + s.h <= pTop || s.y >= pBot) continue;
+                    const gap = activeWallDir === 1 ? (this.x - (s.x + s.w)) : (s.x - (this.x + this.w));
+                    if (gap >= 10 && gap <= 220) {
+                        hasOppositeWall = true;
+                        break;
+                    }
+                }
+                const isClimbingSameWall = pressingTowardWall && !hasOppositeWall;
                 this.vy = -gravDir * (isClimbingSameWall ? 14.2 : 13.6);
                 this.vx = isClimbingSameWall ? (-activeWallDir * 2.6) : (-activeWallDir * 6.8);
                 this.facing = isClimbingSameWall ? activeWallDir : -activeWallDir;
