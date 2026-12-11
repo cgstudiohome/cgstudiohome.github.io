@@ -586,6 +586,7 @@ class Enemy {
 
         ctx.translate(cx, bottomY);
         ctx.scale(dir, 1);
+        const fastGrad = Boolean(window.game && window.game.perfConfig && window.game.perfConfig.fastGradients);
 
         if (this.type === 'slime') {
             // ==========================================
@@ -606,12 +607,15 @@ class Enemy {
             ctx.stroke();
 
             // Spiked Back Carapace
-            const bodyGrad = ctx.createRadialGradient(0, -18, 4, 0, -18, 24);
-            bodyGrad.addColorStop(0, "#c77dff");
-            bodyGrad.addColorStop(0.5, "#5a189a");
-            bodyGrad.addColorStop(1, "#240046");
-
-            ctx.fillStyle = bodyGrad;
+            if (fastGrad) {
+                ctx.fillStyle = "#5a189a";
+            } else {
+                const bodyGrad = ctx.createRadialGradient(0, -18, 4, 0, -18, 24);
+                bodyGrad.addColorStop(0, "#c77dff");
+                bodyGrad.addColorStop(0.5, "#5a189a");
+                bodyGrad.addColorStop(1, "#240046");
+                ctx.fillStyle = bodyGrad;
+            }
             ctx.beginPath();
             ctx.moveTo(-20, -10);
             ctx.quadraticCurveTo(-18, -34 - breathe, 4, -32 - breathe);
@@ -696,11 +700,15 @@ class Enemy {
             ctx.fill();
 
             // Armored Chitin Body
-            const carapaceGrad = ctx.createLinearGradient(-18, -22, 18, -6);
-            carapaceGrad.addColorStop(0, "#0b2b26");
-            carapaceGrad.addColorStop(0.5, "#195e52");
-            carapaceGrad.addColorStop(1, "#091f1c");
-            ctx.fillStyle = carapaceGrad;
+            if (fastGrad) {
+                ctx.fillStyle = "#144940";
+            } else {
+                const carapaceGrad = ctx.createLinearGradient(-18, -22, 18, -6);
+                carapaceGrad.addColorStop(0, "#0b2b26");
+                carapaceGrad.addColorStop(0.5, "#195e52");
+                carapaceGrad.addColorStop(1, "#091f1c");
+                ctx.fillStyle = carapaceGrad;
+            }
             ctx.strokeStyle = "#06d6a0";
             ctx.lineWidth = 2;
             ctx.beginPath();
@@ -734,10 +742,14 @@ class Enemy {
             ctx.stroke();
 
             // Armored Tattered Cloak & Torso
-            const cloakGrad = ctx.createLinearGradient(0, -48, 0, -10);
-            cloakGrad.addColorStop(0, "#3c096c");
-            cloakGrad.addColorStop(1, "#10002b");
-            ctx.fillStyle = cloakGrad;
+            if (fastGrad) {
+                ctx.fillStyle = "#240046";
+            } else {
+                const cloakGrad = ctx.createLinearGradient(0, -48, 0, -10);
+                cloakGrad.addColorStop(0, "#3c096c");
+                cloakGrad.addColorStop(1, "#10002b");
+                ctx.fillStyle = cloakGrad;
+            }
             ctx.strokeStyle = "#ffd166";
             ctx.lineWidth = 2;
             ctx.beginPath();
@@ -788,11 +800,15 @@ class Enemy {
             ctx.strokeRect(4 - stomp * 0.6, -18, 9, 17);
 
             // Broad Hulking Torso Plate
-            const armorGrad = ctx.createLinearGradient(-20, -48, 20, -16);
-            armorGrad.addColorStop(0, "#343a56");
-            armorGrad.addColorStop(0.5, "#1b1f33");
-            armorGrad.addColorStop(1, "#0f111c");
-            ctx.fillStyle = armorGrad;
+            if (fastGrad) {
+                ctx.fillStyle = "#1b1f33";
+            } else {
+                const armorGrad = ctx.createLinearGradient(-20, -48, 20, -16);
+                armorGrad.addColorStop(0, "#343a56");
+                armorGrad.addColorStop(0.5, "#1b1f33");
+                armorGrad.addColorStop(1, "#0f111c");
+                ctx.fillStyle = armorGrad;
+            }
             ctx.strokeStyle = "#ff2a85";
             ctx.lineWidth = 2.5;
             ctx.beginPath();
@@ -888,10 +904,14 @@ class Enemy {
             ctx.stroke();
         } else if (this.type === 'wraith') {
             ctx.globalAlpha *= 0.72 + Math.sin(this.anim * 2) * 0.18;
-            const g = ctx.createLinearGradient(0, -50, 0, 0);
-            g.addColorStop(0, "#e0aaff");
-            g.addColorStop(1, "rgba(60, 9, 108, 0.2)");
-            ctx.fillStyle = g;
+            if (fastGrad) {
+                ctx.fillStyle = "rgba(157, 78, 221, 0.72)";
+            } else {
+                const g = ctx.createLinearGradient(0, -50, 0, 0);
+                g.addColorStop(0, "#e0aaff");
+                g.addColorStop(1, "rgba(60, 9, 108, 0.2)");
+                ctx.fillStyle = g;
+            }
             ctx.strokeStyle = "#00f2fe";
             ctx.lineWidth = 1.8;
             ctx.beginPath();
@@ -2805,11 +2825,10 @@ class Player {
         const isBoost = this.onGround && this.currentSurface === 'boost';
         const tvMod = window.MarinextTV;
         const isTvDeviceMode = Boolean(tvMod && tvMod.isTvMode);
-        const tvInputMode = isTvDeviceMode ? (tvMod.inputMode || "tv_remote") : "touch";
         const tvRemoteAssist = Boolean(
-            isTvDeviceMode &&
-            tvInputMode === "tv_remote" &&
-            tvMod.tvRemoteAssistMode !== "classic"
+            tvMod && typeof tvMod.isRemoteAssistActive === "function"
+                ? tvMod.isRemoteAssistActive()
+                : (isTvDeviceMode && (tvMod.inputMode || "tv_remote") === "tv_remote" && tvMod.tvRemoteAssistMode !== "classic")
         );
         const coyoteFrames = tvRemoteAssist ? 10 : 7;
         const surfSpeedFactor = isBoost ? 1.48 : (isIce ? 1.18 : 1.0);
@@ -3422,10 +3441,15 @@ class Player {
         ctx.stroke();
 
         // 5. Armored Cyber-Knight Torso & Chestplate
-        const torsoGrad = ctx.createLinearGradient(-10, -36 + bodyBob, 10, -16 + bodyBob);
-        torsoGrad.addColorStop(0, palette.armorLight);
-        torsoGrad.addColorStop(1, palette.armorDark);
-        ctx.fillStyle = torsoGrad;
+        const fastGrad = Boolean(window.game && window.game.perfConfig && window.game.perfConfig.fastGradients);
+        if (fastGrad) {
+            ctx.fillStyle = palette.armorLight;
+        } else {
+            const torsoGrad = ctx.createLinearGradient(-10, -36 + bodyBob, 10, -16 + bodyBob);
+            torsoGrad.addColorStop(0, palette.armorLight);
+            torsoGrad.addColorStop(1, palette.armorDark);
+            ctx.fillStyle = torsoGrad;
+        }
         ctx.strokeStyle = primary;
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -3482,21 +3506,30 @@ class Player {
 
     drawCustomCapeLayer(ctx, bodyBob, scarfColor) {
         if (!this.capeColor || this.capeColor === "none") return;
+        const fastGrad = Boolean(window.game && window.game.perfConfig && window.game.perfConfig.fastGradients);
         ctx.save();
         if (this.capeColor === "vip_imperial") {
-            const impGrad = ctx.createLinearGradient(-6, -34 + bodyBob, -28, -16 + bodyBob);
-            impGrad.addColorStop(0, "#4c1d95");
-            impGrad.addColorStop(0.55, "#9333ea");
-            impGrad.addColorStop(1, "#ffd166");
-            ctx.fillStyle = impGrad;
+            if (fastGrad) {
+                ctx.fillStyle = "#9333ea";
+            } else {
+                const impGrad = ctx.createLinearGradient(-6, -34 + bodyBob, -28, -16 + bodyBob);
+                impGrad.addColorStop(0, "#4c1d95");
+                impGrad.addColorStop(0.55, "#9333ea");
+                impGrad.addColorStop(1, "#ffd166");
+                ctx.fillStyle = impGrad;
+            }
             ctx.strokeStyle = "#ffd166";
             ctx.lineWidth = 1.6;
         } else if (this.capeColor === "vip_phoenix_flame") {
-            const phxGrad = ctx.createLinearGradient(-6, -34 + bodyBob, -28, -16 + bodyBob);
-            phxGrad.addColorStop(0, "#9b002c");
-            phxGrad.addColorStop(0.5, "#ff5400");
-            phxGrad.addColorStop(1, "#ffd166");
-            ctx.fillStyle = phxGrad;
+            if (fastGrad) {
+                ctx.fillStyle = "#ff5400";
+            } else {
+                const phxGrad = ctx.createLinearGradient(-6, -34 + bodyBob, -28, -16 + bodyBob);
+                phxGrad.addColorStop(0, "#9b002c");
+                phxGrad.addColorStop(0.5, "#ff5400");
+                phxGrad.addColorStop(1, "#ffd166");
+                ctx.fillStyle = phxGrad;
+            }
             ctx.strokeStyle = "#ffd166";
             ctx.lineWidth = 1.6;
         } else {
