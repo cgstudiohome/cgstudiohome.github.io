@@ -74,11 +74,18 @@
         },
 
         getDeviceFormFactor() {
-            if (window.MarinextTV && typeof window.MarinextTV.getFormFactor === 'function') {
-                return window.MarinextTV.getFormFactor();
+            const tv = window.MarinextTV;
+            if (tv && tv.isTvMode) {
+                return 'android_tv';
             }
             if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.getDeviceFormFactor === 'function') {
-                try { return window.MarinextCloudBridge.getDeviceFormFactor(); } catch (e) {}
+                try {
+                    const nativeFf = window.MarinextCloudBridge.getDeviceFormFactor();
+                    if (nativeFf) return nativeFf;
+                } catch (e) {}
+            }
+            if (tv && typeof tv.getFormFactor === 'function') {
+                return tv.getFormFactor();
             }
             if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) {
                 return 'mobile';
@@ -100,20 +107,61 @@
             const formFactor = this.getDeviceFormFactor();
             const inputMode = this.getInputMode();
             const assistMode = (tv && tv.tvRemoteAssistMode) || 'smart_arc';
+            const isTvRemoteActive = formFactor === 'android_tv' && (inputMode === 'tv_remote' || inputMode === 'dpad');
+            const effectiveAssistMode = isTvRemoteActive ? String(assistMode) : 'off';
+            const releaseTrack = (g && typeof g.getCurrentBuildTrack === 'function')
+                ? String(g.getCurrentBuildTrack() || 'production')
+                : 'production';
             const perfTier = (g && g.perfConfig && g.perfConfig.tier) || (g && g.autoPerfTier) || 'balanced';
             const ctx = {
                 device_form_factor: formFactor,
                 tv_input_mode: inputMode,
-                tv_assist_mode: formFactor === 'android_tv' ? assistMode : 'touch_native',
+                tv_assist_mode: effectiveAssistMode,
+                release_track: releaseTrack,
                 perf_tier: String(perfTier)
             };
-            if (tv && tv.activeGamepadName) {
+            const isPadInput = inputMode === 'gamepad' || inputMode === 'phone_pad' || inputMode === 'app_pad';
+            if (isPadInput && tv && tv.activeGamepadName) {
                 ctx.gamepad_name = String(tv.activeGamepadName).slice(0, 64);
             }
-            if (tv && tv._padTransport) {
+            if (isPadInput && tv && tv._padTransport) {
                 ctx.pad_transport = String(tv._padTransport).slice(0, 36);
             }
             return ctx;
+        },
+
+        normalizeGa4Params(rawParams) {
+            const out = {};
+            if (!rawParams || typeof rawParams !== 'object') return out;
+            const forceBoolStrings = new Set(['is_troll', 'is_act2', 'in_sub_chamber']);
+            for (const [rawKey, rawVal] of Object.entries(rawParams)) {
+                if (rawVal === null || rawVal === undefined) continue;
+                const safeKey = String(rawKey).replace(/[^a-zA-Z0-9_]/g, '_').slice(0, 40);
+                if (!safeKey || !/^[a-zA-Z]/.test(safeKey)) continue;
+                const lowerKey = safeKey.toLowerCase();
+                if (lowerKey.startsWith('firebase_') || lowerKey.startsWith('google_') || lowerKey.startsWith('ga_')) continue;
+                if (safeKey === 'session_id') continue;
+
+                if (forceBoolStrings.has(safeKey)) {
+                    const truthy = rawVal === true || rawVal === 1 || rawVal === '1' || rawVal === 'true';
+                    out[safeKey] = truthy ? '1' : '0';
+                } else if (safeKey === 'level') {
+                    const n = Number(rawVal);
+                    out[safeKey] = Number.isFinite(n) ? String(Math.floor(n)) : String(rawVal).slice(0, 100);
+                } else if (typeof rawVal === 'boolean') {
+                    out[safeKey] = rawVal ? '1' : '0';
+                } else if (typeof rawVal === 'number') {
+                    if (!Number.isFinite(rawVal)) continue;
+                    out[safeKey] = safeKey === 'progress_pct'
+                        ? Math.max(0, Math.min(100, Math.round(rawVal)))
+                        : rawVal;
+                } else {
+                    const strVal = String(rawVal).trim();
+                    if (!strVal) continue;
+                    out[safeKey] = strVal.slice(0, 100);
+                }
+            }
+            return out;
         },
 
         trackSessionStart() {
@@ -129,7 +177,7 @@
             const inputMode = this.getInputMode();
 
             this.logEvent('session_start', {
-                session_id: this.sessionId,
+                app_session_id: this.sessionId,
                 session_number: this.stats.totalSessions,
                 install_age_days: installAgeDays,
                 retention_day: this.stats.daysActive.length,
@@ -156,7 +204,7 @@
             this.saveStats();
 
             this.logEvent('session_end', {
-                session_id: this.sessionId,
+                app_session_id: this.sessionId,
                 duration_sec: sessionDurationSec,
                 total_playtime_sec: this.stats.totalPlaytimeSec
             });
@@ -164,18 +212,18 @@
 
         logEvent(eventName, params = {}) {
             const ctrlCtx = this.getControllerContext();
-            const enrichedParams = {
+            const normalizedParams = this.normalizeGa4Params({
                 ...ctrlCtx,
                 ...params
-            };
+            });
 
             const eventPayload = {
                 event: eventName,
                 timestamp: Date.now(),
                 iso_time: new Date().toISOString(),
                 params: {
-                    ...enrichedParams,
-                    session_id: this.sessionId
+                    ...normalizedParams,
+                    app_session_id: this.sessionId
                 }
             };
 
@@ -223,7 +271,7 @@
                     try {
                         window.MarinextCloudBridge.logAnalyticsEvent(
                             ga4EventName,
-                            JSON.stringify({ ...enrichedParams })
+                            JSON.stringify(normalizedParams)
                         );
                     } catch (e) {}
                 }
@@ -234,7 +282,7 @@
 
                 if (typeof window.gtag === 'function') {
                     try {
-                        window.gtag('event', ga4EventName, { ...enrichedParams });
+                        window.gtag('event', ga4EventName, { ...normalizedParams });
                     } catch (e) {}
                 } else if (measurementId && apiSecret) {
                     try {
@@ -247,7 +295,7 @@
                                 events: [{
                                     name: ga4EventName,
                                     params: {
-                                        ...enrichedParams,
+                                        ...normalizedParams,
                                         session_id: this.numericSessionId,
                                         engagement_time_msec: 100
                                     }
