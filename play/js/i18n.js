@@ -2630,6 +2630,50 @@
             es: "⏸️ Cambio de ventana — partida pausada con seguridad",
             fr: "⏸️ Fenêtre inactive — partie mise en pause",
             it: "⏸️ Cambio finestra — partita in pausa sicura"
+        },
+        hudTvRemoteBadge: {
+            tr: "📺 ◀▶ Koş • ▲ Zıpla • OK Ateş",
+            en: "📺 ◀▶ Run • ▲ Jump • OK Fire",
+            ko: "📺 ◀▶ 달리기 • ▲ 점프 • OK 발사",
+            ja: "📺 ◀▶ 走る • ▲ ジャンプ • OK 攻撃",
+            zh: "📺 ◀▶ 奔跑 • ▲ 跳跃 • OK 发射",
+            ru: "📺 ◀▶ Бег • ▲ Прыжок • OK Огонь",
+            es: "📺 ◀▶ Correr • ▲ Saltar • OK Fuego",
+            fr: "📺 ◀▶ Courir • ▲ Sauter • OK Feu",
+            it: "📺 ◀▶ Corri • ▲ Salta • OK Fuoco"
+        },
+        tvSignHintRemote: {
+            tr: "◀▶ Koş • ▲ Zıpla • OK Ateş",
+            en: "◀▶ Run • ▲ Jump • OK Fire",
+            ko: "◀▶ 이동 • ▲ 점프 • OK 발사",
+            ja: "◀▶ 移動 • ▲ ジャンプ • OK 攻撃",
+            zh: "◀▶ 移动 • ▲ 跳跃 • OK 发射",
+            ru: "◀▶ Бег • ▲ Прыжок • OK Огонь",
+            es: "◀▶ Correr • ▲ Saltar • OK Fuego",
+            fr: "◀▶ Courir • ▲ Sauter • OK Feu",
+            it: "◀▶ Corri • ▲ Salta • OK Fuoco"
+        },
+        tvSignHintGamepad: {
+            tr: "🎮 Sol/D-Pad Koş • A Zıpla • X Ateş",
+            en: "🎮 Stick/D-Pad Run • A Jump • X Fire",
+            ko: "🎮 스틱/D패드 이동 • A 점프 • X 발사",
+            ja: "🎮 スティック移動 • A ジャンプ • X 攻撃",
+            zh: "🎮 摇杆/十字键移动 • A 跳跃 • X 发射",
+            ru: "🎮 Стик/D-Pad Бег • A Прыжок • X Огонь",
+            es: "🎮 Stick/Pad Correr • A Saltar • X Fuego",
+            fr: "🎮 Stick/Croix Courir • A Sauter • X Feu",
+            it: "🎮 Stick/D-Pad Corri • A Salta • X Fuoco"
+        },
+        tvOkJumpHint: {
+            tr: "📺 Zıplamak için ▲ Yukarı tuşuna bas! [?] Blokları 🔥 Ateş verir",
+            en: "📺 Press ▲ Up to Jump! Hit [?] Blocks for 🔥 Fire",
+            ko: "📺 ▲ 위쪽 키로 점프하세요! [?] 상자에서 🔥 파이어볼 획득!",
+            ja: "📺 ▲ 上キーでジャンプ！ [?] ボックスで 🔥 ファイア獲得！",
+            zh: "📺 请按 ▲ 上键跳跃！撞击 [?] 宝箱获得 🔥 火球！",
+            ru: "📺 Нажмите ▲ Вверх для прыжка! Блоки [?] дают 🔥 Огонь!",
+            es: "📺 ¡Pulsa ▲ Arriba para saltar! Bloques [?] dan 🔥 Fuego",
+            fr: "📺 Appuyez sur ▲ Haut pour sauter ! Blocs [?] = 🔥 Feu",
+            it: "📺 Premi ▲ Su per saltare! I blocchi [?] danno 🔥 Fuoco!"
         }
     };
 
@@ -7543,123 +7587,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.4" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.5" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🚀 v1.8.4 — Katlanabilir, Tablet, TV & Küresel Yayın Sürümü",
-        "subtitle": "50/50 bölünmüş ekranda net Boss göstergesi, 1:1 / 4:3 / 16:10 katlanabilir ekran optimizasyonu, süreli bölümler ve tam çoklu cihaz senkronizasyonu!",
+        "title": "📺 v1.8.5 — Android TV Akıcı Oynanış & Küresel İyileştirme",
+        "subtitle": "Android TV kumandalarında akıllı zıplama desteği eksiksiz geri döndü, gerçek oyun kolları hassaslaştı, Smart TV akıcılığı arttı ve katlanabilir geçişler pürüzsüzleşti!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "📱", "title": "Katlanabilir & Bölünmüş Ekran Boss Göstergesi", "desc": "50/50 bölünmüş pencerede ve tüm katlanabilir ekran oranlarında (1:1, 4:3, 16:10) Boss can çubuğu, duraklatma ve skorlar tam ortalanır." },
-            { "icon": "🔄", "title": "Kesintisiz Katla / Aç Sürekliliği", "desc": "Bölüm ortasında ekranı katlayıp açarken veya döndürürken bölüm sıfırlanmaz, dokunma hedefleri daima yerinde kalır." },
-            { "icon": "🎮", "title": "Akıllı Kumanda, Klavye & Telefon Oyun Kolu", "desc": "Bluetooth/USB kol, klavye veya Android TV QR telefon kolu bağlandığında dokunmatik tuşlar gizlenir; ekrana dokununca geri gelir." },
-            { "icon": "🚩", "title": "Adil 1/1 Kayıt Noktası & Süreli Zorluklar", "desc": "Her ara kayıt noktasında 1 ücretsiz dirilme hakkı, 200 bölümde dengeli hedefler ve boss kapışmalarında taktiksel ek süre sistemi." },
-            { "icon": "🌡️", "title": "Isınma Koruması & Menteşe Güvenli Kontrol", "desc": "Uzun oturumlarda akıcı 60/120 FPS performans, çentik koruması ve menteşe çizgisinden uzak konforlu başparmak yerleşimi." }
+            { "icon": "📺", "title": "Android TV Kumandada Gerçek Akıllı Kavis Zıplaması", "desc": "Sesli/kızılötesi TV kumandaları artık yanlışlıkla oyun kolu sanılmaz; tek başparmakla yön + ▲ zıplama ve OK tuşu tam hassasiyetle çalışır." },
+            { "icon": "🎮", "title": "Gerçek Oyun Kolu D-Pad & Kesintisiz Geçiş", "desc": "Bluetooth/USB oyun kollarında yön tuşlarıyla zıplama ve Zemin Darbesi kusursuz işler; TV kumandasına dönüldüğünde kontroller anında uyum sağlar." },
+            { "icon": "⚡", "title": "Smart TV Donanımlarında Çok Daha Akıcı Kare Hızı", "desc": "Giriş ve orta segment Android TV kutularında efekt ve çözünürlük dengesi optimize edilerek daha yüksek ve kararlı FPS elde edildi." },
+            { "icon": "🌍", "title": "Küresel Varsayılan Dil & TV Kontrol İpuçları", "desc": "Desteklenen yerel dil dışında açılan tüm yeni cihazlar doğrudan İngilizce başlar; TV ekranında aktif kumanda ipuçları daima görünür." },
+            { "icon": "📱", "title": "Katlanabilir Cihazlarda İpeksi Açılma / Kapanma", "desc": "Katlanabilir telefonlarda ekran açılıp kapandığında görüntü ve stüdyo sekmeleri saniyesinde hatasız yeniden hizalanır." }
         ]
     },
     "en": {
-        "title": "🚀 v1.8.4 — Foldables, Tablet, TV & Global Release Edition",
-        "subtitle": "Crisp 50/50 split-screen Boss HUD, 1:1 / 4:3 / 16:10 foldable display optimization, timed boss runs & seamless cross-device sync!",
+        "title": "📺 v1.8.5 — Android TV Precision Controls & Smoothness",
+        "subtitle": "Smart Arc jumping restored on all Android TV remotes, sharper real gamepad D-Pad response, faster Smart TV framerate & silky foldable transitions!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "📱", "title": "Refined Split-Screen & Foldable Boss HUD", "desc": "Boss health bar, pause controls, and live stats wrap cleanly inside 50/50 split-screen and 1:1 / 4:3 / 16:10 foldable layouts without clipping." },
-            { "icon": "🔄", "title": "Instant Fold/Unfold Continuity", "desc": "Unfold, rotate, or switch apps mid-stage without level restarts, lost progress, or touch misalignment." },
-            { "icon": "🎮", "title": "Smart Gamepad, Keyboard & QR Phone Controller", "desc": "Connect any hardware gamepad, keyboard, or QR phone controller to auto-hide touch buttons; tap screen anytime to restore touch." },
-            { "icon": "🚩", "title": "Fair 1/1 Checkpoints & Timed Sprints", "desc": "1 free checkpoint respawn per run, balanced 200-level progression goals, and tactical bonus time extensions on timed stages." },
-            { "icon": "🌡️", "title": "Thermal Stability & Hinge-Safe Ergonomics", "desc": "Proactive resolution scaling preserves 60/120 FPS comfort while thumb clusters steer clear of center creases and cutouts." }
+            { "icon": "📺", "title": "Genuine Smart Arc Jump on Android TV Remotes", "desc": "Voice and IR TV remotes are never misread as gamepads anymore—single-thumb direction + ▲ Jump, OK Fireball, and helpful on-screen TV tips work cleanly." },
+            { "icon": "🎮", "title": "Full Real Gamepad D-Pad & Seamless Switching", "desc": "Bluetooth and USB controllers now support D-Pad Hat jumping and Ground Slam seamlessly, and switch smoothly back to your TV remote anytime." },
+            { "icon": "⚡", "title": "Noticeably Smoother Framerates on Smart TVs", "desc": "Streamlined TV lighting and smart resolution scaling deliver faster, steadier gameplay on Android TV boxes and smart televisions." },
+            { "icon": "🌍", "title": "Global English Default Language", "desc": "Devices running languages outside our 9 localized interfaces now welcome players in clean global English on first launch." },
+            { "icon": "📱", "title": "Silky Smooth Foldable Open / Close Transitions", "desc": "Opening or folding your screen cleanly realigns the playfield, camera view, and workshop tabs with zero flicker." }
         ]
     },
     "ko": {
-        "title": "🚀 v1.8.4 — 폴더블 · 태블릿 · TV 글로벌 정식 에디션",
-        "subtitle": "50/50 분할 화면 보스 HUD 개선, 1:1 · 4:3 · 16:10 폴더블 최적화, 타임어택 스테이지 및 기기 간 완벽 동기화!",
+        "title": "📺 v1.8.5 — Android TV 스마트 조작 & 프레임 최적화",
+        "subtitle": "Android TV 리모컨 스마트 아크 점프 완벽 복원, 실제 게임패드 D패드 정밀 반응, 스마트 TV 프레임 향상 및 폴더블 전환 최적화!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "📱", "title": "분할 화면 & 폴더블 보스 HUD 정밀 개선", "desc": "50/50 분할 화면 및 1:1 · 4:3 · 16:10 폴더블 비율에서도 보스 체력바와 일시정지 버튼이 잘리지 않고 깔끔하게 배치됩니다." },
-            { "icon": "🔄", "title": "끊김 없는 폴드 전환 & 멀티 윈도우 유지", "desc": "플레이 중 화면을 접거나 펼치고 회전해도 스테이지가 초기화되지 않습니다." },
-            { "icon": "🎮", "title": "게임패드 · 키보드 · QR 폰 컨트롤러 지원", "desc": "외부 컨트롤러 연결 시 터치 버튼이 자동 숨김되며 화면을 터치하면 즉시 복구됩니다." },
-            { "icon": "🚩", "title": "공정한 1/1 체크포인트 & 타임어택 보스전", "desc": "체크포인트당 무료 부활 1회와 200스테이지 균형 목표, 보스전 추가 시간 옵션을 제공합니다." },
-            { "icon": "🌡️", "title": "발열 케어 & 힌지 안전 터치 배치", "desc": "장시간 플레이에서도 부드러운 60/120FPS와 중앙 힌지를 피한 편안한 조작감을 유지합니다." }
+            { "icon": "📺", "title": "Android TV 리모컨 스마트 아크 점프 복원", "desc": "TV 리모컨을 게임패드로 오인하던 문제를 해결해 방향키 + ▲ 점프와 OK 파이어볼이 정확하게 작동합니다." },
+            { "icon": "🎮", "title": "실제 게임패드 D패드 및 원활한 전환", "desc": "블루투스/USB 게임패드의 방향키 점프·지면 강타와 TV 리모컨 복귀 전환이 매끄럽게 동작합니다." },
+            { "icon": "⚡", "title": "스마트 TV 환경 초고속 프레임 개선", "desc": "TV 화면에 맞춘 스마트 해상도와 이펙트 경량화로 저사양 TV에서도 한층 부드러운 화면을 제공합니다." },
+            { "icon": "🌍", "title": "글로벌 기본 언어 영어 적용 & TV 가이드", "desc": "9개 지원 언어 외 지역에서 첫 실행 시 영어로 깔끔하게 시작되며, TV 화면에 조작 배지가 표시됩니다." },
+            { "icon": "📱", "title": "폴더블 기기 화면 개폐 즉시 정렬", "desc": "폴더블 폰을 펼치거나 접을 때 화면 크기와 상점 탭이 지연이나 깜빡임 없이 정확히 맞춰집니다." }
         ]
     },
     "ja": {
-        "title": "🚀 v1.8.4 — 折りたたみ・タブレット・TV 正式リリース版",
-        "subtitle": "50/50分割画面でのボスHUD最適化、1:1・4:3・16:10歪みゼロ表示、タイムアタック＆全端末クラウド同期！",
+        "title": "📺 v1.8.5 — Android TV 操作精度＆フレームレート強化版",
+        "subtitle": "Android TVリモコンのスマートアークジャンプ復活、実ゲームパッド十字キー強化、スマートTV軽量化＆折りたたみ切り替え最適化！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "📱", "title": "分割画面＆折りたたみ対応ボスHUD強化", "desc": "50/50分割ウィンドウや1:1・4:3・16:10大画面でもボスHPバーやポーズボタンが画面外にはみ出さず美しく配置されます。" },
-            { "icon": "🔄", "title": "開閉・回転の完全シームレス継続", "desc": "プレイ中に画面を開閉・回転してもステージがリセットされません。" },
-            { "icon": "🎮", "title": "ゲームパッド＆QRスマホコントローラー対応", "desc": "コントローラーやキーボード操作時はタッチボタンを自動非表示にし、画面タッチで即戻せます。" },
-            { "icon": "🚩", "title": "公平な1/1チェックポイント＆制限時間ステージ", "desc": "各旗で1回の無料復活、全200面のバランス目標、ボス戦の戦略的延長ボーナスを搭載。" },
-            { "icon": "🌡️", "title": "発熱制御＆ヒンジ回避エルゴノミクス", "desc": "長時間の展開プレイでも安定した60/120FPSと中央折り目を避けた操作配置を実現。" }
+            { "icon": "📺", "title": "Android TV リモコンのスマートジャンプ完全復活", "desc": "音声・IRリモコンが誤ってゲームパッド認識される問題を解消し、▲ジャンプとOKファイアが快適に動作します。" },
+            { "icon": "🎮", "title": "ゲームパッド十字キー対応＆シームレス切替", "desc": "Bluetooth/USBパッドの十字キージャンプや急降下に完全対応し、TVリモコンへの切り替えも自然です。" },
+            { "icon": "⚡", "title": "スマートTV向けの軽快で安定したFPS", "desc": "TV専用パフォーマンス最適化により、テレビやTVボックスでより滑らかにプレイできます。" },
+            { "icon": "🌍", "title": "グローバル標準英語＆TV操作ヒント表示", "desc": "非対応言語の端末では初回から英語で表示され、TV画面上にわかりやすい操作ガイドが出ます。" },
+            { "icon": "📱", "title": "折りたたみ画面の滑らかなサイズ追従", "desc": "折りたたみ端末を開閉した際も、画面とカスタマイズタブがチラつきなく即座に整います。" }
         ]
     },
     "zh": {
-        "title": "🚀 v1.8.4 — 折叠屏 · 平板 · Android TV 正式版",
-        "subtitle": "优化 50/50 分屏 Boss 血条布局、1:1 / 4:3 / 16:10 折叠屏零拉伸视野、限时首领战与跨设备云端同步！",
+        "title": "📺 v1.8.5 — Android TV 精准操控与流畅升级版",
+        "subtitle": "全面恢复电视遥控器智能弧线跳跃、增强实体手柄十字键响应、大幅提升智能电视帧率，并优化折叠屏开合过渡！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "📱", "title": "分屏与折叠屏 Boss 界面全面优化", "desc": "在 50/50 并排分屏与 1:1 / 4:3 / 16:10 屏幕中自动折叠换行，确保 Boss 血条与暂停按钮清晰不遮挡。" },
-            { "icon": "🔄", "title": "折叠展开与旋转屏幕无缝续航", "desc": "关卡进行中折叠、展开或旋转设备绝不重启关卡、不丢失进度。" },
-            { "icon": "🎮", "title": "手柄 · 键盘 · 二维码手机手柄智能切换", "desc": "连接手柄或键盘自动隐藏虚拟按键，轻触屏幕随时一键恢复触控操作。" },
-            { "icon": "🚩", "title": "公平 1/1 存档点与限时首领挑战", "desc": "每个存档旗享 1 次免费复活，全 200 关目标均衡并支持限时关卡策略延长时间。" },
-            { "icon": "🌡️", "title": "智能温控稳帧与折痕避让触控", "desc": "大屏长时游玩智能保护 60/120 帧流畅度，按键贴合左右拇指避开中央折痕。" }
+            { "icon": "📺", "title": "Android TV 遥控器智能弧线跳跃回归", "desc": "不再将电视遥控器误判为游戏手柄，方向键 + ▲ 跳跃与 OK 键火球在第一关及后续关卡精准响应。" },
+            { "icon": "🎮", "title": "实体手柄十字键完善 & 自由切换", "desc": "蓝牙和 USB 手柄现已支持十字键跳跃与重击下坠，切回电视遥控器时操控立刻无缝适配。" },
+            { "icon": "⚡", "title": "智能电视设备帧率显著提升", "desc": "专为电视优化的画质与动态分辨率平衡，让各类电视盒子和智能电视运行更流畅稳定。" },
+            { "icon": "🌍", "title": "全球默认英语及 TV 实时按键提示", "desc": "未匹配 9 种内置语言的全球设备首次启动默认使用英语，并在电视屏幕上清晰展示当前按键提示。" },
+            { "icon": "📱", "title": "折叠屏开合切换丝滑对齐", "desc": "折叠手机展开或合上时画面无黑闪，工作坊标签页也自动居中对齐。" }
         ]
     },
     "ru": {
-        "title": "🚀 v1.8.4 — Релиз для складных экранов, планшетов и TV",
-        "subtitle": "Улучшенный HUD босса для режима разделённого экрана 50/50, чёткая картинка 1:1 / 4:3 / 16:10 и облачная синхронизация!",
+        "title": "📺 v1.8.5 — Точное управление на Android TV и плавный FPS",
+        "subtitle": "Восстановлен умный прыжок с ТВ-пульта, улучшена крестовина геймпада, ускорен рендеринг на Smart TV и сглажены переходы складных экранов!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "📱", "title": "Чёткий HUD босса для разделённого экрана 50/50", "desc": "Полоса здоровья босса, счёт и кнопка паузы компактно переносятся и всегда видны на складных экранах 1:1, 4:3, 16:10 и в мультиокне." },
-            { "icon": "🔄", "title": "Непрерывная игра при складывании и повороте", "desc": "Складывайте, раскрывайте и поворачивайте устройство прямо на уровне без перезапуска." },
-            { "icon": "🎮", "title": "Умный геймпад, клавиатура и QR-контроллер", "desc": "При использовании геймпада или клавиатуры сенсорные кнопки скрываются, а при касании экрана возвращаются." },
-            { "icon": "🚩", "title": "Честные чекпоинты 1/1 и таймер боссов", "desc": "1 бесплатное возрождение на флаге, сбалансированные 200 уровней и тактическое продление времени." },
-            { "icon": "🌡️", "title": "Контроль нагрева и безопасная зона сгиба", "desc": "Стабильные 60/120 FPS в долгих сессиях и удобное расположение кнопок вдали от линии сгиба." }
+            { "icon": "📺", "title": "Умный прыжок с пульта Android TV", "desc": "Пульты TV больше не определяются ошибочно как геймпады: бег стрелками, прыжок ▲ и кнопка OK срабатывают точно и отзывчиво." },
+            { "icon": "🎮", "title": "Крестовина геймпада и плавный переход", "desc": "Реальные Bluetooth/USB-геймпады поддерживают прыжок и удар сверху с крестовины, а при возврате к пульту режим сразу переключается." },
+            { "icon": "⚡", "title": "Выше и стабильнее FPS на Smart TV", "desc": "Облегчённые эффекты и умное масштабирование заметно ускоряют игру на телевизорах и ТВ-приставках." },
+            { "icon": "🌍", "title": "Международный английский по умолчанию", "desc": "Устройства на прочих мировых языках при первом запуске открываются на английском, а на ТВ видны подсказки кнопок." },
+            { "icon": "📱", "title": "Плавное раскрытие складных смартфонов", "desc": "При раскрытии или складывании устройства экран игры и вкладки мастерской мгновенно выравниваются без мерцания." }
         ]
     },
     "it": {
-        "title": "🚀 v1.8.4 — Edizione Globale Pieghevoli, Tablet & Android TV",
-        "subtitle": "HUD Boss ottimizzato per split-screen 50/50, supporto 1:1 / 4:3 / 16:10 senza distorsioni e sincronizzazione cloud completa!",
+        "title": "📺 v1.8.5 — Controlli Android TV di Precisione & Fluidità",
+        "subtitle": "Salto Smart Arc ripristinato sui telecomandi Android TV, D-Pad dei gamepad potenziato, FPS migliorati sulle Smart TV e transizioni pieghevoli fluide!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "📱", "title": "HUD Boss Perfezionato per Split-Screen 50/50", "desc": "Barra vita Boss, punteggio e pulsante pausa si adattano in modo ordinato in finestra divisa 50/50 e su schermi pieghevoli 1:1, 4:3 e 16:10." },
-            { "icon": "🔄", "title": "Continuità Istantanea Piega & Ruota", "desc": "Apri, chiudi o ruota il dispositivo durante la partita senza mai riavviare il livello." },
-            { "icon": "🎮", "title": "Controller, Tastiera & Gamepad QR Smart", "desc": "Connessione automatica per gamepad o tastiera con tasti touch a scomparsa istantanea." },
-            { "icon": "🚩", "title": "Checkpoint Equi 1/1 & Sfide a Tempo", "desc": "1 rinascita gratuita per bandierina, 200 livelli ribilanciati e bonus tempo strategici contro i Boss." },
-            { "icon": "🌡️", "title": "Stabilità Termica & Ergonomia Anti-Piega", "desc": "Framerate fluido a 60/120 FPS e comandi posizionati lontano dalla piega centrale." }
+            { "icon": "📺", "title": "Salto Smart Arc Autentico su Telecomando TV", "desc": "I telecomandi vocali e IR non vengono più scambiati per gamepad: direzione, salto ▲ e fuoco OK rispondono con massima precisione." },
+            { "icon": "🎮", "title": "D-Pad Gamepad Completo e Cambio Fluido", "desc": "I controller Bluetooth e USB supportano salto e schianto dalla croce direzionale e tornano al telecomando TV in un istante." },
+            { "icon": "⚡", "title": "Più FPS e Scorrevolezza sulle Smart TV", "desc": "Effetti ottimizzati e scalatura intelligente garantiscono partite molto più fluide su Smart TV e TV Box." },
+            { "icon": "🌍", "title": "Inglese Globale Predefinito e Suggerimenti TV", "desc": "I dispositivi con altre lingue partono subito in inglese internazionale con badge comandi chiaro su TV." },
+            { "icon": "📱", "title": "Transizioni Pieghevoli Senza Sfarfallio", "desc": "Aprire o chiudere il dispositivo pieghevole riallinea subito campo di gioco e schede officina." }
         ]
     },
     "es": {
-        "title": "🚀 v1.8.4 — Edición Global para Plegables, Tablet y Android TV",
-        "subtitle": "HUD de Jefes optimizado en pantalla dividida 50/50, formato 1:1 / 4:3 / 16:10 sin estiramientos y sincronización en la nube.",
+        "title": "📺 v1.8.5 — Precisión Android TV y Mayor Fluidez",
+        "subtitle": "Salto Smart Arc restaurado en mandos de TV, D-Pad real mejorado para gamepads, mayor tasa de FPS en Smart TV y pliegue fluido!",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "📱", "title": "HUD de Jefes Perfecto en Pantalla Dividida 50/50", "desc": "La barra del Jefe, la puntuación y el botón de pausa se ajustan limpiamente en vista 50/50 y pantallas plegables 1:1, 4:3 y 16:10." },
-            { "icon": "🔄", "title": "Continuidad Total al Plegar y Rotar", "desc": "Pliega, despliega o gira tu dispositivo en medio de un nivel sin perder tu progreso ni reiniciar." },
-            { "icon": "🎮", "title": "Mando, Teclado y Control QR Inteligente", "desc": "Oculta los botones táctiles automáticamente al usar mando o teclado; toca la pantalla para recuperarlos." },
-            { "icon": "🚩", "title": "Puntos de Control 1/1 y Jefes Contrarreloj", "desc": "1 reaparición gratuita por bandera, 200 niveles equilibrados y extensiones de tiempo tácticas." },
-            { "icon": "🌡️", "title": "Control Térmico y Ergonomía sin Pliegue", "desc": "Rendimiento estable a 60/120 FPS con botones alejados de la bisagra central y recortes." }
+            { "icon": "📺", "title": "Salto Smart Arc Real en Controles Remotos de TV", "desc": "Los controles remotos de voz e IR ya no se confunden con gamepads: dirección, salto ▲ y disparo OK funcionan con total suavidad." },
+            { "icon": "🎮", "title": "D-Pad de Gamepad Completo y Cambio Instantáneo", "desc": "Los mandos Bluetooth/USB ahora admiten salto y golpe aéreo con la cruceta y regresan al control del TV sin trabas." },
+            { "icon": "⚡", "title": "FPS Más Rápidos y Estables en Smart TV", "desc": "Gráficos optimizados y escalado inteligente brindan mucha mayor fluidez en televisores y TV Box." },
+            { "icon": "🌍", "title": "Inglés Global por Defecto y Ayudas en TV", "desc": "Los dispositivos en idiomas adicionales inician en inglés internacional claro e incluyen guía rápida en pantalla." },
+            { "icon": "📱", "title": "Transiciones Suaves al Abrir y Plegar", "desc": "Al desplegar o cerrar un teléfono plegable, la pantalla y las pestañas se ajustan al instante sin parpadeos." }
         ]
     },
     "fr": {
-        "title": "🚀 v1.8.4 — Édition Mondiale Pliables, Tablettes & Android TV",
-        "subtitle": "HUD Boss ajusté pour l'écran partagé 50/50, affichage 1:1 / 4:3 / 16:10 sans déformation et synchronisation cloud complète !",
+        "title": "📺 v1.8.5 — Précision Android TV & Fluidité Renforcée",
+        "subtitle": "Saut Smart Arc rétabli sur télécommandes Android TV, croix directionnelle manette améliorée, FPS boosté sur Smart TV et pliage fluide !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "📱", "title": "HUD Boss Optimisé en Écran Partagé 50/50", "desc": "La jauge du Boss, le score et le bouton pause s'organisent proprement en vue 50/50 et sur écrans pliables 1:1, 4:3 et 16:10." },
-            { "icon": "🔄", "title": "Continuité Instantanée Pliage & Rotation", "desc": "Pliez, dépliez ou pivotez votre appareil en plein niveau sans jamais redémarrer la partie." },
-            { "icon": "🎮", "title": "Manette, Clavier & Contrôleur QR Intelligent", "desc": "Masquage automatique des touches tactiles avec une manette ou un clavier ; touchez l'écran pour les réafficher." },
-            { "icon": "🚩", "title": "Points de Contrôle 1/1 & Défis Chronométrés", "desc": "1 réapparition gratuite par drapeau, 200 niveaux équilibrés et bonus de temps tactiques face aux Boss." },
-            { "icon": "🌡️", "title": "Stabilité Thermique & Ergonomie Hors Pliure", "desc": "Fluidité constante à 60/120 FPS avec commandes éloignées de la charnière centrale." }
+            { "icon": "📺", "title": "Vrai Saut Smart Arc sur Télécommande TV", "desc": "Les télécommandes vocales et IR ne sont plus prises à tort pour des manettes : ▲ Saut et OK Feu répondent parfaitement." },
+            { "icon": "🎮", "title": "Croix Directionnelle Manette & Retour Fluide", "desc": "Les manettes Bluetooth/USB gèrent désormais le saut et l'onde de choc au D-Pad et basculent sans accroc vers la télécommande." },
+            { "icon": "⚡", "title": "Fluidité Nettement Accrue sur Smart TV", "desc": "Les effets optimisés et la mise à l'échelle dynamique assurent un framerate bien plus stable sur téléviseurs et boîtiers TV." },
+            { "icon": "🌍", "title": "Anglais International par Défaut", "desc": "Les appareils hors des 9 langues intégrées démarrent désormais en anglais clair, avec un repère de touches à l'écran sur TV." },
+            { "icon": "📱", "title": "Ouverture et Fermeture Fluides sur Pliables", "desc": "Déplier ou fermer votre smartphone réaligne instantanément le jeu et les onglets de l'atelier sans scintillement." }
         ]
     }
 };
