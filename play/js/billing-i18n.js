@@ -50,14 +50,14 @@
             modalVipNudge: "🛡️ Reklamsız oyna • VIP ve Ömür Boyu seçenekler",
             modalTitle: "👑 REKLAMSIZ DENEYİM & VIP PASS",
             modalSub: "Oyunu ücretsiz oynamaya her zaman devam edebilirsin. Daha akıcı bir deneyim istersen kendine en uygun planı seçebilirsin.",
-            activeBannerVip: "👑 VIP Pass Aktif • Zorunlu reklamlar kapalı • Bugün kalan anında ödül bileti: {left}/{max}",
+            activeBannerVip: "👑 VIP Pass Aktif • 0 Reklam • Sınırsız Canlanma/2x • Günlük Hazine Sandığı: {left}/{max}",
             activeBannerLifetime: "🛡️ Ömür Boyu Reklamsız Paket Aktif • Telefon/Tablet'te 0 zorunlu reklam & TV'de 200 bölüm açık. İstersen aşağıdan VIP'e yükseltebilirsin!",
             activeBannerRenewOn: "Otomatik yenileme açık",
             activeBannerRenewOff: "Dönem sonunda yenilenmeyecek",
             perkNoAdsTitle: "0 Zorunlu Reklam",
             perkNoAdsDesc: "Bölüm sonu geçiş reklamları tamamen kalkar, akışın hiç bölünmez.",
             perkVipInstantTitle: "Anında VIP Ödüller & 19 VIP Ayrıcalık",
-            perkVipInstantDesc: "4 VIP Efsane Kahraman, 4 Zirve Kahramanda Erken Erişim, 12 VIP Atölye Ekipmanı, 3 İsteğe Bağlı VIP Güç Modülü, günde 5 anında bilet & +250 Coin/+20 Zümrüt/+40 Kristal!",
+            perkVipInstantDesc: "4 VIP Efsane Kahraman, 4 Zirve Kahramanda Erken Erişim, 12 VIP Atölye Ekipmanı, 3 İsteğe Bağlı VIP Güç Modülü, sınırsız reklamsız canlanma/2x/ek süre, günde 5 bonus sandığı & +250 Coin/+20 Zümrüt/+40 Kristal!",
             perkLifetimeTitle: "Tek Seferlik Özgürlük (Telefon + Tablet + TV)",
             perkLifetimeDesc: "Abonelik istemezsen ömür boyu paketi seç; Telefon & Tablet'te zorunlu reklamları sonsuza dek kapat, Android TV'de 16–200 tüm bölümleri aç ve +400 Coin/+30 Zümrüt/+60 Kristal kazan.",
             tagFlexible: "ESNEK BAŞLANGIÇ",
@@ -152,14 +152,14 @@
             ],
             vipPassBullets: [
                 "📺 TV'de 16–200 tüm bölümler otomatik açılır",
-                "📱 Telefon & Tablet'te 0 zorunlu reklam + günde 5 reklamsız canlanma/2x ödül",
+                "📱 Telefon & Tablet'te 0 reklam + sınırsız reklamsız canlanma, 2x zafer ödülü & ek süre",
                 "👑 4 VIP Kahraman + 4 Erken Erişim + 12 Ekipman + 3 VIP MK-II Güç Modülü (İsteğe bağlı aç/kapat)",
-                "🎁 Günlük +250 ✪ / +20 ❖ / +40 ◆ (Tüm cihazlar)"
+                "🎁 Günde 5 anında bonus sandığı + günlük +250 ✪ / +20 ❖ / +40 ◆ (Tüm cihazlar)"
             ],
             tvVipLifeBullets: [
-                "📺 TV'de 200 bölüm + 📱 Telefon & 📲 Tablet'te 0 zorunlu reklam sonsuza dek açık",
+                "📺 TV'de 200 bölüm + 📱 Telefon & 📲 Tablet'te %100 reklamsız oyun sonsuza dek açık",
                 "👑 4 VIP Kahraman + 4 Erken Erişim + 12 Ekipman + MK-II tüm cihazlarda ömür boyu",
-                "⚡ Günde 5 anında ödül bileti + günlük +250 ✪ / +20 ❖ / +40 ◆",
+                "⚡ Sınırsız reklamsız canlanma/2x/ek süre + günde 5 sandık + günlük +250 ✪ / +20 ❖ / +40 ◆",
                 "💎 Tek seferlik ödeme — abonelik veya tekrarlayan ücret yok"
             ],
             lifetimeNoAdsBullets: [
@@ -205,14 +205,14 @@
             modalVipNudge: "🛡️ Play Ad-Free • VIP & Lifetime options",
             modalTitle: "👑 AD-FREE EXPERIENCE & VIP PASS",
             modalSub: "You can always play 100% free. Whenever you prefer zero interruptions, pick the option that suits you best.",
-            activeBannerVip: "👑 VIP Pass Active • Zero forced ads • Instant reward tickets left today: {left}/{max}",
+            activeBannerVip: "👑 VIP Pass Active • 0 Ads • Unlimited Instant Revive/2x • Bonus Chests today: {left}/{max}",
             activeBannerLifetime: "🛡️ Lifetime No-Ads Active • 0 forced ads on Phone/Tablet & all 200 TV stages unlocked. You can still upgrade to VIP below anytime!",
             activeBannerRenewOn: "Auto-renewal on",
             activeBannerRenewOff: "Ends at period expiration",
             perkNoAdsTitle: "0 Forced Ads",
             perkNoAdsDesc: "All between-level forced interstitial ads are completely removed.",
             perkVipInstantTitle: "Instant VIP Rewards & 19 VIP Perks",
-            perkVipInstantDesc: "4 VIP Legends, 4 Peak Hero Early Access, 12 VIP Workshop Gear pieces, 3 Toggleable VIP Power Modules, 5 daily skips & +250 Coins/+20 Emeralds/+40 Crystals daily.",
+            perkVipInstantDesc: "4 VIP Legends, 4 Peak Hero Early Access, 12 VIP Workshop Gear pieces, 3 Toggleable VIP Power Modules, unlimited ad-free revives/2x/time-ext, 5 daily instant chests & +250 Coins/+20 Emeralds/+40 Crystals daily.",
             perkLifetimeTitle: "One-Time Freedom (Phone + Tablet + TV)",
             perkLifetimeDesc: "Prefer no subscription? Unlock Lifetime No-Ads once forever across Phone & Tablet + unlock all 16–200 stages on Android TV + get +400 Coins, +30 Emeralds & +60 Crystals.",
             tagFlexible: "FLEXIBLE START",
@@ -307,14 +307,14 @@
             ],
             vipPassBullets: [
                 "📺 TV: Unlocks all 16–200 stages automatically",
-                "📱 Phone & Tablet: 0 forced ads + 5 daily instant revives/2x rewards",
+                "📱 Phone & Tablet: 0 ads + unlimited ad-free revives, 2x victory rewards & time extensions",
                 "👑 All devices: 4 VIP Heroes + 4 Early Access + 12 Gear + 3 VIP Power Modules (Toggle ON/OFF anytime)",
-                "🎁 All devices: Daily +250 ✪ / +20 ❖ / +40 ◆"
+                "🎁 5 daily instant bonus chests + Daily +250 ✪ / +20 ❖ / +40 ◆ (All devices)"
             ],
             tvVipLifeBullets: [
-                "📺 TV all 200 stages + 📱 Phone & 📲 Tablet 0 forced ads forever",
+                "📺 TV all 200 stages + 📱 Phone & 📲 Tablet 100% zero-ad gameplay forever",
                 "👑 4 VIP Heroes + 4 Early Access + 12 Gear + MK-II on all devices forever",
-                "⚡ 5 daily instant reward tickets + daily +250 ✪ / +20 ❖ / +40 ◆",
+                "⚡ Unlimited ad-free revives/2x/time-ext + 5 daily chests + daily +250 ✪ / +20 ❖ / +40 ◆",
                 "💎 One-time purchase — never renews, zero recurring charges"
             ],
             lifetimeNoAdsBullets: [
@@ -360,14 +360,14 @@
             modalVipNudge: "🛡️ 광고 없이 플레이 • VIP 및 평생 옵션",
             modalTitle: "👑 광고 제거 및 VIP 패스",
             modalSub: "무료로도 언제나 즐겁게 플레이할 수 있습니다. 방해 없는 몰입을 원할 때 가장 편한 플랜을 선택해 보세요.",
-            activeBannerVip: "👑 VIP 패스 활성 • 강제 광고 0회 • 오늘 남은 즉시 보상 티켓: {left}/{max}",
+            activeBannerVip: "👑 VIP 패스 활성 • 광고 0회 • 무제한 즉시 부활/2배 • 오늘 보너스 상자: {left}/{max}",
             activeBannerLifetime: "🛡️ 평생 광고 제거 활성 • 휴대폰/태블릿 강제 광고 0회 & Android TV 200스테이지 잠금 해제. 언제든 아래에서 VIP로 업그레이드할 수 있습니다!",
             activeBannerRenewOn: "자동 갱신 켜짐",
             activeBannerRenewOff: "만료 시 종료됨",
             perkNoAdsTitle: "강제 광고 0회",
             perkNoAdsDesc: "스테이지 종료 후 강제 전면 광고가 완전히 사라집니다.",
             perkVipInstantTitle: "VIP 즉시 보상 & 19종 VIP 특전",
-            perkVipInstantDesc: "4명의 VIP 전설 영웅, 4영웅 조기 체험, 12종 VIP 공방 장비, 3종 선택형 VIP 파워 모듈, 매일 5회 즉시 보상 & 매일 250 코인/20 에메랄드/40 크리스탈!",
+            perkVipInstantDesc: "4명의 VIP 전설 영웅, 4영웅 조기 체험, 12종 VIP 공방 장비, 3종 선택형 VIP 파워 모듈, 무제한 광고 없는 부활/2배/추가 시간, 매일 5회 즉시 상자 & +250 코인/+20 에메랄드/+40 크리스탈!",
             perkLifetimeTitle: "단 한 번의 자유 (휴대폰 + 태블릿 + TV)",
             perkLifetimeDesc: "정기 결제 없이 휴대폰·태블릿 강제 광고를 평생 제거하고 Android TV 전 스테이지 해금 및 +400 코인/+30 에메랄드/+60 크리스탈를 받으세요.",
             tagFlexible: "가벼운 시작",
@@ -462,14 +462,14 @@
             ],
             vipPassBullets: [
                 "📺 TV: 전체 16–200 스테이지 자동 해금",
-                "📱 휴대폰 & 태블릿: 강제 광고 0회 + 매일 5회 광고 없이 즉시 부활/2배 보상",
+                "📱 휴대폰 & 태블릿: 광고 0회 + 무제한 광고 없는 부활/2배 보상/추가 시간",
                 "👑 모든 기기: VIP 영웅 4명 + 조기 체험 4명 + VIP 장비 12종 + 선택형 VIP MK-II 3종 (언제든 켜기/끄기)",
-                "🎁 모든 기기: 매일 +250 ✪ / +20 ❖ / +40 ◆ 지급"
+                "🎁 매일 5회 보너스 상자 + 매일 +250 ✪ / +20 ❖ / +40 ◆ (전 기기)"
             ],
             tvVipLifeBullets: [
-                "📺 TV 전체 200스테이지 + 📱 휴대폰 & 📲 태블릿 강제 광고 0회 영구 보장",
+                "📺 TV 전체 200스테이지 + 📱 휴대폰 & 📲 태블릿 100% 광고 없는 플레이 영구 보장",
                 "👑 VIP 영웅 4명 + 조기 체험 4명 + 장비 12종 + MK-II 전 기기 평생 개방",
-                "⚡ 매일 5회 즉시 보상 티켓 + 매일 +250 ✪ / +20 ❖ / +40 ◆",
+                "⚡ 무제한 광고 없는 부활/2배/추가 시간 + 매일 5회 보너스 상자 + +250 ✪ / +20 ❖ / +40 ◆",
                 "💎 단 한 번 결제 — 자동 갱신 및 추가 요금 없음"
             ],
             lifetimeNoAdsBullets: [
@@ -515,14 +515,14 @@
             modalVipNudge: "🛡️ 広告なしでプレイ • VIP＆買い切りプラン",
             modalTitle: "👑 広告非表示＆VIPパス",
             modalSub: "基本プレイはいつでも完全無料です。より快適な体験をお求めの場合のみ、最適なプランをお選びいただけます。",
-            activeBannerVip: "👑 VIPパス有効 • 強制広告ゼロ • 本日の即時報酬チケット残り: {left}/{max}",
+            activeBannerVip: "👑 VIPパス有効 • 広告ゼロ • 無制限の即復活/2倍 • 本日の宝箱: {left}/{max}",
             activeBannerLifetime: "🛡️ 永久広告非表示が有効 • スマホ/タブレット広告0回＆TV全200面解放。いつでも下からVIPへアップグレードできます！",
             activeBannerRenewOn: "自動更新オン",
             activeBannerRenewOff: "期間終了時に解約予定",
             perkNoAdsTitle: "強制広告ゼロ",
             perkNoAdsDesc: "ステージ間の強制広告を完全にカットして快適にプレイ。",
             perkVipInstantTitle: "VIP即時報酬＆19種の限定特典",
-            perkVipInstantDesc: "4体のVIP伝説ヒーロー、4体の最高峰早期アクセス、12種のVIP工房装備、3種の切替式VIPパワーモジュール、毎日5回即時報酬＆毎日250コイン/20エメラルド/40クリスタル！",
+            perkVipInstantDesc: "4体のVIP伝説ヒーロー、4体の最高峰早期アクセス、12種のVIP工房装備、3種の切替式VIPパワーモジュール、無制限の広告なし復活/2倍/延長、毎日5回の即宝箱＆毎日250コイン/20エメラルド/40クリスタル！",
             perkLifetimeTitle: "買い切りの安心感 (スマホ + タブレット + TV)",
             perkLifetimeDesc: "サブスク不要の永久パックなら、スマホ・タブレットの強制広告を永久オフ＋TV全ステージ解放＆+400コイン/+30エメラルド/+60クリスタル進呈。",
             tagFlexible: "お試しに最適",
@@ -617,14 +617,14 @@
             ],
             vipPassBullets: [
                 "📺 TV：全16〜200ステージが自動解放",
-                "📱 スマホ・タブレット：強制広告ゼロ＋毎日5回の広告なし即復活/2倍報酬",
+                "📱 スマホ・タブレット：広告ゼロ＋無制限の広告なし復活・2倍報酬・時間延長",
                 "👑 全端末共通：VIPヒーロー4体＋先行4体＋VIP装備12種＋選択式MK-II 3種（いつでもON/OFF）",
-                "🎁 全端末共通：毎日 +250 ✪ / +20 ❖ / +40 ◆進呈"
+                "🎁 毎日5回の即宝箱＋毎日 +250 ✪ / +20 ❖ / +40 ◆（全端末）"
             ],
             tvVipLifeBullets: [
-                "📺 TV全200面＋📱スマホ・📲タブレット強制広告0回が永久保証",
+                "📺 TV全200面＋📱スマホ・📲タブレット100%広告なしプレイを永久保証",
                 "👑 VIPヒーロー4体＋先行4体＋装備12種＋MK-IIを全端末で永久解放",
-                "⚡ 毎日5回の即報酬チケット＋毎日 +250 ✪ / +20 ❖ / +40 ◆",
+                "⚡ 無制限の広告なし復活/2倍/延長＋毎日5回の宝箱＋毎日 +250 ✪ / +20 ❖ / +40 ◆",
                 "💎 一度きりの支払い — 更新なし・追加課金ゼロ"
             ],
             lifetimeNoAdsBullets: [
@@ -670,14 +670,14 @@
             modalVipNudge: "🛡️ 免广告畅玩 • VIP 与永久方案",
             modalTitle: "👑 无广告体验与 VIP 通行证",
             modalSub: "游戏始终完全免费。如希望享受零打扰体验，可按个人喜好选择最适合的方案。",
-            activeBannerVip: "👑 VIP 通行证生效中 • 零强制广告 • 今日剩余免广告奖励券：{left}/{max}",
+            activeBannerVip: "👑 VIP 通行证生效中 • 零广告 • 无限次秒复活/双倍 • 今日宝箱：{left}/{max}",
             activeBannerLifetime: "🛡️ 永久去广告已激活 • 手机/平板 0 强制广告且 TV 全 200 关已解锁，随时可在下方升级 VIP！",
             activeBannerRenewOn: "自动续订已开启",
             activeBannerRenewOff: "本期结束后停止续订",
             perkNoAdsTitle: "0 强制广告",
             perkNoAdsDesc: "彻底移除过关时的强制插屏广告，操作全程不中断。",
             perkVipInstantTitle: "VIP 免广告秒领 & 19 项 VIP 特权",
-            perkVipInstantDesc: "4位VIP传奇英雄、4位巅峰英雄抢先体验、12款VIP工坊装备、3款可选VIP强化模块、每日5次免看视频及每日250金币/20翡翠/40水晶！",
+            perkVipInstantDesc: "4位VIP传奇英雄、4位巅峰英雄抢先体验、12款VIP工坊装备、3款可选VIP强化模块、无限次免广告复活/双倍/加时、每日5次免广告宝箱及每日250金币/20翡翠/40水晶！",
             perkLifetimeTitle: "一次性永久买断 (手机 + 平板 + TV)",
             perkLifetimeDesc: "不喜欢订阅？一次购买即可永久去除手机和平板强制广告、解锁 Android TV 全 16–200 关并获赠 +400 金币 / +30 翡翠 / +60 水晶。",
             tagFlexible: "灵活体验",
@@ -772,14 +772,14 @@
             ],
             vipPassBullets: [
                 "📺 TV 端：自动解锁全部 16–200 关卡",
-                "📱 手机 & 平板端：0 强制广告 + 每日 5 次免广告秒复活/双倍奖励",
+                "📱 手机 & 平板端：零广告 + 无限次免广告秒复活、双倍奖励与加时",
                 "👑 全端通用：4 VIP 英雄 + 4 抢先体验 + 12 装备 + 3 可选 MK-II 模块 (随时开关)",
-                "🎁 全端通用：每日 +250 ✪ / +20 ❖ / +40 ◆"
+                "🎁 每日 5 次免广告宝箱 + 每日 +250 ✪ / +20 ❖ / +40 ◆（全端）"
             ],
             tvVipLifeBullets: [
-                "📺 TV 全 200 关 + 📱 手机 & 📲 平板 0 强制广告永久有效",
+                "📺 TV 全 200 关 + 📱 手机 & 📲 平板 100% 零广告永久畅玩",
                 "👑 4 VIP 英雄 + 4 抢先体验 + 12 装备 + MK-II 全设备终身开放",
-                "⚡ 每日 5 张免广告秒领券 + 每日 +250 ✪ / +20 ❖ / +40 ◆",
+                "⚡ 无限免广告复活/双倍/加时 + 每日 5 次宝箱 + 每日 +250 ✪ / +20 ❖ / +40 ◆",
                 "💎 单次付款 — 永久使用，无任何续费"
             ],
             lifetimeNoAdsBullets: [
@@ -825,14 +825,14 @@
             modalVipNudge: "🛡️ Без рекламы • VIP и пожизненный доступ",
             modalTitle: "👑 ИГРА БЕЗ РЕКЛАМЫ И VIP-ПРОПУСК",
             modalSub: "Игра всегда остается бесплатной. Если хотите играть без пауз, выберите наиболее удобный вариант.",
-            activeBannerVip: "👑 VIP-пропуск активен • Принудительной рекламы нет • Билетов на сегодня: {left}/{max}",
+            activeBannerVip: "👑 VIP-пропуск активен • 0 рекламы • Безлимит возрождения/2x • Сундуки сегодня: {left}/{max}",
             activeBannerLifetime: "🛡️ Пакет «Навсегда без рекламы» активен • На телефоне/планшете 0 рекламы, на TV открыты все 200 этапов. Ниже можно в любой момент перейти на VIP!",
             activeBannerRenewOn: "Автопродление включено",
             activeBannerRenewOff: "Продление отключено",
             perkNoAdsTitle: "0 обязательной рекламы",
             perkNoAdsDesc: "Межуровневые рекламные паузы полностью исчезают.",
             perkVipInstantTitle: "VIP-награды и 18 привилегий",
-            perkVipInstantDesc: "4 VIP-героя, ранний доступ к 4 вершинам, 12 VIP-предметов мастерской, 3 отключаемых VIP-модуля, 5 бонусов и +250 монет/+20 изумрудов/+40 кристаллов в день!",
+            perkVipInstantDesc: "4 VIP-героя, ранний доступ к 4 вершинам, 12 VIP-предметов мастерской, 3 отключаемых VIP-модуля, безлимитное возрождение/2x/доп. время без рекламы, 5 сундуков и +250 монет/+20 изумрудов/+40 кристаллов в день!",
             perkLifetimeTitle: "Разовая покупка (Телефон + Планшет + TV)",
             perkLifetimeDesc: "Без подписки: навсегда уберите рекламу на телефоне/планшете, откройте все 200 уровней на Android TV и получите +400 монет/+30 изумрудов/+60 кристаллов.",
             tagFlexible: "ГИБКИЙ СТАРТ",
@@ -927,14 +927,14 @@
             ],
             vipPassBullets: [
                 "📺 TV: все 16–200 этапов открываются автоматически",
-                "📱 Телефон и планшет: 0 рекламы + 5 мгновенных возрождений/2x в день",
+                "📱 Телефон и планшет: 0 рекламы + безлимитные возрождения, 2x награды и доп. время без рекламы",
                 "👑 Все устройства: 4 VIP-героя + 4 ранних доступа + 12 предметов + 3 модуля MK-II (вкл./выкл. по желанию)",
-                "🎁 Все устройства: ежедневно +250 ✪ / +20 ❖ / +40 ◆"
+                "🎁 5 бонусных сундуков в день + ежедневно +250 ✪ / +20 ❖ / +40 ◆ (все устройства)"
             ],
             tvVipLifeBullets: [
-                "📺 TV все 200 этапов + 📱 телефон и 📲 планшет 0 рекламы навсегда",
+                "📺 TV все 200 этапов + 📱 телефон и 📲 планшет 100% без рекламы навсегда",
                 "👑 4 VIP-героя + 4 ранних доступа + 12 предметов + MK-II на всех устройствах",
-                "⚡ 5 билетов без рекламы в день + ежедневно +250 ✪ / +20 ❖ / +40 ◆",
+                "⚡ Безлимит возрождений/2x/таймера + 5 сундуков + ежедневно +250 ✪ / +20 ❖ / +40 ◆",
                 "💎 Разовая покупка — без подписок и повторных списаний"
             ],
             lifetimeNoAdsBullets: [
@@ -980,14 +980,14 @@
             modalVipNudge: "🛡️ Gioca senza pubblicità • Opzioni VIP e A vita",
             modalTitle: "👑 SENZA PUBBLICITÀ E VIP PASS",
             modalSub: "Puoi sempre giocare gratis al 100%. Se desideri zero interruzioni, scegli l'opzione più adatta a te.",
-            activeBannerVip: "👑 VIP Pass attivo • Zero annunci forzati • Ticket istantanei oggi: {left}/{max}",
+            activeBannerVip: "👑 VIP Pass attivo • 0 annunci • Rinascite/2x illimitati • Forzieri oggi: {left}/{max}",
             activeBannerLifetime: "🛡️ Pacchetto A vita attivo • Zero pubblicità su Telefono/Tablet e tutti i 200 livelli TV sbloccati. Puoi passare a VIP qui sotto quando vuoi!",
             activeBannerRenewOn: "Rinnovo automatico attivo",
             activeBannerRenewOff: "Termina a fine periodo",
             perkNoAdsTitle: "0 Annunci Forzati",
             perkNoAdsDesc: "Tutti gli annunci obbligatori tra un livello e l'altro sono eliminati.",
             perkVipInstantTitle: "Premi VIP & 19 Vantaggi Esclusivi",
-            perkVipInstantDesc: "4 Eroi VIP Leggendari, Accesso Anticipato a 4 Eroi Top, 12 Oggetti Officina VIP, 3 Moduli VIP Attivabili a Scelta, 5 ticket/giorno e +250 Monete/+20 Smeraldi/+40 Cristalli!",
+            perkVipInstantDesc: "4 Eroi VIP Leggendari, Accesso Anticipato a 4 Eroi Top, 12 Oggetti Officina VIP, 3 Moduli VIP Attivabili a Scelta, rinascite/2x/extra tempo illimitati senza pubblicità, 5 forzieri/giorno e +250 Monete/+20 Smeraldi/+40 Cristalli!",
             perkLifetimeTitle: "Libertà Unica (Telefono + Tablet + TV)",
             perkLifetimeDesc: "Senza abbonamento: rimuovi la pubblicità per sempre su Telefono/Tablet, sblocca tutti i 200 livelli su Android TV e ricevi +400 Monete/+30 Smeraldi/+60 Cristalli.",
             tagFlexible: "INIZIO FLESSIBILE",
@@ -1082,14 +1082,14 @@
             ],
             vipPassBullets: [
                 "📺 TV: tutti i 200 livelli sbloccati automaticamente",
-                "📱 Telefono e Tablet: 0 annunci forzati + 5 rinascite/2x istantanei al giorno",
+                "📱 Telefono e Tablet: 0 pubblicità + rinascite, premi 2x e extra tempo illimitati senza annunci",
                 "👑 Tutti i dispositivi: 4 Eroi VIP + 4 Accessi Anticipati + 12 Oggetti + 3 Moduli MK-II (attivabili a scelta)",
-                "🎁 Tutti i dispositivi: +250 ✪ / +20 ❖ / +40 ◆ al giorno"
+                "🎁 5 forzieri bonus/giorno + +250 ✪ / +20 ❖ / +40 ◆ al giorno (tutti i dispositivi)"
             ],
             tvVipLifeBullets: [
-                "📺 TV tutti i 200 livelli + 📱 Telefono e 📲 Tablet 0 annunci forzati per sempre",
+                "📺 TV tutti i 200 livelli + 📱 Telefono e 📲 Tablet gioco 100% senza pubblicità per sempre",
                 "👑 4 Eroi VIP + 4 Accessi Anticipati + 12 Oggetti + MK-II su tutti i dispositivi",
-                "⚡ 5 ticket istantanei/giorno + ogni giorno +250 ✪ / +20 ❖ / +40 ◆",
+                "⚡ Rinascite/2x/tempo illimitati senza annunci + 5 forzieri + +250 ✪ / +20 ❖ / +40 ◆ al giorno",
                 "💎 Pagamento unico — nessun abbonamento né addebito ricorrente"
             ],
             lifetimeNoAdsBullets: [
@@ -1135,14 +1135,14 @@
             modalVipNudge: "🛡️ Juega sin anuncios • Opciones VIP y Vitalicio",
             modalTitle: "👑 EXPERIENCIA SIN ANUNCIOS Y PASE VIP",
             modalSub: "Siempre podrás jugar gratis. Si prefieres cero interrupciones, elige la opción que mejor se adapte a ti.",
-            activeBannerVip: "👑 Pase VIP activo • Cero anuncios forzados • Pases instantáneos restantes hoy: {left}/{max}",
+            activeBannerVip: "👑 Pase VIP activo • 0 anuncios • Revivir/2x ilimitados • Cofres hoy: {left}/{max}",
             activeBannerLifetime: "🛡️ Paquete Vitalicio activo • 0 anuncios forzados en Teléfono/Tablet y 200 niveles en TV desbloqueados. ¡Puedes subir a VIP abajo cuando quieras!",
             activeBannerRenewOn: "Renovación automática activada",
             activeBannerRenewOff: "Finaliza al vencer el periodo",
             perkNoAdsTitle: "0 Anuncios Forzados",
             perkNoAdsDesc: "Se eliminan por completo los anuncios obligatorios entre niveles.",
             perkVipInstantTitle: "Recompensas VIP y 19 Ventajas",
-            perkVipInstantDesc: "4 Héroes VIP Legendarios, Acceso Anticipado a 4 Héroes Top, 12 Equipos de Taller VIP, 3 Módulos VIP Activables a Elección, 5 bonos y +250 Monedas/+20 Esmeraldas/+40 Cristales diarios!",
+            perkVipInstantDesc: "4 Héroes VIP Legendarios, Acceso Anticipado a 4 Héroes Top, 12 Equipos de Taller VIP, 3 Módulos VIP Activables a Elección, revivir/2x/tiempo extra ilimitados sin anuncios, 5 cofres/día y +250 Monedas/+20 Esmeraldas/+40 Cristales diarios!",
             perkLifetimeTitle: "Pago Único (Teléfono + Tablet + TV)",
             perkLifetimeDesc: "Sin suscripción: elimina anuncios para siempre en Teléfono/Tablet, desbloquea todos los niveles 16–200 en Android TV y recibe +400 Monedas, +30 Esmeraldas y +60 Cristales.",
             tagFlexible: "INICIO FLEXIBLE",
@@ -1237,14 +1237,14 @@
             ],
             vipPassBullets: [
                 "📺 TV: todos los 16–200 niveles se desbloquean automáticamente",
-                "📱 Teléfono y Tablet: 0 anuncios forzados + 5 revivir/2x sin anuncios al día",
+                "📱 Teléfono y Tablet: 0 anuncios + revivir, premios 2x y tiempo extra ilimitados sin anuncios",
                 "👑 Todos los dispositivos: 4 Héroes VIP + 4 Acceso Anticipado + 12 Equipos + 3 Módulos MK-II (activar a gusto)",
-                "🎁 Todos los dispositivos: +250 ✪ / +20 ❖ / +40 ◆ cada día"
+                "🎁 5 cofres bonus/día + +250 ✪ / +20 ❖ / +40 ◆ cada día (todos los dispositivos)"
             ],
             tvVipLifeBullets: [
-                "📺 TV los 200 niveles + 📱 Teléfono y 📲 Tablet sin anuncios forzados para siempre",
+                "📺 TV los 200 niveles + 📱 Teléfono y 📲 Tablet 100% libre de anuncios para siempre",
                 "👑 4 Héroes VIP + 4 Acceso Anticipado + 12 Equipos + MK-II en todos los dispositivos",
-                "⚡ 5 pases instantáneos al día + +250 ✪ / +20 ❖ / +40 ◆ diarios",
+                "⚡ Revivir/2x/tiempo ilimitados sin anuncios + 5 cofres + +250 ✪ / +20 ❖ / +40 ◆ diarios",
                 "💎 Pago único — sin renovación ni cargos periódicos"
             ],
             lifetimeNoAdsBullets: [
@@ -1290,14 +1290,14 @@
             modalVipNudge: "🛡️ Jouer sans pub • Options VIP & À vie",
             modalTitle: "👑 EXPÉRIENCE SANS PUB & PASS VIP",
             modalSub: "Le jeu reste toujours 100% gratuit. Si vous souhaitez jouer sans coupure, choisissez simplement la formule qui vous convient.",
-            activeBannerVip: "👑 Pass VIP actif • Zéro pub forcée • Tickets instantanés restants aujourd'hui : {left}/{max}",
+            activeBannerVip: "👑 Pass VIP actif • 0 pub • Réanimations/2x illimités • Coffres aujourd'hui : {left}/{max}",
             activeBannerLifetime: "🛡️ Pack Sans Pub à vie actif • 0 pub forcée sur Téléphone/Tablette et 200 niveaux débloqués sur TV. Vous pouvez passer VIP ci-dessous à tout moment !",
             activeBannerRenewOn: "Renouvellement auto activé",
             activeBannerRenewOff: "Se termine en fin de période",
             perkNoAdsTitle: "0 Pub Forcée",
             perkNoAdsDesc: "Toutes les publicités obligatoires entre les niveaux disparaissent.",
             perkVipInstantTitle: "Bonus VIP & 19 Privilèges",
-            perkVipInstantDesc: "4 Héros VIP Légendaires, Accès Anticipé à 4 Héros Top, 12 Objets Atelier VIP, 3 Modules VIP Activables au Choix, 5 bonus & +250 Pièces/+20 Émeraudes/+40 Cristaux par jour !",
+            perkVipInstantDesc: "4 Héros VIP Légendaires, Accès Anticipé à 4 Héros Top, 12 Objets Atelier VIP, 3 Modules VIP Activables au Choix, réanimations/2x/temps extra illimités sans pub, 5 coffres/jour & +250 Pièces/+20 Émeraudes/+40 Cristaux par jour !",
             perkLifetimeTitle: "Achat Unique (Téléphone + Tablette + TV)",
             perkLifetimeDesc: "Sans abonnement : supprimez les pubs à vie sur Téléphone/Tablette, débloquez les 200 niveaux sur Android TV et recevez +400 Pièces, +30 Émeraudes et +60 Cristaux.",
             tagFlexible: "DÉPART FLEXIBLE",
@@ -1392,14 +1392,14 @@
             ],
             vipPassBullets: [
                 "📺 TV : les 200 niveaux débloqués automatiquement",
-                "📱 Téléphone & Tablette : 0 pub forcée + 5 réanimations/2x par jour sans pub",
+                "📱 Téléphone & Tablette : 0 pub + réanimations, bonus 2x et temps extra illimités sans pub",
                 "👑 Tous appareils : 4 Héros VIP + 4 Accès Anticipés + 12 Objets + 3 Modules MK-II (activables au choix)",
-                "🎁 Tous appareils : +250 ✪ / +20 ❖ / +40 ◆ chaque jour"
+                "🎁 5 coffres bonus/jour + +250 ✪ / +20 ❖ / +40 ◆ chaque jour (tous appareils)"
             ],
             tvVipLifeBullets: [
-                "📺 TV 200 niveaux + 📱 Téléphone & 📲 Tablette 0 pub forcée pour toujours",
+                "📺 TV 200 niveaux + 📱 Téléphone & 📲 Tablette 100% sans publicité pour toujours",
                 "👑 4 Héros VIP + 4 Accès Anticipés + 12 Objets + MK-II sur tous vos appareils",
-                "⚡ 5 tickets instantanés/jour + +250 ✪ / +20 ❖ / +40 ◆ quotidiens",
+                "⚡ Réanimations/2x/temps illimités sans pub + 5 coffres + +250 ✪ / +20 ❖ / +40 ◆ quotidiens",
                 "💎 Achat unique — aucun renouvellement, zéro frais récurrent"
             ],
             lifetimeNoAdsBullets: [
@@ -2247,9 +2247,161 @@
         }
     };
 
+    const VIP_ZERO_AD_V189_I18N = {
+        tr: {
+            btnVipInstantDoubleUnlimited: "⚡ VIP ANINDA 2x ÖDÜL AL (SINIRSIZ • REKLAMSIZ)",
+            tvBtnVipInstantDoubleUnlimited: "⚡ VIP ANINDA 2x ÖDÜL AL (SINIRSIZ)",
+            btnVipQuotaExhausted: "✅ Bugünkü VIP Hediye Hakkı Doldu (0/{max})",
+            toastVipQuotaExhausted: "✅ Bugünkü VIP hediye sandığı hakkın doldu! Bölümlerden kazanabilir veya yarın yeniden açabilirsin.",
+            toastVipExpiredNotice: "ℹ️ VIP aboneliğinizin süresi doldu. Dilerseniz VIP Mağaza'dan yenileyebilirsiniz.",
+            toastVipUmpSkipped: "👑 VIP Pass aktif — tüm reklamlar kapalıdır ✓",
+            vipInsuffEmeraldBtn: "⚡ VIP +15 Zümrüt & +25 Coin Al ({left}/{max})",
+            vipInsuffCrystalBtn: "⚡ VIP +50 Kristal & +5 Zümrüt Al ({left}/{max})",
+            vipInsuffGoldBtn: "⚡ VIP +80 Coin & +5 Zümrüt Al ({left}/{max})",
+            vipInsuffDesc: "<strong>{item}</strong> için <strong>{missing} {currency}</strong> eksik.<br>👑 VIP ayrıcalığınla reklam izlemeden anında <strong>{reward}</strong> hediye paketini alabilirsin!",
+            vipInsuffQuotaDoneDesc: "<strong>{item}</strong> için <strong>{missing} {currency}</strong> eksik.<br>✅ Bugünkü VIP anında hediye hakkın doldu ({max}/{max}); bölümleri geçerek kazanabilir veya yarın tekrar alabilirsin.",
+            modalTvPadTipFail: "📱 Daha akıcı zıplama ve duvar tırmanışı için telefonunu kablosuz oyun koluna dönüştür!",
+            modalTvPadTipVictory: "📱 Bir sonraki zorlu bölüm için telefonunu kablosuz oyun koluna dönüştürmek ister misin?",
+            modalTvPadBtn: "📱 TELEFON KUMANDASI İLE OYNA (QR)"
+        },
+        en: {
+            btnVipInstantDoubleUnlimited: "⚡ VIP INSTANT 2x REWARD (UNLIMITED • NO AD)",
+            tvBtnVipInstantDoubleUnlimited: "⚡ VIP INSTANT 2x REWARD (UNLIMITED)",
+            btnVipQuotaExhausted: "✅ Daily VIP Gift Quota Used (0/{max})",
+            toastVipQuotaExhausted: "✅ Today's VIP bonus chest quota is used! Earn rewards in levels or claim again tomorrow.",
+            toastVipExpiredNotice: "ℹ️ Your VIP subscription expired. You can renew anytime in the VIP Store.",
+            toastVipUmpSkipped: "👑 VIP Pass active — all ads are disabled ✓",
+            vipInsuffEmeraldBtn: "⚡ VIP +15 Emeralds & +25 Coins ({left}/{max})",
+            vipInsuffCrystalBtn: "⚡ VIP +50 Crystals & +5 Emeralds ({left}/{max})",
+            vipInsuffGoldBtn: "⚡ VIP +80 Coins & +5 Emeralds ({left}/{max})",
+            vipInsuffDesc: "You need <strong>{missing} {currency}</strong> more for <strong>{item}</strong>.<br>👑 Use your VIP perk to claim <strong>{reward}</strong> instantly with 0 ads!",
+            vipInsuffQuotaDoneDesc: "You need <strong>{missing} {currency}</strong> more for <strong>{item}</strong>.<br>✅ Daily VIP instant gift quota used ({max}/{max}); play stages to earn or return tomorrow.",
+            modalTvPadTipFail: "📱 Turn your phone into a wireless gamepad for smoother jumps & wall-climbs!",
+            modalTvPadTipVictory: "📱 Want tighter control on the next tough stage? Turn your phone into a gamepad!",
+            modalTvPadBtn: "📱 PLAY WITH PHONE GAMEPAD (QR)"
+        },
+        ko: {
+            btnVipInstantDoubleUnlimited: "⚡ VIP 즉시 2배 보상 (무제한 • 광고 없음)",
+            tvBtnVipInstantDoubleUnlimited: "⚡ VIP 즉시 2배 보상 (무제한)",
+            btnVipQuotaExhausted: "✅ 오늘 VIP 선물 한도 완료 (0/{max})",
+            toastVipQuotaExhausted: "✅ 오늘의 VIP 보너스 상자 한도를 모두 사용했습니다! 스테이지에서 획득하거나 내일 다시 받으세요.",
+            toastVipExpiredNotice: "ℹ️ VIP 구독이 만료되었습니다. VIP 스토어에서 언제든 갱신할 수 있습니다.",
+            toastVipUmpSkipped: "👑 VIP 패스 활성 — 모든 광고가 꺼져 있습니다 ✓",
+            vipInsuffEmeraldBtn: "⚡ VIP +15 에메랄드 & +25 코인 받기 ({left}/{max})",
+            vipInsuffCrystalBtn: "⚡ VIP +50 크리스탈 & +5 에메랄드 받기 ({left}/{max})",
+            vipInsuffGoldBtn: "⚡ VIP +80 코인 & +5 에메랄드 받기 ({left}/{max})",
+            vipInsuffDesc: "<strong>{item}</strong> 해금에 <strong>{missing} {currency}</strong>가 부족합니다.<br>👑 VIP 특전으로 광고 없이 <strong>{reward}</strong> 선물을 즉시 받으세요!",
+            vipInsuffQuotaDoneDesc: "<strong>{item}</strong> 해금에 <strong>{missing} {currency}</strong>가 부족합니다.<br>✅ 오늘의 VIP 즉시 선물 한도({max}/{max})를 모두 사용했습니다. 내일 다시 받으세요!",
+            modalTvPadTipFail: "📱 더 매끄러운 점프와 벽 점프를 위해 스마트폰을 무선 게임패드로 연결해 보세요!",
+            modalTvPadTipVictory: "📱 다음 어려운 스테이지를 위해 스마트폰을 게임패드로 사용해 볼까요?",
+            modalTvPadBtn: "📱 스마트폰 게임패드로 플레이 (QR)"
+        },
+        ja: {
+            btnVipInstantDoubleUnlimited: "⚡ VIP即時2倍報酬 (無制限 • 広告なし)",
+            tvBtnVipInstantDoubleUnlimited: "⚡ VIP即時2倍報酬 (無制限)",
+            btnVipQuotaExhausted: "✅ 本日のVIPギフト上限済み (0/{max})",
+            toastVipQuotaExhausted: "✅ 本日のVIPボーナス宝箱回数を使い切りました！ステージで稼ぐか明日また受け取れます。",
+            toastVipExpiredNotice: "ℹ️ VIP定期購入の期限が切れました。VIPストアからいつでも更新できます。",
+            toastVipUmpSkipped: "👑 VIPパス有効 — すべての広告がオフです ✓",
+            vipInsuffEmeraldBtn: "⚡ VIP +15エメラルド＆+25コイン ({left}/{max})",
+            vipInsuffCrystalBtn: "⚡ VIP +50クリスタル＆+5エメラルド ({left}/{max})",
+            vipInsuffGoldBtn: "⚡ VIP +80コイン＆+5エメラルド ({left}/{max})",
+            vipInsuffDesc: "<strong>{item}</strong> には <strong>{missing} {currency}</strong> 不足しています。<br>👑 VIP特典で広告なし・即座に <strong>{reward}</strong> を受け取れます！",
+            vipInsuffQuotaDoneDesc: "<strong>{item}</strong> には <strong>{missing} {currency}</strong> 不足しています。<br>✅ 本日のVIPギフト回数({max}/{max})は使用済みです。ステージを遊ぶか明日またお試しください。",
+            modalTvPadTipFail: "📱 より滑らかなジャンプや壁キックのため、スマホを無線ゲームパッドにしませんか？",
+            modalTvPadTipVictory: "📱 次の難関ステージ向けにスマホをゲームパッドとして使いませんか？",
+            modalTvPadBtn: "📱 スマホゲームパッドで遊ぶ (QR)"
+        },
+        zh: {
+            btnVipInstantDoubleUnlimited: "⚡ VIP 立即双倍奖励（无限次 • 免广告）",
+            tvBtnVipInstantDoubleUnlimited: "⚡ VIP 立即双倍奖励（无限次）",
+            btnVipQuotaExhausted: "✅ 今日 VIP 礼包次数已用完 (0/{max})",
+            toastVipQuotaExhausted: "✅ 今日 VIP 奖励宝箱次数已满！可在关卡中获取金币或明天再来领取。",
+            toastVipExpiredNotice: "ℹ️ 您的 VIP 订阅已到期，可随时前往 VIP 商店续订。",
+            toastVipUmpSkipped: "👑 VIP 通行证生效中 — 已关闭全部广告 ✓",
+            vipInsuffEmeraldBtn: "⚡ VIP 免广告领 +15 翡翠 & +25 金币 ({left}/{max})",
+            vipInsuffCrystalBtn: "⚡ VIP 免广告领 +50 水晶 & +5 翡翠 ({left}/{max})",
+            vipInsuffGoldBtn: "⚡ VIP 免广告领 +80 金币 & +5 翡翠 ({left}/{max})",
+            vipInsuffDesc: "解锁 <strong>{item}</strong> 还差 <strong>{missing} {currency}</strong>。<br>👑 使用 VIP 特权可免广告立即领取 <strong>{reward}</strong>！",
+            vipInsuffQuotaDoneDesc: "解锁 <strong>{item}</strong> 还差 <strong>{missing} {currency}</strong>。<br>✅ 今日 VIP 礼包额度已满 ({max}/{max})，请游玩关卡获取或明天再领。",
+            modalTvPadTipFail: "📱 把手机变成无线手柄，跳跃与蹬墙跳操控更丝滑！",
+            modalTvPadTipVictory: "📱 想更轻松地挑战下一关？把手机变成无线手柄试试吧！",
+            modalTvPadBtn: "📱 用手机手柄游玩 (QR)"
+        },
+        ru: {
+            btnVipInstantDoubleUnlimited: "⚡ VIP 2x НАГРАДА (БЕЗЛИМИТ • БЕЗ РЕКЛАМЫ)",
+            tvBtnVipInstantDoubleUnlimited: "⚡ VIP 2x НАГРАДА (БЕЗЛИМИТ)",
+            btnVipQuotaExhausted: "✅ Лимит VIP-подарков на сегодня исчерпан (0/{max})",
+            toastVipQuotaExhausted: "✅ Дневной лимит VIP-сундуков исчерпан! Зарабатывайте в уровнях или приходите завтра.",
+            toastVipExpiredNotice: "ℹ️ Срок действия VIP-подписки истёк. Вы можете продлить её в VIP-магазине.",
+            toastVipUmpSkipped: "👑 VIP-пропуск активен — вся реклама отключена ✓",
+            vipInsuffEmeraldBtn: "⚡ VIP +15 изумр. и +25 монет ({left}/{max})",
+            vipInsuffCrystalBtn: "⚡ VIP +50 крист. и +5 изумр. ({left}/{max})",
+            vipInsuffGoldBtn: "⚡ VIP +80 монет и +5 изумр. ({left}/{max})",
+            vipInsuffDesc: "Для <strong>{item}</strong> не хватает <strong>{missing} {currency}</strong>.<br>👑 Заберите <strong>{reward}</strong> мгновенно без рекламы с VIP!",
+            vipInsuffQuotaDoneDesc: "Для <strong>{item}</strong> не хватает <strong>{missing} {currency}</strong>.<br>✅ Дневной лимит VIP-подарков ({max}/{max}) исчерпан; играйте уровни или вернитесь завтра.",
+            modalTvPadTipFail: "📱 Превратите телефон в беспроводной геймпад для точных прыжков и лазанья по стенам!",
+            modalTvPadTipVictory: "📱 Хотите более точное управление на следующем уровне? Подключите телефон как геймпад!",
+            modalTvPadBtn: "📱 ИГРАТЬ С ТЕЛЕФОНОМ-ГЕЙМПАДОМ (QR)"
+        },
+        it: {
+            btnVipInstantDoubleUnlimited: "⚡ PREMIO 2x VIP ISTANTANEO (ILLIMITATO • ZERO ANNUNCI)",
+            tvBtnVipInstantDoubleUnlimited: "⚡ PREMIO 2x VIP ISTANTANEO (ILLIMITATO)",
+            btnVipQuotaExhausted: "✅ Quota Regali VIP Oggi Esaurita (0/{max})",
+            toastVipQuotaExhausted: "✅ Quota giornaliera forzieri VIP esaurita! Guadagna nei livelli o torna domani.",
+            toastVipExpiredNotice: "ℹ️ Il tuo abbonamento VIP è scaduto. Puoi rinnovarlo dal Negozio VIP.",
+            toastVipUmpSkipped: "👑 VIP Pass attivo — tutti gli annunci disattivati ✓",
+            vipInsuffEmeraldBtn: "⚡ VIP +15 Smeraldi & +25 Monete ({left}/{max})",
+            vipInsuffCrystalBtn: "⚡ VIP +50 Cristalli & +5 Smeraldi ({left}/{max})",
+            vipInsuffGoldBtn: "⚡ VIP +80 Monete & +5 Smeraldi ({left}/{max})",
+            vipInsuffDesc: "Mancano <strong>{missing} {currency}</strong> per <strong>{item}</strong>.<br>👑 Usa il vantaggio VIP per ottenere <strong>{reward}</strong> subito senza annunci!",
+            vipInsuffQuotaDoneDesc: "Mancano <strong>{missing} {currency}</strong> per <strong>{item}</strong>.<br>✅ Quota regali VIP giornaliera completata ({max}/{max}); gioca i livelli o torna domani.",
+            modalTvPadTipFail: "📱 Trasforma il telefono in un gamepad wireless per salti e scalate più fluidi!",
+            modalTvPadTipVictory: "📱 Vuoi controlli ancora più precisi nel prossimo livello? Collega il telefono come gamepad!",
+            modalTvPadBtn: "📱 GIOCA CON PAD TELEFONO (QR)"
+        },
+        es: {
+            btnVipInstantDoubleUnlimited: "⚡ DOBLE PREMIO VIP AL INSTANTE (ILIMITADO • SIN ANUNCIO)",
+            tvBtnVipInstantDoubleUnlimited: "⚡ DOBLE PREMIO VIP AL INSTANTE (ILIMITADO)",
+            btnVipQuotaExhausted: "✅ Cupo Diario VIP Completado (0/{max})",
+            toastVipQuotaExhausted: "✅ ¡Cupo diario de cofres VIP agotado! Gana jugando niveles o vuelve mañana.",
+            toastVipExpiredNotice: "ℹ️ Tu suscripción VIP expiró. Puedes renovarla cuando quieras en la Tienda VIP.",
+            toastVipUmpSkipped: "👑 Pase VIP activo — todos los anuncios desactivados ✓",
+            vipInsuffEmeraldBtn: "⚡ VIP +15 Esmeraldas y +25 Monedas ({left}/{max})",
+            vipInsuffCrystalBtn: "⚡ VIP +50 Cristales y +5 Esmeraldas ({left}/{max})",
+            vipInsuffGoldBtn: "⚡ VIP +80 Monedas y +5 Esmeraldas ({left}/{max})",
+            vipInsuffDesc: "Faltan <strong>{missing} {currency}</strong> para <strong>{item}</strong>.<br>👑 ¡Usa tu Pase VIP para recibir <strong>{reward}</strong> al instante y sin anuncios!",
+            vipInsuffQuotaDoneDesc: "Faltan <strong>{missing} {currency}</strong> para <strong>{item}</strong>.<br>✅ Cupo diario VIP usado ({max}/{max}); gana jugando niveles o vuelve mañana.",
+            modalTvPadTipFail: "📱 ¡Convierte tu móvil en un mando inalámbrico para saltar y trepar paredes con fluidez!",
+            modalTvPadTipVictory: "📱 ¿Quieres un control más preciso para el siguiente nivel? ¡Usa tu móvil como mando!",
+            modalTvPadBtn: "📱 JUGAR CON MANDO MÓVIL (QR)"
+        },
+        fr: {
+            btnVipInstantDoubleUnlimited: "⚡ BONUS 2x VIP INSTANTANÉ (ILLIMITÉ • SANS PUB)",
+            tvBtnVipInstantDoubleUnlimited: "⚡ BONUS 2x VIP INSTANTANÉ (ILLIMITÉ)",
+            btnVipQuotaExhausted: "✅ Quota Cadeaux VIP Du Jour Atteint (0/{max})",
+            toastVipQuotaExhausted: "✅ Votre quota quotidien de coffres VIP est atteint ! Jouez les niveaux ou revenez demain.",
+            toastVipExpiredNotice: "ℹ️ Votre abonnement VIP a expiré. Vous pouvez le renouveler depuis la Boutique VIP.",
+            toastVipUmpSkipped: "👑 Pass VIP actif — toutes les publicités sont désactivées ✓",
+            vipInsuffEmeraldBtn: "⚡ VIP +15 Émeraudes & +25 Pièces ({left}/{max})",
+            vipInsuffCrystalBtn: "⚡ VIP +50 Cristaux & +5 Émeraudes ({left}/{max})",
+            vipInsuffGoldBtn: "⚡ VIP +80 Pièces & +5 Émeraudes ({left}/{max})",
+            vipInsuffDesc: "Il vous manque <strong>{missing} {currency}</strong> pour <strong>{item}</strong>.<br>👑 Profitez du Pass VIP pour recevoir <strong>{reward}</strong> sans aucune pub !",
+            vipInsuffQuotaDoneDesc: "Il vous manque <strong>{missing} {currency}</strong> pour <strong>{item}</strong>.<br>✅ Quota quotidien VIP atteint ({max}/{max}) ; jouez ou revenez demain.",
+            modalTvPadTipFail: "📱 Transformez votre smartphone en manette sans fil pour sauter et escalader avec précision !",
+            modalTvPadTipVictory: "📱 Envie d'un meilleur contrôle au prochain niveau ? Jouez avec votre smartphone comme manette !",
+            modalTvPadBtn: "📱 JOUER AVEC MANETTE MOBILE (QR)"
+        }
+    };
+
     Object.keys(TV_CTRL_I18N).forEach((langCode) => {
         if (window.MARINEXT_BILLING_I18N && window.MARINEXT_BILLING_I18N[langCode]) {
             Object.assign(window.MARINEXT_BILLING_I18N[langCode], TV_CTRL_I18N[langCode]);
+        }
+    });
+    Object.keys(VIP_ZERO_AD_V189_I18N).forEach((langCode) => {
+        if (window.MARINEXT_BILLING_I18N && window.MARINEXT_BILLING_I18N[langCode]) {
+            Object.assign(window.MARINEXT_BILLING_I18N[langCode], VIP_ZERO_AD_V189_I18N[langCode]);
         }
     });
 
