@@ -398,6 +398,9 @@
                     settingsLbl.textContent = sTxt;
                 }
             }
+            if (window.game && typeof window.game.syncModalTvPadCtaUI === "function") {
+                window.game.syncModalTvPadCtaUI();
+            }
         },
 
         syncAllLocalizedLabels() {
@@ -737,8 +740,14 @@
         closeHostModal() {
             const modal = document.getElementById("screen-tv-pad");
             if (modal) modal.classList.add("hidden");
+            if (window.game && typeof window.game.syncModalTvPadCtaUI === "function") {
+                window.game.syncModalTvPadCtaUI();
+            }
             if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
                 window.MarinextTV.scheduleFocusSync(60);
+            }
+            if (this.hostState === "connected") {
+                this.pushHostContextIfChanged(true);
             }
         },
 
