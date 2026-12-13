@@ -169,7 +169,7 @@
             insuffEmeraldBtn: "❖ +15 Zümrüt Hediye Al & Reklam İzle",
             insuffCrystalTitle: "MAVİ KRİSTAL (◆) BAKİYESİ YETERSİZ!",
             insuffCrystalDesc: "<strong>{item}</strong> güçlendirmesini açmak için <strong>{missing} ◆ Kristal</strong> eksik.<br>Kısa bir ödüllü video izleyerek anında <strong>+50 ◆ Kristal + 5 ❖ Zümrüt</strong> hediye alabilirsin!",
-            insuffCrystalBtn: "◆ +80 Kristal Hediye Al & Reklam İzle",
+            insuffCrystalBtn: "◆ +50 Kristal Hediye Al & Reklam İzle",
             insuffGoldTitle: "ALTIN COİN (✪) BAKİYESİ YETERSİZ!",
             insuffGoldDesc: "<strong>{item}</strong> karakterini açmak için <strong>{missing} ✪ Coin</strong> eksik.<br>Kısa bir ödüllü video izleyerek anında <strong>+80 ✪ Altın Coin Hediye</strong> alabilirsin!",
             insuffGoldBtn: "✪ +80 Coin Hediye Al & Reklam İzle",
@@ -386,7 +386,7 @@
             insuffEmeraldBtn: "❖ Get +15 Free Emeralds & Watch Ad",
             insuffCrystalTitle: "NOT ENOUGH BLUE CRYSTALS (◆)!",
             insuffCrystalDesc: "You need <strong>{missing} ◆ more Crystals</strong> to unlock <strong>{item}</strong>.<br>Watch a short rewarded video to get <strong>+50 ◆ Crystals + 5 ❖ Emeralds</strong> instantly!",
-            insuffCrystalBtn: "◆ Get +80 Free Crystals & Watch Ad",
+            insuffCrystalBtn: "◆ Get +50 Free Crystals & Watch Ad",
             insuffGoldTitle: "NOT ENOUGH GOLD COINS (✪)!",
             insuffGoldDesc: "You need <strong>{missing} ✪ more Coins</strong> to unlock <strong>{item}</strong>.<br>Watch a short rewarded video to get <strong>+80 ✪ Gold Coins</strong> instantly!",
             insuffGoldBtn: "✪ Get +80 Free Coins & Watch Ad",
@@ -602,7 +602,7 @@
             insuffEmeraldBtn: "❖ Получить +15 изумрудов и посмотреть рекламу",
             insuffCrystalTitle: "НЕДОСТАТОЧНО СИНИХ КРИСТАЛЛОВ (◆)!",
             insuffCrystalDesc: "Для открытия <strong>{item}</strong> не хватает <strong>{missing} ◆ Кристаллов</strong>.<br>Посмотрите короткое видео и получите <strong>+50 ◆ Кристаллов + 5 ❖ Изумрудов</strong>!",
-            insuffCrystalBtn: "◆ Получить +80 кристаллов и посмотреть рекламу",
+            insuffCrystalBtn: "◆ Получить +50 кристаллов и посмотреть рекламу",
             insuffGoldTitle: "НЕДОСТАТОЧНО ЗОЛОТЫХ МОНЕТ (✪)!",
             insuffGoldDesc: "Для открытия <strong>{item}</strong> не хватает <strong>{missing} ✪ Монет</strong>.<br>Посмотрите короткое видео и получите <strong>+80 ✪ Золотых Монет</strong>!",
             insuffGoldBtn: "✪ Получить +80 монет и посмотреть рекламу",
@@ -818,7 +818,7 @@
             insuffEmeraldBtn: "❖ Ottieni +15 Smeraldi Gratis & Guarda Video",
             insuffCrystalTitle: "CRISTALLI BLU (◆) INSUFFICIENTI!",
             insuffCrystalDesc: "Ti mancano <strong>{missing} ◆ Cristalli</strong> per sbloccare <strong>{item}</strong>.<br>Guarda un breve video per ricevere subito <strong>+50 ◆ Cristalli + 5 ❖ Smeraldi</strong>!",
-            insuffCrystalBtn: "◆ Ottieni +80 Cristalli Gratis & Guarda Video",
+            insuffCrystalBtn: "◆ Ottieni +50 Cristalli Gratis & Guarda Video",
             insuffGoldTitle: "MONETE D'ORO (✪) INSUFFICIENTI!",
             insuffGoldDesc: "Ti mancano <strong>{missing} ✪ Monete</strong> per sbloccare <strong>{item}</strong>.<br>Guarda un breve video per ricevere subito <strong>+80 ✪ Monete d'Oro</strong>!",
             insuffGoldBtn: "✪ Ottieni +80 Monete Gratis & Guarda Video",
@@ -1034,7 +1034,7 @@
             insuffEmeraldBtn: "❖ Recibir +15 Esmeraldas Gratis y Ver Video",
             insuffCrystalTitle: "¡CRISTALES AZULES (◆) INSUFICIENTES!",
             insuffCrystalDesc: "Te faltan <strong>{missing} ◆ Cristales</strong> para desbloquear <strong>{item}</strong>.<br>¡Mira un video corto para obtener <strong>+50 ◆ Cristales + 5 ❖ Esmeraldas</strong> al instante!",
-            insuffCrystalBtn: "◆ Recibir +80 Cristales Gratis y Ver Video",
+            insuffCrystalBtn: "◆ Recibir +50 Cristales Gratis y Ver Video",
             insuffGoldTitle: "¡MONEDAS DE ORO (✪) INSUFICIENTES!",
             insuffGoldDesc: "Te faltan <strong>{missing} ✪ Monedas</strong> para desbloquear <strong>{item}</strong>.<br>¡Mira un video corto para obtener <strong>+80 ✪ Monedas de Oro</strong> al instante!",
             insuffGoldBtn: "✪ Recibir +80 Monedas Gratis y Ver Video",
@@ -1250,7 +1250,7 @@
             insuffEmeraldBtn: "❖ Recevoir +15 Émeraudes Gratuites & Voir Pub",
             insuffCrystalTitle: "CRISTAUX BLEUS (◆) INSUFFISANTS !",
             insuffCrystalDesc: "Il te manque <strong>{missing} ◆ Cristaux</strong> pour débloquer <strong>{item}</strong>.<br>Regarde une courte vidéo pour recevoir <strong>+50 ◆ Cristaux + 5 ❖ Émeraudes</strong> immédiatement !",
-            insuffCrystalBtn: "◆ Recevoir +80 Cristaux Gratuits & Voir Pub",
+            insuffCrystalBtn: "◆ Recevoir +50 Cristaux Gratuits & Voir Pub",
             insuffGoldTitle: "PIÈCES D'OR (✪) INSUFFISANTES !",
             insuffGoldDesc: "Il te manque <strong>{missing} ✪ Pièces</strong> pour débloquer <strong>{item}</strong>.<br>Regarde une courte vidéo pour recevoir <strong>+80 ✪ Pièces d'Or</strong> immédiatement !",
             insuffGoldBtn: "✪ Recevoir +80 Pièces Gratuites & Voir Pub",
@@ -1466,7 +1466,7 @@
             insuffEmeraldBtn: "❖ +15 에메랄드 선물 받기 & 광고 보기",
             insuffCrystalTitle: "블루 크리스탈(◆)이 부족합니다!",
             insuffCrystalDesc: "<strong>{item}</strong> 해금에 <strong>{missing} ◆ 크리스탈</strong>이 더 필요합니다.<br>짧은 광고를 시청하고 즉시 <strong>+50 ◆ 크리스탈 + 5 ❖ 에메랄드</strong>를 받으세요!",
-            insuffCrystalBtn: "◆ +80 크리스탈 선물 받기 & 광고 보기",
+            insuffCrystalBtn: "◆ +50 크리스탈 선물 받기 & 광고 보기",
             insuffGoldTitle: "골드 코인(✪)이 부족합니다!",
             insuffGoldDesc: "<strong>{item}</strong> 해금에 <strong>{missing} ✪ 코인</strong>이 더 필요합니다.<br>짧은 광고를 시청하고 즉시 <strong>+80 ✪ 골드 코인</strong>을 받으세요!",
             insuffGoldBtn: "✪ +50 코인 선물 받기 & 광고 보기",
@@ -1898,7 +1898,7 @@
             insuffEmeraldBtn: "❖ +15エメラルド獲得＆広告を見る",
             insuffCrystalTitle: "ブルークリスタル (◆) が足りません！",
             insuffCrystalDesc: "<strong>{item}</strong> の解放にあと <strong>{missing} ◆ クリスタル</strong> 必要です。<br>短い動画を見ると即座に <strong>+50 ◆ クリスタル + 5 ❖ エメラルド</strong> を獲得できます！",
-            insuffCrystalBtn: "◆ +80クリスタル獲得＆広告を見る",
+            insuffCrystalBtn: "◆ +50クリスタル獲得＆広告を見る",
             insuffGoldTitle: "ゴールドコイン (✪) が足りません！",
             insuffGoldDesc: "<strong>{item}</strong> の解放にあと <strong>{missing} ✪ コイン</strong> 必要です。<br>短い動画を見ると即座に <strong>+80 ✪ ゴールドコイン</strong> を獲得できます！",
             insuffGoldBtn: "✪ +80コイン獲得＆広告を見る",
@@ -2641,6 +2641,28 @@
             es: "📺 ◀▶ Correr • ▲ Saltar • OK Fuego",
             fr: "📺 ◀▶ Courir • ▲ Sauter • OK Feu",
             it: "📺 ◀▶ Corri • ▲ Salta • OK Fuoco"
+        },
+        hudTvIrBadge: {
+            tr: "📺 IR Kumanda Destekli • ◀▶ Koş • ▲ Zıpla • OK Ateş",
+            en: "📺 IR Remote Assist • ◀▶ Run • ▲ Jump • OK Fire",
+            ko: "📺 IR 리모컨 보조 • ◀▶ 달리기 • ▲ 점프 • OK 발사",
+            ja: "📺 IRリモコン補助 • ◀▶ 走る • ▲ ジャンプ • OK 攻撃",
+            zh: "📺 红外遥控辅助 • ◀▶ 奔跑 • ▲ 跳跃 • OK 发射",
+            ru: "📺 Поддержка ИК-пульта • ◀▶ Бег • ▲ Прыжок • OK Огонь",
+            es: "📺 Asistencia Mando IR • ◀▶ Correr • ▲ Saltar • OK Fuego",
+            fr: "📺 Assistance Télécommande IR • ◀▶ Courir • ▲ Sauter • OK Feu",
+            it: "📺 Assistenza Telecomando IR • ◀▶ Corri • ▲ Salta • OK Fuoco"
+        },
+        hudPhonePadBadge: {
+            tr: "📱 Telefon Kumandası • A: Zıpla • OK: Ateş",
+            en: "📱 Phone Gamepad • A: Jump • OK: Fire",
+            ko: "📱 스마트폰 패드 • A: 점프 • OK: 발사",
+            ja: "📱 スマホパッド • A: ジャンプ • OK: 攻撃",
+            zh: "📱 手机手柄 • A: 跳跃 • OK: 发射",
+            ru: "📱 Смартфон-геймпад • A: Прыжок • OK: Огонь",
+            es: "📱 Mando Móvil • A: Saltar • OK: Fuego",
+            fr: "📱 Manette Mobile • A : Sauter • OK : Feu",
+            it: "📱 Pad Telefono • A: Salta • OK: Fuoco"
         },
         tvSignHintRemote: {
             tr: "◀▶ Koş • ▲ Zıpla • OK Ateş",
@@ -7227,6 +7249,23 @@ window.MARINEXT_TUTORIAL_DATA = {
             return direct[lang] || direct.en || str;
         }
 
+        // Dynamic Pattern 1b: "💥 SÜPER EZMELİ VURUŞ! (-10 CAN)"
+        const bossStompMatch = str.match(/^💥 SÜPER EZMELİ VURUŞ! \(-(\d+) CAN\)$/);
+        if (bossStompMatch) {
+            const dmg = bossStompMatch[1];
+            const map = {
+                en: `💥 SUPER STOMP HIT! (-${dmg} HP)`,
+                ru: `💥 СУПЕР-УДАР СВЕРХУ! (-${dmg} ОЗ)`,
+                it: `💥 SUPER SCHIACCIATA! (-${dmg} PF)`,
+                es: `💥 ¡SUPER APLASTAMIENTO! (-${dmg} PS)`,
+                fr: `💥 SUPER ÉCRASEMENT ! (-${dmg} PV)`,
+                ko: `💥 슈퍼 스톰프 강타! (-${dmg} HP)`,
+                zh: `💥 超级重踏暴击！(-${dmg} 生命)`,
+                ja: `💥 スーパー踏みつけ強打！(-${dmg} HP)`
+            };
+            return map[lang] || map.en;
+        }
+
         // Dynamic Pattern 1: "⚠️ ŞOK DALGASI (2 KALDI)!"
         const slamMatch = str.match(/^⚠️ ŞOK DALGASI \((\d+) KALDI\)!$/);
         if (slamMatch) {
@@ -7587,123 +7626,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.8" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.9" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🚀 v1.8.8 — İpeksi Asansör, TV Kumanda Rahatlığı & iPhone Kumandası",
-        "subtitle": "Tek geçişli ipeksi asansör kamerası, TV'de oyun kolu zorunluluğu olmadan tam destek, Philips & Smart TV kumanda rehberi ve iPhone Safari yatay tam ekran iyileştirmeleri hazır!",
+        "title": "🚀 v1.8.9 — Kızılötesi TV Kumanda Devrimi, Adil Bosslar & Reklamsız VIP",
+        "subtitle": "Mi Box ve kızılötesi kumandalarda tam zıplama & duvar tırmanışı, gerçek gamepad ayrımı, tüm 200 bölümde dengeli boss savaşları ve %100 reklamsız VIP özgürlüğü hazır!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🛗", "title": "Tek Geçişli İpeksi Asansör & Yeraltı Kamerası", "desc": "Telefon, tablet, katlanabilir cihaz ve TV'de yeraltı görev odasına inip çıkarken kamera artık varışta ikinci kez kaymaz; geçiş tek seferde ipeksi tamamlanır." },
-            { "icon": "📺", "title": "TV Kumandası, Telefon Kolu & Gamepad Özgürlüğü", "desc": "Android TV'de indirirken oyun kolu zorunluluğu uyarısı çıkmaz; hem standart TV kumandası duvar zıplaması hem Bluetooth gamepad akıcılığı güçlendirildi." },
-            { "icon": "🎮", "title": "Philips & Tüm Smart TV'lerde Telefon Kumandası Rehberi", "desc": "Telefon Oyun Kolu başlangıç rehberi tüm akıllı TV'lerde güvenle açılır; 'Daha Sonra Hatırlat' veya 'Bir Daha Sorma' seçenekleriyle kolayca yönetilir." },
-            { "icon": "📱", "title": "iPhone Safari Yatay Düzen, Animasyon & Tam Ekran", "desc": "Telefon kumandasında tuşlar yatayda alt köşelere tam oturur; dikeyde dönen telefon rehberi ve her tarayıcıda Tam Ekran Aç / Kapat düğmesi eklendi." },
-            { "icon": "🛡️", "title": "Doğrulanmış Google Play Güncelleme Kontrolü", "desc": "Güncelleme penceresi yalnızca kullandığınız kanal ve cihaz için Google Play Store'da indirilmeye hazır sürüm doğrulandığında gösterilir." }
+            { "icon": "📺", "title": "Kızılötesi (IR) & Mi Box TV Kumanda Desteği", "desc": "Kızılötesi TV kumandalarında kısa basışlar tam güç zıplama sağlar; akıllı yay ve duvar tırmanışı yardımıyla yüksek duvarları zahmetsizce aşın." },
+            { "icon": "🎮", "title": "Doğru Gamepad Algılama & Tek Tuş Telefon Kolu", "desc": "TV ve ses kumandaları artık yanlışlıkla gamepad sanılmaz; yenilgi ve süre bitimi ekranlarında TV oyuncularına tek tuşla Telefon Oyun Kolu rehberi sunulur." },
+            { "icon": "⚔️", "title": "Tüm 200 Bölümde Dengeli Boss Savaşları & Süreler", "desc": "140. ve 150. bölümler dâhil tüm bölüm sonu canavarları dengeli hasar ve vuruş temposuna kavuştu; tüm bölümlerin geri sayım süreleri rahatlatıldı." },
+            { "icon": "👑", "title": "%100 Reklamsız VIP Pass Özgürlüğü", "desc": "VIP üyeler için sınırsız ücretsiz canlanma, sınırsız 2x zafer ödülü, reklamsız sandık ve zaman uzatma ayrıcalıkları hiçbir reklam tetiklenmeden anında çalışır." },
+            { "icon": "🪜", "title": "Bölüm 1 Başlangıç Desteği & Akıcı TV Performansı", "desc": "Bölüm 1 yüksek duvar geçişine yardımcı basamak eklendi, bas-basış duyarlılığı artırıldı ve Android TV ekran akışı daha da hızlandırıldı." }
         ]
     },
     "en": {
-        "title": "🚀 v1.8.8 — Silky Elevator Camera, TV Freedom & iPhone Gamepad",
-        "subtitle": "Enjoy single-pass underground elevator camera glides, hassle-free Android TV installs without controller warnings, Philips TV pairing prompts, and iPhone Safari landscape perfection!",
+        "title": "🚀 v1.8.9 — IR TV Remote Upgrade, Fair Bosses & Zero-Ad VIP",
+        "subtitle": "Enjoy full-height jumps & wall climbing on infrared/Mi Box TV remotes, accurate gamepad detection, rebalanced 200-level bosses, and 100% ad-free VIP freedom!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🛗", "title": "Single-Pass Silky Elevator Camera", "desc": "Descending or ascending underground mission elevators across phones, tablets, foldables, and TV now lands cleanly in one glide with zero double-transition snap." },
-            { "icon": "📺", "title": "Play Free on Android TV — Remote, Phone or Gamepad", "desc": "Removed unnecessary Play Store controller warnings on TV while refining TV remote wall jumps, dual-wall rebounds, and menu misclick shields." },
-            { "icon": "🎮", "title": "Reliable Philips & Smart TV Phone-Gamepad Guide", "desc": "The Phone Gamepad onboarding showcase appears reliably across Android TVs with clear 'Remind Me Later' and 'Don't Ask Again' controls." },
-            { "icon": "📱", "title": "iPhone Safari Landscape Lock, Prompt & Fullscreen", "desc": "Controller buttons stay anchored cleanly at the bottom corners in Safari landscape, joined by an animated rotate prompt and a Fullscreen toggle button." },
-            { "icon": "🛡️", "title": "Verified Google Play Update Alerts", "desc": "Update notices only appear when Google Play confirms an update is live for your device and channel — zero premature store prompts." }
+            { "icon": "📺", "title": "Infrared (IR) & Mi Box TV Remote Support", "desc": "Short taps on infrared TV remotes now deliver full-height jumps, smart landing arcs, and automatic wall-climb & chimney rebounds from Level 1 onward." },
+            { "icon": "🎮", "title": "Accurate Gamepad Detection & Quick Phone-Pad CTA", "desc": "TV remotes are no longer misread as gamepads; defeat, timeout, and victory screens offer TV remote players a one-click Phone Gamepad shortcut." },
+            { "icon": "⚔️", "title": "Balanced Boss Fights & Generous Timers (200 Levels)", "desc": "All campaign bosses—including Levels 140 and 150—now feature fair damage pacing and balanced stage timers so skilled players win comfortably." },
+            { "icon": "👑", "title": "100% Ad-Free VIP Pass Freedom", "desc": "VIP Pass delivers unlimited instant revives, unlimited 2x victory rewards, and clean ad-free chests without ever loading or showing an ad." },
+            { "icon": "🪜", "title": "Level 1 Helper Step & Snappier Android TV Flow", "desc": "Added a welcoming helper platform on Level 1's tall climb, boosted all-mode stomp comfort, and reduced TV menu blur for silk-smooth performance." }
         ]
     },
     "ko": {
-        "title": "🚀 v1.8.8 — 매끄러운 엘리베이터 카메라, TV 자유 조작 & iPhone 패드",
-        "subtitle": "단일 전환 엘리베이터 카메라, Android TV 컨트롤러 경고 제거, Philips TV 폰 게임패드 안내 및 iPhone Safari 가로 전체 화면을 만나보세요!",
+        "title": "🚀 v1.8.9 — 적외선 TV 리모컨 점프 혁명, 공정한 보스 & 무광고 VIP",
+        "subtitle": "Mi Box 및 적외선 TV 리모컨 완전 점프·벽 타기, 정확한 게임패드 구분, 200개 스테이지 보스 밸런스 개편 및 100% 광고 없는 VIP 혜택을 만나보세요!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🛗", "title": "한 번에 매끄러운 지하 엘리베이터 카메라", "desc": "스마트폰, 태블릿, 폴더블, TV에서 엘리베이터 이동 후 카메라가 다시 튀지 않고 한 번에 깔끔하게 도착합니다." },
-            { "icon": "📺", "title": "컨트롤러 경고 없는 Android TV 리모컨·패드 플레이", "desc": "TV 스토어의 불필요한 게임패드 필수 경고를 없애고, TV 리모컨 벽 점프 및 메뉴 실수 방지 보호를 정밀하게 다듬었습니다." },
-            { "icon": "🎮", "title": "Philips 등 모든 Android TV 폰 게임패드 안내", "desc": "TV 첫 화면에서 폰 게임패드 안내가 안정적으로 표시되며 '나중에 알림'과 '다시 묻지 않기'를 간편하게 고를 수 있습니다." },
-            { "icon": "📱", "title": "iPhone Safari 가로 하단 고정 · 회전 안내 · 전체 화면", "desc": "Safari 가로 모드에서 버튼이 하단 양쪽에 깔끔하게 고정되고, 가로 회전 애니메이션과 전체 화면 버튼이 추가되었습니다." },
-            { "icon": "🛡️", "title": "정확한 Google Play 업데이트 확인", "desc": "Google Play에 내 기기용 업데이트가 실제로 준비된 경우에만 안내 창을 띄워 오작동을 방지합니다." }
+            { "icon": "📺", "title": "적외선(IR) & Mi Box TV 리모컨 최적화", "desc": "적외선 리모컨의 짧은 입력으로도 완전한 높이의 점프가 나가며 스마트 착지 포물선과 벽 점프·오르기 보조가 자동 동작합니다." },
+            { "icon": "🎮", "title": "정확한 게임패드 감지 & 폰 게임패드 바로 연결", "desc": "TV 리모컨을 게임패드로 오인하지 않으며, TV 패배·시간 종료 화면에서 원클릭 폰 게임패드 연결 버튼을 제공합니다." },
+            { "icon": "⚔️", "title": "전 200 스테이지 보스 & 제한 시간 밸런스 조정", "desc": "140·150 스테이지를 포함한 모든 보스의 타격 템포와 피격 규칙을 공정하게 다듬고 스테이지 제한 시간을 넉넉히 늘렸습니다." },
+            { "icon": "👑", "title": "100% 광고 없는 VIP 패스 혜택", "desc": "VIP 회원은 무제한 즉시 부활, 무제한 2배 승리 보상, 상자 열기를 광고 로딩 없이 즉시 이용할 수 있습니다." },
+            { "icon": "🪜", "title": "스테이지 1 보조 발판 & 부드러운 TV 화면", "desc": "1스테이지 높은 벽 구간에 보조 발판을 추가하고 Android TV 화면 전환 부하를 줄여 더욱 쾌적해졌습니다." }
         ]
     },
     "ja": {
-        "title": "🚀 v1.8.8 — 滑らか昇降機カメラ・TV快適操作＆iPhoneパッド進化",
-        "subtitle": "一度で決まる昇降機カメラ、TVでのコントローラー不要警告の解消、Philips対応スマホゲームパッド案内、iPhone Safari横向き全画面対応を搭載！",
+        "title": "🚀 v1.8.9 — 赤外線TVリモコン操作革命・ボス調整＆完全広告なしVIP",
+        "subtitle": "Mi Box等の赤外線リモコンでのフルジャンプ＆壁登り、正確なゲームパッド判定、全200面ボス＆制限時間の再調整、100%広告なしVIPを実現！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🛗", "title": "1回で滑らかに着地する昇降機カメラ", "desc": "スマホ・タブレット・折りたたみ・TVで地下エリアへ昇降する際、到着後にカメラが二重に動く現象を解消しスムーズに追従します。" },
-            { "icon": "📺", "title": "TVリモコン・スマホ・ゲームパッドどれでも快適", "desc": "Android TVのストアインストール時の不要なゲームパッド必須警告を解消し、TVリモコンの壁ジャンプ操作もさらに磨きました。" },
-            { "icon": "🎮", "title": "Philips対応スマホゲームパッド案内", "desc": "各種Android TVで接続案内が確実に表示され、「あとで通知」「今後表示しない」で自由に選べます。" },
-            { "icon": "📱", "title": "iPhone Safari横向き固定・回転アニメ＆全画面", "desc": "Safari横向きでボタンを左下・右下へ確実に固定し、回転ガイドアニメと全画面切替ボタンを追加しました。" },
-            { "icon": "🛡️", "title": "確実なGoogle Play更新チェック", "desc": "ストアで実際にダウンロード可能な更新がある時だけ通知し、早すぎる案内を防ぎます。" }
+            { "icon": "📺", "title": "赤外線(IR)＆Mi Box TVリモコン完全対応", "desc": "短押しでもフルジャンプが決まり、安全着地カーブと自動壁キック・壁登りアシストで高所も軽快に乗り越えられます。" },
+            { "icon": "🎮", "title": "正確なコントローラー判定＆スマホパッド案内", "desc": "TVリモコンの誤認識を解消し、TV敗北・時間切れ画面にワンクリックのスマホゲームパッド案内を追加しました。" },
+            { "icon": "⚔️", "title": "全200ステージのボス難易度＆制限時間を適正化", "desc": "140・150面を含む全ボスのダメージ配分とテンポを再調整し、制限時間もゆとりある設定に見直しました。" },
+            { "icon": "👑", "title": "VIPパスの100%完全広告ゼロ体験", "desc": "無制限の即時復活・2倍報酬・宝箱ボーナスが広告の読み込みや表示なしでそのまま発動します。" },
+            { "icon": "🪜", "title": "ステージ1足場サポート＆TV描画の高速化", "desc": "1面高壁への補助足場追加に加え、Android TVでのメニュー描画負荷を軽減して滑らかに動作します。" }
         ]
     },
     "zh": {
-        "title": "🚀 v1.8.8 — 丝滑单程升降机镜头、TV 自由操控与 iPhone 手柄",
-        "subtitle": "修复升降机到达二次镜头回拉，消除 Android TV 手柄必填弹窗，完善 Philips 手机手柄引导及 iPhone Safari 横屏全屏体验！",
+        "title": "🚀 v1.8.9 — 红外电视遥控升级、全关卡Boss平衡与零广告VIP",
+        "subtitle": "全面支持小米盒子及红外电视遥控完整跳跃与爬墙、精准区分实体手柄、重调200关Boss与计时节奏，并确保VIP全程100%零广告！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🛗", "title": "一次到位的丝滑升降机与地下镜头", "desc": "无论是手机、平板、折叠屏还是电视，乘坐升降机抵达后镜头均一次稳稳到位，彻底消除二次滑动感。" },
-            { "icon": "📺", "title": "告别电视安装手柄限制与壁跳精调", "desc": "Android TV 下载安装不再提示必须连接实体手柄，电视遥控器、手机手柄和蓝牙手柄均可畅玩。" },
-            { "icon": "🎮", "title": "Philips 及全品牌电视手机手柄引导", "desc": "开机稳定展示手机手柄引导，支持“稍后提醒”与“不再提示”清晰选择。" },
-            { "icon": "📱", "title": "iPhone Safari 横屏边角锁定与全屏切换", "desc": "横屏时按键稳贴底部左右角落，新增横屏旋转动画提醒与全屏开关按钮。" },
-            { "icon": "🛡️", "title": "Google Play 精准更新校验", "desc": "仅当商店确认当前账号与渠道确有可用更新时才弹出更新提醒。" }
+            { "icon": "📺", "title": "红外(IR)与小米盒子电视遥控器精调", "desc": "轻按遥控器即可触发完整跳跃高度，智能落点弧线与自动蹬墙攀爬助你轻松越过所有高墙。" },
+            { "icon": "🎮", "title": "精准手柄识别与一键手机手柄引导", "desc": "彻底杜绝将电视遥控器误判为游戏手柄；电视端失败或超时界面一键推荐切换手机游戏手柄。" },
+            { "icon": "⚔️", "title": "全200关Boss战斗与倒计时公平重平衡", "desc": "含第140与150关在内的全Boss伤害上限与节奏全面优化，关卡限时更加宽裕合理。" },
+            { "icon": "👑", "title": "VIP通行证100%真零广告自由", "desc": "VIP会员可畅享无限免费复活、无限双倍通关奖励与免广告宝箱，绝不加载或弹出任何广告。" },
+            { "icon": "🪜", "title": "第1关新手辅助台阶与电视流畅优化", "desc": "在第1关高墙前新增贴心辅助平台，并优化电视界面流畅度与踩怪容错体验。" }
         ]
     },
     "ru": {
-        "title": "🚀 v1.8.8 — Плавный лифт, свобода на TV и геймпад iPhone Safari",
-        "subtitle": "Идеальная камера лифта без повтора, установка на Android TV без обязательного геймпада, гид на Philips TV и горизонтальный полный экран в Safari!",
+        "title": "🚀 v1.8.9 — Прорыв ИК-пультов ТВ, честные боссы и VIP без рекламы",
+        "subtitle": "Полноценные прыжки и лазание по стенам с ИК-пультами (включая Mi Box), точное распознавание геймпадов, баланс 200 уровней и 100% VIP без рекламы!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🛗", "title": "Единый плавный переход камеры лифта", "desc": "На телефонах, планшетах, складных экранах и TV камера после спуска или подъёма сразу остаётся на месте без повторного скачка." },
-            { "icon": "📺", "title": "Игра на Android TV без обязательного геймпада", "desc": "Убрано предупреждение Play Store об обязательном контроллере — удобно играть обычным пультом ТВ, телефоном или геймпадом." },
-            { "icon": "🎮", "title": "Стабильная подсказка пульта на Philips и Android TV", "desc": "Приветственное окно телефонного геймпада чётко появляется с кнопками «Напомнить позже» и «Больше не спрашивать»." },
-            { "icon": "📱", "title": "Горизонтальная раскладка и полный экран в Safari", "desc": "Кнопки на iPhone Safari закреплены в нижних углах; добавлены анимация поворота и кнопка полного экрана." },
-            { "icon": "🛡️", "title": "Честная проверка обновлений Google Play", "desc": "Уведомление об обновлении показывается только тогда, когда новая версия реально готова к загрузке." }
+            { "icon": "📺", "title": "Поддержка ИК-пультов ТВ и Mi Box", "desc": "Даже короткое нажатие даёт полный прыжок, умную дугу приземления и уверенный отскок и подъём по стенам." },
+            { "icon": "🎮", "title": "Точное определение геймпадов и пульт-телефон", "desc": "Обычные пульты больше не путаются с геймпадами; на экранах поражения и таймера ТВ есть быстрый запуск мобильного контроллера." },
+            { "icon": "⚔️", "title": "Честные боссы и таймеры во всех 200 уровнях", "desc": "Сбалансирован урон и темп атак всех боссов (включая уровни 140 и 150) и увеличены таймеры уровней." },
+            { "icon": "👑", "title": "VIP-пропуск: 100% свобода без рекламы", "desc": "Безлимитные мгновенные возрождения, 2x награды, сундуки и бонусы для VIP без единого рекламного ролика." },
+            { "icon": "🪜", "title": "Помощь на 1-м уровне и высокая плавность TV", "desc": "Добавлена вспомогательная ступень у высокой стены на 1-м уровне и снижена нагрузка на меню Android TV." }
         ]
     },
     "it": {
-        "title": "🚀 v1.8.8 — Ascensore Fluido, Libertà TV & Gamepad iPhone Safari",
-        "subtitle": "Transizione singola della visuale ascensore, installazione Android TV senza obbligo gamepad, guida Philips TV e layout orizzontale perfetto su iPhone Safari!",
+        "title": "🚀 v1.8.9 — Telecomandi IR TV, Boss Bilanciati & VIP Zero Pubblicità",
+        "subtitle": "Salti completi e scalata pareti su telecomandi a infrarossi (Mi Box inclusa), riconoscimento reale dei gamepad, boss di 200 livelli ribilanciati e VIP 100% senza pubblicità!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🛗", "title": "Visuale Ascensore Fluida in Un Solo Movimento", "desc": "Su telefoni, tablet, pieghevoli e TV la telecamera non ripete più lo scorrimento all'arrivo dell'ascensore." },
-            { "icon": "📺", "title": "Nessun Avviso Gamepad Obbligatorio su Android TV", "desc": "Puoi installare e giocare su TV con telecomando, smartphone o controller Bluetooth senza blocchi nello Store." },
-            { "icon": "🎮", "title": "Guida Gamepad Telefono Affidabile su Philips TV", "desc": "L'invito iniziale appare in modo affidabile con le opzioni chiare 'Ricordamelo dopo' e 'Non chiedere più'." },
-            { "icon": "📱", "title": "Comandi Ancorati & Schermo Intero su iPhone Safari", "desc": "Pulsanti ben posizionati negli angoli inferiori in orizzontale, promemoria animato e tasto schermo intero sempre visibile." },
-            { "icon": "🛡️", "title": "Verifica Aggiornamenti Google Play Reale", "desc": "L'avviso di aggiornamento compare solo quando la nuova versione è davvero disponibile sullo Store." }
+            { "icon": "📺", "title": "Supporto Telecomandi Infrarossi (IR) & Mi Box", "desc": "Anche i tocchi rapidi ora offrono salti completi, traiettorie sicure e rimbalzi automatici sulle pareti fin dal Livello 1." },
+            { "icon": "🎮", "title": "Rilevamento Gamepad Reale & Tasto Pad Telefono", "desc": "I telecomandi TV non vengono più scambiati per gamepad; schermate di sconfitta e timer su TV offrono l'accesso rapido al controller su telefono." },
+            { "icon": "⚔️", "title": "Boss & Timer Ribilanciati su Tutti i 200 Livelli", "desc": "Ritmo dei danni e tempi di sfida ribilanciati su tutti i boss, inclusi i livelli 140 e 150." },
+            { "icon": "👑", "title": "VIP Pass 100% Senza Pubblicità", "desc": "Rinascite istantanee illimitate, ricompense 2x e forzieri senza mai caricare o mostrare alcun annuncio." },
+            { "icon": "🪜", "title": "Gradino Aiuto Livello 1 & TV Più Fluida", "desc": "Aggiunto un gradino ausiliario alla salita iniziale del Livello 1 e migliorata la fluidità dei menu su Android TV." }
         ]
     },
     "es": {
-        "title": "🚀 v1.8.8 — Ascensor Fluido, Libertad TV y Mando iPhone Safari",
-        "subtitle": "Cámara de ascensor en una sola pasada, Android TV sin aviso de mando obligatorio, guía en TV Philips y botones anclados + pantalla completa en iPhone Safari!",
+        "title": "🚀 v1.8.9 — Mandos IR de TV, Jefes Justos y VIP 100% Sin Anuncios",
+        "subtitle": "¡Saltos completos y escalada en mandos infrarrojos (como Mi Box), detección precisa de gamepads, jefes y tiempos reequilibrados en 200 niveles y VIP libre de anuncios!",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🛗", "title": "Cámara de Ascensor en Una Sola Transición", "desc": "En móviles, tablets, plegables y TV la cámara encuadra la planta de llegada en un único movimiento suave sin repetir el desplazamiento." },
-            { "icon": "📺", "title": "Android TV Libre Sin Exigir Mando Físico", "desc": "Se elimina el aviso de Google Play que exigía mando al instalar en TV; juega con mando de TV, móvil o gamepad." },
-            { "icon": "🎮", "title": "Guía de Mando Móvil Fiable en Philips y Android TV", "desc": "El aviso inicial aparece de forma fiable con opciones claras de 'Recordar más tarde' y 'No volver a preguntar'." },
-            { "icon": "📱", "title": "iPhone Safari Horizontal, Rotación y Pantalla Completa", "desc": "Botones fijados en las esquinas inferiores, recordatorio animado para girar el móvil y botón de pantalla completa." },
-            { "icon": "🛡️", "title": "Comprobación Oficial en Google Play", "desc": "Solo muestra aviso de actualización cuando Google Play confirma que está disponible para tu cuenta y canal." }
+            { "icon": "📺", "title": "Soporte Real para Mandos Infrarrojos (IR) y Mi Box", "desc": "Las pulsaciones cortas logran el salto completo, con arco inteligente y asistencia automática de rebote y escalada en muros." },
+            { "icon": "🎮", "title": "Detección Precisa de Gamepad y Acceso al Mando Móvil", "desc": "Los mandos de TV ya no se confunden con gamepads; las pantallas de derrota y tiempo agotado muestran acceso rápido al Mando en el Teléfono." },
+            { "icon": "⚔️", "title": "Jefes y Tiempos Equilibrados en los 200 Niveles", "desc": "Daño justo, ritmo de combate fluido y contadores más amplios en todos los jefes, incluidos los niveles 140 y 150." },
+            { "icon": "👑", "title": "Libertad VIP 100% Sin Anuncios", "desc": "Resurrecciones instantáneas ilimitadas, recompensas 2x y cofres sin cargar ni mostrar publicidad en ningún momento." },
+            { "icon": "🪜", "title": "Escalón de Ayuda Nivel 1 y Mayor Fluidez en TV", "desc": "Añadido escalón auxiliar en la gran pared del Nivel 1 junto a menús aún más fluidos en Android TV." }
         ]
     },
     "fr": {
-        "title": "🚀 v1.8.8 — Ascenseur Fluide, Liberté TV & Manette iPhone Safari",
-        "subtitle": "Caméra d'ascenseur en un seul glissement, Android TV sans alerte manette obligatoire, guide Philips TV et ergonomie horizontale + plein écran sur iPhone Safari !",
+        "title": "🚀 v1.8.9 — Télécommandes IR TV, Boss Équilibrés & VIP Zéro Pub",
+        "subtitle": "Sauts complets et escalade murale avec télécommandes infrarouges (Mi Box), détection exacte des manettes, boss des 200 niveaux rééquilibrés et VIP 100 % sans publicité !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🛗", "title": "Caméra d'Ascenseur Fluide en Un Seul Trajet", "desc": "Sur téléphone, tablette, pliable et TV, la caméra se stabilise sans jamais rejouer la transition après l'arrivée." },
-            { "icon": "📺", "title": "Jeu Libre sur Android TV Sans Manette Requise", "desc": "Finie l'alerte Play Store imposant une manette sur TV ; jouez avec télécommande TV, manette mobile ou gamepad." },
-            { "icon": "🎮", "title": "Invite Manette Mobile Fiable sur Philips & Smart TV", "desc": "L'accueil initial s'affiche de manière fiable avec 'Rappeler plus tard' et 'Ne plus demander'." },
-            { "icon": "📱", "title": "iPhone Safari Paysage, Rotation Animée & Plein Écran", "desc": "Touches ancrées dans les coins inférieurs, rappel animé de rotation et bouton Plein Écran toujours accessible." },
-            { "icon": "🛡️", "title": "Vérification Officielle Google Play", "desc": "Les avis de mise à jour n'apparaissent que lorsque Google Play confirme leur disponibilité réelle." }
+            { "icon": "📺", "title": "Compatibilité Télécommandes Infrarouges (IR) & Mi Box", "desc": "Un appui court suffit pour un saut maximal, guidé par un arc d'atterrissage sûr et l'assistance murale automatique." },
+            { "icon": "🎮", "title": "Détection Exacte des Manettes & Raccourci Manette Mobile", "desc": "Les télécommandes TV ne sont plus prises pour des manettes ; les écrans de défaite et temps écoulé sur TV offrent le bouton Manette sur Téléphone." },
+            { "icon": "⚔️", "title": "Boss & Chronos Rééquilibrés sur les 200 Niveaux", "desc": "Cadence de dégâts juste et temps élargis pour tous les boss, dont les niveaux 140 et 150." },
+            { "icon": "👑", "title": "Pass VIP 100 % Sans Publicité", "desc": "Réanimations gratuites illimitées, récompenses x2 et coffres instantanés sans jamais charger ni afficher de pub." },
+            { "icon": "🪜", "title": "Marche d'Aide Niveau 1 & Fluidité Android TV", "desc": "Une plateforme d'aide facilite le grand mur du Niveau 1 avec des menus TV encore plus réactifs." }
         ]
     }
 };
