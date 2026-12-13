@@ -1047,6 +1047,9 @@ function createLevelData(levelIndex) {
             signs.push({ x: 44.5 * TILE_SIZE, y: 12 * TILE_SIZE - 55, text: "Duvara Zıpla -> Duvardan Sek! (Wall Jump)" });
 
             addGround(47, 5, 2, 7, 'wall');
+            addGround(43.8, 9.2, 2.2, 0.7, 'platform');
+            coins.push({ x: 44.9 * TILE_SIZE, y: 7.6 * TILE_SIZE, type: 'coin' });
+            coins.push({ x: 46.1 * TILE_SIZE, y: 6.2 * TILE_SIZE, type: 'coin' });
             addGround(52, 4, 2, 6, 'wall');
             for (let i = 0; i < 4; i++) {
                 coins.push({ x: 50.5 * TILE_SIZE, y: (9 - i * 1.2) * TILE_SIZE, type: 'coin' });
