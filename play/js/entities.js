@@ -1540,7 +1540,7 @@ class AbyssBoss {
             if (this.timer <= 0) {
                 this.vx = 0;
                 const baseSlams = Math.min(3, 1 + Math.floor(this.bossType / 4));
-                this.slamsRemaining = baseSlams + (isEnraged ? 1 : 0);
+                this.slamsRemaining = Math.min(3, baseSlams + (isEnraged ? 1 : 0));
                 window.sfx.bossRoar();
                 this.enterState('telegraph_slam', 38, "⚠️ ZIPLAMA & ŞOK DALGASI GELİYOR!");
             }
@@ -1860,20 +1860,40 @@ class AbyssBoss {
         }
     }
 
+    getWindowDamageCap() {
+        return Math.max(3, Math.min(14, Math.ceil((this.maxHp || 10) / 6.5)));
+    }
+
+    resolveHitDamage(source = "fireball") {
+        const m = this.maxHp || 10;
+        if (source === "stomp") return Math.max(3, Math.ceil(m / 8));
+        if (source === "slam") return Math.max(2, Math.ceil(m / 10));
+        return Math.max(1, Math.ceil(m / 20));
+    }
+
     takeDamage(amount, game, isStomp = false) {
-        if (this.invuln > 0 || this.dead) return false;
+        if (this.invuln > 0 || this.dead) return 0;
 
         if (this.shieldActive) {
             window.sfx.blockHit();
             this.invuln = 10;
             game.spawnParticles(this.x + this.w / 2, this.y + 30, 8, "#ffd166", 3);
             game.floatingTexts.push(new FloatingText(this.x + this.w / 2, this.y - 10, "🛡 KALKANLI! YORULMASINI BEKLE!", "#ffd166"));
-            return false;
+            return 0;
         }
 
-        this.hp = Math.max(0, this.hp - amount);
-        this.invuln = 18;
-        this.hitsTakenInWindow += amount;
+        const cap = this.getWindowDamageCap();
+        const remaining = Math.max(0, cap - (this.hitsTakenInWindow || 0));
+        if (remaining <= 0) {
+            this.shieldActive = true;
+            this.enterState('shield_patrol', 58, "🛡 KALKAN YENİLENDİ! DİKKAT!");
+            return 0;
+        }
+
+        const applied = Math.min(Math.max(1, Math.round(amount)), remaining);
+        this.hp = Math.max(0, this.hp - applied);
+        this.invuln = 14;
+        this.hitsTakenInWindow = (this.hitsTakenInWindow || 0) + applied;
         window.sfx.bossHit();
         game.shakeScreen(10);
         game.spawnParticles(this.x + this.w / 2, this.y + 25, 14, "#06d6a0", 4.5);
@@ -1883,6 +1903,11 @@ class AbyssBoss {
             this.shockwaves = [];
             this.warnings = [];
             this.afterimages = [];
+            if (game && game.levelTimeLimitSec > 0) {
+                // Freeze countdown once boss is slain so fleeing Troll portals never cause post-kill time_expired
+                game.levelTimeLimitSec = 0;
+                game.levelTimeLeftSec = 0;
+            }
             window.sfx.victory();
             game.shakeScreen(18);
             game.spawnParticles(this.x + this.w / 2, this.y + this.h / 2, 24, "#ff2a85", 5.5);
@@ -1896,7 +1921,7 @@ class AbyssBoss {
             game.addEmeralds(20, true);
             game.addCrystals(10, true);
             if (typeof game.addGoldCoins === "function") game.addGoldCoins(15, true);
-            return true;
+            return applied;
         }
 
         // Act II Bosses (21..25) Phase Transitions at 60% & 30% HP
@@ -1907,7 +1932,7 @@ class AbyssBoss {
                 game.shakeScreen(12);
                 game.floatingTexts.push(new FloatingText(this.x + this.w / 2, this.y - 18, "🔥 FAZ 2 ÖFKE PATLAMASI!", "#ffd166"));
                 this.triggerSpecialTelegraph(game.player, game, true);
-                return true;
+                return applied;
             }
             if (!this.phase30Triggered && this.hp <= this.maxHp * 0.3) {
                 this.phase30Triggered = true;
@@ -1915,15 +1940,15 @@ class AbyssBoss {
                 game.shakeScreen(16);
                 game.floatingTexts.push(new FloatingText(this.x + this.w / 2, this.y - 18, "⚡ NİHAİ FAZ 3!", "#ff2a85"));
                 this.triggerSpecialTelegraph(game.player, game, true);
-                return true;
+                return applied;
             }
         }
 
-        if (isStomp || this.hitsTakenInWindow >= 3) {
+        if (isStomp || this.hitsTakenInWindow >= cap) {
             this.shieldActive = true;
             this.enterState('shield_patrol', 58, "🛡 KALKAN YENİLENDİ! DİKKAT!");
         }
-        return true;
+        return applied;
     }
 
     draw(ctx) {
@@ -2602,6 +2627,21 @@ class Player {
         this.animTime = 0;
         this._moveHoldTicks = 0;
         this._moveHoldDir = 0;
+        this._tvWallAssistMode = "";
+        this._tvWallAssistDir = 0;
+        this._tvWallAssistDelay = 0;
+        this._tvWallAssistFrames = 0;
+        this._tvWallMantleFrames = 0;
+        this._tvWallTopY = Infinity;
+    }
+
+    clearTvWallAssist() {
+        this._tvWallAssistMode = "";
+        this._tvWallAssistDir = 0;
+        this._tvWallAssistDelay = 0;
+        this._tvWallAssistFrames = 0;
+        this._tvWallMantleFrames = 0;
+        this._tvWallTopY = Infinity;
     }
 
     tryDash(game) {
@@ -2610,6 +2650,7 @@ class Player {
         this.dashTimer = 11;
         this.dashCooldown = this.dashCooldownMax;
         this.isGroundSlamming = false;
+        this.clearTvWallAssist();
         this.ridingPlatform = null;
         this.vx = this.facing * 14.5;
         this.vy = 0;
@@ -2624,6 +2665,7 @@ class Player {
         if (!game || typeof game.isAbilityUnlocked !== "function" || !game.isAbilityUnlocked("slam")) return false;
         if (this.onGround || this.isGroundSlamming || this.inReverseGravity) return false;
         this.isGroundSlamming = true;
+        this.clearTvWallAssist();
         this.dashTimer = 0;
         this.vx *= 0.25;
         this.vy = 20.5;
@@ -2668,6 +2710,7 @@ class Player {
         game.spawnParticles(this.x + this.w / 2, this.y + this.h / 2, 20, "#ff2a85", 4);
 
         if (this.hp <= 0) {
+            this.clearTvWallAssist();
             game.handlePlayerDeath(reason);
         }
     }
@@ -2805,25 +2848,6 @@ class Player {
             return;
         }
 
-        // Proactive wall proximity sensor (4px left/right) so wall climbing works reliably while holding left/right
-        if (!this.onGround) {
-            for (const s of allSolids) {
-                if (this.y + this.h - 4 > s.y && this.y + 4 < s.y + s.h) {
-                    if (Math.abs((this.x + this.w) - s.x) <= 4) {
-                        this.onWall = 1;
-                        this.lastWallDir = 1;
-                        this.wallCoyoteTimer = 9;
-                        break;
-                    } else if (Math.abs(this.x - (s.x + s.w)) <= 4) {
-                        this.onWall = -1;
-                        this.lastWallDir = -1;
-                        this.wallCoyoteTimer = 9;
-                        break;
-                    }
-                }
-            }
-        }
-
         const isIce = this.onGround && this.currentSurface === 'ice';
         const isBoost = this.onGround && this.currentSurface === 'boost';
         const tvMod = window.MarinextTV;
@@ -2834,11 +2858,76 @@ class Player {
                 : (isTvDeviceMode && (tvMod.inputMode || "tv_remote") === "tv_remote" && tvMod.tvRemoteAssistMode !== "classic")
         );
         const coyoteFrames = tvRemoteAssist ? 10 : 7;
+        const wallCoyoteFrames = tvRemoteAssist ? 16 : 9;
+        const downHeld = Boolean(input.down || (tvMod && tvMod._nativeKeys && tvMod._nativeKeys.DPAD_DOWN));
+
+        // Proactive wall proximity sensor (4px left/right) so wall climbing works reliably while holding left/right
+        if (!this.onGround) {
+            for (const s of allSolids) {
+                if (this.y + this.h - 4 > s.y && this.y + 4 < s.y + s.h) {
+                    if (Math.abs((this.x + this.w) - s.x) <= 4) {
+                        this.onWall = 1;
+                        this.lastWallDir = 1;
+                        this.wallCoyoteTimer = wallCoyoteFrames;
+                        break;
+                    } else if (Math.abs(this.x - (s.x + s.w)) <= 4) {
+                        this.onWall = -1;
+                        this.lastWallDir = -1;
+                        this.wallCoyoteTimer = wallCoyoteFrames;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (!tvRemoteAssist || this.onGround || downHeld) {
+            this.clearTvWallAssist();
+        } else if (this._tvWallAssistDir !== 0 && ((this._tvWallAssistDir === 1 && input.left) || (this._tvWallAssistDir === -1 && input.right))) {
+            this.clearTvWallAssist();
+        }
+
         const surfSpeedFactor = isBoost ? 1.48 : (isIce ? 1.18 : 1.0);
         const waterSpeedFactor = this.inUnderwater ? 0.88 : 1.0;
         const maxSpeed = (this.speedTimer > 0 ? 7.0 : 5.2) * this.speedMult * surfSpeedFactor * waterSpeedFactor;
 
-        const wantDir = input.left ? -1 : (input.right ? 1 : 0);
+        let effLeft = Boolean(input.left);
+        let effRight = Boolean(input.right);
+        if (!effLeft && !effRight && tvRemoteAssist) {
+            if (this._tvWallMantleFrames > 0 && this._tvWallAssistDir !== 0) {
+                this._tvWallMantleFrames--;
+                if (this._tvWallAssistDir < 0) effLeft = true;
+                else effRight = true;
+                if (this._tvWallMantleFrames <= 0) {
+                    this.clearTvWallAssist();
+                }
+            } else if (this._tvWallAssistMode === "same" && this._tvWallAssistDir !== 0) {
+                if (this._tvWallAssistDelay > 0) {
+                    this._tvWallAssistDelay--;
+                } else if (this._tvWallAssistFrames > 0) {
+                    this._tvWallAssistFrames--;
+                    if (this._tvWallAssistDir < 0) effLeft = true;
+                    else effRight = true;
+                    if (this._tvWallAssistFrames <= 0) {
+                        this._tvWallAssistMode = "";
+                    }
+                } else {
+                    this._tvWallAssistMode = "";
+                }
+            } else if (this._tvWallAssistMode === "chimney" && this._tvWallAssistDir !== 0) {
+                if (this._tvWallAssistFrames > 0) {
+                    this._tvWallAssistFrames--;
+                    if (this._tvWallAssistDir < 0) effLeft = true;
+                    else effRight = true;
+                    if (this._tvWallAssistFrames <= 0) {
+                        this._tvWallAssistMode = "";
+                    }
+                } else {
+                    this._tvWallAssistMode = "";
+                }
+            }
+        }
+
+        const wantDir = effLeft ? -1 : (effRight ? 1 : 0);
         if (wantDir !== 0) {
             if (wantDir === this._moveHoldDir) {
                 this._moveHoldTicks = Math.min(30, (this._moveHoldTicks || 0) + 1);
@@ -2852,20 +2941,20 @@ class Player {
         }
 
         const airAccelBase = 0.75 + (this.airControlBonus || 0);
-        const tvGroundRamp = isTvDeviceMode ? (0.50 + 0.50 * Math.min(1, Math.max(0, this._moveHoldTicks - 1) / 5)) : 1.0;
-        const tvAirRamp = isTvDeviceMode ? (0.62 + 0.38 * Math.min(1, Math.max(0, this._moveHoldTicks - 1) / 5)) : 1.0;
+        const tvGroundRamp = tvRemoteAssist ? (0.55 + 0.45 * Math.min(1, Math.max(0, this._moveHoldTicks - 1) / 4)) : 1.0;
+        const tvAirRamp = tvRemoteAssist ? (0.68 + 0.32 * Math.min(1, Math.max(0, this._moveHoldTicks - 1) / 4)) : 1.0;
         const baseAccel = this.onGround
             ? (isIce ? 0.38 : (isBoost ? 1.35 : 0.95)) * tvGroundRamp
             : airAccelBase * tvAirRamp;
         const accel = baseAccel * this.speedMult;
-        const groundFriction = isIce ? 0.965 : (isTvDeviceMode ? 0.70 : 0.78);
-        const airFriction = tvRemoteAssist ? 0.88 : (isTvDeviceMode ? 0.83 : 0.86);
+        const groundFriction = isIce ? 0.965 : (tvRemoteAssist ? 0.72 : 0.78);
+        const airFriction = tvRemoteAssist ? 0.89 : 0.86;
         const friction = this.onGround ? groundFriction : airFriction;
 
-        if (input.left) {
+        if (effLeft) {
             this.vx = Math.max(this.vx - accel, -maxSpeed);
             this.facing = -1;
-        } else if (input.right) {
+        } else if (effRight) {
             this.vx = Math.min(this.vx + accel, maxSpeed);
             this.facing = 1;
         } else {
@@ -2873,7 +2962,7 @@ class Player {
             if (!isIce && Math.abs(this.vx) < 0.1) this.vx = 0;
             else if (isIce && Math.abs(this.vx) < 0.03) this.vx = 0;
         }
-        if (isBoost && (input.left || input.right)) {
+        if (isBoost && (effLeft || effRight)) {
             this.vx = Math.max(-maxSpeed, Math.min(maxSpeed, this.vx + this.facing * 0.35));
         }
 
@@ -2911,31 +3000,59 @@ class Player {
                 const recentTowardWall = Boolean(
                     tvMod
                     && typeof tvMod.hasRecentRemoteDir === "function"
-                    && tvMod.hasRecentRemoteDir(activeWallDir, 450)
+                    && tvMod.hasRecentRemoteDir(activeWallDir, tvRemoteAssist ? 650 : 450)
                 );
-                const pressingTowardWall = (activeWallDir === 1 && (input.right || recentTowardWall))
-                    || (activeWallDir === -1 && (input.left || recentTowardWall));
+                const pressingAwayFromWall = (activeWallDir === 1 && input.left) || (activeWallDir === -1 && input.right);
+                let wallTopY = Infinity;
                 let hasOppositeWall = false;
                 const pTop = this.y + 4;
                 const pBot = this.y + this.h - 4;
                 for (let i = 0; i < allSolids.length; i++) {
                     const s = allSolids[i];
                     if (!s || s.y + s.h <= pTop || s.y >= pBot) continue;
+                    if (activeWallDir === 1 && Math.abs((this.x + this.w) - s.x) <= 8) {
+                        wallTopY = Math.min(wallTopY, s.y);
+                    } else if (activeWallDir === -1 && Math.abs(this.x - (s.x + s.w)) <= 8) {
+                        wallTopY = Math.min(wallTopY, s.y);
+                    }
                     const gap = activeWallDir === 1 ? (this.x - (s.x + s.w)) : (s.x - (this.x + this.w));
                     if (gap >= 10 && gap <= 220) {
                         hasOppositeWall = true;
-                        break;
                     }
                 }
+                const pressingTowardWall = (activeWallDir === 1 && (input.right || recentTowardWall))
+                    || (activeWallDir === -1 && (input.left || recentTowardWall))
+                    || (tvRemoteAssist && !hasOppositeWall && !pressingAwayFromWall);
                 const isClimbingSameWall = pressingTowardWall && !hasOppositeWall;
                 this.vy = -gravDir * (isClimbingSameWall ? 14.2 : 13.6);
-                this.vx = isClimbingSameWall ? (-activeWallDir * 2.6) : (-activeWallDir * 6.8);
+                this.vx = isClimbingSameWall ? (-activeWallDir * 2.6) : (-activeWallDir * (tvRemoteAssist ? 7.6 : 6.8));
                 this.facing = isClimbingSameWall ? activeWallDir : -activeWallDir;
                 this.jumpsLeft = maxJumpsNow - 1;
                 this.onWall = 0;
                 this.wallCoyoteTimer = 0;
                 this.jumpBuffer = 0;
                 this.isGroundSlamming = false;
+                if (tvRemoteAssist && !pressingAwayFromWall) {
+                    if (isClimbingSameWall) {
+                        this._tvWallAssistMode = "same";
+                        this._tvWallAssistDir = activeWallDir;
+                        this._tvWallAssistDelay = 7;
+                        this._tvWallAssistFrames = 16;
+                        this._tvWallMantleFrames = 0;
+                        this._tvWallTopY = wallTopY;
+                    } else if (hasOppositeWall) {
+                        this._tvWallAssistMode = "chimney";
+                        this._tvWallAssistDir = -activeWallDir;
+                        this._tvWallAssistDelay = 0;
+                        this._tvWallAssistFrames = 18;
+                        this._tvWallMantleFrames = 0;
+                        this._tvWallTopY = Infinity;
+                    } else {
+                        this.clearTvWallAssist();
+                    }
+                } else {
+                    this.clearTvWallAssist();
+                }
                 triggerPhaseFlip();
                 window.sfx.wallJump();
                 game.spawnParticles(
@@ -2957,12 +3074,21 @@ class Player {
             }
         }
 
+        const isIrPulseJump = Boolean(
+            tvRemoteAssist && tvMod && (
+                tvMod._remoteTransport === "tv_ir_pulse" ||
+                (tvMod._lastJumpPressDurMs > 0 && tvMod._lastJumpPressDurMs < 120)
+            )
+        );
         if (!input.jumpHeld && (this.springBoostTimer || 0) <= 0) {
             if (!tvRemoteAssist && this.vy * gravDir < -5.0) {
                 this.vy *= 0.75;
-            } else if (tvRemoteAssist && this.vy * gravDir < -8.5) {
+            } else if (tvRemoteAssist && !isIrPulseJump && this.vy * gravDir < -8.5) {
                 this.vy *= 0.88;
             }
+        }
+        if (tvRemoteAssist && downHeld && !this.onGround && !this.isGroundSlamming && this.vy * gravDir < -2.0) {
+            this.vy *= 0.65;
         }
 
         if (input.firePressed) {
@@ -2993,7 +3119,7 @@ class Player {
         }
         const maxFall = this.isGroundSlamming
             ? 22.0
-            : ((this.onWall !== 0 && !movingAgainstGrav) ? 2.8 : (isGlidingNow ? 4.2 : (this.inUnderwater ? 6.0 : (this.inLowGravity ? 8.5 : 13.8))));
+            : ((this.onWall !== 0 && !movingAgainstGrav) ? (tvRemoteAssist ? 1.6 : 2.8) : (isGlidingNow ? 4.2 : (this.inUnderwater ? 6.0 : (this.inLowGravity ? 8.5 : 13.8))));
         this.vy = gravDir > 0
             ? Math.min(this.vy + gravMag, maxFall)
             : Math.max(this.vy - gravMag, -maxFall);
@@ -3016,13 +3142,13 @@ class Player {
                         this.x = s.x - this.w;
                         this.onWall = 1;
                         this.lastWallDir = 1;
-                        this.wallCoyoteTimer = 9;
+                        this.wallCoyoteTimer = wallCoyoteFrames;
                         this.vx = 0;
                     } else if (this.vx < 0 && prevX >= s.x + s.w - 6) {
                         this.x = s.x + s.w;
                         this.onWall = -1;
                         this.lastWallDir = -1;
-                        this.wallCoyoteTimer = 9;
+                        this.wallCoyoteTimer = wallCoyoteFrames;
                         this.vx = 0;
                     }
                     continue;
@@ -3032,16 +3158,32 @@ class Player {
                     this.x = s.x - this.w;
                     this.onWall = 1;
                     this.lastWallDir = 1;
-                    this.wallCoyoteTimer = 9;
+                    this.wallCoyoteTimer = wallCoyoteFrames;
                     this.vx = 0;
                 } else if (this.vx < 0 && prevX >= s.x + s.w - horizTol) {
                     this.x = s.x + s.w;
                     this.onWall = -1;
                     this.lastWallDir = -1;
-                    this.wallCoyoteTimer = 9;
+                    this.wallCoyoteTimer = wallCoyoteFrames;
                     this.vx = 0;
                 }
             }
+        }
+
+        // Ledge-mantle & wall-contact handoff for 60Hz deterministic TV wall assist
+        if (tvRemoteAssist && this._tvWallAssistMode === "same" && this._tvWallAssistDir !== 0) {
+            if (!this.inReverseGravity && this._tvWallTopY < Infinity && (this.y + this.h) <= this._tvWallTopY + 14) {
+                this._tvWallMantleFrames = 10;
+                this._tvWallAssistMode = "";
+                this._tvWallAssistFrames = 0;
+                this._tvWallAssistDelay = 0;
+            } else if (this.onWall === this._tvWallAssistDir) {
+                this._tvWallAssistMode = "";
+                this._tvWallAssistFrames = 0;
+                this._tvWallAssistDelay = 0;
+            }
+        } else if (tvRemoteAssist && this._tvWallAssistMode === "chimney" && this.onWall === this._tvWallAssistDir) {
+            this.clearTvWallAssist();
         }
 
         // Phase D: Swept vertical landing & moving-platform rider attachment
