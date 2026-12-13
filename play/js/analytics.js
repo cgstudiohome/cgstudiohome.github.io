@@ -124,8 +124,9 @@
             if (isPadInput && tv && tv.activeGamepadName) {
                 ctx.gamepad_name = String(tv.activeGamepadName).slice(0, 64);
             }
-            if (isPadInput && tv && tv._padTransport) {
-                ctx.pad_transport = String(tv._padTransport).slice(0, 36);
+            const transportVal = tv && (tv._padTransport || (inputMode === 'tv_remote' ? tv._remoteTransport : ''));
+            if ((isPadInput || inputMode === 'tv_remote') && transportVal) {
+                ctx.pad_transport = String(transportVal).slice(0, 36);
             }
             return ctx;
         },
