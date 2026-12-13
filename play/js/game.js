@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 85;
-const MARINEXT_APP_VERSION_NAME = "1.8.8";
+const MARINEXT_APP_VERSION_CODE = 86;
+const MARINEXT_APP_VERSION_NAME = "1.8.9";
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
 
@@ -1720,7 +1720,8 @@ class Game {
             verifiedOnline: false
         };
         this.billingCatalog = { ready: false, products: {} };
-        this.vipReviveUsedInLevel = false;
+        this._vipExpiryGraceUntil = 0;
+        this._pendingVipExpiryFinalize = false;
         this.vipDailySkipDate = "";
         this.vipDailySkipUsed = 0;
         this.vipDailySalaryDate = "";
@@ -1737,7 +1738,9 @@ class Game {
         this._splashDismissed = false;
         this.initBillingSystem();
 
-        setTimeout(() => this.initAdMob(), 1200);
+        setTimeout(() => {
+            if (!this.hasVipPass()) this.initAdMob();
+        }, 1200);
         setTimeout(() => this.checkAppUpdateOnStartup({ force: false }), 1600);
         setTimeout(() => this.checkStartupWhatsNew(), 2600);
         setTimeout(() => {
@@ -1995,8 +1998,15 @@ class Game {
         if (mode === "gamepad") {
             pill.textContent = t("hudGamepadBadge") || "🎮 Oyun Kolu • A: Zıpla • X: Ateş";
             pill.classList.remove("hidden");
+        } else if (mode === "phone_pad" || mode === "app_pad") {
+            pill.textContent = t("hudPhonePadBadge") || "📱 Telefon Kumandası • A: Zıpla • OK: Ateş";
+            pill.classList.remove("hidden");
         } else if (isTv && mode === "tv_remote") {
-            pill.textContent = t("hudTvRemoteBadge") || "📺 ◀▶ Koş • ▲ Zıpla • OK Ateş";
+            if (tv && tv._remoteTransport === "tv_ir_pulse") {
+                pill.textContent = t("hudTvIrBadge") || "📺 IR Kumanda Destekli • ◀▶ Koş • ▲ Zıpla • OK Ateş";
+            } else {
+                pill.textContent = t("hudTvRemoteBadge") || "📺 ◀▶ Koş • ▲ Zıpla • OK Ateş";
+            }
             pill.classList.remove("hidden");
         } else if (!isTv && mode === "keyboard") {
             pill.textContent = t("hudKeyboardBadge") || "⌨️ Klavye • Space: Zıpla • F: Ateş";
@@ -3439,7 +3449,7 @@ class Game {
             // Keep AdMob test mode & internal sandbox safe on pre-release builds without affecting update prompts
             if (remote) {
                 const enteredPreRelease = this.syncPreReleaseSafetyFromRemote(remote, installedCode);
-                if (enteredPreRelease && this.adMobInitialized && !this.isAndroidTvMode()) {
+                if (enteredPreRelease && this.adMobInitialized && !this.isAndroidTvMode() && !this.hasVipPass()) {
                     this.reinitAdMobForCurrentTrack();
                 }
             }
@@ -4293,7 +4303,14 @@ class Game {
         if (this.boss && !this.boss.dead && !this.boss.shieldActive) {
             const bcx = this.boss.x + this.boss.w / 2;
             if (Math.abs(bcx - pcx) < 145 && Math.abs(this.boss.y + this.boss.h - pbot) < 90) {
-                this.boss.takeDamage(2, this, false);
+                const directHeadSlam = pbot <= this.boss.y + 52;
+                const slamBase = typeof this.boss.resolveHitDamage === "function" ? this.boss.resolveHitDamage("slam") : 2;
+                const stompBase = typeof this.boss.resolveHitDamage === "function" ? this.boss.resolveHitDamage("stomp") : 3;
+                const dmg = directHeadSlam ? Math.max(slamBase, stompBase) : slamBase;
+                const dealt = this.boss.takeDamage(dmg, this, directHeadSlam);
+                if (directHeadSlam && dealt > 0) {
+                    this.floatingTexts.push(new window.FloatingText(this.boss.x + 44, this.boss.y - 10, `💥 SÜPER EZMELİ VURUŞ! (-${dealt} CAN)`, "#06d6a0"));
+                }
             }
         }
     }
@@ -5831,6 +5848,9 @@ class Game {
 
         const openTvPadModal = () => {
             window.sfx.coin();
+            if (typeof this.cancelRatePromptTimer === "function") {
+                this.cancelRatePromptTimer();
+            }
             const settingsModal = document.getElementById("screen-settings");
             if (settingsModal && !settingsModal.classList.contains("hidden")) {
                 settingsModal.classList.add("hidden");
@@ -5846,6 +5866,17 @@ class Game {
         if (btnMapTvPad) btnMapTvPad.addEventListener("click", openTvPadModal);
         const btnSettingsTvPad = document.getElementById("btn-settings-tv-pad");
         if (btnSettingsTvPad) btnSettingsTvPad.addEventListener("click", openTvPadModal);
+        const btnModalTvPad = document.getElementById("btn-modal-tv-pad");
+        if (btnModalTvPad) {
+            btnModalTvPad.addEventListener("click", () => {
+                if (window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
+                    window.MarinextAnalytics.logEvent("tv_pad_modal_opened", {
+                        source: "modal_" + (this._isTimeExpiredModal ? "time_expired" : (this.state || "gameover"))
+                    });
+                }
+                openTvPadModal();
+            });
+        }
         const btnCloseTvPadX = document.getElementById("btn-close-tv-pad-x");
         if (btnCloseTvPadX) {
             btnCloseTvPadX.addEventListener("click", () => {
@@ -5990,7 +6021,9 @@ class Game {
                     } catch (e) {}
                 }
 
-                this.reinitAdMobForCurrentTrack();
+                if (!this.hasVipPass()) {
+                    this.reinitAdMobForCurrentTrack();
+                }
                 this.updateSettingsUI();
                 this.cloudLeaderboardEntries = [];
                 this.fetchLiveCloudLeaderboard();
@@ -6023,7 +6056,9 @@ class Game {
                     newDev === "1" ? "#06d6a0" : "#ffd166",
                     2800
                 );
-                this.reinitAdMobForCurrentTrack();
+                if (!this.hasVipPass()) {
+                    this.reinitAdMobForCurrentTrack();
+                }
                 this.updateSettingsUI();
                 if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
                     window.MarinextTV.scheduleFocusSync(80);
@@ -6045,6 +6080,9 @@ class Game {
             btnTestAd.addEventListener("click", () => {
                 window.sfx.coin();
                 const trTxt = (msg) => (typeof window.translateMarinextGameText === "function" ? window.translateMarinextGameText(msg, this.lang) : msg);
+                if (this.hasVipPass()) {
+                    this.showQuickToast(trTxt("👑 VIP Test Override: Geliştirici test reklamı çalıştırılıyor..."), "#ffd166", 2600);
+                }
                 this.showRewardedAd(
                     trTxt("AdMob Test Videosu"),
                     trTxt("+50 Coin & +10 Zümrüt"),
@@ -6054,7 +6092,8 @@ class Game {
                         this.updateMapUI();
                         if (this.player) this.updateHUD();
                         this.showQuickToast(trTxt("🎉 AdMob Test Reklamı Başarılı! +50 Coin & +10 Zümrüt Hesabınıza Eklendi."), "#06d6a0", 4200);
-                    }
+                    },
+                    { allowDevTest: true }
                 );
             });
         }
@@ -6509,7 +6548,9 @@ class Game {
                 this._rewardedAdPreloaded = false;
                 this._rewardedPreloadPromise = null;
                 this.updateAdConsentUI();
-                this.preloadRewardedAd();
+                if (!this.hasVipPass()) {
+                    this.preloadRewardedAd();
+                }
             });
         }
 
@@ -6526,6 +6567,13 @@ class Game {
 
                 let formShown = false;
                 try {
+                    if (this.hasVipPass()) {
+                        const btVipUmp = (k) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k) : "");
+                        if (statusEl) {
+                            statusEl.textContent = btVipUmp("toastVipUmpSkipped") || "👑 VIP Pass aktif — tüm reklamlar kapalıdır ✓";
+                        }
+                        return;
+                    }
                     const capAdMob = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
                     if (capAdMob) {
                         // 1. First check if showPrivacyOptionsForm exists (AdMob UMP SDK v2+)
@@ -7614,10 +7662,19 @@ class Game {
             setTxt("modal-title", d.pauseTitle);
             setTxt("modal-subtitle", d.pauseSub);
         } else if (this.state === "gameover") {
-            setTxt("modal-title", d.gameOverTitle);
-            setTxt("modal-subtitle", d.gameOverSub);
+            if (this._isTimeExpiredModal) {
+                const tUiExp = (k) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k) : "");
+                setTxt("modal-title", tUiExp("timeExpiredTitle") || "⏰ SÜRE DOLDU!");
+                setTxt("modal-subtitle", tUiExp("timeExpiredSub") || "Süre bitti! Ek süre alarak kaldığın yerden devam edebilirsin.");
+            } else {
+                setTxt("modal-title", d.gameOverTitle);
+                setTxt("modal-subtitle", d.gameOverSub);
+            }
         } else if (this.state === "victory") {
             setTxt("modal-title", d.victoryTitle);
+        }
+        if (typeof this.syncModalTvPadCtaUI === "function") {
+            this.syncModalTvPadCtaUI();
         }
 
         if (d.tabs) {
@@ -8019,9 +8076,9 @@ class Game {
             btnTestAd.classList.toggle("hidden", !isDev || this.isAndroidTvMode());
             btnTestAd.classList.toggle("tv-hide-ad-btn", this.isAndroidTvMode());
         }
-        const btnAdConsent = document.getElementById("btn-settings-ad-consent");
-        if (btnAdConsent) {
-            btnAdConsent.classList.toggle("tv-hide-ad-btn", this.isAndroidTvMode());
+        const btnPrivacyConsent = document.getElementById("btn-privacy-consent");
+        if (btnPrivacyConsent) {
+            btnPrivacyConsent.classList.toggle("tv-hide-ad-btn", this.isAndroidTvMode() || this.hasVipPass());
         }
         if (btnTestAct2) {
             btnTestAct2.classList.toggle("hidden", !isDev);
@@ -8086,107 +8143,148 @@ class Game {
 
         window.sfx.blockHit();
 
-        const vipInstantReady = this.hasVipPass() && this.getRemainingVipAdSkips() > 0;
-        const vipSuffix = vipInstantReady
-            ? ` (⚡ VIP ${this.getRemainingVipAdSkips()}/${(window.MARINEXT_BILLING_CONFIG && window.MARINEXT_BILLING_CONFIG.dailySkipQuota) || 5})`
-            : "";
+        const isVip = this.hasVipPass();
+        const vipSkipsLeft = isVip ? this.getRemainingVipAdSkips() : 0;
+        const maxQuota = (window.MARINEXT_BILLING_CONFIG && window.MARINEXT_BILLING_CONFIG.dailySkipQuota) || 5;
+        const vipInstantReady = isVip && vipSkipsLeft > 0;
+        const bt = (k, v) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k, v) : "");
+
+        const applyInsufficientRewardBtn = (vipBtnKey, stdBtnKey, rewardTitle, rewardDesc, onGrant) => {
+            if (!watchBtn) return;
+            if (isVip) {
+                watchBtn.classList.remove("tv-hide-ad-btn");
+                if (vipSkipsLeft > 0) {
+                    watchBtn.disabled = false;
+                    watchBtn.style.opacity = "1";
+                    watchBtn.textContent = bt(vipBtnKey, { left: vipSkipsLeft, max: maxQuota })
+                        || `⚡ VIP ANINDA HEDİYE AL (${vipSkipsLeft}/${maxQuota})`;
+                    watchBtn.onclick = () => {
+                        this.triggerOptionalRewardOrVipSkip(
+                            `insufficient_${currencyType}`,
+                            rewardTitle,
+                            rewardDesc,
+                            onGrant
+                        );
+                    };
+                } else {
+                    watchBtn.disabled = true;
+                    watchBtn.style.opacity = "0.58";
+                    watchBtn.textContent = bt("btnVipQuotaExhausted", { max: maxQuota })
+                        || `✅ Bugünkü VIP Hediye Hakkı Doldu (0/${maxQuota})`;
+                    watchBtn.onclick = null;
+                }
+            } else {
+                watchBtn.disabled = false;
+                watchBtn.style.opacity = "1";
+                watchBtn.classList.toggle("tv-hide-ad-btn", this.isAndroidTvMode());
+                watchBtn.textContent = t(stdBtnKey);
+                watchBtn.onclick = () => {
+                    this.triggerOptionalRewardOrVipSkip(
+                        `insufficient_${currencyType}`,
+                        rewardTitle,
+                        rewardDesc,
+                        onGrant
+                    );
+                };
+            }
+        };
 
         if (currencyType === "emerald") {
             if (iconEl) iconEl.textContent = "❖";
             if (titleEl) titleEl.textContent = t("insuffEmeraldTitle") || "ANTİK ZÜMRÜT (❖) BAKİYESİ YETERSİZ!";
             if (descEl) {
-                descEl.innerHTML = t("insuffEmeraldDesc", { item: itemTitle, missing: missingAmount }) ||
-                    `<strong>${itemTitle}</strong> özelliğini açmak için <strong>${missingAmount} ❖ Antik Zümrüt</strong> eksik.<br>Kısa bir ödüllü reklam izleyerek anında <strong>+15 ❖ Antik Zümrüt + 25 ✪ Coin</strong> hediye alabilir veya bölümleri geçerek kazanabilirsin!`;
+                descEl.innerHTML = isVip
+                    ? (bt(vipSkipsLeft > 0 ? "vipInsuffDesc" : "vipInsuffQuotaDoneDesc", {
+                          item: itemTitle,
+                          missing: missingAmount,
+                          currency: "❖",
+                          reward: "+15 ❖ & +25 ✪",
+                          left: vipSkipsLeft,
+                          max: maxQuota
+                      }) || `<strong>${itemTitle}</strong> için <strong>${missingAmount} ❖</strong> eksik.<br>${vipSkipsLeft > 0 ? "👑 VIP ayrıcalığınla reklam izlemeden anında <strong>+15 ❖ + 25 ✪</strong> alabilirsin!" : "✅ Bugünkü VIP anında hediye hakkın doldu; bölümleri oynayarak kazanabilir veya yarın tekrar alabilirsin."}`)
+                    : (t("insuffEmeraldDesc", { item: itemTitle, missing: missingAmount }) ||
+                        `<strong>${itemTitle}</strong> özelliğini açmak için <strong>${missingAmount} ❖ Antik Zümrüt</strong> eksik.<br>Kısa bir ödüllü reklam izleyerek anında <strong>+15 ❖ Antik Zümrüt + 25 ✪ Coin</strong> hediye alabilir veya bölümleri geçerek kazanabilirsin!`);
             }
-            if (watchBtn) {
-                watchBtn.disabled = false;
-                watchBtn.style.opacity = "1";
-                watchBtn.classList.toggle("tv-hide-ad-btn", this.isAndroidTvMode() && !vipInstantReady);
-                watchBtn.textContent = vipInstantReady
-                    ? ((t("insuffEmeraldBtn") || "❖ +15 Zümrüt Hediye Al & Reklam İzle").replace(/^(?:🎬|❖|◆|✪)\s*/, "⚡ ") + vipSuffix)
-                    : (t("insuffEmeraldBtn") || "❖ +15 Zümrüt Hediye Al & Reklam İzle");
-                watchBtn.onclick = () => {
-                    this.triggerOptionalRewardOrVipSkip(
-                        "insufficient_emerald",
-                        t("adRewardEmeraldTitle") || "🎁 Hediye Antik Zümrüt Paketi (+15 ❖ Zümrüt & +25 ✪ Coin)",
-                        t("adRewardEmeraldDesc") || "Reklam tamamlandığında anında +15 ❖ Antik Zümrüt ve +25 ✪ Coin hesabına eklenecek!",
-                        () => {
-                            modal.classList.add("hidden");
-                            this.addEmeralds(15, true);
-                            this.addGoldCoins(25, true);
-                            this.renderCustomizeItems();
-                            this.renderCharacterItems();
-                            this.updateMapUI();
-                            if (this.player) this.updateHUD();
-                        }
-                    );
-                };
-            }
+            applyInsufficientRewardBtn(
+                "vipInsuffEmeraldBtn",
+                "insuffEmeraldBtn",
+                t("adRewardEmeraldTitle") || "🎁 Hediye Antik Zümrüt Paketi (+15 ❖ Zümrüt & +25 ✪ Coin)",
+                t("adRewardEmeraldDesc") || "Reklam tamamlandığında anında +15 ❖ Antik Zümrüt ve +25 ✪ Coin hesabına eklenecek!",
+                () => {
+                    modal.classList.add("hidden");
+                    this.addEmeralds(15, true);
+                    this.addGoldCoins(25, true);
+                    this.renderCustomizeItems();
+                    this.renderCharacterItems();
+                    this.updateMapUI();
+                    if (this.player) this.updateHUD();
+                }
+            );
         } else if (currencyType === "crystal") {
             if (iconEl) iconEl.textContent = "◆";
             if (titleEl) titleEl.textContent = t("insuffCrystalTitle") || "MAVİ KRİSTAL (◆) BAKİYESİ YETERSİZ!";
             if (descEl) {
-                descEl.innerHTML = t("insuffCrystalDesc", { item: itemTitle, missing: missingAmount }) ||
-                    `<strong>${itemTitle}</strong> güçlendirmesini açmak için <strong>${missingAmount} ◆ Kristal</strong> eksik.<br>Kısa bir ödüllü reklam izleyerek anında <strong>+50 ◆ Mavi Kristal + 5 ❖ Zümrüt</strong> hediye alabilir veya vazgeçebilirsin!`;
+                descEl.innerHTML = isVip
+                    ? (bt(vipSkipsLeft > 0 ? "vipInsuffDesc" : "vipInsuffQuotaDoneDesc", {
+                          item: itemTitle,
+                          missing: missingAmount,
+                          currency: "◆",
+                          reward: "+50 ◆ & +5 ❖",
+                          left: vipSkipsLeft,
+                          max: maxQuota
+                      }) || `<strong>${itemTitle}</strong> için <strong>${missingAmount} ◆</strong> eksik.<br>${vipSkipsLeft > 0 ? "👑 VIP ayrıcalığınla reklam izlemeden anında <strong>+50 ◆ + 5 ❖</strong> alabilirsin!" : "✅ Bugünkü VIP anında hediye hakkın doldu; bölümleri oynayarak kazanabilir veya yarın tekrar alabilirsin."}`)
+                    : (t("insuffCrystalDesc", { item: itemTitle, missing: missingAmount }) ||
+                        `<strong>${itemTitle}</strong> güçlendirmesini açmak için <strong>${missingAmount} ◆ Kristal</strong> eksik.<br>Kısa bir ödüllü reklam izleyerek anında <strong>+50 ◆ Mavi Kristal + 5 ❖ Zümrüt</strong> hediye alabilir veya vazgeçebilirsin!`);
             }
-            if (watchBtn) {
-                watchBtn.disabled = false;
-                watchBtn.style.opacity = "1";
-                watchBtn.classList.toggle("tv-hide-ad-btn", this.isAndroidTvMode() && !vipInstantReady);
-                watchBtn.textContent = vipInstantReady
-                    ? ((t("insuffCrystalBtn") || "◆ +50 Kristal Hediye Al & Reklam İzle").replace(/^(?:🎬|❖|◆|✪)\s*/, "⚡ ") + vipSuffix)
-                    : (t("insuffCrystalBtn") || "◆ +50 Kristal Hediye Al & Reklam İzle");
-                watchBtn.onclick = () => {
-                    this.triggerOptionalRewardOrVipSkip(
-                        "insufficient_crystal",
-                        t("adRewardCrystalTitle") || "🎁 Hediye Kristal Paketi (+50 ◆ Kristal & +5 ❖ Zümrüt)",
-                        t("adRewardCrystalDesc") || "Reklam tamamlandığında anında +50 ◆ Mavi Kristal ve +5 ❖ Antik Zümrüt hesabına eklenecek!",
-                        () => {
-                            modal.classList.add("hidden");
-                            this.addCrystals(50, true);
-                            this.addEmeralds(5, true);
-                            this.renderCustomizeItems();
-                            const shopScreen = document.getElementById("screen-shop");
-                            if (shopScreen && !shopScreen.classList.contains("hidden")) {
-                                this.openShop();
-                            }
-                            this.updateMapUI();
-                            if (this.player) this.updateHUD();
-                        }
-                    );
-                };
-            }
+            applyInsufficientRewardBtn(
+                "vipInsuffCrystalBtn",
+                "insuffCrystalBtn",
+                t("adRewardCrystalTitle") || "🎁 Hediye Kristal Paketi (+50 ◆ Kristal & +5 ❖ Zümrüt)",
+                t("adRewardCrystalDesc") || "Reklam tamamlandığında anında +50 ◆ Mavi Kristal ve +5 ❖ Antik Zümrüt hesabına eklenecek!",
+                () => {
+                    modal.classList.add("hidden");
+                    this.addCrystals(50, true);
+                    this.addEmeralds(5, true);
+                    this.renderCustomizeItems();
+                    const shopScreen = document.getElementById("screen-shop");
+                    if (shopScreen && !shopScreen.classList.contains("hidden")) {
+                        this.openShop();
+                    }
+                    this.updateMapUI();
+                    if (this.player) this.updateHUD();
+                }
+            );
         } else {
             if (iconEl) iconEl.textContent = "🪙";
             if (titleEl) titleEl.textContent = t("insuffGoldTitle") || "ALTIN COİN (✪) BAKİYESİ YETERSİZ!";
             if (descEl) {
-                descEl.innerHTML = t("insuffGoldDesc", { item: itemTitle, missing: missingAmount }) ||
-                    `<strong>${itemTitle}</strong> karakterini açmak için <strong>${missingAmount} ✪ Coin</strong> eksik.<br>İstersen kısa bir reklam izleyip anında <strong>+80 ✪ Altın Coin Hediye</strong> alabilir, istersen vazgeçebilirsin!`;
+                descEl.innerHTML = isVip
+                    ? (bt(vipSkipsLeft > 0 ? "vipInsuffDesc" : "vipInsuffQuotaDoneDesc", {
+                          item: itemTitle,
+                          missing: missingAmount,
+                          currency: "✪",
+                          reward: "+80 ✪ & +5 ❖",
+                          left: vipSkipsLeft,
+                          max: maxQuota
+                      }) || `<strong>${itemTitle}</strong> için <strong>${missingAmount} ✪</strong> eksik.<br>${vipSkipsLeft > 0 ? "👑 VIP ayrıcalığınla reklam izlemeden anında <strong>+80 ✪ + 5 ❖</strong> alabilirsin!" : "✅ Bugünkü VIP anında hediye hakkın doldu; bölümleri oynayarak kazanabilir veya yarın tekrar alabilirsin."}`)
+                    : (t("insuffGoldDesc", { item: itemTitle, missing: missingAmount }) ||
+                        `<strong>${itemTitle}</strong> karakterini açmak için <strong>${missingAmount} ✪ Coin</strong> eksik.<br>İstersen kısa bir reklam izleyip anında <strong>+80 ✪ Altın Coin Hediye</strong> alabilir, istersen vazgeçebilirsin!`);
             }
-            if (watchBtn) {
-                watchBtn.disabled = false;
-                watchBtn.style.opacity = "1";
-                watchBtn.classList.toggle("tv-hide-ad-btn", this.isAndroidTvMode() && !vipInstantReady);
-                watchBtn.textContent = vipInstantReady
-                    ? ((t("insuffGoldBtn") || "✪ +80 Coin Hediye Al & Reklam İzle").replace(/^(?:🎬|❖|◆|✪)\s*/, "⚡ ") + vipSuffix)
-                    : (t("insuffGoldBtn") || "✪ +80 Coin Hediye Al & Reklam İzle");
-                watchBtn.onclick = () => {
-                    this.triggerOptionalRewardOrVipSkip(
-                        "insufficient_gold",
-                        t("adRewardGoldTitle") || "🪙 Hediye Karakter Coin Paketi (+80 ✪ Coin & +5 ❖ Zümrüt)",
-                        t("adRewardGoldDesc") || "Reklam tamamlandığında anında +80 ✪ Altın Coin ve +5 ❖ Antik Zümrüt cüzdanına eklenecek!",
-                        () => {
-                            modal.classList.add("hidden");
-                            this.addGoldCoins(80, true);
-                            this.addEmeralds(5, true);
-                            this.renderCharacterItems();
-                            this.renderCustomizeItems();
-                            this.updateMapUI();
-                            if (this.player) this.updateHUD();
-                        }
-                    );
-                };
-            }
+            applyInsufficientRewardBtn(
+                "vipInsuffGoldBtn",
+                "insuffGoldBtn",
+                t("adRewardGoldTitle") || "🪙 Hediye Karakter Coin Paketi (+80 ✪ Coin & +5 ❖ Zümrüt)",
+                t("adRewardGoldDesc") || "Reklam tamamlandığında anında +80 ✪ Altın Coin ve +5 ❖ Antik Zümrüt cüzdanına eklenecek!",
+                () => {
+                    modal.classList.add("hidden");
+                    this.addGoldCoins(80, true);
+                    this.addEmeralds(5, true);
+                    this.renderCharacterItems();
+                    this.renderCustomizeItems();
+                    this.updateMapUI();
+                    if (this.player) this.updateHUD();
+                }
+            );
         }
 
         const insuffVipBtn = document.getElementById("btn-insuff-vip");
@@ -9890,7 +9988,6 @@ class Game {
         this.collectedGoldCoins = 0;
         this.reviveUsedInLevel = false;
         this.reviveCountInLevel = 0;
-        this.vipReviveUsedInLevel = false;
         this.phoenixAutoReviveUsedInLevel = false;
         this.doubleRewardUsedInLevel = false;
         this.score = 0;
@@ -9931,10 +10028,10 @@ class Game {
             clearTimeout(this._preloadAdTimer);
             this._preloadAdTimer = null;
         }
-        if (!this.isAndroidTvMode()) {
+        if (!this.isAndroidTvMode() && !this.hasVipPass()) {
             this._preloadAdTimer = setTimeout(() => {
                 this._preloadAdTimer = null;
-                if (this.state === "playing") this.preloadRewardedAd();
+                if (this.state === "playing" && !this.hasVipPass()) this.preloadRewardedAd();
             }, 900);
         }
         document.getElementById("hud").classList.remove("hidden");
@@ -10150,25 +10247,25 @@ class Game {
             const trollNum = trollIdx + 1;
             if (isBossStage || trollNum % 5 === 0) {
                 const tier = Math.floor(trollIdx / 10) + 1;
-                baseSec = 80 + (tier - 1) * 7;
+                baseSec = isBossStage ? (100 + (tier - 1) * 12) : (90 + (tier - 1) * 7);
             }
         } else if (this.isAct2Mode) {
             const a2Idx = Math.max(0, Math.min(49, Number(this.selectedAct2Level) || 0));
             const a2Num = 101 + a2Idx;
             if (isBossStage || a2Num % 5 === 0) {
                 const a2World = Math.floor(a2Idx / 10) + 1;
-                baseSec = isBossStage ? (105 + (a2World - 1) * 7) : (120 + (a2World - 1) * 5);
+                baseSec = isBossStage ? (165 + (a2World - 1) * 10) : (125 + (a2World - 1) * 6);
             }
         } else {
             const idx = Math.max(0, Math.min(99, Number(this.selectedLevel) || 0));
             const lvlNum = idx + 1;
             if (isBossStage || lvlNum % 5 === 0) {
                 const world = Math.floor(idx / 10) + 1;
-                baseSec = isBossStage ? (75 + (world - 1) * 4) : 95;
+                baseSec = isBossStage ? (95 + (world - 1) * 7) : 100;
             }
         }
 
-        if (baseSec > 0 && this.isAndroidTvMode() && !this.hasVipPass()) {
+        if (baseSec > 0 && this.isAndroidTvMode()) {
             baseSec += 20;
         }
         return baseSec;
@@ -10766,6 +10863,7 @@ class Game {
         }
         document.getElementById("screen-modal").classList.add("hidden");
         document.getElementById("screen-map").classList.remove("hidden");
+        this.finalizePendingVipExpiry();
         if (!this.isTrollMode) {
             if (this._pendingResumeAfterVictoryMode === "act2" && Number.isFinite(this._pendingResumeAct2Level)) {
                 this.isAct2Mode = true;
@@ -10811,6 +10909,39 @@ class Game {
         }
     }
 
+    syncModalTvPadCtaUI(mode) {
+        const box = document.getElementById("modal-tv-pad-cta");
+        if (!box) return;
+        const effectiveMode = mode || (this.state === "victory"
+            ? "victory"
+            : (this.state === "paused" ? "pause" : (this._isTimeExpiredModal ? "time_expired" : "gameover")));
+        const canPromote = Boolean(
+            effectiveMode !== "pause" &&
+            (effectiveMode === "gameover" || effectiveMode === "time_expired" || effectiveMode === "victory") &&
+            window.MarinextTV &&
+            typeof window.MarinextTV.shouldPromotePhonePad === "function" &&
+            window.MarinextTV.shouldPromotePhonePad()
+        );
+        if (!canPromote) {
+            box.classList.add("hidden");
+            return;
+        }
+        const bt = (k) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k) : "");
+        const tipEl = document.getElementById("modal-tv-pad-cta-tip");
+        const btnEl = document.getElementById("btn-modal-tv-pad");
+        if (tipEl) {
+            const tipKey = effectiveMode === "victory" ? "modalTvPadTipVictory" : "modalTvPadTipFail";
+            const fallbackTip = effectiveMode === "victory"
+                ? "📱 Bir sonraki zorlu bölüm için telefonunu kablosuz oyun koluna dönüştürmek ister misin?"
+                : "📱 Daha akıcı zıplama ve duvar tırmanışı için telefonunu kablosuz oyun koluna dönüştür!";
+            tipEl.textContent = bt(tipKey) || fallbackTip;
+        }
+        if (btnEl) {
+            btnEl.textContent = bt("modalTvPadBtn") || "📱 TELEFON KUMANDASI İLE OYNA (QR)";
+        }
+        box.classList.remove("hidden");
+    }
+
     pauseGame() {
         this.resetInputs();
         this.state = "paused";
@@ -10842,6 +10973,7 @@ class Game {
         if (vipDblBtn) vipDblBtn.classList.add("hidden");
         const vipNudge = document.getElementById("btn-modal-vip-nudge");
         if (vipNudge) vipNudge.classList.add("hidden");
+        this.syncModalTvPadCtaUI("pause");
 
         modal.classList.remove("hidden");
         if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
@@ -10884,6 +11016,7 @@ class Game {
         this._isTimeExpiredModal = false;
         this._victoryEpoch = (this._victoryEpoch || 0) + 1;
         this.state = "gameover";
+        this.finalizePendingVipExpiry();
         const failKey = this.isAct2Mode
             ? `a2_${this.selectedAct2Level}`
             : `${this.isTrollMode ? "t" : "c"}_${this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel}`;
@@ -10976,7 +11109,7 @@ class Game {
             revBtn.style.opacity = "1";
             const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
             if (curRevives < maxRevives) {
-                if (this.hasVipPass() && !this.vipReviveUsedInLevel) {
+                if (this.hasVipPass()) {
                     revBtn.textContent = isTv
                         ? (bt("tvBtnVipInstantRevive") || "⚡ VIP ANINDA CANLAN (+3 ♥ + 🛡)")
                         : (bt("btnVipInstantRevive") || "⚡ VIP ANINDA CANLAN (REKLAMSIZ • +3 ♥ + 🛡)");
@@ -11009,6 +11142,7 @@ class Game {
                 : (bt("modalVipNudge") || "🛡️ Reklamsız oyna • VIP ve Ömür Boyu seçenekler");
             vipNudge.classList.toggle("hidden", isTv ? this.hasVipPass() : this.hasNoForcedAds());
         }
+        this.syncModalTvPadCtaUI("gameover");
 
         modal.classList.remove("hidden");
         if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
@@ -11030,6 +11164,7 @@ class Game {
         this._isTimeExpiredModal = true;
         this._lastFailReason = "time_expired";
         this.state = "gameover";
+        this.finalizePendingVipExpiry();
         const failKey = this.isAct2Mode
             ? `a2_${this.selectedAct2Level}`
             : `${this.isTrollMode ? "t" : "c"}_${this.isTrollMode ? this.selectedTrollLevel : this.selectedLevel}`;
@@ -11132,6 +11267,7 @@ class Game {
                 : (bt("modalVipNudge") || "🛡️ Reklamsız oyna • VIP ve Ömür Boyu seçenekler");
             vipNudge.classList.toggle("hidden", isTv ? this.hasVipPass() : this.hasNoForcedAds());
         }
+        this.syncModalTvPadCtaUI("time_expired");
 
         modal.classList.remove("hidden");
         if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
@@ -11348,6 +11484,7 @@ class Game {
         this._isTimeExpiredModal = false;
         this._victoryEpoch = (this._victoryEpoch || 0) + 1;
         this.state = "victory";
+        this.finalizePendingVipExpiry();
         this.levelFailStreak = 0;
         window.sfx.victory();
         const d = LANG_DICT[this.lang] || LANG_DICT.en || LANG_DICT.tr;
@@ -11477,13 +11614,10 @@ class Game {
         const isTvVictory = this.isAndroidTvMode();
         if (dblBtn) {
             if (!this.doubleRewardUsedInLevel) {
-                if (this.hasVipPass() && this.getRemainingVipAdSkips() > 0) {
-                    const maxQuota = (window.MARINEXT_BILLING_CONFIG && window.MARINEXT_BILLING_CONFIG.dailySkipQuota) || 5;
-                    const dblKey = isTvVictory ? "tvBtnVipInstantDouble" : "btnVipInstantDouble";
-                    dblBtn.textContent = (window.getMarinextBillingText && window.getMarinextBillingText(this.lang, dblKey, {
-                        left: this.getRemainingVipAdSkips(),
-                        max: maxQuota
-                    })) || `⚡ VIP ANINDA 2x ÖDÜL AL (${this.getRemainingVipAdSkips()}/${maxQuota})`;
+                if (this.hasVipPass()) {
+                    const dblKey = isTvVictory ? "tvBtnVipInstantDoubleUnlimited" : "btnVipInstantDoubleUnlimited";
+                    dblBtn.textContent = (window.getMarinextBillingText && window.getMarinextBillingText(this.lang, dblKey))
+                        || "⚡ VIP ANINDA 2x ÖDÜL AL (SINIRSIZ • REKLAMSIZ)";
                     dblBtn.classList.remove("hidden", "tv-hide-ad-btn");
                 } else {
                     const tUi = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
@@ -11512,6 +11646,7 @@ class Game {
                 : (btNudge("modalVipNudge") || "🛡️ Reklamsız oyna • VIP ve Ömür Boyu seçenekler");
             vipNudge.classList.toggle("hidden", isTvVictory ? this.hasVipPass() : this.hasNoForcedAds());
         }
+        this.syncModalTvPadCtaUI("victory");
 
         const tUiModal = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
         const act2Banner = document.getElementById("modal-act2-banner");
@@ -11563,7 +11698,11 @@ class Game {
         modal.classList.remove("hidden");
         if (claimedMilestoneNow) {
             setTimeout(() => {
-                if (this.state === "victory") {
+                const tvPadOpen = ["screen-tv-pad", "screen-tv-pad-intro"].some((id) => {
+                    const el = document.getElementById(id);
+                    return el && !el.classList.contains("hidden");
+                });
+                if (this.state === "victory" && !tvPadOpen) {
                     this.openTournamentRewardModal(claimedMilestoneNow);
                 }
             }, 380);
@@ -11585,6 +11724,11 @@ class Game {
             this._ratePromptTimer = setTimeout(() => {
                 this._ratePromptTimer = null;
                 if (this.state === "playing") return;
+                const tvPadOpen = ["screen-tv-pad", "screen-tv-pad-intro"].some((id) => {
+                    const el = document.getElementById(id);
+                    return el && !el.classList.contains("hidden");
+                });
+                if (tvPadOpen) return;
                 this.applyRateModalLanguage();
                 const rateModal = document.getElementById("screen-rate-app");
                 if (rateModal) {
@@ -11887,24 +12031,22 @@ class Game {
         ]);
     }
 
-    async _ensureAdMobReady() {
+    async _ensureAdMobReady(allowDevTest = false) {
+        if (this.isAndroidTvMode() || (this.hasVipPass() && !allowDevTest)) return;
         const capAdMob = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
         if (!capAdMob || typeof capAdMob.initialize !== "function") return;
         if (!this.adMobInitialized && this._adMobInitPromise) {
             try { await this._awaitWithTimeout(this._adMobInitPromise, 4500); } catch (e) {}
         }
-        if (!this.adMobInitialized) {
+        if (!this.adMobInitialized && (!this.hasVipPass() || allowDevTest)) {
             try {
-                const isTesting = this.isAdTestingActive();
-                await capAdMob.initialize(this.getAdMobInitOptions(isTesting));
-                await new Promise((r) => setTimeout(r, 600));
-                this.adMobInitialized = true;
+                await this._awaitWithTimeout(this.initAdMob(allowDevTest), 5500);
             } catch (initErr) {}
         }
     }
 
-    async initAdMob() {
-        if (this.isAndroidTvMode()) return;
+    async initAdMob(allowDevTest = false) {
+        if (this.isAndroidTvMode() || (this.hasVipPass() && !allowDevTest)) return;
         if (this._adMobInitPromise) return this._adMobInitPromise;
         this._adMobInitPromise = (async () => {
             try {
@@ -11943,7 +12085,9 @@ class Game {
                             });
                         }
                     } catch (err) {}
-                    this.preloadRewardedAd();
+                    if (!this.hasVipPass()) {
+                        this.preloadRewardedAd();
+                    }
                 }
             } catch (e) {
                 // Browser environment fallback
@@ -11963,6 +12107,7 @@ class Game {
         this._rewardedAdPreloading = false;
         this._rewardedPreloadPromise = null;
         this._forceChildSafeAdConfig = false;
+        if (this.isAndroidTvMode() || this.hasVipPass()) return Promise.resolve();
         return this.initAdMob();
     }
 
@@ -12744,7 +12889,7 @@ class Game {
     }
 
     async preloadRewardedAd() {
-        if (this.isAndroidTvMode()) return;
+        if (this.isAndroidTvMode() || this.hasVipPass()) return;
         if (this._rewardedAdPreloaded) return;
         if (this._rewardedAdPreloading && this._rewardedPreloadPromise) return this._rewardedPreloadPromise;
         const capAdMob = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
@@ -12752,7 +12897,7 @@ class Game {
         this._rewardedAdPreloading = true;
         this._rewardedPreloadPromise = (async () => {
             try {
-                await this._ensureAdMobReady();
+                await this._ensureAdMobReady(false);
                 const isTesting = this.isAdTestingActive();
                 await capAdMob.prepareRewardVideoAd({
                     adId: this.getRewardedAdUnitId(),
@@ -12769,8 +12914,15 @@ class Game {
         return this._rewardedPreloadPromise;
     }
 
-    async showRewardedAd(adTitle, adRewardDesc, onRewardGranted) {
+    async showRewardedAd(adTitle, adRewardDesc, onRewardGranted, opts = {}) {
         if (this.isAndroidTvMode()) return;
+        const allowDevTest = Boolean(opts && opts.allowDevTest);
+        if (this.hasVipPass() && !allowDevTest) {
+            if (typeof onRewardGranted === "function") {
+                try { onRewardGranted(); } catch (e) {}
+            }
+            return;
+        }
         if (this._adRequestInFlight) return;
         this._adRequestInFlight = true;
         this._adActivityShowing = true;
@@ -12844,7 +12996,7 @@ class Game {
             let adSessionCompleted = false;
             let finalRewardEarned = null;
             try {
-                await this._ensureAdMobReady();
+                await this._ensureAdMobReady(allowDevTest);
                 if (window.sfx && typeof window.sfx.pauseForAd === "function") {
                     window.sfx.pauseForAd();
                 }
@@ -12925,14 +13077,18 @@ class Game {
                 await new Promise((r) => setTimeout(r, 200));
 
                 restoreButtons();
-                setTimeout(() => this.preloadRewardedAd(), 800);
+                if (!this.hasVipPass()) {
+                    setTimeout(() => this.preloadRewardedAd(), 800);
+                }
                 finalRewardEarned = rewardEarned;
                 adSessionCompleted = true;
             } catch (e) {
                 await cleanupListeners();
                 this._rewardedAdPreloaded = false;
                 restoreButtons();
-                setTimeout(() => this.preloadRewardedAd(), 1500);
+                if (!this.hasVipPass()) {
+                    setTimeout(() => this.preloadRewardedAd(), 1500);
+                }
                 if (this.isNativeAndroid()) {
                     let unavailableMsg = t("adUnavailableAlert") || "Şu anda uygun video reklam yüklenemedi veya internet bağlantınız kapalı. Lütfen birkaç saniye sonra tekrar deneyin.";
                     if (isTesting) {
@@ -13026,8 +13182,9 @@ class Game {
 
     async checkSmartInterstitialOnVictory() {
         if (this.isAndroidTvMode()) return;
-        if (this.hasNoForcedAds()) return;
-        if (this._interstitialInFlight) return;
+        const inExpiryGrace = Boolean(this._vipExpiryGraceUntil && performance.now() < this._vipExpiryGraceUntil);
+        if (this.hasNoForcedAds() || inExpiryGrace) return;
+        if (this._interstitialInFlight || this._adRequestInFlight) return;
         const myEpoch = this._victoryEpoch;
         const now = performance.now();
         const isTesting = this.isAdTestingActive();
@@ -13053,7 +13210,7 @@ class Game {
             };
 
             try {
-                await this._ensureAdMobReady();
+                await this._ensureAdMobReady(false);
                 await this._awaitWithTimeout(
                     capAdMob.prepareInterstitial({
                         adId: this.getInterstitialAdUnitId(),
@@ -13063,6 +13220,9 @@ class Game {
                     8000
                 );
                 if (this.state !== "victory" || this._victoryEpoch !== myEpoch) {
+                    return;
+                }
+                if (this.hasNoForcedAds() || (this._vipExpiryGraceUntil && performance.now() < this._vipExpiryGraceUntil) || this._adRequestInFlight) {
                     return;
                 }
 
@@ -13123,6 +13283,9 @@ class Game {
         }
 
         if (this.state !== "victory" || this._victoryEpoch !== myEpoch) {
+            return;
+        }
+        if (this.hasNoForcedAds() || (this._vipExpiryGraceUntil && performance.now() < this._vipExpiryGraceUntil) || this._adRequestInFlight) {
             return;
         }
         this.levelsCompletedSinceLastAd = 0;
@@ -13297,8 +13460,7 @@ class Game {
             this.updateHUD();
         };
 
-        if (this.hasVipPass() && !this.vipReviveUsedInLevel) {
-            this.vipReviveUsedInLevel = true;
+        if (this.hasVipPass()) {
             executeReviveGrant();
             const vipMsg = (window.getMarinextBillingText && window.getMarinextBillingText(this.lang, "toastVipInstantUsed"))
                 || "👑 VIP ayrıcalığı kullanıldı! Reklamsız anında ödül hesaba eklendi.";
@@ -13322,26 +13484,40 @@ class Game {
         const bonusEmeralds = Math.max(5, this.collectedEmeralds || 5);
         const bonusCrystals = Math.max(10, this.collectedCoins || 10);
         const bonusGoldCoins = Math.max(25, (this.collectedGoldCoins || 10) + 15);
+        const applyDoubleGrant = () => {
+            this.doubleRewardUsedInLevel = true;
+            this.addGoldCoins(bonusGoldCoins, true);
+            this.addEmeralds(bonusEmeralds, true);
+            this.addCrystals(bonusCrystals, true);
+            this.score += 1500;
+            const dblBtn = document.getElementById("btn-ad-double");
+            if (dblBtn) dblBtn.classList.add("hidden");
+            document.getElementById("stat-emeralds").textContent = `${this.collectedEmeralds}/${this.totalLevelEmeralds} (${this.walletEmeralds})`;
+            document.getElementById("stat-coins").textContent = `${this.collectedCoins} (+${bonusGoldCoins} ✪)`;
+            document.getElementById("stat-score").textContent = this.score;
+            this.updateMapUI();
+            if (this.player) this.updateHUD();
+        };
 
-        this.triggerOptionalRewardOrVipSkip(
-            "victory_double",
+        if (this.hasVipPass()) {
+            if (window.sfx && typeof window.sfx.emerald === "function") {
+                window.sfx.emerald();
+            }
+            applyDoubleGrant();
+            const vipMsg = (window.getMarinextBillingText && window.getMarinextBillingText(this.lang, "toastVipInstantUsed"))
+                || "👑 VIP ayrıcalığı kullanıldı! Reklamsız anında ödül hesaba eklendi.";
+            this.showQuickToast(vipMsg, "#ffd166");
+            if (window.MarinextAnalytics) {
+                window.MarinextAnalytics.logEvent("vip_instant_reward_used", { placement: "victory_double" });
+            }
+            return;
+        }
+
+        this.showRewardedAd(
             t("adDoubleTitle") || "✪ Bölüm Ödüllerini 2'ye Katla (2x Bonus)",
             t("adDoubleDesc", { coins: bonusGoldCoins, emeralds: bonusEmeralds, crystals: bonusCrystals }) ||
                 `Ekstra +${bonusGoldCoins} ✪ Coin, +${bonusEmeralds} ❖ Antik Zümrüt ve +${bonusCrystals} ◆ Kristal kazanacaksın!`,
-            () => {
-                this.doubleRewardUsedInLevel = true;
-                this.addGoldCoins(bonusGoldCoins, true);
-                this.addEmeralds(bonusEmeralds, true);
-                this.addCrystals(bonusCrystals, true);
-                this.score += 1500;
-                const dblBtn = document.getElementById("btn-ad-double");
-                if (dblBtn) dblBtn.classList.add("hidden");
-                document.getElementById("stat-emeralds").textContent = `${this.collectedEmeralds}/${this.totalLevelEmeralds} (${this.walletEmeralds})`;
-                document.getElementById("stat-coins").textContent = `${this.collectedCoins} (+${bonusGoldCoins} ✪)`;
-                document.getElementById("stat-score").textContent = this.score;
-                this.updateMapUI();
-                if (this.player) this.updateHUD();
-            }
+            applyDoubleGrant
         );
     }
 
@@ -14323,7 +14499,11 @@ class Game {
                     fb.y - fb.r < this.boss.y + this.boss.h
                 ) {
                     fb.dead = true;
-                    this.boss.takeDamage(1, this, false);
+                    const fbDmg = typeof this.boss.resolveHitDamage === "function" ? this.boss.resolveHitDamage("fireball") : 1;
+                    const dealt = this.boss.takeDamage(fbDmg, this, false);
+                    if (!dealt && !this.boss.shieldActive && this.boss.invuln > 0) {
+                        this.spawnParticles(fb.x, fb.y, 4, "#ffd166", 2.4);
+                    }
                 }
             }
 
@@ -14343,7 +14523,7 @@ class Game {
                 const tvRemoteAssist = Boolean(
                     window.MarinextTV && typeof window.MarinextTV.isRemoteAssistActive === "function" && window.MarinextTV.isRemoteAssistActive()
                 );
-                const enemyTop = en.y + ((tvRemoteAssist && en.type === "slime") ? 26 : 20);
+                const enemyTop = en.y + (tvRemoteAssist ? 26 : 20);
 
                 if (this.player.dashTimer > 0) {
                     this.damageEnemy(en, 1, this.player.x + this.player.w / 2, false);
@@ -14380,8 +14560,10 @@ class Game {
                         }
                         this.player.jumpsLeft = this.player.inUnderwater ? (this.player.maxJumps + 1) : this.player.maxJumps;
                         this.player.invulnTimer = Math.max(this.player.invulnTimer, 35);
-                        if (this.boss.takeDamage(3, this, true)) {
-                            this.floatingTexts.push(new window.FloatingText(this.boss.x + 44, this.boss.y - 10, "💥 SÜPER EZMELİ VURUŞ! (-3 CAN)", "#06d6a0"));
+                        const stompDmg = typeof this.boss.resolveHitDamage === "function" ? this.boss.resolveHitDamage("stomp") : 3;
+                        const dealt = this.boss.takeDamage(stompDmg, this, true);
+                        if (dealt) {
+                            this.floatingTexts.push(new window.FloatingText(this.boss.x + 44, this.boss.y - 10, `💥 SÜPER EZMELİ VURUŞ! (-${dealt} CAN)`, "#06d6a0"));
                         }
                     } else {
                         const awayDir = (this.player.x + this.player.w / 2) < (this.boss.x + this.boss.w / 2) ? -1 : 1;
@@ -17105,16 +17287,34 @@ class Game {
     // ============================================================================
     // 👑 GOOGLE PLAY BILLING v7 — VIP PASS SUBSCRIPTIONS & LIFETIME NO-ADS STORE
     // ============================================================================
+    finalizePendingVipExpiry() {
+        if (!this._pendingVipExpiryFinalize || this.state === "playing") return;
+        this._pendingVipExpiryFinalize = false;
+        this.enforceVipEquipmentAccess();
+        const bt = (k) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k) : "");
+        this.showQuickToast(
+            bt("toastVipExpiredNotice") || "ℹ️ VIP aboneliğinizin süresi doldu. Dilerseniz VIP Mağaza'dan yenileyebilirsiniz.",
+            "#fbbf24",
+            4200
+        );
+        this.updateVipEntryButtonsUI();
+        if (!this.adMobInitialized && !this.hasVipPass() && !this.isAndroidTvMode()) {
+            this.initAdMob();
+        }
+    }
+
     initBillingSystem() {
-        try {
-            const rawLocal = localStorage.getItem("marinext2100_billing_cache_v1");
-            if (rawLocal) {
-                const parsed = JSON.parse(rawLocal);
-                if (parsed && typeof parsed === "object") {
-                    this.billingEntitlements = { ...this.billingEntitlements, ...parsed };
+        if (!this.isNativeAndroid()) {
+            try {
+                const rawLocal = localStorage.getItem("marinext2100_billing_cache_v1");
+                if (rawLocal) {
+                    const parsed = JSON.parse(rawLocal);
+                    if (parsed && typeof parsed === "object") {
+                        this.billingEntitlements = { ...this.billingEntitlements, ...parsed };
+                    }
                 }
-            }
-        } catch (e) {}
+            } catch (e) {}
+        }
 
         if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.getCachedBillingEntitlementsJson === "function") {
             try {
@@ -17146,6 +17346,7 @@ class Game {
         window.onMarinextBillingEntitlements = (jsonStr) => {
             try {
                 const ent = typeof jsonStr === "string" ? JSON.parse(jsonStr) : (jsonStr || {});
+                const wasVip = this.hasVipPass();
                 this.billingEntitlements = {
                     removeAdsLifetime: Boolean(ent.removeAdsLifetime),
                     tvFullUnlock: Boolean(ent.tvFullUnlock),
@@ -17161,10 +17362,29 @@ class Game {
                     localStorage.setItem("marinext2100_billing_cache_v1", JSON.stringify(this.billingEntitlements));
                 } catch (e) {}
 
+                const isVipNow = this.hasVipPass();
+                if (isVipNow) {
+                    if (this._preloadAdTimer) {
+                        clearTimeout(this._preloadAdTimer);
+                        this._preloadAdTimer = null;
+                    }
+                    this._rewardedAdPreloaded = false;
+                    this._pendingVipExpiryFinalize = false;
+                    this._vipExpiryGraceUntil = 0;
+                } else if (wasVip && ent.verifiedOnline) {
+                    this._vipExpiryGraceUntil = performance.now() + 300000;
+                    this._pendingVipExpiryFinalize = true;
+                }
+
                 this.checkAndGrantEntitlementBonuses();
-                this.enforceVipEquipmentAccess();
+                if (!this._pendingVipExpiryFinalize) {
+                    this.enforceVipEquipmentAccess();
+                } else if (this.state !== "playing") {
+                    this.finalizePendingVipExpiry();
+                }
                 this.updateVipEntryButtonsUI();
                 this.updateMapUI();
+                this.updateSettingsUI();
                 this.syncAnalyticsUserProperties();
                 const vipScreen = document.getElementById("screen-vip-store");
                 if (vipScreen && !vipScreen.classList.contains("hidden")) {
@@ -17188,9 +17408,13 @@ class Game {
                 const insuffScreen = document.getElementById("screen-insufficient-balance");
                 if (insuffScreen && !insuffScreen.classList.contains("hidden")) {
                     const ivb = document.getElementById("btn-insuff-vip");
-                    if (ivb) ivb.classList.toggle("hidden", this.hasVipPass());
+                    if (ivb) ivb.classList.toggle("hidden", isVipNow);
+                    const iwb = document.getElementById("btn-insuff-watch-ad");
+                    if (iwb && isVipNow) {
+                        iwb.classList.remove("tv-hide-ad-btn");
+                    }
                 }
-                if (this.hasVipPass() && this.pendingVipPostPurchaseAction) {
+                if (isVipNow && this.pendingVipPostPurchaseAction) {
                     const action = this.pendingVipPostPurchaseAction;
                     this.pendingVipPostPurchaseAction = null;
                     if (vipScreen) vipScreen.classList.add("hidden");
@@ -17213,10 +17437,42 @@ class Game {
                 } else {
                     const modalScreen = document.getElementById("screen-modal");
                     if (modalScreen && !modalScreen.classList.contains("hidden")) {
+                        const isTvModal = this.isAndroidTvMode();
+                        const btModal = (k, v) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k, v) : "");
+                        const tUiModal = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
                         const vrb = document.getElementById("btn-gameover-vip-revive");
-                        if (vrb) vrb.classList.toggle("hidden", this.hasVipPass() || this.state !== "gameover");
+                        if (vrb) vrb.classList.toggle("hidden", isVipNow || this.state !== "gameover");
                         const vdb = document.getElementById("btn-victory-vip-double");
-                        if (vdb) vdb.classList.toggle("hidden", this.hasVipPass() || this.state !== "victory" || Boolean(this.doubleRewardUsedInLevel));
+                        if (vdb) vdb.classList.toggle("hidden", isVipNow || this.state !== "victory" || Boolean(this.doubleRewardUsedInLevel));
+                        const vnb = document.getElementById("btn-modal-vip-nudge");
+                        if (vnb) vnb.classList.toggle("hidden", isTvModal ? isVipNow : this.hasNoForcedAds());
+                        if (isVipNow) {
+                            const revBtn = document.getElementById("btn-ad-revive");
+                            if (revBtn && this.state === "gameover" && !this._isTimeExpiredModal && !revBtn.classList.contains("hidden")) {
+                                revBtn.textContent = isTvModal
+                                    ? (btModal("tvBtnVipInstantRevive") || "⚡ VIP ANINDA CANLAN (+3 ♥ + 🛡)")
+                                    : (btModal("btnVipInstantRevive") || "⚡ VIP ANINDA CANLAN (REKLAMSIZ • +3 ♥ + 🛡)");
+                                revBtn.classList.remove("tv-hide-ad-btn");
+                            }
+                            const extBtn = document.getElementById("btn-ad-time-ext");
+                            if (extBtn && this.state === "gameover" && this._isTimeExpiredModal) {
+                                const stepIdx = Number(this.timeExtensionsUsed) || 0;
+                                const maxSteps = TIME_EXTENSION_LADDER.length;
+                                if (stepIdx < maxSteps) {
+                                    const nextSec = TIME_EXTENSION_LADDER[stepIdx];
+                                    extBtn.textContent = btModal(isTvModal ? "tvBtnVipTimeExt" : "btnVipTimeExt", { sec: nextSec, step: stepIdx + 1, max: maxSteps })
+                                        || extBtn.textContent;
+                                    extBtn.classList.remove("hidden", "tv-hide-ad-btn");
+                                }
+                            }
+                            const dblBtn = document.getElementById("btn-ad-double");
+                            if (dblBtn && this.state === "victory" && !this.doubleRewardUsedInLevel) {
+                                dblBtn.textContent = btModal(isTvModal ? "tvBtnVipInstantDoubleUnlimited" : "btnVipInstantDoubleUnlimited")
+                                    || tUiModal("btnVipInstantDoubleUnlimited")
+                                    || "⚡ VIP ANINDA 2x ÖDÜL AL (SINIRSIZ • REKLAMSIZ)";
+                                dblBtn.classList.remove("hidden", "tv-hide-ad-btn");
+                            }
+                        }
                     }
                 }
                 if (ent.userRestore) {
@@ -17490,20 +17746,28 @@ class Game {
     }
 
     triggerOptionalRewardOrVipSkip(placement, adTitle, adDesc, onGrant) {
-        if (this.hasVipPass() && this.getRemainingVipAdSkips() > 0) {
-            this.consumeVipAdSkip();
-            if (window.sfx && typeof window.sfx.emerald === "function") {
-                window.sfx.emerald();
+        if (this.hasVipPass()) {
+            if (this.getRemainingVipAdSkips() > 0) {
+                this.consumeVipAdSkip();
+                if (window.sfx && typeof window.sfx.emerald === "function") {
+                    window.sfx.emerald();
+                }
+                if (typeof onGrant === "function") {
+                    onGrant();
+                }
+                const msg = (window.getMarinextBillingText && window.getMarinextBillingText(this.lang, "toastVipInstantUsed"))
+                    || "👑 VIP ayrıcalığı kullanıldı! Reklamsız anında ödül hesaba eklendi.";
+                this.showQuickToast(msg, "#ffd166");
+                if (window.MarinextAnalytics) {
+                    window.MarinextAnalytics.logEvent("vip_instant_reward_used", { placement: placement || "reward" });
+                }
+                this.updateVipEntryButtonsUI();
+                return;
             }
-            if (typeof onGrant === "function") {
-                onGrant();
-            }
-            const msg = (window.getMarinextBillingText && window.getMarinextBillingText(this.lang, "toastVipInstantUsed"))
-                || "👑 VIP ayrıcalığı kullanıldı! Reklamsız anında ödül hesaba eklendi.";
-            this.showQuickToast(msg, "#ffd166");
-            if (window.MarinextAnalytics) {
-                window.MarinextAnalytics.logEvent("vip_instant_reward_used", { placement: placement || "reward" });
-            }
+            const maxQuota = (window.MARINEXT_BILLING_CONFIG && window.MARINEXT_BILLING_CONFIG.dailySkipQuota) || 5;
+            const quotaMsg = (window.getMarinextBillingText && window.getMarinextBillingText(this.lang, "toastVipQuotaExhausted", { max: maxQuota }))
+                || `✅ Bugünkü ${maxQuota}/${maxQuota} VIP bonus hakkın doldu! Bölümleri oynayarak kazanabilir veya yarın tekrar alabilirsin.`;
+            this.showQuickToast(quotaMsg, "#ffd166", 3600);
             this.updateVipEntryButtonsUI();
             return;
         }
@@ -17682,26 +17946,48 @@ class Game {
 
         const btnChestChar = document.getElementById("btn-ad-chest-char");
         const btnChestCust = document.getElementById("btn-ad-chest-cust");
-        const vipChestActive = this.hasVipPass() && left > 0;
-        if (vipChestActive) {
+        const isVip = this.hasVipPass();
+        if (isVip && left > 0) {
             const chestKey = isTv ? "tvBtnVipInstantChest" : "btnVipInstantChest";
             const chestTxt = bt(chestKey, { left, max: maxQuota }) || `⚡ VIP Hazine Sandığı (${left}/${maxQuota})`;
             if (btnChestChar) {
+                btnChestChar.disabled = false;
+                btnChestChar.style.opacity = "1";
                 btnChestChar.textContent = chestTxt;
                 btnChestChar.classList.remove("tv-hide-ad-btn");
             }
             if (btnChestCust) {
+                btnChestCust.disabled = false;
+                btnChestCust.style.opacity = "1";
                 btnChestCust.textContent = chestTxt;
+                btnChestCust.classList.remove("tv-hide-ad-btn");
+            }
+        } else if (isVip && left <= 0) {
+            const exhaustedTxt = bt("btnVipQuotaExhausted", { max: maxQuota }) || `✅ Bugünkü VIP Hediye Hakkı Doldu (0/${maxQuota})`;
+            if (btnChestChar) {
+                btnChestChar.disabled = true;
+                btnChestChar.style.opacity = "0.58";
+                btnChestChar.textContent = exhaustedTxt;
+                btnChestChar.classList.remove("tv-hide-ad-btn");
+            }
+            if (btnChestCust) {
+                btnChestCust.disabled = true;
+                btnChestCust.style.opacity = "0.58";
+                btnChestCust.textContent = exhaustedTxt;
                 btnChestCust.classList.remove("tv-hide-ad-btn");
             }
         } else {
             const defaultChar = (window.getMarinextUiText && window.getMarinextUiText(this.lang, "btnAdChestChar")) || "✪ +80 Coin Kazan & Reklam İzle";
             const defaultCust = (window.getMarinextUiText && window.getMarinextUiText(this.lang, "btnAdChestCust")) || "🎁 +15 ❖ Zümrüt & +60 ✪ Coin Kazan • Reklam İzle";
             if (btnChestChar) {
+                btnChestChar.disabled = false;
+                btnChestChar.style.opacity = "1";
                 btnChestChar.textContent = defaultChar;
                 btnChestChar.classList.toggle("tv-hide-ad-btn", isTv);
             }
             if (btnChestCust) {
+                btnChestCust.disabled = false;
+                btnChestCust.style.opacity = "1";
                 btnChestCust.textContent = defaultCust;
                 btnChestCust.classList.toggle("tv-hide-ad-btn", isTv);
             }
