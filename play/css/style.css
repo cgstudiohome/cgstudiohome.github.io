@@ -1365,12 +1365,47 @@ body.perf-balanced .hud-stat {
     line-height: 1.25;
 }
 
+body:not(.tv-mode) #modal-tv-pad-cta {
+    display: none !important;
+}
+
+#modal-tv-pad-cta {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(0, 242, 254, 0.12), rgba(56, 189, 248, 0.08));
+    border: 1.5px solid rgba(0, 242, 254, 0.45);
+    text-align: center;
+}
+
+#modal-tv-pad-cta.hidden {
+    display: none !important;
+}
+
+.modal-tv-pad-cta-tip {
+    font-size: 12px;
+    line-height: 1.3;
+    color: #bae6fd;
+    font-weight: 700;
+}
+
+.modal-tv-pad-btn {
+    width: 100%;
+    border-color: rgba(0, 242, 254, 0.72) !important;
+    background: rgba(14, 116, 144, 0.42) !important;
+    color: #e0f2fe !important;
+}
+
 #btn-ad-revive,
 #btn-ad-time-ext,
 #btn-ad-double,
 #btn-resume,
 #btn-next-level,
-#btn-to-map {
+#btn-to-map,
+#modal-tv-pad-cta {
     grid-column: 1 / -1;
 }
 
@@ -4462,6 +4497,12 @@ body.tv-mode #hud-input-pill {
     text-overflow: ellipsis;
 }
 
+body.tv-mode .overlay-screen,
+body.perf-lite .overlay-screen {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
 body.tv-mode .map-container,
 body.tv-mode .modal-card,
 body.tv-mode .vip-modal-card,
@@ -4469,6 +4510,24 @@ body.tv-mode .troll-modal-card {
     max-height: calc(100vh - 54px);
     max-height: calc(100dvh - 54px);
     overflow-y: auto;
+}
+
+@media (max-height: 760px) {
+    body.tv-mode #screen-modal .modal-card {
+        padding: 16px 22px;
+    }
+    body.tv-mode #screen-modal .modal-stats {
+        margin: 8px 0;
+        padding: 8px 10px;
+    }
+    body.tv-mode #screen-modal .modal-buttons {
+        gap: 7px;
+    }
+    body.tv-mode #screen-modal .modal-buttons button {
+        padding: 9px 12px;
+        min-height: 38px;
+        font-size: 13px;
+    }
 }
 
 body.tv-mode .vip-modal-card {
