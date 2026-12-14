@@ -2595,15 +2595,43 @@
                     const rtcPc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
                     pc = rtcPc;
                     const localCand = [];
+                    let answerSent = false;
+                    let icePatchTimer = null;
+                    let iceWaitResolve = null;
+                    let seenHostV4 = false;
+                    let seenSrflx = false;
+                    const flushPadIce = () => {
+                        if (icePatchTimer) {
+                            clearTimeout(icePatchTimer);
+                            icePatchTimer = null;
+                        }
+                        if (!answerSent || connTok !== connectToken || pc !== rtcPc) return;
+                        fetch(`${RTDB_BASE}/${code}.json`, {
+                            method: "PATCH",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ padIce: JSON.stringify(localCand).slice(0, 15500), updatedAt: Date.now() })
+                        }).catch(() => {});
+                    };
                     rtcPc.onicecandidate = (ev) => {
                         if (connTok !== connectToken || pc !== rtcPc) return;
                         if (ev.candidate) {
-                            localCand.push(ev.candidate.toJSON ? ev.candidate.toJSON() : ev.candidate);
-                            fetch(`${RTDB_BASE}/${code}.json`, {
-                                method: "PATCH",
-                                headers: { "Content-Type": "application/json" },
-                                body: JSON.stringify({ padIce: JSON.stringify(localCand).slice(0, 15500), updatedAt: Date.now() })
-                            }).catch(() => {});
+                            const cObj = ev.candidate.toJSON ? ev.candidate.toJSON() : ev.candidate;
+                            localCand.push(cObj);
+                            const cStr = String((cObj && cObj.candidate) || "");
+                            if (cStr.includes("typ host") && !cStr.includes(".local")) seenHostV4 = true;
+                            if (cStr.includes("typ srflx")) seenSrflx = true;
+                            if (iceWaitResolve && seenHostV4 && seenSrflx) {
+                                const res = iceWaitResolve;
+                                iceWaitResolve = null;
+                                res();
+                            }
+                            if (answerSent && !icePatchTimer) {
+                                icePatchTimer = setTimeout(flushPadIce, 120);
+                            }
+                        } else if (iceWaitResolve) {
+                            const res = iceWaitResolve;
+                            iceWaitResolve = null;
+                            res();
                         }
                     };
                     rtcPc.onconnectionstatechange = () => {
@@ -2664,20 +2692,65 @@
                     if (connTok !== connectToken) return;
                     await rtcPc.setLocalDescription(ans);
                     if (connTok !== connectToken) return;
+                    await new Promise((resolve) => {
+                        if (rtcPc.iceGatheringState === "complete" || (seenHostV4 && seenSrflx)) {
+                            return resolve();
+                        }
+                        let doneGather = false;
+                        const finishGather = () => {
+                            if (doneGather) return;
+                            doneGather = true;
+                            iceWaitResolve = null;
+                            clearTimeout(gatherTimer);
+                            rtcPc.removeEventListener("icegatheringstatechange", onState);
+                            resolve();
+                        };
+                        const onState = () => {
+                            if (rtcPc.iceGatheringState === "complete") finishGather();
+                        };
+                        const gatherTimer = setTimeout(finishGather, 500);
+                        iceWaitResolve = finishGather;
+                        rtcPc.addEventListener("icegatheringstatechange", onState);
+                    });
+                    if (connTok !== connectToken || pc !== rtcPc) return;
                     const padDeviceName = /iPhone|iPad/i.test(navigator.userAgent) ? "iPhone Web Pad" : "Android Web Pad";
+                    answerSent = true;
                     await fetch(`${RTDB_BASE}/${code}.json`, {
                         method: "PATCH",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({
                             answer: JSON.stringify(rtcPc.localDescription),
+                            padIce: JSON.stringify(localCand).slice(0, 15500),
                             padName: padDeviceName,
                             state: "handshake",
                             updatedAt: Date.now()
                         })
                     });
+                    if (connTok !== connectToken) return;
 
                     setTimeout(() => {
                         if (connTok === connectToken && !done && state === "connecting") {
+                            if (icePatchTimer) {
+                                clearTimeout(icePatchTimer);
+                                icePatchTimer = null;
+                            }
+                            [chPad, chCmd].forEach((c) => {
+                                if (!c) return;
+                                c.onopen = null;
+                                c.onmessage = null;
+                                c.onclose = null;
+                                c.onerror = null;
+                                try { c.close(); } catch (e) {}
+                            });
+                            chPad = null;
+                            chCmd = null;
+                            if (pc === rtcPc) {
+                                rtcPc.onicecandidate = null;
+                                rtcPc.ondatachannel = null;
+                                rtcPc.onconnectionstatechange = null;
+                                try { rtcPc.close(); } catch (e) {}
+                                pc = null;
+                            }
                             fetch(`${RTDB_BASE}/${code}.json`, {
                                 method: "PATCH",
                                 headers: { "Content-Type": "application/json" },
