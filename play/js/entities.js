@@ -1890,7 +1890,9 @@ class AbyssBoss {
             return 0;
         }
 
-        const applied = Math.min(Math.max(1, Math.round(amount)), remaining);
+        const boostMult = (game && Number(game._bossPowerUpDamageMult) > 1) ? Number(game._bossPowerUpDamageMult) : 1;
+        const effectiveAmt = boostMult > 1 ? Math.ceil(amount * boostMult) : Math.round(amount);
+        const applied = Math.min(Math.max(1, effectiveAmt), remaining);
         this.hp = Math.max(0, this.hp - applied);
         this.invuln = 14;
         this.hitsTakenInWindow = (this.hitsTakenInWindow || 0) + applied;
