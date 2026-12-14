@@ -900,10 +900,22 @@
             const attachObserver = () => {
                 if (this._focusObserverAttached || !document.body || typeof MutationObserver !== "function") return;
                 this._focusObserverAttached = true;
-                const onDomChange = () => {
+                const onDomChange = (records) => {
+                    if (window.game && window.game.state === "playing" && this._lastReportedGameplay === true && Array.isArray(records)) {
+                        let anyVisibleOverlay = false;
+                        for (let i = 0; i < records.length; i++) {
+                            const tgt = records[i] && records[i].target;
+                            const overlay = (tgt && tgt.nodeType === 1 && tgt.closest) ? tgt.closest(".overlay-screen") : null;
+                            if (!overlay || !overlay.classList.contains("hidden")) {
+                                anyVisibleOverlay = true;
+                                break;
+                            }
+                        }
+                        if (!anyVisibleOverlay) return;
+                    }
                     if (this.isGameplayActive()) {
                         this.syncGameplayBridgeFlag(true);
-                        this.clearFocus();
+                        if (this.focusedEl) this.clearFocus();
                         return;
                     }
                     this.syncGameplayBridgeFlag(false);
@@ -1557,19 +1569,26 @@
             return !this.isGameplayActive();
         },
 
+        hasAnyNativeKey() {
+            for (const k in this._nativeKeys) {
+                if (this._nativeKeys[k]) return true;
+            }
+            return false;
+        },
+
         pollFrame() {
             const game = window.game;
-            if (!game) return;
+            if (!game) return false;
 
             const gp = this._hasHtml5Gamepad ? this.readHtml5GamepadState() : null;
             if (gp && gp.hasAny) {
                 this.setInputMode("gamepad");
             }
 
-            const hasNativeHeld = Object.keys(this._nativeKeys).length > 0;
+            const hasNativeHeld = this.hasAnyNativeKey();
             const hasExternalController = Boolean(this.isTvMode || gp || this._hasHtml5Gamepad || this.inputMode === "gamepad" || hasNativeHeld || this._nativeAxisX !== 0 || this._nativeAxisY !== 0 || this._nativeHatY !== 0 || this._phonePadActive);
             if (!hasExternalController) {
-                return;
+                return false;
             }
 
             const wasPlaying = this._lastReportedGameplay;
@@ -1647,7 +1666,7 @@
                 if (typeof game.setExternalControllerHeld === "function") {
                     game.setExternalControllerHeld(false, false, false);
                 }
-                return;
+                return false;
             }
 
             // Gameplay continuous input merge (Native Keys + Native Axes + HTML5 Gamepad + Remote Momentum)
@@ -1688,6 +1707,7 @@
                 this._gpPrev.slow = gp.slow;
                 this._gpPrev.pause = gp.pause;
             }
+            return true;
         },
 
         applyGameplayHeldInputs(gp, now = Date.now()) {
@@ -1799,13 +1819,14 @@
             return false;
         },
 
-        shouldPollRaf() {
-            const hasNativeHeld = Object.keys(this._nativeKeys).length > 0;
+        shouldPollRaf(cachedPlaying) {
+            const hasNativeHeld = this.hasAnyNativeKey();
             const hasExt = Boolean(this._hasHtml5Gamepad || this.inputMode === "gamepad" || hasNativeHeld || this._nativeAxisX !== 0 || this._nativeAxisY !== 0 || this._nativeHatY !== 0 || this._phonePadActive);
             if (!this.isTvMode) {
                 return hasExt;
             }
-            return Boolean(hasExt || this.isGameplayActive());
+            if (hasExt) return true;
+            return typeof cachedPlaying === "boolean" ? cachedPlaying : this.isGameplayActive();
         },
 
         ensurePollActive() {
@@ -1813,10 +1834,11 @@
             const step = () => {
                 this._rafId = 0;
                 this._pollTicks = (this._pollTicks || 0) + 1;
+                let playingNow = false;
                 try {
-                    this.pollFrame();
+                    playingNow = Boolean(this.pollFrame());
                 } catch (e) {}
-                if (this.shouldPollRaf()) {
+                if (this.shouldPollRaf(playingNow)) {
                     this._rafId = window.requestAnimationFrame(step);
                 }
             };
