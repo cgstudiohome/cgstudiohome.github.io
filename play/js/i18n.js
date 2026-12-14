@@ -7981,122 +7981,122 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.13" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.14" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🚀 v1.8.13 — Kusursuz İlk Açılış, TV Rehberi & Otomatik Güncelleme",
-        "subtitle": "Kullanım şartları artık ilk açılışta yalnızca bir kez çıkar, başlangıç rehberi tam 1. Bölüme başlarken açılır ve Android TV'de kumandaya özel anlatım sunar!",
+        "title": "🚀 v1.8.14 — Evrensel Bluetooth & USB Gamepad Motoru",
+        "subtitle": "Mi Box ve Android TV'de Bluetooth & 2.4 GHz USB alıcılı (Xbox / Rampage Hydra vb.) tüm oyun kollarında analog çubuk ve yön tuşları için tam uyum sağlandı!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🛡️", "title": "İlk Açılışta Tek Seferlik Kullanım Şartları", "desc": "Gizlilik ve kullanım şartları artık oyun ilk kez açıldığında hemen ve yalnızca bir kez sorulur; bölüm aralarında bir daha karşınıza çıkmaz." },
-            { "icon": "📖", "title": "Tam 1. Bölüme Başlarken Başlangıç Rehberi", "desc": "Kontrol tanıtımı 1. Bölüme ilk kez Oyna dediğinizde açılır ve rehberi bitirir bitirmez oyun doğrudan başlar." },
-            { "icon": "📺", "title": "Android TV'ye Özel 9 Dilde Kontrol Rehberi", "desc": "Android TV oyuncuları dokunmatik ekran yerine doğrudan TV kumandası, Gamepad ve Telefon Oyun Kolu anlatımını kendi dilinde görür." },
-            { "icon": "🔔", "title": "Android TV Otomatik Güncelleme & Tabletop Modu", "desc": "Android TV'de oyun içi sürüm güncelleme bildirimleri aktifleşir; katlanabilir telefonlarda yarı açık Tabletop modu desteklenir." },
-            { "icon": "👑", "title": "TV, Telefon ve Tablet Arasında Birleşik VIP", "desc": "Aynı Google hesabındaki tüm cihazlarda VIP ve Ömür Boyu haklarınız eşleşir; ilk 10 bölüm her zaman ücretsiz oynanır." }
+            { "icon": "🎮", "title": "Evrensel Bluetooth & 2.4 GHz USB Gamepad Algılama", "desc": "Bluetooth üzerinden bağlanan veya 2.4 GHz USB alıcıyla takılan Xbox ve Rampage Hydra gibi çok arayüzlü tüm oyun kolları açılışta otomatik ve tek seferde tanınır." },
+            { "icon": "🕹️", "title": "Tam Analog Çubuk & Yön Tuşu (D-Pad) Desteği", "desc": "Hem menülerde gezinirken hem bölüm içinde koşu, zıplama, zemin darbesi ve duvar tırmanışında sol analog çubuk ve D-Pad sıfır gecikmeyle tepki verir." },
+            { "icon": "🛡️", "title": "İlk Açılış Şartları & 1. Bölüm Rehberi Akışı", "desc": "Kullanım şartları uygulama ilk açıldığında yalnızca bir kez sorulur; 9 dilli TV kumandası ve gamepad rehberi ise tam 1. Bölüme başlarken açılır." },
+            { "icon": "📺", "title": "Android TV Otomatik Güncelleme & Tabletop Modu", "desc": "Android TV kullanıcıları yeni sürümlerde anında güncelleme uyarısı alır; katlanabilir cihazlarda yarı açık Tabletop modu desteklenir." },
+            { "icon": "👑", "title": "TV, Telefon ve Tablet Arasında Birleşik VIP", "desc": "Aynı Google hesabındaki tüm cihazlarda VIP ve Ömür Boyu ayrıcalıklar senkronize edilir; ilk 10 bölüm hep ücretsiz kalır." }
         ]
     },
     "en": {
-        "title": "🚀 v1.8.13 — Clean First Launch, TV Walkthrough & Update Alerts",
-        "subtitle": "Terms consent now appears once right at first launch, the beginner guide opens cleanly when starting Level 1, and Android TV displays remote & gamepad instructions!",
+        "title": "🚀 v1.8.14 — Universal Bluetooth & USB Gamepad Engine",
+        "subtitle": "Full analog stick and D-Pad support on Android TV & Mi Box across Bluetooth and 2.4 GHz USB receiver controllers (Xbox, Rampage Hydra, and more)!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🛡️", "title": "One-Time First-Launch Terms Consent", "desc": "Privacy and terms approval now appears immediately on first app launch—never interrupting you later after returning from a stage." },
-            { "icon": "📖", "title": "Guided Tutorial Right Before Level 1", "desc": "The beginner walkthrough now opens the first time you tap Play on Level 1 and launches you straight into action once completed." },
-            { "icon": "📺", "title": "Dedicated 9-Language Android TV Guide", "desc": "Android TV players now see clear TV Remote, Gamepad, and Phone Controller instructions tailored for big screens in all 9 languages." },
-            { "icon": "🔔", "title": "Android TV Update Alerts & Foldable Tabletop", "desc": "Android TV players receive timely in-app update notifications, alongside half-open Foldable Tabletop play on large foldables." },
+            { "icon": "🎮", "title": "Universal Bluetooth & 2.4 GHz USB Gamepad Detection", "desc": "Multi-interface USB wireless receivers and Bluetooth controllers (including Rampage Hydra and Xbox-compatible pads) are now automatically recognized end to end." },
+            { "icon": "🕹️", "title": "Zero-Lag Analog Stick & D-Pad Movement", "desc": "Left analog stick and D-Pad axes drive menus, running, jumping, ground slams, and wall climbs smoothly with calibrated deadzones." },
+            { "icon": "🛡️", "title": "Clean First Launch & Level 1 Walkthrough Flow", "desc": "Terms appear once right at first app launch, while the dedicated 9-language TV & Gamepad guide opens right before Level 1." },
+            { "icon": "📺", "title": "Android TV Update Alerts & Foldable Tabletop", "desc": "Includes automatic in-app update notifications on Android TV and half-open Foldable Tabletop play on large foldables." },
             { "icon": "👑", "title": "Unified Cross-Device VIP & Lifetime Access", "desc": "Eligible VIP and Lifetime ad-free unlocks sync cleanly across Phone, Tablet, and Android TV on the same Google account, with Stages 1–10 always free." }
         ]
     },
     "ko": {
-        "title": "🚀 v1.8.13 — 깔끔한 첫 실행 안내, TV 가이드 & 자동 업데이트",
-        "subtitle": "약관 동의는 앱 첫 실행 시 한 번만 표시되며, 초보자 가이드는 1단계 시작 직전에 열리고 Android TV에 맞는 리모컨·게임패드 안내를 제공합니다!",
+        "title": "🚀 v1.8.14 — 범용 블루투스 & USB 게임패드 엔진",
+        "subtitle": "Mi Box 및 Android TV에서 블루투스와 2.4 GHz USB 리시버(Xbox, Rampage Hydra 등) 아날로그 스틱과 십자키가 완벽하게 작동합니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🛡️", "title": "첫 실행 시 1회 약관 동의", "desc": "이용약관 및 개인정보 안내는 이제 앱을 처음 켤 때 딱 한 번 표시되며 스테이지 종료 후 갑자기 나타나지 않습니다." },
-            { "icon": "📖", "title": "1단계 시작 전 맞춤형 초보자 가이드", "desc": "처음으로 1단계를 시작할 때 가이드를 안내하며, 확인을 누르면 즉시 1단계가 시작됩니다." },
-            { "icon": "📺", "title": "Android TV 전용 9개 언어 조작 가이드", "desc": "Android TV에서는 터치 설명 대신 TV 리모컨, 게임패드, 휴대폰 컨트롤러 조작법이 선택된 언어로 표시됩니다." },
-            { "icon": "🔔", "title": "Android TV 업데이트 알림 & 폴더블 테이블탑", "desc": "Android TV에서도 새 버전 인앱 업데이트 알림을 바로 받을 수 있으며 폴더블 테이블탑 모드를 지원합니다." },
-            { "icon": "👑", "title": "TV·휴대폰·태블릿 통합 VIP & 영구 혜택", "desc": "같은 Google 계정의 모든 기기에서 VIP 및 광고 제거 혜택이 연동되며 1–10 스테이지는 항상 무료입니다." }
+            { "icon": "🎮", "title": "블루투스 & 2.4 GHz USB 게임패드 자동 인식", "desc": "다중 인터페이스 USB 무선 동글과 블루투스 컨트롤러가 연결 즉시 자동으로 인식됩니다." },
+            { "icon": "🕹️", "title": "무지연 아날로그 스틱 & 방향키 조작", "desc": "메뉴 탐색부터 스테이지 이동·점프·벽 타기까지 좌측 스틱과 D-Pad가 매끄럽게 반응합니다." },
+            { "icon": "🛡️", "title": "깔끔한 첫 실행 & 1단계 가이드", "desc": "약관은 최초 실행 시 한 번만 표시되며, 9개 언어 TV·게임패드 가이드는 1단계 시작 직전에 열립니다." },
+            { "icon": "📺", "title": "Android TV 업데이트 알림 & 폴더블 테이블탑", "desc": "Android TV 자동 업데이트 알림과 폴더블 반개방 테이블탑 모드를 함께 지원합니다." },
+            { "icon": "👑", "title": "TV·휴대폰·태블릿 통합 VIP 혜택", "desc": "같은 Google 계정의 모든 기기에서 VIP 및 광고 제거 혜택이 연동되며 1–10 스테이지는 항상 무료입니다." }
         ]
     },
     "ja": {
-        "title": "🚀 v1.8.13 — 初回起動フロー改善・TV専用ガイド＆更新通知",
-        "subtitle": "利用規約の同意は初回起動時に1度だけ表示され、操作ガイドはステージ1開始前に表示、さらにAndroid TVではリモコン・ゲームパッド専用の解説に切り替わります！",
+        "title": "🚀 v1.8.14 — ユニバーサル Bluetooth & USB ゲームパッドエンジン",
+        "subtitle": "Mi Box や Android TV で Bluetooth・2.4 GHz USB レシーバー（Xbox / Rampage Hydra 等）のスティックと十字キー操作を完全最適化！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🛡️", "title": "初回起動時のワンタイム規約同意", "desc": "利用規約の確認はアプリの初回起動時にすぐ1度だけ表示され、ステージ帰還時に後から出ることはなくなりました。" },
-            { "icon": "📖", "title": "ステージ1開始時の操作チュートリアル", "desc": "初心者ガイドは初めてステージ1を遊ぶ直前に開き、完了するとそのまま自動的にゲームが始まります。" },
-            { "icon": "📺", "title": "Android TV向け9言語コントロールガイド", "desc": "Android TVではタッチ操作ではなく、TVリモコン・ゲームパッド・スマホコントローラーの操作案内が表示されます。" },
-            { "icon": "🔔", "title": "Android TV更新通知＆折りたたみテーブルトップ", "desc": "Android TVでの自動更新通知と、折りたたみ端末向けの半開きテーブルトップモードを搭載しています。" },
-            { "icon": "👑", "title": "TV・スマホ・タブレット横断VIP＆買い切り連携", "desc": "同一Googleアカウントの全端末でVIPや広告非表示が連動し、ステージ1〜10はいつでも無料で遊べます。" }
+            { "icon": "🎮", "title": "Bluetooth & 2.4 GHz USB ゲームパッド自動認識", "desc": "複合USBドングルやBluetooth接続の各種コントローラーを自動検出し、即座に操作できます。" },
+            { "icon": "🕹️", "title": "遅延のないスティック＆十字キー移動", "desc": "メニュー移動からステージ内のダッシュ・ジャンプ・壁キックまで滑らかに追従します。" },
+            { "icon": "🛡️", "title": "初回起動フロー＆ステージ1専用ガイド", "desc": "規約確認は初回起動時の1度だけ、9言語対応TV・ゲームパッド案内はステージ1開始前に表示されます。" },
+            { "icon": "📺", "title": "Android TV更新通知＆折りたたみテーブルトップ", "desc": "Android TVでの自動更新通知と折りたたみ端末向けテーブルトップモードに対応しています。" },
+            { "icon": "👑", "title": "TV・スマホ・タブレット横断VIP連携", "desc": "同一Googleアカウントの全端末でVIP特典が連動し、ステージ1〜10はいつでも無料で遊べます。" }
         ]
     },
     "zh": {
-        "title": "🚀 v1.8.13 — 优化首次启动引导、TV 专属教程与更新提醒",
-        "subtitle": "使用条款现于首次打开应用时仅询问一次，新手教程会在首次进入第 1 关时弹出，Android TV 端也提供专属遥控器与手柄操作说明！",
+        "title": "🚀 v1.8.14 — 通用蓝牙与 2.4 GHz USB 手柄引擎",
+        "subtitle": "全面优化小米盒子与 Android TV 上的蓝牙及 2.4 GHz USB 接收器（Xbox、Rampage Hydra 等）摇杆与十字键操控！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🛡️", "title": "首次启动一次性条款确认", "desc": "隐私与使用条款现会在首次进入游戏时立即出现一次，不会在通关返回地图时突然弹出。" },
-            { "icon": "📖", "title": "首次开启第 1 关时呈现新手教程", "desc": "控制指南将在您首次点击游玩第 1 关时显示，确认后直接开始第 1 关冒险。" },
-            { "icon": "📺", "title": "Android TV 专属 9 国语言操作指引", "desc": "Android TV 玩家将看到贴合大屏的遥控器、游戏手柄及手机手柄操作说明。" },
-            { "icon": "🔔", "title": "Android TV 自动更新提醒与折叠屏桌面模式", "desc": "Android TV 可及时收到应用内更新提示，大屏折叠设备支持半开 Tabletop 悬停模式。" },
-            { "icon": "👑", "title": "跨设备统一 VIP 与买断权益", "desc": "同一 Google 账号下的手机、平板与电视可共享符合条件的 VIP 与免广告权益，前 10 关永久免费。" }
+            { "icon": "🎮", "title": "蓝牙与 2.4 GHz USB 手柄智能识别", "desc": "多接口无线接收器与蓝牙游戏手柄接入后自动识别，无需繁琐设置。" },
+            { "icon": "🕹️", "title": "零延迟左摇杆与十字键操控", "desc": "无论菜单导航还是关卡跑动、跳跃与蹬墙跳，左摇杆和方向键皆丝滑响应。" },
+            { "icon": "🛡️", "title": "顺畅首次启动与第 1 关专属教程", "desc": "条款仅在首次启动时询问一次，9 语 TV 与手柄新手教程在首次进入第 1 关时开启。" },
+            { "icon": "📺", "title": "Android TV 更新提醒与折叠屏桌面模式", "desc": "支持 Android TV 应用内更新提醒与折叠屏半开 Tabletop 悬停模式。" },
+            { "icon": "👑", "title": "跨设备统一 VIP 与买断权益", "desc": "同一 Google 账号下的手机、平板与电视可共享 VIP 与免广告权益，前 10 关永久免费。" }
         ]
     },
     "ru": {
-        "title": "🚀 v1.8.13 — Идеальный первый запуск, гид для ТВ и обновления",
-        "subtitle": "Условия использования теперь запрашиваются сразу при первом запуске один раз, обучение открывается перед 1-м уровнем, а на Android TV показаны советы для пульта и геймпада!",
+        "title": "🚀 v1.8.14 — Универсальный движок Bluetooth и USB геймпадов",
+        "subtitle": "Полная поддержка стиков и крестовины на Mi Box и Android TV для геймпадов по Bluetooth и с 2.4 ГГц USB-адаптером (Xbox, Rampage Hydra и др.)!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🛡️", "title": "Единоразовое согласие при первом запуске", "desc": "Окно условий использования появляется сразу при первом открытии игры и больше не отвлекает после возвращения на карту." },
-            { "icon": "📖", "title": "Обучение строго перед стартом 1-го уровня", "desc": "Руководство для новичков открывается при первом запуске 1-го уровня и сразу запускает игру после завершения." },
-            { "icon": "📺", "title": "Отдельное обучение для Android TV на 9 языках", "desc": "На Android TV игроки видят инструкции для ТВ-пульта, геймпада и мобильного пульта вместо сенсорных кнопок." },
-            { "icon": "🔔", "title": "Обновления на Android TV и режим Tabletop", "desc": "На Android TV работают уведомления о новых версиях, а на складных экранах доступен режим Tabletop." },
-            { "icon": "👑", "title": "Единый VIP и пожизненный доступ на всех устройствах", "desc": "Подходящие права VIP и отключения рекламы синхронизируются между ТВ, телефоном и планшетом; уровни 1–10 всегда бесплатны." }
+            { "icon": "🎮", "title": "Автоопределение Bluetooth и 2.4 ГГц USB-геймпадов", "desc": "Многоинтерфейсные USB-ресиверы и Bluetooth-контроллеры автоматически распознаются сразу после подключения." },
+            { "icon": "🕹️", "title": "Точное управление стиком и крестовиной без задержек", "desc": "Левый аналоговый стик и D-Pad мгновенно работают и в меню, и в игре: бег, прыжки, удар и отскок от стен." },
+            { "icon": "🛡️", "title": "Чистый первый запуск и обучение перед 1-м уровнем", "desc": "Условия запрашиваются один раз при первом запуске, а 9-язычное обучение для ТВ и геймпада открывается перед 1-м уровнем." },
+            { "icon": "📺", "title": "Обновления Android TV и режим Tabletop", "desc": "Автоматические уведомления о новых версиях на Android TV и режим Tabletop для складных экранов." },
+            { "icon": "👑", "title": "Единый VIP и пожизненный доступ", "desc": "Права VIP и отключения рекламы синхронизируются между ТВ, телефоном и планшетом; уровни 1–10 всегда бесплатны." }
         ]
     },
     "it": {
-        "title": "🚀 v1.8.13 — Primo Avvio Perfetto, Guida TV & Avvisi Aggiornamento",
-        "subtitle": "I termini appaiono una sola volta all'avvio iniziale, la guida si apre all'inizio del Livello 1 e Android TV mostra istruzioni dedicate a telecomando e gamepad!",
+        "title": "🚀 v1.8.14 — Motore Universale Gamepad Bluetooth & USB",
+        "subtitle": "Piena compatibilità per stick analogico e croce direzionale su Mi Box e Android TV con controller Bluetooth e ricevitori USB 2.4 GHz (Xbox, Rampage Hydra, ecc.)!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🛡️", "title": "Consenso Termini al Primo Avvio", "desc": "L'informativa iniziale ora compare subito al primo avvio dell'app e non interrompe più al rientro sulla mappa dopo i livelli." },
-            { "icon": "📖", "title": "Guida Iniziale Prima del Livello 1", "desc": "Il tutorial dei comandi appare la prima volta che avvii il Livello 1 e fa partire subito la partita appena completato." },
-            { "icon": "📺", "title": "Guida Android TV Dedicata in 9 Lingue", "desc": "Su Android TV i giocatori visualizzano le istruzioni per telecomando TV, gamepad e controller telefono nella propria lingua." },
-            { "icon": "🔔", "title": "Avvisi Aggiornamento TV & Modalità Tabletop", "desc": "Include notifiche automatiche di aggiornamento su Android TV e modalità Tabletop per dispositivi pieghevoli." },
+            { "icon": "🎮", "title": "Rilevamento Automatico Gamepad Bluetooth & USB 2.4 GHz", "desc": "I ricevitori wireless multi-interfaccia e i controller Bluetooth vengono riconosciuti automaticamente all'istante." },
+            { "icon": "🕹️", "title": "Stick Analogico e D-Pad a Latenza Zero", "desc": "Muoviti nei menu e nei livelli con corsa, salti, schiacciata e wall jump precisi e reattivi." },
+            { "icon": "🛡️", "title": "Primo Avvio Pulito & Guida Prima del Livello 1", "desc": "I termini appaiono una sola volta all'avvio e la guida TV/Gamepad in 9 lingue si apre prima del Livello 1." },
+            { "icon": "📺", "title": "Avvisi Aggiornamento TV & Modalità Tabletop", "desc": "Notifiche automatiche di aggiornamento su Android TV e modalità Tabletop per dispositivi pieghevoli." },
             { "icon": "👑", "title": "Accesso VIP e A Vita Unificato", "desc": "I vantaggi idonei si sincronizzano tra TV, smartphone e tablet sullo stesso account Google, con i primi 10 livelli sempre gratuiti." }
         ]
     },
     "es": {
-        "title": "🚀 v1.8.13 — Primer Inicio Impecable, Guía TV y Actualizaciones",
-        "subtitle": "Los términos ahora aparecen una sola vez al abrir la app por primera vez, el tutorial se muestra al iniciar el Nivel 1 y Android TV explica mando y gamepad.",
+        "title": "🚀 v1.8.14 — Motor Universal de Gamepads Bluetooth y USB",
+        "subtitle": "Compatibilidad total de joystick analógico y cruceta en Mi Box y Android TV para mandos Bluetooth y receptores USB 2.4 GHz (Xbox, Rampage Hydra, etc.).",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🛡️", "title": "Aceptación de Términos en el Primer Inicio", "desc": "La pantalla inicial de privacidad y términos ahora aparece justo al abrir la aplicación por primera vez y no después de jugar." },
-            { "icon": "📖", "title": "Tutorial Guiado al Comenzar el Nivel 1", "desc": "La guía para principiantes se abre la primera vez que juegas el Nivel 1 y comienza la partida automáticamente al completarla." },
-            { "icon": "📺", "title": "Guía Específica para Android TV en 9 Idiomas", "desc": "En Android TV verás indicaciones adaptadas al mando de TV, gamepad y mando móvil en lugar de controles táctiles." },
-            { "icon": "🔔", "title": "Avisos de Actualización en TV y Modo Tabletop", "desc": "Incluye notificaciones automáticas de nueva versión en Android TV y modo Tabletop en teléfonos plegables." },
+            { "icon": "🎮", "title": "Detección Universal Bluetooth y USB 2.4 GHz", "desc": "Receptores inalámbricos multi-interfaz y mandos Bluetooth se reconocen automáticamente sin configuración extra." },
+            { "icon": "🕹️", "title": "Joystick Analógico y D-Pad Sin Latencia", "desc": "Control fluido tanto en menús como en partida para correr, saltar, golpear el suelo y rebotar en paredes." },
+            { "icon": "🛡️", "title": "Primer Inicio Limpio y Tutorial en el Nivel 1", "desc": "Los términos aparecen una sola vez al abrir la app y la guía para TV y gamepad en 9 idiomas se abre justo antes del Nivel 1." },
+            { "icon": "📺", "title": "Avisos de Actualización en TV y Modo Tabletop", "desc": "Incluye notificaciones automáticas en Android TV y modo Tabletop para teléfonos plegables." },
             { "icon": "👑", "title": "VIP y Ventajas de Por Vida Unificadas", "desc": "Las ventajas elegibles se comparten entre TV, móvil y tablet con tu cuenta Google, manteniendo gratis los niveles 1–10." }
         ]
     },
     "fr": {
-        "title": "🚀 v1.8.13 — Premier Lancement Soigné, Guide TV & Mises à Jour",
-        "subtitle": "Les conditions s'affichent une seule fois dès l'ouverture initiale, le didacticiel s'ouvre au lancement du Niveau 1 et Android TV explique télécommande et manette !",
+        "title": "🚀 v1.8.14 — Moteur Universel Manettes Bluetooth & USB",
+        "subtitle": "Compatibilité complète du stick analogique et de la croix directionnelle sur Mi Box et Android TV en Bluetooth et dongle USB 2.4 GHz (Xbox, Rampage Hydra, etc.) !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🛡️", "title": "Acceptation des Conditions dès le Premier Lancement", "desc": "L'écran de confidentialité s'ouvre désormais immédiatement lors du premier lancement unique, sans interrompre le retour à la carte." },
-            { "icon": "📖", "title": "Didacticiel Déclenché au Début du Niveau 1", "desc": "Le guide des commandes s'affiche la première fois que vous lancez le Niveau 1 et démarre la partie aussitôt terminé." },
-            { "icon": "📺", "title": "Guide Spécifique Android TV en 9 Langues", "desc": "Sur Android TV, les joueurs voient les instructions pour télécommande TV, manette et manette mobile dans leur langue." },
-            { "icon": "🔔", "title": "Alertes Mise à Jour TV & Mode Tabletop", "desc": "Notifications automatiques de mise à jour sur Android TV et mode Tabletop pour les appareils pliables." },
+            { "icon": "🎮", "title": "Détection Universelle Bluetooth & USB 2.4 GHz", "desc": "Les récepteurs sans fil multi-interfaces et manettes Bluetooth sont automatiquement reconnus dès le branchement." },
+            { "icon": "🕹️", "title": "Stick Analogique & Croix Directionnelle Réactifs", "desc": "Navigation fluide dans les menus et contrôle précis en jeu pour courir, sauter et rebondir sur les murs." },
+            { "icon": "🛡️", "title": "Premier Lancement Soigné & Guide au Niveau 1", "desc": "Les conditions s'affichent une fois à l'ouverture et le guide TV/Manette en 9 langues s'ouvre avant le Niveau 1." },
+            { "icon": "📺", "title": "Alertes Mise à Jour TV & Mode Tabletop", "desc": "Notifications automatiques de mise à jour sur Android TV et mode Tabletop pour les appareils pliables." },
             { "icon": "👑", "title": "Accès VIP & À Vie Unifié Tous Appareils", "desc": "Vos avantages sans publicité se synchronisent entre TV, téléphone et tablette sur le même compte Google, avec les 10 premiers niveaux gratuits." }
         ]
     }
