@@ -101,7 +101,7 @@
             profileCloudTitle: "🎮 GOOGLE PLAY GAMES & GOOGLE DRIVE BULUT KAYIT",
             cloudBadgeConnected: "🎮 Play Games & GDrive: BAĞLI{name}",
             cloudBadgeActive: "☁️ Google Drive Yedek: AKTİF",
-            cloudSyncStatusLine: "Son Kayıt: {time} • Bölüm: {lvl}/100 (Trol: {troll}/15) • Coin: {coins} ✪{extra}",
+            cloudSyncStatusLine: "Son Kayıt: {time} • Bölüm: {lvl}/100 (Trol: {troll}/50) • Coin: {coins} ✪{extra}",
             btnCloudSyncNow: "🎮 Play Games Senkronize Et",
             btnCloudExport: "☁️ Drive'a Yedek Kaydet",
             btnCloudImport: "📂 Yedekten Yükle",
@@ -322,7 +322,7 @@
             profileCloudTitle: "🎮 GOOGLE PLAY GAMES & GOOGLE DRIVE CLOUD SAVE",
             cloudBadgeConnected: "🎮 Play Games & GDrive: CONNECTED{name}",
             cloudBadgeActive: "☁️ Google Drive Backup: ACTIVE",
-            cloudSyncStatusLine: "Last Sync: {time} • Level: {lvl}/100 (Troll: {troll}/15) • Coin: {coins} ✪{extra}",
+            cloudSyncStatusLine: "Last Sync: {time} • Level: {lvl}/100 (Troll: {troll}/50) • Coin: {coins} ✪{extra}",
             btnCloudSyncNow: "🎮 Sync Play Games",
             btnCloudExport: "☁️ Save Backup to Drive",
             btnCloudImport: "📂 Load Backup",
@@ -538,7 +538,7 @@
             profileCloudTitle: "🎮 ОБЛАЧНОЕ СОХРАНЕНИЕ PLAY GAMES И GOOGLE DRIVE",
             cloudBadgeConnected: "🎮 Play Games и GDrive: ПОДКЛЮЧЕНО{name}",
             cloudBadgeActive: "☁️ Облако Google Drive: АКТИВНО",
-            cloudSyncStatusLine: "Сохранено: {time} • Уровень: {lvl}/100 (Тролль: {troll}/15) • Монеты: {coins} ✪{extra}",
+            cloudSyncStatusLine: "Сохранено: {time} • Уровень: {lvl}/100 (Тролль: {troll}/50) • Монеты: {coins} ✪{extra}",
             btnCloudSyncNow: "🎮 Синхр. Play Games",
             btnCloudExport: "☁️ Сохранить на Drive",
             btnCloudImport: "📂 Загрузить копию",
@@ -754,7 +754,7 @@
             profileCloudTitle: "🎮 SALVATAGGIO CLOUD PLAY GAMES & GOOGLE DRIVE",
             cloudBadgeConnected: "🎮 Play Games & GDrive: CONNESSO{name}",
             cloudBadgeActive: "☁️ Backup Google Drive: ATTIVO",
-            cloudSyncStatusLine: "Ultimo salvataggio: {time} • Livello: {lvl}/100 (Troll: {troll}/15) • Monete: {coins} ✪{extra}",
+            cloudSyncStatusLine: "Ultimo salvataggio: {time} • Livello: {lvl}/100 (Troll: {troll}/50) • Monete: {coins} ✪{extra}",
             btnCloudSyncNow: "🎮 Sincronizza Play Games",
             btnCloudExport: "☁️ Salva su Drive",
             btnCloudImport: "📂 Carica Backup",
@@ -970,7 +970,7 @@
             profileCloudTitle: "🎮 GUARDADO EN LA NUBE PLAY GAMES Y GOOGLE DRIVE",
             cloudBadgeConnected: "🎮 Play Games y GDrive: CONECTADO{name}",
             cloudBadgeActive: "☁️ Respaldo Google Drive: ACTIVO",
-            cloudSyncStatusLine: "Último guardado: {time} • Nivel: {lvl}/100 (Trol: {troll}/15) • Monedas: {coins} ✪{extra}",
+            cloudSyncStatusLine: "Último guardado: {time} • Nivel: {lvl}/100 (Trol: {troll}/50) • Monedas: {coins} ✪{extra}",
             btnCloudSyncNow: "🎮 Sincronizar Play Games",
             btnCloudExport: "☁️ Guardar en Drive",
             btnCloudImport: "📂 Cargar Respaldo",
@@ -1186,7 +1186,7 @@
             profileCloudTitle: "🎮 SAUVEGARDE CLOUD PLAY GAMES & GOOGLE DRIVE",
             cloudBadgeConnected: "🎮 Play Games & GDrive : CONNECTÉ{name}",
             cloudBadgeActive: "☁️ Sauvegarde Google Drive : ACTIVE",
-            cloudSyncStatusLine: "Dernière sauv. : {time} • Niveau : {lvl}/100 (Troll : {troll}/15) • Pièces : {coins} ✪{extra}",
+            cloudSyncStatusLine: "Dernière sauv. : {time} • Niveau : {lvl}/100 (Troll : {troll}/50) • Pièces : {coins} ✪{extra}",
             btnCloudSyncNow: "🎮 Synchro Play Games",
             btnCloudExport: "☁️ Sauver sur Drive",
             btnCloudImport: "📂 Charger Sauvegarde",
@@ -1402,7 +1402,7 @@
             profileCloudTitle: "🎮 GOOGLE PLAY GAMES & GOOGLE DRIVE 클라우드 저장",
             cloudBadgeConnected: "🎮 Play Games & GDrive: 연결됨{name}",
             cloudBadgeActive: "☁️ Google Drive 백업: 활성",
-            cloudSyncStatusLine: "최근 저장: {time} • 스테이지: {lvl}/100 (트롤: {troll}/15) • 코인: {coins} ✪{extra}",
+            cloudSyncStatusLine: "최근 저장: {time} • 스테이지: {lvl}/100 (트롤: {troll}/50) • 코인: {coins} ✪{extra}",
             btnCloudSyncNow: "🎮 Play Games 동기화",
             btnCloudExport: "☁️ Drive 백업 저장",
             btnCloudImport: "📂 백업 불러오기",
@@ -1469,7 +1469,7 @@
             insuffCrystalBtn: "◆ +50 크리스탈 선물 받기 & 광고 보기",
             insuffGoldTitle: "골드 코인(✪)이 부족합니다!",
             insuffGoldDesc: "<strong>{item}</strong> 해금에 <strong>{missing} ✪ 코인</strong>이 더 필요합니다.<br>짧은 광고를 시청하고 즉시 <strong>+80 ✪ 골드 코인</strong>을 받으세요!",
-            insuffGoldBtn: "✪ +50 코인 선물 받기 & 광고 보기",
+            insuffGoldBtn: "✪ +80 코인 선물 받기 & 광고 보기",
             btnCancel: "취소",
             btnReviveAd: "❤️ 그 자리에서 부활 & 광고 보기 (+3 ♥ + 🛡)",
             btnDoubleAd: "⭐ 스테이지 보상 2배 받기 & 광고 보기 (2x ✪❖◆)",
@@ -1618,7 +1618,7 @@
             profileCloudTitle: "🎮 GOOGLE PLAY GAMES 与 GOOGLE DRIVE 云存档",
             cloudBadgeConnected: "🎮 Play Games 与 GDrive: 已连接{name}",
             cloudBadgeActive: "☁️ Google Drive 备份: 已激活",
-            cloudSyncStatusLine: "上次保存: {time} • 关卡: {lvl}/100 (整蛊: {troll}/15) • 金币: {coins} ✪{extra}",
+            cloudSyncStatusLine: "上次保存: {time} • 关卡: {lvl}/100 (整蛊: {troll}/50) • 金币: {coins} ✪{extra}",
             btnCloudSyncNow: "🎮 同步 Play Games",
             btnCloudExport: "☁️ 保存备份到 Drive",
             btnCloudImport: "📂 导入备份",
@@ -1834,7 +1834,7 @@
             profileCloudTitle: "🎮 GOOGLE PLAY GAMES & GOOGLE DRIVE クラウド保存",
             cloudBadgeConnected: "🎮 Play Games & GDrive: 接続済み{name}",
             cloudBadgeActive: "☁️ Google Drive バックアップ: 有効",
-            cloudSyncStatusLine: "最終保存: {time} • ステージ: {lvl}/100 (トロール: {troll}/15) • コイン: {coins} ✪{extra}",
+            cloudSyncStatusLine: "最終保存: {time} • ステージ: {lvl}/100 (トロール: {troll}/50) • コイン: {coins} ✪{extra}",
             btnCloudSyncNow: "🎮 Play Games 同期",
             btnCloudExport: "☁️ Driveへ保存",
             btnCloudImport: "📂 バックアップ読込",
@@ -2703,6 +2703,178 @@
         if (ACT2_UI_TEXTS[key]) {
             const rawAct2 = ACT2_UI_TEXTS[key][lang] || ACT2_UI_TEXTS[key].en || ACT2_UI_TEXTS[key].tr;
             return vars ? formatTemplate(rawAct2, vars) : rawAct2;
+        }
+        const V1810_UI_TEXT = {
+            settingsGamepadAbLabel: {
+                tr: "🎮 Gamepad A/B Düzeni",
+                en: "🎮 Gamepad A/B Layout",
+                ko: "🎮 게임패드 A/B 배열",
+                ja: "🎮 ゲームパッド A/B 配置",
+                zh: "🎮 手柄 A/B 按键布局",
+                ru: "🎮 Раскладка A/B геймпада",
+                es: "🎮 Distribución A/B Mando",
+                fr: "🎮 Disposition A/B Manette",
+                it: "🎮 Layout A/B Gamepad"
+            },
+            gamepadAbAuto: {
+                tr: "OTOMATİK ↻",
+                en: "AUTO ↻",
+                ko: "자동 ↻",
+                ja: "自動 ↻",
+                zh: "自动 ↻",
+                ru: "АВТО ↻",
+                es: "AUTO ↻",
+                fr: "AUTO ↻",
+                it: "AUTO ↻"
+            },
+            gamepadAbStandard: {
+                tr: "STANDART A/B ↻",
+                en: "STANDARD A/B ↻",
+                ko: "표준 A/B ↻",
+                ja: "標準 A/B ↻",
+                zh: "标准 A/B ↻",
+                ru: "СТАНДАРТ A/B ↻",
+                es: "ESTÁNDAR A/B ↻",
+                fr: "STANDARD A/B ↻",
+                it: "STANDARD A/B ↻"
+            },
+            gamepadAbNintendo: {
+                tr: "NINTENDO B↔A ↻",
+                en: "NINTENDO B↔A ↻",
+                ko: "닌텐도 B↔A ↻",
+                ja: "任天堂 B↔A ↻",
+                zh: "任天堂 B↔A ↻",
+                ru: "NINTENDO B↔A ↻",
+                es: "NINTENDO B↔A ↻",
+                fr: "NINTENDO B↔A ↻",
+                it: "NINTENDO B↔A ↻"
+            },
+            hudGamepadBadgeSwapped: {
+                tr: "🎮 Oyun Kolu • B: Zıpla • X: Ateş",
+                en: "🎮 Gamepad • B: Jump • X: Shoot",
+                ko: "🎮 게임패드 • B: 점프 • X: 발사",
+                ja: "🎮 ゲームパッド • B: ジャンプ • X: 射撃",
+                zh: "🎮 手柄 • B: 跳跃 • X: 射击",
+                ru: "🎮 Геймпад • B: Прыжок • X: Огонь",
+                es: "🎮 Mando • B: Saltar • X: Disparar",
+                fr: "🎮 Manette • B: Sauter • X: Tirer",
+                it: "🎮 Gamepad • B: Salta • X: Spara"
+            },
+            tvSignHintGamepadSwapped: {
+                tr: "Sol Çubuk / D-Pad: Koş • B: Zıpla (Duvara Yön+B Tırman!) • X / RT: Ateş • L1 / R1: Yetenek",
+                en: "Left Stick / D-Pad: Move • B: Jump (Dir+B Wall Climb!) • X / RT: Shoot • L1 / R1: Power",
+                ko: "왼쪽 스틱 / 십자키: 이동 • B: 점프 (방향+B 벽 타기!) • X / RT: 발사 • L1 / R1: 스킬",
+                ja: "左スティック / 十字キー: 移動 • B: ジャンプ (方向+B 壁登り!) • X / RT: 射撃 • L1 / R1: スキル",
+                zh: "左摇杆 / 十字键: 移动 • B: 跳跃 (方向+B 爬墙!) • X / RT: 射击 • L1 / R1: 技能",
+                ru: "Стик / Крестовина: Бег • B: Прыжок (Напр+B Стена!) • X / RT: Огонь • L1 / R1: Навык",
+                es: "Stick Izq / Cruceta: Mover • B: Saltar (Dir+B Trepar!) • X / RT: Disparar • L1 / R1: Poder",
+                fr: "Stick / Croix : Bouger • B : Sauter (Dir+B Grimper !) • X / RT : Tir • L1 / R1 : Pouvoir",
+                it: "Stick / D-Pad: Muovi • B: Salta (Dir+B Scala!) • X / RT: Spara • L1 / R1: Potere"
+            },
+            hudPadLan: {
+                tr: "⚡ LAN",
+                en: "⚡ LAN",
+                ko: "⚡ LAN",
+                ja: "⚡ LAN",
+                zh: "⚡ 局域网",
+                ru: "⚡ LAN",
+                es: "⚡ LAN",
+                fr: "⚡ LAN",
+                it: "⚡ LAN"
+            },
+            hudPadRelay: {
+                tr: "☁️ Bulut",
+                en: "☁️ Relay",
+                ko: "☁️ 릴레이",
+                ja: "☁️ リレー",
+                zh: "☁️ 中继",
+                ru: "☁️ Реле",
+                es: "☁️ Relay",
+                fr: "☁️ Relais",
+                it: "☁️ Relay"
+            },
+            btnAdBossPowerup: {
+                tr: "⚔️ BOSS GÜÇLENDİRME İLE TEKRAR DENE (+1 ♥ + 🛡 + %20 Hasar • Reklam)",
+                en: "⚔️ RETRY WITH BOSS BOOST (+1 ♥ + 🛡 + 20% DMG • Ad)",
+                ko: "⚔️ 보스 부스트로 재도전 (+1 ♥ + 🛡 + 공격력 +20% • 광고)",
+                ja: "⚔️ ボス強化で再挑戦 (+1 ♥ + 🛡 + ダメ+20% • 広告)",
+                zh: "⚔️ 强力首领增益重战 (+1 ♥ + 🛡 + 20%伤害 • 广告)",
+                ru: "⚔️ РЕВАНШ С УСИЛЕНИЕМ БОССА (+1 ♥ + 🛡 + 20% урона • Реклама)",
+                es: "⚔️ REINTENTAR CON IMPULSO BOSS (+1 ♥ + 🛡 + 20% DAÑO • Anuncio)",
+                fr: "⚔️ REJOUER AVEC BOOST BOSS (+1 ♥ + 🛡 + 20% DÉGÂTS • Pub)",
+                it: "⚔️ RIPROVA CON BOOST BOSS (+1 ♥ + 🛡 + 20% DANNO • Pub)"
+            },
+            toastBossPowerupArmed: {
+                tr: "⚔️ Boss Güçlendirmesi hazır! Hemen +1 ♥, Kalkan ve +20% Hasar ile başlıyorsun!",
+                en: "⚔️ Boss Boost ready! Starting with +1 ♥, Shield & +20% Damage!",
+                ko: "⚔️ 보스 부스트 준비 완료! +1 ♥, 보호막, 공격력 +20%로 시작합니다!",
+                ja: "⚔️ ボス強化準備完了！+1 ♥・シールド・ダメージ+20%で開始！",
+                zh: "⚔️ 首领增益就绪！携带 +1 ♥、护盾与 +20% 伤害出战！",
+                ru: "⚔️ Усиление босса готово! Старт с +1 ♥, Щитом и +20% урона!",
+                es: "⚔️ ¡Impulso Boss listo! ¡Empiezas con +1 ♥, Escudo y +20% de daño!",
+                fr: "⚔️ Boost Boss prêt ! Départ avec +1 ♥, Bouclier et +20% dégâts !",
+                it: "⚔️ Boost Boss pronto! Inizi con +1 ♥, Scudo e +20% danno!"
+            },
+            toastBossPowerupApplied: {
+                tr: "⚔️ BOSS GÜÇLENDİRMESİ AKTİF! (+1 ♥ • 🛡 KALKAN • +%20 HASAR)",
+                en: "⚔️ BOSS BOOST ACTIVE! (+1 ♥ • 🛡 SHIELD • +20% DMG)",
+                ko: "⚔️ 보스 부스트 발동! (+1 ♥ • 🛡 보호막 • 공격력 +20%)",
+                ja: "⚔️ ボス強化発動！(+1 ♥ • 🛡 シールド • ダメ+20%)",
+                zh: "⚔️ 首领增益激活！(+1 ♥ • 🛡 护盾 • +20% 伤害)",
+                ru: "⚔️ УСИЛЕНИЕ БОССА АКТИВНО! (+1 ♥ • 🛡 ЩИТ • +20% УРОНА)",
+                es: "⚔️ ¡IMPULSO BOSS ACTIVO! (+1 ♥ • 🛡 ESCUDO • +20% DAÑO)",
+                fr: "⚔️ BOOST BOSS ACTIF ! (+1 ♥ • 🛡 BOUCLIER • +20% DÉGÂTS)",
+                it: "⚔️ BOOST BOSS ATTIVO! (+1 ♥ • 🛡 SCUDO • +20% DANNO)"
+            },
+            webPlayInstallTitle: {
+                tr: "📱 Android'de 120 FPS Tam Deneyim & Bulut Kayıt!",
+                en: "📱 Get Full 120 FPS & Cloud Save on Android!",
+                ko: "📱 Android 앱에서 120 FPS & 클라우드 저장을 즐기세요!",
+                ja: "📱 Android版で120 FPS＆クラウドセーブを体験！",
+                zh: "📱 在 Android 应用中畅享 120 FPS 与云存档！",
+                ru: "📱 120 FPS и облачные сохранения в приложении Android!",
+                es: "📱 ¡Disfruta 120 FPS y guardado en la nube en Android!",
+                fr: "📱 120 FPS et sauvegarde cloud sur l'app Android !",
+                it: "📱 120 FPS completi e salvataggio cloud su Android!"
+            },
+            webPlayInstallDesc: {
+                tr: "İlerlemeni Google Play Games ile yedekle, başarımları aç ve kesintisiz oyna.",
+                en: "Sync your progress with Google Play Games, unlock achievements, and play offline.",
+                ko: "Google Play 게임으로 진행 상황을 동기화하고 업적을 달성하세요.",
+                ja: "Google Play ゲームで進行状況を同期し、実績を解除しよう。",
+                zh: "通过 Google Play 游戏同步进度、解锁成就并离线畅玩。",
+                ru: "Синхронизируйте прогресс в Google Play Игры и открывайте достижения.",
+                es: "Sincroniza tu progreso con Google Play Juegos y desbloquea logros.",
+                fr: "Synchronisez votre progression avec Google Play Jeux et débloquez les succès.",
+                it: "Sincronizza i progressi con Google Play Giochi e sblocca gli obiettivi."
+            },
+            webPlayInstallBtn: {
+                tr: "📲 GOOGLE PLAY'DEN ÜCRETSİZ İNDİR",
+                en: "📲 GET IT FREE ON GOOGLE PLAY",
+                ko: "📲 GOOGLE PLAY에서 무료 다운로드",
+                ja: "📲 GOOGLE PLAY で無料ダウンロード",
+                zh: "📲 前往 GOOGLE PLAY 免费下载",
+                ru: "📲 СКАЧАТЬ БЕСПЛАТНО В GOOGLE PLAY",
+                es: "📲 DESCARGAR GRATIS EN GOOGLE PLAY",
+                fr: "📲 TÉLÉCHARGER SUR GOOGLE PLAY",
+                it: "📲 SCARICA GRATIS SU GOOGLE PLAY"
+            },
+            playGamesUiFallbackToast: {
+                tr: "ℹ️ Google Play Games penceresi açılamadı; canlı sıralamanız oyun içinden görüntülendi.",
+                en: "ℹ️ Could not open Play Games overlay; showing live in-game leaderboard.",
+                ko: "ℹ️ Play 게임 오버레이를 열 수 없어 게임 내 실시간 순위를 표시합니다.",
+                ja: "ℹ️ Play ゲーム画面を開けないため、ゲーム内ランキングを表示しています。",
+                zh: "ℹ️ 无法打开 Play 游戏界面，已为您显示游戏内实时排行榜。",
+                ru: "ℹ️ Не удалось открыть окно Play Игры; открыта внутриигровая таблица.",
+                es: "ℹ️ No se pudo abrir Google Play Juegos; mostrando la clasificación en el juego.",
+                fr: "ℹ️ Impossible d'ouvrir Google Play Jeux ; affichage du classement en jeu.",
+                it: "ℹ️ Impossibile aprire Google Play Giochi; mostrata la classifica in-game."
+            }
+        };
+        if (V1810_UI_TEXT[key]) {
+            const row = V1810_UI_TEXT[key];
+            const val = row[lang] || row.en || row.tr;
+            return vars ? formatTemplate(val, vars) : val;
         }
         const dict = getUiDict(lang);
         if (key === "charFilterAll" || key === "charFilterOwned" || key === "charFilterLocked") {
@@ -7626,123 +7798,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.9" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.10" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🚀 v1.8.9 — Kızılötesi TV Kumanda Devrimi, Adil Bosslar & Reklamsız VIP",
-        "subtitle": "Mi Box ve kızılötesi kumandalarda tam zıplama & duvar tırmanışı, gerçek gamepad ayrımı, tüm 200 bölümde dengeli boss savaşları ve %100 reklamsız VIP özgürlüğü hazır!",
+        "title": "🚀 v1.8.10 — Gamepad A/B Desteği, Canlı Sinyal, Boss Güçlendirmesi & VIP Kolaylığı",
+        "subtitle": "Nintendo ve klasik USB oyun kollarına tam uyum, Telefon Kumandası için canlı bağlantı göstergesi, Boss destek gücü ve tüm cihazlarda kesintisiz VIP deneyimi!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "📺", "title": "Kızılötesi (IR) & Mi Box TV Kumanda Desteği", "desc": "Kızılötesi TV kumandalarında kısa basışlar tam güç zıplama sağlar; akıllı yay ve duvar tırmanışı yardımıyla yüksek duvarları zahmetsizce aşın." },
-            { "icon": "🎮", "title": "Doğru Gamepad Algılama & Tek Tuş Telefon Kolu", "desc": "TV ve ses kumandaları artık yanlışlıkla gamepad sanılmaz; yenilgi ve süre bitimi ekranlarında TV oyuncularına tek tuşla Telefon Oyun Kolu rehberi sunulur." },
-            { "icon": "⚔️", "title": "Tüm 200 Bölümde Dengeli Boss Savaşları & Süreler", "desc": "140. ve 150. bölümler dâhil tüm bölüm sonu canavarları dengeli hasar ve vuruş temposuna kavuştu; tüm bölümlerin geri sayım süreleri rahatlatıldı." },
-            { "icon": "👑", "title": "%100 Reklamsız VIP Pass Özgürlüğü", "desc": "VIP üyeler için sınırsız ücretsiz canlanma, sınırsız 2x zafer ödülü, reklamsız sandık ve zaman uzatma ayrıcalıkları hiçbir reklam tetiklenmeden anında çalışır." },
-            { "icon": "🪜", "title": "Bölüm 1 Başlangıç Desteği & Akıcı TV Performansı", "desc": "Bölüm 1 yüksek duvar geçişine yardımcı basamak eklendi, bas-basış duyarlılığı artırıldı ve Android TV ekran akışı daha da hızlandırıldı." }
+            { "icon": "🎮", "title": "Gamepad A/B Tuş Düzeni & Klasik USB Oyun Kolu", "desc": "Nintendo ve 8BitDo kontrolcüleri otomatik tanınır; Ayarlar menüsünden A/B tuş düzenini tek dokunuşla seçebilirsiniz. Analogsuz klasik USB oyun kolları da tam desteklenir." },
+            { "icon": "📱", "title": "Telefon Kumandası Canlı Bağlantı Göstergesi", "desc": "Telefon Kumandası ile oynarken ekranın üstünde doğrudan ev Wi-Fi (LAN) veya Bulut bağlantı kalitesi ve gerçek tepki süresi anlık gösterilir." },
+            { "icon": "⚔️", "title": "Zorlu Boss Savaşlarında İsteğe Bağlı Boss Güçlendirmesi", "desc": "Bir bölüm sonu canavarında arka arkaya zorlanırsanız isteğe bağlı Boss Güçlendirmesi (+1 ♥ Can, Kalkan ve +%20 Hasar) ile rövanşa daha güçlü çıkabilirsiniz." },
+            { "icon": "👑", "title": "Tüm Cihazlarda VIP Kolaylığı & İlk 10 Bölüm Hep Ücretsiz", "desc": "VIP süreniz dolduğunda nazik yenileme hatırlatması sunulur; kazandığınız tüm kahramanlar, ilerlemeniz ve ilk 10 kampanya bölümü her cihazda sonsuza dek ücretsiz kalır." },
+            { "icon": "🏆", "title": "Anında Play Games Başarım Senkronizasyonu", "desc": "Oyunda açtığınız başarımlar Google Play Games hesabınıza otomatik senkronize edilir ve tüm ekranlar daha akıcı çalışır." }
         ]
     },
     "en": {
-        "title": "🚀 v1.8.9 — IR TV Remote Upgrade, Fair Bosses & Zero-Ad VIP",
-        "subtitle": "Enjoy full-height jumps & wall climbing on infrared/Mi Box TV remotes, accurate gamepad detection, rebalanced 200-level bosses, and 100% ad-free VIP freedom!",
+        "title": "🚀 v1.8.10 — Gamepad A/B Swap, Live Pad Signal, Boss Boost & VIP Care",
+        "subtitle": "Full Nintendo & retro USB gamepad support, real-time Phone Controller connection status, optional Boss Power-Up retries, and seamless cross-device VIP continuity!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "📺", "title": "Infrared (IR) & Mi Box TV Remote Support", "desc": "Short taps on infrared TV remotes now deliver full-height jumps, smart landing arcs, and automatic wall-climb & chimney rebounds from Level 1 onward." },
-            { "icon": "🎮", "title": "Accurate Gamepad Detection & Quick Phone-Pad CTA", "desc": "TV remotes are no longer misread as gamepads; defeat, timeout, and victory screens offer TV remote players a one-click Phone Gamepad shortcut." },
-            { "icon": "⚔️", "title": "Balanced Boss Fights & Generous Timers (200 Levels)", "desc": "All campaign bosses—including Levels 140 and 150—now feature fair damage pacing and balanced stage timers so skilled players win comfortably." },
-            { "icon": "👑", "title": "100% Ad-Free VIP Pass Freedom", "desc": "VIP Pass delivers unlimited instant revives, unlimited 2x victory rewards, and clean ad-free chests without ever loading or showing an ad." },
-            { "icon": "🪜", "title": "Level 1 Helper Step & Snappier Android TV Flow", "desc": "Added a welcoming helper platform on Level 1's tall climb, boosted all-mode stomp comfort, and reduced TV menu blur for silk-smooth performance." }
+            { "icon": "🎮", "title": "Gamepad A/B Layout & Classic USB Pad Support", "desc": "Nintendo & 8BitDo controllers auto-adapt cleanly, and you can switch A/B layouts anytime in Settings. Stickless retro USB gamepads also move smoothly." },
+            { "icon": "📱", "title": "Live Phone Controller Connection Status", "desc": "Both TV and Phone Controller now display your real-time Wi-Fi LAN or Cloud Relay connection quality and live response speed." },
+            { "icon": "⚔️", "title": "Optional Boss-Retry Power-Up Boost", "desc": "Stuck on a tough boss? Claim an optional Boss Boost (+1 ♥ Heart, Shield & +20% Boss Damage) right from the retry screen." },
+            { "icon": "👑", "title": "Cross-Device VIP & Forever-Free First 10 Stages", "desc": "Receive a friendly renewal reminder if VIP ends while keeping every unlocked hero, your progress, and Levels 1–10 free forever on every device." },
+            { "icon": "🏆", "title": "Instant Play Games Achievement Sync", "desc": "Previously earned achievements automatically catch up to your Google Play Games profile alongside smoother overall performance." }
         ]
     },
     "ko": {
-        "title": "🚀 v1.8.9 — 적외선 TV 리모컨 점프 혁명, 공정한 보스 & 무광고 VIP",
-        "subtitle": "Mi Box 및 적외선 TV 리모컨 완전 점프·벽 타기, 정확한 게임패드 구분, 200개 스테이지 보스 밸런스 개편 및 100% 광고 없는 VIP 혜택을 만나보세요!",
+        "title": "🚀 v1.8.10 — 게임패드 A/B 배열, 실시간 신호 표시, 보스 부스트 & VIP 케어",
+        "subtitle": "Nintendo 및 클래식 USB 게임패드 완벽 지원, 실시간 폰 컨트롤러 연결 표시, 보스 재도전 부스트, 모든 기기에서 이어지는 VIP 혜택을 만나보세요!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "📺", "title": "적외선(IR) & Mi Box TV 리모컨 최적화", "desc": "적외선 리모컨의 짧은 입력으로도 완전한 높이의 점프가 나가며 스마트 착지 포물선과 벽 점프·오르기 보조가 자동 동작합니다." },
-            { "icon": "🎮", "title": "정확한 게임패드 감지 & 폰 게임패드 바로 연결", "desc": "TV 리모컨을 게임패드로 오인하지 않으며, TV 패배·시간 종료 화면에서 원클릭 폰 게임패드 연결 버튼을 제공합니다." },
-            { "icon": "⚔️", "title": "전 200 스테이지 보스 & 제한 시간 밸런스 조정", "desc": "140·150 스테이지를 포함한 모든 보스의 타격 템포와 피격 규칙을 공정하게 다듬고 스테이지 제한 시간을 넉넉히 늘렸습니다." },
-            { "icon": "👑", "title": "100% 광고 없는 VIP 패스 혜택", "desc": "VIP 회원은 무제한 즉시 부활, 무제한 2배 승리 보상, 상자 열기를 광고 로딩 없이 즉시 이용할 수 있습니다." },
-            { "icon": "🪜", "title": "스테이지 1 보조 발판 & 부드러운 TV 화면", "desc": "1스테이지 높은 벽 구간에 보조 발판을 추가하고 Android TV 화면 전환 부하를 줄여 더욱 쾌적해졌습니다." }
+            { "icon": "🎮", "title": "게임패드 A/B 전환 & 클래식 USB 패드 지원", "desc": "Nintendo 및 8BitDo 컨트롤러가 자동 인식되며 설정에서 A/B 배열을 바꿀 수 있습니다. 아날로그 스틱 없는 USB 패드도 원활히 동작합니다." },
+            { "icon": "📱", "title": "폰 컨트롤러 실시간 연결 품질 표시", "desc": "TV와 스마트폰 화면 모두에서 직접 Wi-Fi(LAN) 또는 클라우드 릴레이 연결 상태와 실제 응답 속도를 바로 확인할 수 있습니다." },
+            { "icon": "⚔️", "title": "보스전 재도전 전용 보스 부스트", "desc": "어려운 보스에서 연달아 실패하면 재도전 화면에서 보스 부스트(+1 ♥ 하트, 보호막, 보스 공격력 +20%)를 선택해 도전할 수 있습니다." },
+            { "icon": "👑", "title": "모든 기기 VIP 연동 & 1–10 스테이지 영구 무료", "desc": "VIP 기간이 끝나도 친절한 갱신 안내와 함께 획득한 영웅, 진행도, 첫 10개 스테이지는 모든 기기에서 영구 무료로 유지됩니다." },
+            { "icon": "🏆", "title": "Google Play 게임 업적 자동 동기화", "desc": "게임 내에서 달성한 업적이 Play 게임 계정에 자동으로 동기화되며 전체 성능이 한층 부드러워졌습니다." }
         ]
     },
     "ja": {
-        "title": "🚀 v1.8.9 — 赤外線TVリモコン操作革命・ボス調整＆完全広告なしVIP",
-        "subtitle": "Mi Box等の赤外線リモコンでのフルジャンプ＆壁登り、正確なゲームパッド判定、全200面ボス＆制限時間の再調整、100%広告なしVIPを実現！",
+        "title": "🚀 v1.8.10 — パッドA/B切替・リアルタイム通信表示・ボス強化・VIPケア",
+        "subtitle": "NintendoやレトロUSBゲームパッド対応、スマホコントローラーのライブ接続表示、ボス再挑戦ブースト、全端末シームレスVIPを搭載！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "📺", "title": "赤外線(IR)＆Mi Box TVリモコン完全対応", "desc": "短押しでもフルジャンプが決まり、安全着地カーブと自動壁キック・壁登りアシストで高所も軽快に乗り越えられます。" },
-            { "icon": "🎮", "title": "正確なコントローラー判定＆スマホパッド案内", "desc": "TVリモコンの誤認識を解消し、TV敗北・時間切れ画面にワンクリックのスマホゲームパッド案内を追加しました。" },
-            { "icon": "⚔️", "title": "全200ステージのボス難易度＆制限時間を適正化", "desc": "140・150面を含む全ボスのダメージ配分とテンポを再調整し、制限時間もゆとりある設定に見直しました。" },
-            { "icon": "👑", "title": "VIPパスの100%完全広告ゼロ体験", "desc": "無制限の即時復活・2倍報酬・宝箱ボーナスが広告の読み込みや表示なしでそのまま発動します。" },
-            { "icon": "🪜", "title": "ステージ1足場サポート＆TV描画の高速化", "desc": "1面高壁への補助足場追加に加え、Android TVでのメニュー描画負荷を軽減して滑らかに動作します。" }
+            { "icon": "🎮", "title": "ゲームパッド A/B 配置切替 & レトロUSB対応", "desc": "Nintendoや8BitDoのコントローラーを自動認識し、設定からいつでもA/B配列を切り替え可能。スティック無しのUSBパッドも快適に移動できます。" },
+            { "icon": "📱", "title": "スマホコントローラーのライブ通信品質表示", "desc": "Wi-Fi直接接続(LAN)かクラウド経由かと実際の応答速度を、TV画面とスマホ操作画面の両方にリアルタイム表示します。" },
+            { "icon": "⚔️", "title": "難敵ボス向け ボス強化リトライ", "desc": "ボス戦で苦戦したときは、再挑戦画面から任意のボス強化(+1 ♥・シールド・ボスへのダメージ+20%)を使って再戦できます。" },
+            { "icon": "👑", "title": "全端末VIP連携＆最初の10面は永久無料", "desc": "VIP期限終了時も優しい更新案内を表示し、獲得済みヒーロー・セーブデータ・1〜10面はすべての端末でずっと無料で遊べます。" },
+            { "icon": "🏆", "title": "Play ゲーム実績の自動キャッチアップ同期", "desc": "これまでに解除した実績がGoogle Play ゲームプロフィールへ自動同期され、動作もさらに軽快になりました。" }
         ]
     },
     "zh": {
-        "title": "🚀 v1.8.9 — 红外电视遥控升级、全关卡Boss平衡与零广告VIP",
-        "subtitle": "全面支持小米盒子及红外电视遥控完整跳跃与爬墙、精准区分实体手柄、重调200关Boss与计时节奏，并确保VIP全程100%零广告！",
+        "title": "🚀 v1.8.10 — 手柄 A/B 切换、实时信号指示、首领增益与贴心 VIP 续订",
+        "subtitle": "全面兼容任天堂与复古 USB 手柄、手机手柄实时 LAN/云端状态指示、首领再战增益以及全设备无缝 VIP 体验！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "📺", "title": "红外(IR)与小米盒子电视遥控器精调", "desc": "轻按遥控器即可触发完整跳跃高度，智能落点弧线与自动蹬墙攀爬助你轻松越过所有高墙。" },
-            { "icon": "🎮", "title": "精准手柄识别与一键手机手柄引导", "desc": "彻底杜绝将电视遥控器误判为游戏手柄；电视端失败或超时界面一键推荐切换手机游戏手柄。" },
-            { "icon": "⚔️", "title": "全200关Boss战斗与倒计时公平重平衡", "desc": "含第140与150关在内的全Boss伤害上限与节奏全面优化，关卡限时更加宽裕合理。" },
-            { "icon": "👑", "title": "VIP通行证100%真零广告自由", "desc": "VIP会员可畅享无限免费复活、无限双倍通关奖励与免广告宝箱，绝不加载或弹出任何广告。" },
-            { "icon": "🪜", "title": "第1关新手辅助台阶与电视流畅优化", "desc": "在第1关高墙前新增贴心辅助平台，并优化电视界面流畅度与踩怪容错体验。" }
+            { "icon": "🎮", "title": "手柄 A/B 按键切换与经典 USB 手柄支持", "desc": "自动识别任天堂与 8BitDo 手柄布局，也可在设置中一键切换 A/B 键位；无摇杆的复古 USB 手柄同样流畅奔跑跳跃。" },
+            { "icon": "📱", "title": "手机手柄实时连接质量显示", "desc": "在电视和手机控制端同步显示当前为局域网直连或云端中继，以及真实响应延迟。" },
+            { "icon": "⚔️", "title": "挑战强力首领专属增益再战", "desc": "在首领关卡连续受挫时，可在失败界面自愿激活首领增益（+1 ♥ 生命、护盾与对首领 +20% 伤害）强势再战。" },
+            { "icon": "👑", "title": "跨设备 VIP 保障与前 10 关永久免费", "desc": "VIP 到期时会提供友好续订提醒，且所有已解锁英雄、进度与前 10 个主线关卡在任何设备上均永久免费畅玩。" },
+            { "icon": "🏆", "title": "Play 游戏成就自动补齐同步", "desc": "已解锁的游戏内成就将自动同步至您的 Google Play 游戏资料，整体画面表现也更加丝滑。" }
         ]
     },
     "ru": {
-        "title": "🚀 v1.8.9 — Прорыв ИК-пультов ТВ, честные боссы и VIP без рекламы",
-        "subtitle": "Полноценные прыжки и лазание по стенам с ИК-пультами (включая Mi Box), точное распознавание геймпадов, баланс 200 уровней и 100% VIP без рекламы!",
+        "title": "🚀 v1.8.10 — Раскладка A/B, живой сигнал пульта, усиление на боссах и VIP",
+        "subtitle": "Поддержка геймпадов Nintendo и ретро-USB, реальный статус связи мобильного пульта, усиление для реванша с боссом и бесшовный VIP на всех устройствах!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "📺", "title": "Поддержка ИК-пультов ТВ и Mi Box", "desc": "Даже короткое нажатие даёт полный прыжок, умную дугу приземления и уверенный отскок и подъём по стенам." },
-            { "icon": "🎮", "title": "Точное определение геймпадов и пульт-телефон", "desc": "Обычные пульты больше не путаются с геймпадами; на экранах поражения и таймера ТВ есть быстрый запуск мобильного контроллера." },
-            { "icon": "⚔️", "title": "Честные боссы и таймеры во всех 200 уровнях", "desc": "Сбалансирован урон и темп атак всех боссов (включая уровни 140 и 150) и увеличены таймеры уровней." },
-            { "icon": "👑", "title": "VIP-пропуск: 100% свобода без рекламы", "desc": "Безлимитные мгновенные возрождения, 2x награды, сундуки и бонусы для VIP без единого рекламного ролика." },
-            { "icon": "🪜", "title": "Помощь на 1-м уровне и высокая плавность TV", "desc": "Добавлена вспомогательная ступень у высокой стены на 1-м уровне и снижена нагрузка на меню Android TV." }
+            { "icon": "🎮", "title": "Смена кнопок A/B и поддержка ретро-USB геймпадов", "desc": "Контроллеры Nintendo и 8BitDo определяются автоматически, а раскладку A/B можно переключить в Настройках. Работают даже USB-геймпады без стиков." },
+            { "icon": "📱", "title": "Живой индикатор связи мобильного контроллера", "desc": "На экране ТВ и смартфона отображается реальный режим соединения (Wi-Fi LAN или облачное реле) и фактическая задержка." },
+            { "icon": "⚔️", "title": "Добровольное усиление для реванша с боссом", "desc": "Если босс не поддаётся несколько раз подряд, на экране поражения доступно усиление: +1 ♥, Щит и +20% урона по боссу." },
+            { "icon": "👑", "title": "VIP на всех устройствах и 1–10 уровни всегда бесплатно", "desc": "При окончании VIP появится бережное напоминание о продлении, а все герои, прогресс и первые 10 уровней остаются бесплатными навсегда." },
+            { "icon": "🏆", "title": "Автоматическая синхронизация достижений Play Игр", "desc": "Ранее открытые достижения автоматически подтягиваются в профиль Google Play Игр, а игра работает ещё плавнее." }
         ]
     },
     "it": {
-        "title": "🚀 v1.8.9 — Telecomandi IR TV, Boss Bilanciati & VIP Zero Pubblicità",
-        "subtitle": "Salti completi e scalata pareti su telecomandi a infrarossi (Mi Box inclusa), riconoscimento reale dei gamepad, boss di 200 livelli ribilanciati e VIP 100% senza pubblicità!",
+        "title": "🚀 v1.8.10 — Layout Gamepad A/B, Segnale Live, Boost Boss e Cura VIP",
+        "subtitle": "Supporto completo per controller Nintendo e USB classici, stato reale Wi-Fi/Relay sul Pad Telefono, Boost Boss opzionale e VIP continuo su ogni dispositivo!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "📺", "title": "Supporto Telecomandi Infrarossi (IR) & Mi Box", "desc": "Anche i tocchi rapidi ora offrono salti completi, traiettorie sicure e rimbalzi automatici sulle pareti fin dal Livello 1." },
-            { "icon": "🎮", "title": "Rilevamento Gamepad Reale & Tasto Pad Telefono", "desc": "I telecomandi TV non vengono più scambiati per gamepad; schermate di sconfitta e timer su TV offrono l'accesso rapido al controller su telefono." },
-            { "icon": "⚔️", "title": "Boss & Timer Ribilanciati su Tutti i 200 Livelli", "desc": "Ritmo dei danni e tempi di sfida ribilanciati su tutti i boss, inclusi i livelli 140 e 150." },
-            { "icon": "👑", "title": "VIP Pass 100% Senza Pubblicità", "desc": "Rinascite istantanee illimitate, ricompense 2x e forzieri senza mai caricare o mostrare alcun annuncio." },
-            { "icon": "🪜", "title": "Gradino Aiuto Livello 1 & TV Più Fluida", "desc": "Aggiunto un gradino ausiliario alla salita iniziale del Livello 1 e migliorata la fluidità dei menu su Android TV." }
+            { "icon": "🎮", "title": "Scambio Tasti A/B & Gamepad USB Classici", "desc": "I controller Nintendo e 8BitDo si adattano in automatico e puoi cambiare layout A/B dalle Impostazioni. Supportati anche i pad USB senza stick." },
+            { "icon": "📱", "title": "Indicatore Connessione Live Pad Telefono", "desc": "TV e Pad Telefono mostrano in tempo reale se stai giocando via Wi-Fi LAN diretto o Relay Cloud con latenza reale misurata." },
+            { "icon": "⚔️", "title": "Boost Opzionale per Riprovare i Boss", "desc": "Se un boss ti blocca più volte, puoi attivare il Boost Boss (+1 ♥ Cuore, Scudo e +20% Danni al Boss) direttamente dalla schermata di riprova." },
+            { "icon": "👑", "title": "VIP Multi-Dispositivo & Primi 10 Livelli Sempre Gratis", "desc": "Alla scadenza del VIP ricevi un avviso gentile di rinnovo, mentre tutti i tuoi eroi, i progressi e i livelli 1–10 restano gratis per sempre." },
+            { "icon": "🏆", "title": "Sincronizzazione Automatica Obiettivi Play Giochi", "desc": "Gli obiettivi già sbloccati si allineano in automatico con il tuo profilo Google Play Giochi, con prestazioni ancora più fluide." }
         ]
     },
     "es": {
-        "title": "🚀 v1.8.9 — Mandos IR de TV, Jefes Justos y VIP 100% Sin Anuncios",
-        "subtitle": "¡Saltos completos y escalada en mandos infrarrojos (como Mi Box), detección precisa de gamepads, jefes y tiempos reequilibrados en 200 niveles y VIP libre de anuncios!",
+        "title": "🚀 v1.8.10 — Botones A/B Gamepad, Señal en Vivo, Impulso Boss y VIP",
+        "subtitle": "Compatibilidad total con mandos Nintendo y USB clásicos, indicador real LAN/Relay en el Mando Móvil, Impulso Boss opcional y VIP fluido en todos tus dispositivos.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "📺", "title": "Soporte Real para Mandos Infrarrojos (IR) y Mi Box", "desc": "Las pulsaciones cortas logran el salto completo, con arco inteligente y asistencia automática de rebote y escalada en muros." },
-            { "icon": "🎮", "title": "Detección Precisa de Gamepad y Acceso al Mando Móvil", "desc": "Los mandos de TV ya no se confunden con gamepads; las pantallas de derrota y tiempo agotado muestran acceso rápido al Mando en el Teléfono." },
-            { "icon": "⚔️", "title": "Jefes y Tiempos Equilibrados en los 200 Niveles", "desc": "Daño justo, ritmo de combate fluido y contadores más amplios en todos los jefes, incluidos los niveles 140 y 150." },
-            { "icon": "👑", "title": "Libertad VIP 100% Sin Anuncios", "desc": "Resurrecciones instantáneas ilimitadas, recompensas 2x y cofres sin cargar ni mostrar publicidad en ningún momento." },
-            { "icon": "🪜", "title": "Escalón de Ayuda Nivel 1 y Mayor Fluidez en TV", "desc": "Añadido escalón auxiliar en la gran pared del Nivel 1 junto a menús aún más fluidos en Android TV." }
+            { "icon": "🎮", "title": "Cambio de Botones A/B y Mandos USB Clásicos", "desc": "Los mandos Nintendo y 8BitDo se adaptan automáticamente y puedes alternar la disposición A/B en Ajustes. Los mandos USB sin stick también funcionan sin cortes." },
+            { "icon": "📱", "title": "Estado de Conexión en Vivo del Mando Móvil", "desc": "Tanto la TV como el teléfono muestran en tiempo real si estás conectado por Wi-Fi LAN directo o Relay en la nube junto con la respuesta real." },
+            { "icon": "⚔️", "title": "Impulso Opcional al Reintentar Jefes", "desc": "¿Un jefe difícil te frena? Activa el Impulso Boss (+1 ♥ Vida, Escudo y +20% de daño al jefe) para volver al combate con ventaja." },
+            { "icon": "👑", "title": "VIP Multidispositivo y Primeros 10 Niveles Siempre Gratis", "desc": "Si vence tu VIP verás un aviso amable para renovar; tus héroes, tu progreso y los 10 primeros niveles siguen gratis para siempre en cada dispositivo." },
+            { "icon": "🏆", "title": "Sincronización Automática de Logros Play Juegos", "desc": "Los logros desbloqueados se sincronizan automáticamente con tu perfil de Google Play Juegos con una fluidez general mejorada." }
         ]
     },
     "fr": {
-        "title": "🚀 v1.8.9 — Télécommandes IR TV, Boss Équilibrés & VIP Zéro Pub",
-        "subtitle": "Sauts complets et escalade murale avec télécommandes infrarouges (Mi Box), détection exacte des manettes, boss des 200 niveaux rééquilibrés et VIP 100 % sans publicité !",
+        "title": "🚀 v1.8.10 — Boutons A/B Manette, Signal Live, Boost Boss & Suivi VIP",
+        "subtitle": "Prise en charge complète des manettes Nintendo et USB classiques, signal Wi-Fi/Relais en direct sur la Manette Mobile, Boost Boss optionnel et VIP fluide partout !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "📺", "title": "Compatibilité Télécommandes Infrarouges (IR) & Mi Box", "desc": "Un appui court suffit pour un saut maximal, guidé par un arc d'atterrissage sûr et l'assistance murale automatique." },
-            { "icon": "🎮", "title": "Détection Exacte des Manettes & Raccourci Manette Mobile", "desc": "Les télécommandes TV ne sont plus prises pour des manettes ; les écrans de défaite et temps écoulé sur TV offrent le bouton Manette sur Téléphone." },
-            { "icon": "⚔️", "title": "Boss & Chronos Rééquilibrés sur les 200 Niveaux", "desc": "Cadence de dégâts juste et temps élargis pour tous les boss, dont les niveaux 140 et 150." },
-            { "icon": "👑", "title": "Pass VIP 100 % Sans Publicité", "desc": "Réanimations gratuites illimitées, récompenses x2 et coffres instantanés sans jamais charger ni afficher de pub." },
-            { "icon": "🪜", "title": "Marche d'Aide Niveau 1 & Fluidité Android TV", "desc": "Une plateforme d'aide facilite le grand mur du Niveau 1 avec des menus TV encore plus réactifs." }
+            { "icon": "🎮", "title": "Disposition A/B & Manettes USB Classiques", "desc": "Les manettes Nintendo et 8BitDo s'adaptent automatiquement et les boutons A/B sont réglables dans Paramètres. Les manettes USB sans stick sont aussi gérées." },
+            { "icon": "📱", "title": "Indicateur de Connexion Live Manette Mobile", "desc": "La TV et le smartphone affichent en direct la connexion Wi-Fi LAN ou Relais Cloud ainsi que le temps de réponse réel." },
+            { "icon": "⚔️", "title": "Boost Boss Optionnel Après Défaite", "desc": "Bloqué sur un boss coriace ? Profitez du Boost Boss (+1 ♥ Cœur, Bouclier et +20 % dégâts sur le boss) pour la tentative suivante." },
+            { "icon": "👑", "title": "VIP Multi-Appareils & 10 Premiers Niveaux Gratuits à Vie", "desc": "En fin d'abonnement VIP, un rappel bienveillant vous permet de renouveler tout en gardant vos héros, vos sauvegardes et les niveaux 1 à 10 gratuits à vie." },
+            { "icon": "🏆", "title": "Synchronisation Automatique des Succès Play Jeux", "desc": "Vos succès déjà obtenus se synchronisent automatiquement sur Google Play Jeux avec une expérience encore plus fluide." }
         ]
     }
 };
