@@ -150,14 +150,15 @@ class Particle {
     }
 
     draw(ctx) {
-        const alpha = Math.max(0, this.life / this.maxLife);
-        ctx.save();
+        if (this.life <= 0) return;
+        const alpha = Math.max(0, Math.min(1, this.life / this.maxLife));
+        const r = this.size * alpha;
+        if (r <= 0.25) return;
         ctx.globalAlpha = alpha;
         ctx.fillStyle = this.color;
         ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size * alpha, 0, Math.PI * 2);
+        ctx.arc(this.x, this.y, r, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
     }
 }
 
@@ -171,6 +172,72 @@ class FloatingText {
         this.color = color;
         this.life = 45;
         this.maxLife = 45;
+        this._cacheCanvas = null;
+        this._cacheW = 0;
+        this._cacheH = 0;
+        this._cacheDpr = 1;
+    }
+
+    static clearCache() {
+        const lru = FloatingText._lruCache;
+        if (!lru) return;
+        lru.forEach((entry) => {
+            if (entry && entry.canvas) {
+                entry.canvas.width = 0;
+                entry.canvas.height = 0;
+            }
+        });
+        lru.clear();
+    }
+
+    static getOrBakeSprite(text, color, dprBucket) {
+        if (typeof document === "undefined") return null;
+        if (!FloatingText._lruCache) FloatingText._lruCache = new Map();
+        const lru = FloatingText._lruCache;
+        const key = `${text}|${color}|${dprBucket}`;
+        const hit = lru.get(key);
+        if (hit) {
+            lru.delete(key);
+            lru.set(key, hit);
+            return hit;
+        }
+        const c = document.createElement("canvas");
+        const mCtx = c.getContext("2d");
+        if (!mCtx) return null;
+        const fontStr = "bold 16px 'Segoe UI', sans-serif";
+        mCtx.font = fontStr;
+        const measuredW = Math.ceil(mCtx.measureText(text).width);
+        const cssW = Math.max(28, measuredW + 18);
+        const cssH = 30;
+        c.width = cssW * dprBucket;
+        c.height = cssH * dprBucket;
+        mCtx.setTransform(dprBucket, 0, 0, dprBucket, 0, 0);
+        mCtx.font = fontStr;
+        mCtx.textAlign = "center";
+        mCtx.textBaseline = "middle";
+        mCtx.strokeStyle = "rgba(0, 0, 0, 0.75)";
+        mCtx.lineWidth = 3;
+        const cx = cssW / 2;
+        const cy = cssH / 2;
+        mCtx.strokeText(text, cx, cy);
+        mCtx.fillStyle = color;
+        mCtx.fillText(text, cx, cy);
+        const entry = { canvas: c, cssW, cssH };
+        lru.set(key, entry);
+        if (lru.size > 24) {
+            const oldestKey = lru.keys().next().value;
+            const oldest = lru.get(oldestKey);
+            lru.delete(oldestKey);
+            if (oldest && oldest.canvas) {
+                oldest.canvas.width = 0;
+                oldest.canvas.height = 0;
+            }
+        }
+        return entry;
+    }
+
+    dispose() {
+        this._cacheCanvas = null;
     }
 
     update() {
@@ -179,8 +246,33 @@ class FloatingText {
     }
 
     draw(ctx) {
+        if (this.life <= 0) return;
+        const alpha = Math.max(0, Math.min(1, this.life / this.maxLife));
+        const g = window.game;
+        const effScale = (g && g._effectiveRenderScale) || 1;
+        const dprBucket = effScale >= 1.3 ? 2 : 1;
+        if (!this._cacheCanvas || this._cacheDpr !== dprBucket) {
+            const spr = FloatingText.getOrBakeSprite(this.text, this.color, dprBucket);
+            if (spr) {
+                this._cacheCanvas = spr.canvas;
+                this._cacheW = spr.cssW;
+                this._cacheH = spr.cssH;
+                this._cacheDpr = dprBucket;
+            }
+        }
+        if (this._cacheCanvas) {
+            ctx.globalAlpha = alpha;
+            ctx.drawImage(
+                this._cacheCanvas,
+                this.x - this._cacheW / 2,
+                this.y - this._cacheH / 2,
+                this._cacheW,
+                this._cacheH
+            );
+            return;
+        }
         ctx.save();
-        ctx.globalAlpha = Math.max(0, this.life / this.maxLife);
+        ctx.globalAlpha = alpha;
         ctx.font = "bold 16px 'Segoe UI', sans-serif";
         ctx.strokeStyle = "rgba(0, 0, 0, 0.75)";
         ctx.lineWidth = 3;
