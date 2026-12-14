@@ -122,9 +122,29 @@
             const assistMode = (tv && tv.tvRemoteAssistMode) || 'smart_arc';
             const isTvRemoteActive = formFactor === 'android_tv' && (inputMode === 'tv_remote' || inputMode === 'dpad');
             const effectiveAssistMode = isTvRemoteActive ? String(assistMode) : 'off';
-            const releaseTrack = (g && typeof g.getCurrentBuildTrack === 'function')
-                ? String(g.getCurrentBuildTrack() || 'production')
-                : 'production';
+            let releaseTrack = 'production';
+            if (g && typeof g.getCurrentBuildTrack === 'function') {
+                releaseTrack = String(g.getCurrentBuildTrack() || 'production');
+                if (releaseTrack === 'production' && g._isPreReleaseBuild) {
+                    releaseTrack = 'internal';
+                }
+            } else {
+                try {
+                    let natTrack = '';
+                    if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.getBuildTrack === 'function') {
+                        natTrack = String(window.MarinextCloudBridge.getBuildTrack() || '');
+                    }
+                    const locTrack = localStorage.getItem('marinext_test_track') || '';
+                    releaseTrack = natTrack || locTrack || 'production';
+                    if (releaseTrack === 'production') {
+                        const cachedProd = Number(localStorage.getItem('marinext_last_known_prod_code') || 0);
+                        const appCode = Number(window.MARINEXT_APP_VERSION_CODE || 0);
+                        if (appCode > 0 && (cachedProd <= 0 || appCode > cachedProd)) {
+                            releaseTrack = 'internal';
+                        }
+                    }
+                } catch (e) {}
+            }
             const perfTier = (g && g.perfConfig && g.perfConfig.tier) || (g && g.autoPerfTier) || 'balanced';
             const ctx = {
                 device_form_factor: formFactor,
@@ -364,45 +384,71 @@
         },
         lastFetchTime: 0,
         rawVersionData: null,
+        readyPromise: null,
 
-        async fetchConfig() {
-            const urls = [
-                `${REMOTE_CONFIG_URL}?t=${Date.now()}`,
-                `${FALLBACK_CONFIG_URL}?t=${Date.now()}`
-            ];
-            for (const url of urls) {
-                try {
-                    const res = await fetch(url, { cache: 'no-store' });
-                    if (!res.ok) continue;
-                    const data = await res.json();
-                    this.rawVersionData = data;
-                    if (data && data.remoteConfig) {
-                        this.config = { ...this.config, ...data.remoteConfig };
-                        console.log('[RemoteConfig] ✅ Canlı parametreler güncellendi:', this.config);
-                        
-                        // Reklam ayarlarını canlı olarak güncelle
-                        if (window.ADMOB_CONFIG) {
-                            if (typeof this.config.interstitialEveryNLevels === 'number') {
-                                window.ADMOB_CONFIG.interstitialEveryNLevels = this.config.interstitialEveryNLevels;
-                            }
-                            if (typeof this.config.minSecondsBetweenInterstitials === 'number') {
-                                window.ADMOB_CONFIG.minSecondsBetweenInterstitials = this.config.minSecondsBetweenInterstitials;
-                            }
-                            if (typeof this.config.skipInterstitialAfterRewardedSeconds === 'number') {
-                                window.ADMOB_CONFIG.skipInterstitialAfterRewardedSeconds = this.config.skipInterstitialAfterRewardedSeconds;
-                            }
+        fetchConfig() {
+            if (this.readyPromise) return this.readyPromise;
+            this.readyPromise = (async () => {
+                const urls = [
+                    `${REMOTE_CONFIG_URL}?t=${Date.now()}`,
+                    `${FALLBACK_CONFIG_URL}?t=${Date.now()}`
+                ];
+                for (const url of urls) {
+                    let timerId = null;
+                    try {
+                        const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+                        if (controller) {
+                            timerId = setTimeout(() => { try { controller.abort(); } catch (e) {} }, 2200);
                         }
+                        const res = await fetch(url, {
+                            cache: 'no-store',
+                            ...(controller ? { signal: controller.signal } : {})
+                        });
+                        if (timerId) { clearTimeout(timerId); timerId = null; }
+                        if (!res.ok) continue;
+                        const data = await res.json();
+                        this.rawVersionData = data;
+                        try {
+                            const prodCode = Number(
+                                data && data.channels && data.channels.production !== undefined
+                                    ? data.channels.production
+                                    : (data && data.versionCode)
+                            );
+                            if (Number.isFinite(prodCode) && prodCode > 0) {
+                                localStorage.setItem('marinext_last_known_prod_code', String(prodCode));
+                            }
+                        } catch (e) {}
+                        if (data && data.remoteConfig) {
+                            this.config = { ...this.config, ...data.remoteConfig };
+                            console.log('[RemoteConfig] ✅ Canlı parametreler güncellendi:', this.config);
 
-                        // Remote Config olayını tetikle
-                        window.dispatchEvent(new CustomEvent('marinext:remoteconfig_updated', { detail: this.config }));
-                        return this.config;
+                            // Reklam ayarlarını canlı olarak güncelle
+                            if (window.ADMOB_CONFIG) {
+                                if (typeof this.config.interstitialEveryNLevels === 'number') {
+                                    window.ADMOB_CONFIG.interstitialEveryNLevels = this.config.interstitialEveryNLevels;
+                                }
+                                if (typeof this.config.minSecondsBetweenInterstitials === 'number') {
+                                    window.ADMOB_CONFIG.minSecondsBetweenInterstitials = this.config.minSecondsBetweenInterstitials;
+                                }
+                                if (typeof this.config.skipInterstitialAfterRewardedSeconds === 'number') {
+                                    window.ADMOB_CONFIG.skipInterstitialAfterRewardedSeconds = this.config.skipInterstitialAfterRewardedSeconds;
+                                }
+                            }
+
+                            // Remote Config olayını tetikle
+                            window.dispatchEvent(new CustomEvent('marinext:remoteconfig_updated', { detail: this.config }));
+                            this.lastFetchTime = Date.now();
+                            return this.config;
+                        }
+                    } catch (e) {
+                        if (timerId) { clearTimeout(timerId); timerId = null; }
+                        // sonraki adresi dene
                     }
-                } catch (e) {
-                    // sonraki adresi dene
                 }
-            }
-            console.warn('[RemoteConfig] Uzaktan yapılandırma alınamadı, varsayılanlar devrede.');
-            return this.config;
+                console.warn('[RemoteConfig] Uzaktan yapılandırma alınamadı, varsayılanlar devrede.');
+                return this.config;
+            })();
+            return this.readyPromise;
         }
     };
 
