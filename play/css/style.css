@@ -6451,3 +6451,91 @@ body.marinext-compact-split .lang-modal-card {
     max-width: calc(100vw - 12px);
     padding: 10px 12px;
 }
+
+/* =========================================================================
+   📱 TABLETOP MODE (Tier-1 Foldable Half-Opened Horizontal Hinge Support)
+   Upper half: unobstructed live game canvas + compact HUD
+   Lower deck (below hinge): hinge-free touch deck & scrollable modals
+   ========================================================================= */
+body.marinext-tabletop-mode #game-wrapper {
+    align-items: flex-start;
+    justify-content: center;
+    background-color: #050714;
+}
+
+body.marinext-tabletop-mode #game-wrapper::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--tabletop-hinge-bottom, 50vh);
+    bottom: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(0, 242, 254, 0.14), transparent 56%),
+        radial-gradient(circle at 50% 95%, rgba(181, 55, 242, 0.14), transparent 56%),
+        linear-gradient(180deg, rgba(8, 12, 28, 0.96) 0%, #050714 100%);
+    border-top: 1px solid rgba(0, 242, 254, 0.22);
+}
+
+body.marinext-tabletop-mode #gameCanvas {
+    position: relative;
+    z-index: 2;
+    border-bottom: 2px solid rgba(0, 242, 254, 0.48);
+    box-shadow: 0 4px 28px rgba(0, 242, 254, 0.22);
+}
+
+body.marinext-tabletop-mode #hud {
+    top: max(6px, env(safe-area-inset-top), var(--native-inset-top, 0px));
+    padding-bottom: 2px;
+}
+
+body.marinext-tabletop-mode #boss-hud {
+    max-width: min(360px, 68vw);
+    padding: 3px 8px;
+}
+
+body.marinext-tabletop-mode #touch-controls {
+    top: calc(var(--tabletop-hinge-bottom, 50vh) + 8px);
+    bottom: max(12px, env(safe-area-inset-bottom), var(--native-inset-bottom, 0px));
+    align-items: center;
+    --touch-base: 64px;
+    --touch-jump-base: 72px;
+    --touch-ability-base: 46px;
+    --touch-gap-base: 12px;
+}
+
+body.marinext-tabletop-mode .touch-btn {
+    max-height: calc(var(--tabletop-deck-h, 300px) * 0.34);
+    max-width: calc(var(--tabletop-deck-h, 300px) * 0.34);
+}
+
+body.marinext-tabletop-mode .btn-jump {
+    max-height: calc(var(--tabletop-deck-h, 300px) * 0.38);
+    max-width: calc(var(--tabletop-deck-h, 300px) * 0.38);
+}
+
+body.marinext-tabletop-mode .touch-btn.btn-ability {
+    max-height: calc(var(--tabletop-deck-h, 300px) * 0.24);
+    max-width: calc(var(--tabletop-deck-h, 300px) * 0.24);
+}
+
+body.marinext-tabletop-mode .overlay-screen {
+    padding-top: calc(var(--tabletop-hinge-bottom, 50vh) + 8px);
+    padding-bottom: max(8px, env(safe-area-inset-bottom), var(--native-inset-bottom, 0px));
+    align-items: flex-start;
+    overflow-y: auto;
+}
+
+body.marinext-tabletop-mode .overlay-screen > .modal-card,
+body.marinext-tabletop-mode .overlay-screen > .map-container,
+body.marinext-tabletop-mode .overlay-screen > .customize-container,
+body.marinext-tabletop-mode .overlay-screen > .shop-container,
+body.marinext-tabletop-mode .overlay-screen > .settings-modal-card,
+body.marinext-tabletop-mode .overlay-screen > .lang-modal-card {
+    max-height: calc(100vh - var(--tabletop-hinge-bottom, 50vh) - 18px);
+    max-height: calc(100% - 16px);
+    overflow-y: auto;
+    margin: 0 auto;
+}
