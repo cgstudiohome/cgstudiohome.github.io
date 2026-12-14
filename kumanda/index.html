@@ -2307,7 +2307,8 @@
             const pill = $("deck-conn-pill");
             const isRelay = transport === "firebase_relay";
             const ms = Math.max(1, Math.round(Number(latencyMs) || (isRelay ? 45 : 10)));
-            const isHighRtt = isRelay && ms >= 120;
+            const prevHigh = pill.classList.contains("is-high-rtt");
+            const isHighRtt = isRelay && (prevHigh ? ms > 150 : ms >= 180);
             const label = isRelay ? d.cloud : d.lan;
             pill.textContent = `${label} • ${ms} ms`;
             pill.classList.toggle("is-relay", isRelay && !isHighRtt);
@@ -2479,8 +2480,8 @@
                             body: JSON.stringify({ reconnectReq: Date.now(), updatedAt: Date.now() })
                         });
                     } catch (e) {}
-                    for (let attempt = 0; attempt < 4; attempt++) {
-                        await new Promise((r) => setTimeout(r, 900));
+                    for (let attempt = 0; attempt < 6; attempt++) {
+                        await new Promise((r) => setTimeout(r, 1000));
                         if (connTok !== connectToken) return;
                         try {
                             res = await fetch(`${RTDB_BASE}/${code}.json`, { cache: "no-store" });
@@ -2587,7 +2588,7 @@
                             if (held.l || held.r || held.j) {
                                 sendPayload(null);
                             }
-                        }, 280);
+                        }, 380);
                     }
                 };
 
