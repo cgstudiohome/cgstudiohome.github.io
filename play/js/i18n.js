@@ -7798,122 +7798,122 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.11" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.12" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🚀 v1.8.11 — Katlanabilir Tabletop Modu, Birleşik VIP & Kusursuz Kontrol",
-        "subtitle": "Katlanabilir telefonlarda yarım katlı masaüstü (Tabletop) deneyimi, telefon/tablet/TV arasında birleşik ömür boyu haklar, daha akıcı kumanda geri dönüşleri ve tam kapsamlı kararlılık!",
+        "title": "🚀 v1.8.12 — TV Güncelleme Bildirimi, Tabletop Modu & Birleşik VIP",
+        "subtitle": "Android TV'de otomatik sürüm güncelleme bildirimleri yenilendi; katlanabilir Tabletop modu, tüm cihazlarda birleşik VIP ve kusursuz kumanda uyumu bir arada!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "📱", "title": "Katlanabilir Telefonlarda Masaüstü (Tabletop) Modu", "desc": "Katlanabilir cihazınızı yarı açık koyduğunuzda oyun sahnesi otomatik olarak üst ekrana yerleşir, dokunmatik kontroller ise menteşeden uzak alt ekranda rahatça konumlanır." },
-            { "icon": "👑", "title": "TV, Telefon ve Tablet Arasında Birleşik VIP & Ömür Boyu Haklar", "desc": "Aynı Google hesabıyla açtığınız tüm cihazlarda VIP ve Ömür Boyu ayrıcalıklarınız eksiksiz senkronize edilir ve Android TV'de ilk 10 bölüm her zaman ücretsiz kalır." },
-            { "icon": "📺", "title": "TV & Oyun Kolu Geri Tuşu Akıcılığı", "desc": "Bildirim ve yenileme pencerelerinden kumanda Geri tuşu veya Gamepad B tuşuyla tek dokunuşta geri dönebilirsiniz." },
-            { "icon": "🕹️", "title": "Telefon Kumandasında Tam Dil Uyumu", "desc": "Uzak klavye ve bağlantı mesajları Telefon Kumandasında her zaman seçtiğiniz dilde net ve eksiksiz görüntülenir." },
-            { "icon": "⚡", "title": "Daha Güvenilir Kayıt & Akıllı Reklam Dengesi", "desc": "Çevrimdışı ve çevrimiçi geçişlerde reklam güvenliği ve bulut sıralaması güçlendirilerek her cihazda pürüzsüz 120 FPS deneyim sağlandı." }
+            { "icon": "📺", "title": "Android TV Otomatik Güncelleme Bildirimi", "desc": "Yeni bir sürüm yayınlandığında Android TV kullanıcıları da telefon ve tabletlerdeki gibi doğrudan oyun içi güncelleme uyarısı alır." },
+            { "icon": "📱", "title": "Katlanabilir Telefonlarda Masaüstü (Tabletop) Modu", "desc": "Katlanabilir cihazınızı yarı açık koyduğunuzda oyun sahnesi otomatik olarak üst ekrana, dokunmatik kontroller ise menteşeden uzak alt ekrana yerleşir." },
+            { "icon": "👑", "title": "TV, Telefon ve Tablet Arasında Birleşik VIP & Ömür Boyu Haklar", "desc": "Aynı Google hesabıyla açtığınız tüm cihazlarda VIP ve Ömür Boyu ayrıcalıklarınız eksiksiz senkronize edilir; ilk 10 bölüm hep ücretsiz kalır." },
+            { "icon": "🕹️", "title": "Kumanda Geri Tuşu & 9 Dilde Telefon Kumandası", "desc": "Hatırlatma pencereleri TV Geri veya Gamepad B tuşuyla anında kapanır; Telefon Kumandasındaki tüm mesajlar aktif dilinizde gösterilir." },
+            { "icon": "⚡", "title": "Daha Güvenilir Kayıt & 120 FPS Akıcılık", "desc": "Çevrimdışı ve çevrimiçi geçişlerde reklam güvenliği ve bulut sıralaması güçlendirilerek her cihazda pürüzsüz 120 FPS deneyim sağlandı." }
         ]
     },
     "en": {
-        "title": "🚀 v1.8.11 — Foldable Tabletop Mode, Unified VIP & Seamless Control",
-        "subtitle": "Half-opened Tabletop play on foldables, unified Phone/Tablet/TV lifetime entitlements, smoother TV/Gamepad back navigation, and polished multi-language precision!",
+        "title": "🚀 v1.8.12 — Android TV Update Alerts, Tabletop Mode & Unified VIP",
+        "subtitle": "Restored automatic in-app update notifications on Android TV alongside Foldable Tabletop play, unified Phone/Tablet/TV lifetime entitlements, and 9-language precision!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
+            { "icon": "📺", "title": "Automatic Android TV Update Alerts", "desc": "Android TV players now reliably receive clean in-app update notifications when a new version goes live, matching phone and tablet alerts." },
             { "icon": "📱", "title": "Foldable Tabletop Mode", "desc": "Rest your foldable half-open and the action cleanly frames on the top display while touch controls stay comfortably anchored on the lower half." },
             { "icon": "👑", "title": "Unified Cross-Device VIP & Lifetime Access", "desc": "Eligible VIP and Lifetime ad-free unlocks sync seamlessly across Phone, Tablet, and Android TV on the same Google account, with Stages 1–10 always free." },
-            { "icon": "📺", "title": "Consistent TV & Gamepad Back Navigation", "desc": "Dismiss any notice or VIP reminder modal effortlessly with your TV Back key or Gamepad B button." },
-            { "icon": "🕹️", "title": "Cleaner Phone Controller Localization", "desc": "Remote TV keyboard prompts and live status messages match the active game language without mixed labels." },
+            { "icon": "🕹️", "title": "TV Back Navigation & Phone Controller Localization", "desc": "Dismiss any notice or VIP reminder modal effortlessly with TV Back or Gamepad B, while remote keyboard prompts follow the active game language." },
             { "icon": "⚡", "title": "Stronger Offline Reliability & 120 FPS Flow", "desc": "Improved startup stability and smoother transitions across mobile, foldable, tablet, and living-room screens." }
         ]
     },
     "ko": {
-        "title": "🚀 v1.8.11 — 폴더블 테이블탑 모드, 통합 VIP & 매끄러운 조작",
-        "subtitle": "반쯤 접은 상태의 테이블탑 플레이, 모바일/태블릿/TV 통합 영구 혜택, 더 매끄러운 뒤로 가기 조작과 완벽한 다국어 현지화!",
+        "title": "🚀 v1.8.12 — Android TV 업데이트 알림, 테이블탑 모드 & 통합 VIP",
+        "subtitle": "Android TV에서도 새 버전 인앱 업데이트 알림을 바로 받을 수 있으며 폴더블 테이블탑 모드와 통합 VIP 혜택을 제공합니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "📱", "title": "폴더블 기기 테이블탑 모드 지원", "desc": "폴더블 폰을 반쯤 펼쳐 세워두면 상단 화면에 게임이 깔끔하게 표시되고 하단 화면에 터치 버튼이 배치됩니다." },
-            { "icon": "👑", "title": "TV·휴대폰·태블릿 통합 VIP & 영구 혜택", "desc": "같은 Google 계정으로 로그인한 모든 기기에서 VIP 및 광고 제거 혜택이 일관되게 적용되며 1–10 스테이지는 항상 무료입니다." },
-            { "icon": "📺", "title": "TV 리모컨 및 게임패드 뒤로 가기 개선", "desc": "VIP 갱신 안내 등 모든 팝업 화면에서 TV 뒤로 가기나 게임패드 B 버튼으로 바로 돌아갈 수 있습니다." },
-            { "icon": "🕹️", "title": "폰 컨트롤러 원격 키보드 언어 통일", "desc": "원격 입력창과 연결 상태 메시지가 항상 설정된 게임 언어로 깔끔하게 표시됩니다." },
+            { "icon": "📺", "title": "Android TV 자동 업데이트 알림 복구", "desc": "새 버전이 출시되면 휴대폰·태블릿과 마찬가지로 Android TV에서도 깔끔한 게임 내 업데이트 안내를 받을 수 있습니다." },
+            { "icon": "📱", "title": "폴더블 기기 테이블탑 모드 지원", "desc": "폴더블 폰을 반쯤 펼쳐 세워두면 상단 화면에 게임이 표시되고 하단 화면에 터치 버튼이 배치됩니다." },
+            { "icon": "👑", "title": "TV·휴대폰·태블릿 통합 VIP & 영구 혜택", "desc": "같은 Google 계정으로 로그인한 모든 기기에서 VIP 및 광고 제거 혜택이 연동되며 1–10 스테이지는 항상 무료입니다." },
+            { "icon": "🕹️", "title": "뒤로 가기 개선 & 폰 컨트롤러 언어 통일", "desc": "모든 팝업 화면에서 TV 뒤로 가기나 게임패드 B 버튼으로 바로 돌아갈 수 있고 원격 입력창 언어 혼선이 제거되었습니다." },
             { "icon": "⚡", "title": "더 안정적인 오프라인 전환 & 120 FPS", "desc": "오프라인 및 온라인 전환 시에도 모든 기기에서 쾌적하고 부드러운 플레이를 유지합니다." }
         ]
     },
     "ja": {
-        "title": "🚀 v1.8.11 — 折りたたみテーブルトップモード・全端末VIP連携・快適操作",
-        "subtitle": "半開きでのテーブルトップモード対応、スマホ・タブレット・Android TV間の特典連携、より快適な戻る操作と精密な9言語ローカライズ！",
+        "title": "🚀 v1.8.12 — Android TV更新通知・テーブルトップ・全端末VIP連携",
+        "subtitle": "Android TVでのアプリ内アップデート通知が確実に届くようになり、折りたたみテーブルトップ対応と全端末VIP特典連携をさらに強化！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "📱", "title": "折りたたみ端末 テーブルトップモード対応", "desc": "折りたたみスマホを半開きにすると上画面にゲーム映像、下画面に操作ボタンがヒンジを避けて最適配置されます。" },
-            { "icon": "👑", "title": "TV・スマホ・タブレット横断のVIP＆買い切り連携", "desc": "同じGoogleアカウントで使う全端末でVIPや広告非表示特典がシームレスに連動し、1〜10面はいつでも無料です。" },
-            { "icon": "📺", "title": "TVリモコン＆ゲームパッドの戻る操作改善", "desc": "お知らせやVIP案内ウィンドウでも戻るキーやBボタンでスムーズに閉じられるようになりました。" },
-            { "icon": "🕹️", "title": "スマホコントローラーの言語表示を統一", "desc": "リモートキーボードや接続状態メッセージが常に選択中のゲーム言語で表示されます。" },
-            { "icon": "⚡", "title": "安定した動作と120FPSの快適性", "desc": "通信状況に関わらず軽快に起動し、全画面サイズで滑らかなアクションを楽しめます。" }
+            { "icon": "📺", "title": "Android TVの自動アップデート通知を最適化", "desc": "新バージョンの配信時、スマホやタブレットと同様にAndroid TVでもゲーム内の更新通知が確実に表示されるようになりました。" },
+            { "icon": "📱", "title": "折りたたみ端末 テーブルトップモード対応", "desc": "折りたたみスマホを半開きにすると上画面にゲーム映像、下画面に操作ボタンがヒンジを避けて配置されます。" },
+            { "icon": "👑", "title": "TV・スマホ・タブレット横断のVIP＆買い切り連携", "desc": "同じGoogleアカウントの全端末でVIPや広告非表示特典が連動し、1〜10面はいつでも無料です。" },
+            { "icon": "🕹️", "title": "戻る操作改善＆スマホコントローラー言語統一", "desc": "VIP案内ウィンドウも戻るキーやBボタンで閉じられ、リモートキーボード表記が選択中の言語に統一されました。" },
+            { "icon": "⚡", "title": "安定した起動と120FPSの快適性", "desc": "通信状況に関わらず軽快に起動し、全画面サイズで滑らかなアクションを楽しめます。" }
         ]
     },
     "zh": {
-        "title": "🚀 v1.8.11 — 折叠屏悬停桌面模式、跨设备 VIP 互通与全面优化",
-        "subtitle": "支持折叠屏半开悬停分屏游玩、手机/平板/电视权益无缝互通、更顺畅的返回按键支持与纯净多语言体验！",
+        "title": "🚀 v1.8.12 — Android TV 更新提醒、悬停桌面模式与统一 VIP",
+        "subtitle": "全面修复 Android TV 应用内自动更新提示，同时带来折叠屏悬停桌面模式、跨设备 VIP 与广告移除互通以及纯净 9 语体验！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
+            { "icon": "📺", "title": "Android TV 自动更新提醒全面恢复", "desc": "新版本上线时，Android TV 玩家现在也能像手机和平板玩家一样及时收到游戏内更新提示。" },
             { "icon": "📱", "title": "折叠屏悬停桌面模式", "desc": "将折叠屏设备半开摆放时，上屏专注显示游戏画面，触控按键与弹窗自动停靠在下屏并避开折痕。" },
             { "icon": "👑", "title": "电视、手机与平板统一 VIP 与买断权益", "desc": "同一 Google 账号下的所有设备均可共享符合条件的 VIP 与免广告权益，前 10 关永远免费。" },
-            { "icon": "📺", "title": "更顺畅的遥控器与手柄返回键操作", "desc": "在任何提示或 VIP 续订弹窗中，均可使用遥控器返回键或手柄 B 键轻松关闭。" },
-            { "icon": "🕹️", "title": "手机手柄界面多语言彻底统一", "desc": "远程键盘提示与实时连接状态始终严格跟随当前游戏语言，告别混杂提示。" },
-            { "icon": "⚡", "title": "更稳健的离线体验与 120 FPS 流畅度", "desc": "全面提升联网与离线启动稳定性，在各类屏幕上持久畅享丝滑跑酷战斗。" }
+            { "icon": "🕹️", "title": "遥控器返回键与手机手柄多语言统一", "desc": "任意提示弹窗均可用返回键或手柄 B 键关闭，手机手柄界面语言彻底跟随当前游戏语言。" },
+            { "icon": "⚡", "title": "更稳健的离线体验与 120 FPS 流畅度", "desc": "全面提升联网与离线启动稳定性，在各类屏幕上持久畅享丝滑体验。" }
         ]
     },
     "ru": {
-        "title": "🚀 v1.8.11 — Режим стола для складных экранов, единый VIP и комфорт",
-        "subtitle": "Полуоткрытый режим Tabletop для складных устройств, единые права между смартфоном, планшетом и ТВ, удобный возврат кнопкой «Назад» и чистая локализация!",
+        "title": "🚀 v1.8.12 — Уведомления об обновлениях на ТВ, Tabletop и единый VIP",
+        "subtitle": "На Android TV снова работают автоматические уведомления об обновлениях, плюс режим Tabletop для складных экранов и единый VIP!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "📱", "title": "Режим Tabletop для складных смартфонов", "desc": "В полуоткрытом положении игра отображается на верхнем экране, а кнопки и меню аккуратно размещаются на нижнем без перекрытия сгиба." },
-            { "icon": "👑", "title": "Единые VIP и пожизненные права на всех устройствах", "desc": "Покупки и отключение рекламы синхронизируются между ТВ, смартфоном и планшетом с одним аккаунтом Google, а 1–10 уровни всегда бесплатны." },
-            { "icon": "📺", "title": "Полная поддержка кнопки «Назад» на ТВ и геймпаде", "desc": "Любое окно уведомления или напоминания VIP теперь мгновенно закрывается кнопкой «Назад» или B." },
-            { "icon": "🕹️", "title": "Безупречный язык на мобильном контроллере", "desc": "Удалённая клавиатура и статусы подключения всегда отображаются точно на языке игры." },
+            { "icon": "📺", "title": "Автоматические уведомления об обновлениях на Android TV", "desc": "При выходе новой версии владельцы Android TV снова вовремя получают удобное уведомление прямо в игре, как на телефонах и планшетах." },
+            { "icon": "📱", "title": "Режим Tabletop для складных смартфонов", "desc": "В полуоткрытом положении игра отображается на верхнем экране, а кнопки и меню аккуратно размещаются на нижнем." },
+            { "icon": "👑", "title": "Единые VIP и пожизненные права на всех устройствах", "desc": "Покупки и отключение рекламы синхронизируются между ТВ, смартфоном и планшетом, а 1–10 уровни всегда бесплатны." },
+            { "icon": "🕹️", "title": "Кнопка «Назад» на ТВ и точный язык на мобильном пульте", "desc": "Окно напоминания VIP закрывается кнопкой «Назад» или B, а удалённая клавиатура всегда говорит на языке игры." },
             { "icon": "⚡", "title": "Повышенная стабильность и 120 FPS", "desc": "Более надёжный запуск в сети и офлайн и стабильно плавный игровой процесс на каждом экране." }
         ]
     },
     "it": {
-        "title": "🚀 v1.8.11 — Modalità Tabletop Pieghevoli, VIP Unificato & Controlli Fluidi",
-        "subtitle": "Supporto Tabletop sui dispositivi pieghevoli semiaperti, diritti unificati tra TV, Telefono e Tablet, tasto Indietro migliorato e traduzione impeccabile!",
+        "title": "🚀 v1.8.12 — Avvisi Aggiornamento TV, Modalità Tabletop & VIP Unificato",
+        "subtitle": "Ripristinati gli avvisi automatici di aggiornamento su Android TV insieme alla modalità Tabletop pieghevole e ai diritti VIP unificati!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "📱", "title": "Modalità Tabletop per Smartphone Pieghevoli", "desc": "Appoggia il pieghevole semiaperto: il gioco resta nitido sullo schermo superiore e i controlli si adattano alla metà inferiore lontano dalla cerniera." },
+            { "icon": "📺", "title": "Avvisi Automatici di Aggiornamento su Android TV", "desc": "Quando esce una nuova versione, anche i giocatori su Android TV ricevono subito l'avviso in-app esattamente come su smartphone e tablet." },
+            { "icon": "📱", "title": "Modalità Tabletop per Smartphone Pieghevoli", "desc": "Appoggia il pieghevole semiaperto: il gioco resta nitido sullo schermo superiore e i controlli si adattano sotto la cerniera." },
             { "icon": "👑", "title": "Accesso VIP e A Vita Unificato su Tutti i Dispositivi", "desc": "I vantaggi idonei tra TV, smartphone e tablet si allineano sullo stesso account Google, con i primi 10 livelli sempre gratuiti." },
-            { "icon": "📺", "title": "Navigazione Indietro più Fluida su TV e Gamepad", "desc": "Chiudi facilmente ogni finestra informativa o promemoria VIP con il tasto Indietro della TV o B del gamepad." },
-            { "icon": "🕹️", "title": "Lingua Coerente sul Pad Telefono", "desc": "Tastiera remota e avvisi di stato ora rispettano sempre la lingua attiva del gioco." },
+            { "icon": "🕹️", "title": "Tasto Indietro TV & Lingua Coerente sul Pad Telefono", "desc": "Chiudi ogni avviso VIP con il tasto Indietro o B; tastiera remota e messaggi seguono sempre la lingua attiva del gioco." },
             { "icon": "⚡", "title": "Avvio Offline più Solido & 120 FPS", "desc": "Maggiore stabilità tra sessioni offline e online per un'azione fluida su ogni schermo." }
         ]
     },
     "es": {
-        "title": "🚀 v1.8.11 — Modo Tabletop en Plegables, VIP Unificado y Más Fluidez",
-        "subtitle": "Juego en modo Tabletop semiabierto para plegables, ventajas unificadas entre TV, Móvil y Tablet, botón Atrás perfeccionado y localización impecable.",
+        "title": "🚀 v1.8.12 — Avisos de Actualización en TV, Modo Tabletop y VIP Unificado",
+        "subtitle": "Se restauran los avisos automáticos de actualización en Android TV junto con el modo Tabletop en plegables y ventajas VIP unificadas.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "📱", "title": "Modo Tabletop para Teléfonos Plegables", "desc": "Al apoyar el dispositivo semiabierto, la acción se muestra en la pantalla superior y los controles táctiles se ubican cómodos en la mitad inferior." },
-            { "icon": "👑", "title": "VIP y Ventajas de Por Vida Unificadas", "desc": "Las ventajas elegibles sin anuncios se comparten entre TV, móvil y tablet con tu misma cuenta Google, manteniendo los 10 primeros niveles gratis." },
-            { "icon": "📺", "title": "Botón Atrás Consistente en TV y Gamepad", "desc": "Cierra cualquier aviso o recordatorio VIP al instante con la tecla Atrás del TV o el botón B del mando." },
-            { "icon": "🕹️", "title": "Idioma Uniforme en el Mando Móvil", "desc": "El teclado remoto y los mensajes de estado respetan siempre el idioma activo del juego." },
+            { "icon": "📺", "title": "Avisos Automáticos de Actualización en Android TV", "desc": "Cuando sale una nueva versión, los jugadores de Android TV vuelven a recibir el aviso dentro del juego igual que en móvil y tablet." },
+            { "icon": "📱", "title": "Modo Tabletop para Teléfonos Plegables", "desc": "Al apoyar el dispositivo semiabierto, la acción se muestra en la pantalla superior y los controles táctiles en la mitad inferior." },
+            { "icon": "👑", "title": "VIP y Ventajas de Por Vida Unificadas", "desc": "Las ventajas elegibles sin anuncios se comparten entre TV, móvil y tablet con tu cuenta Google, manteniendo los 10 primeros niveles gratis." },
+            { "icon": "🕹️", "title": "Botón Atrás en TV e Idioma Uniforme en Mando Móvil", "desc": "Cierra cualquier recordatorio VIP con Atrás o B; el teclado remoto y los estados respetan siempre el idioma activo del juego." },
             { "icon": "⚡", "title": "Mayor Estabilidad Sin Conexión a 120 FPS", "desc": "Inicio más sólido tanto online como offline con fluidez constante en todas las pantallas." }
         ]
     },
     "fr": {
-        "title": "🚀 v1.8.11 — Mode Tabletop Pliables, VIP Unifié & Contrôle Fluide",
-        "subtitle": "Mode Tabletop semi-ouvert pour smartphones pliables, avantages unifiés entre TV, Mobile et Tablette, bouton Retour complet et traduction soignée !",
+        "title": "🚀 v1.8.12 — Alertes Mise à Jour TV, Mode Tabletop & VIP Unifié",
+        "subtitle": "Les notifications automatiques de mise à jour sur Android TV sont rétablies, accompagnées du mode Tabletop pour pliables et du VIP unifié !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "📱", "title": "Mode Tabletop sur Smartphones Pliables", "desc": "Posez votre écran pliable entrouvert : le jeu s'affiche net en haut et les commandes restent confortablement placées sur la moitié inférieure." },
-            { "icon": "👑", "title": "Accès VIP & À Vie Unifié Tous Appareils", "desc": "Vos avantages éligibles sans publicité se synchronisent entre TV, téléphone et tablette sur le même compte Google, avec les 10 premiers niveaux toujours gratuits." },
-            { "icon": "📺", "title": "Navigation Retour Fluide sur TV & Manette", "desc": "Fermez chaque rappel ou fenêtre d'information d'une simple pression sur Retour ou le bouton B." },
-            { "icon": "🕹️", "title": "Langue Homogène sur la Manette Mobile", "desc": "Le clavier à distance et les messages de connexion suivent désormais fidèlement la langue active du jeu." },
+            { "icon": "📺", "title": "Alertes Automatiques de Mise à Jour sur Android TV", "desc": "À chaque nouvelle sortie, les joueurs sur Android TV reçoivent de nouveau l'alerte de mise à jour en jeu comme sur mobile et tablette." },
+            { "icon": "📱", "title": "Mode Tabletop sur Smartphones Pliables", "desc": "Posez votre écran pliable entrouvert : le jeu s'affiche en haut et les commandes restent placées sur la moitié inférieure." },
+            { "icon": "👑", "title": "Accès VIP & À Vie Unifié Tous Appareils", "desc": "Vos avantages sans publicité se synchronisent entre TV, téléphone et tablette sur le même compte Google, avec les 10 premiers niveaux gratuits." },
+            { "icon": "🕹️", "title": "Navigation Retour TV & Langue Homogène Manette Mobile", "desc": "Fermez chaque rappel VIP avec Retour ou le bouton B ; le clavier à distance suit fidèlement la langue active du jeu." },
             { "icon": "⚡", "title": "Fiabilité Hors-Ligne & Fluidité 120 FPS", "desc": "Démarrage encore plus fiable en ligne comme hors ligne sur chaque format d'écran." }
         ]
     }
