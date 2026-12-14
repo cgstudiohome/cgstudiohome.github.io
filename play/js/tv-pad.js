@@ -805,6 +805,9 @@
             if (window.MarinextTV && typeof window.MarinextTV.setPhonePadConnected === "function") {
                 window.MarinextTV.setPhonePadConnected(false, prevName, prevTransport, this.hostSourceKind);
             }
+            if (window.game && typeof window.game.syncInputModeHUD === "function") {
+                window.game.syncInputModeHUD();
+            }
             this.syncTvPadMapButtonUI();
             if (wasConnected && !silent) {
                 if (window.game && typeof window.game.showQuickToast === "function") {
@@ -1253,6 +1256,9 @@
             if (window.MarinextTV && typeof window.MarinextTV.setPhonePadConnected === "function") {
                 window.MarinextTV.setPhonePadConnected(true, this.hostPadName, transport, this.hostSourceKind);
             }
+            if (window.game && typeof window.game.syncInputModeHUD === "function") {
+                window.game.syncInputModeHUD(this.hostSourceKind);
+            }
             this.closeIntroShowcase(false);
             this.syncTvPadMapButtonUI();
             if (window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
@@ -1310,9 +1316,21 @@
                 return;
             }
             if (msg.t === "rtt") {
+                const prevMs = Number(this.hostLatencyMs) || 0;
                 this.hostLatencyMs = Math.max(1, Math.round(Number(msg.ms) || 0));
                 this.renderHostModalUI();
+                if (window.game && typeof window.game.syncInputModeHUD === "function" && Math.abs(this.hostLatencyMs - prevMs) >= 8) {
+                    window.game.syncInputModeHUD();
+                }
                 return;
+            }
+            if (typeof msg.rttMs === "number" && msg.rttMs > 0) {
+                const prevMs = Number(this.hostLatencyMs) || 0;
+                const nextMs = Math.max(1, Math.round(msg.rttMs));
+                this.hostLatencyMs = nextMs;
+                if (window.game && typeof window.game.syncInputModeHUD === "function" && Math.abs(nextMs - prevMs) >= 10) {
+                    window.game.syncInputModeHUD();
+                }
             }
             if (msg.t === "bye") {
                 this.stopHostSession(true);
@@ -1989,8 +2007,16 @@
                         this._clientRelayCtxTimer = setInterval(async () => {
                             if (connTok !== this._clientConnectToken || this.clientState !== "connected" || this.clientTransport !== "firebase_relay" || !this.clientCode) return;
                             try {
+                                const t0 = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
                                 const cr = await fetch(`${RTDB_PAD_BASE}/${this.clientCode}/hostCtx.json`, { cache: "no-store" });
+                                const dt = ((typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now()) - t0;
                                 if (!cr.ok || connTok !== this._clientConnectToken) return;
+                                const rawSample = Math.max(15, Math.min(999, Math.round(dt + 28)));
+                                const prevMs = Number(this.clientLatencyMs) || 45;
+                                this.clientLatencyMs = Math.round(prevMs * 0.7 + rawSample * 0.3);
+                                if (typeof this.setMobileStatus === "function") {
+                                    this.setMobileStatus(txt("mobilePadStatusConnected", { transport: "Cloud Relay", ms: this.clientLatencyMs }));
+                                }
                                 const rawCtx = await cr.json();
                                 if (typeof rawCtx === "string" && rawCtx !== this._clientLastRelayCtxRaw) {
                                     this._clientLastRelayCtxRaw = rawCtx;
@@ -2008,13 +2034,23 @@
                             if (openCh) {
                                 try { openCh.send(JSON.stringify({ t: "ping", ts: Date.now() })); } catch (e) {}
                             } else if (this.clientTransport === "firebase_relay" && this.clientCode && (pingTick++ % 2 === 0)) {
+                                if (this._clientHeld.l || this._clientHeld.r || this._clientHeld.j) return;
+                                const t0 = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+                                const curRtt = Math.max(15, Math.round(Number(this.clientLatencyMs) || 45));
                                 fetch(`${RTDB_PAD_BASE}/${this.clientCode}.json`, {
                                     method: "PATCH",
                                     headers: { "Content-Type": "application/json" },
                                     body: JSON.stringify({
-                                        relay: JSON.stringify({ t: "ping", ts: Date.now(), seq: ++this._clientSeq }),
+                                        relay: JSON.stringify({ t: "ping", ts: Date.now(), rttMs: curRtt, seq: ++this._clientSeq }),
                                         updatedAt: Date.now()
                                     })
+                                }).then((r) => {
+                                    if (r && r.ok && connTok === this._clientConnectToken && this.clientTransport === "firebase_relay") {
+                                        const dt = ((typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now()) - t0;
+                                        const rawSample = Math.max(15, Math.min(999, Math.round(dt + 28)));
+                                        this.clientLatencyMs = Math.round((Number(this.clientLatencyMs) || 45) * 0.7 + rawSample * 0.3);
+                                        this.setMobileStatus(txt("mobilePadStatusConnected", { transport: "Cloud Relay", ms: this.clientLatencyMs }));
+                                    }
                                 }).catch(() => {});
                             }
                         }, 1500);
@@ -2219,6 +2255,9 @@
                 j: this._clientHeld.j,
                 seq: ++this._clientSeq
             };
+            if (this.clientTransport === "firebase_relay" && this.clientLatencyMs > 0) {
+                payloadObj.rttMs = Math.max(1, Math.round(this.clientLatencyMs));
+            }
             if (evAction) {
                 payloadObj.ev = evAction;
                 payloadObj.eid = ++this._clientEventId;
