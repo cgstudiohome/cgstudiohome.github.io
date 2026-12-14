@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 91;
-const MARINEXT_APP_VERSION_NAME = "1.8.14";
+const MARINEXT_APP_VERSION_CODE = 92;
+const MARINEXT_APP_VERSION_NAME = "1.8.15";
 window.MARINEXT_APP_VERSION_CODE = MARINEXT_APP_VERSION_CODE;
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
@@ -3312,7 +3312,13 @@ class Game {
                 const merged = this.mergeCloudSaveObjects(currentData, cloudData);
                 if (merged) {
                     this.applySaveDataObject(merged, { preserveActiveSelection: this.state === "playing" });
-                    const mergedStr = JSON.stringify(merged);
+                    if (this.billingEntitlements && this.billingEntitlements.verifiedOnline && !this.hasVipPass()) {
+                        const vipReverted = this.enforceVipEquipmentAccess({ silent: true, skipUiRefresh: true });
+                        if (vipReverted) {
+                            this._needsHealedCloudResync = true;
+                        }
+                    }
+                    const mergedStr = JSON.stringify(this.buildSavePayloadObject());
                     localStorage.setItem("marinext2100_save_v5_season1", mergedStr);
                     if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.saveLocalBackup === "function") {
                         window.MarinextCloudBridge.saveLocalBackup(mergedStr);
@@ -3978,7 +3984,7 @@ class Game {
             const itemObj = CUSTOMIZE_CATALOG.find((c) => c.category === cat && c.value === curVal);
             const itemMLvl = this.getItemMilestoneUnlockLevel(itemObj);
             const permitted = itemObj && (
-                itemObj.cost === 0 ||
+                (!itemObj.vipOnly && itemObj.cost === 0) ||
                 (itemObj.vipOnly && (isVipActive || vipBillingPending)) ||
                 (
                     !itemObj.vipOnly &&
@@ -4269,6 +4275,22 @@ class Game {
         }
 
         // 3. Equipped Customization Item Perks
+        const defSlotVals = {
+            helmet: "crest",
+            backGear: "katana",
+            skin: "cyan",
+            visor: "slit",
+            aura: "none",
+            cape: "#ff2a85"
+        };
+        const effSlots = {
+            helmet: defSlotVals.helmet,
+            backGear: defSlotVals.backGear,
+            skin: defSlotVals.skin,
+            visor: defSlotVals.visor,
+            aura: defSlotVals.aura,
+            cape: defSlotVals.cape
+        };
         const equippedPairs = [
             { cat: "helmet", val: this.equippedHelmet },
             { cat: "backGear", val: this.equippedBackGear },
@@ -4282,7 +4304,7 @@ class Game {
             const itemObj = CUSTOMIZE_CATALOG.find((i) => i.category === ep.cat && i.value === ep.val);
             if (!itemObj) continue;
             const itemMilestoneLvl = this.getItemMilestoneUnlockLevel(itemObj);
-            const itemPermitted = itemObj.cost === 0 ||
+            const itemPermitted = (!itemObj.vipOnly && itemObj.cost === 0) ||
                 (itemObj.vipOnly && isVipActive) ||
                 Boolean(this._devAct2Override) ||
                 (
@@ -4293,6 +4315,7 @@ class Game {
                     (itemMilestoneLvl === 0 || maxClearedAll >= itemMilestoneLvl)
                 );
             if (itemPermitted) {
+                effSlots[ep.cat] = ep.val;
                 if (itemObj.vipOnly && isVipActive) hasVipCustEquipped = true;
                 const perk = this.getItemGameplayPerk(itemObj);
                 if (perk && perk.bonuses) applyBonusObj(perk.bonuses);
@@ -4325,13 +4348,13 @@ class Game {
             startShield,
             startFire,
             phoenixAutoRevive,
-            skinId: this.equippedSkin,
-            helmetId: this.equippedHelmet,
-            backGearId: this.equippedBackGear,
-            visorId: this.equippedVisor,
-            auraId: this.equippedAura,
-            capeColor: this.equippedCape,
-            heroCharId: this.equippedHeroChar || "default"
+            skinId: effSlots.skin,
+            helmetId: effSlots.helmet,
+            backGearId: effSlots.backGear,
+            visorId: effSlots.visor,
+            auraId: effSlots.aura,
+            capeColor: effSlots.cape,
+            heroCharId: heroPermitted ? (this.equippedHeroChar || "default") : "default"
         };
     }
 
@@ -5063,9 +5086,13 @@ class Game {
         const tsCd = Boolean(hasTs && ((this.timeSlowCooldown || 0) > 0 || (this.timeSlowTimer || 0) > 0));
         const hasFire = Boolean(this.player && this.player.hasFire);
 
-        const stateKey = `${hasFire ? 1 : 0}${hasDash ? 1 : 0}${dashCd ? 1 : 0}${hasSlam ? 1 : 0}${slamCd ? 1 : 0}${hasTs ? 1 : 0}${tsCd ? 1 : 0}`;
-        if (this._lastAbilityUiKey !== stateKey) {
+        const coreStateKey = `${hasFire ? 1 : 0}${hasDash ? 1 : 0}${dashCd ? 1 : 0}${hasSlam ? 1 : 0}${hasTs ? 1 : 0}${tsCd ? 1 : 0}`;
+        const stateKey = `${coreStateKey}${slamCd ? 1 : 0}`;
+        const coreChanged = this._lastAbilityCoreKey !== coreStateKey;
+        const slamChanged = this._lastAbilityUiKey !== stateKey;
+        if (slamChanged) {
             this._lastAbilityUiKey = stateKey;
+            this._lastAbilityCoreKey = coreStateKey;
             if (!this.isAndroidTvMode()) {
                 const applySkillEl = (id, unlocked, onCd) => {
                     const el = document.getElementById(id);
@@ -5081,12 +5108,11 @@ class Game {
                 applySkillEl("touch-slam", hasSlam, slamCd);
                 applySkillEl("touch-timeslow", hasTs, tsCd);
             }
-            forcePadSync = true;
         }
 
         if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
             const nowMs = Date.now();
-            if (forcePadSync || !this._lastPadCtxPushAt || (nowMs - this._lastPadCtxPushAt) >= 110) {
+            if (forcePadSync || coreChanged || (slamChanged && (!this._lastPadCtxPushAt || (nowMs - this._lastPadCtxPushAt) >= 250))) {
                 this._lastPadCtxPushAt = nowMs;
                 window.MarinextTvPad.pushHostContextIfChanged(false);
             }
@@ -6079,7 +6105,12 @@ class Game {
         const openTvPadModal = () => {
             window.sfx.coin();
             if (typeof this.cancelRatePromptTimer === "function") {
-                this.cancelRatePromptTimer();
+                if (this._pendingVipExpiryFinalize) {
+            this.finalizePendingVipExpiry();
+        } else if (this.billingEntitlements && this.billingEntitlements.verifiedOnline && !this.hasVipPass()) {
+            this.enforceVipEquipmentAccess({ silent: true, skipUiRefresh: true });
+        }
+        this.cancelRatePromptTimer();
             }
             const settingsModal = document.getElementById("screen-settings");
             if (settingsModal && !settingsModal.classList.contains("hidden")) {
@@ -7023,7 +7054,12 @@ class Game {
             }
         };
         const closeRateModalAndResume = () => {
-            this.cancelRatePromptTimer();
+            if (this._pendingVipExpiryFinalize) {
+            this.finalizePendingVipExpiry();
+        } else if (this.billingEntitlements && this.billingEntitlements.verifiedOnline && !this.hasVipPass()) {
+            this.enforceVipEquipmentAccess({ silent: true, skipUiRefresh: true });
+        }
+        this.cancelRatePromptTimer();
             const rateModal = document.getElementById("screen-rate-app");
             if (rateModal) rateModal.classList.add("hidden");
             if (this._pausedByRateModal) {
@@ -7045,7 +7081,12 @@ class Game {
             btnActionRateFeedback.addEventListener("click", () => {
                 window.sfx.coin();
                 localStorage.setItem("marinext_rate_v1", "feedback");
-                this.cancelRatePromptTimer();
+                if (this._pendingVipExpiryFinalize) {
+            this.finalizePendingVipExpiry();
+        } else if (this.billingEntitlements && this.billingEntitlements.verifiedOnline && !this.hasVipPass()) {
+            this.enforceVipEquipmentAccess({ silent: true, skipUiRefresh: true });
+        }
+        this.cancelRatePromptTimer();
                 this._pausedByRateModal = false;
                 const rateModal = document.getElementById("screen-rate-app");
                 if (rateModal) rateModal.classList.add("hidden");
@@ -10055,6 +10096,11 @@ class Game {
             this.openVipStore(effTroll ? "tv_troll_gate" : "tv_level_gate");
             return;
         }
+        if (this._pendingVipExpiryFinalize) {
+            this.finalizePendingVipExpiry();
+        } else if (this.billingEntitlements && this.billingEntitlements.verifiedOnline && !this.hasVipPass()) {
+            this.enforceVipEquipmentAccess({ silent: true, skipUiRefresh: true });
+        }
         this.cancelRatePromptTimer();
         this._pausedByRateModal = false;
         if (window.MarinextTvPad) window.MarinextTvPad._introShownThisRun = true;
@@ -11171,6 +11217,11 @@ class Game {
 
     showMapScreen() {
         this.pendingBossPowerUp = null;
+        if (this._pendingVipExpiryFinalize) {
+            this.finalizePendingVipExpiry();
+        } else if (this.billingEntitlements && this.billingEntitlements.verifiedOnline && !this.hasVipPass()) {
+            this.enforceVipEquipmentAccess({ silent: true, skipUiRefresh: true });
+        }
         this.cancelRatePromptTimer();
         this._pausedByRateModal = false;
         this.clearAdPauseState();
@@ -12156,6 +12207,11 @@ class Game {
 
         // Smart Milestone In-App Rating prompt:
         // Prompts at the end of Level 1 (selectedLevel === 0), and continues reminding on subsequent victories if "Later" was chosen until rated!
+        if (this._pendingVipExpiryFinalize) {
+            this.finalizePendingVipExpiry();
+        } else if (this.billingEntitlements && this.billingEntitlements.verifiedOnline && !this.hasVipPass()) {
+            this.enforceVipEquipmentAccess({ silent: true, skipUiRefresh: true });
+        }
         this.cancelRatePromptTimer();
         const hasRated = localStorage.getItem("marinext_rate_v1") === "done" || localStorage.getItem("marinext_rate_v1") === "feedback";
         if (this.isNativeAndroid() && !this.isTrollMode && !this.isAct2Mode && this.selectedLevel >= 0 && !hasRated) {
@@ -17874,13 +17930,13 @@ class Game {
     finalizePendingVipExpiry() {
         if (!this._pendingVipExpiryFinalize || this.state === "playing") return;
         this._pendingVipExpiryFinalize = false;
-        this.enforceVipEquipmentAccess();
+        const expModal = document.getElementById("screen-vip-expired");
+        this.enforceVipEquipmentAccess({ silent: Boolean(expModal) });
         const bt = (k) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k) : "");
         const promptKey = this._pendingVipExpiryPromptKey || "expired";
         try {
             localStorage.setItem("marinext_vip_expiry_prompted_pt", promptKey);
         } catch (e) {}
-        const expModal = document.getElementById("screen-vip-expired");
         if (expModal) {
             const setTxt = (id, key, fb) => {
                 const el = document.getElementById(id);
@@ -17983,6 +18039,7 @@ class Game {
                     this._rewardedAdPreloaded = false;
                     this._pendingVipExpiryFinalize = false;
                     this._vipExpiryGraceUntil = 0;
+                    this._vipRevertToastShown = false;
                     if (ent.verifiedOnline) {
                         try {
                             localStorage.setItem("marinext_was_ever_vip_v1", "1");
@@ -18313,11 +18370,23 @@ class Game {
         );
     }
 
-    enforceVipEquipmentAccess() {
+    enforceVipEquipmentAccess(opts = {}) {
         if (!this.billingEntitlements || !this.billingEntitlements.verifiedOnline || this.hasVipPass()) {
             return false;
         }
+        if (this._pendingVipExpiryFinalize && this.state === "playing") {
+            return false;
+        }
+        const { silent = false, skipUiRefresh = false } = opts || {};
         let changed = false;
+        if (Array.isArray(this.enabledVipUpgrades) && this.enabledVipUpgrades.length > 0) {
+            this.enabledVipUpgrades = [];
+            changed = true;
+        }
+        if (Array.isArray(this.enabledVipMk2) && this.enabledVipMk2.length > 0) {
+            this.enabledVipMk2 = [];
+            changed = true;
+        }
         const heroObj = HERO_CHARACTERS_CATALOG.find((h) => h.id === (this.equippedHeroChar || "default"));
         if (heroObj && (heroObj.vipOnly || (heroObj.vipEarlyAccess && !(this.ownedCharacters || []).includes(heroObj.id)))) {
             this.equippedHeroChar = "default";
@@ -18376,15 +18445,20 @@ class Game {
                 this.charPreviewDummy.heroCharId = this.equippedHeroChar;
             }
             this.saveProgress();
-            if (typeof this.updateProfileDisplay === "function") {
-                this.updateProfileDisplay();
+            if (!skipUiRefresh) {
+                if (typeof this.updateProfileDisplay === "function") {
+                    this.updateProfileDisplay();
+                }
+                if (typeof this.updateMapUI === "function") {
+                    this.updateMapUI();
+                }
             }
-            if (typeof this.updateMapUI === "function") {
-                this.updateMapUI();
+            if (!silent && !this._vipRevertToastShown) {
+                this._vipRevertToastShown = true;
+                const msg = (window.getMarinextBillingText && window.getMarinextBillingText(this.lang, "toastVipExpiredRevert"))
+                    || "ℹ️ VIP süresi dolduğu için VIP ekipmanlar varsayılana döndürüldü.";
+                this.showQuickToast(msg, "#94a3b8");
             }
-            const msg = (window.getMarinextBillingText && window.getMarinextBillingText(this.lang, "toastVipExpiredRevert"))
-                || "ℹ️ VIP süresi dolduğu için VIP ekipmanlar varsayılana döndürüldü.";
-            this.showQuickToast(msg, "#94a3b8");
         }
         return changed;
     }
@@ -19054,17 +19128,21 @@ class Game {
 
             let dt = now - this.lastTime;
             this.lastTime = now;
-            const maxDt = 52;
+            const isLiteTvLoop = (this.isAndroidTvMode() || (this.perfConfig && this.perfConfig.tier === "lite")) && (this.targetFps !== 30);
+            const maxDt = isLiteTvLoop ? 36 : 52;
             if (dt > maxDt) dt = maxDt;
             if (dt < 0) dt = 0;
 
             this.accumulator += dt;
             let steps = 0;
-            const maxSteps = 3;
+            const maxSteps = isLiteTvLoop ? 2 : 3;
             while (this.accumulator >= this.physicsStep && steps < maxSteps) {
                 this.update();
                 this.accumulator -= this.physicsStep;
                 steps++;
+            }
+            if (steps >= maxSteps && this.accumulator >= this.physicsStep) {
+                this.accumulator = this.physicsStep * 0.5;
             }
 
             const alpha = Math.min(1, Math.max(0, this.accumulator / this.physicsStep));
