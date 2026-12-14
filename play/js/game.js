@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 90;
-const MARINEXT_APP_VERSION_NAME = "1.8.13";
+const MARINEXT_APP_VERSION_CODE = 91;
+const MARINEXT_APP_VERSION_NAME = "1.8.14";
 window.MARINEXT_APP_VERSION_CODE = MARINEXT_APP_VERSION_CODE;
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
@@ -5985,6 +5985,7 @@ class Game {
             }
             this.updateSettingsUI();
             document.getElementById("screen-settings").classList.remove("hidden");
+            this.startGamepadDiagnosticsPolling();
         };
         const btnHudSettings = document.getElementById("btn-hud-settings");
         if (btnHudSettings) btnHudSettings.addEventListener("click", openSettingsHandler);
@@ -8401,6 +8402,7 @@ class Game {
                 diagEl.style.color = diagColor;
             }
         }
+        this.refreshGamepadDiagnosticsUI();
         try {
             const capAdMob = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
             if (this.adMobInitialized && capAdMob && typeof capAdMob.setApplicationMuted === "function") {
@@ -8409,6 +8411,55 @@ class Game {
                 });
             }
         } catch (e) {}
+    }
+
+    refreshGamepadDiagnosticsUI() {
+        const gpEl = document.getElementById("settings-gamepad-diag");
+        if (!gpEl) return;
+        const isProd = this.getCurrentBuildTrack() === "production" && !this._isPreReleaseBuild;
+        const isDev = localStorage.getItem("marinext_dev_mode") === "1";
+        const visible = !isProd || isDev;
+        gpEl.classList.toggle("hidden", !visible);
+        if (!visible) return;
+        const mode = (window.MarinextTV && window.MarinextTV.inputMode) || "touch";
+        const ticks = (window.MarinextTV && window.MarinextTV._pollTicks) || 0;
+        let text = `🎮 GP: ${mode} | rAF:${ticks}`;
+        let color = "#93c5fd";
+        if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.getGamepadDiagnosticsJson === "function") {
+            try {
+                const d = JSON.parse(window.MarinextCloudBridge.getGamepadDiagnosticsJson() || "{}");
+                const cnt = Number(d.connectedCount) || 0;
+                const firstName = (Array.isArray(d.connectedNames) && d.connectedNames[0]) ? String(d.connectedNames[0]).slice(0, 14) : "-";
+                const mc = Number(d.motionCount) || 0;
+                const kc = Number(d.keyCount) || 0;
+                const dx = Number(d.dirX) || 0;
+                const dy = Number(d.dirY) || 0;
+                text = `🎮 GP:${cnt}(${firstName}) M:${mc} K:${kc} X:${dx} Y:${dy} [${mode}]`;
+                color = cnt > 0 ? "#6ee7b7" : "#fcd34d";
+            } catch (e) {}
+        }
+        gpEl.textContent = text;
+        gpEl.style.color = color;
+    }
+
+    startGamepadDiagnosticsPolling() {
+        if (this._gpDiagTimer) {
+            clearInterval(this._gpDiagTimer);
+            this._gpDiagTimer = null;
+        }
+        const isProd = this.getCurrentBuildTrack() === "production" && !this._isPreReleaseBuild;
+        const isDev = localStorage.getItem("marinext_dev_mode") === "1";
+        if (isProd && !isDev) return;
+        this.refreshGamepadDiagnosticsUI();
+        this._gpDiagTimer = setInterval(() => {
+            const modal = document.getElementById("screen-settings");
+            if (!modal || modal.classList.contains("hidden")) {
+                clearInterval(this._gpDiagTimer);
+                this._gpDiagTimer = null;
+                return;
+            }
+            this.refreshGamepadDiagnosticsUI();
+        }, 250);
     }
 
     openInsufficientBalanceModal(currencyType = "gold", missingAmount = 10, itemTitle = "") {
