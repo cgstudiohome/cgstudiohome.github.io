@@ -15,8 +15,9 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 87;
-const MARINEXT_APP_VERSION_NAME = "1.8.10";
+const MARINEXT_APP_VERSION_CODE = 88;
+const MARINEXT_APP_VERSION_NAME = "1.8.11";
+window.MARINEXT_APP_VERSION_CODE = MARINEXT_APP_VERSION_CODE;
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
 
@@ -1735,7 +1736,14 @@ class Game {
         this._updateModalDismissedThisSession = false;
         this._playUpdateReqSeq = 0;
         this._playUpdatePending = new Map();
-        this._isPreReleaseBuild = false;
+        let cachedProdCode = 0;
+        try {
+            cachedProdCode = Number(localStorage.getItem("marinext_last_known_prod_code") || 0);
+        } catch (e) {}
+        this._versionTrackResolved = (cachedProdCode >= MARINEXT_APP_VERSION_CODE);
+        this._isPreReleaseBuild = !this._versionTrackResolved;
+        this._adMobInitGen = 0;
+        this._adMobInitIsTesting = null;
         this._splashDismissed = false;
         this._billingFlowActive = false;
         this._billingFlowTimer = null;
@@ -1743,14 +1751,13 @@ class Game {
         this._externalUiTimer = null;
         this._modalOpenEpoch = 0;
         this._lastTvPadCtaLoggedEpoch = -1;
-        this.tvGrandfatheredLimit = 0;
         this.pendingBossPowerUp = null;
         this._bossPowerUpDamageMult = 1;
         this.initBillingSystem();
 
         setTimeout(() => {
-            if (!this.hasVipPass()) this.initAdMob();
-        }, 1200);
+            this.startSafeAdMobStartup();
+        }, 600);
         setTimeout(() => this.checkAppUpdateOnStartup({ force: false }), 1600);
         setTimeout(() => this.checkStartupWhatsNew(), 2600);
         setTimeout(() => {
@@ -1759,7 +1766,10 @@ class Game {
             }
         }, 3800);
         setTimeout(() => this.fetchLiveCloudLeaderboard(), 900);
-        setTimeout(() => this.syncLiveCloudLeaderboard(), (typeof window !== "undefined" && window.MarinextCloudBridge) ? 5500 : 2400);
+        setTimeout(async () => {
+            await this.resolvePreReleaseSafetyAsync(2400);
+            this.syncLiveCloudLeaderboard();
+        }, (typeof window !== "undefined" && window.MarinextCloudBridge) ? 3500 : 1200);
 
         this.isAct2Mode = false;
         this.act2Unlocked = false;
@@ -2063,6 +2073,10 @@ class Game {
         const vpH = Math.max(240, (vv && vv.height ? Math.round(vv.height) : 0) || window.innerHeight || (document.documentElement ? document.documentElement.clientHeight : 720));
         const screenRatio = vpW / Math.max(1, vpH);
         const isTv = this.isAndroidTvMode();
+        const dm = this._nativeDisplayMetrics || {};
+        const hingeTopCss = Math.round(vpH * (Number(dm.hingeTopRatio) || 0));
+        const hingeBottomCss = Math.round(vpH * (Number(dm.hingeBottomRatio) || 0));
+        const isTabletop = !isTv && Boolean(dm.isTabletopMode) && hingeTopCss >= 180 && (vpH - hingeBottomCss) >= 160;
 
         let targetW = 1280;
         let targetH = 720;
@@ -2070,7 +2084,25 @@ class Game {
         let stageH = vpH;
         let styledLetterbox = false;
 
-        if (screenRatio >= 16 / 9) {
+        if (isTabletop) {
+            styledLetterbox = false;
+            stageW = vpW;
+            stageH = hingeTopCss;
+            const topRatio = stageW / Math.max(1, stageH);
+            if (topRatio >= 16 / 9) {
+                targetH = 720;
+                targetW = Math.max(1280, Math.min(2050, Math.round(720 * topRatio)));
+            } else {
+                targetW = 1280;
+                targetH = Math.round(1280 / Math.max(0.88, topRatio));
+            }
+            const root = document.documentElement;
+            if (root && root.style) {
+                root.style.setProperty("--tabletop-hinge-top", `${hingeTopCss}px`);
+                root.style.setProperty("--tabletop-hinge-bottom", `${hingeBottomCss}px`);
+                root.style.setProperty("--tabletop-deck-h", `${Math.max(160, vpH - hingeBottomCss)}px`);
+            }
+        } else if (screenRatio >= 16 / 9) {
             // Mode A: Wide Landscape (16:9, 19.5:9, 20:9, 21:9, ultra-wide desktop)
             targetH = 720;
             targetW = Math.max(1280, Math.min(2050, Math.round(720 * screenRatio)));
@@ -2110,10 +2142,11 @@ class Game {
         }
 
         if (document.body) {
+            document.body.classList.toggle("marinext-tabletop-mode", isTabletop);
             document.body.classList.toggle("marinext-styled-letterbox", styledLetterbox);
-            const unfoldedFoldable = !isTv && vpW >= 560 && vpH >= 560 && screenRatio >= 0.85 && screenRatio <= 1.50;
+            const unfoldedFoldable = !isTv && !isTabletop && vpW >= 560 && vpH >= 560 && screenRatio >= 0.85 && screenRatio <= 1.50;
             document.body.classList.toggle("marinext-foldable-unfolded", unfoldedFoldable);
-            document.body.classList.toggle("marinext-compact-split", !isTv && (vpW < 560 || vpH < 430));
+            document.body.classList.toggle("marinext-compact-split", !isTv && (vpW < 560 || stageH < 430));
         }
 
         const maxPxCfg = (this.perfConfig && this.perfConfig.maxPixels) || 1250000;
@@ -2130,7 +2163,7 @@ class Game {
         const pxW = Math.max(480, Math.round(targetW * effRs));
         const pxH = Math.max(360, Math.round(targetH * effRs));
 
-        const resizeSig = `${vpW}x${vpH}_${pxW}x${pxH}_${styledLetterbox ? 1 : 0}`;
+        const resizeSig = `${vpW}x${vpH}_${pxW}x${pxH}_${styledLetterbox ? 1 : 0}_${isTabletop ? hingeTopCss : 0}`;
         const dimChanged = (this.canvas.width !== pxW || this.canvas.height !== pxH);
         if (!dimChanged && this._lastResizeSig === resizeSig) {
             return;
@@ -2837,10 +2870,6 @@ class Game {
             this._devAct2Override = localStorage.getItem("marinext_dev_act2_test") === "1";
         } catch (e) {}
         this.syncAct2Milestones();
-        const prevPolicyVer = Number(data.tvPolicyVer) || 0;
-        const explicitGf = Math.max(0, Number(data.tvGrandfatheredLimit) || 0);
-        const inferredGf = (prevPolicyVer < 87 && Number(this.unlockedLevels) > 10) ? Math.min(15, Number(this.unlockedLevels)) : 0;
-        this.tvGrandfatheredLimit = Math.max(this.tvGrandfatheredLimit || 0, explicitGf, inferredGf);
         if (this.sanitizeUnlockedInventory()) {
             this._needsHealedCloudResync = true;
         }
@@ -2863,6 +2892,13 @@ class Game {
         } else {
             this.selectedLevel = Math.max(0, Math.min(frontierCampIdx, Number(this.selectedLevel) || 0));
             this.selectedAct2Level = Math.max(0, Math.min(frontierAct2Idx, Number(this.selectedAct2Level) || 0));
+        }
+        if (this.isAndroidTvMode() && !this.hasTvFullAccess()) {
+            const tvLimitIdx = Math.max(0, this.getEffectiveTvFreeLevelLimit() - 1);
+            this.selectedLevel = Math.min(this.selectedLevel, tvLimitIdx);
+            this.isAct2Mode = false;
+            this.selectedAct2WorldFilter = 0;
+            this.selectedWorldFilter = Math.min(9, Math.floor(this.selectedLevel / 10));
         }
         this.syncAnalyticsUserProperties();
     }
@@ -3006,8 +3042,6 @@ class Game {
             lastActiveMode: newer.lastActiveMode || a.lastActiveMode || b.lastActiveMode || "",
             lastSelectedLevel: Number.isFinite(Number(newer.lastSelectedLevel)) ? Number(newer.lastSelectedLevel) : undefined,
             lastSelectedAct2Level: Number.isFinite(Number(newer.lastSelectedAct2Level)) ? Number(newer.lastSelectedAct2Level) : undefined,
-            tvPolicyVer: Math.max(Number(a.tvPolicyVer) || 0, Number(b.tvPolicyVer) || 0, 87),
-            tvGrandfatheredLimit: Math.max(Number(a.tvGrandfatheredLimit) || 0, Number(b.tvGrandfatheredLimit) || 0),
             updatedAt: Math.max(Number(a.updatedAt) || 0, Number(b.updatedAt) || 0, Date.now())
         };
         this.sanitizeProgressIntegrity(mergedObj);
@@ -3068,9 +3102,7 @@ class Game {
             vipDailySkipUsed: this.vipDailySkipUsed || 0,
             vipDailySalaryDate: this.vipDailySalaryDate || "",
             lifetimeBonusClaimed: Boolean(this.lifetimeBonusClaimed),
-            unlockedAchievements: Array.from(this.unlockedAchievements || []),
-            tvPolicyVer: 87,
-            tvGrandfatheredLimit: Math.max(0, Number(this.tvGrandfatheredLimit) || 0)
+            unlockedAchievements: Array.from(this.unlockedAchievements || [])
         };
     }
 
@@ -3388,10 +3420,62 @@ class Game {
                 ? remote.channels.production
                 : remote.versionCode
         );
+        if (Number.isFinite(prodCode) && prodCode > 0) {
+            try {
+                localStorage.setItem("marinext_last_known_prod_code", String(prodCode));
+            } catch (e) {}
+            this._versionTrackResolved = true;
+        }
         const wasPreRelease = Boolean(this._isPreReleaseBuild);
-        const nextPreRelease = Number.isFinite(prodCode) && code > prodCode;
+        const nextPreRelease = !Number.isFinite(prodCode) || code > prodCode;
         this._isPreReleaseBuild = nextPreRelease;
         return !wasPreRelease && nextPreRelease;
+    }
+
+    async resolvePreReleaseSafetyAsync(timeoutMs = 2400) {
+        if (this._versionTrackResolved) return true;
+        try {
+            if (window.MarinextRemoteConfig) {
+                if (window.MarinextRemoteConfig.rawVersionData) {
+                    this.syncPreReleaseSafetyFromRemote(window.MarinextRemoteConfig.rawVersionData);
+                    return this._versionTrackResolved;
+                }
+                const ready = window.MarinextRemoteConfig.readyPromise
+                    || (typeof window.MarinextRemoteConfig.fetchConfig === "function" ? window.MarinextRemoteConfig.fetchConfig() : null);
+                if (ready) {
+                    await this._awaitWithTimeout(ready, timeoutMs);
+                    if (window.MarinextRemoteConfig.rawVersionData) {
+                        this.syncPreReleaseSafetyFromRemote(window.MarinextRemoteConfig.rawVersionData);
+                    }
+                }
+            }
+        } catch (e) {}
+        return this._versionTrackResolved;
+    }
+
+    async startSafeAdMobStartup() {
+        if (this.hasVipPass() || this.isAndroidTvMode()) return;
+        await this.resolvePreReleaseSafetyAsync(2400);
+        if (typeof navigator !== "undefined" && navigator.onLine === false && !this._versionTrackResolved) {
+            if (!this._onlineAdInitHooked && typeof window !== "undefined") {
+                this._onlineAdInitHooked = true;
+                window.addEventListener("online", async () => {
+                    try {
+                        if (window.MarinextRemoteConfig) {
+                            window.MarinextRemoteConfig.readyPromise = null;
+                            await window.MarinextRemoteConfig.fetchConfig();
+                        }
+                    } catch (e) {}
+                    await this.resolvePreReleaseSafetyAsync(2400);
+                    if (!this.hasVipPass() && !this.isAndroidTvMode() && !this.adMobInitialized) {
+                        this.initAdMob();
+                    }
+                    this.syncLiveCloudLeaderboard();
+                }, { once: true });
+            }
+            return;
+        }
+        this.initAdMob();
     }
 
     queryPlayStoreUpdateInfo(timeoutMs = 4000) {
@@ -3524,7 +3608,13 @@ class Game {
             // Keep AdMob test mode & internal sandbox safe on pre-release builds without affecting update prompts
             if (remote) {
                 const enteredPreRelease = this.syncPreReleaseSafetyFromRemote(remote, installedCode);
-                if (enteredPreRelease && this.adMobInitialized && !this.isAndroidTvMode() && !this.hasVipPass()) {
+                if (
+                    enteredPreRelease &&
+                    !this.isAndroidTvMode() &&
+                    !this.hasVipPass() &&
+                    (this.adMobInitialized || this._adMobInitPromise) &&
+                    this._adMobInitIsTesting !== true
+                ) {
                     this.reinitAdMobForCurrentTrack();
                 }
             }
@@ -5056,6 +5146,15 @@ class Game {
             this.closeVipStore();
             return true;
         }
+        const vipExpiredScreen = document.getElementById("screen-vip-expired");
+        if (vipExpiredScreen && !vipExpiredScreen.classList.contains("hidden")) {
+            window.sfx.coin();
+            vipExpiredScreen.classList.add("hidden");
+            if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                window.MarinextTV.scheduleFocusSync(60);
+            }
+            return true;
+        }
         const insuffScreen = document.getElementById("screen-insufficient-balance");
         if (insuffScreen && !insuffScreen.classList.contains("hidden")) {
             insuffScreen.classList.add("hidden");
@@ -6577,8 +6676,6 @@ class Game {
         }
         const btnVipExpiredLater = document.getElementById("btn-vip-expired-later");
         if (btnVipExpiredLater) btnVipExpiredLater.addEventListener("click", closeVipExpiredModal);
-        const btnCloseVipExpiredX = document.getElementById("btn-close-vip-expired-x");
-        if (btnCloseVipExpiredX) btnCloseVipExpiredX.addEventListener("click", closeVipExpiredModal);
 
         const btnWebPlayInstall = document.getElementById("btn-web-play-install");
         if (btnWebPlayInstall) {
@@ -6587,7 +6684,6 @@ class Game {
                 if (window.MarinextAnalytics) {
                     window.MarinextAnalytics.logEvent("web_play_install_clicked", { source: "victory_card" });
                 }
-                this.openExternalUrlSafe("https://cgstudiohome.com/indir/?src=web_play_victory");
             });
         }
         const btnWebPlayInstallClose = document.getElementById("btn-web-play-install-close");
@@ -12316,6 +12412,7 @@ class Game {
     async initAdMob(allowDevTest = false) {
         if (this.isAndroidTvMode() || (this.hasVipPass() && !allowDevTest)) return;
         if (this._adMobInitPromise) return this._adMobInitPromise;
+        const myGen = this._adMobInitGen || 0;
         this._adMobInitPromise = (async () => {
             try {
                 const capAdMob = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
@@ -12327,6 +12424,7 @@ class Game {
                                 capAdMob.requestConsentInfo(),
                                 new Promise((_, reject) => setTimeout(() => reject(new Error("UMP timeout")), 3500))
                             ]);
+                            if (myGen !== this._adMobInitGen) return;
                             this._lastUmpStatus = (consentInfo && consentInfo.status) ? String(consentInfo.status) : "ok";
                             if (
                                 consentInfo &&
@@ -12335,16 +12433,21 @@ class Game {
                                 typeof capAdMob.showConsentForm === "function"
                             ) {
                                 await capAdMob.showConsentForm();
+                                if (myGen !== this._adMobInitGen) return;
                             }
                         } catch (consentErr) {
                             this._lastUmpStatus = "err:" + String((consentErr && consentErr.message) || "fail").replace(/[\r\n]+/g, " ").trim().slice(0, 16);
                             // Ignore UMP errors or timeouts so AdMob initialization proceeds reliably
                         }
                     }
+                    if (myGen !== this._adMobInitGen) return;
                     // 2. Initialize AdMob with General Audience Content Rating Compliance
                     const isTesting = this.isAdTestingActive();
+                    this._adMobInitIsTesting = isTesting;
                     await capAdMob.initialize(this.getAdMobInitOptions(isTesting));
+                    if (myGen !== this._adMobInitGen) return;
                     await new Promise((r) => setTimeout(r, 750));
+                    if (myGen !== this._adMobInitGen) return;
                     this.adMobInitialized = true;
                     try {
                         if (typeof capAdMob.setApplicationMuted === "function" && window.sfx) {
@@ -12360,7 +12463,7 @@ class Game {
             } catch (e) {
                 // Browser environment fallback
             } finally {
-                if (!this.adMobInitialized) {
+                if (myGen === this._adMobInitGen && !this.adMobInitialized) {
                     this._adMobInitPromise = null;
                 }
             }
@@ -12369,6 +12472,8 @@ class Game {
     }
 
     reinitAdMobForCurrentTrack() {
+        this._adMobInitGen = (this._adMobInitGen || 0) + 1;
+        this._adMobInitIsTesting = null;
         this.adMobInitialized = false;
         this._adMobInitPromise = null;
         this._rewardedAdPreloaded = false;
@@ -17879,7 +17984,7 @@ class Game {
                     }
                 }
                 if (ent.userRestore) {
-                    const hasAnyRestored = this.hasNoForcedAds() || (this.isAndroidTvMode() && this.hasTvFullAccess());
+                    const hasAnyRestored = this.hasNoForcedAds();
                     const msgKey = hasAnyRestored ? "toastRestoreSuccess" : "toastRestoreNone";
                     const msgColor = hasAnyRestored ? "#06d6a0" : "#ffd166";
                     const fallback = hasAnyRestored
@@ -17929,18 +18034,23 @@ class Game {
                             || ((this.billingEntitlements.tvVipLifetime || this.billingEntitlements.removeAdsLifetime || this.billingEntitlements.tvFullUnlock) ? "lifetime" : "unknown");
                         const catProducts = (this.billingCatalog && this.billingCatalog.products) || {};
                         const catItem = catProducts[abase] || catProducts[apid] || null;
-                        const priceVal = (catItem && Number(catItem.priceAmountMicros) > 0)
-                            ? Number((Number(catItem.priceAmountMicros) / 1000000).toFixed(2))
-                            : undefined;
-                        const priceCur = (catItem && catItem.priceCurrencyCode) ? String(catItem.priceCurrencyCode) : undefined;
+                        const rawMicros = Number(catItem && catItem.micros) || 0;
+                        const priceVal = rawMicros > 0 ? Number((rawMicros / 1000000).toFixed(2)) : undefined;
+                        const priceCur = (catItem && catItem.currency) ? String(catItem.currency) : undefined;
                         const purParams = {
                             product_id: apid,
                             base_plan: abase,
                             source: this._vipStoreSource || "vip_store",
                             transaction_id: String(res.orderId || "")
                         };
-                        if (priceVal !== undefined) purParams.price_value = priceVal;
-                        if (priceCur) purParams.price_currency = priceCur;
+                        if (priceVal !== undefined) {
+                            purParams.price_value = priceVal;
+                            purParams.value = priceVal;
+                        }
+                        if (priceCur) {
+                            purParams.price_currency = priceCur;
+                            purParams.currency = priceCur;
+                        }
                         window.MarinextAnalytics.logEvent("purchase_completed", purParams);
                     }
                     this.updateMapUI();
@@ -17997,9 +18107,7 @@ class Game {
     }
 
     getEffectiveTvFreeLevelLimit() {
-        const base = (window.MARINEXT_BILLING_CONFIG && window.MARINEXT_BILLING_CONFIG.tvFreeLevelLimit) || 10;
-        const gf = Math.min(15, Math.max(0, Number(this.tvGrandfatheredLimit) || 0));
-        return Math.max(base, gf);
+        return (window.MARINEXT_BILLING_CONFIG && window.MARINEXT_BILLING_CONFIG.tvFreeLevelLimit) || 10;
     }
 
     isLevelLockedByTvDemo(levelIdx, isTroll = false, isAct2 = false) {
@@ -18063,7 +18171,10 @@ class Game {
     hasNoForcedAds() {
         return Boolean(
             this.hasVipPass() ||
-            (this.billingEntitlements && this.billingEntitlements.removeAdsLifetime)
+            (this.billingEntitlements && (
+                this.billingEntitlements.removeAdsLifetime ||
+                this.billingEntitlements.tvFullUnlock
+            ))
         );
     }
 
@@ -18492,7 +18603,7 @@ class Game {
             } else if (isTv && (this.billingEntitlements.tvFullUnlock || this.billingEntitlements.removeAdsLifetime)) {
                 activeBannerTxt.textContent = bt("tvActiveBannerFull") || "🎮 Android TV Tam Sürüm Aktif • Tüm 150 Kampanya & 50 Trol Bölümü açık!";
                 activeBanner.classList.remove("hidden");
-            } else if (this.billingEntitlements.removeAdsLifetime) {
+            } else if (this.hasNoForcedAds()) {
                 activeBannerTxt.textContent = bt("activeBannerLifetime") || "🛡️ Ömür Boyu Reklamsız Paket Aktif";
                 activeBanner.classList.remove("hidden");
             } else {
@@ -18546,12 +18657,23 @@ class Game {
         if (grid) {
             const vipActive = this.hasVipPass();
             const activeBase = this.billingEntitlements.activeBasePlanId || "";
-            const lifetimeOwned = Boolean(this.billingEntitlements.removeAdsLifetime || this.billingEntitlements.tvVipLifetime);
+            const lifetimeOwned = Boolean(
+                this.billingEntitlements.removeAdsLifetime ||
+                this.billingEntitlements.tvFullUnlock ||
+                this.billingEntitlements.tvVipLifetime
+            );
             const tvFullOwned = this.hasTvFullAccess();
             const tvVipLifeOwned = Boolean(this.billingEntitlements.tvVipLifetime);
+            const unknownActiveSub = Boolean(vipActive && !tvVipLifeOwned && !activeBase);
             const canUpgradeToVip = Boolean((tvFullOwned || lifetimeOwned) && !vipActive);
             const vipPassBullets = bt("vipPassBullets", tvVars);
             const vipScope = bt("deviceScopeAll") || "📺 TV • 📱 Telefon • 📲 Tablet";
+            const mobTvScope = bt("deviceScopeMobTv") || "📱 Telefon • 📲 Tablet • 📺 TV";
+            const subCta = (isOwned) => {
+                if (isOwned) return bt("btnActivePlan");
+                if (unknownActiveSub) return bt("btnManageSub") || "⚙️ Aboneliği Yönet";
+                return canUpgradeToVip ? (bt("btnUpgradeToVip") || bt("btnSubscribe")) : bt("btnSubscribe");
+            };
 
             const commonVipPlans = [
                 {
@@ -18568,9 +18690,8 @@ class Game {
                     bullets: vipPassBullets,
                     owned: (vipActive && activeBase === "vip-monthly-1m") || tvVipLifeOwned,
                     disabled: (vipActive && activeBase === "vip-monthly-1m") || tvVipLifeOwned,
-                    cta: ((vipActive && activeBase === "vip-monthly-1m") || tvVipLifeOwned)
-                        ? bt("btnActivePlan")
-                        : (canUpgradeToVip ? (bt("btnUpgradeToVip") || bt("btnSubscribe")) : bt("btnSubscribe"))
+                    manageOnly: unknownActiveSub,
+                    cta: subCta((vipActive && activeBase === "vip-monthly-1m") || tvVipLifeOwned)
                 },
                 {
                     key: "vip-quarterly-3m",
@@ -18586,9 +18707,8 @@ class Game {
                     bullets: vipPassBullets,
                     owned: (vipActive && activeBase === "vip-quarterly-3m") || tvVipLifeOwned,
                     disabled: (vipActive && activeBase === "vip-quarterly-3m") || tvVipLifeOwned,
-                    cta: ((vipActive && activeBase === "vip-quarterly-3m") || tvVipLifeOwned)
-                        ? bt("btnActivePlan")
-                        : (canUpgradeToVip ? (bt("btnUpgradeToVip") || bt("btnSubscribe")) : bt("btnSubscribe"))
+                    manageOnly: unknownActiveSub,
+                    cta: subCta((vipActive && activeBase === "vip-quarterly-3m") || tvVipLifeOwned)
                 },
                 {
                     key: "vip-yearly-12m",
@@ -18604,9 +18724,8 @@ class Game {
                     bullets: vipPassBullets,
                     owned: (vipActive && activeBase === "vip-yearly-12m") || tvVipLifeOwned,
                     disabled: (vipActive && activeBase === "vip-yearly-12m") || tvVipLifeOwned,
-                    cta: ((vipActive && activeBase === "vip-yearly-12m") || tvVipLifeOwned)
-                        ? bt("btnActivePlan")
-                        : (canUpgradeToVip ? (bt("btnUpgradeToVip") || bt("btnSubscribe")) : bt("btnSubscribe"))
+                    manageOnly: unknownActiveSub,
+                    cta: subCta((vipActive && activeBase === "vip-yearly-12m") || tvVipLifeOwned)
                 }
             ];
 
@@ -18619,7 +18738,7 @@ class Game {
                         basePlanId: "",
                         cls: "plan-tv-full",
                         tag: bt("tvTagFullUnlock"),
-                        deviceScope: bt("deviceScopeTv") || "📺 Android TV",
+                        deviceScope: mobTvScope,
                         title: bt("tvPlanFullTitle"),
                         period: bt("tvPlanFullPeriod"),
                         desc: bt("tvPlanFullDesc", tvVars),
@@ -18694,6 +18813,10 @@ class Game {
                 const btn = card.querySelector("button");
                 if (btn && !plan.disabled) {
                     btn.addEventListener("click", () => {
+                        if (plan.manageOnly) {
+                            this.openPlaySubscriptionManager();
+                            return;
+                        }
                         this.startBillingPurchase(plan.productId, plan.productType, plan.basePlanId);
                     });
                 }
