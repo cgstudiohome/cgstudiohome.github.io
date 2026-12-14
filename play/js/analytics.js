@@ -12,7 +12,6 @@
     const REMOTE_CONFIG_URL = 'https://cgstudiohome.com/marinext2100/version.json';
     const FALLBACK_CONFIG_URL = 'https://cevatturk.github.io/marinext2100/version.json';
     const DEFAULT_GA4_MEASUREMENT_ID = 'G-7ER5HLQSNZ';
-    const DEFAULT_GA4_API_SECRET = 'TEfBtYYTQO6_Xd1N25r9hw';
 
     // 1. Akıllı Oyun İçi Analitik Motoru
     const MarinextAnalytics = {
@@ -20,6 +19,9 @@
         sessionId: 'sess_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
         numericSessionId: Math.floor(Date.now() / 1000),
         sessionStartTime: Date.now(),
+        _segmentStartTime: Date.now(),
+        _isBackgrounded: false,
+        _lastSessionEndAt: 0,
         stats: null,
 
         getOrCreateClientId() {
@@ -38,9 +40,20 @@
 
         init() {
             this.clientId = this.getOrCreateClientId();
+            this._segmentStartTime = Date.now();
+            this._isBackgrounded = false;
             this.loadStats();
             this.trackSessionStart();
-            window.addEventListener('beforeunload', () => this.trackSessionEnd());
+            const handleSessionHide = () => this.trackSessionEnd();
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'hidden') {
+                    handleSessionHide();
+                } else if (document.visibilityState === 'visible') {
+                    this.markSessionResumed();
+                }
+            });
+            window.addEventListener('pagehide', handleSessionHide);
+            window.addEventListener('beforeunload', handleSessionHide);
             console.log('[MarinextAnalytics] Başlatıldı. Oturum ID:', this.sessionId, 'Client ID:', this.clientId);
         },
 
@@ -199,8 +212,25 @@
             }
         },
 
+        markSessionResumed() {
+            if (!this._isBackgrounded) return;
+            this._isBackgrounded = false;
+            this._segmentStartTime = Date.now();
+        },
+
         trackSessionEnd() {
-            const sessionDurationSec = Math.round((Date.now() - this.sessionStartTime) / 1000);
+            if (window.game && (window.game._adActivityShowing || window.game._billingFlowActive || window.game._externalUiActive)) {
+                return;
+            }
+            const now = Date.now();
+            if (this._isBackgrounded || (now - (this._lastSessionEndAt || 0) < 1500)) {
+                return;
+            }
+            this._isBackgrounded = true;
+            this._lastSessionEndAt = now;
+            const segStart = this._segmentStartTime || this.sessionStartTime || now;
+            const sessionDurationSec = Math.max(0, Math.round((now - segStart) / 1000));
+            this._segmentStartTime = now;
             this.stats.totalPlaytimeSec = (this.stats.totalPlaytimeSec || 0) + sessionDurationSec;
             this.saveStats();
 
@@ -277,32 +307,9 @@
                     } catch (e) {}
                 }
             } else {
-                const rc = window.MarinextRemoteConfig && window.MarinextRemoteConfig.config;
-                const measurementId = (rc && rc.ga4MeasurementId) || DEFAULT_GA4_MEASUREMENT_ID;
-                const apiSecret = (rc && rc.ga4ApiSecret) || DEFAULT_GA4_API_SECRET;
-
                 if (typeof window.gtag === 'function') {
                     try {
                         window.gtag('event', ga4EventName, { ...normalizedParams });
-                    } catch (e) {}
-                } else if (measurementId && apiSecret) {
-                    try {
-                        const ga4Url = `https://www.google-analytics.com/mp/collect?measurement_id=${measurementId}&api_secret=${apiSecret}`;
-                        fetch(ga4Url, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                                client_id: this.clientId || this.getOrCreateClientId(),
-                                events: [{
-                                    name: ga4EventName,
-                                    params: {
-                                        ...normalizedParams,
-                                        session_id: this.numericSessionId,
-                                        engagement_time_msec: 100
-                                    }
-                                }]
-                            })
-                        }).catch(() => {});
                     } catch (e) {}
                 }
             }
@@ -350,8 +357,8 @@
     const MarinextRemoteConfig = {
         config: {
             interstitialEveryNLevels: 2,
-            minSecondsBetweenInterstitials: 150,
-            skipInterstitialAfterRewardedSeconds: 120,
+            minSecondsBetweenInterstitials: 120,
+            skipInterstitialAfterRewardedSeconds: 90,
             doubleCrystalsEvent: false,
             bannerAnnouncement: ""
         },
