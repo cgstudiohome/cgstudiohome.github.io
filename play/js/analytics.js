@@ -384,9 +384,11 @@
         },
         lastFetchTime: 0,
         rawVersionData: null,
+        rawVersionDataFetchedAt: 0,
         readyPromise: null,
 
-        fetchConfig() {
+        fetchConfig(force = false) {
+            if (force) this.readyPromise = null;
             if (this.readyPromise) return this.readyPromise;
             this.readyPromise = (async () => {
                 const urls = [
@@ -408,6 +410,7 @@
                         if (!res.ok) continue;
                         const data = await res.json();
                         this.rawVersionData = data;
+                        this.rawVersionDataFetchedAt = Date.now();
                         try {
                             const prodCode = Number(
                                 data && data.channels && data.channels.production !== undefined
