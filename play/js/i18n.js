@@ -7981,123 +7981,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.15" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.16" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "⚡ v1.8.15 — Android TV & Mi Box Ultra Akıcı 60 FPS Motoru",
-        "subtitle": "Mi Box ve Android TV'de Bluetooth/USB Gamepad, TV kumandası ve Telefon Oyun Kolu ile akıcı 60 FPS performans + kusursuz VIP senkronizasyonu!",
+        "title": "⚡ v1.8.16 — Sıfır Kayıplı 60 FPS Motoru & Başlangıç Paketi",
+        "subtitle": "Android TV ve Mi Box'ta görüntü netliğinden ödün vermeden akıcı Boss savaşları, kesin Bluetooth kumanda tanıma ve yeni Başlangıç Paketi!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "⚡", "title": "Mi Box & Android TV'de Sabit Akıcı Performans", "desc": "Bluetooth/USB oyun kolu veya TV kumandasıyla oynarken yaşanan takılmalar ve kare hızı düşüşleri giderildi; tüm sahneler akıcı hale getirildi." },
-            { "icon": "📱", "title": "Ultra Düşük Gecikmeli Telefon Oyun Kolu", "desc": "Aynı Wi-Fi üzerinde Telefon Oyun Kolu bağlantısı hızlandırıldı, anlık gecikme dalgalanmaları ve TV tarafındaki arayüz takılmaları tamamen önlendi." },
-            { "icon": "🎮", "title": "Evrensel Gamepad & Kumanda Akıcılığı", "desc": "Xbox ve Rampage Hydra gibi Bluetooth / 2.4 GHz USB oyun kollarında ve TV kumandalarında sıfır takılmayla kesintisiz yön kontrolü sağlanır." },
-            { "icon": "👑", "title": "Kusursuz VIP Abonelik & Ekipman Senkronizasyonu", "desc": "VIP süresi dolduğunda özel güçlendirmeler ve ekipmanlar hesap durumunuzla tam uyumlu şekilde otomatik güncellenir; ilk 10 bölüm hep ücretsiz kalır." },
-            { "icon": "🛡️", "title": "Kararlı Çoklu Cihaz & TV Güncelleme Deneyimi", "desc": "Android TV otomatik güncelleme bildirimleri, ilk açılış kontrol rehberi ve katlanabilir Tabletop Modu eksiksiz devam eder." }
+            { "icon": "⚡", "title": "Sıfır Görsel Kayıplı 60 FPS Motoru", "desc": "Mi Box ve Android TV'de tam çözünürlük ve Boss efektleri korunarak altınlar, hasar sayıları ve Boss can barı ultra akıcı hale getirildi." },
+            { "icon": "🎛️", "title": "Kesin Mi Box Bluetooth Kumanda Tanıma", "desc": "Mi Box Bluetooth kumandaları artık anında gerçek Bluetooth olarak tanınır; yön ve atlama tepkileri eksiksiz çalışır." },
+            { "icon": "📱", "title": "Daha Kararlı Telefon Oyun Kolu", "desc": "Wi-Fi dalgalanmalarında yanlış gecikme uyarıları ve ekran titremesi önlendi; kontrol bağlantısı çok daha pürüzsüz." },
+            { "icon": "🔄", "title": "Güvenilir Otomatik Güncelleme Bildirimi", "desc": "Yeni sürüm uyarıları hem açılışta hem de reklam/mağaza dönüşü ve harita ekranında gecikmeden görüntülenir." },
+            { "icon": "🎁", "title": "Tek Seferlik Başlangıç Paketi (500 Zümrüt + 7 Gün Reklamsız)", "desc": "Mobil oyuncular için abonelik gerektirmeyen tek seferlik başlangıç fırsatıyla oyuna reklamsız ve güçlü başlayın." }
         ]
     },
     "en": {
-        "title": "⚡ v1.8.15 — Android TV & Mi Box Ultra-Smooth 60 FPS Engine",
-        "subtitle": "Silky-smooth 60 FPS performance on Mi Box and Android TV across Gamepads, TV Remotes & Phone Controllers, plus clean VIP perk sync!",
+        "title": "⚡ v1.8.16 — Zero-Loss 60 FPS Engine & Starter Pack",
+        "subtitle": "Full-sharpness 60 FPS Boss battles on Mi Box & Android TV, accurate Bluetooth remote recognition, steadier Phone Controller & One-Time Starter Pack!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "⚡", "title": "Smooth Mi Box & Android TV Frame Rate", "desc": "Eliminated frame drops and stuttering when playing with Bluetooth/USB gamepads or TV remotes for consistently fluid gameplay." },
-            { "icon": "📱", "title": "Ultra-Low Latency Phone Controller", "desc": "Faster same-Wi-Fi pairing and steadier response times without sudden latency spikes or background TV slowdown." },
-            { "icon": "🎮", "title": "Effortless Universal Gamepad Control", "desc": "Bluetooth and 2.4 GHz USB receivers (Xbox, Rampage Hydra, and more) deliver responsive movement with zero input stutter." },
-            { "icon": "👑", "title": "Clean VIP & Perk Expiration Sync", "desc": "When a VIP pass expires, exclusive perks and VIP gear automatically stay in sync with your active plan while Stages 1–10 remain free." },
-            { "icon": "🛡️", "title": "Seamless Multi-Device Continuity", "desc": "Includes automatic Android TV update alerts, clean Level 1 walkthrough, and Foldable Tabletop support across all devices." }
+            { "icon": "⚡", "title": "Zero-Visual-Loss 60 FPS Engine", "desc": "Keeps full screen sharpness and Boss effects on Android TV and Mi Box while delivering silky frame pacing across coin, text, and Boss fights." },
+            { "icon": "🎛️", "title": "Exact Mi Box Bluetooth Remote Detection", "desc": "Bluetooth TV remotes are recognized accurately right away instead of falling back to infrared pulse mode." },
+            { "icon": "📱", "title": "Steadier Phone Controller Link", "desc": "Eliminates flickering lag alerts during brief Wi-Fi spikes with cleaner connection recovery and smoother controls." },
+            { "icon": "🔄", "title": "Reliable Auto-Update Prompts", "desc": "Pending update alerts now appear promptly on launch, when returning from overlays, and on the world map." },
+            { "icon": "🎁", "title": "One-Time Mobile Starter Pack", "desc": "Unlock 500 Emeralds + 7 Days Ad-Free with a single one-time purchase—no recurring subscription required." }
         ]
     },
     "ko": {
-        "title": "⚡ v1.8.15 — Android TV & Mi Box 초고속 60 FPS 엔진",
-        "subtitle": "Mi Box 및 Android TV에서 게임패드·TV 리모컨·스마트폰 컨트롤러의 부드러운 60 FPS 성능과 깔끔한 VIP 기간 동기화를 제공합니다!",
+        "title": "⚡ v1.8.16 — 화질 손실 없는 60 FPS 엔진 & 스타터 팩",
+        "subtitle": "Mi Box·Android TV 선명한 화질 그대로 부드러운 보스전, 정확한 블루투스 리모컨 인식, 안정적 폰 컨트롤러 및 1회 한정 스타터 팩!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "⚡", "title": "Mi Box & Android TV 부드러운 프레임 최적화", "desc": "블루투스/USB 게임패드 및 TV 리모컨 사용 시 발생하던 프레임 저하와 끊김을 해결해 쾌적한 플레이를 제공합니다." },
-            { "icon": "📱", "title": "초저지연 스마트폰 컨트롤러 연결", "desc": "동일 Wi-Fi 환경에서 지연 편차를 대폭 줄이고 더욱 안정적이고 빠른 반응을 구현했습니다." },
-            { "icon": "🎮", "title": "범용 게임패드 무지연 조작", "desc": "Xbox, Rampage Hydra 등 블루투스 및 2.4 GHz USB 컨트롤러가 끊김 없이 매끄럽게 반응합니다." },
-            { "icon": "👑", "title": "깔끔한 VIP 만료 혜택 동기화", "desc": "VIP 구독이 종료되면 전용 강화 효과와 장비가 계정 상태에 맞춰 자동으로 정리되며 1–10 스테이지는 계속 무료입니다." },
-            { "icon": "🛡️", "title": "안정적인 멀티 디바이스 연동", "desc": "Android TV 업데이트 알림, 1단계 가이드, 폴더블 테이블탑 모드를 모든 기기에서 안정적으로 지원합니다." }
+            { "icon": "⚡", "title": "화질 손실 없는 60 FPS 최적화", "desc": "Android TV와 Mi Box에서 해상도와 보스 효과를 그대로 유지하면서 코인, 텍스트 및 보스 전투를 훨씬 부드럽게 구현했습니다." },
+            { "icon": "🎛️", "title": "정확한 Mi Box 블루투스 리모컨 인식", "desc": "Mi Box 블루투스 리모컨을 즉시 정확하게 인식하여 적외선 모드로 오인되지 않습니다." },
+            { "icon": "📱", "title": "안정적인 스마트폰 컨트롤러", "desc": "일시적 Wi-Fi 흔들림에서도 불필요한 지연 경고가 깜빡이지 않고 안정적으로 반응합니다." },
+            { "icon": "🔄", "title": "정확한 자동 업데이트 알림", "desc": "앱 시작, 화면 복귀 및 월드 맵 이동 시 새 버전 업데이트 안내가 빠짐없이 표시됩니다." },
+            { "icon": "🎁", "title": "1회 한정 모바일 스타터 팩", "desc": "구독 부담 없이 단 한 번의 구매로 에메랄드 500개와 7일간 광고 제거 혜택을 누리세요." }
         ]
     },
     "ja": {
-        "title": "⚡ v1.8.15 — Android TV & Mi Box 滑らか 60 FPS エンジン",
-        "subtitle": "Mi Box や Android TV でゲームパッド・TVリモコン・スマホコントローラーの快適 60 FPS 動作と VIP 特典の正確な同期を実現！",
+        "title": "⚡ v1.8.16 — 画質劣化なし 60 FPS エンジン＆スターターパック",
+        "subtitle": "Mi Box・Android TVの高精細そのままに滑らかなボス戦、Bluetoothリモコン高精度認識、安定スマホコントローラー＆特別パック！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "⚡", "title": "Mi Box・Android TV の高フレームレート化", "desc": "Bluetooth/USB ゲームパッドや TV リモコン操作時のカクつきや FPS 低下を解消し、滑らかな動作を実現しました。" },
-            { "icon": "📱", "title": "低遅延スマホコントローラー接続", "desc": "同一 Wi-Fi 環境での遅延のばらつきを抑え、さらに安定して素早い操作レスポンスをお届けします。" },
-            { "icon": "🎮", "title": "各種ゲームパッドの快適操作", "desc": "Xbox や Rampage Hydra などの Bluetooth / 2.4 GHz USB コントローラーが引っかかりなく軽快に反応します。" },
-            { "icon": "👑", "title": "VIP 期限切れ特典の正確な同期", "desc": "VIP 有効期限の終了時に専用強化や装備がアカウント状態に合わせて自動で整理され、ステージ1〜10はいつでも無料です。" },
-            { "icon": "🛡️", "title": "安定したマルチデバイス体験", "desc": "Android TV 更新通知、ステージ1専用ガイド、折りたたみテーブルトップモードを引き続き快適に利用できます。" }
+            { "icon": "⚡", "title": "画質そのままの滑らか 60 FPS エンジン", "desc": "Android TVやMi Boxの解像度やボス演出を落とさず、コインや演出、ボスゲージ描画を軽量化し快適さを大幅に向上。" },
+            { "icon": "🎛️", "title": "Mi Box Bluetooth リモコンの正確認識", "desc": "Bluetooth対応TVリモコンを瞬時に判別し、赤外線モード誤認識を防いで軽快な操作を実現しました。" },
+            { "icon": "📱", "title": "より安定したスマホコントローラー", "desc": "一時的なWi-Fiの揺らぎによる過剰な遅延警告を抑え、接続の安定性と復帰速度を高めました。" },
+            { "icon": "🔄", "title": "確実なアップデート通知", "desc": "起動時やオーバーレイ復帰時、マップ画面でも最新バージョン案内を見逃さず表示します。" },
+            { "icon": "🎁", "title": "1回限りモバイル・スターターパック", "desc": "定期購入なしの買い切りでエメラルド500個＋7日間広告なしをお得に入手できます。" }
         ]
     },
     "zh": {
-        "title": "⚡ v1.8.15 — Android TV 与小米盒子流畅 60 FPS 引擎",
-        "subtitle": "全面提升小米盒子与 Android TV 在手柄、电视遥控器和手机虚拟手柄下的 60 FPS 流畅度，并精准同步 VIP 权益！",
+        "title": "⚡ v1.8.16 — 无损画质 60 FPS 引擎与新手礼包",
+        "subtitle": "在小米盒子与 Android TV 上保留高清画质与 Boss 特效的同时流畅激战，精准识别蓝牙遥控器并推出全新新手礼包！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "⚡", "title": "小米盒子与 Android TV 稳定流畅帧率", "desc": "彻底解决使用蓝牙/USB 手柄或电视遥控器游玩时的卡顿与掉帧问题，全程顺滑畅玩。" },
-            { "icon": "📱", "title": "更低延迟的手机游戏手柄", "desc": "大幅优化同 Wi-Fi 下的手机遥控连接速度，消除突然的延迟波动并保持电视端流畅。" },
-            { "icon": "🎮", "title": "全手柄零卡顿操控体验", "desc": "Xbox、Rampage Hydra 等蓝牙与 2.4 GHz USB 手柄响应更跟手，跑跳与菜单切换一气呵成。" },
-            { "icon": "👑", "title": "VIP 到期权益精确同步", "desc": "VIP 到期后专属强化与装备会自动与当前订阅状态保持一致，前 10 关永久免费畅玩。" },
-            { "icon": "🛡️", "title": "多设备无缝连续体验", "desc": "继续完整支持 Android TV 应用内更新提醒、第 1 关新手教程与折叠屏悬停模式。" }
+            { "icon": "⚡", "title": "无损画质 60 FPS 性能优化", "desc": "在 Android TV 与小米盒子上完整保留屏幕清晰度与 Boss 特效，让金币、战斗文字与 Boss 血条全程丝滑流畅。" },
+            { "icon": "🎛️", "title": "精准识别小米盒子蓝牙遥控器", "desc": "即时准确识别蓝牙电视遥控器，避免误判为红外脉冲模式，跑跳响应更加干脆。" },
+            { "icon": "📱", "title": "更稳健的手机游戏手柄", "desc": "屏蔽短暂 Wi-Fi 波动导致的频繁延迟误报，重连更稳定、操作更跟手。" },
+            { "icon": "🔄", "title": "可靠的自动更新提醒", "desc": "无论在启动游戏、返回主界面还是切换至地图时，新版本更新提示都能及时送达。" },
+            { "icon": "🎁", "title": "一次性手机新手礼包", "desc": "无需订阅即可一次解锁 500 绿宝石 + 7 天免广告畅玩体验。" }
         ]
     },
     "ru": {
-        "title": "⚡ v1.8.15 — Плавный движок 60 FPS для Android TV и Mi Box",
-        "subtitle": "Стабильные 60 FPS на Mi Box и Android TV с геймпадами, пультом ТВ и контроллером на телефоне + точная синхронизация VIP!",
+        "title": "⚡ v1.8.16 — Движок 60 FPS без потерь и Стартовый набор",
+        "subtitle": "Чёткая графика и плавные битвы с боссами на Mi Box и Android TV, точный Bluetooth-пульт, стабильный геймпад на телефоне и Стартовый набор!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "⚡", "title": "Стабильная частота кадров на Mi Box и Android TV", "desc": "Устранены просадки FPS и подтормаживания при игре с Bluetooth/USB геймпадом или обычным пультом ТВ." },
-            { "icon": "📱", "title": "Сверхнизкая задержка контроллера на телефоне", "desc": "Ускорено подключение по Wi-Fi, убраны резкие скачки отклика и нагрузка на интерфейс телевизора." },
-            { "icon": "🎮", "title": "Безупречный отклик универсальных геймпадов", "desc": "Контроллеры Bluetooth и 2.4 ГГц USB (Xbox, Rampage Hydra и др.) работают чётко и без рывков." },
-            { "icon": "👑", "title": "Точная синхронизация окончания VIP-подписки", "desc": "По завершении срока VIP эксклюзивные усиления и предметы корректно обновляются под статус аккаунта; уровни 1–10 всегда бесплатны." },
-            { "icon": "🛡️", "title": "Надёжная работа на всех экранах", "desc": "Уведомления об обновлениях на Android TV, обучение на 1-м уровне и режим Tabletop для складных смартфонов работают стабильно." }
+            { "icon": "⚡", "title": "Плавные 60 FPS без потери чёткости", "desc": "На Android TV и Mi Box сохранены полное разрешение и эффекты боссов, а монеты, тексты и шкала босса отрисовываются мгновенно." },
+            { "icon": "🎛️", "title": "Точное распознавание Bluetooth-пульта Mi Box", "desc": "Bluetooth-пульт ТВ сразу определяется корректно и не переключается ошибочно в режим ИК-пульта." },
+            { "icon": "📱", "title": "Стабильный контроллер на телефоне", "desc": "Убрано мерцание предупреждений о задержке при кратких скачках Wi-Fi и улучшено переподключение." },
+            { "icon": "🔄", "title": "Надёжные уведомления об обновлениях", "desc": "Напоминания о новой версии теперь безотказно появляются при запуске и при возврате на карту миров." },
+            { "icon": "🎁", "title": "Разовый мобильный Стартовый набор", "desc": "500 изумрудов и 7 дней без рекламы за одну разовую покупку — без автопродлений и подписок." }
         ]
     },
     "it": {
-        "title": "⚡ v1.8.15 — Motore Fluido 60 FPS per Android TV & Mi Box",
-        "subtitle": "Prestazioni fluide a 60 FPS su Mi Box e Android TV con Gamepad, Telecomando TV e Controller Smartphone, oltre a sincronizzazione VIP perfetta!",
+        "title": "⚡ v1.8.16 — Motore 60 FPS Senza Perdite & Starter Pack",
+        "subtitle": "Battaglie contro i Boss fluide a nitidezza piena su Mi Box & Android TV, telecomando Bluetooth preciso e nuovo Starter Pack!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "⚡", "title": "Frame Rate Fluido su Mi Box e Android TV", "desc": "Eliminati i cali di FPS e gli scatti durante il gioco con gamepad Bluetooth/USB o telecomando TV." },
-            { "icon": "📱", "title": "Controller Smartphone a Latenza Ultra-Bassa", "desc": "Connessione Wi-Fi più rapida e stabile senza picchi improvvisi di ritardo né rallentamenti sulla TV." },
-            { "icon": "🎮", "title": "Controllo Universale Senza Scatti", "desc": "I controller Bluetooth e USB 2.4 GHz (Xbox, Rampage Hydra, ecc.) rispondono in modo preciso e scorrevole." },
-            { "icon": "👑", "title": "Sincronizzazione Pulita dei Vantaggi VIP", "desc": "Alla scadenza del VIP, potenziamenti ed equipaggiamento esclusivo si allineano al tuo piano attivo mentre i livelli 1–10 restano gratuiti." },
-            { "icon": "🛡️", "title": "Continuità Completa Multi-Dispositivo", "desc": "Include avvisi automatici di aggiornamento su Android TV, guida iniziale al Livello 1 e modalità Tabletop." }
+            { "icon": "⚡", "title": "Motore 60 FPS Senza Perdita Visiva", "desc": "Su Android TV e Mi Box mantiene nitidezza ed effetti Boss al massimo rendendo monete, scritte e barra Boss ultra fluidi." },
+            { "icon": "🎛️", "title": "Riconoscimento Telecomando Bluetooth Mi Box", "desc": "I telecomandi TV Bluetooth vengono riconosciuti all'istante evitando il falso passaggio alla modalità infrarossi." },
+            { "icon": "📱", "title": "Controller Smartphone Più Stabile", "desc": "Eliminati i falsi avvisi di latenza intermittenti durante brevi sbalzi Wi-Fi, con recupero connessione più fluido." },
+            { "icon": "🔄", "title": "Avvisi di Aggiornamento Affidabili", "desc": "Gli aggiornamenti disponibili appaiono puntualmente all'avvio, al rientro dalle schermate e sulla mappa." },
+            { "icon": "🎁", "title": "Pacchetto Iniziale Mobile (Una Tantum)", "desc": "Ottieni 500 Smeraldi + 7 Giorni Senza Pubblicità con un solo acquisto, senza abbonamenti." }
         ]
     },
     "es": {
-        "title": "⚡ v1.8.15 — Motor Ultra Fluido a 60 FPS en Android TV y Mi Box",
-        "subtitle": "Rendimiento fluido a 60 FPS en Mi Box y Android TV con mandos, control remoto y Mando en Móvil, además de sincronización VIP exacta.",
+        "title": "⚡ v1.8.16 — Motor 60 FPS Sin Pérdidas y Paquete Inicial",
+        "subtitle": "Jefes fluidos con máxima nitidez en Mi Box y Android TV, reconocimiento exacto de control Bluetooth, mando móvil estable y Paquete Inicial.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "⚡", "title": "Fluidez Estable en Mi Box y Android TV", "desc": "Se eliminaron las caídas de FPS y los tirones al jugar con mandos Bluetooth/USB o el control del televisor." },
-            { "icon": "📱", "title": "Mando en el Móvil de Baja Latencia", "desc": "Conexión por Wi-Fi más veloz y estable sin picos repentinos de retraso ni ralentizaciones en la TV." },
-            { "icon": "🎮", "title": "Control Suave con Cualquier Gamepad", "desc": "Los mandos Bluetooth y receptores USB 2.4 GHz (Xbox, Rampage Hydra, etc.) responden con precisión y sin interrupciones." },
-            { "icon": "👑", "title": "Sincronización Limpia al Finalizar el VIP", "desc": "Al vencer tu pase VIP, las mejoras y objetos exclusivos se actualizan fielmente según tu cuenta; los niveles 1–10 siguen gratis." },
-            { "icon": "🛡️", "title": "Experiencia Continua Entre Dispositivos", "desc": "Mantiene avisos de actualización en Android TV, guía en el Nivel 1 y modo Tabletop en dispositivos plegables." }
+            { "icon": "⚡", "title": "Motor 60 FPS Sin Pérdida Visual", "desc": "Conserva la nitidez total y efectos de Jefes en Android TV y Mi Box mientras acelera monedas, textos y la barra de Jefe." },
+            { "icon": "🎛️", "title": "Detección Exacta de Control Bluetooth Mi Box", "desc": "Los controles remotos Bluetooth se identifican al instante sin confundirse con pulsos infrarrojos." },
+            { "icon": "📱", "title": "Mando en el Móvil Más Estable", "desc": "Evita avisos parpadeantes de latencia ante breves variaciones del Wi-Fi y mejora la reconexión." },
+            { "icon": "🔄", "title": "Avisos de Actualización Fiables", "desc": "Las nuevas versiones aparecen puntualmente al iniciar, al regresar de pantallas y al volver al mapa." },
+            { "icon": "🎁", "title": "Paquete Inicial Único en Móvil", "desc": "Consigue 500 Esmeraldas + 7 Días Sin Anuncios en un único pago, sin suscripción recurrente." }
         ]
     },
     "fr": {
-        "title": "⚡ v1.8.15 — Moteur Fluide 60 FPS Android TV & Mi Box",
-        "subtitle": "Performances fluides à 60 FPS sur Mi Box et Android TV avec manette, télécommande TV et manette téléphone, plus synchronisation VIP propre !",
+        "title": "⚡ v1.8.16 — Moteur 60 FPS Sans Perte & Pack de Démarrage",
+        "subtitle": "Combats de Boss fluides et nets sur Mi Box & Android TV, détection précise de télécommande Bluetooth, manette mobile stable et Pack de Démarrage !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "⚡", "title": "Fluidité Constante sur Mi Box & Android TV", "desc": "Les chutes de FPS et saccades lors du jeu à la manette Bluetooth/USB ou à la télécommande TV ont été éliminées." },
-            { "icon": "📱", "title": "Manette Téléphone à Très Faible Latence", "desc": "Connexion Wi-Fi accélérée et plus stable, sans pics soudains de latence ni ralentissement côté TV." },
-            { "icon": "🎮", "title": "Réactivité Parfaite des Manettes Universelles", "desc": "Les manettes Bluetooth et USB 2.4 GHz (Xbox, Rampage Hydra, etc.) répondent avec une fluidité constante." },
-            { "icon": "👑", "title": "Synchronisation Propre de l'Expiration VIP", "desc": "À la fin d'un abonnement VIP, les bonus et objets réservés s'ajustent à votre compte tandis que les niveaux 1–10 restent gratuits." },
-            { "icon": "🛡️", "title": "Continuité Complète Multi-Appareils", "desc": "Conserve les alertes de mise à jour sur Android TV, le guide du Niveau 1 et le mode Tabletop pliable." }
+            { "icon": "⚡", "title": "Moteur 60 FPS Sans Perte Visuelle", "desc": "Préserve toute la netteté et les effets des Boss sur Android TV et Mi Box tout en rendant pièces, textes et barre de Boss ultra fluides." },
+            { "icon": "🎛️", "title": "Détection Exacte de Télécommande Bluetooth Mi Box", "desc": "Les télécommandes Bluetooth sont reconnues immédiatement sans basculer par erreur en mode infrarouge." },
+            { "icon": "📱", "title": "Manette Téléphone Plus Stable", "desc": "Supprime les alertes de latence clignotantes lors de micro-coupures Wi-Fi et améliore la reconnexion." },
+            { "icon": "🔄", "title": "Alertes de Mise à Jour Fiables", "desc": "Les mises à jour en attente s'affichent sans retard au lancement, au retour d'écran et sur la carte." },
+            { "icon": "🎁", "title": "Pack de Démarrage Unique sur Mobile", "desc": "Débloquez 500 Émeraudes + 7 Jours Sans Pub en un seul achat, sans aucun abonnement." }
         ]
     }
 };
