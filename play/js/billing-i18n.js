@@ -147,7 +147,7 @@
             tvFullBullets: [
                 "Android TV'de {next}–150 Kampanya & Öte Evren + 50 Trol bölümünü ömür boyu açar",
                 "Tek seferlik ödeme — abonelik veya otomatik yenileme yok",
-                "Aynı Google hesabındaki tüm Android TV cihazlarında geçerli",
+                "Aynı Google hesabındaki tüm Android TV cihazlarında geçerli ve telefon/tabletlerde zorunlu reklamları kaldırır",
                 "İstersen sonradan VIP'e yükselterek Kahramanlar & Telefon/Tablet ayrıcalıkları ekleyebilirsin"
             ],
             vipPassBullets: [
@@ -302,7 +302,7 @@
             tvFullBullets: [
                 "Unlocks all {next}–150 Campaign & Beyondverse + 50 Troll stages forever on Android TV",
                 "One-time payment — zero subscription or auto-renewal",
-                "Works on every Android TV signed into your Google account",
+                "Works on every Android TV signed into your Google account & removes forced ads on your phones/tablets",
                 "Can still be upgraded to VIP anytime later for VIP Heroes & Phone/Tablet perks"
             ],
             vipPassBullets: [
@@ -457,7 +457,7 @@
             tvFullBullets: [
                 "Android TV에서 {next}–150 캠페인 & 비욘드버스 + 50 트롤 스테이지 영구 해금",
                 "일회성 결제 — 정기 구독이나 자동 갱신 없음",
-                "동일한 Google 계정의 모든 Android TV에서 사용 가능",
+                "동일한 Google 계정의 모든 Android TV에서 사용 가능하며 휴대폰/태블릿의 강제 광고도 제거",
                 "나중에 언제든 VIP로 업그레이드해 영웅 및 모바일/태블릿 혜택 추가 가능"
             ],
             vipPassBullets: [
@@ -612,7 +612,7 @@
             tvFullBullets: [
                 "Android TVで{next}〜150本編＆ビヨンドバース＋トロール50面を永久解放",
                 "買い切り購入 — サブスクや自動更新なし",
-                "同じGoogleアカウントのAndroid TV全端末で利用可能",
+                "同じGoogleアカウントのAndroid TV全端末で利用でき、スマホ/タブレットの強制広告も非表示",
                 "後からVIPへアップグレードしてVIP英雄・スマホ/タブレット特典も追加可能"
             ],
             vipPassBullets: [
@@ -767,7 +767,7 @@
             tvFullBullets: [
                 "永久解锁 Android TV 全部 {next}–150 主线/超越宇宙与 50 整蛊关卡",
                 "一次买断 — 无订阅、无自动续费",
-                "同一 Google 账号下的所有 Android TV 均可使用",
+                "同一 Google 账号下的所有 Android TV 均可使用，并同步移除手机/平板的插屏广告",
                 "日后随时可继续升级 VIP 以获得 VIP 英雄与手机/平板特权"
             ],
             vipPassBullets: [
@@ -922,7 +922,7 @@
             tvFullBullets: [
                 "Навсегда открывает {next}–150 сюжетных этапов и 50 тролль-уровней на Android TV",
                 "Разовый платёж — без подписки и автопродления",
-                "Работает на всех Android TV с вашим аккаунтом Google",
+                "Работает на всех Android TV с вашим аккаунтом Google и убирает рекламу на телефонах/планшетах",
                 "Позже можно в любой момент перейти на VIP для героев и мобильных бонусов"
             ],
             vipPassBullets: [
@@ -1077,7 +1077,7 @@
             tvFullBullets: [
                 "Sblocca per sempre i livelli {next}–150 Campagna & Oltre + 50 Troll su Android TV",
                 "Pagamento unico — nessun abbonamento né rinnovo automatico",
-                "Valido su tutte le Android TV con il tuo stesso account Google",
+                "Valido su tutte le Android TV con il tuo account Google e rimuove gli annunci forzati su telefoni/tablet",
                 "Puoi passare a VIP in qualsiasi momento per Eroi VIP e vantaggi Telefono/Tablet"
             ],
             vipPassBullets: [
@@ -1232,7 +1232,7 @@
             tvFullBullets: [
                 "Desbloquea para siempre en Android TV los niveles {next}–150 y los 50 desafíos Troll",
                 "Pago único — sin suscripciones ni renovación automática",
-                "Funciona en todas tus Android TV con la misma cuenta Google",
+                "Funciona en todas tus Android TV con tu cuenta Google y elimina anuncios forzados en móvil/tablet",
                 "Siempre puedes mejorar a VIP después para sumar Héroes VIP y ventajas en Móvil/Tablet"
             ],
             vipPassBullets: [
@@ -1387,7 +1387,7 @@
             tvFullBullets: [
                 "Débloque pour toujours sur Android TV les niveaux {next}–150 et les 50 défis Troll",
                 "Paiement unique — aucun abonnement ni renouvellement automatique",
-                "Valable sur toutes vos Android TV liées au même compte Google",
+                "Valable sur toutes vos Android TV liées au même compte Google et supprime les pubs forcées sur mobile/tablette",
                 "Évolutif vers VIP à tout moment pour ajouter Héros VIP & avantages Mobile/Tablette"
             ],
             vipPassBullets: [
@@ -2495,7 +2495,7 @@
     });
 
     window.getMarinextBillingText = function (lang, key, vars) {
-        const cleanLang = (window.MARINEXT_BILLING_I18N && window.MARINEXT_BILLING_I18N[lang]) ? lang : "tr";
+        const cleanLang = (window.MARINEXT_BILLING_I18N && window.MARINEXT_BILLING_I18N[lang]) ? lang : "en";
         const dict = window.MARINEXT_BILLING_I18N[cleanLang] || window.MARINEXT_BILLING_I18N.en;
         const raw = (dict && dict[key]) || (window.MARINEXT_BILLING_I18N.en && window.MARINEXT_BILLING_I18N.en[key]);
         const defaultLimit = (window.MARINEXT_BILLING_CONFIG && window.MARINEXT_BILLING_CONFIG.tvFreeLevelLimit) || 10;
