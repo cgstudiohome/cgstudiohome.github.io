@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 88;
-const MARINEXT_APP_VERSION_NAME = "1.8.11";
+const MARINEXT_APP_VERSION_CODE = 89;
+const MARINEXT_APP_VERSION_NAME = "1.8.12";
 window.MARINEXT_APP_VERSION_CODE = MARINEXT_APP_VERSION_CODE;
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
@@ -3619,13 +3619,16 @@ class Game {
                 }
             }
 
-            // HARD PLAY STORE VETO ON ANDROID:
-            // Never open the Play update modal unless Google Play Store confirms an actual update for this device/account/track
+            // HARD PLAY STORE VETO ON PHONE / FOLDABLE / TABLET:
+            // Play Core AppUpdateManager is officially unsupported on Android TV (always returns API_NOT_AVAILABLE),
+            // so Android TV uses channel-isolated version.json while phones/tablets require Play Store confirmation.
+            const isTvUpdate = this.isAndroidTvMode();
             const hasPlayCoreBridge = typeof window.MarinextCloudBridge.checkPlayStoreUpdateAsync === "function";
+            const usePlayCoreVeto = !isTvUpdate && hasPlayCoreBridge;
             let playConfirmed = false;
             let playAvailableCode = 0;
 
-            if (hasPlayCoreBridge) {
+            if (usePlayCoreVeto) {
                 const playInfo = await this.queryPlayStoreUpdateInfo(4000);
                 playAvailableCode = Number(playInfo && playInfo.availableVersionCode) || 0;
                 const availState = Number(playInfo && playInfo.updateAvailability);
@@ -3644,13 +3647,14 @@ class Game {
                     ? remote.channels[currentTrack]
                     : (remote && remote.versionCode)
             );
-            if (!hasPlayCoreBridge && (!Number.isFinite(trackCode) || trackCode <= installedCode)) {
+            if (!usePlayCoreVeto && (!Number.isFinite(trackCode) || trackCode <= installedCode)) {
                 return;
             }
-            if (hasPlayCoreBridge && Number.isFinite(trackCode) && trackCode <= installedCode) {
+            if (usePlayCoreVeto && Number.isFinite(trackCode) && trackCode <= installedCode) {
                 // Tester explicitly selected an up-to-date channel (e.g. production) while enrolled in internal testing
                 return;
             }
+            const effectiveTargetCode = usePlayCoreVeto ? playAvailableCode : trackCode;
 
             // Do not interrupt active or paused gameplay
             if (this.state === "playing" || this.state === "paused") return;
@@ -3664,12 +3668,12 @@ class Game {
                 const checkKeys = ["production", "alpha", "internal"];
                 for (let kIdx = 0; kIdx < checkKeys.length; kIdx++) {
                     const k = checkKeys[kIdx];
-                    if (Number(remote.channels[k]) === playAvailableCode && remote.channelNames[k]) {
+                    if (Number(remote.channels[k]) === effectiveTargetCode && remote.channelNames[k]) {
                         resolvedVerName = String(remote.channelNames[k]);
                         break;
                     }
                 }
-                if (!resolvedVerName && Number.isFinite(trackCode) && playAvailableCode >= trackCode && remote.channelNames[currentTrack]) {
+                if (!resolvedVerName && Number.isFinite(trackCode) && effectiveTargetCode >= trackCode && remote.channelNames[currentTrack]) {
                     resolvedVerName = String(remote.channelNames[currentTrack]);
                 }
             }
@@ -3694,6 +3698,7 @@ class Game {
 
             const linkChangelog = document.getElementById("link-update-changelog");
             if (linkChangelog) {
+                linkChangelog.classList.toggle("hidden", isTvUpdate && isNativeAndroid);
                 linkChangelog.onclick = (e) => {
                     e.preventDefault();
                     if (window.sfx && typeof window.sfx.coin === "function") window.sfx.coin();
