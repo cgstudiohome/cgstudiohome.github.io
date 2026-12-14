@@ -62,8 +62,13 @@
         _nativeAxisX: 0,
         _nativeAxisY: 0,
         _nativeHatY: 0,
+        _lastNativeEpoch: 0,
         _lastDpadJumpEdgeAt: 0,
         _lastDpadSlamEdgeAt: 0,
+        _lastMenuStepDir: "",
+        _lastMenuStepAt: 0,
+        _lastMenuStepSource: "",
+        _pollTicks: 0,
         _lastOkHintAt: 0,
         _overlayScreensCache: null,
 
@@ -280,7 +285,7 @@
                 "philips", "mediatek", "mtkbt", "mtk_rc", "ble_rc", "hid_rc",
                 "mi rc", "xiaomi rc", "rcu", "android tv remote", "smart tv remote",
                 "google tv remote", "voice remote", "tv remote", "airmouse", "air mouse",
-                "qwerty", "bravia", "mi remote"
+                "qwerty", "bravia", "mi remote", "xmrm", "meson", "amlogic", "gpio-keys"
             ];
             for (let i = 0; i < unconditional.length; i++) {
                 if (lower.includes(unconditional[i])) return true;
@@ -296,7 +301,10 @@
                 "asus gamepad", "rog kunai", "nexus gamepad",
                 "stadia", "luna", "gamepad", "joystick", "hori", "powera", "flydigi",
                 "backbone", "kishi", "gulikit", "shanwan", "dragonrise", "betop", "easysmx",
-                "adt-1", "redragon", "pusat", "monster pusat", "nyko", "mad catz"
+                "adt-1", "redragon", "pusat", "monster pusat", "nyko", "mad catz",
+                "rampage", "hydra", "snopy", "sg-r", "trust", "fantech",
+                "polosmart", "torima", "claw", "frisby", "hadron", "everest",
+                "platoon", "gamepro", "mobapad", "manba", "bigbig won", "machenike", "terios", "gen game"
             ];
             for (let i = 0; i < allowlist.length; i++) {
                 if (lower.includes(allowlist[i])) return false;
@@ -540,6 +548,11 @@
             this._autoRunDir = 0;
             this._phonePadState = { left: false, right: false, jump: false };
             this._inputIgnoreUntil = Date.now() + (Number(graceMs) || 240);
+            if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.resetNativeGamepadState === "function") {
+                try {
+                    window.MarinextCloudBridge.resetNativeGamepadState();
+                } catch (e) {}
+            }
             const gpNow = this._hasHtml5Gamepad ? this.readHtml5GamepadState() : null;
             this._gpPrev.jump = Boolean(gpNow && (gpNow.jump || gpNow.dpadUp));
             this._gpPrev.fire = Boolean(gpNow && gpNow.fire);
@@ -942,7 +955,7 @@
                 if (this._pendingPassiveGamepadName) {
                     const promotedName = this._pendingPassiveGamepadName;
                     this._pendingPassiveGamepadName = "";
-                    this.handleGamepadDeviceChange(true, promotedName, false);
+                    this.handleGamepadDeviceChange(true, promotedName, false, true);
                 } else {
                     this.setInputMode("gamepad");
                 }
@@ -1105,9 +1118,15 @@
                 else if (keyName === "DPAD_RIGHT") navDir = "right";
 
                 if (navDir) {
+                    if (sourceType === "gamepad" && navDir === this._lastMenuStepDir && this._lastMenuStepSource === "axis" && (now - (this._lastMenuStepAt || 0)) < 160) {
+                        return;
+                    }
                     const last = this._nativeRepeatTimer[navDir] || 0;
                     if (!isRepeat || now - last >= 110) {
                         this._nativeRepeatTimer[navDir] = now;
+                        this._lastMenuStepDir = navDir;
+                        this._lastMenuStepAt = now;
+                        this._lastMenuStepSource = "key";
                         this.moveFocus(navDir);
                         this._gpPrev.menuDir = navDir;
                         this._gpPrev.menuDirNextAt = now + 260;
@@ -1129,7 +1148,7 @@
                     game.input.jumpPressed = true;
                 } else if (keyName === "DPAD_UP") {
                     this._dpadUpDownAt = now;
-                    if ((now - (this._lastDpadJumpEdgeAt || 0)) >= 40) {
+                    if (this._nativeHatY !== -1 && (now - (this._lastDpadJumpEdgeAt || 0)) >= 90) {
                         this._lastDpadJumpEdgeAt = now;
                         game.input.jumpPressed = true;
                     }
@@ -1184,7 +1203,7 @@
                         game.player.tryGroundSlam(game);
                     }
                 } else if (keyName === "DPAD_DOWN") {
-                    if ((now - (this._lastDpadSlamEdgeAt || 0)) >= 75) {
+                    if (this._nativeHatY !== 1 && (now - (this._lastDpadSlamEdgeAt || 0)) >= 90) {
                         this._lastDpadSlamEdgeAt = now;
                         if (game.player && typeof game.player.tryGroundSlam === "function") {
                             game.player.tryGroundSlam(game);
@@ -1203,7 +1222,11 @@
             }
         },
 
-        handleNativeAxis(dirX, dirY, hatDirY) {
+        handleNativeAxis(dirX, dirY, hatDirY, epoch) {
+            if (typeof epoch === "number" && Number.isFinite(epoch)) {
+                if (epoch < (this._lastNativeEpoch || 0)) return;
+                this._lastNativeEpoch = epoch;
+            }
             const now = Date.now();
             const prevHatY = this._nativeHatY || 0;
             this._nativeAxisX = dirX || 0;
@@ -1214,7 +1237,7 @@
                 if (this._pendingPassiveGamepadName) {
                     const promotedName = this._pendingPassiveGamepadName;
                     this._pendingPassiveGamepadName = "";
-                    this.handleGamepadDeviceChange(true, promotedName, false);
+                    this.handleGamepadDeviceChange(true, promotedName, false, true);
                 } else {
                     if (!this._padTransport) this._padTransport = "bluetooth_usb";
                     this.setInputMode("gamepad");
@@ -1222,16 +1245,17 @@
                 }
             }
             if (this.isGameplayActive() && now >= this._inputIgnoreUntil && window.game) {
-                if (this._nativeHatY === -1 && prevHatY !== -1 && (now - (this._lastDpadJumpEdgeAt || 0)) >= 75) {
+                if (this._nativeHatY === -1 && prevHatY !== -1 && !this._nativeKeys.DPAD_UP && (now - (this._lastDpadJumpEdgeAt || 0)) >= 90) {
                     this._lastDpadJumpEdgeAt = now;
                     window.game.input.jumpPressed = true;
                 }
-                if (this._nativeHatY === 1 && prevHatY !== 1 && (now - (this._lastDpadSlamEdgeAt || 0)) >= 75) {
+                if (this._nativeHatY === 1 && prevHatY !== 1 && !this._nativeKeys.DPAD_DOWN && (now - (this._lastDpadSlamEdgeAt || 0)) >= 90) {
                     this._lastDpadSlamEdgeAt = now;
                     if (window.game.player && typeof window.game.player.tryGroundSlam === "function") {
                         window.game.player.tryGroundSlam(window.game);
                     }
                 }
+                this.syncExternalHeldNow();
             }
         },
 
@@ -1270,15 +1294,16 @@
             return this.isNintendoGamepadName(name || this.activeGamepadName);
         },
 
-        handleGamepadDeviceChange(connected, deviceName, isStartupProbe = false) {
+        handleGamepadDeviceChange(connected, deviceName, isStartupProbe = false, fromNativeTrusted = false) {
             const cleanName = String(deviceName || "Gamepad").trim().slice(0, 64) || "Gamepad";
             if (connected) {
-                if (this.isLikelyNonGamepadName(cleanName)) return;
+                if (!fromNativeTrusted && this.isLikelyNonGamepadName(cleanName)) return;
                 if (isStartupProbe && this.isTvMode) {
                     // Do not populate activeGamepadName/_padTransport or hijack tv_remote on passive boot probe
                     this._pendingPassiveGamepadName = cleanName;
                     return;
                 }
+                const alreadySamePadActive = Boolean(this.inputMode === "gamepad" && this.activeGamepadName === cleanName);
                 this.activeGamepadName = cleanName;
                 this._padTransport = "bluetooth_usb";
                 this._pendingPassiveGamepadName = "";
@@ -1298,7 +1323,7 @@
                         });
                     }
                 }
-                if (window.game && typeof window.game.showQuickToast === "function") {
+                if (!alreadySamePadActive && window.game && typeof window.game.showQuickToast === "function") {
                     window.game.showQuickToast(this.getGamepadToastText(true, cleanName), "#06d6a0", 4200);
                 }
             } else {
@@ -1375,11 +1400,11 @@
             window.onMarinextNativeKey = (keyName, isDown, isRepeat, sourceType) => {
                 this.handleNativeKey(keyName, Boolean(isDown), Boolean(isRepeat), sourceType || "tv_remote");
             };
-            window.onMarinextNativeAxis = (ax, ay, hatY) => {
-                this.handleNativeAxis(Number(ax) || 0, Number(ay) || 0, Number(hatY) || 0);
+            window.onMarinextNativeAxis = (ax, ay, hatY, epoch) => {
+                this.handleNativeAxis(Number(ax) || 0, Number(ay) || 0, Number(hatY) || 0, epoch);
             };
             window.onMarinextGamepadDeviceChange = (connected, deviceName, isStartupProbe) => {
-                this.handleGamepadDeviceChange(Boolean(connected), deviceName || "", Boolean(isStartupProbe));
+                this.handleGamepadDeviceChange(Boolean(connected), deviceName || "", Boolean(isStartupProbe), true);
             };
 
             window.addEventListener("gamepadconnected", (e) => {
@@ -1583,9 +1608,17 @@
                     if (dir !== this._gpPrev.menuDir) {
                         this._gpPrev.menuDir = dir;
                         this._gpPrev.menuDirNextAt = now + 320;
-                        this.moveFocus(dir);
+                        if (!(dir === this._lastMenuStepDir && this._lastMenuStepSource === "key" && (now - (this._lastMenuStepAt || 0)) < 160)) {
+                            this._lastMenuStepDir = dir;
+                            this._lastMenuStepAt = now;
+                            this._lastMenuStepSource = "axis";
+                            this.moveFocus(dir);
+                        }
                     } else if (now >= this._gpPrev.menuDirNextAt) {
                         this._gpPrev.menuDirNextAt = now + 135;
+                        this._lastMenuStepDir = dir;
+                        this._lastMenuStepAt = now;
+                        this._lastMenuStepSource = "axis";
                         this.moveFocus(dir);
                     }
                 } else {
@@ -1778,11 +1811,13 @@
         ensurePollActive() {
             if (this._rafId || !this.shouldPollRaf()) return;
             const step = () => {
-                this.pollFrame();
+                this._rafId = 0;
+                this._pollTicks = (this._pollTicks || 0) + 1;
+                try {
+                    this.pollFrame();
+                } catch (e) {}
                 if (this.shouldPollRaf()) {
                     this._rafId = window.requestAnimationFrame(step);
-                } else {
-                    this._rafId = 0;
                 }
             };
             this._rafId = window.requestAnimationFrame(step);
