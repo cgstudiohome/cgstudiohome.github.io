@@ -7,7 +7,7 @@
         lifetimeProductId: "marinext_remove_ads_lifetime",
         tvFullUnlockProductId: "marinext_tv_full_unlock",
         tvVipLifetimeProductId: "marinext_tv_vip_lifetime",
-        tvFreeLevelLimit: 15,
+        tvFreeLevelLimit: 10,
         basePlans: ["vip-monthly-1m", "vip-quarterly-3m", "vip-yearly-12m"],
         dailySkipQuota: 5,
         vipDailyCoins: 250,
@@ -59,7 +59,7 @@
             perkVipInstantTitle: "Anında VIP Ödüller & 19 VIP Ayrıcalık",
             perkVipInstantDesc: "4 VIP Efsane Kahraman, 4 Zirve Kahramanda Erken Erişim, 12 VIP Atölye Ekipmanı, 3 İsteğe Bağlı VIP Güç Modülü, sınırsız reklamsız canlanma/2x/ek süre, günde 5 bonus sandığı & +250 Coin/+20 Zümrüt/+40 Kristal!",
             perkLifetimeTitle: "Tek Seferlik Özgürlük (Telefon + Tablet + TV)",
-            perkLifetimeDesc: "Abonelik istemezsen ömür boyu paketi seç; Telefon & Tablet'te zorunlu reklamları sonsuza dek kapat, Android TV'de 16–200 tüm bölümleri aç ve +400 Coin/+30 Zümrüt/+60 Kristal kazan.",
+            perkLifetimeDesc: "Abonelik istemezsen ömür boyu paketi seç; Telefon & Tablet'te zorunlu reklamları sonsuza dek kapat, Android TV'de {next}–200 tüm bölümleri aç ve +400 Coin/+30 Zümrüt/+60 Kristal kazan.",
             tagFlexible: "ESNEK BAŞLANGIÇ",
             tagPopular: "%17 TASARRUF",
             tagBestValue: "EN AVANTAJLI • %48",
@@ -124,20 +124,20 @@
             btnInsuffVip: "👑 VIP PASS • GÜNLÜK +250 ✪ / +20 ❖ / +40 ◆ + REKLAMSIZ",
             gameOverRepeatTip: "💡 İpucu: Kalkan/Hız güçlendirmesi veya VIP MK-II (Otomatik Dirilme + Süper Mıknatıs) ile çok daha rahat geçebilirsin!",
             tvModalTitle: "📺 ANDROID TV TAM SÜRÜM & VIP MAĞAZA",
-            tvModalSub: "İlk 15 bölüm TV'de tamamen ücretsiz! 16–150 tüm kampanya & Öte Evren bölümlerini ve 50 Trol bölümünü açmak için Tek Seferlik Tam Sürüm ya da VIP seçebilirsin.",
-            tvGateNotice: "🔒 16+ Bölümler, Öte Evren ve Trol Modu için Android TV Tam Sürüm Kilidi veya VIP Pass gereklidir (İlk 15 bölüm ücretsizdir).",
+            tvModalSub: "İlk {limit} bölüm TV'de tamamen ücretsiz! {next}–150 tüm kampanya & Öte Evren bölümlerini ve 50 Trol bölümünü açmak için Tek Seferlik Tam Sürüm ya da VIP seçebilirsin.",
+            tvGateNotice: "🔒 {next}+ Bölümler, Öte Evren ve Trol Modu için Android TV Tam Sürüm Kilidi veya VIP Pass gereklidir (İlk {limit} bölüm ücretsizdir).",
             tvActiveBannerFull: "🎮 Android TV Tam Sürüm Aktif • Tüm 150 Kampanya & 50 Trol Bölümü açık! İstersen aşağıdan VIP özellikleri (4 Kahraman, MK-II, Telefon+Tablet) ayrıca ekleyebilirsin.",
             tvActiveBannerVipLifetime: "💎 Ömür Boyu VIP & Tam Sürüm Aktif • TV + Telefon + Tablet'te tüm bölümler, VIP kahramanlar & MK-II sonsuza dek açık!",
             tvTagFullUnlock: "TV TAM SÜRÜM • TEK SEFER",
             tvPlanFullTitle: "TV Tam Sürüm Kilidi",
             tvPlanFullPeriod: "ömür boyu",
-            tvPlanFullDesc: "Abonelik yok! Android TV'de 16–150 tüm Kampanya & Öte Evren bölümlerini ve 50 Trol bölümünü ömür boyu açar.",
+            tvPlanFullDesc: "Abonelik yok! Android TV'de {next}–150 tüm Kampanya & Öte Evren bölümlerini ve 50 Trol bölümünü ömür boyu açar.",
             tvTagVipLifetime: "EN KOMPLE PAKET • ÖMÜR BOYU",
             tvPlanVipLifetimeTitle: "Ömür Boyu VIP + Tam Sürüm",
             tvPlanVipLifetimePeriod: "ömür boyu VIP",
             tvPlanVipLifetimeDesc: "Tüm 200 bölümü, 4 VIP Kahramanı, Erken Erişimi, 12 Ekipmanı, MK-II'yi ve günlük ödülleri hem TV'de hem telefon & tablette sonsuza dek açar!",
-            tvPerkAllLevelsTitle: "16–200 Tüm Bölümler Açık",
-            tvPerkAllLevelsDesc: "İlk 15 bölüm ücretsiz denemeden sonra tüm 15 dünya, Öte Evren ve 50 Trol bölümünü TV kumandası veya Gamepad ile oyna.",
+            tvPerkAllLevelsTitle: "{next}–200 Tüm Bölümler Açık",
+            tvPerkAllLevelsDesc: "İlk {limit} bölüm ücretsiz denemeden sonra tüm 15 dünya, Öte Evren ve 50 Trol bölümünü TV kumandası veya Gamepad ile oyna.",
             tvPerkCrossDeviceTitle: "TV + Telefon + Tablet Ortak Erişim",
             tvPerkCrossDeviceDesc: "Aynı Google hesabıyla aldığın VIP veya Ömür Boyu paket Android TV, telefon ve tabletinde otomatik aktifleşir.",
             deviceScopeTv: "📺 Android TV",
@@ -145,13 +145,13 @@
             deviceScopeMobTv: "📱 Telefon • 📲 Tablet • 📺 TV",
             btnUpgradeToVip: "👑 VIP'E YÜKSELT",
             tvFullBullets: [
-                "Android TV'de 16–150 Kampanya & Öte Evren + 50 Trol bölümünü ömür boyu açar",
+                "Android TV'de {next}–150 Kampanya & Öte Evren + 50 Trol bölümünü ömür boyu açar",
                 "Tek seferlik ödeme — abonelik veya otomatik yenileme yok",
                 "Aynı Google hesabındaki tüm Android TV cihazlarında geçerli",
                 "İstersen sonradan VIP'e yükselterek Kahramanlar & Telefon/Tablet ayrıcalıkları ekleyebilirsin"
             ],
             vipPassBullets: [
-                "📺 TV'de 16–200 tüm bölümler otomatik açılır",
+                "📺 TV'de {next}–200 tüm bölümler otomatik açılır",
                 "📱 Telefon & Tablet'te 0 reklam + sınırsız reklamsız canlanma, 2x zafer ödülü & ek süre",
                 "👑 4 VIP Kahraman + 4 Erken Erişim + 12 Ekipman + 3 VIP MK-II Güç Modülü (İsteğe bağlı aç/kapat)",
                 "🎁 Günde 5 anında bonus sandığı + günlük +250 ✪ / +20 ❖ / +40 ◆ (Tüm cihazlar)"
@@ -164,13 +164,13 @@
             ],
             lifetimeNoAdsBullets: [
                 "📱 Telefon & 📲 Tablet'te zorunlu bölüm arası reklamları sonsuza dek kapatır",
-                "📺 Aynı Google hesabındaki Android TV'de 16–200 tüm bölümleri de otomatik açar",
+                "📺 Aynı Google hesabındaki Android TV'de {next}–200 tüm bölümleri de otomatik açar",
                 "🎁 Tek seferlik hediye: +400 ✪ / +30 ❖ / +60 ◆",
                 "👑 Abonelik yok — istersen sonradan VIP özelliklerine yükseltebilirsin"
             ],
-            tvLegalNotice: "İlk 15 kampanya bölümü Android TV'de ücretsizdir. Tek seferlik kilit açma ürünleri (TV Tam Sürüm / Ömür Boyu VIP) ömür boyudur ve yenilenmez. Abonelikler Google Play üzerinden yönetilebilir; aynı Google hesabıyla mobilde mevcut VIP veya Ömür Boyu paketi olanlarda TV kilidi otomatik açılır.",
+            tvLegalNotice: "İlk {limit} kampanya bölümü Android TV'de ücretsizdir. Tek seferlik kilit açma ürünleri (TV Tam Sürüm / Ömür Boyu VIP) ömür boyudur ve yenilenmez. Abonelikler Google Play üzerinden yönetilebilir; aynı Google hesabıyla mobilde mevcut VIP veya Ömür Boyu paketi olanlarda TV kilidi otomatik açılır.",
             tvBadgeDemoLocked: "🔒 TAM SÜRÜM",
-            tvMapDemoBanner: "📺 ANDROID TV • 1–15 ÜCRETSİZ | 16–200 TAM SÜRÜM / VIP",
+            tvMapDemoBanner: "📺 ANDROID TV • 1–{limit} ÜCRETSİZ | {next}–200 TAM SÜRÜM / VIP",
             tvBtnMapUnlock: "👑 TAM SÜRÜM / VIP",
             tvBtnMapFullActive: "📺 TV TAM SÜRÜM ✓",
             tvBtnSettingsVip: "👑 TV Tam Sürüm & TV + Mobil VIP",
@@ -214,7 +214,7 @@
             perkVipInstantTitle: "Instant VIP Rewards & 19 VIP Perks",
             perkVipInstantDesc: "4 VIP Legends, 4 Peak Hero Early Access, 12 VIP Workshop Gear pieces, 3 Toggleable VIP Power Modules, unlimited ad-free revives/2x/time-ext, 5 daily instant chests & +250 Coins/+20 Emeralds/+40 Crystals daily.",
             perkLifetimeTitle: "One-Time Freedom (Phone + Tablet + TV)",
-            perkLifetimeDesc: "Prefer no subscription? Unlock Lifetime No-Ads once forever across Phone & Tablet + unlock all 16–200 stages on Android TV + get +400 Coins, +30 Emeralds & +60 Crystals.",
+            perkLifetimeDesc: "Prefer no subscription? Unlock Lifetime No-Ads once forever across Phone & Tablet + unlock all {next}–200 stages on Android TV + get +400 Coins, +30 Emeralds & +60 Crystals.",
             tagFlexible: "FLEXIBLE START",
             tagPopular: "SAVE 17%",
             tagBestValue: "BEST VALUE • 48% OFF",
@@ -279,14 +279,14 @@
             btnInsuffVip: "👑 VIP PASS • DAILY +250 ✪ / +20 ❖ / +40 ◆ + NO FORCED ADS",
             gameOverRepeatTip: "💡 Tip: Shield/Speed upgrades or VIP MK-II (Phoenix Auto-Revive & Super Magnet) make this stage much easier!",
             tvModalTitle: "📺 ANDROID TV FULL UNLOCK & VIP STORE",
-            tvModalSub: "Play the first 15 stages free on Android TV! Unlock all 16–150 Campaign & Beyondverse levels plus 50 Troll stages once forever or via VIP Pass.",
-            tvGateNotice: "🔒 Stages 16+, Beyondverse & Troll Mode require Android TV Full Unlock or VIP Pass (First 15 stages are free).",
+            tvModalSub: "Play the first {limit} stages free on Android TV! Unlock all {next}–150 Campaign & Beyondverse levels plus 50 Troll stages once forever or via VIP Pass.",
+            tvGateNotice: "🔒 Stages {next}+, Beyondverse & Troll Mode require Android TV Full Unlock or VIP Pass (First {limit} stages are free).",
             tvActiveBannerFull: "🎮 Android TV Full Version Active • All 150 Campaign & 50 Troll stages unlocked! You can still upgrade to VIP anytime below for Heroes, MK-II & Phone/Tablet perks.",
             tvActiveBannerVipLifetime: "💎 Lifetime VIP & Full Unlock Active • Every stage, VIP hero & MK-II unlocked forever across TV, Phone & Tablet!",
             tvTagFullUnlock: "TV FULL UNLOCK • ONE-TIME",
             tvPlanFullTitle: "TV Full Game Unlock",
             tvPlanFullPeriod: "one-time",
-            tvPlanFullDesc: "No subscription! Permanently unlocks all 16–150 Campaign & Beyondverse levels plus all 50 Troll stages on Android TV.",
+            tvPlanFullDesc: "No subscription! Permanently unlocks all {next}–150 Campaign & Beyondverse levels plus all 50 Troll stages on Android TV.",
             tvTagVipLifetime: "ULTIMATE BUNDLE • LIFETIME",
             tvPlanVipLifetimeTitle: "Lifetime VIP + Full Game",
             tvPlanVipLifetimePeriod: "lifetime VIP",
@@ -300,13 +300,13 @@
             deviceScopeMobTv: "📱 Phone • 📲 Tablet • 📺 TV",
             btnUpgradeToVip: "👑 UPGRADE TO VIP",
             tvFullBullets: [
-                "Unlocks all 16–150 Campaign & Beyondverse + 50 Troll stages forever on Android TV",
+                "Unlocks all {next}–150 Campaign & Beyondverse + 50 Troll stages forever on Android TV",
                 "One-time payment — zero subscription or auto-renewal",
                 "Works on every Android TV signed into your Google account",
                 "Can still be upgraded to VIP anytime later for VIP Heroes & Phone/Tablet perks"
             ],
             vipPassBullets: [
-                "📺 TV: Unlocks all 16–200 stages automatically",
+                "📺 TV: Unlocks all {next}–200 stages automatically",
                 "📱 Phone & Tablet: 0 ads + unlimited ad-free revives, 2x victory rewards & time extensions",
                 "👑 All devices: 4 VIP Heroes + 4 Early Access + 12 Gear + 3 VIP Power Modules (Toggle ON/OFF anytime)",
                 "🎁 5 daily instant bonus chests + Daily +250 ✪ / +20 ❖ / +40 ◆ (All devices)"
@@ -319,13 +319,13 @@
             ],
             lifetimeNoAdsBullets: [
                 "📱 Phone & 📲 Tablet: Permanently removes forced interstitial ads",
-                "📺 Android TV: Also unlocks all 16–200 Campaign & Troll stages on the same Google account",
+                "📺 Android TV: Also unlocks all {next}–200 Campaign & Troll stages on the same Google account",
                 "🎁 Welcome Gift: +400 ✪ / +30 ❖ / +60 ◆",
                 "👑 No subscription — you can still add VIP features later anytime"
             ],
-            tvLegalNotice: "Levels 1–15 are free to play on Android TV. One-time unlock purchases (TV Full Unlock / Lifetime VIP) never renew. Subscriptions are managed via Google Play. Existing mobile VIP or Lifetime holders on the same Google account automatically unlock all TV stages.",
+            tvLegalNotice: "Levels 1–{limit} are free to play on Android TV. One-time unlock purchases (TV Full Unlock / Lifetime VIP) never renew. Subscriptions are managed via Google Play. Existing mobile VIP or Lifetime holders on the same Google account automatically unlock all TV stages.",
             tvBadgeDemoLocked: "🔒 FULL GAME",
-            tvMapDemoBanner: "📺 ANDROID TV • 1–15 FREE | 16–200 FULL GAME / VIP",
+            tvMapDemoBanner: "📺 ANDROID TV • 1–{limit} FREE | {next}–200 FULL GAME / VIP",
             tvBtnMapUnlock: "👑 FULL GAME / VIP",
             tvBtnMapFullActive: "📺 TV FULL EDITION ✓",
             tvBtnSettingsVip: "👑 TV Full Edition & TV + Mobile VIP",
@@ -434,14 +434,14 @@
             btnInsuffVip: "👑 VIP 패스 • 매일 +250 ✪ / +20 ❖ / +40 ◆ + 강제 광고 제거",
             gameOverRepeatTip: "💡 팁: 보호막/속도 강화 또는 VIP MK-II(불사조 부활 & 슈퍼 자석)로 훨씬 쉽게 클리어하세요!",
             tvModalTitle: "📺 ANDROID TV 정식 버전 & VIP 스토어",
-            tvModalSub: "Android TV에서 첫 15스테이지를 무료로 즐기세요! 16–150 스테이지와 트롤 50스테이지를 일회성 잠금 해제 또는 VIP로 열 수 있습니다.",
-            tvGateNotice: "🔒 16+ 스테이지, 비욘드버스 및 트롤 모드는 TV 정식 잠금 해제 또는 VIP Pass가 필요합니다 (1–15 무료).",
+            tvModalSub: "Android TV에서 첫 {limit}스테이지를 무료로 즐기세요! {next}–150 스테이지와 트롤 50스테이지를 일회성 잠금 해제 또는 VIP로 열 수 있습니다.",
+            tvGateNotice: "🔒 {next}+ 스테이지, 비욘드버스 및 트롤 모드는 TV 정식 잠금 해제 또는 VIP Pass가 필요합니다 (1–{limit} 무료).",
             tvActiveBannerFull: "🎮 Android TV 정식 버전 활성 • 모든 150 캠페인 & 50 트롤 스테이지 열림! 원하시면 아래에서 VIP 혜택(영웅 4명, MK-II, 모바일+태블릿)을 추가 업그레이드하세요.",
             tvActiveBannerVipLifetime: "💎 평생 VIP & 정식 버전 활성 • TV + 휴대폰 + 태블릿 모든 스테이지와 VIP 특전 영구 보유!",
             tvTagFullUnlock: "TV 정식 버전 • 일회성",
             tvPlanFullTitle: "TV 정식 버전 잠금 해제",
             tvPlanFullPeriod: "영구 소장",
-            tvPlanFullDesc: "구독 없음! Android TV에서 16–150 모든 캠페인/비욘드버스 및 50 트롤 스테이지를 영구 해금합니다.",
+            tvPlanFullDesc: "구독 없음! Android TV에서 {next}–150 모든 캠페인/비욘드버스 및 50 트롤 스테이지를 영구 해금합니다.",
             tvTagVipLifetime: "올인원 패키지 • 평생",
             tvPlanVipLifetimeTitle: "평생 VIP + 정식 버전",
             tvPlanVipLifetimePeriod: "평생 VIP",
@@ -455,13 +455,13 @@
             deviceScopeMobTv: "📱 휴대폰 • 📲 태블릿 • 📺 TV",
             btnUpgradeToVip: "👑 VIP 업그레이드",
             tvFullBullets: [
-                "Android TV에서 16–150 캠페인 & 비욘드버스 + 50 트롤 스테이지 영구 해금",
+                "Android TV에서 {next}–150 캠페인 & 비욘드버스 + 50 트롤 스테이지 영구 해금",
                 "일회성 결제 — 정기 구독이나 자동 갱신 없음",
                 "동일한 Google 계정의 모든 Android TV에서 사용 가능",
                 "나중에 언제든 VIP로 업그레이드해 영웅 및 모바일/태블릿 혜택 추가 가능"
             ],
             vipPassBullets: [
-                "📺 TV: 전체 16–200 스테이지 자동 해금",
+                "📺 TV: 전체 {next}–200 스테이지 자동 해금",
                 "📱 휴대폰 & 태블릿: 광고 0회 + 무제한 광고 없는 부활/2배 보상/추가 시간",
                 "👑 모든 기기: VIP 영웅 4명 + 조기 체험 4명 + VIP 장비 12종 + 선택형 VIP MK-II 3종 (언제든 켜기/끄기)",
                 "🎁 매일 5회 보너스 상자 + 매일 +250 ✪ / +20 ❖ / +40 ◆ (전 기기)"
@@ -474,13 +474,13 @@
             ],
             lifetimeNoAdsBullets: [
                 "📱 휴대폰 & 📲 태블릿의 강제 전환 광고를 평생 제거",
-                "📺 같은 Google 계정의 Android TV 16–200 스테이지도 자동 해금",
+                "📺 같은 Google 계정의 Android TV {next}–200 스테이지도 자동 해금",
                 "🎁 환영 선물: +400 ✪ / +30 ❖ / +60 ◆",
                 "👑 구독 없음 — 원할 때 언제든 VIP로 업그레이드 가능"
             ],
-            tvLegalNotice: "Android TV에서 1–15 스테이지는 무료입니다. 일회성 상품은 자동 갱신되지 않습니다. 기존 모바일 VIP/광고제거 보유 계정은 TV 전체 스테이지가 자동 해금됩니다.",
+            tvLegalNotice: "Android TV에서 1–{limit} 스테이지는 무료입니다. 일회성 상품은 자동 갱신되지 않습니다. 기존 모바일 VIP/광고제거 보유 계정은 TV 전체 스테이지가 자동 해금됩니다.",
             tvBadgeDemoLocked: "🔒 정식판",
-            tvMapDemoBanner: "📺 ANDROID TV • 1–15 무료 | 16–200 정식판 / VIP",
+            tvMapDemoBanner: "📺 ANDROID TV • 1–{limit} 무료 | {next}–200 정식판 / VIP",
             tvBtnMapUnlock: "👑 정식판 / VIP",
             tvBtnMapFullActive: "📺 TV 정식판 ✓",
             tvBtnSettingsVip: "👑 TV 정식판 & TV + 모바일 VIP",
@@ -589,14 +589,14 @@
             btnInsuffVip: "👑 VIPパス • 毎日 +250 ✪ / +20 ❖ / +40 ◆ + 強制広告ゼロ",
             gameOverRepeatTip: "💡 ヒント: シールド・加速強化やVIP MK-II（自動復活・超磁石）で楽に突破できます！",
             tvModalTitle: "📺 ANDROID TV 完全版＆VIPストア",
-            tvModalSub: "Android TVでは最初の15面が無料！16〜150面・ビヨンドバース・トロール50面は買い切り解除またはVIPで解放できます。",
-            tvGateNotice: "🔒 16面以降・ビヨンドバース・トロールモードはTV完全版またはVIP Passが必要です（1〜15面は無料）。",
+            tvModalSub: "Android TVでは最初の{limit}面が無料！{next}〜150面・ビヨンドバース・トロール50面は買い切り解除またはVIPで解放できます。",
+            tvGateNotice: "🔒 {next}面以降・ビヨンドバース・トロールモードはTV完全版またはVIP Passが必要です（1〜{limit}面は無料）。",
             tvActiveBannerFull: "🎮 Android TV完全版 有効 • 全150ステージ＆トロール50面が解放済み！後からいつでも下からVIP特典へアップグレード可能です。",
             tvActiveBannerVipLifetime: "💎 永久VIP＆完全版 有効 • TV・スマホ・タブレット全端末で全ステージ＆VIP特典が永久利用可能！",
             tvTagFullUnlock: "TV完全版 • 買い切り",
             tvPlanFullTitle: "TV完全版アンロック",
             tvPlanFullPeriod: "買い切り",
-            tvPlanFullDesc: "定期課金なし！16〜150の本編＆ビヨンドバースと50のトロールステージを永久に解放します。",
+            tvPlanFullDesc: "定期課金なし！{next}〜150の本編＆ビヨンドバースと50のトロールステージを永久に解放します。",
             tvTagVipLifetime: "全部入り • 永久版",
             tvPlanVipLifetimeTitle: "永久VIP＋完全版パック",
             tvPlanVipLifetimePeriod: "永久VIP",
@@ -610,13 +610,13 @@
             deviceScopeMobTv: "📱 スマホ • 📲 タブレット • 📺 TV",
             btnUpgradeToVip: "👑 VIPにアップグレード",
             tvFullBullets: [
-                "Android TVで16〜150本編＆ビヨンドバース＋トロール50面を永久解放",
+                "Android TVで{next}〜150本編＆ビヨンドバース＋トロール50面を永久解放",
                 "買い切り購入 — サブスクや自動更新なし",
                 "同じGoogleアカウントのAndroid TV全端末で利用可能",
                 "後からVIPへアップグレードしてVIP英雄・スマホ/タブレット特典も追加可能"
             ],
             vipPassBullets: [
-                "📺 TV：全16〜200ステージが自動解放",
+                "📺 TV：全{next}〜200ステージが自動解放",
                 "📱 スマホ・タブレット：広告ゼロ＋無制限の広告なし復活・2倍報酬・時間延長",
                 "👑 全端末共通：VIPヒーロー4体＋先行4体＋VIP装備12種＋選択式MK-II 3種（いつでもON/OFF）",
                 "🎁 毎日5回の即宝箱＋毎日 +250 ✪ / +20 ❖ / +40 ◆（全端末）"
@@ -629,13 +629,13 @@
             ],
             lifetimeNoAdsBullets: [
                 "📱 スマホ＆📲タブレットの強制インタースティシャル広告を永久削除",
-                "📺 同じGoogleアカウントのAndroid TV 16〜200面も自動解放",
+                "📺 同じGoogleアカウントのAndroid TV {next}〜200面も自動解放",
                 "🎁 初回特典：+400 ✪ / +30 ❖ / +60 ◆",
                 "👑 サブスクなし — いつでもVIPへアップグレード可能"
             ],
-            tvLegalNotice: "Android TVでは1〜15面を無料で遊べます。買い切りパックは自動更新されません。モバイルでVIPまたは永久版をお使いの同GoogleアカウントはTVでも全ステージが自動解放されます。",
+            tvLegalNotice: "Android TVでは1〜{limit}面を無料で遊べます。買い切りパックは自動更新されません。モバイルでVIPまたは永久版をお使いの同GoogleアカウントはTVでも全ステージが自動解放されます。",
             tvBadgeDemoLocked: "🔒 完全版",
-            tvMapDemoBanner: "📺 ANDROID TV • 1〜15無料 | 16〜200 完全版 / VIP",
+            tvMapDemoBanner: "📺 ANDROID TV • 1〜{limit}無料 | {next}〜200 完全版 / VIP",
             tvBtnMapUnlock: "👑 完全版 / VIP",
             tvBtnMapFullActive: "📺 TV完全版 ✓",
             tvBtnSettingsVip: "👑 TV完全版＆TV＋スマホ共通VIP",
@@ -679,7 +679,7 @@
             perkVipInstantTitle: "VIP 免广告秒领 & 19 项 VIP 特权",
             perkVipInstantDesc: "4位VIP传奇英雄、4位巅峰英雄抢先体验、12款VIP工坊装备、3款可选VIP强化模块、无限次免广告复活/双倍/加时、每日5次免广告宝箱及每日250金币/20翡翠/40水晶！",
             perkLifetimeTitle: "一次性永久买断 (手机 + 平板 + TV)",
-            perkLifetimeDesc: "不喜欢订阅？一次购买即可永久去除手机和平板强制广告、解锁 Android TV 全 16–200 关并获赠 +400 金币 / +30 翡翠 / +60 水晶。",
+            perkLifetimeDesc: "不喜欢订阅？一次购买即可永久去除手机和平板强制广告、解锁 Android TV 全 {next}–200 关并获赠 +400 金币 / +30 翡翠 / +60 水晶。",
             tagFlexible: "灵活体验",
             tagPopular: "省 17%",
             tagBestValue: "超值推荐 • 省 48%",
@@ -744,14 +744,14 @@
             btnInsuffVip: "👑 VIP 通行证 • 每日 +250 ✪ / +20 ❖ / +40 ◆ + 零强制广告",
             gameOverRepeatTip: "💡 提示：升级护盾/移速或开启 VIP MK-II（凤凰复活 + 超级磁铁）可更轻松通关！",
             tvModalTitle: "📺 ANDROID TV 完整版与 VIP 商店",
-            tvModalSub: "Android TV 前 15 关完全免费！可通过一次性解锁或 VIP 通行证解锁 16–150 关及全部 50 个整蛊关卡。",
-            tvGateNotice: "🔒 第 16 关起、超越宇宙及整蛊模式需要 Android TV 完整版或 VIP 通行证（前 15 关免费）。",
+            tvModalSub: "Android TV 前 {limit} 关完全免费！可通过一次性解锁或 VIP 通行证解锁 {next}–150 关及全部 50 个整蛊关卡。",
+            tvGateNotice: "🔒 第 {next} 关起、超越宇宙及整蛊模式需要 Android TV 完整版或 VIP 通行证（前 {limit} 关免费）。",
             tvActiveBannerFull: "🎮 Android TV 完整版已激活 • 全部 150 主线与 50 整蛊关卡已解锁！之后仍可随时在下方升级 VIP 获得专属英雄与手机/平板特权。",
             tvActiveBannerVipLifetime: "💎 终身 VIP + 完整版已激活 • 电视、手机、平板全关卡与 VIP 特权永久解锁！",
             tvTagFullUnlock: "TV 完整版 • 买断制",
             tvPlanFullTitle: "TV 完整版解锁",
             tvPlanFullPeriod: "一次买断",
-            tvPlanFullDesc: "无需订阅！永久解锁 Android TV 全部 16–150 关及 50 个整蛊挑战关卡。",
+            tvPlanFullDesc: "无需订阅！永久解锁 Android TV 全部 {next}–150 关及 50 个整蛊挑战关卡。",
             tvTagVipLifetime: "旗舰合集 • 终身版",
             tvPlanVipLifetimeTitle: "终身 VIP + 完整版",
             tvPlanVipLifetimePeriod: "终身 VIP",
@@ -765,13 +765,13 @@
             deviceScopeMobTv: "📱 手机 • 📲 平板 • 📺 电视",
             btnUpgradeToVip: "👑 升级 VIP",
             tvFullBullets: [
-                "永久解锁 Android TV 全部 16–150 主线/超越宇宙与 50 整蛊关卡",
+                "永久解锁 Android TV 全部 {next}–150 主线/超越宇宙与 50 整蛊关卡",
                 "一次买断 — 无订阅、无自动续费",
                 "同一 Google 账号下的所有 Android TV 均可使用",
                 "日后随时可继续升级 VIP 以获得 VIP 英雄与手机/平板特权"
             ],
             vipPassBullets: [
-                "📺 TV 端：自动解锁全部 16–200 关卡",
+                "📺 TV 端：自动解锁全部 {next}–200 关卡",
                 "📱 手机 & 平板端：零广告 + 无限次免广告秒复活、双倍奖励与加时",
                 "👑 全端通用：4 VIP 英雄 + 4 抢先体验 + 12 装备 + 3 可选 MK-II 模块 (随时开关)",
                 "🎁 每日 5 次免广告宝箱 + 每日 +250 ✪ / +20 ❖ / +40 ◆（全端）"
@@ -784,13 +784,13 @@
             ],
             lifetimeNoAdsBullets: [
                 "📱 永久移除手机与平板上的所有强制插屏广告",
-                "📺 同账号 Android TV 也可自动解锁 16–200 全关卡",
+                "📺 同账号 Android TV 也可自动解锁 {next}–200 全关卡",
                 "🎁 首购迎新礼：+400 ✪ / +30 ❖ / +60 ◆",
                 "👑 无订阅 — 后续仍可随时升级 VIP 特权"
             ],
-            tvLegalNotice: "Android TV 前 15 关免费体验。买断解锁不会自动续费。若手机端同账号已拥有 VIP 或终身去广告，TV 关卡将自动解锁。",
+            tvLegalNotice: "Android TV 前 {limit} 关免费体验。买断解锁不会自动续费。若手机端同账号已拥有 VIP 或终身去广告，TV 关卡将自动解锁。",
             tvBadgeDemoLocked: "🔒 完整版",
-            tvMapDemoBanner: "📺 ANDROID TV • 1–15 免费 | 16–200 完整版 / VIP",
+            tvMapDemoBanner: "📺 ANDROID TV • 1–{limit} 免费 | {next}–200 完整版 / VIP",
             tvBtnMapUnlock: "👑 完整版 / VIP",
             tvBtnMapFullActive: "📺 TV 完整版 ✓",
             tvBtnSettingsVip: "👑 TV 完整版与 TV + 手机互通 VIP",
@@ -899,14 +899,14 @@
             btnInsuffVip: "👑 VIP ПРОПУСК • +250 ✪ / +20 ❖ / +40 ◆ В ДЕНЬ + БЕЗ РЕКЛАМЫ",
             gameOverRepeatTip: "💡 Совет: Усиления щита/скорости или VIP MK-II (авто-возрождение и супермагнит) заметно облегчат уровень!",
             tvModalTitle: "📺 ANDROID TV ПОЛНАЯ ВЕРСИЯ И VIP",
-            tvModalSub: "Первые 15 уровней на Android TV бесплатны! Откройте все 16–150 этапов кампании, Запределье и 50 тролль-уровней навсегда или с VIP Pass.",
-            tvGateNotice: "🔒 Для уровней 16+, Запределья и Тролль-режима требуется Полная версия TV или VIP Pass (1–15 уровни бесплатны).",
+            tvModalSub: "Первые {limit} уровней на Android TV бесплатны! Откройте все {next}–150 этапов кампании, Запределье и 50 тролль-уровней навсегда или с VIP Pass.",
+            tvGateNotice: "🔒 Для уровней {next}+, Запределья и Тролль-режима требуется Полная версия TV или VIP Pass (1–{limit} уровни бесплатны).",
             tvActiveBannerFull: "🎮 Полная версия Android TV активна • Все 150 сюжетных и 50 тролль-уровней открыты! Вы также можете докупить VIP ниже для героев и телефона/планшета.",
             tvActiveBannerVipLifetime: "💎 Пожизненный VIP и Полная версия активны • На TV, телефоне и планшете открыты все этапы, VIP-герои и MK-II!",
             tvTagFullUnlock: "ПОЛНАЯ TV • РАЗОВАЯ",
             tvPlanFullTitle: "Полная версия для TV",
             tvPlanFullPeriod: "навсегда",
-            tvPlanFullDesc: "Без подписки! Навсегда открывает все 16–150 этапов кампании и 50 тролль-уровней на Android TV.",
+            tvPlanFullDesc: "Без подписки! Навсегда открывает все {next}–150 этапов кампании и 50 тролль-уровней на Android TV.",
             tvTagVipLifetime: "МАКСИМУМ • НАВСЕГДА",
             tvPlanVipLifetimeTitle: "Пожизненный VIP + Все уровни",
             tvPlanVipLifetimePeriod: "навсегда VIP",
@@ -920,13 +920,13 @@
             deviceScopeMobTv: "📱 Телефон • 📲 Планшет • 📺 TV",
             btnUpgradeToVip: "👑 УЛУЧШИТЬ ДО VIP",
             tvFullBullets: [
-                "Навсегда открывает 16–150 сюжетных этапов и 50 тролль-уровней на Android TV",
+                "Навсегда открывает {next}–150 сюжетных этапов и 50 тролль-уровней на Android TV",
                 "Разовый платёж — без подписки и автопродления",
                 "Работает на всех Android TV с вашим аккаунтом Google",
                 "Позже можно в любой момент перейти на VIP для героев и мобильных бонусов"
             ],
             vipPassBullets: [
-                "📺 TV: все 16–200 этапов открываются автоматически",
+                "📺 TV: все {next}–200 этапов открываются автоматически",
                 "📱 Телефон и планшет: 0 рекламы + безлимитные возрождения, 2x награды и доп. время без рекламы",
                 "👑 Все устройства: 4 VIP-героя + 4 ранних доступа + 12 предметов + 3 модуля MK-II (вкл./выкл. по желанию)",
                 "🎁 5 бонусных сундуков в день + ежедневно +250 ✪ / +20 ❖ / +40 ◆ (все устройства)"
@@ -939,13 +939,13 @@
             ],
             lifetimeNoAdsBullets: [
                 "📱 Телефон и 📲 планшет: навсегда убирает принудительную рекламу",
-                "📺 Android TV: также открывает все 16–200 этапов на том же аккаунте Google",
+                "📺 Android TV: также открывает все {next}–200 этапов на том же аккаунте Google",
                 "🎁 Приветственный бонус: +400 ✪ / +30 ❖ / +60 ◆",
                 "👑 Без подписки — позже можно улучшить до VIP в любое время"
             ],
-            tvLegalNotice: "Первые 15 этапов на Android TV бесплатны. Разовые покупки действуют бессрочно и не продлеваются автоматически. Владельцы мобильного VIP или Lifetime получают доступ к TV-уровням автоматически.",
+            tvLegalNotice: "Первые {limit} этапов на Android TV бесплатны. Разовые покупки действуют бессрочно и не продлеваются автоматически. Владельцы мобильного VIP или Lifetime получают доступ к TV-уровням автоматически.",
             tvBadgeDemoLocked: "🔒 ПОЛНАЯ",
-            tvMapDemoBanner: "📺 ANDROID TV • 1–15 БЕСПЛАТНО | 16–200 ПОЛНАЯ / VIP",
+            tvMapDemoBanner: "📺 ANDROID TV • 1–{limit} БЕСПЛАТНО | {next}–200 ПОЛНАЯ / VIP",
             tvBtnMapUnlock: "👑 ПОЛНАЯ ВЕРСИЯ / VIP",
             tvBtnMapFullActive: "📺 ПОЛНАЯ TV ✓",
             tvBtnSettingsVip: "👑 Полная версия TV и TV + Мобильный VIP",
@@ -1054,14 +1054,14 @@
             btnInsuffVip: "👑 VIP PASS • +250 ✪ / +20 ❖ / +40 ◆ AL GIORNO + ZERO ANNUNCI",
             gameOverRepeatTip: "💡 Consiglio: Potenziamenti Scudo/Velocità o VIP MK-II (Auto-Rinascita & Super Magnete) rendono questo livello più semplice!",
             tvModalTitle: "📺 ANDROID TV VERSIONE COMPLETA & VIP",
-            tvModalSub: "I primi 15 livelli sono gratis su Android TV! Sblocca per sempre tutti i 16–150 livelli Campagna & Beyondverse e i 50 livelli Troll.",
-            tvGateNotice: "🔒 I livelli 16+, Beyondverse e Modalità Troll richiedono lo Sblocco Completo TV o VIP Pass (1–15 gratis).",
+            tvModalSub: "I primi {limit} livelli sono gratis su Android TV! Sblocca per sempre tutti i {next}–150 livelli Campagna & Beyondverse e i 50 livelli Troll.",
+            tvGateNotice: "🔒 I livelli {next}+, Beyondverse e Modalità Troll richiedono lo Sblocco Completo TV o VIP Pass (1–{limit} gratis).",
             tvActiveBannerFull: "🎮 Versione Completa Android TV Attiva • Tutti i 150 livelli + 50 Troll sbloccati! Puoi comunque passare a VIP qui sotto per Eroi, MK-II e vantaggi Telefono/Tablet.",
             tvActiveBannerVipLifetime: "💎 VIP A Vita & Gioco Completo Attivo • Livelli, Eroi VIP e MK-II sbloccati per sempre su TV, Telefono e Tablet!",
             tvTagFullUnlock: "TV COMPLETA • UNA TANTUM",
             tvPlanFullTitle: "Sblocco Completo TV",
             tvPlanFullPeriod: "per sempre",
-            tvPlanFullDesc: "Nessun abbonamento! Sblocca per sempre su Android TV i livelli 16–150 e tutti i 50 livelli Troll.",
+            tvPlanFullDesc: "Nessun abbonamento! Sblocca per sempre su Android TV i livelli {next}–150 e tutti i 50 livelli Troll.",
             tvTagVipLifetime: "PACCHETTO TOP • A VITA",
             tvPlanVipLifetimeTitle: "VIP A Vita + Gioco Completo",
             tvPlanVipLifetimePeriod: "VIP a vita",
@@ -1075,7 +1075,7 @@
             deviceScopeMobTv: "📱 Telefono • 📲 Tablet • 📺 TV",
             btnUpgradeToVip: "👑 PASSA A VIP",
             tvFullBullets: [
-                "Sblocca per sempre i livelli 16–150 Campagna & Oltre + 50 Troll su Android TV",
+                "Sblocca per sempre i livelli {next}–150 Campagna & Oltre + 50 Troll su Android TV",
                 "Pagamento unico — nessun abbonamento né rinnovo automatico",
                 "Valido su tutte le Android TV con il tuo stesso account Google",
                 "Puoi passare a VIP in qualsiasi momento per Eroi VIP e vantaggi Telefono/Tablet"
@@ -1094,13 +1094,13 @@
             ],
             lifetimeNoAdsBullets: [
                 "📱 Telefono e 📲 Tablet: rimuove per sempre gli annunci forzati tra i livelli",
-                "📺 Android TV: sblocca automaticamente anche i livelli 16–200 sullo stesso account",
+                "📺 Android TV: sblocca automaticamente anche i livelli {next}–200 sullo stesso account",
                 "🎁 Regalo di benvenuto: +400 ✪ / +30 ❖ / +60 ◆",
                 "👑 Senza abbonamento — aggiornabile a VIP in seguito quando vuoi"
             ],
-            tvLegalNotice: "I livelli 1–15 sono gratuiti su Android TV. Gli acquisti una tantum non si rinnovano. Chi possiede già un VIP o pacchetto A Vita su mobile con lo stesso account Google sblocca tutta la TV senza costi extra.",
+            tvLegalNotice: "I livelli 1–{limit} sono gratuiti su Android TV. Gli acquisti una tantum non si rinnovano. Chi possiede già un VIP o pacchetto A Vita su mobile con lo stesso account Google sblocca tutta la TV senza costi extra.",
             tvBadgeDemoLocked: "🔒 COMPLETO",
-            tvMapDemoBanner: "📺 ANDROID TV • 1–15 GRATIS | 16–200 COMPLETO / VIP",
+            tvMapDemoBanner: "📺 ANDROID TV • 1–{limit} GRATIS | {next}–200 COMPLETO / VIP",
             tvBtnMapUnlock: "👑 VERSIONE COMPLETA / VIP",
             tvBtnMapFullActive: "📺 TV COMPLETO ✓",
             tvBtnSettingsVip: "👑 Versione Completa TV & VIP TV + Mobile",
@@ -1144,7 +1144,7 @@
             perkVipInstantTitle: "Recompensas VIP y 19 Ventajas",
             perkVipInstantDesc: "4 Héroes VIP Legendarios, Acceso Anticipado a 4 Héroes Top, 12 Equipos de Taller VIP, 3 Módulos VIP Activables a Elección, revivir/2x/tiempo extra ilimitados sin anuncios, 5 cofres/día y +250 Monedas/+20 Esmeraldas/+40 Cristales diarios!",
             perkLifetimeTitle: "Pago Único (Teléfono + Tablet + TV)",
-            perkLifetimeDesc: "Sin suscripción: elimina anuncios para siempre en Teléfono/Tablet, desbloquea todos los niveles 16–200 en Android TV y recibe +400 Monedas, +30 Esmeraldas y +60 Cristales.",
+            perkLifetimeDesc: "Sin suscripción: elimina anuncios para siempre en Teléfono/Tablet, desbloquea todos los niveles {next}–200 en Android TV y recibe +400 Monedas, +30 Esmeraldas y +60 Cristales.",
             tagFlexible: "INICIO FLEXIBLE",
             tagPopular: "AHORRA 17%",
             tagBestValue: "MEJOR VALOR • -48%",
@@ -1209,14 +1209,14 @@
             btnInsuffVip: "👑 PASE VIP • +250 ✪ / +20 ❖ / +40 ◆ DIARIOS + SIN ANUNCIOS",
             gameOverRepeatTip: "💡 Consejo: ¡Mejoras de Escudo/Velocidad o VIP MK-II (Auto-Revivir Fénix y Súper Imán) facilitan mucho esta fase!",
             tvModalTitle: "📺 ANDROID TV JUEGO COMPLETO Y VIP",
-            tvModalSub: "¡Los primeros 15 niveles son gratis en Android TV! Desbloquea los 16–150 niveles y los 50 niveles Troll para siempre o con Pase VIP.",
-            tvGateNotice: "🔒 Los niveles 16+, Más Allá y Modo Troll requieren Desbloqueo Completo TV o Pase VIP (1–15 gratis).",
+            tvModalSub: "¡Los primeros {limit} niveles son gratis en Android TV! Desbloquea los {next}–150 niveles y los 50 niveles Troll para siempre o con Pase VIP.",
+            tvGateNotice: "🔒 Los niveles {next}+, Más Allá y Modo Troll requieren Desbloqueo Completo TV o Pase VIP (1–{limit} gratis).",
             tvActiveBannerFull: "🎮 Versión Completa Android TV Activa • ¡150 niveles de historia + 50 Troll desbloqueados! Puedes subir a VIP abajo cuando quieras para Héroes, MK-II y ventajas Móvil/Tablet.",
             tvActiveBannerVipLifetime: "💎 VIP Vitalicio y Juego Completo Activo • ¡Niveles, Héroes VIP y MK-II para siempre en TV, Teléfono y Tablet!",
             tvTagFullUnlock: "TV COMPLETO • PAGO ÚNICO",
             tvPlanFullTitle: "Desbloqueo Completo TV",
             tvPlanFullPeriod: "para siempre",
-            tvPlanFullDesc: "¡Sin suscripción! Desbloquea de por vida en Android TV los niveles 16–150 y los 50 niveles Troll.",
+            tvPlanFullDesc: "¡Sin suscripción! Desbloquea de por vida en Android TV los niveles {next}–150 y los 50 niveles Troll.",
             tvTagVipLifetime: "PAQUETE TOTAL • VITALICIO",
             tvPlanVipLifetimeTitle: "VIP Vitalicio + Juego Completo",
             tvPlanVipLifetimePeriod: "VIP de por vida",
@@ -1230,13 +1230,13 @@
             deviceScopeMobTv: "📱 Teléfono • 📲 Tablet • 📺 TV",
             btnUpgradeToVip: "👑 MEJORAR A VIP",
             tvFullBullets: [
-                "Desbloquea para siempre en Android TV los niveles 16–150 y los 50 desafíos Troll",
+                "Desbloquea para siempre en Android TV los niveles {next}–150 y los 50 desafíos Troll",
                 "Pago único — sin suscripciones ni renovación automática",
                 "Funciona en todas tus Android TV con la misma cuenta Google",
                 "Siempre puedes mejorar a VIP después para sumar Héroes VIP y ventajas en Móvil/Tablet"
             ],
             vipPassBullets: [
-                "📺 TV: todos los 16–200 niveles se desbloquean automáticamente",
+                "📺 TV: todos los {next}–200 niveles se desbloquean automáticamente",
                 "📱 Teléfono y Tablet: 0 anuncios + revivir, premios 2x y tiempo extra ilimitados sin anuncios",
                 "👑 Todos los dispositivos: 4 Héroes VIP + 4 Acceso Anticipado + 12 Equipos + 3 Módulos MK-II (activar a gusto)",
                 "🎁 5 cofres bonus/día + +250 ✪ / +20 ❖ / +40 ◆ cada día (todos los dispositivos)"
@@ -1249,13 +1249,13 @@
             ],
             lifetimeNoAdsBullets: [
                 "📱 Teléfono y 📲 Tablet: elimina los anuncios forzados para siempre",
-                "📺 Android TV: también desbloquea los niveles 16–200 en la misma cuenta Google",
+                "📺 Android TV: también desbloquea los niveles {next}–200 en la misma cuenta Google",
                 "🎁 Regalo de bienvenida: +400 ✪ / +30 ❖ / +60 ◆",
                 "👑 Sin suscripción — puedes añadir ventajas VIP después cuando quieras"
             ],
-            tvLegalNotice: "Los niveles 1–15 son gratis en Android TV. Los desbloqueos únicos no se renuevan. Si ya tienes VIP o paquete vitalicio móvil en la misma cuenta Google, la TV se desbloquea automáticamente.",
+            tvLegalNotice: "Los niveles 1–{limit} son gratis en Android TV. Los desbloqueos únicos no se renuevan. Si ya tienes VIP o paquete vitalicio móvil en la misma cuenta Google, la TV se desbloquea automáticamente.",
             tvBadgeDemoLocked: "🔒 COMPLETO",
-            tvMapDemoBanner: "📺 ANDROID TV • 1–15 GRATIS | 16–200 COMPLETO / VIP",
+            tvMapDemoBanner: "📺 ANDROID TV • 1–{limit} GRATIS | {next}–200 COMPLETO / VIP",
             tvBtnMapUnlock: "👑 JUEGO COMPLETO / VIP",
             tvBtnMapFullActive: "📺 TV COMPLETO ✓",
             tvBtnSettingsVip: "👑 Juego Completo TV y VIP TV + Móvil",
@@ -1364,14 +1364,14 @@
             btnInsuffVip: "👑 PASS VIP • +250 ✪ / +20 ❖ / +40 ◆ PAR JOUR + ZÉRO PUB",
             gameOverRepeatTip: "💡 Astuce : Les améliorations Bouclier/Vitesse ou VIP MK-II (Résurrection & Super Aimant) facilitent grandement ce niveau !",
             tvModalTitle: "📺 ANDROID TV JEU COMPLET & VIP",
-            tvModalSub: "Les 15 premiers niveaux sont gratuits sur Android TV ! Débloquez les niveaux 16–150 et les 50 niveaux Troll à vie ou avec le Pass VIP.",
-            tvGateNotice: "🔒 Les niveaux 16+, Beyondverse et Mode Troll nécessitent le Jeu Complet TV ou le Pass VIP (1–15 gratuits).",
+            tvModalSub: "Les {limit} premiers niveaux sont gratuits sur Android TV ! Débloquez les niveaux {next}–150 et les 50 niveaux Troll à vie ou avec le Pass VIP.",
+            tvGateNotice: "🔒 Les niveaux {next}+, Beyondverse et Mode Troll nécessitent le Jeu Complet TV ou le Pass VIP (1–{limit} gratuits).",
             tvActiveBannerFull: "🎮 Version Complète Android TV Active • Tous les 150 niveaux + 50 Troll débloqués ! Vous pouvez passer VIP ci-dessous à tout moment pour ajouter Héros, MK-II et Mobile/Tablette.",
             tvActiveBannerVipLifetime: "💎 VIP À Vie & Jeu Complet Actif • Niveaux, Héros VIP & MK-II débloqués pour toujours sur TV, Téléphone et Tablette !",
             tvTagFullUnlock: "TV COMPLET • ACHAT UNIQUE",
             tvPlanFullTitle: "Déblocage Complet TV",
             tvPlanFullPeriod: "à vie",
-            tvPlanFullDesc: "Sans abonnement ! Débloque définitivement sur Android TV les niveaux 16–150 et les 50 niveaux Troll.",
+            tvPlanFullDesc: "Sans abonnement ! Débloque définitivement sur Android TV les niveaux {next}–150 et les 50 niveaux Troll.",
             tvTagVipLifetime: "PACK ULTIME • À VIE",
             tvPlanVipLifetimeTitle: "VIP À Vie + Jeu Complet",
             tvPlanVipLifetimePeriod: "VIP à vie",
@@ -1385,7 +1385,7 @@
             deviceScopeMobTv: "📱 Téléphone • 📲 Tablette • 📺 TV",
             btnUpgradeToVip: "👑 PASSER VIP",
             tvFullBullets: [
-                "Débloque pour toujours sur Android TV les niveaux 16–150 et les 50 défis Troll",
+                "Débloque pour toujours sur Android TV les niveaux {next}–150 et les 50 défis Troll",
                 "Paiement unique — aucun abonnement ni renouvellement automatique",
                 "Valable sur toutes vos Android TV liées au même compte Google",
                 "Évolutif vers VIP à tout moment pour ajouter Héros VIP & avantages Mobile/Tablette"
@@ -1404,13 +1404,13 @@
             ],
             lifetimeNoAdsBullets: [
                 "📱 Téléphone & 📲 Tablette : supprime les pubs forcées pour toujours",
-                "📺 Android TV : débloque aussi les niveaux 16–200 sur le même compte Google",
+                "📺 Android TV : débloque aussi les niveaux {next}–200 sur le même compte Google",
                 "🎁 Cadeau de bienvenue : +400 ✪ / +30 ❖ / +60 ◆",
                 "👑 Sans abonnement — évoluez vers VIP plus tard quand vous voulez"
             ],
-            tvLegalNotice: "Les niveaux 1–15 sont gratuits sur Android TV. Les achats uniques ne se renouvellent pas. Les détenteurs d'un VIP ou Pack À Vie mobile sur le même compte Google débloquent toute la TV automatiquement.",
+            tvLegalNotice: "Les niveaux 1–{limit} sont gratuits sur Android TV. Les achats uniques ne se renouvellent pas. Les détenteurs d'un VIP ou Pack À Vie mobile sur le même compte Google débloquent toute la TV automatiquement.",
             tvBadgeDemoLocked: "🔒 COMPLET",
-            tvMapDemoBanner: "📺 ANDROID TV • 1–15 GRATUITS | 16–200 COMPLET / VIP",
+            tvMapDemoBanner: "📺 ANDROID TV • 1–{limit} GRATUITS | {next}–200 COMPLET / VIP",
             tvBtnMapUnlock: "👑 JEU COMPLET / VIP",
             tvBtnMapFullActive: "📺 TV COMPLET ✓",
             tvBtnSettingsVip: "👑 Jeu Complet TV & VIP TV + Mobile",
@@ -2394,6 +2394,90 @@
         }
     };
 
+    const V1810_BILLING_I18N = {
+        tr: {
+            gamepadConnectedToastSwapped: "🎮 {name} Bağlandı! (B: Zıpla • X: Ateş)",
+            btnVipBossPowerup: "⚡ VIP BOSS GÜÇLENDİRME İLE TEKRAR DENE (+1 ♥ + 🛡 + %20 Hasar)",
+            vipExpiredModalTitle: "👑 VIP Pass Süreniz Sona Erdi",
+            vipExpiredModalDesc: "VIP aboneliğiniz sona erdi; dilerseniz aşağıdaki butondan hemen yenileyerek kesintisiz ayrıcalıklara devam edebilirsiniz.",
+            vipExpiredModalSafeNote: "✅ Merak etmeyin: Kazandığınız tüm kahramanlar, ilerlemeniz ve ilk 10 kampanya bölümü her cihazda sonsuza kadar ücretsiz açık kalır!",
+            btnVipExpiredRenew: "👑 VIP YENİLE & AYRICALIKLARA DÖN",
+            btnVipExpiredLater: "Daha Sonra"
+        },
+        en: {
+            gamepadConnectedToastSwapped: "🎮 {name} Connected! (B: Jump • X: Shoot)",
+            btnVipBossPowerup: "⚡ VIP BOSS BOOST RETRY (+1 ♥ + 🛡 + 20% DMG)",
+            vipExpiredModalTitle: "👑 Your VIP Pass Has Ended",
+            vipExpiredModalDesc: "Your VIP subscription has expired. You can renew anytime to continue ad-free with instant VIP boosts across all devices.",
+            vipExpiredModalSafeNote: "✅ Don't worry: All your earned heroes, progress, and the first 10 campaign stages remain free forever on every device!",
+            btnVipExpiredRenew: "👑 RENEW VIP PASS",
+            btnVipExpiredLater: "Later"
+        },
+        ko: {
+            gamepadConnectedToastSwapped: "🎮 {name} 연결됨! (B: 점프 • X: 발사)",
+            btnVipBossPowerup: "⚡ VIP 보스 부스트로 재도전 (+1 ♥ + 🛡 + 공격력 +20%)",
+            vipExpiredModalTitle: "👑 VIP Pass 기간이 만료되었습니다",
+            vipExpiredModalDesc: "VIP 구독이 종료되었습니다. 언제든 다시 갱신하여 모든 기기에서 광고 없이 즉시 VIP 혜택을 이용하세요.",
+            vipExpiredModalSafeNote: "✅ 걱정 마세요: 획득한 영웅과 진행도, 첫 10개 캠페인 스테이지는 모든 기기에서 영구 무료로 유지됩니다!",
+            btnVipExpiredRenew: "👑 VIP 갱신하기",
+            btnVipExpiredLater: "나중에"
+        },
+        ja: {
+            gamepadConnectedToastSwapped: "🎮 {name} 接続完了！(B: ジャンプ • X: 射撃)",
+            btnVipBossPowerup: "⚡ VIPボス強化で再挑戦 (+1 ♥ + 🛡 + ダメ+20%)",
+            vipExpiredModalTitle: "👑 VIP Passの期間が終了しました",
+            vipExpiredModalDesc: "VIPサブスクリプションが終了しました。いつでも更新して全デバイスで広告なし・即時VIP特典を再開できます。",
+            vipExpiredModalSafeNote: "✅ ご安心ください：獲得したヒーロー、進行状況、最初の10ステージはすべての端末で永久に無料です！",
+            btnVipExpiredRenew: "👑 VIPを更新する",
+            btnVipExpiredLater: "あとで"
+        },
+        zh: {
+            gamepadConnectedToastSwapped: "🎮 {name} 已连接！（B: 跳跃 • X: 射击）",
+            btnVipBossPowerup: "⚡ VIP 强力首领增益重战 (+1 ♥ + 🛡 + 20% 伤害)",
+            vipExpiredModalTitle: "👑 您的 VIP 通行证已到期",
+            vipExpiredModalDesc: "您的 VIP 订阅已到期，可随时在下方续订，继续享受全设备零广告与即时特权。",
+            vipExpiredModalSafeNote: "✅ 请放心：您已解锁的英雄、存档进度以及前 10 个主线关卡在所有设备上均永久免费！",
+            btnVipExpiredRenew: "👑 立即续订 VIP",
+            btnVipExpiredLater: "以后再说"
+        },
+        ru: {
+            gamepadConnectedToastSwapped: "🎮 {name} подключён! (B: Прыжок • X: Огонь)",
+            btnVipBossPowerup: "⚡ VIP РЕВАНШ С УСИЛЕНИЕМ БОССА (+1 ♥ + 🛡 + 20% урона)",
+            vipExpiredModalTitle: "👑 Срок действия VIP Pass истёк",
+            vipExpiredModalDesc: "Ваша VIP-подписка закончилась. Вы можете продлить её в любой момент для игры без рекламы и мгновенных бонусов.",
+            vipExpiredModalSafeNote: "✅ Не волнуйтесь: все открытые герои, прогресс и первые 10 уровней кампании навсегда остаются бесплатными на любом устройстве!",
+            btnVipExpiredRenew: "👑 ПРОДЛИТЬ VIP",
+            btnVipExpiredLater: "Позже"
+        },
+        es: {
+            gamepadConnectedToastSwapped: "🎮 ¡{name} conectado! (B: Saltar • X: Disparar)",
+            btnVipBossPowerup: "⚡ REINTENTO IMPULSO VIP BOSS (+1 ♥ + 🛡 + 20% DAÑO)",
+            vipExpiredModalTitle: "👑 Tu Pase VIP ha finalizado",
+            vipExpiredModalDesc: "Tu suscripción VIP ha caducado. Puedes renovarla cuando quieras para seguir sin anuncios y con ventajas al instante.",
+            vipExpiredModalSafeNote: "✅ Tranquilo: todos tus héroes conseguidos, tu progreso y los primeros 10 niveles siguen gratis para siempre en todos tus dispositivos.",
+            btnVipExpiredRenew: "👑 RENOVAR VIP",
+            btnVipExpiredLater: "Más tarde"
+        },
+        fr: {
+            gamepadConnectedToastSwapped: "🎮 {name} connecté ! (B : Sauter • X : Tirer)",
+            btnVipBossPowerup: "⚡ REJOUER BOOST VIP BOSS (+1 ♥ + 🛡 + 20% DÉGÂTS)",
+            vipExpiredModalTitle: "👑 Votre Pass VIP a expiré",
+            vipExpiredModalDesc: "Votre abonnement VIP est terminé. Vous pouvez le renouveler à tout moment pour retrouver le jeu sans pub et vos bonus instantanés.",
+            vipExpiredModalSafeNote: "✅ Rassurez-vous : tous vos héros, votre progression et les 10 premiers niveaux restent gratuits à vie sur tous vos appareils !",
+            btnVipExpiredRenew: "👑 RENOUVELER VIP",
+            btnVipExpiredLater: "Plus tard"
+        },
+        it: {
+            gamepadConnectedToastSwapped: "🎮 {name} connesso! (B: Salta • X: Spara)",
+            btnVipBossPowerup: "⚡ RIPROVA BOOST VIP BOSS (+1 ♥ + 🛡 + 20% DANNO)",
+            vipExpiredModalTitle: "👑 Il tuo VIP Pass è scaduto",
+            vipExpiredModalDesc: "Il tuo abbonamento VIP è terminato. Puoi rinnovarlo quando vuoi per continuare senza pubblicità su tutti i dispositivi.",
+            vipExpiredModalSafeNote: "✅ Nessun problema: tutti gli eroi ottenuti, i progressi e i primi 10 livelli restano gratis per sempre su ogni dispositivo!",
+            btnVipExpiredRenew: "👑 RINNOVA VIP",
+            btnVipExpiredLater: "Più tardi"
+        }
+    };
+
     Object.keys(TV_CTRL_I18N).forEach((langCode) => {
         if (window.MARINEXT_BILLING_I18N && window.MARINEXT_BILLING_I18N[langCode]) {
             Object.assign(window.MARINEXT_BILLING_I18N[langCode], TV_CTRL_I18N[langCode]);
@@ -2404,16 +2488,28 @@
             Object.assign(window.MARINEXT_BILLING_I18N[langCode], VIP_ZERO_AD_V189_I18N[langCode]);
         }
     });
+    Object.keys(V1810_BILLING_I18N).forEach((langCode) => {
+        if (window.MARINEXT_BILLING_I18N && window.MARINEXT_BILLING_I18N[langCode]) {
+            Object.assign(window.MARINEXT_BILLING_I18N[langCode], V1810_BILLING_I18N[langCode]);
+        }
+    });
 
     window.getMarinextBillingText = function (lang, key, vars) {
         const cleanLang = (window.MARINEXT_BILLING_I18N && window.MARINEXT_BILLING_I18N[lang]) ? lang : "tr";
         const dict = window.MARINEXT_BILLING_I18N[cleanLang] || window.MARINEXT_BILLING_I18N.en;
-        let out = (dict && dict[key]) || (window.MARINEXT_BILLING_I18N.en && window.MARINEXT_BILLING_I18N.en[key]) || "";
-        if (vars && typeof vars === "object") {
-            Object.keys(vars).forEach((k) => {
-                out = out.replace(new RegExp("\\{" + k + "\\}", "g"), String(vars[k]));
+        const raw = (dict && dict[key]) || (window.MARINEXT_BILLING_I18N.en && window.MARINEXT_BILLING_I18N.en[key]);
+        const defaultLimit = (window.MARINEXT_BILLING_CONFIG && window.MARINEXT_BILLING_CONFIG.tvFreeLevelLimit) || 10;
+        const mergedVars = Object.assign({ limit: defaultLimit, next: defaultLimit + 1 }, (vars && typeof vars === "object") ? vars : {});
+        const applyVars = (str) => {
+            let out = String(str);
+            Object.keys(mergedVars).forEach((k) => {
+                out = out.replace(new RegExp("\\{" + k + "\\}", "g"), String(mergedVars[k]));
             });
+            return out;
+        };
+        if (Array.isArray(raw)) {
+            return raw.map((item) => applyVars(item));
         }
-        return out;
+        return raw ? applyVars(raw) : "";
     };
 })();
