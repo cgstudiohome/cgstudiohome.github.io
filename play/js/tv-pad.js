@@ -315,19 +315,19 @@
             if (res) return res;
         }
         const fallback = {
-            tvPadStatusWaiting: "📱 Bağlantı bekleniyor... Kodu telefona gir veya QR'ı okut.",
-            tvPadStatusHandshake: "🔄 Telefon algılandı, doğrudan LAN P2P kuruluyor...",
-            tvPadStatusConnectedP2P: "🟢 Bağlı (LAN P2P • {ms} ms)",
-            tvPadStatusConnectedRelay: "🟡 Bağlı (Bulut Yedek • {ms} ms)",
-            tvPadConnectedToast: "📱 Telefon Oyun Kolu Bağlandı ({mode})!",
-            tvPadDisconnectedToast: "📱 Telefon kumandası ayrıldı.",
-            tvPadStandbyToast: "📱 Telefon bağlantısı duraklatıldı — oyun bekletildi. Aynı kod ({code}) ile geri bağlanabilirsiniz.",
-            mobilePadStatusEnterCode: "TV ekranındaki 4 haneli kodu gir ve bağlan.",
-            mobilePadStatusConnecting: "🔄 TV'ye bağlanılıyor...",
-            mobilePadStatusConnected: "🟢 TV'ye Bağlı ({transport} • {ms} ms)",
-            mobilePadStatusError: "⚠️ Bu kodla aktif TV oturumu bulunamadı. TV ekranını kontrol et.",
-            mpadDisconnectedNotice: "⚠️ TV bağlantısı duraklatıldı. Aynı kodla veya yeniden bağlanarak devam edebilirsiniz.",
-            mpadReconnecting: "🔄 Aynı kodla yeniden bağlanılıyor ({code})..."
+            tvPadStatusWaiting: "📱 Waiting for phone... Enter the 4-digit PIN or scan the QR code.",
+            tvPadStatusHandshake: "🔄 Phone detected, setting up direct LAN P2P...",
+            tvPadStatusConnectedP2P: "🟢 Connected (LAN P2P • {ms} ms)",
+            tvPadStatusConnectedRelay: "🟡 Connected (Cloud Relay • {ms} ms)",
+            tvPadConnectedToast: "📱 Phone Controller Connected ({mode})!",
+            tvPadDisconnectedToast: "📱 Phone controller disconnected.",
+            tvPadStandbyToast: "📱 Phone link paused — game held safely. Reconnect with PIN {code}.",
+            mobilePadStatusEnterCode: "Enter the 4-digit code shown on your TV.",
+            mobilePadStatusConnecting: "🔄 Connecting to TV...",
+            mobilePadStatusConnected: "🟢 Connected to TV ({transport} • {ms} ms)",
+            mobilePadStatusError: "⚠️ No active TV session found for that code. Check your TV screen.",
+            mpadDisconnectedNotice: "⚠️ TV link paused. Reconnect with the same PIN to continue.",
+            mpadReconnecting: "🔄 Reconnecting with PIN ({code})..."
         };
         let out = fallback[key] || key;
         if (vars && typeof vars === "object") {
@@ -451,12 +451,12 @@
             setTxtIf("btn-mpad-kb-done", "mpadKbDoneBtn", true);
             const kbLbl = document.getElementById("mpad-kb-field-label");
             if (kbLbl && !this._clientKbOpen) {
-                const fieldVal = txt("mpadKbFieldLabel");
+                const fieldVal = this.clientTxt("mpadKbFieldLabel");
                 if (fieldVal && fieldVal !== "mpadKbFieldLabel") kbLbl.textContent = `⌨️ ${fieldVal}`;
             }
             const kbInp = document.getElementById("mpad-remote-kb-input");
             if (kbInp) {
-                const ph = txt("mpadKbPlaceholder");
+                const ph = this.clientTxt("mpadKbPlaceholder");
                 if (ph && ph !== "mpadKbPlaceholder") kbInp.setAttribute("placeholder", ph);
             }
             if (this.clientState === "idle") {
@@ -605,7 +605,7 @@
                     if (lbl && lbl.textContent) return lbl.textContent.replace(/\s+/g, " ").trim().slice(0, 64);
                 }
             } catch (e) {}
-            return String(el.getAttribute("aria-label") || el.getAttribute("placeholder") || el.id || "Metin").slice(0, 64);
+            return String(el.getAttribute("aria-label") || el.getAttribute("placeholder") || el.id || txt("mpadKbFieldLabel") || "Text").slice(0, 64);
         },
 
         positionTypingPill(el) {
@@ -1636,16 +1636,16 @@
                 inp.value = String(ctx.value || "").slice(0, maxL);
                 this._clientKbLastVal = inp.value;
             }
-            if (lbl) lbl.textContent = `⌨️ ${ctx.label || txt("mpadKbFieldLabel") || "TV Text Field"}`;
+            if (lbl) lbl.textContent = `⌨️ ${ctx.label || this.clientTxt("mpadKbFieldLabel") || "TV Text Field"}`;
             const btnOpen = document.getElementById("btn-mpad-open-kb");
-            if (btnOpen) btnOpen.textContent = txt("mpadKbOpenBtn") || "⌨️ Klavyeyi Aç";
+            if (btnOpen) btnOpen.textContent = this.clientTxt("mpadKbOpenBtn") || "⌨️ Open Keyboard";
             const btnClear = document.getElementById("btn-mpad-kb-clear");
-            if (btnClear) btnClear.textContent = txt("mpadKbClearBtn") || "🗑️ Temizle";
+            if (btnClear) btnClear.textContent = this.clientTxt("mpadKbClearBtn") || "🗑️ Clear";
             const btnCancel = document.getElementById("btn-mpad-kb-cancel");
-            if (btnCancel) btnCancel.textContent = txt("mpadKbCancelBtn") || "✕ İptal";
+            if (btnCancel) btnCancel.textContent = this.clientTxt("mpadKbCancelBtn") || "✕ Cancel";
             const btnDone = document.getElementById("btn-mpad-kb-done");
-            if (btnDone) btnDone.textContent = txt("mpadKbDoneBtn") || "✓ TAMAM";
-            inp.placeholder = txt("mpadKbPlaceholder") || "";
+            if (btnDone) btnDone.textContent = this.clientTxt("mpadKbDoneBtn") || "✓ DONE";
+            inp.placeholder = this.clientTxt("mpadKbPlaceholder") || "";
 
             this._clientKbOpen = true;
             overlay.classList.remove("hidden");
@@ -1726,18 +1726,18 @@
             const btnNext = document.getElementById("mpad-modal-next");
             const btnResume = document.getElementById("mpad-modal-resume");
 
-            if (btnRestart) btnRestart.textContent = this.clientTxt("mpadModalRestart") || "🔄 Baştan Oyna";
-            if (btnMap) btnMap.textContent = this.clientTxt("mpadModalMap") || "🗺️ Harita";
-            if (btnNext) btnNext.textContent = this.clientTxt("mpadModalNext") || "▶ Sonraki Bölüm";
-            if (btnResume) btnResume.textContent = this.clientTxt("mpadModalResume") || "▶ Devam Et";
+            if (btnRestart) btnRestart.textContent = this.clientTxt("mpadModalRestart") || "🔄 Restart";
+            if (btnMap) btnMap.textContent = this.clientTxt("mpadModalMap") || "🗺️ Map";
+            if (btnNext) btnNext.textContent = this.clientTxt("mpadModalNext") || "▶ Next Level";
+            if (btnResume) btnResume.textContent = this.clientTxt("mpadModalResume") || "▶ Resume";
             const sizeBtn = document.getElementById("btn-mpad-size-toggle");
-            if (sizeBtn) sizeBtn.textContent = this.clientTxt("mpadSizeBtn") || "🎛️ Boyut";
+            if (sizeBtn) sizeBtn.textContent = this.clientTxt("mpadSizeBtn") || "🎛️ Size";
             const sizeTitle = document.getElementById("mpad-size-title");
-            if (sizeTitle) sizeTitle.textContent = this.clientTxt("mpadSizeTitle") || "🎮 Oyun Tuşları & Dokunma Alanı";
+            if (sizeTitle) sizeTitle.textContent = this.clientTxt("mpadSizeTitle") || "🎮 Controller Size & Touch Area";
             const sizeReset = document.getElementById("btn-mpad-size-reset");
-            if (sizeReset) sizeReset.textContent = this.clientTxt("mpadSizeReset") || "↺ Sıfırla";
+            if (sizeReset) sizeReset.textContent = this.clientTxt("mpadSizeReset") || "↺ Reset";
             const sizeDone = document.getElementById("btn-mpad-size-done");
-            if (sizeDone) sizeDone.textContent = this.clientTxt("mpadSizeDone") || "✓ Tamam";
+            if (sizeDone) sizeDone.textContent = this.clientTxt("mpadSizeDone") || "✓ Done";
             this.updateMobileRelayWarningUI();
 
             const showRestart = Boolean(ma && ma.restart);
@@ -1766,7 +1766,7 @@
             this._clientTextInputCtx = ti;
             const kbBtn = document.getElementById("btn-mpad-open-kb");
             if (kbBtn) {
-                kbBtn.textContent = txt("mpadKbOpenBtn") || "⌨️ Klavyeyi Aç";
+                kbBtn.textContent = this.clientTxt("mpadKbOpenBtn") || "⌨️ Open Keyboard";
                 kbBtn.classList.toggle("hidden", !ti);
             }
             if (!ti) {
@@ -1793,7 +1793,7 @@
             const valid = Boolean(this._clientLastCode && /^[0-9]{4}$/.test(this._clientLastCode) && this.clientState !== "connected");
             btn.classList.toggle("hidden", !valid);
             if (valid) {
-                btn.textContent = this.clientTxt("mpadReconnectBtn", { code: this._clientLastCode }) || `🔄 Yeniden Bağlan (${this._clientLastCode})`;
+                btn.textContent = this.clientTxt("mpadReconnectBtn", { code: this._clientLastCode }) || `🔄 Reconnect (${this._clientLastCode})`;
             }
         },
 
@@ -1830,7 +1830,7 @@
             this.setMobileSizePanelOpen(false);
             this.syncAllLocalizedLabels();
             const wifiTxt = document.getElementById("mpad-wifi-text");
-            if (wifiTxt) wifiTxt.textContent = txt("mpadWifiWarn");
+            if (wifiTxt) wifiTxt.textContent = this.clientTxt("mpadWifiWarn");
             this.updateMobileReconnectUI();
             this.updateMobileRelayWarningUI();
             this.applyMobileClientContext({ mode: "menu", fire: false, dash: false, slam: false, slow: false, modalActions: null });
@@ -1935,11 +1935,11 @@
             const code = String(codeRaw || "").replace(/\D/g, "").slice(0, 4);
             const isAuto = Boolean(opts && opts.isAutoReconnect);
             if (code.length !== 4) {
-                this.setMobileStatus(txt("mobilePadStatusError"));
+                this.setMobileStatus(this.clientTxt("mobilePadStatusError"));
                 return;
             }
             if (typeof navigator !== "undefined" && navigator.onLine === false) {
-                this.setMobileStatus(txt("mpadOfflineErr") || txt("mpadWifiWarn"));
+                this.setMobileStatus(this.clientTxt("mpadOfflineErr") || this.clientTxt("mpadWifiWarn"));
                 return;
             }
             this._clientManualDisconnect = false;
@@ -1952,7 +1952,7 @@
             this.clientCode = code;
             this.clientState = "connecting";
             this.renderMobileClientUI();
-            this.setMobileStatus(isAuto ? (this.clientTxt("mpadReconnecting", { code }) || txt("mobilePadStatusConnecting")) : txt("mobilePadStatusConnecting"));
+            this.setMobileStatus(isAuto ? (this.clientTxt("mpadReconnecting", { code }) || this.clientTxt("mobilePadStatusConnecting")) : this.clientTxt("mobilePadStatusConnecting"));
 
             try {
                 let res = await fetch(`${RTDB_PAD_BASE}/${code}.json`, { cache: "no-store" });
@@ -2015,7 +2015,7 @@
                                 const prevMs = Number(this.clientLatencyMs) || 45;
                                 this.clientLatencyMs = Math.round(prevMs * 0.7 + rawSample * 0.3);
                                 if (typeof this.setMobileStatus === "function") {
-                                    this.setMobileStatus(txt("mobilePadStatusConnected", { transport: "Cloud Relay", ms: this.clientLatencyMs }));
+                                    this.setMobileStatus(this.clientTxt("mobilePadStatusConnected", { transport: "Cloud Relay", ms: this.clientLatencyMs }));
                                 }
                                 const rawCtx = await cr.json();
                                 if (typeof rawCtx === "string" && rawCtx !== this._clientLastRelayCtxRaw) {
@@ -2049,7 +2049,7 @@
                                         const dt = ((typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now()) - t0;
                                         const rawSample = Math.max(15, Math.min(999, Math.round(dt + 28)));
                                         this.clientLatencyMs = Math.round((Number(this.clientLatencyMs) || 45) * 0.7 + rawSample * 0.3);
-                                        this.setMobileStatus(txt("mobilePadStatusConnected", { transport: "Cloud Relay", ms: this.clientLatencyMs }));
+                                        this.setMobileStatus(this.clientTxt("mobilePadStatusConnected", { transport: "Cloud Relay", ms: this.clientLatencyMs }));
                                     }
                                 }).catch(() => {});
                             }
@@ -2088,7 +2088,7 @@
                     pc.onconnectionstatechange = () => {
                         if (connTok !== this._clientConnectToken || this._clientPc !== pc) return;
                         if ((pc.connectionState === "failed" || pc.connectionState === "closed") && this.clientState === "connected" && this.clientTransport === "webrtc_lan") {
-                            this.disconnectMobileClient(false, txt("mpadDisconnectedNotice"));
+                            this.disconnectMobileClient(false, this.clientTxt("mpadDisconnectedNotice"));
                         }
                     };
 
@@ -2104,7 +2104,7 @@
                             const anyOpen = (this._clientPadCh && this._clientPadCh.readyState === "open") ||
                                 (this._clientCmdCh && this._clientCmdCh.readyState === "open");
                             if (!anyOpen && this.clientState === "connected" && this.clientTransport === "webrtc_lan") {
-                                this.disconnectMobileClient(false, txt("mpadDisconnectedNotice"));
+                                this.disconnectMobileClient(false, this.clientTxt("mpadDisconnectedNotice"));
                             }
                         };
                         ch.onmessage = (ev) => {
@@ -2115,7 +2115,7 @@
                                     this._clientLastPongAt = Date.now();
                                     const ms = Math.max(1, Date.now() - Number(msg.ts));
                                     this.clientLatencyMs = ms;
-                                    this.setMobileStatus(txt("mobilePadStatusConnected", { transport: "LAN P2P", ms }));
+                                    this.setMobileStatus(this.clientTxt("mobilePadStatusConnected", { transport: "LAN P2P", ms }));
                                     const rttCh = (this._clientCmdCh && this._clientCmdCh.readyState === "open")
                                         ? this._clientCmdCh
                                         : ((this._clientPadCh && this._clientPadCh.readyState === "open") ? this._clientPadCh : null);
@@ -2191,7 +2191,7 @@
                 this.renderMobileClientUI();
                 const isOfflineNow = (typeof navigator !== "undefined" && navigator.onLine === false);
                 if (isAuto && !(opts && opts._retried) && !this._clientManualDisconnect && !isOfflineNow) {
-                    this.setMobileStatus(this.clientTxt("mpadReconnecting", { code }) || txt("mobilePadStatusConnecting"));
+                    this.setMobileStatus(this.clientTxt("mpadReconnecting", { code }) || this.clientTxt("mobilePadStatusConnecting"));
                     setTimeout(() => {
                         if (!this._clientManualDisconnect && this.clientState === "idle" && this._clientLastCode === code) {
                             this.connectMobileClient(code, { isAutoReconnect: true, _retried: true });
@@ -2199,7 +2199,7 @@
                     }, 1800);
                     return;
                 }
-                this.setMobileStatus(isOfflineNow ? (txt("mpadOfflineErr") || txt("mpadWifiWarn")) : (txt("mpadNotFoundWifi") || txt("mobilePadStatusError")));
+                this.setMobileStatus(isOfflineNow ? (this.clientTxt("mpadOfflineErr") || this.clientTxt("mpadWifiWarn")) : (this.clientTxt("mpadNotFoundWifi") || this.clientTxt("mobilePadStatusError")));
             }
         },
 
@@ -2270,7 +2270,7 @@
                 if (targetCh) {
                     try { targetCh.send(json); } catch (e) {}
                 } else {
-                    this.disconnectMobileClient(false, txt("mpadDisconnectedNotice"));
+                    this.disconnectMobileClient(false, this.clientTxt("mpadDisconnectedNotice"));
                 }
             } else if (this.clientCode) {
                 fetch(`${RTDB_PAD_BASE}/${this.clientCode}.json`, {
@@ -2298,7 +2298,7 @@
             this.updateMobileRelayWarningUI();
             if (active) {
                 const trLbl = this.clientTransport === "webrtc_lan" ? "LAN P2P" : "Cloud Relay";
-                this.setMobileStatus(txt("mobilePadStatusConnected", { transport: trLbl, ms: this.clientLatencyMs || 12 }));
+                this.setMobileStatus(this.clientTxt("mobilePadStatusConnected", { transport: trLbl, ms: this.clientLatencyMs || 12 }));
             }
         },
 
