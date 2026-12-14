@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 89;
-const MARINEXT_APP_VERSION_NAME = "1.8.12";
+const MARINEXT_APP_VERSION_CODE = 90;
+const MARINEXT_APP_VERSION_NAME = "1.8.13";
 window.MARINEXT_APP_VERSION_CODE = MARINEXT_APP_VERSION_CODE;
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
@@ -1751,6 +1751,7 @@ class Game {
         this._externalUiTimer = null;
         this._modalOpenEpoch = 0;
         this._lastTvPadCtaLoggedEpoch = -1;
+        this._pendingStartAfterTutorial = null;
         this.pendingBossPowerUp = null;
         this._bossPowerUpDamageMult = 1;
         this.initBillingSystem();
@@ -1911,7 +1912,10 @@ class Game {
 
     initSplashIntro() {
         const splashEl = document.getElementById("screen-splash-intro");
-        if (!splashEl) return;
+        if (!splashEl) {
+            this.maybeShowFirstRunConsent();
+            return;
+        }
         const heroCanvas = document.getElementById("splashHeroCanvas");
         let splashAnimId = null;
 
@@ -1946,13 +1950,34 @@ class Game {
                 splashEl.classList.add("hidden");
                 splashEl.style.opacity = "";
                 if (splashAnimId) cancelAnimationFrame(splashAnimId);
-                if (window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
+                const openedConsent = this.maybeShowFirstRunConsent();
+                if (!openedConsent && window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
                     window.MarinextTvPad.scheduleStartupIntroCheck(900);
                 }
             }, 350);
         };
         splashEl.addEventListener("click", dismissSplash);
         setTimeout(dismissSplash, 1450);
+    }
+
+    maybeShowFirstRunConsent() {
+        try {
+            if (this.state === "playing" || this.state === "paused") return false;
+            const hasConsent = localStorage.getItem("marinext_privacy_consent_v1");
+            if (hasConsent) return false;
+            const fcModal = document.getElementById("screen-first-consent");
+            if (!fcModal) return false;
+            if (typeof window.applyMarinextExtendedUI === "function") {
+                window.applyMarinextExtendedUI(this);
+            }
+            fcModal.classList.remove("hidden");
+            if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                window.MarinextTV.scheduleFocusSync(60);
+            }
+            return true;
+        } catch (e) {
+            return false;
+        }
     }
 
     applyNativeDisplayMetricsFromBridge() {
@@ -4760,7 +4785,7 @@ class Game {
                     if (wasAlreadySelected && (this.isControllerNavMode() || isRapidSecondClick)) {
                         window.sfx.init();
                         this.isTrollMode = false;
-                        this.startLevel(idx, false, false);
+                        this.startCampaignLevelWithFirstTutorial(idx);
                         return;
                     }
                     this.isAct2Mode = false;
@@ -5196,6 +5221,13 @@ class Game {
         const termsScreen = document.getElementById("screen-terms");
         if (termsScreen && !termsScreen.classList.contains("hidden")) {
             termsScreen.classList.add("hidden");
+            return true;
+        }
+        const firstConsentScreen = document.getElementById("screen-first-consent");
+        if (firstConsentScreen && !firstConsentScreen.classList.contains("hidden")) {
+            if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                window.MarinextTV.scheduleFocusSync(40);
+            }
             return true;
         }
         const act2LockedScreen = document.getElementById("screen-act2-locked");
@@ -5643,7 +5675,7 @@ class Game {
                     this.openVipStore("tv_level_gate");
                     return;
                 }
-                this.startLevel(this.selectedLevel, false, false);
+                this.startCampaignLevelWithFirstTutorial(this.selectedLevel);
             }
         });
 
@@ -6394,6 +6426,7 @@ class Game {
                 localStorage.removeItem("marinext2100_save_v5_season1");
                 localStorage.removeItem("shadow_jumper_audio_v1");
                 localStorage.removeItem("marinext_privacy_consent_v1");
+                localStorage.removeItem("marinext_walkthrough_seen");
                 localStorage.removeItem("marinext2100_lb_cache_v5");
                 localStorage.removeItem("marinext2100_lb_cache_v6");
                 if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.clearLocalBackup === "function") {
@@ -6733,16 +6766,11 @@ class Game {
                 } catch (e) {}
                 const fcModal = document.getElementById("screen-first-consent");
                 if (fcModal) fcModal.classList.add("hidden");
-                // First-run walkthrough: open interactive guide for new players
-                const seenWalkthrough = localStorage.getItem("marinext_walkthrough_seen");
-                if (!seenWalkthrough) {
-                    setTimeout(() => {
-                        this.openTutorialModal(0);
-                    }, 250);
-                } else {
-                    if (window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
-                        window.MarinextTvPad.scheduleStartupIntroCheck(350);
-                    }
+                if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                    window.MarinextTV.scheduleFocusSync(60);
+                }
+                if (window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
+                    window.MarinextTvPad.scheduleStartupIntroCheck(350);
                 }
             });
         }
@@ -6935,6 +6963,7 @@ class Game {
                 if (settingsModal && !settingsModal.classList.contains("hidden")) {
                     settingsModal.classList.add("hidden");
                 }
+                this._pendingStartAfterTutorial = null;
                 this.openTutorialModal(0);
             });
         }
@@ -11159,18 +11188,7 @@ class Game {
         this.updateMapUI();
 
         // Check First-Run Privacy & Terms Consent
-        try {
-            const hasConsent = localStorage.getItem("marinext_privacy_consent_v1");
-            if (!hasConsent) {
-                const fcModal = document.getElementById("screen-first-consent");
-                if (fcModal) {
-                    if (typeof window.applyMarinextExtendedUI === "function") {
-                        window.applyMarinextExtendedUI(this);
-                    }
-                    fcModal.classList.remove("hidden");
-                }
-            }
-        } catch (e) {}
+        this.maybeShowFirstRunConsent();
 
         if (this.isTrollMode) {
             this.buildTrollTierFilterTabs();
@@ -12113,18 +12131,44 @@ class Game {
     // ============================================================================
     // 📖 INTERACTIVE WALKTHROUGH & TUTORIAL CONTROLLER
     // ============================================================================
+    shouldShowFirstPlayTutorial(levelIdx) {
+        if (Number(levelIdx) !== 0) return false;
+        try {
+            if (localStorage.getItem("marinext_walkthrough_seen")) return false;
+            const clearedFirst = (Number(this.unlockedLevels) > 1) ||
+                (Array.isArray(this.starsPerLevel) && (Number(this.starsPerLevel[0]) || 0) > 0);
+            if (clearedFirst) {
+                localStorage.setItem("marinext_walkthrough_seen", "true");
+                return false;
+            }
+        } catch (e) {}
+        return true;
+    }
+
+    startCampaignLevelWithFirstTutorial(levelIdx) {
+        if (this.shouldShowFirstPlayTutorial(levelIdx)) {
+            this._pendingStartAfterTutorial = { levelIdx: Number(levelIdx) || 0, isTroll: false, isAct2: false };
+            this.openTutorialModal(0);
+            return;
+        }
+        this.startLevel(levelIdx, false, false);
+    }
+
     openTutorialModal(stepIndex = 0) {
         this.tutorialCurrentStep = Math.max(0, stepIndex);
         const modal = document.getElementById("screen-tutorial");
         if (modal) {
             modal.classList.remove("hidden");
             this.renderTutorialStep();
+            if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                window.MarinextTV.scheduleFocusSync(60);
+            }
         }
     }
 
     renderTutorialStep() {
         const langCatalog = (window.MARINEXT_TUTORIAL_DATA && window.MARINEXT_TUTORIAL_DATA[this.lang]) || (window.MARINEXT_TUTORIAL_DATA && window.MARINEXT_TUTORIAL_DATA.en) || {};
-        const steps = (langCatalog.steps && Array.isArray(langCatalog.steps) && langCatalog.steps.length > 0)
+        const baseSteps = (langCatalog.steps && Array.isArray(langCatalog.steps) && langCatalog.steps.length > 0)
             ? langCatalog.steps
             : [
                 {
@@ -12152,6 +12196,13 @@ class Game {
                     desc: "Hareketli asansör kabinine binerek gizli yeraltı sektörlerine inin ve Görev Yıldızlarını toplayın!"
                 }
             ];
+        const isTv = this.isAndroidTvMode();
+        const tvOverrideSteps = isTv && window.MARINEXT_TUTORIAL_TV_STEPS
+            ? (window.MARINEXT_TUTORIAL_TV_STEPS[this.lang] || window.MARINEXT_TUTORIAL_TV_STEPS.en)
+            : null;
+        const steps = (Array.isArray(tvOverrideSteps) && tvOverrideSteps.length >= 3)
+            ? baseSteps.map((st, idx) => (idx < 3 && tvOverrideSteps[idx]) ? tvOverrideSteps[idx] : st)
+            : baseSteps;
 
         this.tutorialCurrentStep = Math.max(0, Math.min(this.tutorialCurrentStep, steps.length - 1));
         const step = steps[this.tutorialCurrentStep] || steps[0];
@@ -12246,7 +12297,15 @@ class Game {
 
             let visualSnippet = "";
             if (this.tutorialCurrentStep === 0) {
-                visualSnippet = `
+                visualSnippet = isTv
+                    ? `
+                    <div style="display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:10px; margin-top:10px; background:rgba(0,0,0,0.35); padding:8px 12px; border-radius:8px; border:1px dashed rgba(0,242,254,0.4);">
+                        <span style="background:rgba(0,242,254,0.18); border:1.5px solid #00f2fe; color:#00f2fe; padding:6px 14px; border-radius:6px; font-weight:800; font-size:12.5px;">📺 D-PAD ◀ ▶</span>
+                        <span style="color:#ffd166; font-size:16px;">⇄</span>
+                        <span style="color:#94a3b8; font-size:12px; font-weight:700; background:rgba(255,255,255,0.08); padding:5px 9px; border-radius:4px;">🎮 STICK / 📱 PAD</span>
+                    </div>
+                `
+                    : `
                     <div style="display:flex; justify-content:center; align-items:center; gap:10px; margin-top:10px; background:rgba(0,0,0,0.35); padding:8px 12px; border-radius:8px; border:1px dashed rgba(0,242,254,0.4);">
                         <span style="background:rgba(0,242,254,0.18); border:1.5px solid #00f2fe; color:#00f2fe; padding:6px 14px; border-radius:6px; font-weight:800; font-size:12.5px;">${vLab.leftRight}</span>
                         <span style="color:#ffd166; font-size:16px;">⇄</span>
@@ -12254,9 +12313,10 @@ class Game {
                     </div>
                 `;
             } else if (this.tutorialCurrentStep === 1) {
+                const tvJumpChip = isTv ? `📺 ▲ / 🎮 A • ${vLab.jump}` : vLab.jump;
                 visualSnippet = `
                     <div style="display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px; background:rgba(0,0,0,0.35); padding:8px 12px; border-radius:8px; border:1px dashed rgba(6,214,160,0.4);">
-                        <span style="background:rgba(6,214,160,0.18); border:1.5px solid #06d6a0; color:#06d6a0; padding:6px 12px; border-radius:6px; font-weight:800; font-size:12.5px;">${vLab.jump}</span>
+                        <span style="background:rgba(6,214,160,0.18); border:1.5px solid #06d6a0; color:#06d6a0; padding:6px 12px; border-radius:6px; font-weight:800; font-size:12.5px;">${tvJumpChip}</span>
                         <span style="color:#ffd166; font-size:14px;">➔ ${vLab.wallTouch} ➔</span>
                         <span style="background:rgba(255,42,133,0.18); border:1.5px solid #ff2a85; color:#ff2a85; padding:6px 12px; border-radius:6px; font-weight:800; font-size:12.5px;">${vLab.wallBounce}</span>
                     </div>
@@ -12297,6 +12357,9 @@ class Game {
             prevBtn.textContent = langCatalog.prevBtn || "◀ Geri";
             prevBtn.disabled = this.tutorialCurrentStep === 0;
             prevBtn.style.opacity = this.tutorialCurrentStep === 0 ? "0.4" : "1";
+            if (prevBtn.disabled && document.activeElement === prevBtn && window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                window.MarinextTV.scheduleFocusSync(30);
+            }
         }
 
         const nextBtn = document.getElementById("btn-tutorial-next");
@@ -12320,6 +12383,15 @@ class Game {
         } catch (e) {}
         const modal = document.getElementById("screen-tutorial");
         if (modal) modal.classList.add("hidden");
+        const pending = this._pendingStartAfterTutorial;
+        this._pendingStartAfterTutorial = null;
+        if (pending && Number.isFinite(pending.levelIdx)) {
+            this.startLevel(pending.levelIdx, Boolean(pending.isTroll), Boolean(pending.isAct2));
+            return;
+        }
+        if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+            window.MarinextTV.scheduleFocusSync(60);
+        }
         if (window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
             window.MarinextTvPad.scheduleStartupIntroCheck(350);
         }
