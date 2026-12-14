@@ -804,7 +804,7 @@
                 return;
             }
             if (!this._hostRelayTimer) {
-                this._hostRelayTimer = setInterval(() => this.pollHostRelay(code, token), 110);
+                this._hostRelayTimer = setInterval(() => this.pollHostRelay(code, token), 200);
             }
         },
 
@@ -1457,6 +1457,7 @@
                 const raw = await res.json();
                 if (!raw || typeof raw !== "string") return;
                 const msg = JSON.parse(raw);
+                if (msg && msg.t === "bye" && msg.ts && Number(msg.ts) < (this._hostConnectedAt || 0)) return;
                 if (msg && msg.t !== "bye" && msg.seq && msg.seq === this._hostLastRelaySeq) return;
                 if (msg && msg.seq) this._hostLastRelaySeq = msg.seq;
                 this.handleIncomingPadPayload(msg, null);
@@ -1478,36 +1479,31 @@
                 }
                 return;
             }
-            if (msg.t === "rtt") {
+            if (msg.t === "rtt" || (typeof msg.rttMs === "number" && msg.rttMs > 0)) {
+                const isRttPacket = msg.t === "rtt";
+                const rawRtt = isRttPacket ? msg.ms : msg.rttMs;
                 const prevMs = Number(this.hostLatencyMs) || 0;
-                const nextMs = Math.max(1, Math.round(Number(msg.ms) || 0));
-                this.hostLatencyMs = nextMs;
-                const padModal = document.getElementById("screen-tv-pad");
-                if (padModal && !padModal.classList.contains("hidden")) {
-                    this.renderHostModalUI();
+                const nextMs = Math.max(1, Math.round(Number(rawRtt) || 0));
+                if (nextMs > 0) {
+                    this.hostLatencyMs = nextMs;
+                    if (isRttPacket) {
+                        const padModal = document.getElementById("screen-tv-pad");
+                        if (padModal && !padModal.classList.contains("hidden")) {
+                            this.renderHostModalUI();
+                        }
+                    }
+                    const prevWarn = prevMs >= 180;
+                    const nextWarn = prevWarn ? nextMs > 150 : nextMs >= 180;
+                    const warnChanged = prevWarn !== nextWarn;
+                    const nowMs = Date.now();
+                    const isPlayingNow = Boolean(window.game && window.game.state === "playing");
+                    const allowHudSync = !isPlayingNow || !this._lastHudRttSyncAt || (nowMs - this._lastHudRttSyncAt) >= 2500;
+                    if (allowHudSync && window.game && typeof window.game.syncInputModeHUD === "function" && (warnChanged || Math.abs(nextMs - prevMs) >= 10)) {
+                        this._lastHudRttSyncAt = nowMs;
+                        window.game.syncInputModeHUD();
+                    }
                 }
-                const nowMs = Date.now();
-                const crossedWarn = (prevMs >= 120) !== (nextMs >= 120);
-                const isPlayingNow = Boolean(window.game && window.game.state === "playing");
-                const allowHudSync = !isPlayingNow || crossedWarn || !this._lastHudRttSyncAt || (nowMs - this._lastHudRttSyncAt) >= 2500;
-                if (allowHudSync && window.game && typeof window.game.syncInputModeHUD === "function" && (crossedWarn || Math.abs(nextMs - prevMs) >= 8)) {
-                    this._lastHudRttSyncAt = nowMs;
-                    window.game.syncInputModeHUD();
-                }
-                return;
-            }
-            if (typeof msg.rttMs === "number" && msg.rttMs > 0) {
-                const prevMs = Number(this.hostLatencyMs) || 0;
-                const nextMs = Math.max(1, Math.round(msg.rttMs));
-                this.hostLatencyMs = nextMs;
-                const nowMs = Date.now();
-                const crossedWarn = (prevMs >= 120) !== (nextMs >= 120);
-                const isPlayingNow = Boolean(window.game && window.game.state === "playing");
-                const allowHudSync = !isPlayingNow || crossedWarn || !this._lastHudRttSyncAt || (nowMs - this._lastHudRttSyncAt) >= 2500;
-                if (allowHudSync && window.game && typeof window.game.syncInputModeHUD === "function" && (crossedWarn || Math.abs(nextMs - prevMs) >= 10)) {
-                    this._lastHudRttSyncAt = nowMs;
-                    window.game.syncInputModeHUD();
-                }
+                if (isRttPacket) return;
             }
             if (msg.t === "bye") {
                 this.stopHostSession(true);
@@ -2145,8 +2141,8 @@
                             body: JSON.stringify({ reconnectReq: Date.now(), updatedAt: Date.now() })
                         });
                     } catch (e) {}
-                    for (let attempt = 0; attempt < 4; attempt++) {
-                        await new Promise((r) => setTimeout(r, 900));
+                    for (let attempt = 0; attempt < 6; attempt++) {
+                        await new Promise((r) => setTimeout(r, 1000));
                         if (connTok !== this._clientConnectToken) return;
                         try {
                             res = await fetch(`${RTDB_PAD_BASE}/${code}.json`, { cache: "no-store" });
@@ -2238,7 +2234,7 @@
                             if (this._clientHeld.l || this._clientHeld.r || this._clientHeld.j) {
                                 this.sendMobilePadState(null);
                             }
-                        }, 280);
+                        }, 380);
                     }
                 };
 
