@@ -38,6 +38,7 @@
         _remoteLastDirAt: 0,
         _remoteDirDownAt: Object.create(null),
         _remotePulseSamples: [],
+        _remoteConsecShortPulses: 0,
         _remoteSustainedHoldSeen: false,
         _remoteTransport: "",
         _irBridgeDir: 0,
@@ -142,6 +143,15 @@
             this.isTvMode = this.detectTvEnvironment();
             if (this.isTvMode) {
                 this.inputMode = "tv_remote";
+                if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.isBtRemoteConfirmed === "function") {
+                    try {
+                        if (window.MarinextCloudBridge.isBtRemoteConfirmed()) {
+                            this._remoteSustainedHoldSeen = true;
+                            this._remoteTransport = "tv_bt_dpad";
+                            this._padTransport = "tv_bt_dpad";
+                        }
+                    } catch (e) {}
+                }
                 const applyTvBodyClass = () => {
                     if (document.body) {
                         document.body.classList.add("tv-mode");
@@ -527,6 +537,26 @@
             if (this.inputMode !== "tv_remote") return false;
             if (dir !== 1 && dir !== -1) return false;
             return this._remoteLastDir === dir && (Date.now() - (this._remoteLastDirAt || 0)) <= windowMs;
+        },
+
+        confirmBtRemote() {
+            const prev = this._remoteTransport;
+            this._remoteSustainedHoldSeen = true;
+            this._remoteConsecShortPulses = 0;
+            this._remotePulseSamples.length = 0;
+            this._remoteTransport = "tv_bt_dpad";
+            this._padTransport = "tv_bt_dpad";
+            this._irBridgeDir = 0;
+            this._irBridgeUntil = 0;
+            if (prev !== "tv_bt_dpad") {
+                const game = window.game;
+                if (game && typeof game.syncInputModeHUD === "function") {
+                    game.syncInputModeHUD(this.inputMode);
+                }
+                if (game && typeof game.syncAnalyticsUserProperties === "function") {
+                    game.syncAnalyticsUserProperties();
+                }
+            }
         },
 
         clearRuntimeInputs(graceMs) {
@@ -972,6 +1002,9 @@
                     this.setInputMode("gamepad");
                 }
             } else if (this.isTvMode && sourceType === "tv_remote" && isDown && this.inputMode !== "phone_pad" && this.inputMode !== "app_pad") {
+                if (isRepeat && (rawKeyName === "DPAD_LEFT" || rawKeyName === "DPAD_RIGHT")) {
+                    this.confirmBtRemote();
+                }
                 if (this.inputMode !== "gamepad") {
                     this.setInputMode("tv_remote");
                 } else if (
@@ -1046,20 +1079,26 @@
                         delete this._remoteDirDownAt[keyName];
                         const dur = downAt > 0 ? Math.max(1, now - downAt) : 0;
                         const prevTransport = this._remoteTransport;
-                        if (dur >= 240) {
-                            this._remoteSustainedHoldSeen = true;
-                            this._remoteTransport = "tv_bt_dpad";
-                            this._padTransport = "tv_bt_dpad";
-                        } else if (dur > 0 && dur < 155) {
+                        if (dur >= 175) {
+                            this.confirmBtRemote();
+                        } else if (dur > 0 && dur <= 105) {
+                            this._remoteConsecShortPulses = (this._remoteConsecShortPulses || 0) + 1;
                             this._remotePulseSamples.push(dur);
                             if (this._remotePulseSamples.length > 5) this._remotePulseSamples.shift();
-                            if (!this._remoteSustainedHoldSeen && (this._remotePulseSamples.length >= 2 || dur < 115)) {
+                            if (
+                                (!this._remoteSustainedHoldSeen && this._remotePulseSamples.length >= 3) ||
+                                (this._remoteSustainedHoldSeen && this._remoteConsecShortPulses >= 4)
+                            ) {
+                                this._remoteSustainedHoldSeen = false;
                                 this._remoteTransport = "tv_ir_pulse";
                                 this._padTransport = "tv_ir_pulse";
                             }
-                        } else if (!this._remoteTransport && dur > 0) {
-                            this._remoteTransport = "tv_bt_dpad";
-                            this._padTransport = "tv_bt_dpad";
+                        } else if (dur > 105) {
+                            this._remoteConsecShortPulses = 0;
+                            if (!this._remoteTransport) {
+                                this._remoteTransport = "tv_bt_dpad";
+                                this._padTransport = "tv_bt_dpad";
+                            }
                         }
                         if (this._remoteTransport && this._remoteTransport !== prevTransport) {
                             if (game && typeof game.syncInputModeHUD === "function") {
@@ -1069,11 +1108,11 @@
                                 game.syncAnalyticsUserProperties();
                             }
                         }
-                        // Engage adaptive horizontal hold-bridge ONLY for IR pulse remotes (never for BT holds!)
+                        // Engage adaptive horizontal hold-bridge ONLY for confirmed IR pulse remotes (never for BT holds!)
                         const isIrRelease = Boolean(
                             this.tvRemoteAssistMode !== "classic" &&
                             !this._remoteSustainedHoldSeen &&
-                            (this._remoteTransport === "tv_ir_pulse" || (dur > 0 && dur < 115))
+                            this._remoteTransport === "tv_ir_pulse"
                         );
                         if (isIrRelease) {
                             const p = game && game.player;
@@ -1722,7 +1761,8 @@
             if (this._phonePadActive && window.MarinextTvPad && window.MarinextTvPad.hostState === "connected") {
                 const lastAct = Number(window.MarinextTvPad._hostLastActivityAt) || 0;
                 const pad = this._phonePadState;
-                if ((pad.left || pad.right || pad.jump) && lastAct > 0 && (now - lastAct) > 950) {
+                const padTimeoutMs = window.MarinextTvPad.hostTransport === "firebase_relay" ? 1800 : 1450;
+                if ((pad.left || pad.right || pad.jump) && lastAct > 0 && (now - lastAct) > padTimeoutMs) {
                     this._phonePadState = { left: false, right: false, jump: false };
                 }
             }
