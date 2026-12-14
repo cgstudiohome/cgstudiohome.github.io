@@ -440,6 +440,16 @@
             font-size: 12px;
             font-weight: 800;
         }
+        .conn-pill.is-relay {
+            background: rgba(245, 158, 11, 0.16);
+            border-color: rgba(245, 158, 11, 0.72);
+            color: #fde68a;
+        }
+        .conn-pill.is-high-rtt {
+            background: rgba(239, 68, 68, 0.18);
+            border-color: rgba(248, 113, 113, 0.78);
+            color: #fecaca;
+        }
         .top-actions {
             display: flex;
             align-items: center;
@@ -2294,8 +2304,14 @@
 
         function updateConnPill() {
             const d = I18N[lang];
-            const label = transport === "webrtc_lan" ? d.lan : d.cloud;
-            $("deck-conn-pill").textContent = `${label} • ${latencyMs} ms`;
+            const pill = $("deck-conn-pill");
+            const isRelay = transport === "firebase_relay";
+            const ms = Math.max(1, Math.round(Number(latencyMs) || (isRelay ? 45 : 10)));
+            const isHighRtt = isRelay && ms >= 120;
+            const label = isRelay ? d.cloud : d.lan;
+            pill.textContent = `${label} • ${ms} ms`;
+            pill.classList.toggle("is-relay", isRelay && !isHighRtt);
+            pill.classList.toggle("is-high-rtt", isHighRtt);
         }
 
         async function acquireWakeLock() {
@@ -2308,6 +2324,9 @@
 
         function sendPayload(evAction) {
             const obj = { t: evAction ? "e" : "s", l: held.l, r: held.r, j: held.j, seq: ++seq };
+            if (transport === "firebase_relay" && latencyMs > 0) {
+                obj.rttMs = Math.max(1, Math.round(latencyMs));
+            }
             if (evAction) {
                 obj.ev = evAction;
                 obj.eid = ++eventId;
@@ -2517,8 +2536,13 @@
                         relayCtxTimer = setInterval(async () => {
                             if (connTok !== connectToken || state !== "connected" || transport !== "firebase_relay" || !sessionCode) return;
                             try {
+                                const t0 = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
                                 const cr = await fetch(`${RTDB_BASE}/${sessionCode}/hostCtx.json`, { cache: "no-store" });
+                                const dt = ((typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now()) - t0;
                                 if (!cr.ok || connTok !== connectToken) return;
+                                const rawSample = Math.max(15, Math.min(999, Math.round(dt + 28)));
+                                latencyMs = Math.round((Number(latencyMs) || 45) * 0.7 + rawSample * 0.3);
+                                updateConnPill();
                                 const rawCtx = await cr.json();
                                 if (typeof rawCtx === "string" && rawCtx !== lastAppliedCtxRaw) {
                                     lastAppliedCtxRaw = rawCtx;
@@ -2536,13 +2560,23 @@
                             if (openCh) {
                                 try { openCh.send(JSON.stringify({ t: "ping", ts: Date.now() })); } catch (e) {}
                             } else if (transport === "firebase_relay" && sessionCode && (pingTick++ % 2 === 0)) {
+                                if (held.l || held.r || held.j) return;
+                                const t0 = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+                                const curRtt = Math.max(15, Math.round(Number(latencyMs) || 45));
                                 fetch(`${RTDB_BASE}/${sessionCode}.json`, {
                                     method: "PATCH",
                                     headers: { "Content-Type": "application/json" },
                                     body: JSON.stringify({
-                                        relay: JSON.stringify({ t: "ping", ts: Date.now(), seq: ++seq }),
+                                        relay: JSON.stringify({ t: "ping", ts: Date.now(), rttMs: curRtt, seq: ++seq }),
                                         updatedAt: Date.now()
                                     })
+                                }).then((r) => {
+                                    if (r && r.ok && connTok === connectToken && transport === "firebase_relay") {
+                                        const dt = ((typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now()) - t0;
+                                        const rawSample = Math.max(15, Math.min(999, Math.round(dt + 28)));
+                                        latencyMs = Math.round((Number(latencyMs) || 45) * 0.7 + rawSample * 0.3);
+                                        updateConnPill();
+                                    }
                                 }).catch(() => {});
                             }
                         }, 1400);
