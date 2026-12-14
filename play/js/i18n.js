@@ -4860,7 +4860,7 @@ window.MARINEXT_TUTORIAL_DATA = {
         "btnSettingsTutorial": "📖 Başlangıç Kılavuzu & Rehberi İncele",
         "steps": [
             {
-                "badge": "Haraket ve Koşma",
+                "badge": "Hareket ve Koşma",
                 "icon": "🏃‍♂️",
                 "title": "Sol ve Sağ Hareket Tuşları",
                 "desc": "Ekranın sol altındaki <strong>◀ Sol</strong> ve <strong>▶ Sağ</strong> dokunmatik butonlarıyla kahramanınızı yönlendirebilirsiniz. Klavye ile oynuyorsanız <strong>A / D</strong> tuşlarını da kullanabilirsiniz."
@@ -5213,6 +5213,189 @@ window.MARINEXT_TUTORIAL_DATA = {
             }
         ]
     }
+};
+
+window.MARINEXT_TUTORIAL_TV_STEPS = {
+    "tr": [
+        {
+            "badge": "TV Kumanda & Oyun Kolu",
+            "icon": "🕹️",
+            "title": "Sağ ve Sol Hareket Tuşları",
+            "desc": "TV kumandasının <strong>◀ Sol / ▶ Sağ</strong> yön tuşları, Bluetooth/USB gamepad yön/analog çubuğu veya kablosuz <strong>Telefon Oyun Kolu</strong> ile kahramanınızı yönlendirin."
+        },
+        {
+            "badge": "Zıplama & Duvar Sıçraması",
+            "icon": "🧗‍♂️",
+            "title": "Yüksek Zıplama & Duvardan Sekme",
+            "desc": "TV kumandasında <strong>▲ Yukarı / OK</strong>, gamepad'de <strong>A</strong> veya Telefon Kolunda <strong>▲ Zıpla</strong> tuşuna basın. Dik duvara değer değmez tekrar zıplayarak yukarı tırmanın!"
+        },
+        {
+            "badge": "Gizemli Bloklar & Saldırı",
+            "icon": "📦",
+            "title": "[?] Blokları & 🔥 Ateş Topu",
+            "desc": "Sarı <strong>[?]</strong> bloklarına alttan vurarak <strong>🔥 Ateş Topu</strong>, <strong>🛡️ Kalkan</strong> ve <strong>⚡ Hız</strong> kazanın. Ateş etmek için TV kumandasında <strong>OK / ▼</strong>, gamepad'de <strong>X / Y / B</strong> veya Telefon Kolunda <strong>🔥</strong> kullanın!"
+        }
+    ],
+    "en": [
+        {
+            "badge": "TV Remote & Gamepad",
+            "icon": "🕹️",
+            "title": "Left & Right Movement",
+            "desc": "Steer your hero with your TV remote's <strong>◀ Left / ▶ Right</strong> D-Pad, a Bluetooth/USB gamepad stick, or the wireless <strong>Phone Controller</strong>."
+        },
+        {
+            "badge": "Jump & Wall Bounce",
+            "icon": "🧗‍♂️",
+            "title": "High Jumps & Wall Bouncing",
+            "desc": "Press <strong>▲ Up / OK</strong> on your TV remote, <strong>A</strong> on your gamepad, or <strong>▲ Jump</strong> on the Phone Controller. Tap jump again upon touching a wall to climb!"
+        },
+        {
+            "badge": "Mystery Blocks & Attacks",
+            "icon": "📦",
+            "title": "[?] Blocks & 🔥 Fireball",
+            "desc": "Hit yellow <strong>[?]</strong> blocks from below for <strong>🔥 Fireballs</strong>, <strong>🛡️ Shields</strong>, and <strong>⚡ Speed</strong>. Fire with TV remote <strong>OK / ▼</strong>, gamepad <strong>X / Y / B</strong>, or Phone Controller <strong>🔥</strong>!"
+        }
+    ],
+    "ko": [
+        {
+            "badge": "TV 리모컨 & 게임패드",
+            "icon": "🕹️",
+            "title": "좌우 이동 조작",
+            "desc": "TV 리모컨의 <strong>◀ 왼쪽 / ▶ 오른쪽</strong> 방향 버튼, 블루투스/USB 게임패드 스틱 또는 무선 <strong>휴대폰 컨트롤러</strong>로 영웅을 이동하세요."
+        },
+        {
+            "badge": "점프 & 벽 점프",
+            "icon": "🧗‍♂️",
+            "title": "높이 점프 & 벽 차기",
+            "desc": "TV 리모컨 <strong>▲ 위 / OK</strong>, 게임패드 <strong>A</strong> 또는 휴대폰 컨트롤러 <strong>▲</strong> 버튼으로 점프하세요. 벽에 닿자마자 한 번 더 누르면 벽을 타고 오릅니다!"
+        },
+        {
+            "badge": "미스터리 블록 & 공격",
+            "icon": "📦",
+            "title": "[?] 블록 & 🔥 파이어볼",
+            "desc": "노란색 <strong>[?]</strong> 블록을 아래에서 쳐서 <strong>🔥 파이어볼</strong>, <strong>🛡️ 실드</strong>, <strong>⚡ 스피드</strong>를 얻으세요. 발사는 TV 리모컨 <strong>OK / ▼</strong>, 게임패드 <strong>X / Y / B</strong> 또는 <strong>🔥</strong> 버튼입니다!"
+        }
+    ],
+    "ja": [
+        {
+            "badge": "TVリモコン & ゲームパッド",
+            "icon": "🕹️",
+            "title": "左右の移動操作",
+            "desc": "TVリモコンの <strong>◀ 左 / ▶ 右</strong> 十字キー、Bluetooth/USBゲームパッドのスティック、またはワイヤレスの<strong>スマホコントローラー</strong>でキャラクターを操作できます。"
+        },
+        {
+            "badge": "ジャンプ & 壁キック",
+            "icon": "🧗‍♂️",
+            "title": "大ジャンプ & 壁キック",
+            "desc": "TVリモコンの <strong>▲ 上 / OK</strong>、ゲームパッドの <strong>A</strong>、またはスマホコントローラーの <strong>▲</strong> でジャンプ！壁に触れた瞬間に再度押すと壁を登れます。"
+        },
+        {
+            "badge": "ハテナブロック & 攻撃",
+            "icon": "📦",
+            "title": "[?] ブロック & 🔥 ファイア攻撃",
+            "desc": "黄色の <strong>[?]</strong> ブロックを下から叩いて <strong>🔥 ファイア</strong>・<strong>🛡️ シールド</strong>・<strong>⚡ 加速</strong>を獲得！TVリモコンの <strong>OK / ▼</strong>、ゲームパッドの <strong>X / Y / B</strong>、または <strong>🔥</strong> で発射できます。"
+        }
+    ],
+    "zh": [
+        {
+            "badge": "电视遥控器与手柄",
+            "icon": "🕹️",
+            "title": "左右移动控制",
+            "desc": "使用电视遥控器 <strong>◀ 左 / ▶ 右</strong> 方向键、蓝牙/USB 游戏手柄摇杆，或无线<strong>手机手柄</strong>控制英雄移动。"
+        },
+        {
+            "badge": "跳跃与蹬墙跳",
+            "icon": "🧗‍♂️",
+            "title": "高跳与蹬墙攀爬",
+            "desc": "按电视遥控器 <strong>▲ 上 / OK</strong>、手柄 <strong>A</strong> 键或手机手柄 <strong>▲</strong> 跳跃。贴近墙壁时再次点击跳跃即可完成蹬墙跳！"
+        },
+        {
+            "badge": "神秘方块与攻击",
+            "icon": "📦",
+            "title": "[?] 方块与 🔥 火球",
+            "desc": "从下方顶撞黄色 <strong>[?]</strong> 方块获取 <strong>🔥 火球</strong>、<strong>🛡️ 护盾</strong> 与 <strong>⚡ 极速</strong>。按遥控器 <strong>OK / ▼</strong>、手柄 <strong>X / Y / B</strong> 或 <strong>🔥</strong> 键发射火球！"
+        }
+    ],
+    "ru": [
+        {
+            "badge": "ТВ-пульт и геймпад",
+            "icon": "🕹️",
+            "title": "Движение влево и вправо",
+            "desc": "Управляйте героем с помощью кнопок пульта <strong>◀ Влево / ▶ Вправо</strong>, стика Bluetooth/USB-геймпада или беспроводного <strong>Мобильного пульта</strong>."
+        },
+        {
+            "badge": "Прыжок и отскок от стены",
+            "icon": "🧗‍♂️",
+            "title": "Высокие прыжки и отскоки",
+            "desc": "Нажмите <strong>▲ Вверх / OK</strong> на ТВ-пульте, <strong>A</strong> на геймпаде или <strong>▲</strong> на мобильном пульте. Нажмите прыжок снова у стены, чтобы оттолкнуться!"
+        },
+        {
+            "badge": "Тайные блоки и атака",
+            "icon": "📦",
+            "title": "Блоки [?] и 🔥 Огненный шар",
+            "desc": "Ударьте жёлтый блок <strong>[?]</strong> снизу, чтобы получить <strong>🔥 Огненный шар</strong>, <strong>🛡️ Щит</strong> и <strong>⚡ Ускорение</strong>. Стреляйте кнопкой пульта <strong>OK / ▼</strong>, <strong>X / Y / B</strong> на геймпаде или <strong>🔥</strong>!"
+        }
+    ],
+    "it": [
+        {
+            "badge": "Telecomando TV & Gamepad",
+            "icon": "🕹️",
+            "title": "Movimento Destra e Sinistra",
+            "desc": "Guida l'eroe con le frecce <strong>◀ Sinistra / ▶ Destra</strong> del telecomando TV, con lo stick del gamepad Bluetooth/USB o con il <strong>Controller Telefono</strong>."
+        },
+        {
+            "badge": "Salto & Rimbalzo sul Muro",
+            "icon": "🧗‍♂️",
+            "title": "Salti Alti e Wall Jump",
+            "desc": "Premi <strong>▲ Su / OK</strong> sul telecomando, <strong>A</strong> sul gamepad o <strong>▲</strong> sul Controller Telefono. Tocca una parete e ripremi subito salto per arrampicarti!"
+        },
+        {
+            "badge": "Blocchi Misteriosi & Attacco",
+            "icon": "📦",
+            "title": "Blocchi [?] e 🔥 Palla di Fuoco",
+            "desc": "Colpisci dal basso i blocchi gialli <strong>[?]</strong> per ottenere <strong>🔥 Palle di Fuoco</strong>, <strong>🛡️ Scudi</strong> e <strong>⚡ Velocità</strong>. Spara con <strong>OK / ▼</strong> sul telecomando, <strong>X / Y / B</strong> sul gamepad o <strong>🔥</strong>!"
+        }
+    ],
+    "es": [
+        {
+            "badge": "Mando TV y Gamepad",
+            "icon": "🕹️",
+            "title": "Movimiento Izquierda y Derecha",
+            "desc": "Controla a tu héroe con las flechas <strong>◀ Izquierda / ▶ Derecha</strong> del mando de TV, el stick de tu gamepad Bluetooth/USB o el <strong>Mando Móvil</strong>."
+        },
+        {
+            "badge": "Salto y Rebote en Pared",
+            "icon": "🧗‍♂️",
+            "title": "Saltos Altos y Wall Jump",
+            "desc": "Pulsa <strong>▲ Arriba / OK</strong> en el mando TV, <strong>A</strong> en el gamepad o <strong>▲</strong> en el Mando Móvil. ¡Al tocar una pared, vuelve a saltar para impulsarte arriba!"
+        },
+        {
+            "badge": "Bloques [?] y Ataque",
+            "icon": "📦",
+            "title": "Bloques [?] y 🔥 Bola de Fuego",
+            "desc": "Golpea los bloques amarillos <strong>[?]</strong> desde abajo para conseguir <strong>🔥 Bolas de Fuego</strong>, <strong>🛡️ Escudos</strong> y <strong>⚡ Velocidad</strong>. Dispara con <strong>OK / ▼</strong>, <strong>X / Y / B</strong> o <strong>🔥</strong>!"
+        }
+    ],
+    "fr": [
+        {
+            "badge": "Télécommande TV & Manette",
+            "icon": "🕹️",
+            "title": "Déplacement Gauche et Droite",
+            "desc": "Dirigez votre héros avec les flèches <strong>◀ Gauche / ▶ Droite</strong> de la télécommande TV, le stick de votre manette Bluetooth/USB ou la <strong>Manette Mobile</strong>."
+        },
+        {
+            "badge": "Saut et Rebond Mural",
+            "icon": "🧗‍♂️",
+            "title": "Sauts Hauts et Wall Jump",
+            "desc": "Appuyez sur <strong>▲ Haut / OK</strong> sur la télécommande, <strong>A</strong> sur la manette ou <strong>▲</strong> sur la Manette Mobile. Répétez le saut au contact d'un mur pour grimper !"
+        },
+        {
+            "badge": "Blocs Mystères [?] & Attaque",
+            "icon": "📦",
+            "title": "Blocs [?] et 🔥 Boule de Feu",
+            "desc": "Frappez les blocs jaunes <strong>[?]</strong> par-dessous pour obtenir <strong>🔥 Boules de Feu</strong>, <strong>🛡️ Boucliers</strong> et <strong>⚡ Vitesse</strong>. Tirez avec <strong>OK / ▼</strong>, <strong>X / Y / B</strong> ou <strong>🔥</strong> !"
+        }
+    ]
 };
 
     window.MARINEXT_PRIVACY_SUMMARIES = {
@@ -7798,123 +7981,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.12" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.13" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🚀 v1.8.12 — TV Güncelleme Bildirimi, Tabletop Modu & Birleşik VIP",
-        "subtitle": "Android TV'de otomatik sürüm güncelleme bildirimleri yenilendi; katlanabilir Tabletop modu, tüm cihazlarda birleşik VIP ve kusursuz kumanda uyumu bir arada!",
+        "title": "🚀 v1.8.13 — Kusursuz İlk Açılış, TV Rehberi & Otomatik Güncelleme",
+        "subtitle": "Kullanım şartları artık ilk açılışta yalnızca bir kez çıkar, başlangıç rehberi tam 1. Bölüme başlarken açılır ve Android TV'de kumandaya özel anlatım sunar!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "📺", "title": "Android TV Otomatik Güncelleme Bildirimi", "desc": "Yeni bir sürüm yayınlandığında Android TV kullanıcıları da telefon ve tabletlerdeki gibi doğrudan oyun içi güncelleme uyarısı alır." },
-            { "icon": "📱", "title": "Katlanabilir Telefonlarda Masaüstü (Tabletop) Modu", "desc": "Katlanabilir cihazınızı yarı açık koyduğunuzda oyun sahnesi otomatik olarak üst ekrana, dokunmatik kontroller ise menteşeden uzak alt ekrana yerleşir." },
-            { "icon": "👑", "title": "TV, Telefon ve Tablet Arasında Birleşik VIP & Ömür Boyu Haklar", "desc": "Aynı Google hesabıyla açtığınız tüm cihazlarda VIP ve Ömür Boyu ayrıcalıklarınız eksiksiz senkronize edilir; ilk 10 bölüm hep ücretsiz kalır." },
-            { "icon": "🕹️", "title": "Kumanda Geri Tuşu & 9 Dilde Telefon Kumandası", "desc": "Hatırlatma pencereleri TV Geri veya Gamepad B tuşuyla anında kapanır; Telefon Kumandasındaki tüm mesajlar aktif dilinizde gösterilir." },
-            { "icon": "⚡", "title": "Daha Güvenilir Kayıt & 120 FPS Akıcılık", "desc": "Çevrimdışı ve çevrimiçi geçişlerde reklam güvenliği ve bulut sıralaması güçlendirilerek her cihazda pürüzsüz 120 FPS deneyim sağlandı." }
+            { "icon": "🛡️", "title": "İlk Açılışta Tek Seferlik Kullanım Şartları", "desc": "Gizlilik ve kullanım şartları artık oyun ilk kez açıldığında hemen ve yalnızca bir kez sorulur; bölüm aralarında bir daha karşınıza çıkmaz." },
+            { "icon": "📖", "title": "Tam 1. Bölüme Başlarken Başlangıç Rehberi", "desc": "Kontrol tanıtımı 1. Bölüme ilk kez Oyna dediğinizde açılır ve rehberi bitirir bitirmez oyun doğrudan başlar." },
+            { "icon": "📺", "title": "Android TV'ye Özel 9 Dilde Kontrol Rehberi", "desc": "Android TV oyuncuları dokunmatik ekran yerine doğrudan TV kumandası, Gamepad ve Telefon Oyun Kolu anlatımını kendi dilinde görür." },
+            { "icon": "🔔", "title": "Android TV Otomatik Güncelleme & Tabletop Modu", "desc": "Android TV'de oyun içi sürüm güncelleme bildirimleri aktifleşir; katlanabilir telefonlarda yarı açık Tabletop modu desteklenir." },
+            { "icon": "👑", "title": "TV, Telefon ve Tablet Arasında Birleşik VIP", "desc": "Aynı Google hesabındaki tüm cihazlarda VIP ve Ömür Boyu haklarınız eşleşir; ilk 10 bölüm her zaman ücretsiz oynanır." }
         ]
     },
     "en": {
-        "title": "🚀 v1.8.12 — Android TV Update Alerts, Tabletop Mode & Unified VIP",
-        "subtitle": "Restored automatic in-app update notifications on Android TV alongside Foldable Tabletop play, unified Phone/Tablet/TV lifetime entitlements, and 9-language precision!",
+        "title": "🚀 v1.8.13 — Clean First Launch, TV Walkthrough & Update Alerts",
+        "subtitle": "Terms consent now appears once right at first launch, the beginner guide opens cleanly when starting Level 1, and Android TV displays remote & gamepad instructions!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "📺", "title": "Automatic Android TV Update Alerts", "desc": "Android TV players now reliably receive clean in-app update notifications when a new version goes live, matching phone and tablet alerts." },
-            { "icon": "📱", "title": "Foldable Tabletop Mode", "desc": "Rest your foldable half-open and the action cleanly frames on the top display while touch controls stay comfortably anchored on the lower half." },
-            { "icon": "👑", "title": "Unified Cross-Device VIP & Lifetime Access", "desc": "Eligible VIP and Lifetime ad-free unlocks sync seamlessly across Phone, Tablet, and Android TV on the same Google account, with Stages 1–10 always free." },
-            { "icon": "🕹️", "title": "TV Back Navigation & Phone Controller Localization", "desc": "Dismiss any notice or VIP reminder modal effortlessly with TV Back or Gamepad B, while remote keyboard prompts follow the active game language." },
-            { "icon": "⚡", "title": "Stronger Offline Reliability & 120 FPS Flow", "desc": "Improved startup stability and smoother transitions across mobile, foldable, tablet, and living-room screens." }
+            { "icon": "🛡️", "title": "One-Time First-Launch Terms Consent", "desc": "Privacy and terms approval now appears immediately on first app launch—never interrupting you later after returning from a stage." },
+            { "icon": "📖", "title": "Guided Tutorial Right Before Level 1", "desc": "The beginner walkthrough now opens the first time you tap Play on Level 1 and launches you straight into action once completed." },
+            { "icon": "📺", "title": "Dedicated 9-Language Android TV Guide", "desc": "Android TV players now see clear TV Remote, Gamepad, and Phone Controller instructions tailored for big screens in all 9 languages." },
+            { "icon": "🔔", "title": "Android TV Update Alerts & Foldable Tabletop", "desc": "Android TV players receive timely in-app update notifications, alongside half-open Foldable Tabletop play on large foldables." },
+            { "icon": "👑", "title": "Unified Cross-Device VIP & Lifetime Access", "desc": "Eligible VIP and Lifetime ad-free unlocks sync cleanly across Phone, Tablet, and Android TV on the same Google account, with Stages 1–10 always free." }
         ]
     },
     "ko": {
-        "title": "🚀 v1.8.12 — Android TV 업데이트 알림, 테이블탑 모드 & 통합 VIP",
-        "subtitle": "Android TV에서도 새 버전 인앱 업데이트 알림을 바로 받을 수 있으며 폴더블 테이블탑 모드와 통합 VIP 혜택을 제공합니다!",
+        "title": "🚀 v1.8.13 — 깔끔한 첫 실행 안내, TV 가이드 & 자동 업데이트",
+        "subtitle": "약관 동의는 앱 첫 실행 시 한 번만 표시되며, 초보자 가이드는 1단계 시작 직전에 열리고 Android TV에 맞는 리모컨·게임패드 안내를 제공합니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "📺", "title": "Android TV 자동 업데이트 알림 복구", "desc": "새 버전이 출시되면 휴대폰·태블릿과 마찬가지로 Android TV에서도 깔끔한 게임 내 업데이트 안내를 받을 수 있습니다." },
-            { "icon": "📱", "title": "폴더블 기기 테이블탑 모드 지원", "desc": "폴더블 폰을 반쯤 펼쳐 세워두면 상단 화면에 게임이 표시되고 하단 화면에 터치 버튼이 배치됩니다." },
-            { "icon": "👑", "title": "TV·휴대폰·태블릿 통합 VIP & 영구 혜택", "desc": "같은 Google 계정으로 로그인한 모든 기기에서 VIP 및 광고 제거 혜택이 연동되며 1–10 스테이지는 항상 무료입니다." },
-            { "icon": "🕹️", "title": "뒤로 가기 개선 & 폰 컨트롤러 언어 통일", "desc": "모든 팝업 화면에서 TV 뒤로 가기나 게임패드 B 버튼으로 바로 돌아갈 수 있고 원격 입력창 언어 혼선이 제거되었습니다." },
-            { "icon": "⚡", "title": "더 안정적인 오프라인 전환 & 120 FPS", "desc": "오프라인 및 온라인 전환 시에도 모든 기기에서 쾌적하고 부드러운 플레이를 유지합니다." }
+            { "icon": "🛡️", "title": "첫 실행 시 1회 약관 동의", "desc": "이용약관 및 개인정보 안내는 이제 앱을 처음 켤 때 딱 한 번 표시되며 스테이지 종료 후 갑자기 나타나지 않습니다." },
+            { "icon": "📖", "title": "1단계 시작 전 맞춤형 초보자 가이드", "desc": "처음으로 1단계를 시작할 때 가이드를 안내하며, 확인을 누르면 즉시 1단계가 시작됩니다." },
+            { "icon": "📺", "title": "Android TV 전용 9개 언어 조작 가이드", "desc": "Android TV에서는 터치 설명 대신 TV 리모컨, 게임패드, 휴대폰 컨트롤러 조작법이 선택된 언어로 표시됩니다." },
+            { "icon": "🔔", "title": "Android TV 업데이트 알림 & 폴더블 테이블탑", "desc": "Android TV에서도 새 버전 인앱 업데이트 알림을 바로 받을 수 있으며 폴더블 테이블탑 모드를 지원합니다." },
+            { "icon": "👑", "title": "TV·휴대폰·태블릿 통합 VIP & 영구 혜택", "desc": "같은 Google 계정의 모든 기기에서 VIP 및 광고 제거 혜택이 연동되며 1–10 스테이지는 항상 무료입니다." }
         ]
     },
     "ja": {
-        "title": "🚀 v1.8.12 — Android TV更新通知・テーブルトップ・全端末VIP連携",
-        "subtitle": "Android TVでのアプリ内アップデート通知が確実に届くようになり、折りたたみテーブルトップ対応と全端末VIP特典連携をさらに強化！",
+        "title": "🚀 v1.8.13 — 初回起動フロー改善・TV専用ガイド＆更新通知",
+        "subtitle": "利用規約の同意は初回起動時に1度だけ表示され、操作ガイドはステージ1開始前に表示、さらにAndroid TVではリモコン・ゲームパッド専用の解説に切り替わります！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "📺", "title": "Android TVの自動アップデート通知を最適化", "desc": "新バージョンの配信時、スマホやタブレットと同様にAndroid TVでもゲーム内の更新通知が確実に表示されるようになりました。" },
-            { "icon": "📱", "title": "折りたたみ端末 テーブルトップモード対応", "desc": "折りたたみスマホを半開きにすると上画面にゲーム映像、下画面に操作ボタンがヒンジを避けて配置されます。" },
-            { "icon": "👑", "title": "TV・スマホ・タブレット横断のVIP＆買い切り連携", "desc": "同じGoogleアカウントの全端末でVIPや広告非表示特典が連動し、1〜10面はいつでも無料です。" },
-            { "icon": "🕹️", "title": "戻る操作改善＆スマホコントローラー言語統一", "desc": "VIP案内ウィンドウも戻るキーやBボタンで閉じられ、リモートキーボード表記が選択中の言語に統一されました。" },
-            { "icon": "⚡", "title": "安定した起動と120FPSの快適性", "desc": "通信状況に関わらず軽快に起動し、全画面サイズで滑らかなアクションを楽しめます。" }
+            { "icon": "🛡️", "title": "初回起動時のワンタイム規約同意", "desc": "利用規約の確認はアプリの初回起動時にすぐ1度だけ表示され、ステージ帰還時に後から出ることはなくなりました。" },
+            { "icon": "📖", "title": "ステージ1開始時の操作チュートリアル", "desc": "初心者ガイドは初めてステージ1を遊ぶ直前に開き、完了するとそのまま自動的にゲームが始まります。" },
+            { "icon": "📺", "title": "Android TV向け9言語コントロールガイド", "desc": "Android TVではタッチ操作ではなく、TVリモコン・ゲームパッド・スマホコントローラーの操作案内が表示されます。" },
+            { "icon": "🔔", "title": "Android TV更新通知＆折りたたみテーブルトップ", "desc": "Android TVでの自動更新通知と、折りたたみ端末向けの半開きテーブルトップモードを搭載しています。" },
+            { "icon": "👑", "title": "TV・スマホ・タブレット横断VIP＆買い切り連携", "desc": "同一Googleアカウントの全端末でVIPや広告非表示が連動し、ステージ1〜10はいつでも無料で遊べます。" }
         ]
     },
     "zh": {
-        "title": "🚀 v1.8.12 — Android TV 更新提醒、悬停桌面模式与统一 VIP",
-        "subtitle": "全面修复 Android TV 应用内自动更新提示，同时带来折叠屏悬停桌面模式、跨设备 VIP 与广告移除互通以及纯净 9 语体验！",
+        "title": "🚀 v1.8.13 — 优化首次启动引导、TV 专属教程与更新提醒",
+        "subtitle": "使用条款现于首次打开应用时仅询问一次，新手教程会在首次进入第 1 关时弹出，Android TV 端也提供专属遥控器与手柄操作说明！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "📺", "title": "Android TV 自动更新提醒全面恢复", "desc": "新版本上线时，Android TV 玩家现在也能像手机和平板玩家一样及时收到游戏内更新提示。" },
-            { "icon": "📱", "title": "折叠屏悬停桌面模式", "desc": "将折叠屏设备半开摆放时，上屏专注显示游戏画面，触控按键与弹窗自动停靠在下屏并避开折痕。" },
-            { "icon": "👑", "title": "电视、手机与平板统一 VIP 与买断权益", "desc": "同一 Google 账号下的所有设备均可共享符合条件的 VIP 与免广告权益，前 10 关永远免费。" },
-            { "icon": "🕹️", "title": "遥控器返回键与手机手柄多语言统一", "desc": "任意提示弹窗均可用返回键或手柄 B 键关闭，手机手柄界面语言彻底跟随当前游戏语言。" },
-            { "icon": "⚡", "title": "更稳健的离线体验与 120 FPS 流畅度", "desc": "全面提升联网与离线启动稳定性，在各类屏幕上持久畅享丝滑体验。" }
+            { "icon": "🛡️", "title": "首次启动一次性条款确认", "desc": "隐私与使用条款现会在首次进入游戏时立即出现一次，不会在通关返回地图时突然弹出。" },
+            { "icon": "📖", "title": "首次开启第 1 关时呈现新手教程", "desc": "控制指南将在您首次点击游玩第 1 关时显示，确认后直接开始第 1 关冒险。" },
+            { "icon": "📺", "title": "Android TV 专属 9 国语言操作指引", "desc": "Android TV 玩家将看到贴合大屏的遥控器、游戏手柄及手机手柄操作说明。" },
+            { "icon": "🔔", "title": "Android TV 自动更新提醒与折叠屏桌面模式", "desc": "Android TV 可及时收到应用内更新提示，大屏折叠设备支持半开 Tabletop 悬停模式。" },
+            { "icon": "👑", "title": "跨设备统一 VIP 与买断权益", "desc": "同一 Google 账号下的手机、平板与电视可共享符合条件的 VIP 与免广告权益，前 10 关永久免费。" }
         ]
     },
     "ru": {
-        "title": "🚀 v1.8.12 — Уведомления об обновлениях на ТВ, Tabletop и единый VIP",
-        "subtitle": "На Android TV снова работают автоматические уведомления об обновлениях, плюс режим Tabletop для складных экранов и единый VIP!",
+        "title": "🚀 v1.8.13 — Идеальный первый запуск, гид для ТВ и обновления",
+        "subtitle": "Условия использования теперь запрашиваются сразу при первом запуске один раз, обучение открывается перед 1-м уровнем, а на Android TV показаны советы для пульта и геймпада!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "📺", "title": "Автоматические уведомления об обновлениях на Android TV", "desc": "При выходе новой версии владельцы Android TV снова вовремя получают удобное уведомление прямо в игре, как на телефонах и планшетах." },
-            { "icon": "📱", "title": "Режим Tabletop для складных смартфонов", "desc": "В полуоткрытом положении игра отображается на верхнем экране, а кнопки и меню аккуратно размещаются на нижнем." },
-            { "icon": "👑", "title": "Единые VIP и пожизненные права на всех устройствах", "desc": "Покупки и отключение рекламы синхронизируются между ТВ, смартфоном и планшетом, а 1–10 уровни всегда бесплатны." },
-            { "icon": "🕹️", "title": "Кнопка «Назад» на ТВ и точный язык на мобильном пульте", "desc": "Окно напоминания VIP закрывается кнопкой «Назад» или B, а удалённая клавиатура всегда говорит на языке игры." },
-            { "icon": "⚡", "title": "Повышенная стабильность и 120 FPS", "desc": "Более надёжный запуск в сети и офлайн и стабильно плавный игровой процесс на каждом экране." }
+            { "icon": "🛡️", "title": "Единоразовое согласие при первом запуске", "desc": "Окно условий использования появляется сразу при первом открытии игры и больше не отвлекает после возвращения на карту." },
+            { "icon": "📖", "title": "Обучение строго перед стартом 1-го уровня", "desc": "Руководство для новичков открывается при первом запуске 1-го уровня и сразу запускает игру после завершения." },
+            { "icon": "📺", "title": "Отдельное обучение для Android TV на 9 языках", "desc": "На Android TV игроки видят инструкции для ТВ-пульта, геймпада и мобильного пульта вместо сенсорных кнопок." },
+            { "icon": "🔔", "title": "Обновления на Android TV и режим Tabletop", "desc": "На Android TV работают уведомления о новых версиях, а на складных экранах доступен режим Tabletop." },
+            { "icon": "👑", "title": "Единый VIP и пожизненный доступ на всех устройствах", "desc": "Подходящие права VIP и отключения рекламы синхронизируются между ТВ, телефоном и планшетом; уровни 1–10 всегда бесплатны." }
         ]
     },
     "it": {
-        "title": "🚀 v1.8.12 — Avvisi Aggiornamento TV, Modalità Tabletop & VIP Unificato",
-        "subtitle": "Ripristinati gli avvisi automatici di aggiornamento su Android TV insieme alla modalità Tabletop pieghevole e ai diritti VIP unificati!",
+        "title": "🚀 v1.8.13 — Primo Avvio Perfetto, Guida TV & Avvisi Aggiornamento",
+        "subtitle": "I termini appaiono una sola volta all'avvio iniziale, la guida si apre all'inizio del Livello 1 e Android TV mostra istruzioni dedicate a telecomando e gamepad!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "📺", "title": "Avvisi Automatici di Aggiornamento su Android TV", "desc": "Quando esce una nuova versione, anche i giocatori su Android TV ricevono subito l'avviso in-app esattamente come su smartphone e tablet." },
-            { "icon": "📱", "title": "Modalità Tabletop per Smartphone Pieghevoli", "desc": "Appoggia il pieghevole semiaperto: il gioco resta nitido sullo schermo superiore e i controlli si adattano sotto la cerniera." },
-            { "icon": "👑", "title": "Accesso VIP e A Vita Unificato su Tutti i Dispositivi", "desc": "I vantaggi idonei tra TV, smartphone e tablet si allineano sullo stesso account Google, con i primi 10 livelli sempre gratuiti." },
-            { "icon": "🕹️", "title": "Tasto Indietro TV & Lingua Coerente sul Pad Telefono", "desc": "Chiudi ogni avviso VIP con il tasto Indietro o B; tastiera remota e messaggi seguono sempre la lingua attiva del gioco." },
-            { "icon": "⚡", "title": "Avvio Offline più Solido & 120 FPS", "desc": "Maggiore stabilità tra sessioni offline e online per un'azione fluida su ogni schermo." }
+            { "icon": "🛡️", "title": "Consenso Termini al Primo Avvio", "desc": "L'informativa iniziale ora compare subito al primo avvio dell'app e non interrompe più al rientro sulla mappa dopo i livelli." },
+            { "icon": "📖", "title": "Guida Iniziale Prima del Livello 1", "desc": "Il tutorial dei comandi appare la prima volta che avvii il Livello 1 e fa partire subito la partita appena completato." },
+            { "icon": "📺", "title": "Guida Android TV Dedicata in 9 Lingue", "desc": "Su Android TV i giocatori visualizzano le istruzioni per telecomando TV, gamepad e controller telefono nella propria lingua." },
+            { "icon": "🔔", "title": "Avvisi Aggiornamento TV & Modalità Tabletop", "desc": "Include notifiche automatiche di aggiornamento su Android TV e modalità Tabletop per dispositivi pieghevoli." },
+            { "icon": "👑", "title": "Accesso VIP e A Vita Unificato", "desc": "I vantaggi idonei si sincronizzano tra TV, smartphone e tablet sullo stesso account Google, con i primi 10 livelli sempre gratuiti." }
         ]
     },
     "es": {
-        "title": "🚀 v1.8.12 — Avisos de Actualización en TV, Modo Tabletop y VIP Unificado",
-        "subtitle": "Se restauran los avisos automáticos de actualización en Android TV junto con el modo Tabletop en plegables y ventajas VIP unificadas.",
+        "title": "🚀 v1.8.13 — Primer Inicio Impecable, Guía TV y Actualizaciones",
+        "subtitle": "Los términos ahora aparecen una sola vez al abrir la app por primera vez, el tutorial se muestra al iniciar el Nivel 1 y Android TV explica mando y gamepad.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "📺", "title": "Avisos Automáticos de Actualización en Android TV", "desc": "Cuando sale una nueva versión, los jugadores de Android TV vuelven a recibir el aviso dentro del juego igual que en móvil y tablet." },
-            { "icon": "📱", "title": "Modo Tabletop para Teléfonos Plegables", "desc": "Al apoyar el dispositivo semiabierto, la acción se muestra en la pantalla superior y los controles táctiles en la mitad inferior." },
-            { "icon": "👑", "title": "VIP y Ventajas de Por Vida Unificadas", "desc": "Las ventajas elegibles sin anuncios se comparten entre TV, móvil y tablet con tu cuenta Google, manteniendo los 10 primeros niveles gratis." },
-            { "icon": "🕹️", "title": "Botón Atrás en TV e Idioma Uniforme en Mando Móvil", "desc": "Cierra cualquier recordatorio VIP con Atrás o B; el teclado remoto y los estados respetan siempre el idioma activo del juego." },
-            { "icon": "⚡", "title": "Mayor Estabilidad Sin Conexión a 120 FPS", "desc": "Inicio más sólido tanto online como offline con fluidez constante en todas las pantallas." }
+            { "icon": "🛡️", "title": "Aceptación de Términos en el Primer Inicio", "desc": "La pantalla inicial de privacidad y términos ahora aparece justo al abrir la aplicación por primera vez y no después de jugar." },
+            { "icon": "📖", "title": "Tutorial Guiado al Comenzar el Nivel 1", "desc": "La guía para principiantes se abre la primera vez que juegas el Nivel 1 y comienza la partida automáticamente al completarla." },
+            { "icon": "📺", "title": "Guía Específica para Android TV en 9 Idiomas", "desc": "En Android TV verás indicaciones adaptadas al mando de TV, gamepad y mando móvil en lugar de controles táctiles." },
+            { "icon": "🔔", "title": "Avisos de Actualización en TV y Modo Tabletop", "desc": "Incluye notificaciones automáticas de nueva versión en Android TV y modo Tabletop en teléfonos plegables." },
+            { "icon": "👑", "title": "VIP y Ventajas de Por Vida Unificadas", "desc": "Las ventajas elegibles se comparten entre TV, móvil y tablet con tu cuenta Google, manteniendo gratis los niveles 1–10." }
         ]
     },
     "fr": {
-        "title": "🚀 v1.8.12 — Alertes Mise à Jour TV, Mode Tabletop & VIP Unifié",
-        "subtitle": "Les notifications automatiques de mise à jour sur Android TV sont rétablies, accompagnées du mode Tabletop pour pliables et du VIP unifié !",
+        "title": "🚀 v1.8.13 — Premier Lancement Soigné, Guide TV & Mises à Jour",
+        "subtitle": "Les conditions s'affichent une seule fois dès l'ouverture initiale, le didacticiel s'ouvre au lancement du Niveau 1 et Android TV explique télécommande et manette !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "📺", "title": "Alertes Automatiques de Mise à Jour sur Android TV", "desc": "À chaque nouvelle sortie, les joueurs sur Android TV reçoivent de nouveau l'alerte de mise à jour en jeu comme sur mobile et tablette." },
-            { "icon": "📱", "title": "Mode Tabletop sur Smartphones Pliables", "desc": "Posez votre écran pliable entrouvert : le jeu s'affiche en haut et les commandes restent placées sur la moitié inférieure." },
-            { "icon": "👑", "title": "Accès VIP & À Vie Unifié Tous Appareils", "desc": "Vos avantages sans publicité se synchronisent entre TV, téléphone et tablette sur le même compte Google, avec les 10 premiers niveaux gratuits." },
-            { "icon": "🕹️", "title": "Navigation Retour TV & Langue Homogène Manette Mobile", "desc": "Fermez chaque rappel VIP avec Retour ou le bouton B ; le clavier à distance suit fidèlement la langue active du jeu." },
-            { "icon": "⚡", "title": "Fiabilité Hors-Ligne & Fluidité 120 FPS", "desc": "Démarrage encore plus fiable en ligne comme hors ligne sur chaque format d'écran." }
+            { "icon": "🛡️", "title": "Acceptation des Conditions dès le Premier Lancement", "desc": "L'écran de confidentialité s'ouvre désormais immédiatement lors du premier lancement unique, sans interrompre le retour à la carte." },
+            { "icon": "📖", "title": "Didacticiel Déclenché au Début du Niveau 1", "desc": "Le guide des commandes s'affiche la première fois que vous lancez le Niveau 1 et démarre la partie aussitôt terminé." },
+            { "icon": "📺", "title": "Guide Spécifique Android TV en 9 Langues", "desc": "Sur Android TV, les joueurs voient les instructions pour télécommande TV, manette et manette mobile dans leur langue." },
+            { "icon": "🔔", "title": "Alertes Mise à Jour TV & Mode Tabletop", "desc": "Notifications automatiques de mise à jour sur Android TV et mode Tabletop pour les appareils pliables." },
+            { "icon": "👑", "title": "Accès VIP & À Vie Unifié Tous Appareils", "desc": "Vos avantages sans publicité se synchronisent entre TV, téléphone et tablette sur le même compte Google, avec les 10 premiers niveaux gratuits." }
         ]
     }
 };
