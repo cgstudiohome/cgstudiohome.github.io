@@ -7981,123 +7981,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.14" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.15" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🚀 v1.8.14 — Evrensel Bluetooth & USB Gamepad Motoru",
-        "subtitle": "Mi Box ve Android TV'de Bluetooth & 2.4 GHz USB alıcılı (Xbox / Rampage Hydra vb.) tüm oyun kollarında analog çubuk ve yön tuşları için tam uyum sağlandı!",
+        "title": "⚡ v1.8.15 — Android TV & Mi Box Ultra Akıcı 60 FPS Motoru",
+        "subtitle": "Mi Box ve Android TV'de Bluetooth/USB Gamepad, TV kumandası ve Telefon Oyun Kolu ile akıcı 60 FPS performans + kusursuz VIP senkronizasyonu!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🎮", "title": "Evrensel Bluetooth & 2.4 GHz USB Gamepad Algılama", "desc": "Bluetooth üzerinden bağlanan veya 2.4 GHz USB alıcıyla takılan Xbox ve Rampage Hydra gibi çok arayüzlü tüm oyun kolları açılışta otomatik ve tek seferde tanınır." },
-            { "icon": "🕹️", "title": "Tam Analog Çubuk & Yön Tuşu (D-Pad) Desteği", "desc": "Hem menülerde gezinirken hem bölüm içinde koşu, zıplama, zemin darbesi ve duvar tırmanışında sol analog çubuk ve D-Pad sıfır gecikmeyle tepki verir." },
-            { "icon": "🛡️", "title": "İlk Açılış Şartları & 1. Bölüm Rehberi Akışı", "desc": "Kullanım şartları uygulama ilk açıldığında yalnızca bir kez sorulur; 9 dilli TV kumandası ve gamepad rehberi ise tam 1. Bölüme başlarken açılır." },
-            { "icon": "📺", "title": "Android TV Otomatik Güncelleme & Tabletop Modu", "desc": "Android TV kullanıcıları yeni sürümlerde anında güncelleme uyarısı alır; katlanabilir cihazlarda yarı açık Tabletop modu desteklenir." },
-            { "icon": "👑", "title": "TV, Telefon ve Tablet Arasında Birleşik VIP", "desc": "Aynı Google hesabındaki tüm cihazlarda VIP ve Ömür Boyu ayrıcalıklar senkronize edilir; ilk 10 bölüm hep ücretsiz kalır." }
+            { "icon": "⚡", "title": "Mi Box & Android TV'de Sabit Akıcı Performans", "desc": "Bluetooth/USB oyun kolu veya TV kumandasıyla oynarken yaşanan takılmalar ve kare hızı düşüşleri giderildi; tüm sahneler akıcı hale getirildi." },
+            { "icon": "📱", "title": "Ultra Düşük Gecikmeli Telefon Oyun Kolu", "desc": "Aynı Wi-Fi üzerinde Telefon Oyun Kolu bağlantısı hızlandırıldı, anlık gecikme dalgalanmaları ve TV tarafındaki arayüz takılmaları tamamen önlendi." },
+            { "icon": "🎮", "title": "Evrensel Gamepad & Kumanda Akıcılığı", "desc": "Xbox ve Rampage Hydra gibi Bluetooth / 2.4 GHz USB oyun kollarında ve TV kumandalarında sıfır takılmayla kesintisiz yön kontrolü sağlanır." },
+            { "icon": "👑", "title": "Kusursuz VIP Abonelik & Ekipman Senkronizasyonu", "desc": "VIP süresi dolduğunda özel güçlendirmeler ve ekipmanlar hesap durumunuzla tam uyumlu şekilde otomatik güncellenir; ilk 10 bölüm hep ücretsiz kalır." },
+            { "icon": "🛡️", "title": "Kararlı Çoklu Cihaz & TV Güncelleme Deneyimi", "desc": "Android TV otomatik güncelleme bildirimleri, ilk açılış kontrol rehberi ve katlanabilir Tabletop Modu eksiksiz devam eder." }
         ]
     },
     "en": {
-        "title": "🚀 v1.8.14 — Universal Bluetooth & USB Gamepad Engine",
-        "subtitle": "Full analog stick and D-Pad support on Android TV & Mi Box across Bluetooth and 2.4 GHz USB receiver controllers (Xbox, Rampage Hydra, and more)!",
+        "title": "⚡ v1.8.15 — Android TV & Mi Box Ultra-Smooth 60 FPS Engine",
+        "subtitle": "Silky-smooth 60 FPS performance on Mi Box and Android TV across Gamepads, TV Remotes & Phone Controllers, plus clean VIP perk sync!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🎮", "title": "Universal Bluetooth & 2.4 GHz USB Gamepad Detection", "desc": "Multi-interface USB wireless receivers and Bluetooth controllers (including Rampage Hydra and Xbox-compatible pads) are now automatically recognized end to end." },
-            { "icon": "🕹️", "title": "Zero-Lag Analog Stick & D-Pad Movement", "desc": "Left analog stick and D-Pad axes drive menus, running, jumping, ground slams, and wall climbs smoothly with calibrated deadzones." },
-            { "icon": "🛡️", "title": "Clean First Launch & Level 1 Walkthrough Flow", "desc": "Terms appear once right at first app launch, while the dedicated 9-language TV & Gamepad guide opens right before Level 1." },
-            { "icon": "📺", "title": "Android TV Update Alerts & Foldable Tabletop", "desc": "Includes automatic in-app update notifications on Android TV and half-open Foldable Tabletop play on large foldables." },
-            { "icon": "👑", "title": "Unified Cross-Device VIP & Lifetime Access", "desc": "Eligible VIP and Lifetime ad-free unlocks sync cleanly across Phone, Tablet, and Android TV on the same Google account, with Stages 1–10 always free." }
+            { "icon": "⚡", "title": "Smooth Mi Box & Android TV Frame Rate", "desc": "Eliminated frame drops and stuttering when playing with Bluetooth/USB gamepads or TV remotes for consistently fluid gameplay." },
+            { "icon": "📱", "title": "Ultra-Low Latency Phone Controller", "desc": "Faster same-Wi-Fi pairing and steadier response times without sudden latency spikes or background TV slowdown." },
+            { "icon": "🎮", "title": "Effortless Universal Gamepad Control", "desc": "Bluetooth and 2.4 GHz USB receivers (Xbox, Rampage Hydra, and more) deliver responsive movement with zero input stutter." },
+            { "icon": "👑", "title": "Clean VIP & Perk Expiration Sync", "desc": "When a VIP pass expires, exclusive perks and VIP gear automatically stay in sync with your active plan while Stages 1–10 remain free." },
+            { "icon": "🛡️", "title": "Seamless Multi-Device Continuity", "desc": "Includes automatic Android TV update alerts, clean Level 1 walkthrough, and Foldable Tabletop support across all devices." }
         ]
     },
     "ko": {
-        "title": "🚀 v1.8.14 — 범용 블루투스 & USB 게임패드 엔진",
-        "subtitle": "Mi Box 및 Android TV에서 블루투스와 2.4 GHz USB 리시버(Xbox, Rampage Hydra 등) 아날로그 스틱과 십자키가 완벽하게 작동합니다!",
+        "title": "⚡ v1.8.15 — Android TV & Mi Box 초고속 60 FPS 엔진",
+        "subtitle": "Mi Box 및 Android TV에서 게임패드·TV 리모컨·스마트폰 컨트롤러의 부드러운 60 FPS 성능과 깔끔한 VIP 기간 동기화를 제공합니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🎮", "title": "블루투스 & 2.4 GHz USB 게임패드 자동 인식", "desc": "다중 인터페이스 USB 무선 동글과 블루투스 컨트롤러가 연결 즉시 자동으로 인식됩니다." },
-            { "icon": "🕹️", "title": "무지연 아날로그 스틱 & 방향키 조작", "desc": "메뉴 탐색부터 스테이지 이동·점프·벽 타기까지 좌측 스틱과 D-Pad가 매끄럽게 반응합니다." },
-            { "icon": "🛡️", "title": "깔끔한 첫 실행 & 1단계 가이드", "desc": "약관은 최초 실행 시 한 번만 표시되며, 9개 언어 TV·게임패드 가이드는 1단계 시작 직전에 열립니다." },
-            { "icon": "📺", "title": "Android TV 업데이트 알림 & 폴더블 테이블탑", "desc": "Android TV 자동 업데이트 알림과 폴더블 반개방 테이블탑 모드를 함께 지원합니다." },
-            { "icon": "👑", "title": "TV·휴대폰·태블릿 통합 VIP 혜택", "desc": "같은 Google 계정의 모든 기기에서 VIP 및 광고 제거 혜택이 연동되며 1–10 스테이지는 항상 무료입니다." }
+            { "icon": "⚡", "title": "Mi Box & Android TV 부드러운 프레임 최적화", "desc": "블루투스/USB 게임패드 및 TV 리모컨 사용 시 발생하던 프레임 저하와 끊김을 해결해 쾌적한 플레이를 제공합니다." },
+            { "icon": "📱", "title": "초저지연 스마트폰 컨트롤러 연결", "desc": "동일 Wi-Fi 환경에서 지연 편차를 대폭 줄이고 더욱 안정적이고 빠른 반응을 구현했습니다." },
+            { "icon": "🎮", "title": "범용 게임패드 무지연 조작", "desc": "Xbox, Rampage Hydra 등 블루투스 및 2.4 GHz USB 컨트롤러가 끊김 없이 매끄럽게 반응합니다." },
+            { "icon": "👑", "title": "깔끔한 VIP 만료 혜택 동기화", "desc": "VIP 구독이 종료되면 전용 강화 효과와 장비가 계정 상태에 맞춰 자동으로 정리되며 1–10 스테이지는 계속 무료입니다." },
+            { "icon": "🛡️", "title": "안정적인 멀티 디바이스 연동", "desc": "Android TV 업데이트 알림, 1단계 가이드, 폴더블 테이블탑 모드를 모든 기기에서 안정적으로 지원합니다." }
         ]
     },
     "ja": {
-        "title": "🚀 v1.8.14 — ユニバーサル Bluetooth & USB ゲームパッドエンジン",
-        "subtitle": "Mi Box や Android TV で Bluetooth・2.4 GHz USB レシーバー（Xbox / Rampage Hydra 等）のスティックと十字キー操作を完全最適化！",
+        "title": "⚡ v1.8.15 — Android TV & Mi Box 滑らか 60 FPS エンジン",
+        "subtitle": "Mi Box や Android TV でゲームパッド・TVリモコン・スマホコントローラーの快適 60 FPS 動作と VIP 特典の正確な同期を実現！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🎮", "title": "Bluetooth & 2.4 GHz USB ゲームパッド自動認識", "desc": "複合USBドングルやBluetooth接続の各種コントローラーを自動検出し、即座に操作できます。" },
-            { "icon": "🕹️", "title": "遅延のないスティック＆十字キー移動", "desc": "メニュー移動からステージ内のダッシュ・ジャンプ・壁キックまで滑らかに追従します。" },
-            { "icon": "🛡️", "title": "初回起動フロー＆ステージ1専用ガイド", "desc": "規約確認は初回起動時の1度だけ、9言語対応TV・ゲームパッド案内はステージ1開始前に表示されます。" },
-            { "icon": "📺", "title": "Android TV更新通知＆折りたたみテーブルトップ", "desc": "Android TVでの自動更新通知と折りたたみ端末向けテーブルトップモードに対応しています。" },
-            { "icon": "👑", "title": "TV・スマホ・タブレット横断VIP連携", "desc": "同一Googleアカウントの全端末でVIP特典が連動し、ステージ1〜10はいつでも無料で遊べます。" }
+            { "icon": "⚡", "title": "Mi Box・Android TV の高フレームレート化", "desc": "Bluetooth/USB ゲームパッドや TV リモコン操作時のカクつきや FPS 低下を解消し、滑らかな動作を実現しました。" },
+            { "icon": "📱", "title": "低遅延スマホコントローラー接続", "desc": "同一 Wi-Fi 環境での遅延のばらつきを抑え、さらに安定して素早い操作レスポンスをお届けします。" },
+            { "icon": "🎮", "title": "各種ゲームパッドの快適操作", "desc": "Xbox や Rampage Hydra などの Bluetooth / 2.4 GHz USB コントローラーが引っかかりなく軽快に反応します。" },
+            { "icon": "👑", "title": "VIP 期限切れ特典の正確な同期", "desc": "VIP 有効期限の終了時に専用強化や装備がアカウント状態に合わせて自動で整理され、ステージ1〜10はいつでも無料です。" },
+            { "icon": "🛡️", "title": "安定したマルチデバイス体験", "desc": "Android TV 更新通知、ステージ1専用ガイド、折りたたみテーブルトップモードを引き続き快適に利用できます。" }
         ]
     },
     "zh": {
-        "title": "🚀 v1.8.14 — 通用蓝牙与 2.4 GHz USB 手柄引擎",
-        "subtitle": "全面优化小米盒子与 Android TV 上的蓝牙及 2.4 GHz USB 接收器（Xbox、Rampage Hydra 等）摇杆与十字键操控！",
+        "title": "⚡ v1.8.15 — Android TV 与小米盒子流畅 60 FPS 引擎",
+        "subtitle": "全面提升小米盒子与 Android TV 在手柄、电视遥控器和手机虚拟手柄下的 60 FPS 流畅度，并精准同步 VIP 权益！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🎮", "title": "蓝牙与 2.4 GHz USB 手柄智能识别", "desc": "多接口无线接收器与蓝牙游戏手柄接入后自动识别，无需繁琐设置。" },
-            { "icon": "🕹️", "title": "零延迟左摇杆与十字键操控", "desc": "无论菜单导航还是关卡跑动、跳跃与蹬墙跳，左摇杆和方向键皆丝滑响应。" },
-            { "icon": "🛡️", "title": "顺畅首次启动与第 1 关专属教程", "desc": "条款仅在首次启动时询问一次，9 语 TV 与手柄新手教程在首次进入第 1 关时开启。" },
-            { "icon": "📺", "title": "Android TV 更新提醒与折叠屏桌面模式", "desc": "支持 Android TV 应用内更新提醒与折叠屏半开 Tabletop 悬停模式。" },
-            { "icon": "👑", "title": "跨设备统一 VIP 与买断权益", "desc": "同一 Google 账号下的手机、平板与电视可共享 VIP 与免广告权益，前 10 关永久免费。" }
+            { "icon": "⚡", "title": "小米盒子与 Android TV 稳定流畅帧率", "desc": "彻底解决使用蓝牙/USB 手柄或电视遥控器游玩时的卡顿与掉帧问题，全程顺滑畅玩。" },
+            { "icon": "📱", "title": "更低延迟的手机游戏手柄", "desc": "大幅优化同 Wi-Fi 下的手机遥控连接速度，消除突然的延迟波动并保持电视端流畅。" },
+            { "icon": "🎮", "title": "全手柄零卡顿操控体验", "desc": "Xbox、Rampage Hydra 等蓝牙与 2.4 GHz USB 手柄响应更跟手，跑跳与菜单切换一气呵成。" },
+            { "icon": "👑", "title": "VIP 到期权益精确同步", "desc": "VIP 到期后专属强化与装备会自动与当前订阅状态保持一致，前 10 关永久免费畅玩。" },
+            { "icon": "🛡️", "title": "多设备无缝连续体验", "desc": "继续完整支持 Android TV 应用内更新提醒、第 1 关新手教程与折叠屏悬停模式。" }
         ]
     },
     "ru": {
-        "title": "🚀 v1.8.14 — Универсальный движок Bluetooth и USB геймпадов",
-        "subtitle": "Полная поддержка стиков и крестовины на Mi Box и Android TV для геймпадов по Bluetooth и с 2.4 ГГц USB-адаптером (Xbox, Rampage Hydra и др.)!",
+        "title": "⚡ v1.8.15 — Плавный движок 60 FPS для Android TV и Mi Box",
+        "subtitle": "Стабильные 60 FPS на Mi Box и Android TV с геймпадами, пультом ТВ и контроллером на телефоне + точная синхронизация VIP!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🎮", "title": "Автоопределение Bluetooth и 2.4 ГГц USB-геймпадов", "desc": "Многоинтерфейсные USB-ресиверы и Bluetooth-контроллеры автоматически распознаются сразу после подключения." },
-            { "icon": "🕹️", "title": "Точное управление стиком и крестовиной без задержек", "desc": "Левый аналоговый стик и D-Pad мгновенно работают и в меню, и в игре: бег, прыжки, удар и отскок от стен." },
-            { "icon": "🛡️", "title": "Чистый первый запуск и обучение перед 1-м уровнем", "desc": "Условия запрашиваются один раз при первом запуске, а 9-язычное обучение для ТВ и геймпада открывается перед 1-м уровнем." },
-            { "icon": "📺", "title": "Обновления Android TV и режим Tabletop", "desc": "Автоматические уведомления о новых версиях на Android TV и режим Tabletop для складных экранов." },
-            { "icon": "👑", "title": "Единый VIP и пожизненный доступ", "desc": "Права VIP и отключения рекламы синхронизируются между ТВ, телефоном и планшетом; уровни 1–10 всегда бесплатны." }
+            { "icon": "⚡", "title": "Стабильная частота кадров на Mi Box и Android TV", "desc": "Устранены просадки FPS и подтормаживания при игре с Bluetooth/USB геймпадом или обычным пультом ТВ." },
+            { "icon": "📱", "title": "Сверхнизкая задержка контроллера на телефоне", "desc": "Ускорено подключение по Wi-Fi, убраны резкие скачки отклика и нагрузка на интерфейс телевизора." },
+            { "icon": "🎮", "title": "Безупречный отклик универсальных геймпадов", "desc": "Контроллеры Bluetooth и 2.4 ГГц USB (Xbox, Rampage Hydra и др.) работают чётко и без рывков." },
+            { "icon": "👑", "title": "Точная синхронизация окончания VIP-подписки", "desc": "По завершении срока VIP эксклюзивные усиления и предметы корректно обновляются под статус аккаунта; уровни 1–10 всегда бесплатны." },
+            { "icon": "🛡️", "title": "Надёжная работа на всех экранах", "desc": "Уведомления об обновлениях на Android TV, обучение на 1-м уровне и режим Tabletop для складных смартфонов работают стабильно." }
         ]
     },
     "it": {
-        "title": "🚀 v1.8.14 — Motore Universale Gamepad Bluetooth & USB",
-        "subtitle": "Piena compatibilità per stick analogico e croce direzionale su Mi Box e Android TV con controller Bluetooth e ricevitori USB 2.4 GHz (Xbox, Rampage Hydra, ecc.)!",
+        "title": "⚡ v1.8.15 — Motore Fluido 60 FPS per Android TV & Mi Box",
+        "subtitle": "Prestazioni fluide a 60 FPS su Mi Box e Android TV con Gamepad, Telecomando TV e Controller Smartphone, oltre a sincronizzazione VIP perfetta!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🎮", "title": "Rilevamento Automatico Gamepad Bluetooth & USB 2.4 GHz", "desc": "I ricevitori wireless multi-interfaccia e i controller Bluetooth vengono riconosciuti automaticamente all'istante." },
-            { "icon": "🕹️", "title": "Stick Analogico e D-Pad a Latenza Zero", "desc": "Muoviti nei menu e nei livelli con corsa, salti, schiacciata e wall jump precisi e reattivi." },
-            { "icon": "🛡️", "title": "Primo Avvio Pulito & Guida Prima del Livello 1", "desc": "I termini appaiono una sola volta all'avvio e la guida TV/Gamepad in 9 lingue si apre prima del Livello 1." },
-            { "icon": "📺", "title": "Avvisi Aggiornamento TV & Modalità Tabletop", "desc": "Notifiche automatiche di aggiornamento su Android TV e modalità Tabletop per dispositivi pieghevoli." },
-            { "icon": "👑", "title": "Accesso VIP e A Vita Unificato", "desc": "I vantaggi idonei si sincronizzano tra TV, smartphone e tablet sullo stesso account Google, con i primi 10 livelli sempre gratuiti." }
+            { "icon": "⚡", "title": "Frame Rate Fluido su Mi Box e Android TV", "desc": "Eliminati i cali di FPS e gli scatti durante il gioco con gamepad Bluetooth/USB o telecomando TV." },
+            { "icon": "📱", "title": "Controller Smartphone a Latenza Ultra-Bassa", "desc": "Connessione Wi-Fi più rapida e stabile senza picchi improvvisi di ritardo né rallentamenti sulla TV." },
+            { "icon": "🎮", "title": "Controllo Universale Senza Scatti", "desc": "I controller Bluetooth e USB 2.4 GHz (Xbox, Rampage Hydra, ecc.) rispondono in modo preciso e scorrevole." },
+            { "icon": "👑", "title": "Sincronizzazione Pulita dei Vantaggi VIP", "desc": "Alla scadenza del VIP, potenziamenti ed equipaggiamento esclusivo si allineano al tuo piano attivo mentre i livelli 1–10 restano gratuiti." },
+            { "icon": "🛡️", "title": "Continuità Completa Multi-Dispositivo", "desc": "Include avvisi automatici di aggiornamento su Android TV, guida iniziale al Livello 1 e modalità Tabletop." }
         ]
     },
     "es": {
-        "title": "🚀 v1.8.14 — Motor Universal de Gamepads Bluetooth y USB",
-        "subtitle": "Compatibilidad total de joystick analógico y cruceta en Mi Box y Android TV para mandos Bluetooth y receptores USB 2.4 GHz (Xbox, Rampage Hydra, etc.).",
+        "title": "⚡ v1.8.15 — Motor Ultra Fluido a 60 FPS en Android TV y Mi Box",
+        "subtitle": "Rendimiento fluido a 60 FPS en Mi Box y Android TV con mandos, control remoto y Mando en Móvil, además de sincronización VIP exacta.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🎮", "title": "Detección Universal Bluetooth y USB 2.4 GHz", "desc": "Receptores inalámbricos multi-interfaz y mandos Bluetooth se reconocen automáticamente sin configuración extra." },
-            { "icon": "🕹️", "title": "Joystick Analógico y D-Pad Sin Latencia", "desc": "Control fluido tanto en menús como en partida para correr, saltar, golpear el suelo y rebotar en paredes." },
-            { "icon": "🛡️", "title": "Primer Inicio Limpio y Tutorial en el Nivel 1", "desc": "Los términos aparecen una sola vez al abrir la app y la guía para TV y gamepad en 9 idiomas se abre justo antes del Nivel 1." },
-            { "icon": "📺", "title": "Avisos de Actualización en TV y Modo Tabletop", "desc": "Incluye notificaciones automáticas en Android TV y modo Tabletop para teléfonos plegables." },
-            { "icon": "👑", "title": "VIP y Ventajas de Por Vida Unificadas", "desc": "Las ventajas elegibles se comparten entre TV, móvil y tablet con tu cuenta Google, manteniendo gratis los niveles 1–10." }
+            { "icon": "⚡", "title": "Fluidez Estable en Mi Box y Android TV", "desc": "Se eliminaron las caídas de FPS y los tirones al jugar con mandos Bluetooth/USB o el control del televisor." },
+            { "icon": "📱", "title": "Mando en el Móvil de Baja Latencia", "desc": "Conexión por Wi-Fi más veloz y estable sin picos repentinos de retraso ni ralentizaciones en la TV." },
+            { "icon": "🎮", "title": "Control Suave con Cualquier Gamepad", "desc": "Los mandos Bluetooth y receptores USB 2.4 GHz (Xbox, Rampage Hydra, etc.) responden con precisión y sin interrupciones." },
+            { "icon": "👑", "title": "Sincronización Limpia al Finalizar el VIP", "desc": "Al vencer tu pase VIP, las mejoras y objetos exclusivos se actualizan fielmente según tu cuenta; los niveles 1–10 siguen gratis." },
+            { "icon": "🛡️", "title": "Experiencia Continua Entre Dispositivos", "desc": "Mantiene avisos de actualización en Android TV, guía en el Nivel 1 y modo Tabletop en dispositivos plegables." }
         ]
     },
     "fr": {
-        "title": "🚀 v1.8.14 — Moteur Universel Manettes Bluetooth & USB",
-        "subtitle": "Compatibilité complète du stick analogique et de la croix directionnelle sur Mi Box et Android TV en Bluetooth et dongle USB 2.4 GHz (Xbox, Rampage Hydra, etc.) !",
+        "title": "⚡ v1.8.15 — Moteur Fluide 60 FPS Android TV & Mi Box",
+        "subtitle": "Performances fluides à 60 FPS sur Mi Box et Android TV avec manette, télécommande TV et manette téléphone, plus synchronisation VIP propre !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🎮", "title": "Détection Universelle Bluetooth & USB 2.4 GHz", "desc": "Les récepteurs sans fil multi-interfaces et manettes Bluetooth sont automatiquement reconnus dès le branchement." },
-            { "icon": "🕹️", "title": "Stick Analogique & Croix Directionnelle Réactifs", "desc": "Navigation fluide dans les menus et contrôle précis en jeu pour courir, sauter et rebondir sur les murs." },
-            { "icon": "🛡️", "title": "Premier Lancement Soigné & Guide au Niveau 1", "desc": "Les conditions s'affichent une fois à l'ouverture et le guide TV/Manette en 9 langues s'ouvre avant le Niveau 1." },
-            { "icon": "📺", "title": "Alertes Mise à Jour TV & Mode Tabletop", "desc": "Notifications automatiques de mise à jour sur Android TV et mode Tabletop pour les appareils pliables." },
-            { "icon": "👑", "title": "Accès VIP & À Vie Unifié Tous Appareils", "desc": "Vos avantages sans publicité se synchronisent entre TV, téléphone et tablette sur le même compte Google, avec les 10 premiers niveaux gratuits." }
+            { "icon": "⚡", "title": "Fluidité Constante sur Mi Box & Android TV", "desc": "Les chutes de FPS et saccades lors du jeu à la manette Bluetooth/USB ou à la télécommande TV ont été éliminées." },
+            { "icon": "📱", "title": "Manette Téléphone à Très Faible Latence", "desc": "Connexion Wi-Fi accélérée et plus stable, sans pics soudains de latence ni ralentissement côté TV." },
+            { "icon": "🎮", "title": "Réactivité Parfaite des Manettes Universelles", "desc": "Les manettes Bluetooth et USB 2.4 GHz (Xbox, Rampage Hydra, etc.) répondent avec une fluidité constante." },
+            { "icon": "👑", "title": "Synchronisation Propre de l'Expiration VIP", "desc": "À la fin d'un abonnement VIP, les bonus et objets réservés s'ajustent à votre compte tandis que les niveaux 1–10 restent gratuits." },
+            { "icon": "🛡️", "title": "Continuité Complète Multi-Appareils", "desc": "Conserve les alertes de mise à jour sur Android TV, le guide du Niveau 1 et le mode Tabletop pliable." }
         ]
     }
 };
