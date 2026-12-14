@@ -303,7 +303,10 @@ body.marinext-styled-letterbox #gameCanvas {
     height: 100%;
     background: linear-gradient(90deg, #ff2a85, #b537f2);
     box-shadow: 0 0 10px #ff2a85;
-    transition: width 0.2s ease;
+    transform-origin: left center;
+    will-change: transform;
+    transform: scaleX(1);
+    transition: transform 0.16s ease;
 }
 
 .icon-btn {
@@ -3614,6 +3617,24 @@ body:not(.tv-mode) #modal-tv-pad-cta {
     border-color: rgba(6, 214, 160, 0.75);
 }
 
+.vip-plan-card.plan-starter {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, rgba(6, 214, 160, 0.16), rgba(0, 180, 216, 0.14));
+    border-color: rgba(6, 214, 160, 0.78);
+    box-shadow: 0 0 22px rgba(6, 214, 160, 0.16);
+}
+
+.vip-plan-card.plan-starter .vip-plan-tag {
+    background: rgba(6, 214, 160, 0.22);
+    color: #6ee7b7;
+    border-color: rgba(6, 214, 160, 0.58);
+}
+
+.vip-plan-card.plan-starter .vip-device-scope {
+    color: #a7f3d0;
+    border-color: rgba(6, 214, 160, 0.45);
+}
+
 .vip-plan-card.plan-owned {
     border-color: #06d6a0;
     box-shadow: 0 0 18px rgba(6, 214, 160, 0.22);
@@ -3764,7 +3785,8 @@ body:not(.tv-mode) #modal-tv-pad-cta {
     color: #070812;
 }
 
-.plan-lifetime .vip-plan-cta {
+.plan-lifetime .vip-plan-cta,
+.plan-starter .vip-plan-cta {
     background: linear-gradient(135deg, #06d6a0, #10b981);
     color: #041418;
 }
@@ -4472,6 +4494,12 @@ body.perf-lite #boss-hud,
 body.perf-lite #boss-bar-fill,
 body.perf-balanced #boss-bar-fill {
     box-shadow: none !important;
+}
+
+body.tv-mode #boss-bar-fill,
+body.perf-lite #boss-bar-fill {
+    transition: none !important;
+    will-change: auto;
 }
 
 body.tv-mode #gameCanvas,
