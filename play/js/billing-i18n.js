@@ -7,7 +7,12 @@
         lifetimeProductId: "marinext_remove_ads_lifetime",
         tvFullUnlockProductId: "marinext_tv_full_unlock",
         tvVipLifetimeProductId: "marinext_tv_vip_lifetime",
+        starterPackProductId: "marinext_starter_pack_7d",
         tvFreeLevelLimit: 10,
+        starterPackAdFreeDays: 7,
+        starterPackCoins: 0,
+        starterPackEmeralds: 500,
+        starterPackCrystals: 0,
         basePlans: ["vip-monthly-1m", "vip-quarterly-3m", "vip-yearly-12m"],
         dailySkipQuota: 5,
         vipDailyCoins: 250,
@@ -18,6 +23,7 @@
         lifetimeCrystals: 60,
         fallbackPrices: {
             tr: {
+                "marinext_starter_pack_7d": "₺29,99",
                 "vip-monthly-1m": "₺39,99",
                 "vip-quarterly-3m": "₺99,99",
                 "vip-yearly-12m": "₺249,99",
@@ -26,6 +32,7 @@
                 "marinext_tv_vip_lifetime": "₺449,99"
             },
             global: {
+                "marinext_starter_pack_7d": "$1.49",
                 "vip-monthly-1m": "$1.99",
                 "vip-quarterly-3m": "$4.99",
                 "vip-yearly-12m": "$11.99",
@@ -2478,6 +2485,162 @@
         }
     };
 
+    const V1816_STARTER_PACK_I18N = {
+        tr: {
+            tagStarterPack: "TEK SEFERLİK • ABONELİKSİZ",
+            deviceScopeMobile: "📱 Telefon • 📲 Tablet",
+            planStarterTitle: "Başlangıç Paketi",
+            planStarterPeriod: "tek sefer • hesap başı 1 kez",
+            planStarterDesc: "Abonelik yok: Anında +{emeralds} ❖ Zümrüt + {days} gün zorunlu reklamsız oyun (isteğe bağlı ödüllü videolar tercihine bağlı kalır).",
+            starterPackBullets: [
+                "Anında +{emeralds} ❖ Antik Zümrüt (kahraman & ekipman aç)",
+                "{days} gün 0 zorunlu bölüm arası reklam",
+                "Abonelik yok, otomatik yenileme yok (tek seferlik)",
+                "İsteğe bağlı ödüllü videolar sadece kendi tercihinle kalır"
+            ],
+            btnStarterActive: "🚀 AKTİF ({days} GÜN)",
+            btnMapStarterActive: "🚀 REKLAMSIZ ({days}G)",
+            activeBannerStarter: "🚀 Başlangıç Paketi Aktif • {days} gün zorunlu reklam yok! Dilediğin an aşağıdan VIP veya Ömür Boyu pakete geçebilirsin.",
+            toastStarterPackBonus: "🚀 Başlangıç Paketi aktif! +{emeralds} ❖ Zümrüt & {days} gün reklamsız deneyim hesabına tanımlandı!"
+        },
+        en: {
+            tagStarterPack: "ONE-TIME • NO SUBSCRIPTION",
+            deviceScopeMobile: "📱 Phone • 📲 Tablet",
+            planStarterTitle: "Starter Pack",
+            planStarterPeriod: "one-time • 1 per account",
+            planStarterDesc: "No subscription: Instant +{emeralds} ❖ Emeralds + {days} days without forced ads (optional rewarded videos remain your choice).",
+            starterPackBullets: [
+                "Instant +{emeralds} ❖ Ancient Emeralds for heroes & gear",
+                "{days} days with 0 forced interstitial ads",
+                "One-time purchase — no subscription or auto-renewal",
+                "Optional rewarded videos stay strictly voluntary"
+            ],
+            btnStarterActive: "🚀 ACTIVE ({days}D LEFT)",
+            btnMapStarterActive: "🚀 AD-FREE ({days}D)",
+            activeBannerStarter: "🚀 Starter Pack Active • {days} days of zero forced ads remaining! Upgrade to VIP or Lifetime anytime below.",
+            toastStarterPackBonus: "🚀 Starter Pack active! +{emeralds} ❖ Emeralds & {days} days ad-free added to your account!"
+        },
+        ko: {
+            tagStarterPack: "일회성 • 구독 없음",
+            deviceScopeMobile: "📱 휴대폰 • 📲 태블릿",
+            planStarterTitle: "스타터 팩",
+            planStarterPeriod: "일회성 • 계정당 1회",
+            planStarterDesc: "정기 구독 없음: 즉시 +{emeralds} ❖ 에메랄드 + {days}일간 강제 광고 없음 (선택형 보상 영상은 유지).",
+            starterPackBullets: [
+                "즉시 +{emeralds} ❖ 고대 에메랄드 지급 (영웅 및 장비 잠금 해제)",
+                "{days}일간 강제 전면 광고 0회",
+                "일회성 구매 — 자동 갱신 및 정기 구독 없음",
+                "선택형 보상 광고는 원할 때만 시청 가능"
+            ],
+            btnStarterActive: "🚀 이용 중 ({days}일 남음)",
+            btnMapStarterActive: "🚀 광고 없음 ({days}일)",
+            activeBannerStarter: "🚀 스타터 팩 활성화 • 강제 광고 없음 {days}일 남음! 언제든 아래에서 VIP 또는 평생 패스로 업그레이드할 수 있습니다.",
+            toastStarterPackBonus: "🚀 스타터 팩 적용 완료! +{emeralds} ❖ 에메랄드 및 {days}일 광고 제거가 지급되었습니다!"
+        },
+        ja: {
+            tagStarterPack: "買い切り • 定期購入なし",
+            deviceScopeMobile: "📱 スマホ • 📲 タブレット",
+            planStarterTitle: "スターターパック",
+            planStarterPeriod: "買い切り • アカウント1回",
+            planStarterDesc: "定期購入なし：すぐに +{emeralds} ❖ エメラルド＋{days}日間強制広告なし（任意のリワード動画は選択制）。",
+            starterPackBullets: [
+                "すぐに +{emeralds} ❖ 古代エメラルド（ヒーロー・装備解放用）",
+                "{days}日間 強制インタースティシャル広告ゼロ",
+                "1回限りの購入（定期購入・自動更新なし）",
+                "任意のリワード広告はプレイヤーの希望時のみ"
+            ],
+            btnStarterActive: "🚀 有効中 (残り{days}日)",
+            btnMapStarterActive: "🚀 広告なし ({days}日)",
+            activeBannerStarter: "🚀 スターターパック有効中 • 強制広告なし残り {days}日！下からいつでもVIPや永久パスへ変更できます。",
+            toastStarterPackBonus: "🚀 スターターパック有効化！+{emeralds} ❖ エメラルドと{days}日間の広告なしを付与しました！"
+        },
+        zh: {
+            tagStarterPack: "单次购买 • 无订阅",
+            deviceScopeMobile: "📱 手机 • 📲 平板",
+            planStarterTitle: "新手礼包",
+            planStarterPeriod: "单次 • 每账号限购1次",
+            planStarterDesc: "非订阅制：立即获得 +{emeralds} ❖ 绿宝石 + {days} 天无强制广告（可选激励视频仍由你决定）。",
+            starterPackBullets: [
+                "立即获得 +{emeralds} ❖ 远古绿宝石（解锁英雄与装备）",
+                "{days} 天内 0 次强制插屏广告",
+                "一次性买断，无自动续费或订阅",
+                "激励视频完全自愿，不强制播放"
+            ],
+            btnStarterActive: "🚀 生效中（剩 {days} 天）",
+            btnMapStarterActive: "🚀 免广告（{days}天）",
+            activeBannerStarter: "🚀 新手礼包已生效 • 还剩 {days} 天无强制广告！可随时在下方升级 VIP 或终身免广告。",
+            toastStarterPackBonus: "🚀 新手礼包已激活！已发放 +{emeralds} ❖ 绿宝石与 {days} 天免强制广告！"
+        },
+        ru: {
+            tagStarterPack: "РАЗОВО • БЕЗ ПОДПИСКИ",
+            deviceScopeMobile: "📱 Телефон • 📲 Планшет",
+            planStarterTitle: "Стартовый набор",
+            planStarterPeriod: "разово • 1 на аккаунт",
+            planStarterDesc: "Без подписки: сразу +{emeralds} ❖ изумрудов и {days} дней без принудительной рекламы (награды за видео остаются по желанию).",
+            starterPackBullets: [
+                "Сразу +{emeralds} ❖ древних изумрудов для героев и предметов",
+                "{days} дней без принудительной межэкранной рекламы",
+                "Разовая покупка — без подписки и автопродления",
+                "Видео с наградой остаются строго добровольными"
+            ],
+            btnStarterActive: "🚀 АКТИВНО ({days} ДН.)",
+            btnMapStarterActive: "🚀 БЕЗ РЕКЛ. ({days}Д)",
+            activeBannerStarter: "🚀 Стартовый набор активен • Осталось {days} дн. без принудительной рекламы! Вы всегда можете перейти на VIP ниже.",
+            toastStarterPackBonus: "🚀 Стартовый набор активирован! Начислено +{emeralds} ❖ изумрудов и {days} дн. без рекламы!"
+        },
+        es: {
+            tagStarterPack: "PAGO ÚNICO • SIN SUSCRIPCIÓN",
+            deviceScopeMobile: "📱 Móvil • 📲 Tablet",
+            planStarterTitle: "Pack Inicial",
+            planStarterPeriod: "pago único • 1 por cuenta",
+            planStarterDesc: "Sin suscripción: +{emeralds} ❖ Esmeraldas al instante + {days} días sin anuncios forzados (los vídeos con recompensa son opcionales).",
+            starterPackBullets: [
+                "+{emeralds} ❖ Esmeraldas Antiguas al instante para héroes y equipo",
+                "{days} días con 0 anuncios intersticiales forzados",
+                "Compra única — sin suscripción ni renovación automática",
+                "Los vídeos con recompensa siguen siendo totalmente opcionales"
+            ],
+            btnStarterActive: "🚀 ACTIVO ({days} DÍAS)",
+            btnMapStarterActive: "🚀 SIN ANUNCIOS ({days}D)",
+            activeBannerStarter: "🚀 Pack Inicial Activo • ¡Quedan {days} días sin anuncios forzados! Puedes pasar a VIP o De Por Vida abajo.",
+            toastStarterPackBonus: "🚀 ¡Pack Inicial activado! +{emeralds} ❖ Esmeraldas y {days} días sin anuncios añadidos a tu cuenta."
+        },
+        fr: {
+            tagStarterPack: "ACHAT UNIQUE • SANS ABONNEMENT",
+            deviceScopeMobile: "📱 Téléphone • 📲 Tablette",
+            planStarterTitle: "Pack Débutant",
+            planStarterPeriod: "achat unique • 1 par compte",
+            planStarterDesc: "Sans abonnement : +{emeralds} ❖ Émeraudes immédiats + {days} jours sans pub imposée (vidéos récompensées au choix).",
+            starterPackBullets: [
+                "+{emeralds} ❖ Émeraudes Antiques immédiats pour héros et équipement",
+                "{days} jours sans aucune publicité interstitielle imposée",
+                "Achat unique — sans abonnement ni renouvellement auto",
+                "Les vidéos récompensées restent entièrement facultatives"
+            ],
+            btnStarterActive: "🚀 ACTIF ({days} J)",
+            btnMapStarterActive: "🚀 SANS PUB ({days}J)",
+            activeBannerStarter: "🚀 Pack Débutant Actif • Encore {days} jours sans pub imposée ! Passez en VIP ou À Vie à tout moment ci-dessous.",
+            toastStarterPackBonus: "🚀 Pack Débutant activé ! +{emeralds} ❖ Émeraudes et {days} jours sans pub ajoutés à votre compte !"
+        },
+        it: {
+            tagStarterPack: "ACQUISTO SINGOLO • SENZA ABBONAMENTO",
+            deviceScopeMobile: "📱 Telefono • 📲 Tablet",
+            planStarterTitle: "Pacchetto Iniziale",
+            planStarterPeriod: "acquisto singolo • 1 per account",
+            planStarterDesc: "Senza abbonamento: +{emeralds} ❖ Smeraldi subito + {days} giorni senza pubblicità forzate (video premio facoltativi).",
+            starterPackBullets: [
+                "+{emeralds} ❖ Smeraldi Antichi subito per eroi ed equipaggiamento",
+                "{days} giorni con 0 pubblicità interstiziali forzate",
+                "Acquisto singolo — nessun abbonamento o rinnovo automatico",
+                "I video con ricompensa restano completamente facoltativi"
+            ],
+            btnStarterActive: "🚀 ATTIVO ({days} G)",
+            btnMapStarterActive: "🚀 NO PUBB. ({days}G)",
+            activeBannerStarter: "🚀 Pacchetto Iniziale Attivo • Ancora {days} giorni senza pubblicità forzate! Passa a VIP o A Vita qui sotto.",
+            toastStarterPackBonus: "🚀 Pacchetto Iniziale attivo! +{emeralds} ❖ Smeraldi e {days} giorni senza pubblicità aggiunti!"
+        }
+    };
+
     Object.keys(TV_CTRL_I18N).forEach((langCode) => {
         if (window.MARINEXT_BILLING_I18N && window.MARINEXT_BILLING_I18N[langCode]) {
             Object.assign(window.MARINEXT_BILLING_I18N[langCode], TV_CTRL_I18N[langCode]);
@@ -2491,6 +2654,11 @@
     Object.keys(V1810_BILLING_I18N).forEach((langCode) => {
         if (window.MARINEXT_BILLING_I18N && window.MARINEXT_BILLING_I18N[langCode]) {
             Object.assign(window.MARINEXT_BILLING_I18N[langCode], V1810_BILLING_I18N[langCode]);
+        }
+    });
+    Object.keys(V1816_STARTER_PACK_I18N).forEach((langCode) => {
+        if (window.MARINEXT_BILLING_I18N && window.MARINEXT_BILLING_I18N[langCode]) {
+            Object.assign(window.MARINEXT_BILLING_I18N[langCode], V1816_STARTER_PACK_I18N[langCode]);
         }
     });
 
