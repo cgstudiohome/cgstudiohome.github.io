@@ -1401,11 +1401,13 @@ body:not(.tv-mode) #modal-tv-pad-cta {
 
 #btn-ad-revive,
 #btn-ad-time-ext,
+#btn-ad-boss-powerup,
 #btn-ad-double,
 #btn-resume,
 #btn-next-level,
 #btn-to-map,
-#modal-tv-pad-cta {
+#modal-tv-pad-cta,
+#web-play-install-card {
     grid-column: 1 / -1;
 }
 
@@ -6259,6 +6261,72 @@ body.tv-mode .mobile-only-row {
     background: rgba(6, 24, 34, 0.92) !important;
     font-size: 11.5px;
     white-space: nowrap;
+}
+.hud-input-pill.pill-relay {
+    border-color: rgba(245, 158, 11, 0.78) !important;
+    color: #fde68a !important;
+    background: rgba(45, 27, 8, 0.92) !important;
+}
+.hud-input-pill.pill-high-rtt {
+    border-color: rgba(248, 113, 113, 0.85) !important;
+    color: #fecaca !important;
+    background: rgba(56, 14, 18, 0.94) !important;
+}
+
+.web-play-install-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(6, 78, 59, 0.42), rgba(14, 116, 144, 0.35));
+    border: 1.5px solid rgba(6, 214, 160, 0.65);
+    text-align: left;
+}
+.web-play-install-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+.web-play-install-title {
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #6ee7b7;
+}
+.web-play-install-desc {
+    font-size: 11px;
+    color: #cbd5e1;
+    line-height: 1.3;
+}
+.web-play-install-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.web-play-install-cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #06d6a0, #059669);
+    color: #041418;
+    font-size: 11.5px;
+    font-weight: 900;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.web-play-install-close {
+    padding: 7px 9px;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background: rgba(15, 23, 42, 0.72);
+    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
 }
 
 body.marinext-hw-input-active:not(.tv-mode) #touch-controls {
