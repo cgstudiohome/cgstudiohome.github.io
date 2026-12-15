@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 93;
-const MARINEXT_APP_VERSION_NAME = "1.8.16";
+const MARINEXT_APP_VERSION_CODE = 94;
+const MARINEXT_APP_VERSION_NAME = "1.8.17";
 window.MARINEXT_APP_VERSION_CODE = MARINEXT_APP_VERSION_CODE;
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
@@ -2050,9 +2050,14 @@ class Game {
         pill.classList.remove("pill-relay", "pill-high-rtt");
         if (mode === "gamepad") {
             const swapped = !!(tv && typeof tv.isAbSwapped === "function" && tv.isAbSwapped());
-            pill.textContent = swapped
+            const jumpLbl = (tv && typeof tv.getActionButtonLabel === "function") ? tv.getActionButtonLabel("jump") : (swapped ? "B" : "A");
+            const fireLbl = (tv && typeof tv.getActionButtonLabel === "function") ? tv.getActionButtonLabel("fire") : "X";
+            const dynHud = window.getMarinextBillingText
+                ? window.getMarinextBillingText(this.lang, "hudGamepadBadgeDynamic", { jump: jumpLbl, fire: fireLbl })
+                : "";
+            pill.textContent = dynHud || (swapped
                 ? (t("hudGamepadBadgeSwapped") || "🎮 Oyun Kolu • B: Zıpla • X: Ateş")
-                : (t("hudGamepadBadge") || "🎮 Oyun Kolu • A: Zıpla • X: Ateş");
+                : (t("hudGamepadBadge") || "🎮 Oyun Kolu • A: Zıpla • X: Ateş"));
             pill.classList.remove("hidden");
         } else if (mode === "phone_pad" || mode === "app_pad") {
             const pad = window.MarinextTvPad;
@@ -2079,7 +2084,7 @@ class Game {
                 pill.textContent = t("hudTvRemoteBadge") || "📺 ◀▶ Koş • ▲ Zıpla • OK Ateş";
             }
             pill.classList.remove("hidden");
-        } else if (!isTv && mode === "keyboard") {
+        } else if (mode === "keyboard") {
             pill.textContent = t("hudKeyboardBadge") || "⌨️ Klavye • Space: Zıpla • F: Ateş";
             pill.classList.remove("hidden");
         } else {
@@ -4751,8 +4756,22 @@ class Game {
 
     getLocalizedSignText(sg) {
         if (this.isAndroidTvMode() && !this.isTrollMode && !this.isAct2Mode && this.selectedLevel === 0 && sg && typeof sg.text === "string" && sg.text.includes("A/D")) {
-            const tvMode = window.MarinextTV ? window.MarinextTV.inputMode : "tv_remote";
-            const swapped = !!(tvMode === "gamepad" && window.MarinextTV && typeof window.MarinextTV.isAbSwapped === "function" && window.MarinextTV.isAbSwapped());
+            const tv = window.MarinextTV;
+            const tvMode = tv ? tv.inputMode : "tv_remote";
+            const hasCustom = !!(tvMode === "gamepad" && tv && typeof tv.hasCustomGamepadMap === "function" && tv.hasCustomGamepadMap());
+            if (hasCustom) {
+                const baseSign = (window.getMarinextUiText ? window.getMarinextUiText(this.lang, "tvSignHintGamepad") : "");
+                if (baseSign) {
+                    const jLbl = tv.getActionButtonLabel("jump");
+                    const fLbl = tv.getActionButtonLabel("fire");
+                    return baseSign
+                        .replace(/([:+•\s])A(?=[!:\s)])/g, "$1\u0001")
+                        .replace(/X \/ RT/g, "\u0002")
+                        .replace(/\u0001/g, jLbl)
+                        .replace(/\u0002/g, fLbl);
+                }
+            }
+            const swapped = !!(tvMode === "gamepad" && tv && typeof tv.isAbSwapped === "function" && tv.isAbSwapped());
             const signKey = tvMode === "gamepad" ? (swapped ? "tvSignHintGamepadSwapped" : "tvSignHintGamepad") : "tvSignHintRemote";
             const tvTxt = (window.getMarinextUiText ? window.getMarinextUiText(this.lang, signKey) : "")
                 || (swapped && window.getMarinextUiText ? window.getMarinextUiText(this.lang, "tvSignHintGamepad") : "");
@@ -5444,6 +5463,15 @@ class Game {
         if (profileScreen && !profileScreen.classList.contains("hidden")) {
             const closeBtn = document.getElementById("btn-close-profile");
             if (closeBtn) closeBtn.click();
+            return true;
+        }
+        const gpRemapScreen = document.getElementById("screen-gamepad-remap");
+        if (gpRemapScreen && !gpRemapScreen.classList.contains("hidden")) {
+            if (window.MarinextTV && typeof window.MarinextTV.isRemapCaptureActive === "function" && window.MarinextTV.isRemapCaptureActive()) {
+                window.MarinextTV.cancelGamepadCapture("cancelled");
+                return true;
+            }
+            this.closeGamepadRemapModal();
             return true;
         }
         const settingsScreen = document.getElementById("screen-settings");
@@ -6248,13 +6276,123 @@ class Game {
         if (btnToggleGamepadAb) {
             btnToggleGamepadAb.addEventListener("click", () => {
                 window.sfx.coin();
-                if (window.MarinextTV && typeof window.MarinextTV.cycleGamepadAbSwap === "function") {
-                    window.MarinextTV.cycleGamepadAbSwap();
+                this.openGamepadRemapModal();
+            });
+        }
+
+        const btnCloseGpRemap = document.getElementById("btn-close-gp-remap");
+        if (btnCloseGpRemap) {
+            btnCloseGpRemap.addEventListener("click", () => {
+                window.sfx.coin();
+                this.closeGamepadRemapModal();
+            });
+        }
+        const btnCloseGpRemapX = document.getElementById("btn-close-gp-remap-x");
+        if (btnCloseGpRemapX) {
+            btnCloseGpRemapX.addEventListener("click", () => {
+                window.sfx.coin();
+                this.closeGamepadRemapModal();
+            });
+        }
+        const bindPreset = (id, presetMode) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener("click", () => {
+                window.sfx.coin();
+                if (window.MarinextTV) {
+                    if (typeof window.MarinextTV.cancelGamepadCapture === "function" && window.MarinextTV.isRemapCaptureActive()) {
+                        window.MarinextTV.cancelGamepadCapture("cancelled");
+                    }
+                    if (typeof window.MarinextTV.resetCustomGamepadMap === "function") {
+                        window.MarinextTV.resetCustomGamepadMap({ silent: true });
+                    }
+                    if (typeof window.MarinextTV.setGamepadAbSwapMode === "function") {
+                        window.MarinextTV.setGamepadAbSwapMode(presetMode);
+                    }
                 }
+                this.renderGamepadRemapModal();
                 this.syncInputModeHUD();
                 this.updateSettingsUI();
             });
+        };
+        bindPreset("btn-gp-preset-auto", "auto");
+        bindPreset("btn-gp-preset-standard", "off");
+        bindPreset("btn-gp-preset-nintendo", "on");
+
+        const btnGpReset = document.getElementById("btn-gp-remap-reset");
+        if (btnGpReset) {
+            btnGpReset.addEventListener("click", () => {
+                window.sfx.coin();
+                if (window.MarinextTV) {
+                    if (typeof window.MarinextTV.cancelGamepadCapture === "function" && window.MarinextTV.isRemapCaptureActive()) {
+                        window.MarinextTV.cancelGamepadCapture("cancelled");
+                    }
+                    if (typeof window.MarinextTV.resetCustomGamepadMap === "function") {
+                        window.MarinextTV.resetCustomGamepadMap({ silent: true });
+                    }
+                    if (typeof window.MarinextTV.setGamepadAbSwapMode === "function") {
+                        window.MarinextTV.setGamepadAbSwapMode("auto");
+                    }
+                }
+                this.renderGamepadRemapModal();
+                this.syncInputModeHUD();
+                this.updateSettingsUI();
+                const bt = (k) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k) : "");
+                this.setGpRemapStatusHint(bt("gpRemapResetToast") || "↺ Gamepad tuşları varsayılan düzene döndürüldü.", "idle");
+                if (typeof this.showQuickToast === "function") {
+                    this.showQuickToast(bt("gpRemapResetToast") || "↺ Gamepad tuşları varsayılan düzene döndürüldü.", "#38bdf8", 2200);
+                }
+            });
         }
+
+        document.querySelectorAll("#screen-gamepad-remap .gp-remap-row-btn").forEach((rowBtn) => {
+            rowBtn.addEventListener("click", () => {
+                const action = rowBtn.getAttribute("data-gp-action");
+                if (!action || !window.MarinextTV || typeof window.MarinextTV.startGamepadCapture !== "function") return;
+                window.sfx.coin();
+                if (window.MarinextTV.isRemapCaptureActive()) {
+                    const same = (window.MarinextTV._remapCaptureAction === action);
+                    window.MarinextTV.cancelGamepadCapture("cancelled");
+                    if (same) {
+                        this.renderGamepadRemapModal();
+                        return;
+                    }
+                }
+                const bt = (k, vars) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k, vars) : "");
+                const actKeys = {
+                    jump: "gpRemapActJump",
+                    fire: "gpRemapActFire",
+                    dash: "gpRemapActDash",
+                    slam: "gpRemapActSlam",
+                    slow: "gpRemapActSlow"
+                };
+                const actName = bt(actKeys[action]) || action;
+                document.querySelectorAll("#screen-gamepad-remap .gp-remap-row-btn").forEach((r) => {
+                    r.classList.toggle("listening", r === rowBtn);
+                });
+                this.setGpRemapStatusHint(bt("gpRemapListening", { action: actName }) || `⏳ ${actName}: Gamepad üzerinde yeni tuşa basın...`, "listening");
+                window.MarinextTV.startGamepadCapture(action, (res) => {
+                    document.querySelectorAll("#screen-gamepad-remap .gp-remap-row-btn").forEach((r) => r.classList.remove("listening"));
+                    if (res && res.status === "bound") {
+                        window.sfx.coin();
+                        this.renderGamepadRemapModal();
+                        const lbl = window.MarinextTV.getActionButtonLabel(action);
+                        const msg = bt("gpRemapSavedToast", { action: actName, button: lbl }) || `✅ ${actName} → [${lbl}]`;
+                        this.setGpRemapStatusHint(msg, "idle");
+                        if (typeof this.showQuickToast === "function") {
+                            this.showQuickToast(msg, "#06d6a0", 2200);
+                        }
+                    } else if (res && res.status === "need_gamepad") {
+                        this.setGpRemapStatusHint(bt("gpRemapNeedGamepad") || "🎮 Önce Bluetooth/USB Gamepad üzerinden bir tuşa basın!", "warn");
+                    } else {
+                        this.setGpRemapStatusHint(bt("gpRemapIdleHint") || "💡 Değiştirmek istediğiniz eylemin üstüne tıklayın; çakışan tuş otomatik yer değiştirir.", "idle");
+                    }
+                    if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+                        window.MarinextTV.scheduleFocusSync(50);
+                    }
+                });
+            });
+        });
 
         const openTvPadModal = () => {
             window.sfx.coin();
@@ -8154,6 +8292,9 @@ class Game {
         if (typeof this.syncModalTvPadCtaUI === "function") {
             this.syncModalTvPadCtaUI();
         }
+        if (typeof this.renderGamepadRemapModal === "function") {
+            this.renderGamepadRemapModal();
+        }
 
         if (d.tabs) {
             const tabBtns = document.querySelectorAll("#screen-customize .cust-tab");
@@ -8434,7 +8575,7 @@ class Game {
             const qTier = (this.perfConfig && this.perfConfig.tier) || "balanced";
             qualityText.style.color = qTier === "ultra" ? "#00f2fe" : (qTier === "lite" ? "#06d6a0" : "#ffd166");
         }
-        const bt = (k) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k) : "");
+        const bt = (k, vars) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k, vars) : "");
         const tvAssistLabelEl = document.getElementById("settings-tv-assist-label");
         const tvAssistTextEl = document.getElementById("settings-tv-assist-text");
         if (tvAssistLabelEl) tvAssistLabelEl.textContent = bt("settingsTvAssistLabel") || "🎯 TV Kumanda Modu";
@@ -8448,18 +8589,24 @@ class Game {
         const uiT = (k) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k) : "");
         const gamepadAbLabelEl = document.getElementById("settings-gamepad-ab-label");
         if (gamepadAbLabelEl) {
-            const lbl = uiT("settingsGamepadAbLabel");
+            const lbl = bt("settingsGamepadRemapLabel") || uiT("settingsGamepadAbLabel");
             if (lbl) gamepadAbLabelEl.textContent = lbl;
         }
         const gamepadAbTextEl = document.getElementById("settings-gamepad-ab-text");
         if (gamepadAbTextEl) {
-            const abMode = (window.MarinextTV && typeof window.MarinextTV.getGamepadAbSwapMode === "function")
-                ? window.MarinextTV.getGamepadAbSwapMode()
-                : "auto";
-            gamepadAbTextEl.textContent = abMode === "on"
-                ? (uiT("gamepadAbNintendo") || "NİNTENDO B↔A ↻")
-                : (abMode === "off" ? (uiT("gamepadAbStandard") || "STANDART A/B ↻") : (uiT("gamepadAbAuto") || "OTOMATİK ↻"));
-            gamepadAbTextEl.style.color = abMode === "on" ? "#06d6a0" : (abMode === "off" ? "#ffd166" : "#38bdf8");
+            const hasCustom = !!(window.MarinextTV && typeof window.MarinextTV.hasCustomGamepadMap === "function" && window.MarinextTV.hasCustomGamepadMap());
+            if (hasCustom) {
+                gamepadAbTextEl.textContent = bt("gamepadBadgeCustom") || "ÖZEL ATAMA ↻";
+                gamepadAbTextEl.style.color = "#c084fc";
+            } else {
+                const abMode = (window.MarinextTV && typeof window.MarinextTV.getGamepadAbSwapMode === "function")
+                    ? window.MarinextTV.getGamepadAbSwapMode()
+                    : "auto";
+                gamepadAbTextEl.textContent = abMode === "on"
+                    ? (uiT("gamepadAbNintendo") || "NİNTENDO B↔A ↻")
+                    : (abMode === "off" ? (uiT("gamepadAbStandard") || "STANDART A/B ↻") : (uiT("gamepadAbAuto") || "OTOMATİK ↻"));
+                gamepadAbTextEl.style.color = abMode === "on" ? "#06d6a0" : (abMode === "off" ? "#ffd166" : "#38bdf8");
+            }
         }
         const setTxtBt = (id, key) => { const el = document.getElementById(id); const val = bt(key); if (el && val) el.textContent = val; };
         setTxtBt("btn-map-tv-pad", "btnMapTvPad");
@@ -10571,7 +10718,7 @@ class Game {
         this._celFromLevel100Victory = false;
         this._studioReturnModalState = null;
         this._victoryEpoch = (this._victoryEpoch || 0) + 1;
-        ["screen-map", "screen-shop", "screen-customize", "screen-character", "screen-modal", "screen-settings", "screen-profile", "screen-avatar-picker", "screen-insufficient-balance", "screen-language", "screen-troll", "screen-tournament-reward", "screen-ad-overlay", "screen-ad-consent", "screen-privacy", "screen-terms", "screen-whats-new", "screen-feedback", "screen-leaderboard", "screen-rate-app", "screen-tutorial", "screen-update", "screen-vip-store", "screen-vip-expired", "screen-act2-locked", "screen-act2-celebration", "screen-tv-pad", "screen-tv-pad-intro", "screen-mobile-pad", "web-play-install-card"].forEach((id) => {
+        ["screen-map", "screen-shop", "screen-customize", "screen-character", "screen-modal", "screen-settings", "screen-gamepad-remap", "screen-profile", "screen-avatar-picker", "screen-insufficient-balance", "screen-language", "screen-troll", "screen-tournament-reward", "screen-ad-overlay", "screen-ad-consent", "screen-privacy", "screen-terms", "screen-whats-new", "screen-feedback", "screen-leaderboard", "screen-rate-app", "screen-tutorial", "screen-update", "screen-vip-store", "screen-vip-expired", "screen-act2-locked", "screen-act2-celebration", "screen-tv-pad", "screen-tv-pad-intro", "screen-mobile-pad", "web-play-install-card"].forEach((id) => {
             const el = document.getElementById(id);
             if (el) el.classList.add("hidden");
         });
@@ -11489,6 +11636,79 @@ class Game {
         }
     }
 
+    openGamepadRemapModal() {
+        const modal = document.getElementById("screen-gamepad-remap");
+        if (!modal) return;
+        if (window.MarinextTV && typeof window.MarinextTV.cancelGamepadCapture === "function" && window.MarinextTV.isRemapCaptureActive()) {
+            window.MarinextTV.cancelGamepadCapture("cancelled");
+        }
+        this.renderGamepadRemapModal();
+        const bt = (k) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k) : "");
+        this.setGpRemapStatusHint(bt("gpRemapIdleHint") || "💡 Değiştirmek istediğiniz eylemin üstüne tıklayın; çakışan tuş otomatik yer değiştirir.", "idle");
+        modal.classList.remove("hidden");
+        if (window.MarinextTV) {
+            window.MarinextTV.scheduleFocusSync(45);
+        }
+    }
+
+    closeGamepadRemapModal() {
+        const modal = document.getElementById("screen-gamepad-remap");
+        if (!modal) return;
+        if (window.MarinextTV && typeof window.MarinextTV.cancelGamepadCapture === "function" && window.MarinextTV.isRemapCaptureActive()) {
+            window.MarinextTV.cancelGamepadCapture("cancelled");
+        }
+        document.querySelectorAll("#screen-gamepad-remap .gp-remap-row-btn").forEach((r) => r.classList.remove("listening"));
+        modal.classList.add("hidden");
+        this.syncInputModeHUD();
+        this.updateSettingsUI();
+        if (window.MarinextTV) {
+            window.MarinextTV.scheduleFocusSync(55);
+        }
+    }
+
+    setGpRemapStatusHint(msg, tone) {
+        const el = document.getElementById("gp-remap-status-hint");
+        if (!el) return;
+        el.textContent = msg || "";
+        el.classList.toggle("listening", tone === "listening");
+        el.classList.toggle("warn", tone === "warn");
+    }
+
+    renderGamepadRemapModal() {
+        const bt = (k) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k) : "");
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+        setTxt("gp-remap-title", bt("gpRemapTitle"));
+        setTxt("gp-remap-sub", bt("gpRemapSub"));
+        setTxt("btn-gp-preset-auto", bt("gpRemapPresetAuto"));
+        setTxt("btn-gp-preset-standard", bt("gpRemapPresetStandard"));
+        setTxt("btn-gp-preset-nintendo", bt("gpRemapPresetNintendo"));
+        setTxt("gp-act-label-jump", bt("gpRemapActJump"));
+        setTxt("gp-act-label-fire", bt("gpRemapActFire"));
+        setTxt("gp-act-label-dash", bt("gpRemapActDash"));
+        setTxt("gp-act-label-slam", bt("gpRemapActSlam"));
+        setTxt("gp-act-label-slow", bt("gpRemapActSlow"));
+        setTxt("gp-remap-menu-safe-note", bt("gpRemapMenuSafeNote"));
+        setTxt("btn-gp-remap-reset", bt("gpRemapResetBtn"));
+        setTxt("btn-close-gp-remap", bt("gpRemapDoneBtn"));
+
+        const tv = window.MarinextTV;
+        const hasCustom = !!(tv && typeof tv.hasCustomGamepadMap === "function" && tv.hasCustomGamepadMap());
+        const abMode = (tv && typeof tv.getGamepadAbSwapMode === "function") ? tv.getGamepadAbSwapMode() : "auto";
+        const autoBtn = document.getElementById("btn-gp-preset-auto");
+        const stdBtn = document.getElementById("btn-gp-preset-standard");
+        const ninBtn = document.getElementById("btn-gp-preset-nintendo");
+        if (autoBtn) autoBtn.classList.toggle("active", !hasCustom && abMode === "auto");
+        if (stdBtn) stdBtn.classList.toggle("active", !hasCustom && abMode === "off");
+        if (ninBtn) ninBtn.classList.toggle("active", !hasCustom && abMode === "on");
+
+        ["jump", "fire", "dash", "slam", "slow"].forEach((act) => {
+            const pillEl = document.getElementById("gp-act-key-" + act);
+            if (pillEl && tv && typeof tv.getActionButtonLabel === "function") {
+                pillEl.textContent = tv.getActionButtonLabel(act);
+            }
+        });
+    }
+
     syncModalTvPadCtaUI(mode) {
         const box = document.getElementById("modal-tv-pad-cta");
         if (!box) return;
@@ -11509,11 +11729,22 @@ class Game {
         const bt = (k) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k) : "");
         const tipEl = document.getElementById("modal-tv-pad-cta-tip");
         const btnEl = document.getElementById("btn-modal-tv-pad");
+        const isBossOrPowers = Boolean(
+            this.boss ||
+            (this.levelInfo && this.levelInfo.isBossLevel) ||
+            (typeof this.isAbilityUnlocked === "function" && (this.isAbilityUnlocked("dash") || this.isAbilityUnlocked("timeSlow")))
+        );
+        const isIrRemote = Boolean(window.MarinextTV && window.MarinextTV._remoteTransport === "tv_ir_pulse");
         if (tipEl) {
-            const tipKey = effectiveMode === "victory" ? "modalTvPadTipVictory" : "modalTvPadTipFail";
+            let tipKey = effectiveMode === "victory" ? "modalTvPadTipVictory" : "modalTvPadTipFail";
+            if (isBossOrPowers) {
+                tipKey = "modalTvPadTipBoss";
+            } else if (effectiveMode !== "victory" && isIrRemote) {
+                tipKey = "modalTvPadTipIr";
+            }
             const fallbackTip = effectiveMode === "victory"
-                ? "📱 Bir sonraki zorlu bölüm için telefonunu kablosuz oyun koluna dönüştürmek ister misin?"
-                : "📱 Daha akıcı zıplama ve duvar tırmanışı için telefonunu kablosuz oyun koluna dönüştür!";
+                ? "🎮 İleri Boss bölümlerinde Atılma ve Krono kontrolü için Gamepad önerilir — Gamepad yoksa telefonunuzu 3 sn'de kablosuz Gamepad yapın!"
+                : "🎮 Çift tuşlu zıplama, duvar tırmanışı ve özel güçler için Gamepad önerilir — Gamepad'iniz yoksa telefonunuzu QR ile kablosuz Gamepad'e çevirin!";
             tipEl.textContent = bt(tipKey) || fallbackTip;
         }
         if (btnEl) {
