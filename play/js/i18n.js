@@ -8077,7 +8077,7 @@ window.MARINEXT_QUALITY_I18N = {
 // Full 9-Language "What's New in v1.8.20" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🎮 v1.8.21 — Telefon Tuş Boyutu Kalibrasyonu & 2. Bölüm 60 FPS",
+        "title": "🎮 v1.8.22 — Telefon Tuş Boyutu Kalibrasyonu & 2. Bölüm 60 FPS",
         "subtitle": "Telefonlarda parmak ölçüne göre canlı tuş büyütme rehberi eklendi; 2. Bölüm, yeraltı mağaraları ve 200 bölümde performans ile Telefon Kolu tepkisi pürüzsüzleştirildi!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
@@ -8090,7 +8090,7 @@ window.MARINEXT_WHATS_NEW_DATA = {
         ]
     },
     "en": {
-        "title": "🎮 v1.8.21 — Phone Touch Size Guide & Silky 200-Stage 60 FPS",
+        "title": "🎮 v1.8.22 — Phone Touch Size Guide & Silky 200-Stage 60 FPS",
         "subtitle": "Calibrate on-screen phone buttons live to fit your hands, enjoy crisp 60 FPS in Stage 2 caves & all 200 stages, and rock-solid Phone Controller play!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
@@ -8103,7 +8103,7 @@ window.MARINEXT_WHATS_NEW_DATA = {
         ]
     },
     "ko": {
-        "title": "🎮 v1.8.21 — 휴대폰 버튼 크기 맞춤 설정 & 200스테이지 60 FPS",
+        "title": "🎮 v1.8.22 — 휴대폰 버튼 크기 맞춤 설정 & 200스테이지 60 FPS",
         "subtitle": "손 크기에 맞춰 터치 버튼을 실시간으로 키우고, 2단계 지하 동굴과 전 구간 60 FPS·초안정 스마트폰 패드 응답을 즐기세요!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
@@ -8116,7 +8116,7 @@ window.MARINEXT_WHATS_NEW_DATA = {
         ]
     },
     "ja": {
-        "title": "🎮 v1.8.21 — スマホ操作ボタン拡大ガイド＆全200ステージ60FPS",
+        "title": "🎮 v1.8.22 — スマホ操作ボタン拡大ガイド＆全200ステージ60FPS",
         "subtitle": "スマホ画面の操作ボタンを指に合うサイズへその場で調整！ステージ2の地下室も全200ステージも高画質のまま超滑らかになりました。",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
@@ -8129,7 +8129,7 @@ window.MARINEXT_WHATS_NEW_DATA = {
         ]
     },
     "zh": {
-        "title": "🎮 v1.8.21 — 手机触控按键缩放向导与全 200 关 60 帧",
+        "title": "🎮 v1.8.22 — 手机触控按键缩放向导与全 200 关 60 帧",
         "subtitle": "手机玩家可在开玩前实时调节触控按键大小；第 2 关地下洞穴与全 200 关保持高清画质并大幅提升手机手柄稳定性！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
@@ -8142,7 +8142,7 @@ window.MARINEXT_WHATS_NEW_DATA = {
         ]
     },
     "ru": {
-        "title": "🎮 v1.8.21 — Калибровка кнопок на телефоне и 60 FPS во всех 200 уровнях",
+        "title": "🎮 v1.8.22 — Калибровка кнопок на телефоне и 60 FPS во всех 200 уровнях",
         "subtitle": "Настройте размер сенсорных кнопок прямо на экране телефона! Уровень 2, пещеры и все 200 уровней стали сверхплавными без потери качества.",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
@@ -8155,7 +8155,7 @@ window.MARINEXT_WHATS_NEW_DATA = {
         ]
     },
     "it": {
-        "title": "🎮 v1.8.21 — Calibrazione Tasti Telefono e 60 FPS su Tutti i 200 Livelli",
+        "title": "🎮 v1.8.22 — Calibrazione Tasti Telefono e 60 FPS su Tutti i 200 Livelli",
         "subtitle": "Regola subito i tasti touch del telefono in base alle tue dita, goditi il Livello 2 e tutti i 200 livelli a 60 FPS nitidi e una sincronia impeccabile!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
@@ -8168,7 +8168,7 @@ window.MARINEXT_WHATS_NEW_DATA = {
         ]
     },
     "es": {
-        "title": "🎮 v1.8.21 — Calibración de Botones en Teléfono y 60 FPS en 200 Niveles",
+        "title": "🎮 v1.8.22 — Calibración de Botones en Teléfono y 60 FPS en 200 Niveles",
         "subtitle": "Ajusta el tamaño de los botones táctiles en tu teléfono al instante y disfruta del Nivel 2 y los 200 niveles a 60 FPS sin perder nitidez!",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
@@ -8181,7 +8181,7 @@ window.MARINEXT_WHATS_NEW_DATA = {
         ]
     },
     "fr": {
-        "title": "🎮 v1.8.21 — Calibrage Tactile Téléphone & 60 FPS sur les 200 Niveaux",
+        "title": "🎮 v1.8.22 — Calibrage Tactile Téléphone & 60 FPS sur les 200 Niveaux",
         "subtitle": "Adaptez en direct la taille des boutons sur votre téléphone et profitez du Niveau 2 et des 200 niveaux à 60 FPS nets sans aucune perte visuelle !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
