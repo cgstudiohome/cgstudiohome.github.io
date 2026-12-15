@@ -4,12 +4,12 @@
   "channels": {
     "production": 85,
     "alpha": 85,
-    "internal": 98
+    "internal": 99
   },
   "channelNames": {
     "production": "1.8.8",
     "alpha": "1.8.8",
-    "internal": "1.8.21"
+    "internal": "1.8.22"
   },
   "storeUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.marinext2100",
   "notes": "v1.8.8 Evrensel Güncelleme: Asansör geçişlerinde tek hamlede ipeksi kamera akışı, Android TV'de gereksiz oyun kolu uyarısının kaldırılması, Philips & Android TV akıllı kumanda iyileştirmeleri, iPhone Safari Tam Ekran telefon kontrolcüsü ve akıllı Play Store güncelleme doğrulaması!",
