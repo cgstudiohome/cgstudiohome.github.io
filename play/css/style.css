@@ -6755,6 +6755,20 @@ body.marinext-tabletop-mode .overlay-screen > .lang-modal-card {
     pointer-events: auto;
 }
 
+body.touch-cal-preview-active #screen-map {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+#screen-language.lang-first-run-mode {
+    z-index: 9999;
+}
+
+#screen-language.lang-first-run-mode #btn-close-lang-x {
+    display: none !important;
+}
+
 #touch-controls.touch-calibrating-preview {
     z-index: 9995 !important;
     display: flex !important;
