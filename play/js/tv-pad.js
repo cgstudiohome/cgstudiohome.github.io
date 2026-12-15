@@ -347,6 +347,8 @@
         hostState: "idle", // "idle" | "waiting" | "handshake" | "connected"
         hostTransport: "",
         hostLatencyMs: 0,
+        hostHighRttWarn: false,
+        _hostHighRttStreak: 0,
         hostPadName: "",
         hostSourceKind: "phone_pad",
         _hostPc: null,
@@ -914,6 +916,8 @@
             this.hostState = "idle";
             this.hostTransport = "";
             this.hostLatencyMs = 0;
+            this.hostHighRttWarn = false;
+            this._hostHighRttStreak = 0;
             this._lastHudRttSyncAt = 0;
             this.hostPadName = "";
             this._hostOfferReady = false;
@@ -1018,6 +1022,9 @@
             this.hostCode = code;
             this.hostState = "waiting";
             this.hostTransport = "";
+            this.hostLatencyMs = 0;
+            this.hostHighRttWarn = false;
+            this._hostHighRttStreak = 0;
             this.hostPadName = "";
             this._hostStandbyUntil = isStandby ? (Date.now() + 5 * 60 * 1000) : 0;
             this._hostOfferReady = false;
@@ -1282,10 +1289,10 @@
             const payload = JSON.stringify(obj);
             if (force || payload !== this._hostLastCtxJson) {
                 this._hostLastCtxJson = payload;
-                for (const ch of this._hostChannels) {
-                    if (ch && ch.readyState === "open") {
-                        try { ch.send(payload); } catch (e) {}
-                    }
+                const targetCh = this._hostChannels.find((c) => c && c.label === "cmd" && c.readyState === "open") ||
+                    this._hostChannels.find((c) => c && c.readyState === "open");
+                if (targetCh) {
+                    try { targetCh.send(payload); } catch (e) {}
                 }
             }
             const tiKey = obj.textInput
@@ -1393,6 +1400,9 @@
             this._hostLastRelaySeq = 0;
             this._hostLastCtxJson = "";
             this._hostLastRelayCtxKey = "";
+            this.hostLatencyMs = 0;
+            this.hostHighRttWarn = false;
+            this._hostHighRttStreak = 0;
             this._lastHudRttSyncAt = 0;
 
             if (transport === "webrtc_lan") {
@@ -1483,8 +1493,11 @@
                 const isRttPacket = msg.t === "rtt";
                 const rawRtt = isRttPacket ? msg.ms : msg.rttMs;
                 const prevMs = Number(this.hostLatencyMs) || 0;
-                const nextMs = Math.max(1, Math.round(Number(rawRtt) || 0));
-                if (nextMs > 0) {
+                const rawNum = Math.max(1, Math.min(999, Math.round(Number(rawRtt) || 0)));
+                const nextMs = (prevMs > 0 && this.hostTransport === "webrtc_lan")
+                    ? Math.round(prevMs * 0.7 + rawNum * 0.3)
+                    : rawNum;
+                if (rawNum > 0) {
                     this.hostLatencyMs = nextMs;
                     if (isRttPacket) {
                         const padModal = document.getElementById("screen-tv-pad");
@@ -1492,8 +1505,15 @@
                             this.renderHostModalUI();
                         }
                     }
-                    const prevWarn = prevMs >= 180;
-                    const nextWarn = prevWarn ? nextMs > 150 : nextMs >= 180;
+                    const prevWarn = Boolean(this.hostHighRttWarn);
+                    if (nextMs >= 180) {
+                        this._hostHighRttStreak = (this._hostHighRttStreak || 0) + 1;
+                        if (this._hostHighRttStreak >= 2) this.hostHighRttWarn = true;
+                    } else if (nextMs <= 150) {
+                        this._hostHighRttStreak = 0;
+                        this.hostHighRttWarn = false;
+                    }
+                    const nextWarn = Boolean(this.hostHighRttWarn);
                     const warnChanged = prevWarn !== nextWarn;
                     const nowMs = Date.now();
                     const isPlayingNow = Boolean(window.game && window.game.state === "playing");
@@ -2088,6 +2108,9 @@
             this.clientState = "idle";
             this.clientTransport = "";
             this.clientLatencyMs = 0;
+            this._clientRttSeeded = false;
+            this._clientLastSentRtt = 0;
+            this._clientLastRttSentAt = 0;
             this._clientSeq = 0;
             this._clientEventId = 0;
             this._clientHeld = { l: 0, r: 0, j: 0 };
@@ -2314,14 +2337,25 @@
                             try {
                                 const msg = JSON.parse(ev.data);
                                 if (msg.t === "pong" && msg.ts) {
-                                    this._clientLastPongAt = Date.now();
-                                    const ms = Math.max(1, Date.now() - Number(msg.ts));
+                                    const nowTs = Date.now();
+                                    this._clientLastPongAt = nowTs;
+                                    const rawSample = Math.max(1, Math.min(999, nowTs - Number(msg.ts)));
+                                    const prevMs = Number(this.clientLatencyMs) || 0;
+                                    const ms = this._clientRttSeeded && prevMs > 0
+                                        ? Math.round(prevMs * 0.7 + rawSample * 0.3)
+                                        : rawSample;
+                                    this._clientRttSeeded = true;
                                     this.clientLatencyMs = ms;
                                     this.setMobileStatus(this.clientTxt("mobilePadStatusConnected", { transport: "LAN P2P", ms }));
                                     const rttCh = (this._clientCmdCh && this._clientCmdCh.readyState === "open")
                                         ? this._clientCmdCh
                                         : ((this._clientPadCh && this._clientPadCh.readyState === "open") ? this._clientPadCh : null);
-                                    if (rttCh) {
+                                    const lastSent = Number(this._clientLastSentRtt) || 0;
+                                    const crossedWarn = (lastSent < 180 && ms >= 180) || (lastSent > 150 && ms <= 150);
+                                    const dueKeepalive = !this._clientLastRttSentAt || (nowTs - this._clientLastRttSentAt) >= 10000;
+                                    if (rttCh && (!lastSent || Math.abs(ms - lastSent) >= 5 || crossedWarn || dueKeepalive)) {
+                                        this._clientLastSentRtt = ms;
+                                        this._clientLastRttSentAt = nowTs;
                                         rttCh.send(JSON.stringify({ t: "rtt", ms }));
                                     }
                                 } else if (msg.t === "ctx") {
