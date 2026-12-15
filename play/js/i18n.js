@@ -7981,123 +7981,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.16" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.17" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "⚡ v1.8.16 — Sıfır Kayıplı 60 FPS Motoru & Başlangıç Paketi",
-        "subtitle": "Android TV ve Mi Box'ta görüntü netliğinden ödün vermeden akıcı Boss savaşları, kesin Bluetooth kumanda tanıma ve yeni Başlangıç Paketi!",
+        "title": "🎮 v1.8.17 — Evrensel Gamepad Atama & TV Krono Kısayolları",
+        "subtitle": "9 dilde Özel Gamepad Tuş Atama paneli, TV kumandasından Krono-Fren erişimi ve akıllı kontrol tavsiyeleri!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "⚡", "title": "Sıfır Görsel Kayıplı 60 FPS Motoru", "desc": "Mi Box ve Android TV'de tam çözünürlük ve Boss efektleri korunarak altınlar, hasar sayıları ve Boss can barı ultra akıcı hale getirildi." },
-            { "icon": "🎛️", "title": "Kesin Mi Box Bluetooth Kumanda Tanıma", "desc": "Mi Box Bluetooth kumandaları artık anında gerçek Bluetooth olarak tanınır; yön ve atlama tepkileri eksiksiz çalışır." },
-            { "icon": "📱", "title": "Daha Kararlı Telefon Oyun Kolu", "desc": "Wi-Fi dalgalanmalarında yanlış gecikme uyarıları ve ekran titremesi önlendi; kontrol bağlantısı çok daha pürüzsüz." },
-            { "icon": "🔄", "title": "Güvenilir Otomatik Güncelleme Bildirimi", "desc": "Yeni sürüm uyarıları hem açılışta hem de reklam/mağaza dönüşü ve harita ekranında gecikmeden görüntülenir." },
-            { "icon": "🎁", "title": "Tek Seferlik Başlangıç Paketi (500 Zümrüt + 7 Gün Reklamsız)", "desc": "Mobil oyuncular için abonelik gerektirmeyen tek seferlik başlangıç fırsatıyla oyuna reklamsız ve güçlü başlayın." }
+            { "icon": "🎛️", "title": "Özel Gamepad Tuş Atama & Hazır Profiller", "desc": "Ayarlar'dan Zıplama, Ateş, Atılma, Darbe ve Krono tuşlarını istediğiniz gamepad tuşuna atayın veya Otomatik/Standart/Nintendo seçin." },
+            { "icon": "⏱️", "title": "TV Kumandasıyla Krono-Fren & Kısayollar", "desc": "Krono hazırken BT kumandada OK tuşuna kısa basılı tutarak Zaman Yavaşlatın; tam kumandalarda Kırmızı/Mavi/Medya tuşları aktif." },
+            { "icon": "📱", "title": "Net & Gerekçeli TV Kontrol Rehberi", "desc": "Boss ve çift tuş gerektiren sahnelerde Gamepad'in neden avantajlı olduğu ve yoksa telefonun 3 sn'de nasıl Gamepad olacağı açıkça anlatılır." },
+            { "icon": "🛡️", "title": "İkinci Gamepad Kayma Koruması", "desc": "Birden fazla gamepad takılıyken boşta duran ikinci kolun analog kaymaları aktif oyuncuyu bozmaz." },
+            { "icon": "⌨️", "title": "Android TV Harici Klavye Desteği", "desc": "Android TV'ye USB/Bluetooth klavye bağlandığında ok tuşları ve WASD çakışmadan tam klavye olarak algılanır." }
         ]
     },
     "en": {
-        "title": "⚡ v1.8.16 — Zero-Loss 60 FPS Engine & Starter Pack",
-        "subtitle": "Full-sharpness 60 FPS Boss battles on Mi Box & Android TV, accurate Bluetooth remote recognition, steadier Phone Controller & One-Time Starter Pack!",
+        "title": "🎮 v1.8.17 — Custom Gamepad Remap & TV Chrono Controls",
+        "subtitle": "9-language Custom Gamepad Button Remapping, TV Remote Time-Slow access & clear context-aware controller guidance!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "⚡", "title": "Zero-Visual-Loss 60 FPS Engine", "desc": "Keeps full screen sharpness and Boss effects on Android TV and Mi Box while delivering silky frame pacing across coin, text, and Boss fights." },
-            { "icon": "🎛️", "title": "Exact Mi Box Bluetooth Remote Detection", "desc": "Bluetooth TV remotes are recognized accurately right away instead of falling back to infrared pulse mode." },
-            { "icon": "📱", "title": "Steadier Phone Controller Link", "desc": "Eliminates flickering lag alerts during brief Wi-Fi spikes with cleaner connection recovery and smoother controls." },
-            { "icon": "🔄", "title": "Reliable Auto-Update Prompts", "desc": "Pending update alerts now appear promptly on launch, when returning from overlays, and on the world map." },
-            { "icon": "🎁", "title": "One-Time Mobile Starter Pack", "desc": "Unlock 500 Emeralds + 7 Days Ad-Free with a single one-time purchase—no recurring subscription required." }
+            { "icon": "🎛️", "title": "Custom Gamepad Remapping & Presets", "desc": "Rebind Jump, Fire, Dash, Slam, and Chrono-Slow in Settings, swap conflicts safely, or pick Auto/Standard/Nintendo presets." },
+            { "icon": "⏱️", "title": "TV Remote Time-Slow & Quick Keys", "desc": "Hold OK briefly when Time-Slow is ready on Bluetooth remotes without delaying Fire; full remotes also support Color/Media keys." },
+            { "icon": "📱", "title": "Clear Context-Aware TV Guidance", "desc": "Explains why Bosses & wall-climbs benefit from a Gamepad—and how to turn your phone into a wireless gamepad via QR in 3s." },
+            { "icon": "🛡️", "title": "Multi-Gamepad Drift Isolation", "desc": "Prevents an idle second controller from hijacking movement while preserving multi-interface USB/Bluetooth gamepads." },
+            { "icon": "⌨️", "title": "Android TV External Keyboard Support", "desc": "Connecting a USB/Bluetooth keyboard to Android TV cleanly shows Keyboard controls without flipping back to TV Remote." }
         ]
     },
     "ko": {
-        "title": "⚡ v1.8.16 — 화질 손실 없는 60 FPS 엔진 & 스타터 팩",
-        "subtitle": "Mi Box·Android TV 선명한 화질 그대로 부드러운 보스전, 정확한 블루투스 리모컨 인식, 안정적 폰 컨트롤러 및 1회 한정 스타터 팩!",
+        "title": "🎮 v1.8.17 — 커스텀 게임패드 키 설정 & TV 크로노 조작",
+        "subtitle": "9개 언어 게임패드 버튼 커스텀 패널, TV 리모컨 시간 감속 단축키 및 상황별 컨트롤 안내!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "⚡", "title": "화질 손실 없는 60 FPS 최적화", "desc": "Android TV와 Mi Box에서 해상도와 보스 효과를 그대로 유지하면서 코인, 텍스트 및 보스 전투를 훨씬 부드럽게 구현했습니다." },
-            { "icon": "🎛️", "title": "정확한 Mi Box 블루투스 리모컨 인식", "desc": "Mi Box 블루투스 리모컨을 즉시 정확하게 인식하여 적외선 모드로 오인되지 않습니다." },
-            { "icon": "📱", "title": "안정적인 스마트폰 컨트롤러", "desc": "일시적 Wi-Fi 흔들림에서도 불필요한 지연 경고가 깜빡이지 않고 안정적으로 반응합니다." },
-            { "icon": "🔄", "title": "정확한 자동 업데이트 알림", "desc": "앱 시작, 화면 복귀 및 월드 맵 이동 시 새 버전 업데이트 안내가 빠짐없이 표시됩니다." },
-            { "icon": "🎁", "title": "1회 한정 모바일 스타터 팩", "desc": "구독 부담 없이 단 한 번의 구매로 에메랄드 500개와 7일간 광고 제거 혜택을 누리세요." }
+            { "icon": "🎛️", "title": "게임패드 버튼 사용자 설정 & 프리셋", "desc": "설정에서 점프·발사·대시·찍기·시간 감속 버튼을 자유롭게 바꾸거나 자동/표준/닌텐도 프리셋을 선택하세요." },
+            { "icon": "⏱️", "title": "TV 리모컨 시간 감속 & 확장 키", "desc": "시간 감속이 준비되면 OK를 짧게 길게 눌러 발동하며, 풀 리모컨의 컬러/미디어 키도 지원합니다." },
+            { "icon": "📱", "title": "상황별 TV 컨트롤 추천 이유 안내", "desc": "보스전·벽 타기에서 게임패드가 유리한 이유와 패드가 없을 때 QR로 스마트폰을 연결하는 법을 명확히 안내합니다." },
+            { "icon": "🛡️", "title": "다중 게임패드 드리프트 차단", "desc": "두 번째 패드가 연결되어 있어도 대기 중인 패드의 스틱 흔들림이 플레이를 방해하지 않습니다." },
+            { "icon": "⌨️", "title": "Android TV 외장 키보드 인식", "desc": "TV에 USB/블루투스 키보드를 연결하면 방향키와 WASD가 충돌 없이 키보드 모드로 작동합니다." }
         ]
     },
     "ja": {
-        "title": "⚡ v1.8.16 — 画質劣化なし 60 FPS エンジン＆スターターパック",
-        "subtitle": "Mi Box・Android TVの高精細そのままに滑らかなボス戦、Bluetoothリモコン高精度認識、安定スマホコントローラー＆特別パック！",
+        "title": "🎮 v1.8.17 — カスタムパッド設定＆TVリモコン時空操作",
+        "subtitle": "9言語対応ゲームパッド自由キー配置、TVリモコンからの時間減速、わかりやすいコントロール案内！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "⚡", "title": "画質そのままの滑らか 60 FPS エンジン", "desc": "Android TVやMi Boxの解像度やボス演出を落とさず、コインや演出、ボスゲージ描画を軽量化し快適さを大幅に向上。" },
-            { "icon": "🎛️", "title": "Mi Box Bluetooth リモコンの正確認識", "desc": "Bluetooth対応TVリモコンを瞬時に判別し、赤外線モード誤認識を防いで軽快な操作を実現しました。" },
-            { "icon": "📱", "title": "より安定したスマホコントローラー", "desc": "一時的なWi-Fiの揺らぎによる過剰な遅延警告を抑え、接続の安定性と復帰速度を高めました。" },
-            { "icon": "🔄", "title": "確実なアップデート通知", "desc": "起動時やオーバーレイ復帰時、マップ画面でも最新バージョン案内を見逃さず表示します。" },
-            { "icon": "🎁", "title": "1回限りモバイル・スターターパック", "desc": "定期購入なしの買い切りでエメラルド500個＋7日間広告なしをお得に入手できます。" }
+            { "icon": "🎛️", "title": "ゲームパッドボタン自由配置＆プリセット", "desc": "設定からジャンプ・攻撃・ダッシュ・落下・時間減速を自由に割り当て、自動/標準/Nintendo配列を選べます。" },
+            { "icon": "⏱️", "title": "TVリモコン時間減速＆カラーキー対応", "desc": "時間減速が使える時はOK長押しで発動可能（通常時の攻撃遅延なし）。カラー/メディアキーにも対応しました。" },
+            { "icon": "📱", "title": "わかりやすい状況別コントローラー案内", "desc": "ボス戦や壁キックでゲームパッドが快適な理由と、なくてもQRでスマホを3秒パッド化できる方法を明記しました。" },
+            { "icon": "🛡️", "title": "複数ゲームパッド誤入力ガード", "desc": "2つ目のコントローラーが繋がっていても、待機側スティックの誤入力で操作が乱れません。" },
+            { "icon": "⌨️", "title": "Android TV 外付けキーボード表示", "desc": "TVにUSB/Bluetoothキーボードを接続した際、矢印キーでもTVリモコンに戻らずキーボード表示を維持します。" }
         ]
     },
     "zh": {
-        "title": "⚡ v1.8.16 — 无损画质 60 FPS 引擎与新手礼包",
-        "subtitle": "在小米盒子与 Android TV 上保留高清画质与 Boss 特效的同时流畅激战，精准识别蓝牙遥控器并推出全新新手礼包！",
+        "title": "🎮 v1.8.17 — 自定义手柄改键与电视时空快捷键",
+        "subtitle": "新增9国语言手柄按键自定义面板、电视遥控时空减速触发及清晰的场景化操控提示！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "⚡", "title": "无损画质 60 FPS 性能优化", "desc": "在 Android TV 与小米盒子上完整保留屏幕清晰度与 Boss 特效，让金币、战斗文字与 Boss 血条全程丝滑流畅。" },
-            { "icon": "🎛️", "title": "精准识别小米盒子蓝牙遥控器", "desc": "即时准确识别蓝牙电视遥控器，避免误判为红外脉冲模式，跑跳响应更加干脆。" },
-            { "icon": "📱", "title": "更稳健的手机游戏手柄", "desc": "屏蔽短暂 Wi-Fi 波动导致的频繁延迟误报，重连更稳定、操作更跟手。" },
-            { "icon": "🔄", "title": "可靠的自动更新提醒", "desc": "无论在启动游戏、返回主界面还是切换至地图时，新版本更新提示都能及时送达。" },
-            { "icon": "🎁", "title": "一次性手机新手礼包", "desc": "无需订阅即可一次解锁 500 绿宝石 + 7 天免广告畅玩体验。" }
+            { "icon": "🎛️", "title": "手柄按键自由自定义与预设方案", "desc": "可在设置中自定义跳跃、开火、冲刺、猛击与时空减速按键，并支持自动/标准/任天堂预设切换。" },
+            { "icon": "⏱️", "title": "电视遥控触发时空减速与快捷键", "desc": "时空减速就绪时短按住OK即可开启（平时开火零延迟），全功能遥控器还支持彩色与媒体快捷键。" },
+            { "icon": "📱", "title": "清楚的场景化 TV 操控指南", "desc": "明确说明 Boss 战与双键操作推荐手柄的原因，无手柄时可 3 秒扫码把手机变成无线手柄。" },
+            { "icon": "🛡️", "title": "副手柄摇杆漂移隔离", "desc": "同时连接多个手柄时，闲置副手柄的轻微摇杆漂移不会干扰主玩家操控。" },
+            { "icon": "⌨️", "title": "Android TV 外接键盘完美适配", "desc": "电视连接 USB/蓝牙键盘时可正确显示键盘操作徽标，方向键与 WASD 流畅切换。" }
         ]
     },
     "ru": {
-        "title": "⚡ v1.8.16 — Движок 60 FPS без потерь и Стартовый набор",
-        "subtitle": "Чёткая графика и плавные битвы с боссами на Mi Box и Android TV, точный Bluetooth-пульт, стабильный геймпад на телефоне и Стартовый набор!",
+        "title": "🎮 v1.8.17 — Своя раскладка геймпада и Хроно на пульте ТВ",
+        "subtitle": "Панель настройки кнопок геймпада на 9 языках, Хроно с пульта ТВ и понятные советы по управлению!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "⚡", "title": "Плавные 60 FPS без потери чёткости", "desc": "На Android TV и Mi Box сохранены полное разрешение и эффекты боссов, а монеты, тексты и шкала босса отрисовываются мгновенно." },
-            { "icon": "🎛️", "title": "Точное распознавание Bluetooth-пульта Mi Box", "desc": "Bluetooth-пульт ТВ сразу определяется корректно и не переключается ошибочно в режим ИК-пульта." },
-            { "icon": "📱", "title": "Стабильный контроллер на телефоне", "desc": "Убрано мерцание предупреждений о задержке при кратких скачках Wi-Fi и улучшено переподключение." },
-            { "icon": "🔄", "title": "Надёжные уведомления об обновлениях", "desc": "Напоминания о новой версии теперь безотказно появляются при запуске и при возврате на карту миров." },
-            { "icon": "🎁", "title": "Разовый мобильный Стартовый набор", "desc": "500 изумрудов и 7 дней без рекламы за одну разовую покупку — без автопродлений и подписок." }
+            { "icon": "🎛️", "title": "Переназначение кнопок геймпада и профили", "desc": "Настройте Прыжок, Огонь, Рывок, Удар и Хроно на любые кнопки или выберите профили Авто/Стандарт/Nintendo." },
+            { "icon": "⏱️", "title": "Хроно и быстрые клавиши с пульта ТВ", "desc": "Короткое удержание OK при готовом Хроно включает замедление времени; работают цветные и медиа-кнопки." },
+            { "icon": "📱", "title": "Понятные подсказки управления на ТВ", "desc": "Объясняем, почему для боссов удобнее геймпад и как за 3 секунды превратить телефон в геймпад по QR." },
+            { "icon": "🛡️", "title": "Защита от дрифта второго геймпада", "desc": "Свободный второй геймпад больше не сбивает движение активного игрока лёгким дрифтом стика." },
+            { "icon": "⌨️", "title": "Поддержка внешней клавиатуры на Android TV", "desc": "USB/Bluetooth-клавиатуры корректно определяются на Android TV со своим значком управления." }
         ]
     },
     "it": {
-        "title": "⚡ v1.8.16 — Motore 60 FPS Senza Perdite & Starter Pack",
-        "subtitle": "Battaglie contro i Boss fluide a nitidezza piena su Mi Box & Android TV, telecomando Bluetooth preciso e nuovo Starter Pack!",
+        "title": "🎮 v1.8.17 — Tasti Gamepad Personalizzati & Crono su TV",
+        "subtitle": "Pannello rimappatura gamepad in 9 lingue, Rallentamento Crono dal telecomando TV e guida contestuale!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "⚡", "title": "Motore 60 FPS Senza Perdita Visiva", "desc": "Su Android TV e Mi Box mantiene nitidezza ed effetti Boss al massimo rendendo monete, scritte e barra Boss ultra fluidi." },
-            { "icon": "🎛️", "title": "Riconoscimento Telecomando Bluetooth Mi Box", "desc": "I telecomandi TV Bluetooth vengono riconosciuti all'istante evitando il falso passaggio alla modalità infrarossi." },
-            { "icon": "📱", "title": "Controller Smartphone Più Stabile", "desc": "Eliminati i falsi avvisi di latenza intermittenti durante brevi sbalzi Wi-Fi, con recupero connessione più fluido." },
-            { "icon": "🔄", "title": "Avvisi di Aggiornamento Affidabili", "desc": "Gli aggiornamenti disponibili appaiono puntualmente all'avvio, al rientro dalle schermate e sulla mappa." },
-            { "icon": "🎁", "title": "Pacchetto Iniziale Mobile (Una Tantum)", "desc": "Ottieni 500 Smeraldi + 7 Giorni Senza Pubblicità con un solo acquisto, senza abbonamenti." }
+            { "icon": "🎛️", "title": "Rimappatura Tasti & Profili Gamepad", "desc": "Riassegna Salto, Fuoco, Scatto, Schianto e Crono in Impostazioni o scegli i profili Auto/Standard/Nintendo." },
+            { "icon": "⏱️", "title": "Crono & Scorciatoie su Telecomando TV", "desc": "Tieni premuto OK quando il Crono è pronto (nessun ritardo sul fuoco normale); tasti Rosso/Blu/Media supportati." },
+            { "icon": "📱", "title": "Consigli Chiari sui Controlli TV", "desc": "Spiega perché Boss e doppi salti favoriscono il Gamepad—o come usare lo smartphone via QR in 3 secondi." },
+            { "icon": "🛡️", "title": "Isolamento Deriva Secondo Gamepad", "desc": "Evita che un secondo pad collegato e fermo interferisca col movimento dell'analogico attivo." },
+            { "icon": "⌨️", "title": "Supporto Tastiera Esterna su Android TV", "desc": "Le tastiere USB/Bluetooth su Android TV mostrano correttamente i controlli tastiera senza tornare a TV Remote." }
         ]
     },
     "es": {
-        "title": "⚡ v1.8.16 — Motor 60 FPS Sin Pérdidas y Paquete Inicial",
-        "subtitle": "Jefes fluidos con máxima nitidez en Mi Box y Android TV, reconocimiento exacto de control Bluetooth, mando móvil estable y Paquete Inicial.",
+        "title": "🎮 v1.8.17 — Botones Gamepad Libres y Crono en Mando TV",
+        "subtitle": "Panel de reasignación de gamepad en 9 idiomas, Freno Temporal desde mando TV y guía contextual clara.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "⚡", "title": "Motor 60 FPS Sin Pérdida Visual", "desc": "Conserva la nitidez total y efectos de Jefes en Android TV y Mi Box mientras acelera monedas, textos y la barra de Jefe." },
-            { "icon": "🎛️", "title": "Detección Exacta de Control Bluetooth Mi Box", "desc": "Los controles remotos Bluetooth se identifican al instante sin confundirse con pulsos infrarrojos." },
-            { "icon": "📱", "title": "Mando en el Móvil Más Estable", "desc": "Evita avisos parpadeantes de latencia ante breves variaciones del Wi-Fi y mejora la reconexión." },
-            { "icon": "🔄", "title": "Avisos de Actualización Fiables", "desc": "Las nuevas versiones aparecen puntualmente al iniciar, al regresar de pantallas y al volver al mapa." },
-            { "icon": "🎁", "title": "Paquete Inicial Único en Móvil", "desc": "Consigue 500 Esmeraldas + 7 Días Sin Anuncios en un único pago, sin suscripción recurrente." }
+            { "icon": "🎛️", "title": "Botones Gamepad Personalizables y Perfiles", "desc": "Reasigna Salto, Fuego, Impulso, Golpe y Crono en Ajustes o elige Auto/Estándar/Nintendo con intercambio seguro." },
+            { "icon": "⏱️", "title": "Freno Temporal y Atajos en Mando TV", "desc": "Mantén OK un instante con Crono listo sin retrasar disparos; teclas Rojo/Azul/Media activas en mandos completos." },
+            { "icon": "📱", "title": "Avisos TV Claros y Contextuales", "desc": "Explica por qué los Jefes recomiendan Gamepad y cómo convertir tu móvil en mando inalámbrico por QR en 3s." },
+            { "icon": "🛡️", "title": "Aislamiento de Deriva del Segundo Mando", "desc": "Impide que un segundo mando inactivo interfiera con el jugador activo manteniendo mandos multi-interfaz." },
+            { "icon": "⌨️", "title": "Soporte de Teclado Externo en Android TV", "desc": "Los teclados USB/Bluetooth en Android TV muestran su indicador propio sin volver atrás al usar flechas." }
         ]
     },
     "fr": {
-        "title": "⚡ v1.8.16 — Moteur 60 FPS Sans Perte & Pack de Démarrage",
-        "subtitle": "Combats de Boss fluides et nets sur Mi Box & Android TV, détection précise de télécommande Bluetooth, manette mobile stable et Pack de Démarrage !",
+        "title": "🎮 v1.8.17 — Boutons Manette Libres & Chrono TV",
+        "subtitle": "Panneau de personnalisation manette en 9 langues, Ralenti Chrono sur télécommande TV et conseils contextuels !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "⚡", "title": "Moteur 60 FPS Sans Perte Visuelle", "desc": "Préserve toute la netteté et les effets des Boss sur Android TV et Mi Box tout en rendant pièces, textes et barre de Boss ultra fluides." },
-            { "icon": "🎛️", "title": "Détection Exacte de Télécommande Bluetooth Mi Box", "desc": "Les télécommandes Bluetooth sont reconnues immédiatement sans basculer par erreur en mode infrarouge." },
-            { "icon": "📱", "title": "Manette Téléphone Plus Stable", "desc": "Supprime les alertes de latence clignotantes lors de micro-coupures Wi-Fi et améliore la reconnexion." },
-            { "icon": "🔄", "title": "Alertes de Mise à Jour Fiables", "desc": "Les mises à jour en attente s'affichent sans retard au lancement, au retour d'écran et sur la carte." },
-            { "icon": "🎁", "title": "Pack de Démarrage Unique sur Mobile", "desc": "Débloquez 500 Émeraudes + 7 Jours Sans Pub en un seul achat, sans aucun abonnement." }
+            { "icon": "🎛️", "title": "Personnalisation des Boutons & Profils", "desc": "Réassignez Saut, Feu, Dash, Frappe et Chrono dans les Paramètres ou choisissez Auto/Standard/Nintendo." },
+            { "icon": "⏱️", "title": "Chrono & Raccourcis Télécommande TV", "desc": "Maintenez OK brièvement quand le Chrono est prêt (zéro latence sinon) ; touches Rouge/Bleue/Média actives." },
+            { "icon": "📱", "title": "Conseils TV Clairs selon la Situation", "desc": "Explique l'avantage d'une manette contre les Boss et comment utiliser votre mobile par QR en 3 secondes." },
+            { "icon": "🛡️", "title": "Isolation Anti-Dérive 2e Manette", "desc": "Empêche une seconde manette au repos de perturber le stick actif tout en préservant les manettes multi-interfaces." },
+            { "icon": "⌨️", "title": "Clavier Externe sur Android TV", "desc": "Un clavier USB/Bluetooth branché sur Android TV affiche bien le mode Clavier sans revenir à la télécommande." }
         ]
     }
 };
