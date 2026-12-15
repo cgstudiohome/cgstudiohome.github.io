@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 98;
-const MARINEXT_APP_VERSION_NAME = "1.8.21";
+const MARINEXT_APP_VERSION_CODE = 99;
+const MARINEXT_APP_VERSION_NAME = "1.8.22";
 window.MARINEXT_APP_VERSION_CODE = MARINEXT_APP_VERSION_CODE;
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
@@ -2231,25 +2231,31 @@ class Game {
         let splashAnimId = null;
 
         if (heroCanvas && window.Player) {
-            const hCtx = heroCanvas.getContext("2d");
-            const dummy = new window.Player(0, 0, this.getPlayerUpgrades());
-            dummy.vx = 2.6;
-            dummy.onGround = true;
-            dummy.forceCustOverlay = true;
-            const renderSplashHero = () => {
-                if (splashEl.classList.contains("hidden")) return;
-                hCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
-                dummy.animTime += 0.14;
-                hCtx.save();
-                hCtx.translate(heroCanvas.width / 2, heroCanvas.height - 8);
-                hCtx.scale(0.95, 0.95);
-                dummy.x = -dummy.w / 2;
-                dummy.y = -dummy.h;
-                dummy.draw(hCtx);
-                hCtx.restore();
-                splashAnimId = requestAnimationFrame(renderSplashHero);
-            };
-            renderSplashHero();
+            try {
+                const hCtx = heroCanvas.getContext("2d");
+                if (hCtx) {
+                    const dummy = new window.Player(0, 0, this.getPlayerUpgrades());
+                    dummy.vx = 2.6;
+                    dummy.onGround = true;
+                    dummy.forceCustOverlay = true;
+                    const renderSplashHero = () => {
+                        if (splashEl.classList.contains("hidden")) return;
+                        try {
+                            hCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+                            dummy.animTime += 0.14;
+                            hCtx.save();
+                            hCtx.translate(heroCanvas.width / 2, heroCanvas.height - 8);
+                            hCtx.scale(0.95, 0.95);
+                            dummy.x = -dummy.w / 2;
+                            dummy.y = -dummy.h;
+                            dummy.draw(hCtx);
+                            hCtx.restore();
+                            splashAnimId = requestAnimationFrame(renderSplashHero);
+                        } catch (e) {}
+                    };
+                    renderSplashHero();
+                }
+            } catch (e) {}
         }
 
         const dismissSplash = () => {
@@ -8412,6 +8418,7 @@ class Game {
             });
         }
 
+        const btnPlayTroll = document.getElementById("btn-play-troll");
         if (btnPlayTroll) {
             btnPlayTroll.addEventListener("click", () => {
                 window.sfx.init();
