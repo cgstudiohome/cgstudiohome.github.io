@@ -1839,6 +1839,9 @@
         let transport = "";
         let sessionCode = "";
         let latencyMs = 12;
+        let rttSeeded = false;
+        let lastSentRtt = 0;
+        let lastRttSentAt = 0;
         let pc = null;
         let chPad = null;
         let chCmd = null;
@@ -2416,6 +2419,10 @@
             sessionCode = "";
             state = "idle";
             transport = "";
+            latencyMs = 12;
+            rttSeeded = false;
+            lastSentRtt = 0;
+            lastRttSentAt = 0;
             seq = 0;
             eventId = 0;
             held = { l: 0, r: 0, j: 0 };
@@ -2661,13 +2668,22 @@
                             try {
                                 const msg = JSON.parse(mEv.data);
                                 if (msg.t === "pong" && msg.ts) {
-                                    lastPongAt = Date.now();
-                                    latencyMs = Math.max(1, Date.now() - Number(msg.ts));
+                                    const nowTs = Date.now();
+                                    lastPongAt = nowTs;
+                                    const rawSample = Math.max(1, Math.min(999, nowTs - Number(msg.ts)));
+                                    latencyMs = (rttSeeded && Number(latencyMs) > 0)
+                                        ? Math.round(Number(latencyMs) * 0.7 + rawSample * 0.3)
+                                        : rawSample;
+                                    rttSeeded = true;
                                     updateConnPill();
                                     const rttCh = (chCmd && chCmd.readyState === "open")
                                         ? chCmd
                                         : ((chPad && chPad.readyState === "open") ? chPad : null);
-                                    if (rttCh) {
+                                    const crossedWarn = (lastSentRtt < 180 && latencyMs >= 180) || (lastSentRtt > 150 && latencyMs <= 150);
+                                    const dueKeepalive = !lastRttSentAt || (nowTs - lastRttSentAt) >= 10000;
+                                    if (rttCh && (!lastSentRtt || Math.abs(latencyMs - lastSentRtt) >= 5 || crossedWarn || dueKeepalive)) {
+                                        lastSentRtt = latencyMs;
+                                        lastRttSentAt = nowTs;
                                         rttCh.send(JSON.stringify({ t: "rtt", ms: latencyMs }));
                                     }
                                 } else if (msg.t === "ctx") {
