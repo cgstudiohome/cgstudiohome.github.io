@@ -4503,7 +4503,37 @@ body.perf-lite #boss-bar-fill {
 }
 
 body.tv-mode #gameCanvas,
-body.perf-lite #gameCanvas {
+body.perf-lite #gameCanvas,
+body.perf-balanced #gameCanvas {
+    box-shadow: none !important;
+}
+
+body.tv-mode #btn-pause,
+body.perf-lite #btn-pause,
+body.perf-balanced #btn-pause,
+body.tv-mode .icon-btn,
+body.perf-lite .icon-btn,
+body.perf-balanced .icon-btn,
+body.tv-mode .hud-portal-quota,
+body.perf-lite .hud-portal-quota,
+body.perf-balanced .hud-portal-quota,
+body.tv-mode .hud-timer-badge,
+body.perf-lite .hud-timer-badge,
+body.perf-balanced .hud-timer-badge {
+    box-shadow: none !important;
+}
+
+body.tv-mode .scroll-grid-wrap > .scroll-more-hint,
+body.perf-lite .scroll-grid-wrap > .scroll-more-hint,
+body.perf-balanced .scroll-grid-wrap > .scroll-more-hint,
+body.tv-mode .scroll-grid-wrap > .scroll-status-pill,
+body.perf-lite .scroll-grid-wrap > .scroll-status-pill,
+body.perf-balanced .scroll-grid-wrap > .scroll-status-pill,
+body.tv-mode .mpad-remote-kb-overlay,
+body.perf-lite .mpad-remote-kb-overlay,
+body.perf-balanced .mpad-remote-kb-overlay {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     box-shadow: none !important;
 }
 
