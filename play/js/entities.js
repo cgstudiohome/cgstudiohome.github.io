@@ -1,5 +1,10 @@
 // Articulated Character, Monster & Boss Rendering Engine + Snappy Physics
 
+const TALL_HEADGEAR_HEROES = new Set([
+    "yavuz_sultan_selim", "fatih_sultan_mehmet", "vip_celestial_sultan",
+    "rich_tycoon", "cosmic_astronaut", "golden_pharaoh", "spartan_gladiator"
+]);
+
 const SKIN_PALETTES = {
     cyan: {
         primary: "#00f2fe",
@@ -191,16 +196,30 @@ class FloatingText {
         return isLiteOrTv ? 32 : 56;
     }
 
+    static getMeasureCtx() {
+        if (FloatingText._measureCtx) return FloatingText._measureCtx;
+        if (typeof document === "undefined") return null;
+        const c = document.createElement("canvas");
+        c.width = 1;
+        c.height = 1;
+        FloatingText._measureCtx = c.getContext("2d");
+        return FloatingText._measureCtx;
+    }
+
     static clearCache() {
         const lru = FloatingText._lruCache;
-        if (!lru) return;
-        lru.forEach((entry) => {
-            if (entry && entry.canvas) {
-                entry.canvas.width = 0;
-                entry.canvas.height = 0;
-            }
-        });
-        lru.clear();
+        if (lru) {
+            lru.forEach((entry) => {
+                if (entry && entry.canvas) {
+                    entry.canvas.width = 0;
+                    entry.canvas.height = 0;
+                }
+            });
+            lru.clear();
+        }
+        if (FloatingText._oversizedBadgeKeys) {
+            FloatingText._oversizedBadgeKeys.clear();
+        }
     }
 
     static getOrBakeCanvasSprite(key, buildFn) {
@@ -251,12 +270,15 @@ class FloatingText {
         const minW = opts.minW ? Number(opts.minW) : 0;
         const key = `TB|${text}|${font}|${color}|${strokeColor}|${strokeWidth}|${bgFill}|${bgStroke}|${bgLineWidth}|${padX}|${padY}|${radius}|${fixedH}|${minW}|${shadowColor}|${shadowBlur}|${dpr}`;
 
+        if (FloatingText._oversizedBadgeKeys && FloatingText._oversizedBadgeKeys.has(key)) {
+            return null;
+        }
+
         return FloatingText.getOrBakeCanvasSprite(key, () => {
-            const c = document.createElement("canvas");
-            const sctx = c.getContext("2d");
-            if (!sctx) return null;
-            sctx.font = font;
-            const m = sctx.measureText(text);
+            const mCtx = FloatingText.getMeasureCtx();
+            if (!mCtx) return null;
+            mCtx.font = font;
+            const m = mCtx.measureText(text);
             const pxMatch = font.match(/(\d+(?:\.\d+)?)px/);
             const fontPx = pxMatch ? Number(pxMatch[1]) : 13;
             const bboxW = (Number.isFinite(m.actualBoundingBoxLeft) && Number.isFinite(m.actualBoundingBoxRight))
@@ -268,11 +290,23 @@ class FloatingText {
             const shadowPad = shadowBlur > 0 ? Math.ceil(shadowBlur + 2) : (bgLineWidth > 0 ? Math.ceil(bgLineWidth) : 1);
             const cssW = boxW + shadowPad * 2;
             const cssH = boxH + shadowPad * 2;
-            if (cssW > 720 || cssH > 160) return null;
+            if (cssW > 1200 || cssH > 160) {
+                if (!FloatingText._oversizedBadgeKeys) FloatingText._oversizedBadgeKeys = new Set();
+                if (FloatingText._oversizedBadgeKeys.size >= 64) {
+                    const firstK = FloatingText._oversizedBadgeKeys.values().next().value;
+                    FloatingText._oversizedBadgeKeys.delete(firstK);
+                }
+                FloatingText._oversizedBadgeKeys.add(key);
+                return null;
+            }
 
-            c.width = Math.max(1, Math.round(cssW * dpr));
-            c.height = Math.max(1, Math.round(cssH * dpr));
-            sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const effDpr = cssW > 960 ? 1 : dpr;
+            const c = document.createElement("canvas");
+            const sctx = c.getContext("2d");
+            if (!sctx) return null;
+            c.width = Math.max(1, Math.round(cssW * effDpr));
+            c.height = Math.max(1, Math.round(cssH * effDpr));
+            sctx.setTransform(effDpr, 0, 0, effDpr, 0, 0);
 
             if (bgFill || bgStroke) {
                 sctx.save();
@@ -313,7 +347,7 @@ class FloatingText {
             }
             sctx.fillStyle = color;
             sctx.fillText(text, cx, cy);
-            return { canvas: c, cssW, cssH, boxW, boxH, pad: shadowPad, dpr };
+            return { canvas: c, cssW, cssH, boxW, boxH, pad: shadowPad, dpr: effDpr };
         });
     }
 
@@ -913,17 +947,17 @@ class Enemy {
             // ==========================================
             const legWave = Math.sin(this.anim * 2.2) * 5;
 
-            // 6 Articulated Scuttling Legs
+            // 6 Articulated Scuttling Legs (batched 1 path)
             ctx.strokeStyle = "#06d6a0";
             ctx.lineWidth = 3;
+            ctx.beginPath();
             for (let i = -1; i <= 1; i++) {
                 const offset = (i % 2 === 0 ? legWave : -legWave);
-                ctx.beginPath();
                 ctx.moveTo(i * 8, -12);
                 ctx.lineTo(i * 11 + offset * 0.5, -18);
                 ctx.lineTo(i * 13 + offset, -1);
-                ctx.stroke();
             }
+            ctx.stroke();
 
             // Arched Segmented Scorpion Tail & Venom Stinger
             ctx.strokeStyle = "#1b4d44";
@@ -3618,22 +3652,33 @@ class Player {
 
     draw(ctx) {
         ctx.save();
+        const isLiveGameCanvas = Boolean(window.game && ctx === window.game.ctx);
         const palette = SKIN_PALETTES[this.skinId] || SKIN_PALETTES.cyan;
-        const rainbowHue = (this.animTime * 28) % 360;
-        const rainbowColor = `hsl(${rainbowHue}, 100%, 60%)`;
+        const needRainbow = Boolean(palette.isRainbow || this.auraId === "rainbow_trail" || this.capeColor === "rainbow");
+        const rainbowHue = needRainbow ? ((this.animTime * 28) % 360) : 0;
+        const rainbowColor = needRainbow ? `hsl(${rainbowHue}, 100%, 60%)` : "";
         const primary = this.hasFire ? "#ff7b00" : (palette.isRainbow ? rainbowColor : palette.primary);
 
-        // Draw Silhouette Motion Trail
-        for (let i = 0; i < this.trail.length; i++) {
-            const t = this.trail[i];
+        // Draw Silhouette Motion Trail (batched when uniform color)
+        if (this.trail.length > 0) {
             if (this.auraId === "rainbow_trail" || palette.isRainbow) {
-                ctx.fillStyle = `hsla(${(rainbowHue + i * 35) % 360}, 100%, 60%, 0.25)`;
+                for (let i = 0; i < this.trail.length; i++) {
+                    const t = this.trail[i];
+                    ctx.fillStyle = `hsla(${(rainbowHue + i * 35) % 360}, 100%, 60%, 0.25)`;
+                    ctx.beginPath();
+                    ctx.arc(t.x, t.y, 14, 0, Math.PI * 2);
+                    ctx.fill();
+                }
             } else {
                 ctx.fillStyle = this.speedTimer > 0 ? "rgba(6, 214, 160, 0.18)" : palette.trail;
+                ctx.beginPath();
+                for (let i = 0; i < this.trail.length; i++) {
+                    const t = this.trail[i];
+                    ctx.moveTo(t.x + 14, t.y);
+                    ctx.arc(t.x, t.y, 14, 0, Math.PI * 2);
+                }
+                ctx.fill();
             }
-            ctx.beginPath();
-            ctx.arc(t.x, t.y, 14, 0, Math.PI * 2);
-            ctx.fill();
         }
 
         if (this.invulnTimer > 0 && Math.floor(this.invulnTimer / 4) % 2 === 0) {
@@ -3881,11 +3926,7 @@ class Player {
 
             // 4. Custom Helmet / Crown / Horns / Halo aligned cleanly for tall hero headgear
             if (this.helmetId && this.helmetId !== "none" && (this.helmetId !== "crest" || pCat === "helmet")) {
-                const tallHeadgearHeroes = [
-                    "yavuz_sultan_selim", "fatih_sultan_mehmet", "vip_celestial_sultan",
-                    "rich_tycoon", "cosmic_astronaut", "golden_pharaoh", "spartan_gladiator"
-                ];
-                const helmOffset = tallHeadgearHeroes.includes(this.heroCharId) ? -8.5 : -5.5;
+                const helmOffset = TALL_HEADGEAR_HEROES.has(this.heroCharId) ? -8.5 : -5.5;
                 this.drawCustomHelmetLayer(ctx, bodyBob + helmOffset, primary, palette);
             }
 
@@ -3940,7 +3981,7 @@ class Player {
         ctx.stroke();
 
         // 5. Armored Cyber-Knight Torso & Chestplate
-        const fastGrad = Boolean(window.game && window.game.perfConfig && window.game.perfConfig.fastGradients);
+        const fastGrad = isLiveGameCanvas && Boolean(window.game && window.game.perfConfig && window.game.perfConfig.fastGradients);
         if (fastGrad) {
             ctx.fillStyle = palette.armorLight;
         } else {
@@ -4005,7 +4046,7 @@ class Player {
 
     drawCustomCapeLayer(ctx, bodyBob, scarfColor) {
         if (!this.capeColor || this.capeColor === "none") return;
-        const fastGrad = Boolean(window.game && window.game.perfConfig && window.game.perfConfig.fastGradients);
+        const fastGrad = Boolean(window.game && ctx === window.game.ctx && window.game.perfConfig && window.game.perfConfig.fastGradients);
         ctx.save();
         if (this.capeColor === "vip_imperial") {
             if (fastGrad) {
@@ -4901,11 +4942,16 @@ class Player {
             ctx.stroke();
         } else if (id === "vip_quantum_emperor") {
             // Obsidian-Gold Holographic Imperial Mantle + Floating Quantum Arc
-            const empGrad = ctx.createLinearGradient(-6, -36 + bodyBob, -28, -5 + bodyBob);
-            empGrad.addColorStop(0, "#111827");
-            empGrad.addColorStop(0.65, "#4c1d95");
-            empGrad.addColorStop(1, "#ffd166");
-            ctx.fillStyle = empGrad;
+            const fastGradBg = Boolean(window.game && ctx === window.game.ctx && window.game.perfConfig && window.game.perfConfig.fastGradients);
+            if (fastGradBg) {
+                ctx.fillStyle = "#3b1764";
+            } else {
+                const empGrad = ctx.createLinearGradient(-6, -36 + bodyBob, -28, -5 + bodyBob);
+                empGrad.addColorStop(0, "#111827");
+                empGrad.addColorStop(0.65, "#4c1d95");
+                empGrad.addColorStop(1, "#ffd166");
+                ctx.fillStyle = empGrad;
+            }
             ctx.strokeStyle = "#ffd166";
             ctx.lineWidth = 1.5;
             ctx.beginPath();
@@ -4938,11 +4984,16 @@ class Player {
             ctx.fill();
         } else if (id === "vip_celestial_sultan") {
             // Deep Cosmos-Indigo & Gold Fur-Trimmed Imperial Star Mantle
-            const celGrad = ctx.createLinearGradient(-6, -36 + bodyBob, -28, -5 + bodyBob);
-            celGrad.addColorStop(0, "#1e1b4b");
-            celGrad.addColorStop(0.65, "#312e81");
-            celGrad.addColorStop(1, "#ffd166");
-            ctx.fillStyle = celGrad;
+            const fastGradCel = Boolean(window.game && ctx === window.game.ctx && window.game.perfConfig && window.game.perfConfig.fastGradients);
+            if (fastGradCel) {
+                ctx.fillStyle = "#312e81";
+            } else {
+                const celGrad = ctx.createLinearGradient(-6, -36 + bodyBob, -28, -5 + bodyBob);
+                celGrad.addColorStop(0, "#1e1b4b");
+                celGrad.addColorStop(0.65, "#312e81");
+                celGrad.addColorStop(1, "#ffd166");
+                ctx.fillStyle = celGrad;
+            }
             ctx.strokeStyle = "#ffd166";
             ctx.lineWidth = 1.6;
             ctx.beginPath();
