@@ -5,6 +5,13 @@
 (function (window, document) {
     "use strict";
 
+    const GAMEPAD_BUTTON_IDS = ["BUTTON_A", "BUTTON_B", "BUTTON_X", "BUTTON_Y", "BUTTON_L1", "BUTTON_R1", "BUTTON_L2", "BUTTON_R2"];
+    const GAMEPAD_HTML5_INDEX = { BUTTON_A: 0, BUTTON_B: 1, BUTTON_X: 2, BUTTON_Y: 3, BUTTON_L1: 4, BUTTON_R1: 5, BUTTON_L2: 6, BUTTON_R2: 7 };
+    const GAMEPAD_BUTTON_LABELS = { BUTTON_A: "A", BUTTON_B: "B", BUTTON_X: "X", BUTTON_Y: "Y", BUTTON_L1: "L1", BUTTON_R1: "R1", BUTTON_L2: "L2", BUTTON_R2: "R2" };
+    const GAMEPAD_ACTION_KEYS = ["jump", "fire", "dash", "slam", "slow"];
+    const DEFAULT_GAMEPAD_MAP = { jump: "BUTTON_A", fire: "BUTTON_X", dash: "BUTTON_B", slam: "BUTTON_L1", slow: "BUTTON_Y" };
+    const GAMEPAD_CUSTOM_STORAGE_KEY = "marinext_gamepad_custom_map_v1";
+
     const FOCUS_SELECTOR = [
         "button:not([disabled]):not(.hidden)",
         "a[href]:not(.hidden)",
@@ -59,7 +66,17 @@
 
         // Native Android Key/Axis state (for Mi Box remotes & Android gamepads)
         _nativeKeys: Object.create(null),
+        _rawNativeKeys: Object.create(null),
         _rawToLogicalKey: Object.create(null),
+        _customGamepadMap: null,
+        _remapCaptureAction: "",
+        _remapCaptureCb: null,
+        _remapCaptureTimer: 0,
+        _gpRawPrev: [false, false, false, false, false, false, false, false],
+        _activeHtml5PadIndex: -1,
+        _okHoldTimer: 0,
+        _okHoldArmedAt: 0,
+        _okHoldConsumed: false,
         _nativeAxisX: 0,
         _nativeAxisY: 0,
         _nativeHatY: 0,
@@ -139,6 +156,7 @@
                     this.gamepadAbSwapMode = savedAb;
                 }
             } catch (e) {}
+            this.loadCustomGamepadMap();
 
             this.isTvMode = this.detectTvEnvironment();
             if (this.isTvMode) {
@@ -277,9 +295,18 @@
         },
 
         shouldPromotePhonePad() {
+            let nativePadConnected = false;
+            try {
+                if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.hasConnectedGamepad === "function") {
+                    nativePadConnected = Boolean(window.MarinextCloudBridge.hasConnectedGamepad());
+                }
+            } catch (e) {}
             return Boolean(
                 this.isTvMode &&
                 (this.inputMode || "tv_remote") === "tv_remote" &&
+                !nativePadConnected &&
+                !this.hasConnectedHtml5Gamepad() &&
+                !this._pendingPassiveGamepadName &&
                 (!window.MarinextTvPad || window.MarinextTvPad.hostState !== "connected")
             );
         },
@@ -338,7 +365,8 @@
             if (!Array.isArray(gp.buttons)) return false;
             return Boolean(
                 gp.mapping === "standard" ||
-                (Array.isArray(gp.axes) && gp.axes.length >= 2 && gp.buttons.length >= 8)
+                (Array.isArray(gp.axes) && gp.axes.length >= 2 && gp.buttons.length >= 4) ||
+                gp.buttons.length >= 4
             );
         },
 
@@ -403,6 +431,7 @@
                 "screen-update": ["#btn-do-update", "#btn-later-update", "#btn-close-update-x"],
                 "screen-tv-pad": ["#btn-tv-pad-disconnect:not(.hidden)", "#btn-tv-pad-newcode", "#btn-close-tv-pad-x"],
                 "screen-tv-pad-intro": ["#btn-tv-intro-connect", "#btn-tv-intro-skip", "#btn-tv-intro-hide"],
+                "screen-gamepad-remap": [".gp-remap-row-btn", "#btn-gp-remap-reset", "#btn-close-gp-remap", "#btn-close-gp-remap-x"],
                 "screen-terms": ["#btn-close-terms", "#btn-close-terms-x"]
             };
 
@@ -560,7 +589,18 @@
         },
 
         clearRuntimeInputs(graceMs) {
+            if (this._okHoldTimer) {
+                clearTimeout(this._okHoldTimer);
+                this._okHoldTimer = 0;
+            }
+            this._okHoldArmedAt = 0;
+            this._okHoldConsumed = false;
+            if (this.isRemapCaptureActive()) {
+                this.cancelGamepadCapture("cleared");
+            }
             this._nativeKeys = Object.create(null);
+            this._rawNativeKeys = Object.create(null);
+            this._rawToLogicalKey = Object.create(null);
             this._nativeAxisX = 0;
             this._nativeAxisY = 0;
             this._nativeHatY = 0;
@@ -677,6 +717,163 @@
             const order = ["auto", "on", "off"];
             const idx = order.indexOf(this.getGamepadAbSwapMode());
             return this.setGamepadAbSwapMode(order[(idx + 1) % order.length]);
+        },
+
+        loadCustomGamepadMap() {
+            this._customGamepadMap = null;
+            try {
+                const raw = localStorage.getItem(GAMEPAD_CUSTOM_STORAGE_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== "object") return null;
+                const candidate = {};
+                const used = new Set();
+                for (let i = 0; i < GAMEPAD_ACTION_KEYS.length; i++) {
+                    const act = GAMEPAD_ACTION_KEYS[i];
+                    const btnId = parsed[act];
+                    if (GAMEPAD_BUTTON_IDS.indexOf(btnId) === -1 || used.has(btnId)) {
+                        localStorage.removeItem(GAMEPAD_CUSTOM_STORAGE_KEY);
+                        return null;
+                    }
+                    used.add(btnId);
+                    candidate[act] = btnId;
+                }
+                this._customGamepadMap = candidate;
+                return candidate;
+            } catch (e) {
+                return null;
+            }
+        },
+
+        hasCustomGamepadMap() {
+            return Boolean(this._customGamepadMap);
+        },
+
+        getEffectiveGamepadMap() {
+            if (this._customGamepadMap) {
+                return Object.assign({}, this._customGamepadMap);
+            }
+            const base = Object.assign({}, DEFAULT_GAMEPAD_MAP);
+            if (this.isAbSwapped()) {
+                base.jump = "BUTTON_B";
+                base.dash = "BUTTON_A";
+            }
+            return base;
+        },
+
+        getActionButtonId(action) {
+            const eff = this.getEffectiveGamepadMap();
+            return eff[action] || DEFAULT_GAMEPAD_MAP[action] || "BUTTON_A";
+        },
+
+        getActionButtonLabel(action) {
+            const btnId = this.getActionButtonId(action);
+            return GAMEPAD_BUTTON_LABELS[btnId] || "A";
+        },
+
+        setCustomActionButton(action, rawBtnId) {
+            if (GAMEPAD_ACTION_KEYS.indexOf(action) === -1 || GAMEPAD_BUTTON_IDS.indexOf(rawBtnId) === -1) {
+                return false;
+            }
+            const nextMap = this.getEffectiveGamepadMap();
+            const prevBtnId = nextMap[action];
+            if (prevBtnId !== rawBtnId) {
+                for (let i = 0; i < GAMEPAD_ACTION_KEYS.length; i++) {
+                    const other = GAMEPAD_ACTION_KEYS[i];
+                    if (other !== action && nextMap[other] === rawBtnId) {
+                        nextMap[other] = prevBtnId;
+                        break;
+                    }
+                }
+                nextMap[action] = rawBtnId;
+            }
+            this._customGamepadMap = nextMap;
+            try {
+                localStorage.setItem(GAMEPAD_CUSTOM_STORAGE_KEY, JSON.stringify(nextMap));
+            } catch (e) {}
+            this._nativeKeys = Object.create(null);
+            this._rawNativeKeys = Object.create(null);
+            this._rawToLogicalKey = Object.create(null);
+            if (window.game) {
+                if (typeof window.game.syncInputModeHUD === "function") window.game.syncInputModeHUD(this.inputMode);
+                if (typeof window.game.updateSettingsUI === "function") window.game.updateSettingsUI();
+            }
+            if (window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
+                window.MarinextAnalytics.logEvent("gamepad_custom_remap_saved", {
+                    item_id: action,
+                    placement: rawBtnId,
+                    device_form_factor: this.getFormFactor()
+                });
+            }
+            return true;
+        },
+
+        resetCustomGamepadMap(opts) {
+            this._customGamepadMap = null;
+            try {
+                localStorage.removeItem(GAMEPAD_CUSTOM_STORAGE_KEY);
+            } catch (e) {}
+            this._nativeKeys = Object.create(null);
+            this._rawNativeKeys = Object.create(null);
+            this._rawToLogicalKey = Object.create(null);
+            if (!(opts && opts.silent) && window.game) {
+                if (typeof window.game.syncInputModeHUD === "function") window.game.syncInputModeHUD(this.inputMode);
+                if (typeof window.game.updateSettingsUI === "function") window.game.updateSettingsUI();
+            }
+        },
+
+        isRemapCaptureActive() {
+            return Boolean(this._remapCaptureAction);
+        },
+
+        startGamepadCapture(action, onResult) {
+            if (GAMEPAD_ACTION_KEYS.indexOf(action) === -1) return false;
+            if (this._remapCaptureTimer) {
+                clearTimeout(this._remapCaptureTimer);
+                this._remapCaptureTimer = 0;
+            }
+            this._remapCaptureAction = action;
+            this._remapCaptureCb = typeof onResult === "function" ? onResult : null;
+            this.syncRawHtml5Prev();
+            this._remapCaptureTimer = setTimeout(() => {
+                this.cancelGamepadCapture("timeout");
+            }, 6000);
+            return true;
+        },
+
+        cancelGamepadCapture(reason) {
+            if (this._remapCaptureTimer) {
+                clearTimeout(this._remapCaptureTimer);
+                this._remapCaptureTimer = 0;
+            }
+            const cb = this._remapCaptureCb;
+            const prevAction = this._remapCaptureAction;
+            this._remapCaptureAction = "";
+            this._remapCaptureCb = null;
+            if (cb) {
+                try {
+                    cb({ status: reason || "cancelled", action: prevAction });
+                } catch (e) {}
+            }
+        },
+
+        syncRawHtml5Prev() {
+            if (!navigator || typeof navigator.getGamepads !== "function") return;
+            try {
+                const pads = navigator.getGamepads();
+                if (!pads) return;
+                for (let i = 0; i < pads.length; i++) {
+                    const gp = pads[i];
+                    if (!this.isRealHtml5Gamepad(gp)) continue;
+                    if (this._activeHtml5PadIndex >= 0 && i !== this._activeHtml5PadIndex && this.isRealHtml5Gamepad(pads[this._activeHtml5PadIndex])) {
+                        continue;
+                    }
+                    for (let b = 0; b < 8; b++) {
+                        this._gpRawPrev[b] = Boolean(gp.buttons && gp.buttons[b] && (gp.buttons[b].pressed || gp.buttons[b].value > 0.45));
+                    }
+                    break;
+                }
+            } catch (e) {}
         },
 
         syncFocusToActiveScreen(forceReset) {
@@ -1001,11 +1198,24 @@
                 } else {
                     this.setInputMode("gamepad");
                 }
+            } else if (sourceType === "keyboard") {
+                if (this.inputMode !== "gamepad" && this.inputMode !== "phone_pad" && this.inputMode !== "app_pad") {
+                    this.setInputMode("keyboard");
+                } else if (
+                    this._nativeAxisX === 0 &&
+                    this._nativeAxisY === 0 &&
+                    this._nativeHatY === 0 &&
+                    (now - (this._lastNativeGamepadAt || 0)) >= 2500
+                ) {
+                    this.activeGamepadName = "";
+                    this._padTransport = "";
+                    this.setInputMode("keyboard");
+                }
             } else if (this.isTvMode && sourceType === "tv_remote" && isDown && this.inputMode !== "phone_pad" && this.inputMode !== "app_pad") {
                 if (isRepeat && (rawKeyName === "DPAD_LEFT" || rawKeyName === "DPAD_RIGHT")) {
                     this.confirmBtRemote();
                 }
-                if (this.inputMode !== "gamepad") {
+                if (this.inputMode !== "gamepad" && this.inputMode !== "keyboard") {
                     this.setInputMode("tv_remote");
                 } else if (
                     this._nativeAxisX === 0 &&
@@ -1017,6 +1227,42 @@
                     this._padTransport = "";
                     this.setInputMode("tv_remote");
                 }
+            }
+
+            if (this.isRemapCaptureActive()) {
+                if (isDown && !isRepeat) {
+                    if (sourceType === "gamepad" && GAMEPAD_BUTTON_IDS.indexOf(rawKeyName) !== -1) {
+                        const targetAction = this._remapCaptureAction;
+                        const cb = this._remapCaptureCb;
+                        this.setCustomActionButton(targetAction, rawKeyName);
+                        this.armMenuInputGuard(360);
+                        if (this._remapCaptureTimer) {
+                            clearTimeout(this._remapCaptureTimer);
+                            this._remapCaptureTimer = 0;
+                        }
+                        this._remapCaptureAction = "";
+                        this._remapCaptureCb = null;
+                        if (cb) {
+                            try {
+                                cb({ status: "bound", action: targetAction, button: rawKeyName });
+                            } catch (e) {}
+                        }
+                        return;
+                    }
+                    if (
+                        rawKeyName === "BACK" ||
+                        rawKeyName === "ESCAPE" ||
+                        rawKeyName === "BUTTON_START" ||
+                        (sourceType !== "gamepad" && (rawKeyName === "DPAD_CENTER" || rawKeyName === "ENTER"))
+                    ) {
+                        this.armMenuInputGuard(320);
+                        const reason = (sourceType !== "gamepad" && rawKeyName !== "BACK" && rawKeyName !== "ESCAPE")
+                            ? "need_gamepad"
+                            : "cancelled";
+                        this.cancelGamepadCapture(reason);
+                    }
+                }
+                return;
             }
 
             let keyName = rawKeyName;
@@ -1038,19 +1284,35 @@
             if (isPlaying && now < this._inputIgnoreUntil) {
                 if (!isDown) {
                     delete this._nativeKeys[keyName];
+                    delete this._rawNativeKeys[rawKeyName];
                 }
                 return;
             }
 
             if (isDown) {
                 this._nativeKeys[keyName] = true;
+                this._rawNativeKeys[rawKeyName] = true;
             } else {
                 delete this._nativeKeys[keyName];
+                delete this._rawNativeKeys[rawKeyName];
                 if (keyName === "DPAD_UP") {
                     this._lastDpadJumpEdgeAt = 0;
                     if (this._dpadUpDownAt) {
                         this._lastJumpPressDurMs = Math.max(1, now - this._dpadUpDownAt);
                         this._dpadUpDownAt = 0;
+                    }
+                }
+                if ((keyName === "DPAD_CENTER" || keyName === "ENTER") && this.inputMode === "tv_remote" && sourceType === "tv_remote") {
+                    if (this._okHoldTimer) {
+                        clearTimeout(this._okHoldTimer);
+                        this._okHoldTimer = 0;
+                    }
+                    if (this._okHoldArmedAt > 0 && !this._okHoldConsumed && isPlaying && game) {
+                        this._okHoldArmedAt = 0;
+                        this.handleTvCenterAction(game, now);
+                    } else {
+                        this._okHoldArmedAt = 0;
+                        this._okHoldConsumed = false;
                     }
                 }
             }
@@ -1195,8 +1457,16 @@
             // Gameplay instant edge-triggered actions from Native Keys
             if (isDown && !isRepeat && game) {
                 this.ensurePollActive();
-                if (keyName === "BUTTON_A") {
-                    game.input.jumpPressed = true;
+                if (rawKeyName === "TV_DASH") {
+                    if (game.player && typeof game.isAbilityUnlocked === "function" && game.isAbilityUnlocked("dash")) {
+                        game.player.tryDash(game);
+                    } else if (game.player && game.player.hasFire) {
+                        game.input.firePressed = true;
+                    }
+                } else if (rawKeyName === "TV_SLOW") {
+                    if (typeof game.activateTimeSlow === "function") {
+                        game.activateTimeSlow();
+                    }
                 } else if (keyName === "DPAD_UP") {
                     this._dpadUpDownAt = now;
                     if (this._nativeHatY !== -1 && (now - (this._lastDpadJumpEdgeAt || 0)) >= 90) {
@@ -1235,24 +1505,6 @@
                             this._remoteAirAssistLaunched = false;
                         }
                     }
-                }
-                if (this.inputMode === "tv_remote" && (keyName === "DPAD_CENTER" || keyName === "ENTER")) {
-                    this.handleTvCenterAction(game, now);
-                }
-                if (keyName === "BUTTON_X") {
-                    if (game.player && game.player.hasFire) game.input.firePressed = true;
-                }
-                if (keyName === "BUTTON_B" || keyName === "BUTTON_R1" || keyName === "BUTTON_R2") {
-                    if (game.player && typeof game.isAbilityUnlocked === "function" && game.isAbilityUnlocked("dash")) {
-                        game.player.tryDash(game);
-                    } else if (game.player && game.player.hasFire) {
-                        game.input.firePressed = true;
-                    }
-                }
-                if (keyName === "BUTTON_L1" || keyName === "BUTTON_L2") {
-                    if (game.player && typeof game.player.tryGroundSlam === "function") {
-                        game.player.tryGroundSlam(game);
-                    }
                 } else if (keyName === "DPAD_DOWN") {
                     if (this._nativeHatY !== 1 && (now - (this._lastDpadSlamEdgeAt || 0)) >= 90) {
                         this._lastDpadSlamEdgeAt = now;
@@ -1261,13 +1513,67 @@
                         }
                     }
                 }
-                if (keyName === "BUTTON_Y") {
-                    if (typeof game.activateTimeSlow === "function") {
-                        game.activateTimeSlow();
+                if (this.inputMode === "tv_remote" && sourceType === "tv_remote" && (keyName === "DPAD_CENTER" || keyName === "ENTER")) {
+                    const timeSlowReady = Boolean(
+                        typeof game.isAbilityUnlocked === "function" &&
+                        game.isAbilityUnlocked("timeSlow") &&
+                        !(game.timeSlowCooldown > 0) &&
+                        !(game.timeSlowTimer > 0)
+                    );
+                    if (!timeSlowReady) {
+                        this.handleTvCenterAction(game, now);
+                    } else {
+                        if (this._okHoldTimer) {
+                            clearTimeout(this._okHoldTimer);
+                        }
+                        this._okHoldArmedAt = now;
+                        this._okHoldConsumed = false;
+                        this._okHoldTimer = setTimeout(() => {
+                            this._okHoldTimer = 0;
+                            if (this._okHoldArmedAt > 0 && this.isGameplayActive() && window.game) {
+                                this._okHoldConsumed = true;
+                                this._okHoldArmedAt = 0;
+                                if (typeof window.game.activateTimeSlow === "function") {
+                                    window.game.activateTimeSlow();
+                                }
+                            }
+                        }, 420);
+                    }
+                }
+                if (sourceType === "gamepad" && GAMEPAD_BUTTON_IDS.indexOf(rawKeyName) !== -1) {
+                    const eff = this.getEffectiveGamepadMap();
+                    const hasCustom = this.hasCustomGamepadMap();
+                    if (rawKeyName === eff.jump) {
+                        game.input.jumpPressed = true;
+                    }
+                    if (rawKeyName === eff.fire) {
+                        if (game.player && game.player.hasFire) game.input.firePressed = true;
+                    }
+                    if (rawKeyName === eff.dash || (!hasCustom && (rawKeyName === "BUTTON_R1" || rawKeyName === "BUTTON_R2"))) {
+                        if (game.player && typeof game.isAbilityUnlocked === "function" && game.isAbilityUnlocked("dash")) {
+                            game.player.tryDash(game);
+                        } else if (game.player && game.player.hasFire) {
+                            game.input.firePressed = true;
+                        }
+                    }
+                    if (rawKeyName === eff.slam || (!hasCustom && rawKeyName === "BUTTON_L2")) {
+                        if (game.player && typeof game.player.tryGroundSlam === "function") {
+                            game.player.tryGroundSlam(game);
+                        }
+                    }
+                    if (rawKeyName === eff.slow) {
+                        if (typeof game.activateTimeSlow === "function") {
+                            game.activateTimeSlow();
+                        }
                     }
                 }
             }
-            if (isPlaying && !isRepeat && (keyName === "DPAD_LEFT" || keyName === "DPAD_RIGHT" || keyName === "DPAD_UP" || keyName === "BUTTON_A" || keyName === "BUTTON_B")) {
+            if (isPlaying && !isRepeat && (
+                keyName === "DPAD_LEFT" ||
+                keyName === "DPAD_RIGHT" ||
+                keyName === "DPAD_UP" ||
+                (sourceType === "gamepad" && rawKeyName === this.getActionButtonId("jump"))
+            )) {
                 this.ensurePollActive();
                 this.syncExternalHeldNow();
             }
@@ -1326,15 +1632,24 @@
 
         getGamepadToastText(connected, name) {
             const lang = (window.game && window.game.lang) || "en";
-            const bt = (k) => (window.getMarinextBillingText ? window.getMarinextBillingText(lang, k) : "");
+            const bt = (k, vars) => (window.getMarinextBillingText ? window.getMarinextBillingText(lang, k, vars) : "");
             if (connected) {
+                const vars = {
+                    name: name || "Gamepad",
+                    jump: this.getActionButtonLabel("jump"),
+                    fire: this.getActionButtonLabel("fire"),
+                    dash: this.getActionButtonLabel("dash"),
+                    slam: this.getActionButtonLabel("slam"),
+                    slow: this.getActionButtonLabel("slow")
+                };
+                const dyn = bt("gamepadConnectedToastDynamic", vars);
+                if (dyn) return dyn;
                 const swapped = this.isGamepadAbSwappedName(name);
                 const key = swapped ? "gamepadConnectedToastSwapped" : "gamepadConnectedToast";
                 const fallback = swapped
                     ? "🎮 Oyun Kolu Bağlandı ({name}): B Zıpla • X Ateş • A/R1 Atılma • L1 Darbe • Y Krono"
                     : "🎮 Oyun Kolu Bağlandı ({name}): A Zıpla • X Ateş • B/R1 Atılma • L1 Darbe • Y Krono";
-                const tpl = bt(key) || bt("gamepadConnectedToast") || fallback;
-                return tpl.replace("{name}", name || "Gamepad");
+                return bt(key, vars) || bt("gamepadConnectedToast", vars) || fallback.replace("{name}", name || "Gamepad");
             }
             return bt("gamepadDisconnectedToast") || "🎮 Oyun kolu bağlantısı kesildi — oyun duraklatıldı.";
         },
@@ -1484,6 +1799,15 @@
 
             // Browser / Desktop / Foldable Hardware Keyboard D-Pad & Gameplay support
             window.addEventListener("keydown", (e) => {
+                if (this.isRemapCaptureActive()) {
+                    if (e.code === "Escape" || e.code === "Backspace") {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        this.armMenuInputGuard(320);
+                        this.cancelGamepadCapture("cancelled");
+                    }
+                    return;
+                }
                 const active = document.activeElement;
                 if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA")) {
                     if (e.code === "Escape") {
@@ -1496,11 +1820,17 @@
                 const game = window.game;
                 const isPlaying = this.isGameplayActive();
                 if (isPlaying) {
-                    const kbGameCodes = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "KeyA", "KeyD", "KeyW", "KeyS", "Space", "KeyF", "ShiftLeft", "ShiftRight", "KeyQ", "KeyE"]);
-                    if (!this.isTvMode && kbGameCodes.has(e.code) && this.inputMode !== "gamepad") {
+                    const kbGameCodes = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "KeyA", "KeyD", "KeyW", "KeyS", "Space", "KeyF", "ShiftLeft", "ShiftRight", "KeyQ", "KeyE", "KeyX", "KeyZ", "KeyK", "KeyC"]);
+                    const kbOnlyCodes = new Set(["KeyA", "KeyD", "KeyW", "KeyS", "Space", "KeyF", "ShiftLeft", "ShiftRight", "KeyQ", "KeyE", "KeyX", "KeyZ", "KeyK", "KeyC"]);
+                    if (
+                        (this.isTvMode ? kbOnlyCodes.has(e.code) : kbGameCodes.has(e.code)) &&
+                        this.inputMode !== "gamepad" &&
+                        this.inputMode !== "phone_pad" &&
+                        this.inputMode !== "app_pad"
+                    ) {
                         this.setInputMode("keyboard");
                     }
-                    if (this.isTvMode && !e.repeat && (e.code === "Enter" || e.code === "NumpadEnter") && game) {
+                    if (this.isTvMode && this.inputMode === "tv_remote" && !window.MarinextCloudBridge && !e.repeat && (e.code === "Enter" || e.code === "NumpadEnter") && game) {
                         this.handleTvCenterAction(game, Date.now());
                     }
                     return;
@@ -1509,13 +1839,11 @@
                 // Menu navigation via Keyboard (TV + Foldables/Tablets/Desktop Tier 2 Compliance)
                 const isNavCode = (e.code === "ArrowUp" || e.code === "ArrowDown" || e.code === "ArrowLeft" || e.code === "ArrowRight" || e.code === "Enter" || e.code === "NumpadEnter" || e.code === "Space" || e.code === "Escape" || e.code === "Backspace");
                 if (!isNavCode) return;
-                if (!this.isTvMode) {
-                    if (!this.focusedEl && (e.code === "Space" || e.code === "Enter" || e.code === "NumpadEnter")) {
-                        return;
-                    }
-                    if (this.inputMode !== "gamepad") {
-                        this.setInputMode("keyboard");
-                    }
+                if (!this.isTvMode && !this.focusedEl && (e.code === "Space" || e.code === "Enter" || e.code === "NumpadEnter")) {
+                    return;
+                }
+                if ((!this.isTvMode || e.code === "Space") && this.inputMode !== "gamepad" && this.inputMode !== "phone_pad" && this.inputMode !== "app_pad") {
+                    this.setInputMode("keyboard");
                 }
 
                 if (e.code === "ArrowUp") {
@@ -1560,12 +1888,13 @@
             }
             if (!pads) return null;
 
-            for (let i = 0; i < pads.length; i++) {
-                const gp = pads[i];
-                if (!this.isRealHtml5Gamepad(gp)) continue;
+            const eff = this.getEffectiveGamepadMap();
+            const hasCustom = this.hasCustomGamepadMap();
+            const swapAb = this.isAbSwapped();
+            const buildPadState = (gp, idx) => {
                 const ax = gp.axes && gp.axes.length > 0 ? gp.axes[0] : 0;
                 const ay = gp.axes && gp.axes.length > 1 ? gp.axes[1] : 0;
-                const btn = (idx) => Boolean(gp.buttons && gp.buttons[idx] && (gp.buttons[idx].pressed || gp.buttons[idx].value > 0.45));
+                const btn = (bIdx) => Boolean(gp.buttons && gp.buttons[bIdx] && (gp.buttons[bIdx].pressed || gp.buttons[bIdx].value > 0.45));
 
                 const left = ax < -0.26 || btn(14);
                 const right = ax > 0.26 || btn(15);
@@ -1573,35 +1902,81 @@
                 const down = ay > 0.65 || btn(13);
                 const dpadUp = btn(12);
 
-                if (!this.activeGamepadName && gp.id) {
-                    this.activeGamepadName = String(gp.id).slice(0, 64);
-                }
-                if (!this._padTransport && (left || right || up || down || btn(0) || btn(1) || btn(2) || btn(3) || btn(4) || btn(5) || btn(6) || btn(7) || btn(9))) {
-                    this._padTransport = "bluetooth_usb";
-                }
+                const jumpIdx = GAMEPAD_HTML5_INDEX[eff.jump] !== undefined ? GAMEPAD_HTML5_INDEX[eff.jump] : 0;
+                const fireIdx = GAMEPAD_HTML5_INDEX[eff.fire] !== undefined ? GAMEPAD_HTML5_INDEX[eff.fire] : 2;
+                const dashIdx = GAMEPAD_HTML5_INDEX[eff.dash] !== undefined ? GAMEPAD_HTML5_INDEX[eff.dash] : 1;
+                const slamIdx = GAMEPAD_HTML5_INDEX[eff.slam] !== undefined ? GAMEPAD_HTML5_INDEX[eff.slam] : 4;
+                const slowIdx = GAMEPAD_HTML5_INDEX[eff.slow] !== undefined ? GAMEPAD_HTML5_INDEX[eff.slow] : 3;
 
-                const swapAb = this.isAbSwapped();
                 const logA = swapAb ? btn(1) : btn(0);
                 const logB = swapAb ? btn(0) : btn(1);
+                const gpJump = btn(jumpIdx);
+                const gpFire = btn(fireIdx);
+                const gpDash = btn(dashIdx) || (!hasCustom && (btn(5) || btn(7)));
+                const gpSlam = btn(slamIdx) || (!hasCustom && btn(6)) || down;
+                const gpSlow = btn(slowIdx);
 
                 return {
+                    padIndex: idx,
+                    padId: gp.id || "",
                     left,
                     right,
                     up,
                     down,
                     dpadUp,
-                    jump: logA,
-                    fire: btn(2),
-                    dash: logB || btn(5) || btn(7),
-                    slam: btn(4) || btn(6) || down,
-                    slow: btn(3),
+                    jump: gpJump,
+                    fire: gpFire,
+                    dash: gpDash,
+                    slam: gpSlam,
+                    slow: gpSlow,
                     pause: btn(9),
                     confirm: logA,
                     back: logB,
-                    hasAny: left || right || up || down || btn(0) || btn(1) || btn(2) || btn(3) || btn(4) || btn(5) || btn(6) || btn(7) || btn(9)
+                    hasAny: left || right || up || down || btn(0) || btn(1) || btn(2) || btn(3) || btn(4) || btn(5) || btn(6) || btn(7) || btn(9),
+                    gp
                 };
+            };
+
+            let activeCandidate = null;
+            let activeFallback = null;
+            for (let i = 0; i < pads.length; i++) {
+                const gp = pads[i];
+                if (!this.isRealHtml5Gamepad(gp)) continue;
+                const st = buildPadState(gp, i);
+                if (i === this._activeHtml5PadIndex) {
+                    activeCandidate = st;
+                } else if (!activeFallback || (!activeFallback.hasAny && st.hasAny)) {
+                    activeFallback = st;
+                }
             }
-            return null;
+
+            let chosen = activeCandidate || activeFallback;
+            if (!chosen) {
+                this._activeHtml5PadIndex = -1;
+                return null;
+            }
+            if (activeCandidate && !activeCandidate.hasAny && activeFallback && activeFallback.hasAny) {
+                chosen = activeFallback;
+                this._activeHtml5PadIndex = chosen.padIndex;
+                this._gpPrev.jump = false;
+                this._gpPrev.fire = false;
+                this._gpPrev.dash = false;
+                this._gpPrev.slam = false;
+                this._gpPrev.slow = false;
+                this._gpPrev.pause = false;
+                this._gpPrev.menuConfirm = true;
+                this._gpPrev.menuBack = true;
+            } else if (this._activeHtml5PadIndex !== chosen.padIndex) {
+                this._activeHtml5PadIndex = chosen.padIndex;
+            }
+
+            if (!this.activeGamepadName && chosen.padId) {
+                this.activeGamepadName = String(chosen.padId).slice(0, 64);
+            }
+            if (!this._padTransport && chosen.hasAny) {
+                this._padTransport = "bluetooth_usb";
+            }
+            return chosen;
         },
 
         isMenuActive() {
@@ -1620,6 +1995,41 @@
             if (!game) return false;
 
             const gp = this._hasHtml5Gamepad ? this.readHtml5GamepadState() : null;
+            if (gp && gp.gp && gp.gp.buttons) {
+                let boundIdx = -1;
+                for (let b = 0; b < 8; b++) {
+                    const pressed = Boolean(gp.gp.buttons[b] && (gp.gp.buttons[b].pressed || gp.gp.buttons[b].value > 0.45));
+                    if (this.isRemapCaptureActive() && pressed && !this._gpRawPrev[b] && boundIdx === -1) {
+                        boundIdx = b;
+                    }
+                    this._gpRawPrev[b] = pressed;
+                }
+                if (this.isRemapCaptureActive()) {
+                    if (boundIdx !== -1) {
+                        const targetAction = this._remapCaptureAction;
+                        const btnId = GAMEPAD_BUTTON_IDS[boundIdx];
+                        const cb = this._remapCaptureCb;
+                        this.setCustomActionButton(targetAction, btnId);
+                        this.armMenuInputGuard(360);
+                        this._gpPrev.menuConfirm = true;
+                        this._gpPrev.menuBack = true;
+                        if (this._remapCaptureTimer) {
+                            clearTimeout(this._remapCaptureTimer);
+                            this._remapCaptureTimer = 0;
+                        }
+                        this._remapCaptureAction = "";
+                        this._remapCaptureCb = null;
+                        if (cb) {
+                            try {
+                                cb({ status: "bound", action: targetAction, button: btnId });
+                            } catch (e) {}
+                        }
+                    }
+                    return false;
+                }
+            } else if (this.isRemapCaptureActive()) {
+                return false;
+            }
             if (gp && gp.hasAny) {
                 this.setInputMode("gamepad");
             }
@@ -1770,7 +2180,7 @@
             let heldRight = Boolean(this._nativeKeys.DPAD_RIGHT || this._nativeAxisX > 0 || (gp && gp.right) || (this._phonePadActive && this._phonePadState.right));
             let heldJump = Boolean(
                 this._nativeKeys.DPAD_UP ||
-                this._nativeKeys.BUTTON_A ||
+                this._rawNativeKeys[this.getActionButtonId("jump")] ||
                 this._nativeHatY < 0 ||
                 (gp && (gp.jump || gp.dpadUp)) ||
                 (this._phonePadActive && this._phonePadState.jump)
