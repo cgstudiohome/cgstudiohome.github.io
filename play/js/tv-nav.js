@@ -1488,11 +1488,13 @@
                         } else if (!onMidairWall) {
                             const tapElapsed = now - (this._remoteLastDirAt || 0);
                             const hasMomentumInDir = Boolean(p && Math.abs(p.vx) > 0.45 && ((p.vx > 0 ? 1 : -1) === this._remoteLastDir));
-                            const allowedWindow = hasMomentumInDir ? 520 : 320;
+                            const allowedWindow = hasMomentumInDir ? 720 : 580;
                             if (this._remoteLastDir !== 0 && tapElapsed <= allowedWindow) {
                                 arcDir = this._remoteLastDir;
                             } else if (p && Math.abs(p.vx) > 0.35) {
                                 arcDir = p.vx > 0 ? 1 : -1;
+                            } else if (p && !p.onGround && this._remoteLastDir !== 0 && tapElapsed <= 850) {
+                                arcDir = this._remoteLastDir;
                             }
                         }
                         if (arcDir !== 0 && onMidairWall && p && (p.onWall === arcDir || p.lastWallDir === arcDir)) {
@@ -1501,7 +1503,7 @@
                         if (arcDir !== 0 && !onMidairWall) {
                             this._remoteAirAssistDir = arcDir;
                             this._remoteAirAssistStartedAt = now;
-                            this._remoteAirAssistUntil = now + 760;
+                            this._remoteAirAssistUntil = now + 860;
                             this._remoteAirAssistLaunched = false;
                         }
                     }
@@ -2219,15 +2221,15 @@
                     const specialPhysics = Boolean(p && ((p.springBoostTimer || 0) > 0 || p.inLowGravity || p.inUnderwater || p.inReverseGravity));
                     let landingOnPlatform = false;
                     if (this._remoteAirAssistLaunched && p && !p.onGround && vySigned >= 3.8 && !p.inReverseGravity) {
-                        const pxL = p.x + 2;
-                        const pxR = p.x + p.w - 2;
+                        const pCenterX = p.x + p.w * 0.5;
                         const pyBot = p.y + p.h;
                         const checkSolidList = (arr) => {
                             if (!Array.isArray(arr)) return false;
                             for (let i = 0; i < arr.length; i++) {
                                 const s = arr[i];
                                 if (!s || s.broken || s.state === "gone") continue;
-                                if (s.x < pxR && (s.x + s.w) > pxL && s.y >= pyBot - 2 && s.y <= pyBot + 140) {
+                                const margin = Math.min(14, s.w * 0.25);
+                                if (pCenterX >= (s.x + margin) && pCenterX <= (s.x + s.w - margin) && s.y >= pyBot - 2 && s.y <= pyBot + 110) {
                                     return true;
                                 }
                             }
