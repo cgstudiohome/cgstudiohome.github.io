@@ -6751,7 +6751,7 @@ body.marinext-tabletop-mode .overlay-screen > .lang-modal-card {
     position: fixed;
     inset: 0;
     z-index: 9994;
-    background: rgba(4, 7, 18, 0.72);
+    background: rgba(4, 7, 18, 0.28);
     pointer-events: auto;
 }
 
