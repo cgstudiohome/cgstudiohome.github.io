@@ -2891,6 +2891,61 @@
                 es: "ℹ️ No se pudo abrir Google Play Juegos; mostrando la clasificación en el juego.",
                 fr: "ℹ️ Impossible d'ouvrir Google Play Jeux ; affichage du classement en jeu.",
                 it: "ℹ️ Impossibile aprire Google Play Giochi; mostrata la classifica in-game."
+            },
+            touchCalTitle: {
+                tr: "Ekran Tuş Boyutunu Ayarla",
+                en: "Adjust Touch Button Size",
+                ko: "터치 버튼 크기 조절",
+                ja: "タッチボタンのサイズ調整",
+                zh: "调整触屏按键大小",
+                ru: "Размер кнопок управления",
+                es: "Ajustar Tamaño de Botones",
+                fr: "Taille des Touches Tactiles",
+                it: "Regola Dimensione Tasti"
+            },
+            touchCalDesc: {
+                tr: "Alttaki yön ve ateş tuşlarına dokunup ekranınıza en rahat ebatı şimdi seçin:",
+                en: "Preview & tap the bottom corner buttons, then pick the most comfortable size for your screen:",
+                ko: "아래 모서리 버튼 크기를 실시간으로 확인하며 손에 가장 편한 크기를 선택하세요:",
+                ja: "下の操作ボタンの大きさを確かめながら、画面に一番合うサイズを選んでください：",
+                zh: "在底部预览真实按键大小，并拖动滑块选择最顺手的尺寸：",
+                ru: "Оцените размер кнопок внизу экрана и выберите самый удобный масштаб:",
+                es: "Prueba los botones inferiores y elige el tamaño más cómodo para tu pantalla:",
+                fr: "Visualisez les touches en bas et choisissez la taille la plus confortable :",
+                it: "Osserva i tasti in basso e scegli la dimensione più comoda per il tuo schermo:"
+            },
+            touchCalSettingsNote: {
+                tr: "⚙️ Bu boyutu daha sonra dilediğiniz zaman Ayarlar menüsünden tekrar değiştirebilirsiniz.",
+                en: "⚙️ You can readjust this anytime later from the Settings menu.",
+                ko: "⚙️ 이 크기는 나중에 언제든지 설정 메뉴에서 다시 변경할 수 있습니다.",
+                ja: "⚙️ このサイズは後から設定メニューでいつでも変更できます。",
+                zh: "⚙️ 之后您随时可以在“设置”菜单中重新调整按键大小。",
+                ru: "⚙️ Вы всегда сможете изменить размер позже в меню «Настройки».",
+                es: "⚙️ Puedes cambiar este tamaño en cualquier momento desde Ajustes.",
+                fr: "⚙️ Vous pourrez modifier cette taille à tout moment dans les Paramètres.",
+                it: "⚙️ Potrai modificare di nuovo questa dimensione dal menu Impostazioni."
+            },
+            touchCalSaveBtn: {
+                tr: "✓ Boyutu Kaydet ve Devam Et",
+                en: "✓ Save Size & Continue",
+                ko: "✓ 크기 저장하고 계속하기",
+                ja: "✓ サイズを保存して続ける",
+                zh: "✓ 保存大小并继续",
+                ru: "✓ Сохранить и продолжить",
+                es: "✓ Guardar Tamaño y Seguir",
+                fr: "✓ Enregistrer et Continuer",
+                it: "✓ Salva e Continua"
+            },
+            touchCalSavedToast: {
+                tr: "🎛️ Tuş boyutu %{pct} kaydedildi! İstediğiniz zaman Ayarlar'dan değiştirebilirsiniz.",
+                en: "🎛️ Touch buttons set to {pct}%! You can change this anytime in Settings.",
+                ko: "🎛️ 터치 버튼이 {pct}%로 저장되었습니다! 설정에서 언제든 바꿀 수 있습니다.",
+                ja: "🎛️ ボタンサイズを{pct}%に保存しました！設定からいつでも変更できます。",
+                zh: "🎛️ 按键大小已设为 {pct}%！随时可在设置中更改。",
+                ru: "🎛️ Масштаб кнопок ({pct}%) сохранён! Изменить можно в Настройках.",
+                es: "🎛️ Botones guardados al {pct}%! Puedes cambiarlo en Ajustes.",
+                fr: "🎛️ Touches réglées à {pct}% ! Modifiable dans les Paramètres.",
+                it: "🎛️ Tasti salvati al {pct}%! Modificabili dalle Impostazioni."
             }
         };
         if (V1810_UI_TEXT[key]) {
@@ -5983,6 +6038,12 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             setTxt("btn-read-first-privacy", fcData.readBtn);
         }
 
+        // First-Run Phone Touch Controls Calibration Modal (v1.8.21)
+        setTxt("touch-cal-title", t("touchCalTitle"));
+        setTxt("touch-cal-desc", t("touchCalDesc"));
+        setTxt("touch-cal-settings-note", t("touchCalSettingsNote"));
+        setTxt("btn-touch-cal-save", t("touchCalSaveBtn"));
+
         // Act II Mystery Gate & Celebration Modals
         setTxt("act2-locked-title", t("act2LockedTitle"));
         setHtml("act2-locked-sub", t("act2LockedSub"));
@@ -8016,120 +8077,120 @@ window.MARINEXT_QUALITY_I18N = {
 // Full 9-Language "What's New in v1.8.20" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "⚡ v1.8.20 — Tüm 200 Bölümde Akıcı 60 FPS & Sıfır Görüntü Kaybı",
-        "subtitle": "Rüzgar, yerçekimi, lav, karanlık mağara, yeraltı asansörleri ve tüm Boss savaşları görüntü netliği hiç düşmeden süper akıcı hale getirildi!",
+        "title": "🎮 v1.8.21 — Telefon Tuş Boyutu Kalibrasyonu & 2. Bölüm 60 FPS",
+        "subtitle": "Telefonlarda parmak ölçüne göre canlı tuş büyütme rehberi eklendi; 2. Bölüm, yeraltı mağaraları ve 200 bölümde performans ile Telefon Kolu tepkisi pürüzsüzleştirildi!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "⚡", "title": "200 Bölümün Tamamında Akıcı 60 FPS", "desc": "Bölüm 5–7 rüzgar ve yerçekimi alanları, Öte Evren karanlık mağaraları, lav bölgeleri ve tüm 200 bölümde takılmalar kökten temizlendi." },
-            { "icon": "💎", "title": "Sıfır Görüntü Kaybıyla Hızlandırma", "desc": "Çözünürlük ve görsel keskinlik korunarak tabelalar, rehber balonları, gizem kutuları ve efektler çok daha hızlı işleniyor." },
-            { "icon": "⚔️", "title": "Akıcı Boss Savaşları & Yeraltı Asansörleri", "desc": "Yoğun Boss arenaları, tipi/kar efektleri ve yeraltı asansörlü bonus odalarda kare düşüşleri giderildi." },
-            { "icon": "📱", "title": "Android TV & Telefon Oyun Kolu Uyumu", "desc": "Aynı Wi-Fi üzerinde telefon kumandası bağlantısı gereksiz kontrollerden arındırıldı; TV, Gamepad ve dokunmatik tepkiler keskinleşti." },
-            { "icon": "🎯", "title": "Tüm Kontrol Tipleri %100 Korundu", "desc": "Bluetooth TV Kumandası, IR Kumanda, Gamepad, Telefon Kolu, Dokunmatik ve Klavye kontrolleri aynı akışla eksiksiz çalışır." }
+            { "icon": "🖐️", "title": "Telefona Özel Canlı Tuş Boyutu Kalibrasyonu", "desc": "Telefon kullanıcıları oyuna başlamadan önce dokunmatik yön ve aksiyon tuşlarını %100–%155 arasında canlı görerek büyütüp sabitleyebilir; dilediğinde Ayarlar'dan tekrar değiştirebilir." },
+            { "icon": "⚡", "title": "2. Bölüm & 200 Bölümde Sıfır Kayıplı 60 FPS", "desc": "2. Bölüm mağaraları, parlak zümrütler, sarkan sarkıtlar ve gizli odalarda kare düşüşleri görüntü netliği hiç azalmadan temizlendi." },
+            { "icon": "📱", "title": "Ultra Kararlı Telefon Oyun Kolu (3–5 ms)", "desc": "Aynı Wi-Fi üzerinde Telefon Kolu ile TV bağlantısında gereksiz uyarı titremeleri kaldırıldı; tepki süresi 3–5 ms bandında sabit akıyor." },
+            { "icon": "⚔️", "title": "Canlı Kahramanlar & Keskin Boss Arenaları", "desc": "Özel pelerinli kahraman efektleri, düşman animasyonları ve yoğun Boss sahneleri tüm dünyalarda daha yüksek hızla çiziliyor." },
+            { "icon": "🎯", "title": "Tüm Kontrol Tipleri %100 Korundu", "desc": "Bluetooth TV Kumandası, IR Kumanda, Gamepad, Telefon Kolu, Dokunmatik ve Klavye kontrolleri mevcut haliyle eksiksiz çalışır." }
         ]
     },
     "en": {
-        "title": "⚡ v1.8.20 — Smooth 60 FPS Across All 200 Stages (Zero Quality Loss)",
-        "subtitle": "Wind, gravity, lava, dark caves, underground elevators, and every Boss battle now run silky-smooth with full visual sharpness!",
+        "title": "🎮 v1.8.21 — Phone Touch Size Guide & Silky 200-Stage 60 FPS",
+        "subtitle": "Calibrate on-screen phone buttons live to fit your hands, enjoy crisp 60 FPS in Stage 2 caves & all 200 stages, and rock-solid Phone Controller play!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "⚡", "title": "Silky-Smooth 60 FPS in All 200 Stages", "desc": "Eliminated sudden drops in Stage 5–7 wind and gravity zones, Beyondverse dark caves, lava pits, and action-packed worlds." },
-            { "icon": "💎", "title": "Zero Visual Compromise", "desc": "Full screen resolution and crisp particle details stay intact while signs, guide balloons, mystery blocks, and effects run much faster." },
-            { "icon": "⚔️", "title": "Faster Boss Arenas & Bonus Elevators", "desc": "Cleared frame stutters during intense Boss fights, blizzard effects, and brick-lined underground elevator chambers." },
-            { "icon": "📱", "title": "Crisp Android TV & Phone Controller Sync", "desc": "Streamlined background connection checks on Wi-Fi so Phone Controller and Android TV gameplay stay responsive and steady." },
-            { "icon": "🎯", "title": "All 6 Controller Modes Preserved", "desc": "Bluetooth TV Remote, IR Remote, Gamepad, Phone Controller, Touch, and Keyboard feel and bindings remain 100% untouched." }
+            { "icon": "🖐️", "title": "Live Phone Touch Button Calibration", "desc": "Phone players can preview and scale touch controls between 100% and 155% before playing—and adjust them again anytime in Settings." },
+            { "icon": "⚡", "title": "Stage 2 & All 200 Stages at Smooth 60 FPS", "desc": "Underground chambers, glowing emeralds, hanging stalactites, and coins render with full sharpness and zero stutter drops." },
+            { "icon": "📱", "title": "Steady 3–5 ms Phone Controller Sync", "desc": "Removed false latency spike alerts on Wi-Fi so your phone gamepad stays snappy and dependable on Android TV." },
+            { "icon": "⚔️", "title": "Crisp Heroes & Fast Boss Arenas", "desc": "Hero cape glows, creature animations, and intense Boss encounters flow seamlessly across all worlds." },
+            { "icon": "🎯", "title": "All 6 Control Modes 100% Preserved", "desc": "Bluetooth TV Remote, IR Remote, Gamepad, Phone Controller, Touch, and Keyboard feel and bindings remain untouched." }
         ]
     },
     "ko": {
-        "title": "⚡ v1.8.20 — 전 200개 스테이지 부드러운 60 FPS (화질 저하 없음)",
-        "subtitle": "바람, 중력, 용암, 어두운 동굴, 지하 엘리베이터, 보스전까지 선명한 화질을 유지한 채 훨씬 쾌적해졌습니다!",
+        "title": "🎮 v1.8.21 — 휴대폰 버튼 크기 맞춤 설정 & 200스테이지 60 FPS",
+        "subtitle": "손 크기에 맞춰 터치 버튼을 실시간으로 키우고, 2단계 지하 동굴과 전 구간 60 FPS·초안정 스마트폰 패드 응답을 즐기세요!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "⚡", "title": "전 200개 스테이지 60 FPS 최적화", "desc": "5~7단계 바람·중력 구역, 비욘드버스 어두운 동굴, 용암 지대 등 전 구간의 프레임 드롭을 개선했습니다." },
-            { "icon": "💎", "title": "선명한 화질 100% 유지", "desc": "해상도와 효과를 낮추지 않고도 표지판, 가이드 말풍선, 미스터리 상자와 이펙트가 훨씬 빠르게 동작합니다." },
-            { "icon": "⚔️", "title": "쾌적한 보스전 & 지하 엘리베이터", "desc": "화려한 보스전과 눈보라 효과, 지하 보너스 방에서도 끊김 없는 전투를 즐기세요." },
-            { "icon": "📱", "title": "Android TV 및 스마트폰 패드 안정화", "desc": "같은 Wi-Fi에서 스마트폰 컨트롤러 연결 부하를 줄여 더욱 즉각적인 조작감을 제공합니다." },
-            { "icon": "🎯", "title": "모든 조작 방식 그대로 유지", "desc": "블루투스/IR TV 리모컨, 게임패드, 스마트폰 패드, 터치, 키보드 조작감이 100% 동일하게 보존됩니다." }
+            { "icon": "🖐️", "title": "휴대폰 터치 버튼 실시간 크기 조절", "desc": "첫 실행 시 터치 버튼을 100%~155%까지 실시간 미리 보며 손에 맞게 설정할 수 있으며, 설정에서 언제든 다시 바꿀 수 있습니다." },
+            { "icon": "⚡", "title": "2단계 & 전 200스테이지 화질 유지 60 FPS", "desc": "지하 동굴, 빛나는 에메랄드, 종유석, 코인 연출이 선명한 화질을 유지한 채 끊김 없이 작동합니다." },
+            { "icon": "📱", "title": "안정적인 3~5 ms 스마트폰 패드 연결", "desc": "Wi-Fi 연결 중 불필요한 지연 경고를 없애 Android TV와의 조작 반응이 한층 매끄러워졌습니다." },
+            { "icon": "⚔️", "title": "화려한 영웅 효과 & 쾌적한 보스전", "desc": "망토 이펙트, 몬스터 동작, 박진감 넘치는 보스 무대가 모든 월드에서 한결 가볍게 실행됩니다." },
+            { "icon": "🎯", "title": "6가지 모든 조작 방식 100% 보존", "desc": "블루투스/IR TV 리모컨, 게임패드, 스마트폰 패드, 터치, 키보드 조작감이 그대로 유지됩니다." }
         ]
     },
     "ja": {
-        "title": "⚡ v1.8.20 — 全200ステージ滑らか60FPS＆画質そのまま高速化",
-        "subtitle": "風・重力・溶岩・暗闇ステージや地下エレベーター、ボス戦まで美しい画質のまま超快適に生まれ変わりました！",
+        "title": "🎮 v1.8.21 — スマホ操作ボタン拡大ガイド＆全200ステージ60FPS",
+        "subtitle": "スマホ画面の操作ボタンを指に合うサイズへその場で調整！ステージ2の地下室も全200ステージも高画質のまま超滑らかになりました。",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "⚡", "title": "全200ステージで安定した60FPS", "desc": "ステージ5〜7の風・重力ゾーン、ビヨンドバースの暗闇、溶岩エリアでの処理落ちを根本から解消しました。" },
-            { "icon": "💎", "title": "画質劣化ゼロのスピードアップ", "desc": "解像度やエフェクトの鮮やかさを保ったまま、看板・ガイド吹き出し・ハテナボックス描画を大幅に軽量化。" },
-            { "icon": "⚔️", "title": "ボス戦＆地下エレベーターも軽快", "desc": "激しいボス戦や吹雪エフェクト、地下ボーナス部屋の動作が一段とスムーズになりました。" },
-            { "icon": "📱", "title": "Android TV＆スマホパッド快適連携", "desc": "Wi-Fi接続中の通信負荷を抑え、Android TVとスマホコントローラーの応答性をさらに高めました。" },
-            { "icon": "🎯", "title": "全6種類の操作方式をそのまま保護", "desc": "Bluetooth/IRリモコン、ゲームパッド、スマホパッド、タッチ、キーボードの操作感は一切変更せず維持しています。" }
+            { "icon": "🖐️", "title": "スマホ専用リアルタイムボタン拡大ガイド", "desc": "プレイ前にタッチボタンを100%〜155%で動かしながら最適サイズに調整でき、後から設定画面でいつでも変更できます。" },
+            { "icon": "⚡", "title": "ステージ2＆全200ステージ高精細60FPS", "desc": "地下空間、輝くエメラルド、鍾乳石、コイン描画の美しさを保ったまま処理落ちを解消しました。" },
+            { "icon": "📱", "title": "安定3〜5msのスマホパッド連携", "desc": "Wi-Fi接続時の一時的な遅延警告を抑え、Android TVでのスマホ操作がより快適で安定しました。" },
+            { "icon": "⚔️", "title": "滑らかなヒーロー演出＆ボス戦", "desc": "マントの光や敵のモーション、白熱のボスバトルがすべてのワールドでさらに軽快に動作します。" },
+            { "icon": "🎯", "title": "全6種類の操作モードを100%維持", "desc": "Bluetooth/IRリモコン、ゲームパッド、スマホパッド、タッチ、キーボードの操作感はそのまま保護されています。" }
         ]
     },
     "zh": {
-        "title": "⚡ v1.8.20 — 全 200 关丝滑 60 帧，画质零妥协",
-        "subtitle": "风区、重力区、岩浆、黑暗洞穴、地下电梯与全部 Boss 战都在保持高清画质的同时大幅提速！",
+        "title": "🎮 v1.8.21 — 手机触控按键缩放向导与全 200 关 60 帧",
+        "subtitle": "手机玩家可在开玩前实时调节触控按键大小；第 2 关地下洞穴与全 200 关保持高清画质并大幅提升手机手柄稳定性！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "⚡", "title": "全 200 关稳定畅享 60 帧", "desc": "彻底改善第 5–7 关风区与重力区、异界黑暗洞穴、岩浆陷阱及高密度场景的掉帧问题。" },
-            { "icon": "💎", "title": "高清画质 100% 保留", "desc": "不降低分辨率也不牺牲特效细节，让路牌、气泡引导、问号宝箱与粒子效果运行更快更省力。" },
-            { "icon": "⚔️", "title": "Boss 大战与地下电梯更顺滑", "desc": "优化激战 Boss 舞台、暴雪特效与砖墙地下奖励密室的流畅度，出招躲避更跟手。" },
-            { "icon": "📱", "title": "Android TV 与手机手柄稳定同步", "desc": "精简局域网连接时的后台检测，让手机遥控手柄与电视画面配合更加稳健跟手。" },
-            { "icon": "🎯", "title": "全面保留 6 种操控体验", "desc": "蓝牙/红外电视遥控器、游戏手柄、手机手柄、触屏与键盘的原有手感与按键设置完全不变。" }
+            { "icon": "🖐️", "title": "手机端实时按键尺寸校准", "desc": "新老手机玩家可在 100%–155% 之间实时拖动滑块预览并锁定按钮大小，之后也可随时在设置中重新调整。" },
+            { "icon": "⚡", "title": "第 2 关与全 200 关高清 60 帧", "desc": "地下密室、发光绿宝石、钟乳石与金币特效在保持 100% 锐利画质的同时彻底告别卡顿。" },
+            { "icon": "📱", "title": "稳如 3–5 ms 的手机遥控手柄体验", "desc": "优化局域网延迟提示判断，消除误报闪烁，让手机手柄操控 Android TV 更顺畅跟手。" },
+            { "icon": "⚔️", "title": "炫酷英雄特效与丝滑 Boss 战", "desc": "英雄披风、敌人动画与高密度 Boss 战场在各大世界中的表现更加轻快流畅。" },
+            { "icon": "🎯", "title": "全部 6 种操控方式 100% 保留", "desc": "蓝牙/红外电视遥控器、游戏手柄、手机手柄、触屏与键盘的原有手感与按键逻辑完全不变。" }
         ]
     },
     "ru": {
-        "title": "⚡ v1.8.20 — Плавные 60 FPS во всех 200 уровнях без потери графики",
-        "subtitle": "Зоны ветра и гравитации, лава, тёмные пещеры, подземные лифты и все битвы с боссами стали максимально плавными при полной чёткости!",
+        "title": "🎮 v1.8.21 — Калибровка кнопок на телефоне и 60 FPS во всех 200 уровнях",
+        "subtitle": "Настройте размер сенсорных кнопок прямо на экране телефона! Уровень 2, пещеры и все 200 уровней стали сверхплавными без потери качества.",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "⚡", "title": "Стабильные 60 FPS во всех 200 уровнях", "desc": "Устранены просадки в зонах ветра и гравитации (уровни 5–7), тёмных пещерах Запределья и лавовых аренах." },
-            { "icon": "💎", "title": "Ускорение без потери качества", "desc": "Чёткость экрана и яркие эффекты полностью сохранены, а таблички, подсказки и блоки [?] работают заметно быстрее." },
-            { "icon": "⚔️", "title": "Плавные боссы и подземные лифты", "desc": "Убраны подтормаживания в битвах с боссами, во время метелей и в кирпичных бонусных комнатах под землёй." },
-            { "icon": "📱", "title": "Стабильность Android TV и контроллера на телефоне", "desc": "Снижена фоновая нагрузка на сеть при игре через телефон-геймпад по Wi-Fi для чёткого отклика." },
-            { "icon": "🎯", "title": "Все 6 способов управления сохранены", "desc": "Bluetooth и ИК-пульт ТВ, геймпад, телефон-контроллер, сенсор и клавиатура работают абсолютно так же, как раньше." }
+            { "icon": "🖐️", "title": "Удобная калибровка кнопок на телефоне", "desc": "Перед игрой можно вживую увеличить сенсорные кнопки от 100% до 155% под ваш экран и в любой момент изменить выбор в Настройках." },
+            { "icon": "⚡", "title": "Стабильные 60 FPS на 2-м и всех 200 уровнях", "desc": "Подземные залы, сияющие изумруды, сталактиты и монеты рисуются чётко и плавно без единой просадки." },
+            { "icon": "📱", "title": "Ровный отклик смартфон-контроллера (3–5 мс)", "desc": "Убраны лишние скачки предупреждений по Wi-Fi для максимально стабильного управления Android TV с телефона." },
+            { "icon": "⚔️", "title": "Быстрые герои и динамичные битвы с боссами", "desc": "Эффекты плащей, анимации врагов и насыщенные арены боссов работают заметно быстрее во всех мирах." },
+            { "icon": "🎯", "title": "Все 6 способов управления сохранены на 100%", "desc": "Bluetooth и ИК-пульт ТВ, геймпад, телефон-контроллер, сенсор и клавиатура работают полностью как прежде." }
         ]
     },
     "it": {
-        "title": "⚡ v1.8.20 — 60 FPS Fluidi in Tutti i 200 Livelli Senza Perdite Visive",
-        "subtitle": "Vento, gravità, lava, grotte buie, ascensori sotterranei e ogni scontro Boss ora girano fluidissimi mantenendo tutta la nitidezza!",
+        "title": "🎮 v1.8.21 — Calibrazione Tasti Telefono e 60 FPS su Tutti i 200 Livelli",
+        "subtitle": "Regola subito i tasti touch del telefono in base alle tue dita, goditi il Livello 2 e tutti i 200 livelli a 60 FPS nitidi e una sincronia impeccabile!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "⚡", "title": "60 FPS Costanti in Tutti i 200 Livelli", "desc": "Eliminati i cali di fluidità nelle zone vento e gravità (Livelli 5–7), nelle grotte oscure Oltreverso e nelle aree di lava." },
-            { "icon": "💎", "title": "Massima Velocità, Zero Compromessi Grafici", "desc": "Risoluzione ed effetti restano nitidi al 100% mentre cartelli, fumetti guida, blocchi [?] e particelle scorrono velocissimi." },
-            { "icon": "⚔️", "title": "Boss Arena e Ascensori Sottobosco Più Scattanti", "desc": "Risolti i rallentamenti durante gli scontri con i Boss, le bufere di neve e le stanze bonus sotterranee." },
-            { "icon": "📱", "title": "Sincronia Perfetta tra Android TV e Controller Telefono", "desc": "Ottimizzata la stabilità di connessione su Wi-Fi per comandi pronti e senza interruzioni su ogni schermo." },
-            { "icon": "🎯", "title": "Tutti i 6 Sistemi di Controllo Intatti", "desc": "Telecomando TV Bluetooth/IR, Gamepad, Controller Telefono, Touch e Tastiera mantengono esattamente la stessa risposta." }
+            { "icon": "🖐️", "title": "Calibrazione Live dei Tasti su Telefono", "desc": "Prima di iniziare puoi ingrandire dal vivo i controlli touch dal 100% al 155% sul tuo telefono e modificarli quando vuoi dalle Impostazioni." },
+            { "icon": "⚡", "title": "Livello 2 e Tutti i 200 Livelli a 60 FPS Nitidi", "desc": "Camere sotterranee, smeraldi brillanti, stalattiti e monete scorrono fluidissimi senza alcun calo di qualità." },
+            { "icon": "📱", "title": "Controller Telefono Stabile sui 3–5 ms", "desc": "Eliminati i falsi avvisi di latenza su Wi-Fi per un controllo scattante e affidabile su Android TV." },
+            { "icon": "⚔️", "title": "Eroi Brillanti e Arene Boss Reattive", "desc": "Effetti dei mantelli, animazioni dei nemici e combattimenti Boss intensi ora girano con leggerezza ovunque." },
+            { "icon": "🎯", "title": "Tutti i 6 Metodi di Controllo Intatti al 100%", "desc": "Telecomando TV Bluetooth/IR, Gamepad, Controller Telefono, Touch e Tastiera mantengono intatta la loro risposta." }
         ]
     },
     "es": {
-        "title": "⚡ v1.8.20 — 60 FPS Fluidos en los 200 Niveles Sin Perder Nitidez",
-        "subtitle": "Zonas de viento, gravedad, lava, cuevas oscuras, ascensores y todos los Jefes ahora funcionan súper fluidos conservando toda su calidad!",
+        "title": "🎮 v1.8.21 — Calibración de Botones en Teléfono y 60 FPS en 200 Niveles",
+        "subtitle": "Ajusta el tamaño de los botones táctiles en tu teléfono al instante y disfruta del Nivel 2 y los 200 niveles a 60 FPS sin perder nitidez!",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "⚡", "title": "60 FPS Suaves en los 200 Niveles", "desc": "Eliminamos las caídas en zonas de viento y gravedad (Niveles 5–7), cuevas oscuras del Más Allá y escenarios con lava." },
-            { "icon": "💎", "title": "Más Velocidad Sin Bajar Calidad Visual", "desc": "La nitidez y los efectos siguen intactos mientras carteles, burbujas guía, bloques [?] y partículas rinden mucho más rápido." },
-            { "icon": "⚔️", "title": "Combates Contra Jefes y Ascensores Más Ágiles", "desc": "Adiós a los tirones en batallas contra Jefes, efectos de ventisca y salas subterráneas de ladrillo." },
-            { "icon": "📱", "title": "Conexión Fluida en Android TV y Mando del Teléfono", "desc": "Aligeramos las comprobaciones en segundo plano por Wi-Fi para disfrutar de una respuesta estable y precisa." },
-            { "icon": "🎯", "title": "Los 6 Controles 100% Intactos", "desc": "Mando TV Bluetooth/IR, Gamepad, Mando en Teléfono, Táctil y Teclado conservan exactamente la misma respuesta." }
+            { "icon": "🖐️", "title": "Calibración en Vivo para Teléfonos", "desc": "Amplía los botones táctiles del 100% al 155% viendo el cambio al momento antes de jugar y vuelve a ajustarlos cuando quieras en Ajustes." },
+            { "icon": "⚡", "title": "Nivel 2 y los 200 Niveles a 60 FPS Puros", "desc": "Salas subterráneas, esmeraldas brillantes, estalactitas y monedas se muestran súper fluidas conservando toda la definición." },
+            { "icon": "📱", "title": "Mando del Teléfono Firme en 3–5 ms", "desc": "Quitamos las alertas falsas de latencia por Wi-Fi para ofrecer una respuesta sólida y continua en Android TV." },
+            { "icon": "⚔️", "title": "Héroes Ágiles y Combates Contra Jefes", "desc": "Capas especiales, animaciones de enemigos y arenas de Jefes se dibujan con gran rapidez en cada mundo." },
+            { "icon": "🎯", "title": "Los 6 Controles Preservados al 100%", "desc": "Mando TV Bluetooth/IR, Gamepad, Mando en Teléfono, Táctil y Teclado mantienen intacta su respuesta original." }
         ]
     },
     "fr": {
-        "title": "⚡ v1.8.20 — 60 FPS Fluides sur les 200 Niveaux Sans Perte Visuelle",
-        "subtitle": "Vent, gravité, lave, grottes sombres, ascenseurs souterrains et tous les combats de Boss tournent désormais à pleine fluidité et netteté !",
+        "title": "🎮 v1.8.21 — Calibrage Tactile Téléphone & 60 FPS sur les 200 Niveaux",
+        "subtitle": "Adaptez en direct la taille des boutons sur votre téléphone et profitez du Niveau 2 et des 200 niveaux à 60 FPS nets sans aucune perte visuelle !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "⚡", "title": "60 FPS Fluides sur Tous les 200 Niveaux", "desc": "Suppression des ralentissements dans les zones de vent et gravité (Niveaux 5–7), grottes sombres et bassins de lave." },
-            { "icon": "💎", "title": "Accélération Sans Aucun Compromis Visuel", "desc": "La finesse d'image et les effets restent intacts tandis que panneaux, bulles d'aide et blocs [?] s'affichent bien plus vite." },
-            { "icon": "⚔️", "title": "Boss & Salles Souterraines Plus Réactifs", "desc": "Fluidité renforcée lors des affrontements contre les Boss, tempêtes de neige et bonus souterrains." },
-            { "icon": "📱", "title": "Confort Optimal sur Android TV & Manette Téléphone", "desc": "Allègement des vérifications Wi-Fi en arrière-plan pour un pilotage toujours vif sur grand écran." },
-            { "icon": "🎯", "title": "Les 6 Modes de Contrôle Préservés à 100%", "desc": "Télécommande TV Bluetooth/IR, Manette, Manette Téléphone, Tactile et Clavier gardent exactement le même ressenti." }
+            { "icon": "🖐️", "title": "Calibrage Tactile en Direct sur Téléphone", "desc": "Ajustez vos boutons tactiles de 100% à 155% en temps réel avant de jouer, et modifiez-les à tout moment dans les Paramètres." },
+            { "icon": "⚡", "title": "Niveau 2 & 200 Niveaux à 60 FPS Constants", "desc": "Salles souterraines, émeraudes brillantes, stalactites et pièces restent parfaitement fluides et nettes à 100%." },
+            { "icon": "📱", "title": "Manette Téléphone Stable à 3–5 ms", "desc": "Suppression des alertes Wi-Fi intempestives pour un pilotage réactif et régulier sur Android TV." },
+            { "icon": "⚔️", "title": "Héros Dynamiques & Combats de Boss Fluides", "desc": "Effets de cape, animations ennemies et arènes de Boss gagnent encore en réactivité dans tous les mondes." },
+            { "icon": "🎯", "title": "Les 6 Modes de Contrôle Préservés à 100%", "desc": "Télécommande TV Bluetooth/IR, Manette, Manette Téléphone, Tactile et Clavier conservent exactement le même ressenti." }
         ]
     }
 };
