@@ -149,13 +149,13 @@ class Particle {
         this.life--;
     }
 
-    draw(ctx) {
+    draw(ctx, skipFillStyle = false) {
         if (this.life <= 0) return;
         const alpha = Math.max(0, Math.min(1, this.life / this.maxLife));
         const r = this.size * alpha;
         if (r <= 0.25) return;
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = this.color;
+        if (!skipFillStyle) ctx.fillStyle = this.color;
         ctx.beginPath();
         ctx.arc(this.x, this.y, r, 0, Math.PI * 2);
         ctx.fill();
@@ -172,10 +172,23 @@ class FloatingText {
         this.color = color;
         this.life = 45;
         this.maxLife = 45;
+        this._cacheKey = "";
         this._cacheCanvas = null;
         this._cacheW = 0;
         this._cacheH = 0;
         this._cacheDpr = 1;
+    }
+
+    static getSpriteDprBucket() {
+        const g = window.game;
+        const effScale = (g && g._effectiveRenderScale) || 1;
+        return effScale >= 1.3 ? 2 : 1;
+    }
+
+    static getMaxCacheEntries() {
+        const g = window.game;
+        const isLiteOrTv = Boolean(g && ((g.perfConfig && g.perfConfig.tier === "lite") || (typeof g.isAndroidTvMode === "function" && g.isAndroidTvMode())));
+        return isLiteOrTv ? 32 : 56;
     }
 
     static clearCache() {
@@ -190,41 +203,22 @@ class FloatingText {
         lru.clear();
     }
 
-    static getOrBakeSprite(text, color, dprBucket) {
-        if (typeof document === "undefined") return null;
+    static getOrBakeCanvasSprite(key, buildFn) {
+        if (typeof document === "undefined" || typeof buildFn !== "function") return null;
         if (!FloatingText._lruCache) FloatingText._lruCache = new Map();
         const lru = FloatingText._lruCache;
-        const key = `${text}|${color}|${dprBucket}`;
         const hit = lru.get(key);
-        if (hit) {
+        if (hit && hit.canvas && hit.canvas.width > 0 && hit.canvas.height > 0) {
             lru.delete(key);
             lru.set(key, hit);
             return hit;
         }
-        const c = document.createElement("canvas");
-        const mCtx = c.getContext("2d");
-        if (!mCtx) return null;
-        const fontStr = "bold 16px 'Segoe UI', sans-serif";
-        mCtx.font = fontStr;
-        const measuredW = Math.ceil(mCtx.measureText(text).width);
-        const cssW = Math.max(28, measuredW + 18);
-        const cssH = 30;
-        c.width = cssW * dprBucket;
-        c.height = cssH * dprBucket;
-        mCtx.setTransform(dprBucket, 0, 0, dprBucket, 0, 0);
-        mCtx.font = fontStr;
-        mCtx.textAlign = "center";
-        mCtx.textBaseline = "middle";
-        mCtx.strokeStyle = "rgba(0, 0, 0, 0.75)";
-        mCtx.lineWidth = 3;
-        const cx = cssW / 2;
-        const cy = cssH / 2;
-        mCtx.strokeText(text, cx, cy);
-        mCtx.fillStyle = color;
-        mCtx.fillText(text, cx, cy);
-        const entry = { canvas: c, cssW, cssH };
+        if (hit) lru.delete(key);
+        const entry = buildFn();
+        if (!entry || !entry.canvas || entry.canvas.width <= 0 || entry.canvas.height <= 0) return null;
         lru.set(key, entry);
-        if (lru.size > 24) {
+        const maxEntries = FloatingText.getMaxCacheEntries();
+        while (lru.size > maxEntries) {
             const oldestKey = lru.keys().next().value;
             const oldest = lru.get(oldestKey);
             lru.delete(oldestKey);
@@ -234,6 +228,126 @@ class FloatingText {
             }
         }
         return entry;
+    }
+
+    static getOrBakeTextBadge(opts) {
+        if (!opts || opts.text === undefined || opts.text === null || typeof document === "undefined") return null;
+        const text = String(opts.text);
+        if (!text) return null;
+        const dpr = opts.dprBucket || FloatingText.getSpriteDprBucket();
+        const font = opts.font || "bold 13px 'Segoe UI', sans-serif";
+        const color = opts.color || "#ffffff";
+        const strokeColor = opts.strokeColor || "";
+        const strokeWidth = strokeColor ? (Number(opts.strokeWidth) || 3) : 0;
+        const bgFill = opts.bgFill || "";
+        const bgStroke = opts.bgStroke || "";
+        const bgLineWidth = bgStroke ? (Number(opts.bgLineWidth) || 1.8) : 0;
+        const padX = opts.padX !== undefined ? Number(opts.padX) : (bgFill || bgStroke ? 12 : 6);
+        const padY = opts.padY !== undefined ? Number(opts.padY) : (bgFill || bgStroke ? 5 : 4);
+        const radius = opts.radius !== undefined ? Number(opts.radius) : 6;
+        const shadowColor = opts.shadowColor || "";
+        const shadowBlur = shadowColor ? (Number(opts.shadowBlur) || 0) : 0;
+        const fixedH = opts.fixedH ? Number(opts.fixedH) : 0;
+        const minW = opts.minW ? Number(opts.minW) : 0;
+        const key = `TB|${text}|${font}|${color}|${strokeColor}|${strokeWidth}|${bgFill}|${bgStroke}|${bgLineWidth}|${padX}|${padY}|${radius}|${fixedH}|${minW}|${shadowColor}|${shadowBlur}|${dpr}`;
+
+        return FloatingText.getOrBakeCanvasSprite(key, () => {
+            const c = document.createElement("canvas");
+            const sctx = c.getContext("2d");
+            if (!sctx) return null;
+            sctx.font = font;
+            const m = sctx.measureText(text);
+            const pxMatch = font.match(/(\d+(?:\.\d+)?)px/);
+            const fontPx = pxMatch ? Number(pxMatch[1]) : 13;
+            const bboxW = (Number.isFinite(m.actualBoundingBoxLeft) && Number.isFinite(m.actualBoundingBoxRight))
+                ? (m.actualBoundingBoxLeft + m.actualBoundingBoxRight)
+                : 0;
+            const textW = Math.ceil(Math.max(m.width, bboxW)) + Math.ceil(fontPx * 0.65);
+            const boxW = Math.max(minW, textW + padX * 2 + strokeWidth * 2);
+            const boxH = fixedH > 0 ? fixedH : (Math.ceil(fontPx * 1.65) + padY * 2 + strokeWidth * 2);
+            const shadowPad = shadowBlur > 0 ? Math.ceil(shadowBlur + 2) : (bgLineWidth > 0 ? Math.ceil(bgLineWidth) : 1);
+            const cssW = boxW + shadowPad * 2;
+            const cssH = boxH + shadowPad * 2;
+            if (cssW > 720 || cssH > 160) return null;
+
+            c.width = Math.max(1, Math.round(cssW * dpr));
+            c.height = Math.max(1, Math.round(cssH * dpr));
+            sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            if (bgFill || bgStroke) {
+                sctx.save();
+                if (shadowBlur > 0 && shadowColor) {
+                    sctx.shadowColor = shadowColor;
+                    sctx.shadowBlur = shadowBlur;
+                }
+                if (bgFill) sctx.fillStyle = bgFill;
+                if (bgStroke) {
+                    sctx.strokeStyle = bgStroke;
+                    sctx.lineWidth = bgLineWidth;
+                }
+                if (radius > 0 && typeof sctx.roundRect === "function") {
+                    sctx.beginPath();
+                    sctx.roundRect(shadowPad, shadowPad, boxW, boxH, radius);
+                    if (bgFill) sctx.fill();
+                    if (bgStroke) sctx.stroke();
+                } else {
+                    if (bgFill) sctx.fillRect(shadowPad, shadowPad, boxW, boxH);
+                    if (bgStroke) sctx.strokeRect(shadowPad, shadowPad, boxW, boxH);
+                }
+                sctx.restore();
+            }
+
+            sctx.font = font;
+            sctx.textAlign = "center";
+            sctx.textBaseline = "middle";
+            const cx = cssW / 2;
+            const cy = cssH / 2 + 0.5;
+            if (shadowBlur > 0 && shadowColor && !bgFill && !bgStroke) {
+                sctx.shadowColor = shadowColor;
+                sctx.shadowBlur = shadowBlur;
+            }
+            if (strokeColor) {
+                sctx.strokeStyle = strokeColor;
+                sctx.lineWidth = strokeWidth;
+                sctx.strokeText(text, cx, cy);
+            }
+            sctx.fillStyle = color;
+            sctx.fillText(text, cx, cy);
+            return { canvas: c, cssW, cssH, boxW, boxH, pad: shadowPad, dpr };
+        });
+    }
+
+    static getOrBakeSprite(text, color, dprBucket) {
+        if (typeof document === "undefined") return null;
+        const key = `${text}|${color}|${dprBucket}`;
+        return FloatingText.getOrBakeCanvasSprite(key, () => {
+            const c = document.createElement("canvas");
+            const mCtx = c.getContext("2d");
+            if (!mCtx) return null;
+            const fontStr = "bold 16px 'Segoe UI', sans-serif";
+            mCtx.font = fontStr;
+            const m = mCtx.measureText(text);
+            const bboxW = (Number.isFinite(m.actualBoundingBoxLeft) && Number.isFinite(m.actualBoundingBoxRight))
+                ? (m.actualBoundingBoxLeft + m.actualBoundingBoxRight)
+                : 0;
+            const measuredW = Math.ceil(Math.max(m.width, bboxW));
+            const cssW = Math.max(32, measuredW + 24);
+            const cssH = 34;
+            c.width = cssW * dprBucket;
+            c.height = cssH * dprBucket;
+            mCtx.setTransform(dprBucket, 0, 0, dprBucket, 0, 0);
+            mCtx.font = fontStr;
+            mCtx.textAlign = "center";
+            mCtx.textBaseline = "middle";
+            mCtx.strokeStyle = "rgba(0, 0, 0, 0.75)";
+            mCtx.lineWidth = 3;
+            const cx = cssW / 2;
+            const cy = cssH / 2;
+            mCtx.strokeText(text, cx, cy);
+            mCtx.fillStyle = color;
+            mCtx.fillText(text, cx, cy);
+            return { canvas: c, cssW, cssH, dpr: dprBucket };
+        });
     }
 
     dispose() {
@@ -248,19 +362,19 @@ class FloatingText {
     draw(ctx) {
         if (this.life <= 0) return;
         const alpha = Math.max(0, Math.min(1, this.life / this.maxLife));
-        const g = window.game;
-        const effScale = (g && g._effectiveRenderScale) || 1;
-        const dprBucket = effScale >= 1.3 ? 2 : 1;
-        if (!this._cacheCanvas || this._cacheDpr !== dprBucket) {
+        const dprBucket = FloatingText.getSpriteDprBucket();
+        if (!this._cacheCanvas || this._cacheCanvas.width <= 0 || this._cacheCanvas.height <= 0 || this._cacheDpr !== dprBucket) {
             const spr = FloatingText.getOrBakeSprite(this.text, this.color, dprBucket);
             if (spr) {
                 this._cacheCanvas = spr.canvas;
                 this._cacheW = spr.cssW;
                 this._cacheH = spr.cssH;
                 this._cacheDpr = dprBucket;
+            } else {
+                this._cacheCanvas = null;
             }
         }
-        if (this._cacheCanvas) {
+        if (this._cacheCanvas && this._cacheCanvas.width > 0 && this._cacheCanvas.height > 0) {
             ctx.globalAlpha = alpha;
             ctx.drawImage(
                 this._cacheCanvas,
@@ -283,6 +397,12 @@ class FloatingText {
         ctx.restore();
     }
 }
+window.MarinextSpriteCache = {
+    getSpriteDprBucket: () => FloatingText.getSpriteDprBucket(),
+    getOrBakeCanvasSprite: (key, fn) => FloatingText.getOrBakeCanvasSprite(key, fn),
+    getOrBakeTextBadge: (opts) => FloatingText.getOrBakeTextBadge(opts),
+    clearCache: () => FloatingText.clearCache()
+};
 
 class Fireball {
     constructor(x, y, dir, isEnemy = false, customVy = null, speedMult = 1) {
@@ -425,12 +545,38 @@ class PowerUpItem {
         ctx.fill();
         ctx.stroke();
 
-        ctx.font = "16px sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(symbol, cx, cy + 1);
+        const badgeSpr = FloatingText.getOrBakeTextBadge({
+            text: symbol,
+            font: "16px sans-serif",
+            color: "#ffffff",
+            padX: 4,
+            padY: 4
+        });
+        if (badgeSpr) {
+            ctx.drawImage(badgeSpr.canvas, cx - badgeSpr.cssW / 2, cy + 1 - badgeSpr.cssH / 2, badgeSpr.cssW, badgeSpr.cssH);
+        } else {
+            ctx.font = "16px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(symbol, cx, cy + 1);
+        }
         ctx.restore();
     }
+}
+
+const _enemyGradWeakCache = typeof WeakMap === "function" ? new WeakMap() : null;
+function getCachedEnemyGrad(ctx, key, buildFn) {
+    if (!ctx || typeof buildFn !== "function") return null;
+    if (_enemyGradWeakCache) {
+        let map = _enemyGradWeakCache.get(ctx);
+        if (!map) {
+            map = {};
+            _enemyGradWeakCache.set(ctx, map);
+        }
+        if (!map[key]) map[key] = buildFn(ctx);
+        return map[key];
+    }
+    return buildFn(ctx);
 }
 
 // Detailed Anatomical Ground Monsters
@@ -682,6 +828,7 @@ class Enemy {
         ctx.translate(cx, bottomY);
         ctx.scale(dir, 1);
         const fastGrad = Boolean(window.game && window.game.perfConfig && window.game.perfConfig.fastGradients);
+        const fastTiles = Boolean(window.game && window.game.perfConfig && window.game.perfConfig.fastTiles);
 
         if (this.type === 'slime') {
             // ==========================================
@@ -705,11 +852,13 @@ class Enemy {
             if (fastGrad) {
                 ctx.fillStyle = "#5a189a";
             } else {
-                const bodyGrad = ctx.createRadialGradient(0, -18, 4, 0, -18, 24);
-                bodyGrad.addColorStop(0, "#c77dff");
-                bodyGrad.addColorStop(0.5, "#5a189a");
-                bodyGrad.addColorStop(1, "#240046");
-                ctx.fillStyle = bodyGrad;
+                ctx.fillStyle = getCachedEnemyGrad(ctx, "slime", (gctx) => {
+                    const g = gctx.createRadialGradient(0, -18, 4, 0, -18, 24);
+                    g.addColorStop(0, "#c77dff");
+                    g.addColorStop(0.5, "#5a189a");
+                    g.addColorStop(1, "#240046");
+                    return g;
+                });
             }
             ctx.beginPath();
             ctx.moveTo(-20, -10);
@@ -718,19 +867,19 @@ class Enemy {
             ctx.closePath();
             ctx.fill();
 
-            // Dorsal Spikes
+            // Dorsal Spikes (batched 1 path)
             ctx.fillStyle = "#ff2a85";
+            ctx.beginPath();
             for (let i = -1; i <= 1; i++) {
-                ctx.beginPath();
                 ctx.moveTo(i * 8 - 6, -28 - breathe);
                 ctx.lineTo(i * 8 - 2, -39 - breathe);
                 ctx.lineTo(i * 8 + 3, -27 - breathe);
-                ctx.fill();
+                ctx.closePath();
             }
+            ctx.fill();
 
             // Predatory Glowing Eye & Fanged Jaw
             ctx.fillStyle = "#00f2fe";
-            ctx.shadowColor = "#00f2fe";
             ctx.beginPath();
             ctx.moveTo(6, -23);
             ctx.lineTo(15, -20);
@@ -798,11 +947,13 @@ class Enemy {
             if (fastGrad) {
                 ctx.fillStyle = "#144940";
             } else {
-                const carapaceGrad = ctx.createLinearGradient(-18, -22, 18, -6);
-                carapaceGrad.addColorStop(0, "#0b2b26");
-                carapaceGrad.addColorStop(0.5, "#195e52");
-                carapaceGrad.addColorStop(1, "#091f1c");
-                ctx.fillStyle = carapaceGrad;
+                ctx.fillStyle = getCachedEnemyGrad(ctx, "crawler", (gctx) => {
+                    const g = gctx.createLinearGradient(-18, -22, 18, -6);
+                    g.addColorStop(0, "#0b2b26");
+                    g.addColorStop(0.5, "#195e52");
+                    g.addColorStop(1, "#091f1c");
+                    return g;
+                });
             }
             ctx.strokeStyle = "#06d6a0";
             ctx.lineWidth = 2;
@@ -840,10 +991,12 @@ class Enemy {
             if (fastGrad) {
                 ctx.fillStyle = "#240046";
             } else {
-                const cloakGrad = ctx.createLinearGradient(0, -48, 0, -10);
-                cloakGrad.addColorStop(0, "#3c096c");
-                cloakGrad.addColorStop(1, "#10002b");
-                ctx.fillStyle = cloakGrad;
+                ctx.fillStyle = getCachedEnemyGrad(ctx, "sentinel", (gctx) => {
+                    const g = gctx.createLinearGradient(0, -48, 0, -10);
+                    g.addColorStop(0, "#3c096c");
+                    g.addColorStop(1, "#10002b");
+                    return g;
+                });
             }
             ctx.strokeStyle = "#ffd166";
             ctx.lineWidth = 2;
@@ -898,11 +1051,13 @@ class Enemy {
             if (fastGrad) {
                 ctx.fillStyle = "#1b1f33";
             } else {
-                const armorGrad = ctx.createLinearGradient(-20, -48, 20, -16);
-                armorGrad.addColorStop(0, "#343a56");
-                armorGrad.addColorStop(0.5, "#1b1f33");
-                armorGrad.addColorStop(1, "#0f111c");
-                ctx.fillStyle = armorGrad;
+                ctx.fillStyle = getCachedEnemyGrad(ctx, "golem", (gctx) => {
+                    const g = gctx.createLinearGradient(-20, -48, 20, -16);
+                    g.addColorStop(0, "#343a56");
+                    g.addColorStop(0.5, "#1b1f33");
+                    g.addColorStop(1, "#0f111c");
+                    return g;
+                });
             }
             ctx.strokeStyle = "#ff2a85";
             ctx.lineWidth = 2.5;
@@ -928,14 +1083,18 @@ class Enemy {
             // Horned Knight Helmet
             ctx.fillStyle = "#22273d";
             ctx.strokeStyle = "#ff2a85";
-            ctx.beginPath();
-            ctx.roundRect(-11, -56, 22, 14, 4);
-            ctx.fill();
-            ctx.stroke();
+            if (fastTiles) {
+                ctx.fillRect(-11, -56, 22, 14);
+                ctx.strokeRect(-11, -56, 22, 14);
+            } else {
+                ctx.beginPath();
+                ctx.roundRect(-11, -56, 22, 14, 4);
+                ctx.fill();
+                ctx.stroke();
+            }
 
             // Glowing Visor Slit
             ctx.fillStyle = "#ff2a85";
-            ctx.shadowColor = "#ff2a85";
             ctx.fillRect(0, -51, 10, 4);
 
             // Swinging Warhammer in Front Hand
@@ -953,10 +1112,15 @@ class Enemy {
             ctx.fillStyle = "#2b2d42";
             ctx.strokeStyle = "#ff2a85";
             ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.roundRect(6, -24, 16, 10, 2);
-            ctx.fill();
-            ctx.stroke();
+            if (fastTiles) {
+                ctx.fillRect(6, -24, 16, 10);
+                ctx.strokeRect(6, -24, 16, 10);
+            } else {
+                ctx.beginPath();
+                ctx.roundRect(6, -24, 16, 10, 2);
+                ctx.fill();
+                ctx.stroke();
+            }
             ctx.restore();
         } else if (this.type === 'drone') {
             const bob = Math.sin(this.anim * 1.4) * 3;
@@ -993,19 +1157,26 @@ class Enemy {
             ctx.fillStyle = "rgba(0, 242, 254, 0.38)";
             ctx.strokeStyle = "#00f2fe";
             ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.roundRect(14, -48, 8, 44, 4);
-            ctx.fill();
-            ctx.stroke();
+            if (fastTiles) {
+                ctx.fillRect(14, -48, 8, 44);
+                ctx.strokeRect(14, -48, 8, 44);
+            } else {
+                ctx.beginPath();
+                ctx.roundRect(14, -48, 8, 44, 4);
+                ctx.fill();
+                ctx.stroke();
+            }
         } else if (this.type === 'wraith') {
             ctx.globalAlpha *= 0.72 + Math.sin(this.anim * 2) * 0.18;
             if (fastGrad) {
                 ctx.fillStyle = "rgba(157, 78, 221, 0.72)";
             } else {
-                const g = ctx.createLinearGradient(0, -50, 0, 0);
-                g.addColorStop(0, "#e0aaff");
-                g.addColorStop(1, "rgba(60, 9, 108, 0.2)");
-                ctx.fillStyle = g;
+                ctx.fillStyle = getCachedEnemyGrad(ctx, "wraith", (gctx) => {
+                    const g = gctx.createLinearGradient(0, -50, 0, 0);
+                    g.addColorStop(0, "#e0aaff");
+                    g.addColorStop(1, "rgba(60, 9, 108, 0.2)");
+                    return g;
+                });
             }
             ctx.strokeStyle = "#00f2fe";
             ctx.lineWidth = 1.8;
@@ -1102,15 +1273,26 @@ class Enemy {
 
         ctx.restore();
         if (this.type === 'sniper' && (this.aimTimer || 0) > 0) {
-            ctx.save();
-            ctx.strokeStyle = "rgba(255, 42, 133, 0.78)";
-            ctx.setLineDash([7, 5]);
-            ctx.lineWidth = 2.2;
-            ctx.beginPath();
-            ctx.moveTo(this.x + this.w / 2, this.y + 20);
-            ctx.lineTo(this.aimTargetX, this.aimTargetY);
-            ctx.stroke();
-            ctx.restore();
+            const sx = this.x + this.w / 2;
+            const sy = this.y + 20;
+            const dx = (this.aimTargetX || sx) - sx;
+            const dy = (this.aimTargetY || sy) - sy;
+            const len = Math.hypot(dx, dy);
+            if (len > 4) {
+                const ux = dx / len;
+                const uy = dy / len;
+                ctx.save();
+                ctx.strokeStyle = "rgba(255, 42, 133, 0.78)";
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                for (let d = 0; d < len; d += 12) {
+                    const dEnd = Math.min(len, d + 7);
+                    ctx.moveTo(sx + ux * d, sy + uy * d);
+                    ctx.lineTo(sx + ux * dEnd, sy + uy * dEnd);
+                }
+                ctx.stroke();
+                ctx.restore();
+            }
         }
     }
 }
@@ -2049,20 +2231,23 @@ class AbyssBoss {
         if (this.dead) return;
         ctx.save();
         const prof = this.getProfile();
+        const fastTiles = Boolean(window.game && window.game.perfConfig && window.game.perfConfig.fastTiles);
 
-        // 0. Draw Blizzard Wind Streaks for Boss 7
+        // 0. Draw Blizzard Wind Streaks for Boss 7 (batched 1 path)
         if (this.blizzardActive) {
             ctx.save();
             ctx.strokeStyle = "rgba(144, 224, 239, 0.45)";
             ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            const spanW = Math.max(300, this.maxX - this.minX);
+            const dirF = this.facing > 0 ? 1 : -1;
             for (let i = 0; i < 10; i++) {
-                const wx = this.minX + ((this.anim * 90 * (this.facing > 0 ? 1 : -1) + i * 130) % Math.max(300, this.maxX - this.minX));
+                const wx = this.minX + (((this.anim * 90 * dirF + i * 130) % spanW + spanW) % spanW);
                 const wy = this.groundY - 40 - (i * 32);
-                ctx.beginPath();
                 ctx.moveTo(wx, wy);
                 ctx.lineTo(wx + this.facing * 55, wy);
-                ctx.stroke();
             }
+            ctx.stroke();
             ctx.restore();
         }
 
@@ -2163,10 +2348,15 @@ class AbyssBoss {
                     ctx.fill();
                 }
             } else if (sw.kind === 'plasma_missile' || sw.kind === 'ice_lance') {
-                ctx.beginPath();
-                ctx.roundRect(sw.x, sw.y, sw.w, sw.h, 5);
-                ctx.fill();
-                ctx.stroke();
+                if (fastTiles) {
+                    ctx.fillRect(sw.x, sw.y, sw.w, sw.h);
+                    ctx.strokeRect(sw.x, sw.y, sw.w, sw.h);
+                } else {
+                    ctx.beginPath();
+                    ctx.roundRect(sw.x, sw.y, sw.w, sw.h, 5);
+                    ctx.fill();
+                    ctx.stroke();
+                }
             } else if (sw.kind === 'mortar') {
                 ctx.beginPath();
                 ctx.arc(sw.x + sw.w / 2, sw.y + sw.h / 2, sw.w / 2, 0, Math.PI * 2);
@@ -2185,13 +2375,19 @@ class AbyssBoss {
         }
 
         // 3. Draw Ghost Afterimages
-        for (const ai of this.afterimages) {
+        if (this.afterimages.length > 0) {
             ctx.save();
-            ctx.globalAlpha = (ai.life / ai.maxLife) * 0.38;
-            ctx.fillStyle = ai.color;
-            ctx.beginPath();
-            ctx.roundRect(ai.x + 12, ai.y + 10, ai.w - 24, ai.h - 10, 12);
-            ctx.fill();
+            for (const ai of this.afterimages) {
+                ctx.globalAlpha = (ai.life / ai.maxLife) * 0.38;
+                ctx.fillStyle = ai.color;
+                if (fastTiles) {
+                    ctx.fillRect(ai.x + 12, ai.y + 10, ai.w - 24, ai.h - 10);
+                } else {
+                    ctx.beginPath();
+                    ctx.roundRect(ai.x + 12, ai.y + 10, ai.w - 24, ai.h - 10, 12);
+                    ctx.fill();
+                }
+            }
             ctx.restore();
         }
 
@@ -2403,14 +2599,21 @@ class AbyssBoss {
         ctx.fillStyle = prof.armorMid;
         ctx.strokeStyle = mainGlow;
         ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.roundRect(-24 - walkSwing * 0.5, -36 + crouch * 0.4, 18, 36 - crouch * 0.4, 6);
-        ctx.fill();
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.roundRect(6 + walkSwing * 0.5, -36 + crouch * 0.4, 18, 36 - crouch * 0.4, 6);
-        ctx.fill();
-        ctx.stroke();
+        if (fastTiles) {
+            ctx.fillRect(-24 - walkSwing * 0.5, -36 + crouch * 0.4, 18, 36 - crouch * 0.4);
+            ctx.strokeRect(-24 - walkSwing * 0.5, -36 + crouch * 0.4, 18, 36 - crouch * 0.4);
+            ctx.fillRect(6 + walkSwing * 0.5, -36 + crouch * 0.4, 18, 36 - crouch * 0.4);
+            ctx.strokeRect(6 + walkSwing * 0.5, -36 + crouch * 0.4, 18, 36 - crouch * 0.4);
+        } else {
+            ctx.beginPath();
+            ctx.roundRect(-24 - walkSwing * 0.5, -36 + crouch * 0.4, 18, 36 - crouch * 0.4, 6);
+            ctx.fill();
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.roundRect(6 + walkSwing * 0.5, -36 + crouch * 0.4, 18, 36 - crouch * 0.4, 6);
+            ctx.fill();
+            ctx.stroke();
+        }
 
         // C. HULKING ARMORED CHEST & TORSO (Cached gradient on fast-gradient/TV tiers)
         const fastGrad = Boolean(window.game && window.game.perfConfig && window.game.perfConfig.fastGradients);
@@ -2458,10 +2661,15 @@ class AbyssBoss {
 
         // D. DISTINCT HEAD, HELMET & CROWN BY BOSS TYPE
         ctx.fillStyle = prof.armorMid;
-        ctx.beginPath();
-        ctx.roundRect(-22, -108 + crouch, 44, 28, 8);
-        ctx.fill();
-        ctx.stroke();
+        if (fastTiles) {
+            ctx.fillRect(-22, -108 + crouch, 44, 28);
+            ctx.strokeRect(-22, -108 + crouch, 44, 28);
+        } else {
+            ctx.beginPath();
+            ctx.roundRect(-22, -108 + crouch, 44, 28, 8);
+            ctx.fill();
+            ctx.stroke();
+        }
 
         // Vulnerable Brain/Crown Core
         ctx.fillStyle = isVulnerable ? "#06d6a0" : "#590d22";
@@ -2561,10 +2769,15 @@ class AbyssBoss {
         if (this.bossType === 1 || this.bossType === 4 || this.bossType === 11) {
             // Giant Crystal Warhammer / Magma Maul / Siege Cannon Mace
             ctx.fillRect(0, -4, 30, 8);
-            ctx.beginPath();
-            ctx.roundRect(24, -22, 22, 44, 5);
-            ctx.fill();
-            ctx.stroke();
+            if (fastTiles) {
+                ctx.fillRect(24, -22, 22, 44);
+                ctx.strokeRect(24, -22, 22, 44);
+            } else {
+                ctx.beginPath();
+                ctx.roundRect(24, -22, 22, 44, 5);
+                ctx.fill();
+                ctx.stroke();
+            }
         } else if (this.bossType === 2 || this.bossType === 8) {
             // Crimson Executioner Scythe / Pharaoh Was-Scepter
             ctx.beginPath();
@@ -2622,13 +2835,14 @@ class AbyssBoss {
             ctx.stroke();
 
             ctx.fillStyle = mainGlow;
+            ctx.beginPath();
             for (let i = -2; i <= 2; i++) {
-                ctx.beginPath();
                 ctx.moveTo(cx + i * 14 - 5, drawY + 6);
                 ctx.lineTo(cx + i * 14, drawY - 10);
                 ctx.lineTo(cx + i * 14 + 5, drawY + 6);
-                ctx.fill();
+                ctx.closePath();
             }
+            ctx.fill();
             ctx.restore();
         } else {
             ctx.save();
@@ -2645,11 +2859,22 @@ class AbyssBoss {
             ctx.fillStyle = "#06d6a0";
             ctx.fillRect(cx - 45, drawY - 38, 90 * pct, 8);
 
-            ctx.fillStyle = "#06d6a0";
-            ctx.font = "bold 13px 'Segoe UI', sans-serif";
-            ctx.textAlign = "center";
             const hitTxt = (window.game && window.game.getHitNowText) ? window.game.getHitNowText() : "🎯 ŞİMDİ VUR!";
-            ctx.fillText(hitTxt, cx, drawY - 44);
+            const hitSpr = FloatingText.getOrBakeTextBadge({
+                text: hitTxt,
+                font: "bold 13px 'Segoe UI', sans-serif",
+                color: "#06d6a0",
+                padX: 4,
+                padY: 3
+            });
+            if (hitSpr) {
+                ctx.drawImage(hitSpr.canvas, cx - hitSpr.cssW / 2, drawY - 47 - hitSpr.cssH / 2, hitSpr.cssW, hitSpr.cssH);
+            } else {
+                ctx.fillStyle = "#06d6a0";
+                ctx.font = "bold 13px 'Segoe UI', sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText(hitTxt, cx, drawY - 44);
+            }
             ctx.restore();
         }
 
@@ -2849,13 +3074,35 @@ class Player {
             this.ridingPlatform = null;
         }
 
-        const activePhaseSolids = (game && Array.isArray(game.phaseBlocks))
-            ? game.phaseBlocks.filter((pb) => pb.phaseGroup === (game.phaseBlockState || 0))
-            : [];
-        const intactCracked = (game && Array.isArray(game.crackedBlocks))
-            ? game.crackedBlocks.filter((cb) => !cb.broken)
-            : [];
-        const allSolids = [...solids, ...movingPlatforms, ...activeCrumbles, ...game.mysteryBlocks, ...activePhaseSolids, ...intactCracked];
+        if (!this._allSolidsBuf) this._allSolidsBuf = [];
+        const allSolids = this._allSolidsBuf;
+        allSolids.length = 0;
+        if (Array.isArray(solids)) {
+            for (let i = 0; i < solids.length; i++) allSolids.push(solids[i]);
+        }
+        if (Array.isArray(movingPlatforms)) {
+            for (let i = 0; i < movingPlatforms.length; i++) allSolids.push(movingPlatforms[i]);
+        }
+        if (Array.isArray(activeCrumbles)) {
+            for (let i = 0; i < activeCrumbles.length; i++) allSolids.push(activeCrumbles[i]);
+        }
+        if (game && Array.isArray(game.mysteryBlocks)) {
+            const mbs = game.mysteryBlocks;
+            for (let i = 0; i < mbs.length; i++) allSolids.push(mbs[i]);
+        }
+        if (game && Array.isArray(game.phaseBlocks)) {
+            const pState = game.phaseBlockState || 0;
+            const pbs = game.phaseBlocks;
+            for (let i = 0; i < pbs.length; i++) {
+                if (pbs[i].phaseGroup === pState) allSolids.push(pbs[i]);
+            }
+        }
+        if (game && Array.isArray(game.crackedBlocks)) {
+            const cbs = game.crackedBlocks;
+            for (let i = 0; i < cbs.length; i++) {
+                if (!cbs[i].broken) allSolids.push(cbs[i]);
+            }
+        }
 
         // Phase A: Carry rider with moving platform BEFORE dash & horizontal/vertical integration
         if (this.ridingPlatform && Array.isArray(movingPlatforms) && movingPlatforms.includes(this.ridingPlatform)) {
