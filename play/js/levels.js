@@ -1,6 +1,15 @@
 // 10-Level Progressive Difficulty Campaign (No Bats, Clear Scaling 1 -> 10)
 const TILE_SIZE = 48;
 
+function truncateSignText(str, maxLen = 72) {
+    const clean = String(str || "").trim();
+    if (clean.length <= maxLen) return clean;
+    const slice = clean.slice(0, maxLen);
+    const lastSpace = slice.lastIndexOf(" ");
+    const cut = lastSpace >= Math.floor(maxLen * 0.55) ? slice.slice(0, lastSpace) : slice;
+    return cut.replace(/[,;:\-—\s]+$/, "") + "…";
+}
+
 const SAWTOOTH_CURVE = [0.85, 0.90, 0.96, 1.01, 1.08, 0.93, 1.00, 1.07, 1.14, 1.18];
 function getSawtoothDifficultyFactor(worldIdx, subIdx) {
     const s = Math.max(0, Math.min(9, Number(subIdx) || 0));
@@ -110,32 +119,32 @@ const EXTRA_30_LEVELS = [
     { id: 11, world: "BÖLGE 2: SİBER MAGMA", shortName: "Kızıl Köprü", name: "Bölüm 12: Kızıl Çöken Köprüler", desc: "Lavların üzerindeki çürük taş köprülerden hiç durmadan koşarak geç ve antik zümrütleri topla!", themeColor: "#ff5400", isBossLevel: false },
     { id: 12, world: "BÖLGE 2: SİBER MAGMA", shortName: "Ateş Bacası", name: "Bölüm 13: Ateş Bacası Tırmanışı", desc: "Yüksek duvar zıplama kuleleri, dönen neon testereler ve zırhlı magma golemleri.", themeColor: "#ff5400", isBossLevel: false },
     { id: 13, world: "BÖLGE 2: SİBER MAGMA", shortName: "Plazma Hattı", name: "Bölüm 14: Plazma Üretim Hattı", desc: "Işınlanma portalları ve uzaktan ateş açan Karanlık Nöbetçilerle dolu fabrika koridoru.", themeColor: "#ff5400", isBossLevel: false },
-    { id: 14, world: "BÖLGE 2: BOSS 4", shortName: "Magma Titanı ☠", name: "Bölüm 15: Magma Titanı (Boss 4)", desc: "Boss Savaşı (18 Can): Lav çukurlarının koruduğu arenada Magma Titanı'nın şok dalgalarından kaç!", themeColor: "#ff2a85", isBossLevel: true },
+    { id: 14, world: "BÖLGE 2: BOSS 4", shortName: "Magma Titanı ☠", name: "Bölüm 15: Magma Titanı (Boss 4)", desc: "Boss Savaşı (19 Can): Lav çukurlarının koruduğu arenada Magma Titanı'nın şok dalgalarından kaç!", themeColor: "#ff2a85", isBossLevel: true },
     { id: 15, world: "BÖLGE 2: SİBER MAGMA", shortName: "Obsidyen Mağara", name: "Bölüm 16: Obsidyen Sarkıtlar", desc: "Tavandan düşen keskin obsidyen sarkıtlar ve dar platformlarda devriye gezen elit golemler.", themeColor: "#ff6d00", isBossLevel: false },
     { id: 16, world: "BÖLGE 2: SİBER MAGMA", shortName: "Manyetik Alan", name: "Bölüm 17: Manyetik Anomali", desc: "Düşük yerçekimi alanlarını kullanarak devasa testere tuzaklarının üzerinden süzül!", themeColor: "#ff6d00", isBossLevel: false },
     { id: 17, world: "BÖLGE 2: SİBER MAGMA", shortName: "Kızıl Labirent", name: "Bölüm 18: Kızıl Portal Labirenti", desc: "Solucan delikleriyle birbirine bağlanan yüksek platformlar ve yoğun düşman savunması.", themeColor: "#ff6d00", isBossLevel: false },
     { id: 18, world: "BÖLGE 2: SİBER MAGMA", shortName: "Cehennem Geçidi", name: "Bölüm 19: Cehennem Testere Geçidi", desc: "Arka arkaya dizilmiş hareketli testereler, çöken taşlar ve keskin nişancı nöbetçiler.", themeColor: "#ff6d00", isBossLevel: false },
-    { id: 19, world: "BÖLGE 2: BOSS 5", shortName: "Kızıl Lord ☠", name: "Bölüm 20: Kızıl Magma Lordu (Boss 5)", desc: "2. Sezon Boss Savaşı (20 Can): Hızlı plazma mermileri ve testereli arenada Kızıl Lord ile yüzleş!", themeColor: "#ff2a85", isBossLevel: true },
+    { id: 19, world: "BÖLGE 2: BOSS 5", shortName: "Kızıl Lord ☠", name: "Bölüm 20: Kızıl Magma Lordu (Boss 5)", desc: "2. Sezon Boss Savaşı (21 Can): Hızlı plazma mermileri ve testereli arenada Kızıl Lord ile yüzleş!", themeColor: "#ff2a85", isBossLevel: true },
     { id: 20, world: "BÖLGE 3: KUANTUM BOŞLUK", shortName: "Siber Sektör", name: "Bölüm 21: Kuantum Siber Sektör", desc: "Kuantum Boşluk bölgesine giriş! Neon platformlar, hızlı akrepler ve ışınlanma kapıları.", themeColor: "#00f2fe", isBossLevel: false },
     { id: 21, world: "BÖLGE 3: KUANTUM BOŞLUK", shortName: "Zaman Kırığı", name: "Bölüm 22: Zaman Kırığı Koridoru", desc: "Sıfır yerçekimi alanları ve çöken kuantum köprüleri bir arada!", themeColor: "#00f2fe", isBossLevel: false },
     { id: 22, world: "BÖLGE 3: KUANTUM BOŞLUK", shortName: "Lazer Kulesi", name: "Bölüm 23: Lazer & Testere Kulesi", desc: "Dikey duvarlardan sekerek testerelerin arasından yüksel ve zümrütleri topla.", themeColor: "#00f2fe", isBossLevel: false },
     { id: 23, world: "BÖLGE 3: KUANTUM BOŞLUK", shortName: "Nöbetçi Üssü", name: "Bölüm 24: Karanlık Nöbetçi Üssü", desc: "Her platformda mevzilenmiş plazma nöbetçileri ve zırhlı golemler seni bekliyor.", themeColor: "#00f2fe", isBossLevel: false },
-    { id: 24, world: "BÖLGE 3: BOSS 6", shortName: "Hiper-Meka ☠", name: "Bölüm 25: Hiper-Meka Muhafız (Boss 6)", desc: "Boss Savaşı (22 Can): Kuantum portalları kullanarak Hiper-Meka'nın saldırılarından sıyrıl!", themeColor: "#ff2a85", isBossLevel: true },
+    { id: 24, world: "BÖLGE 3: BOSS 6", shortName: "Hiper-Meka ☠", name: "Bölüm 25: Hiper-Meka Muhafız (Boss 6)", desc: "Boss Savaşı (23 Can): Kuantum portalları kullanarak Hiper-Meka'nın saldırılarından sıyrıl!", themeColor: "#ff2a85", isBossLevel: true },
     { id: 25, world: "BÖLGE 3: KUANTUM BOŞLUK", shortName: "Yıldız Tozu", name: "Bölüm 26: Yıldız Tozu Uçurumu", desc: "Uzun düşük yerçekimi uçurumları, havada dönen testereler ve sarkıt tuzakları.", themeColor: "#7209b7", isBossLevel: false },
     { id: 26, world: "BÖLGE 3: KUANTUM BOŞLUK", shortName: "Karanlık Maden", name: "Bölüm 27: Antik Zümrüt Madeni", desc: "Bol zümrütlü ama çok tehlikeli! Çöken köprüler ve hızlı akrep sürüleri.", themeColor: "#7209b7", isBossLevel: false },
     { id: 27, world: "BÖLGE 3: KUANTUM BOŞLUK", shortName: "Siber Fırtına", name: "Bölüm 28: Siber Fırtına Viyadüğü", desc: "Yüksek hızlı hareketli platformlar ve çiftli testere engelleri.", themeColor: "#7209b7", isBossLevel: false },
     { id: 28, world: "BÖLGE 3: KUANTUM BOŞLUK", shortName: "Kuantum Çekirdek", name: "Bölüm 29: Kuantum Çekirdek Yolu", desc: "Boss öncesi son sınav: Portallar, duvar zıplama bacaları ve elit muhafızlar.", themeColor: "#7209b7", isBossLevel: false },
-    { id: 29, world: "BÖLGE 3: BOSS 7", shortName: "Hiperiyon ☠", name: "Bölüm 30: Kuantum Kralı Hiperiyon (Boss 7)", desc: "3. Sezon Boss Savaşı (24 Can): Sıfır yerçekimi alanlı arenada Hiperiyon'u alt et!", themeColor: "#ff2a85", isBossLevel: true },
+    { id: 29, world: "BÖLGE 3: BOSS 7", shortName: "Hiperiyon ☠", name: "Bölüm 30: Kuantum Kralı Hiperiyon (Boss 7)", desc: "3. Sezon Boss Savaşı (25 Can): Sıfır yerçekimi alanlı arenada Hiperiyon'u alt et!", themeColor: "#ff2a85", isBossLevel: true },
     { id: 30, world: "BÖLGE 4: KOZMİK HİÇLİK", shortName: "Hiçlik Kapısı", name: "Bölüm 31: Kozmik Hiçlik Kapısı", desc: "Son sezon başlıyor! Kozmik uçurumlar, hızlı testereler ve karanlık ordular.", themeColor: "#06d6a0", isBossLevel: false },
     { id: 31, world: "BÖLGE 4: KOZMİK HİÇLİK", shortName: "Kabus Köprüsü", name: "Bölüm 32: Kabus Köprüleri", desc: "Bastığın anda titreyen uzun çöken köprü dizileri ve sarkıt yağmuru.", themeColor: "#06d6a0", isBossLevel: false },
     { id: 32, world: "BÖLGE 4: KOZMİK HİÇLİK", shortName: "Gölge Kalesi", name: "Bölüm 33: Gölge Kalesi Surları", desc: "Devasa kule duvarları, dikey testereler ve üçlü zıplama gerektiren geçitler.", themeColor: "#06d6a0", isBossLevel: false },
     { id: 33, world: "BÖLGE 4: KOZMİK HİÇLİK", shortName: "Kaos Portalları", name: "Bölüm 34: Kaos Portalları", desc: "Doğru zamanda ışınlan, nöbetçi ateşlerinden kaç ve antik zümrütleri topla.", themeColor: "#06d6a0", isBossLevel: false },
-    { id: 34, world: "BÖLGE 4: BOSS 8", shortName: "Kaos Ejderi ☠", name: "Bölüm 35: Kozmik Kaos Ejderi (Boss 8)", desc: "Boss Savaşı (26 Can): Çift testereli arenada Kaos Ejderi'nin plazma fırtınasına karşı koy!", themeColor: "#ff2a85", isBossLevel: true },
+    { id: 34, world: "BÖLGE 4: BOSS 8", shortName: "Kaos Ejderi ☠", name: "Bölüm 35: Kozmik Kaos Ejderi (Boss 8)", desc: "Boss Savaşı (27 Can): Çift testereli arenada Kaos Ejderi'nin plazma fırtınasına karşı koy!", themeColor: "#ff2a85", isBossLevel: true },
     { id: 35, world: "BÖLGE 4: KOZMİK HİÇLİK", shortName: "Sonsuzluk Yolu", name: "Bölüm 36: Sonsuzluk Koridoru", desc: "Düşük yerçekimi, çöken taşlar ve keskin testerelerin birleştiği uzman parkuru.", themeColor: "#ffd166", isBossLevel: false },
     { id: 36, world: "BÖLGE 4: KOZMİK HİÇLİK", shortName: "Elit Muhafızlar", name: "Bölüm 37: Elit Muhafız Alayı", desc: "Ateş topu ve kalkanını hazır tut! En yoğun Golem ve Nöbetçi savunması.", themeColor: "#ffd166", isBossLevel: false },
     { id: 37, world: "BÖLGE 4: KOZMİK HİÇLİK", shortName: "Kıyamet Kulesi", name: "Bölüm 38: Kıyamet Kulesi", desc: "Yüksek duvar zıplama bacaları, ışınlanma kapıları ve sarkıt tuzakları.", themeColor: "#ffd166", isBossLevel: false },
     { id: 38, world: "BÖLGE 4: KOZMİK HİÇLİK", shortName: "Taht Koridoru", name: "Bölüm 39: Karanlık Taht Koridoru", desc: "Karanlık tahta giden geçit! Tüm yeteneklerini kullanarak portal kapısına ulaş.", themeColor: "#ffd166", isBossLevel: false },
-    { id: 39, world: "BÖLGE 4: BOSS 9", shortName: "Hiçlik İmparatoru ☠", name: "Bölüm 40: Kozmik Hiçlik İmparatoru (Boss 9)", desc: "4. Bölge Sonu Boss Savaşı (26 Can): Kozmik Hiçlik İmparatoru'nu yen ve Buzul Kalesi kapısını aç!", themeColor: "#ff2a85", isBossLevel: true },
+    { id: 39, world: "BÖLGE 4: BOSS 9", shortName: "Hiçlik İmparatoru ☠", name: "Bölüm 40: Kozmik Hiçlik İmparatoru (Boss 9)", desc: "4. Bölge Sonu Boss Savaşı (29 Can): Kozmik Hiçlik İmparatoru'nu yen ve Buzul Kalesi kapısını aç!", themeColor: "#ff2a85", isBossLevel: true },
 
     // =========================================================================
     // BÖLGE 5 (BÖLÜM 41-50): BUZUL VALKÜR KALESİ (🧊 Kaygan Buz Zeminler & 💨 Fırtına Rüzgarı)
@@ -144,12 +153,12 @@ const EXTRA_30_LEVELS = [
     { id: 41, world: "BÖLGE 5: BUZUL KALESİ", shortName: "Buz Sarkıtları", name: "Bölüm 42: Kutup Sarkıt Geçidi", desc: "Buz zemin üzerinde kayarken tavandan düşen dev buz sarkıtlarına ve testerelere dikkat et!", themeColor: "#48cae4", isBossLevel: false },
     { id: 42, world: "BÖLGE 5: BUZUL KALESİ", shortName: "Kuzey Rüzgarı", name: "Bölüm 43: Kuzey Rüzgarı Kanyonu", desc: "Yeni Mekanik! 💨 Dikey hava akımlarına (Updraft) girerek gökyüzündeki buz adalarına süzül!", themeColor: "#90e0ef", isBossLevel: false },
     { id: 43, world: "BÖLGE 5: BUZUL KALESİ", shortName: "Ayna Köprüler", name: "Bölüm 44: Kırılan Buz Köprüleri", desc: "Buz zeminlerden hız al, çöken köprülerde hiç durmadan trambolinlere zıpla!", themeColor: "#90e0ef", isBossLevel: false },
-    { id: 44, world: "BÖLGE 5: BOSS 10", shortName: "Buzul Devi ☠", name: "Bölüm 45: Kuzeyin Buzul Devi (Boss 10)", desc: "Boss Savaşı (28 Can): Kaygan buz zeminli ve trambolinli arenada Buzul Devi'ni ez!", themeColor: "#ff2a85", isBossLevel: true },
+    { id: 44, world: "BÖLGE 5: BOSS 10", shortName: "Buzul Devi ☠", name: "Bölüm 45: Kuzeyin Buzul Devi (Boss 10)", desc: "Boss Savaşı (30 Can): Kaygan buz zeminli ve trambolinli arenada Buzul Devi'ni ez!", themeColor: "#ff2a85", isBossLevel: true },
     { id: 45, world: "BÖLGE 5: BUZUL KALESİ", shortName: "Tipi Kulesi", name: "Bölüm 46: Dondurucu Tipi Kulesi", desc: "Dikey hava akımları ve duvar zıplama bacalarıyla Buzul Kulesi'nin zirvesine tırman!", themeColor: "#48cae4", isBossLevel: false },
     { id: 46, world: "BÖLGE 5: BUZUL KALESİ", shortName: "Buz Lazerleri", name: "Bölüm 47: Kutup Lazer Üssü", desc: "Yeni Mekanik! ⚡ Zamanlamalı Lazer Kapılarının sönmesini bekle ve buz zeminde kayarak geç!", themeColor: "#48cae4", isBossLevel: false },
     { id: 47, world: "BÖLGE 5: BUZUL KALESİ", shortName: "Kutup Portalları", name: "Bölüm 48: Aurora Portal Labirenti", desc: "Kuzey ışıkları altında solucan delikleri ve zırhlı buzul golemleriyle dolu labirent.", themeColor: "#90e0ef", isBossLevel: false },
     { id: 48, world: "BÖLGE 5: BUZUL KALESİ", shortName: "Valkür Surları", name: "Bölüm 49: Buzul Valkür Surları", desc: "Buz konveyörleri, rüzgar akımları ve keskin nişancı nöbetçilerle korunan kale surları!", themeColor: "#90e0ef", isBossLevel: false },
-    { id: 49, world: "BÖLGE 5: BOSS 11", shortName: "Buz Kralı ☠", name: "Bölüm 50: Ebedi Buz Kralı Frost (Boss 11)", desc: "50. Bölüm Yarı-Final Savaşı (30 Can): Rüzgar akımlı buz arenasında Kral Frost'u devir!", themeColor: "#ff2a85", isBossLevel: true },
+    { id: 49, world: "BÖLGE 5: BOSS 11", shortName: "Buz Kralı ☠", name: "Bölüm 50: Ebedi Buz Kralı Frost (Boss 11)", desc: "50. Bölüm Yarı-Final Savaşı (32 Can): Rüzgar akımlı buz arenasında Kral Frost'u devir!", themeColor: "#ff2a85", isBossLevel: true },
 
     // =========================================================================
     // BÖLGE 6 (BÖLÜM 51-60): ANTİK ZÜMRÜT TAPINAĞI & FİRAVUN PİRAMİDİ (⚡ Lazer Kapıları & Tuzaklar)
@@ -158,12 +167,12 @@ const EXTRA_30_LEVELS = [
     { id: 51, world: "BÖLGE 6: ANTİK TAPINAK", shortName: "Piramit Koridoru", name: "Bölüm 52: Piramit Lazer Koridoru", desc: "Antik güvenlik sistemi devrede! ⚡ Zamanlamalı Lazer Kapılarından ritim tutarak geç.", themeColor: "#ffd166", isBossLevel: false },
     { id: 52, world: "BÖLGE 6: ANTİK TAPINAK", shortName: "Kum Fırtınası", name: "Bölüm 53: Kum Fırtınası Uçurumu", desc: "💨 Yükselen sıcak hava akımlarını kullanarak devasa testere çukurlarının üstünden uç!", themeColor: "#ffd166", isBossLevel: false },
     { id: 53, world: "BÖLGE 6: ANTİK TAPINAK", shortName: "Hazine Odası", name: "Bölüm 54: Firavun'un Hazine Odası", desc: "Çok katlı tapınak odalarında 🌀 portalları ve trambolinleri kullanarak zümrütleri topla.", themeColor: "#06d6a0", isBossLevel: false },
-    { id: 54, world: "BÖLGE 6: BOSS 12", shortName: "Altın Sfenks ☠", name: "Bölüm 55: Mekanik Altın Sfenks (Boss 12)", desc: "Boss Savaşı (32 Can): Lazer kapılı ve trambolinli piramit arenasında Sfenks'i mağlup et!", themeColor: "#ff2a85", isBossLevel: true },
+    { id: 54, world: "BÖLGE 6: BOSS 12", shortName: "Altın Sfenks ☠", name: "Bölüm 55: Mekanik Altın Sfenks (Boss 12)", desc: "Boss Savaşı (34 Can): Lazer kapılı ve trambolinli piramit arenasında Sfenks'i mağlup et!", themeColor: "#ff2a85", isBossLevel: true },
     { id: 55, world: "BÖLGE 6: ANTİK TAPINAK", shortName: "Akrep Mahzeni", name: "Bölüm 56: Zehirli Akrep Mahzeni", desc: "Hızlı neon akrepler, çöken tapınak taşları ve tavandan inen sarkıt tuzakları!", themeColor: "#06d6a0", isBossLevel: false },
     { id: 56, world: "BÖLGE 6: ANTİK TAPINAK", shortName: "Güneş Kulesi", name: "Bölüm 57: Ra'nın Güneş Kulesi", desc: "Dikey hava akımları ve zıplama pedleriyle Güneş Kulesi'nin en üst katına yüksel!", themeColor: "#ffd166", isBossLevel: false },
     { id: 57, world: "BÖLGE 6: ANTİK TAPINAK", shortName: "Lanetli Geçit", name: "Bölüm 58: Lanetli Hız Koridoru", desc: "⏩ Turbo hız konveyörleri üzerinde koşarken lazer kapılarından ve testerelerden sıyrıl!", themeColor: "#ffd166", isBossLevel: false },
     { id: 58, world: "BÖLGE 6: ANTİK TAPINAK", shortName: "Kutsal Mihrap", name: "Bölüm 59: Kutsal Zümrüt Mihrabı", desc: "Tapınak muhafızı Golem ve Nöbetçi ordusunu ateş toplarınla yararak ilerle!", themeColor: "#06d6a0", isBossLevel: false },
-    { id: 59, world: "BÖLGE 6: BOSS 13", shortName: "Firavun ☠", name: "Bölüm 60: Ölümsüz Siber Firavun (Boss 13)", desc: "6. Bölge Boss Savaşı (34 Can): Çift lazerli ve rüzgar akımlı arenada Siber Firavun'u yen!", themeColor: "#ff2a85", isBossLevel: true },
+    { id: 59, world: "BÖLGE 6: BOSS 13", shortName: "Firavun ☠", name: "Bölüm 60: Ölümsüz Siber Firavun (Boss 13)", desc: "6. Bölge Boss Savaşı (36 Can): Çift lazerli ve rüzgar akımlı arenada Siber Firavun'u yen!", themeColor: "#ff2a85", isBossLevel: true },
 
     // =========================================================================
     // BÖLGE 7 (BÖLÜM 61-70): GÖKYÜZÜ FIRTINA ADALARI (🚀 Trambolinler & 💨 Hava Akımları)
@@ -172,12 +181,12 @@ const EXTRA_30_LEVELS = [
     { id: 61, world: "BÖLGE 7: GÖKYÜZÜ ADALARI", shortName: "Rüzgar Tüneli", name: "Bölüm 62: Stratosfer Rüzgar Tüneli", desc: "💨 Devasa hava akımları seni bulutların üzerine taşıyacak, havadaki testerelere dikkat!", themeColor: "#38bdf8", isBossLevel: false },
     { id: 62, world: "BÖLGE 7: GÖKYÜZÜ ADALARI", shortName: "Şimşek Köprüsü", name: "Bölüm 63: Şimşekli Gökyüzü Köprüsü", desc: "Yüksek voltaj elektrik çukurları üzerinde ⏩ turbo hız bantları ve çöken platformlar!", themeColor: "#38bdf8", isBossLevel: false },
     { id: 63, world: "BÖLGE 7: GÖKYÜZÜ ADALARI", shortName: "Uçan Kuleler", name: "Bölüm 64: Uçan Kuleler Parkuru", desc: "Gökyüzünde asılı duran dikey duvarlardan sekerek ve lazer kapılarını aşarak ilerle!", themeColor: "#00f2fe", isBossLevel: false },
-    { id: 64, world: "BÖLGE 7: BOSS 14", shortName: "Fırtına Kartalı ☠", name: "Bölüm 65: Meka Fırtına Hükümdarı (Boss 14)", desc: "Boss Savaşı (36 Can): Hava akımlı ve düşük yerçekimli gökyüzü arenasında zafer kazan!", themeColor: "#ff2a85", isBossLevel: true },
+    { id: 64, world: "BÖLGE 7: BOSS 14", shortName: "Fırtına Kartalı ☠", name: "Bölüm 65: Meka Fırtına Hükümdarı (Boss 14)", desc: "Boss Savaşı (38 Can): Hava akımlı ve düşük yerçekimli gökyüzü arenasında zafer kazan!", themeColor: "#ff2a85", isBossLevel: true },
     { id: 65, world: "BÖLGE 7: GÖKYÜZÜ ADALARI", shortName: "Jet Konveyör", name: "Bölüm 66: Jet Hızı Platformları", desc: "⏩ Turbo hız konveyörleri ve 🚀 trambolinlerin birleştiği baş döndürücü hava parkuru!", themeColor: "#38bdf8", isBossLevel: false },
     { id: 66, world: "BÖLGE 7: GÖKYÜZÜ ADALARI", shortName: "Gökkuşağı Yolu", name: "Bölüm 67: Prizma Gökyüzü Yolu", desc: "Kaygan buz bulutları, solucan delikleri ve elit gökyüzü nöbetçileri bir arada!", themeColor: "#00f2fe", isBossLevel: false },
     { id: 67, world: "BÖLGE 7: GÖKYÜZÜ ADALARI", shortName: "Kasırga Gözü", name: "Bölüm 68: Kasırganın Gözü", desc: "Arka arkaya dizilmiş 💨 fırtına akımları ve ⚡ zamanlamalı lazer bariyerleri!", themeColor: "#38bdf8", isBossLevel: false },
     { id: 68, world: "BÖLGE 7: GÖKYÜZÜ ADALARI", shortName: "Gökyüzü Hisarı", name: "Bölüm 69: Bulut Hisarı Savunması", desc: "Gökyüzü İmparatoru öncesi son kale! Golem ve Nöbetçi hatlarını trambolinlerle aş.", themeColor: "#00f2fe", isBossLevel: false },
-    { id: 69, world: "BÖLGE 7: BOSS 15", shortName: "Gök Titanı ☠", name: "Bölüm 70: Stratosfer Gök Titanı (Boss 15)", desc: "7. Bölge Boss Savaşı (38 Can): Çift trambolinli gökyüzü arenasında Gök Titanı'nı devir!", themeColor: "#ff2a85", isBossLevel: true },
+    { id: 69, world: "BÖLGE 7: BOSS 15", shortName: "Gök Titanı ☠", name: "Bölüm 70: Stratosfer Gök Titanı (Boss 15)", desc: "7. Bölge Boss Savaşı (40 Can): Çift trambolinli gökyüzü arenasında Gök Titanı'nı devir!", themeColor: "#ff2a85", isBossLevel: true },
 
     // =========================================================================
     // BÖLGE 8 (BÖLÜM 71-80): SİBER SAMURAY & SHOGUN KALESİ (⏩ Hız Bantları & ⚡ Lazer Kuleleri)
@@ -186,12 +195,12 @@ const EXTRA_30_LEVELS = [
     { id: 71, world: "BÖLGE 8: SAMURAY KALESİ", shortName: "Ninja Çatıları", name: "Bölüm 72: Gece Ninja Çatıları", desc: "Kale çatılarında 🚀 trambolinlerle zıpla ve tavandan inen tuzaklardan kaç!", themeColor: "#f72585", isBossLevel: false },
     { id: 72, world: "BÖLGE 8: SAMURAY KALESİ", shortName: "Lazer Dojo", name: "Bölüm 73: Lazer Korumalı Dojo", desc: "⚡ Çoklu Lazer Kapılarıyla korunan Samuray Dojo'sunda kusursuz zamanlamayla ilerle!", themeColor: "#f72585", isBossLevel: false },
     { id: 73, world: "BÖLGE 8: SAMURAY KALESİ", shortName: "Bambu Kule", name: "Bölüm 74: Siber Bambu Kulesi", desc: "Dikey duvar zıplama bacaları, 💨 rüzgar akımları ve hızlı akrep suikastçılar!", themeColor: "#ff2a85", isBossLevel: false },
-    { id: 74, world: "BÖLGE 8: BOSS 16", shortName: "Kızıl Ronin ☠", name: "Bölüm 75: Gölge Komutan Kızıl Ronin (Boss 16)", desc: "Boss Savaşı (40 Can): Hız bantlı ve lazerli Dojo arenasında Kızıl Ronin ile düello!", themeColor: "#ff2a85", isBossLevel: true },
+    { id: 74, world: "BÖLGE 8: BOSS 16", shortName: "Kızıl Ronin ☠", name: "Bölüm 75: Gölge Komutan Kızıl Ronin (Boss 16)", desc: "Boss Savaşı (42 Can): Hız bantlı ve lazerli Dojo arenasında Kızıl Ronin ile düello!", themeColor: "#ff2a85", isBossLevel: true },
     { id: 75, world: "BÖLGE 8: SAMURAY KALESİ", shortName: "Buzlu Bahçe", name: "Bölüm 76: Donmuş Zen Bahçesi", desc: "🧊 Kaygan buz zeminler ve çöken köprüler üzerinde yüksek hızlı samuray sınavı!", themeColor: "#f72585", isBossLevel: false },
     { id: 76, world: "BÖLGE 8: SAMURAY KALESİ", shortName: "Katana Geçidi", name: "Bölüm 77: Dönen Katana Koridoru", desc: "Dar koridorlarda hareketli testereler, ⚡ lazer kapıları ve zırhlı samuray golemleri!", themeColor: "#ff2a85", isBossLevel: false },
     { id: 77, world: "BÖLGE 8: SAMURAY KALESİ", shortName: "Portal Kalesi", name: "Bölüm 78: Shogun Portal Labirenti", desc: "🌀 Solucan delikleri ve 🚀 trambolinlerle birbirine bağlanan 3 katlı kale odaları.", themeColor: "#f72585", isBossLevel: false },
     { id: 78, world: "BÖLGE 8: SAMURAY KALESİ", shortName: "Shogun Muhafızı", name: "Bölüm 79: Shogun'un Elit Muhafızları", desc: "Ateş topu ve kalkanını kuşan! Shogun'un taht odası önündeki en güçlü savunma hattı.", themeColor: "#ff2a85", isBossLevel: false },
-    { id: 79, world: "BÖLGE 8: BOSS 17", shortName: "Siber Shogun ☠", name: "Bölüm 80: İmparator Siber Shogun (Boss 17)", desc: "8. Bölge Boss Savaşı (42 Can): Lazer ve testereli taht odasında Siber Shogun'u alt et!", themeColor: "#ff2a85", isBossLevel: true },
+    { id: 79, world: "BÖLGE 8: BOSS 17", shortName: "Siber Shogun ☠", name: "Bölüm 80: İmparator Siber Shogun (Boss 17)", desc: "8. Bölge Boss Savaşı (44 Can): Lazer ve testereli taht odasında Siber Shogun'u alt et!", themeColor: "#ff2a85", isBossLevel: true },
 
     // =========================================================================
     // BÖLGE 9 (BÖLÜM 81-90): TARİHİ KAHRAMANLAR & FETİH BURÇLARI (Surlar, Toplar & Kuleler)
@@ -200,12 +209,12 @@ const EXTRA_30_LEVELS = [
     { id: 81, world: "BÖLGE 9: FETİH BURÇLARI", shortName: "Şahi Koridoru", name: "Bölüm 82: Ateş ve Barut Koridoru", desc: "⏩ Hız bantları üzerinde koşarken ateş püskürten nöbetçilerden ve testerelerden kaç!", themeColor: "#d97706", isBossLevel: false },
     { id: 82, world: "BÖLGE 9: FETİH BURÇLARI", shortName: "Bozkır Rüzgarı", name: "Bölüm 83: Ötüken Bozkır Rüzgarı", desc: "💨 Güçlü bozkır rüzgar akımlarıyla yüksek kulelerin üzerinden uçarak zümrütleri topla!", themeColor: "#f59e0b", isBossLevel: false },
     { id: 83, world: "BÖLGE 9: FETİH BURÇLARI", shortName: "Demir Kapılar", name: "Bölüm 84: Zırhlı Kale Kapıları", desc: "⚡ Zamanlamalı enerji kapıları ve dikey burç duvarlarından tırmanarak iç kaleye gir!", themeColor: "#d97706", isBossLevel: false },
-    { id: 84, world: "BÖLGE 9: BOSS 18", shortName: "Kale Muhafızı ☠", name: "Bölüm 85: Zırhlı Kale Komutanı (Boss 18)", desc: "Boss Savaşı (44 Can): Trambolinli ve testereli kale avlusunda Zırhlı Komutan'ı yen!", themeColor: "#ff2a85", isBossLevel: true },
+    { id: 84, world: "BÖLGE 9: BOSS 18", shortName: "Kale Muhafızı ☠", name: "Bölüm 85: Zırhlı Kale Komutanı (Boss 18)", desc: "Boss Savaşı (46 Can): Trambolinli ve testereli kale avlusunda Zırhlı Komutan'ı yen!", themeColor: "#ff2a85", isBossLevel: true },
     { id: 85, world: "BÖLGE 9: FETİH BURÇLARI", shortName: "Haliç Zinciri", name: "Bölüm 86: Zincirli Boğaz Köprüleri", desc: "Çöken köprüler, 🧊 kaygan zeminler ve elektrikli hendekler üzerinden nefes kesen geçiş!", themeColor: "#f59e0b", isBossLevel: false },
     { id: 86, world: "BÖLGE 9: FETİH BURÇLARI", shortName: "Sancak Kulesi", name: "Bölüm 87: Ulubatlı Sancak Kulesi", desc: "Yüksek duvar zıplama kuleleri ve 💨 hava akımlarıyla sancağı en tepeye taşı!", themeColor: "#d97706", isBossLevel: false },
     { id: 87, world: "BÖLGE 9: FETİH BURÇLARI", shortName: "Yeraltı Tüneli", name: "Bölüm 88: Surlar Altı Lağım Tüneli", desc: "Tavandan düşen sarkıtlar, ⚡ lazer tuzakları ve karanlık mahzen golemleri!", themeColor: "#f59e0b", isBossLevel: false },
     { id: 88, world: "BÖLGE 9: FETİH BURÇLARI", shortName: "Zafer Meydanı", name: "Bölüm 89: Büyük Zafer Meydanı", desc: "Bölge finali öncesi son sınav! Portallar, hız bantları ve elit muhafız ordusu.", themeColor: "#d97706", isBossLevel: false },
-    { id: 89, world: "BÖLGE 9: BOSS 19", shortName: "Demir Titan ☠", name: "Bölüm 90: İmparatorluk Demir Titanı (Boss 19)", desc: "9. Bölge Boss Savaşı (46 Can): Büyük sur arenasında Demir Titan'ı dize getir!", themeColor: "#ff2a85", isBossLevel: true },
+    { id: 89, world: "BÖLGE 9: BOSS 19", shortName: "Demir Titan ☠", name: "Bölüm 90: İmparatorluk Demir Titanı (Boss 19)", desc: "9. Bölge Boss Savaşı (48 Can): Büyük sur arenasında Demir Titan'ı dize getir!", themeColor: "#ff2a85", isBossLevel: true },
 
     // =========================================================================
     // BÖLGE 10 (BÖLÜM 91-100): GALAKTİK OMEGA ÇEKİRDEĞİ (BÜYÜK 100. BÖLÜM FİNALİ)
@@ -214,7 +223,7 @@ const EXTRA_30_LEVELS = [
     { id: 91, world: "BÖLGE 10: OMEGA GALAKSİ", shortName: "Süpernova", name: "Bölüm 92: Süpernova Hız Tüneli", desc: "⏩ Turbo hız konveyörleri ve 🧊 kriyo-buz platformlarla süpernova ateşinden kaç!", themeColor: "#7209b7", isBossLevel: false },
     { id: 92, world: "BÖLGE 10: OMEGA GALAKSİ", shortName: "Pulsar Akımı", name: "Bölüm 93: Pulsar Rüzgar Akımları", desc: "💨 Kozmik plazma akımlarıyla uzay boşluğundaki dev testerelerin üzerinden süzül!", themeColor: "#c77dff", isBossLevel: false },
     { id: 93, world: "BÖLGE 10: OMEGA GALAKSİ", shortName: "Kuantum Ağı", name: "Bölüm 94: Kuantum Lazer Izgarası", desc: "Peş peşe açılıp kapanan ⚡ yüksek voltajlı lazer kapıları ve ışınlanma portalları!", themeColor: "#7209b7", isBossLevel: false },
-    { id: 94, world: "BÖLGE 10: BOSS 20", shortName: "Omega Muhafız ☠", name: "Bölüm 95: Galaktik Omega Muhafızı (Boss 20)", desc: "Boss Savaşı (48 Can): Sıfır yerçekimli ve lazer kapılı uzay arenasında Omega Muhafız!", themeColor: "#ff2a85", isBossLevel: true },
+    { id: 94, world: "BÖLGE 10: BOSS 20", shortName: "Omega Muhafız ☠", name: "Bölüm 95: Galaktik Omega Muhafızı (Boss 20)", desc: "Boss Savaşı (49 Can): Sıfır yerçekimli ve lazer kapılı uzay arenasında Omega Muhafız!", themeColor: "#ff2a85", isBossLevel: true },
     { id: 95, world: "BÖLGE 10: OMEGA GALAKSİ", shortName: "Karadelik Yolu", name: "Bölüm 96: Karadelik Ufuk Çizgisi", desc: "Çöken kuantum köprüleri, 💨 dikey hava akımları ve yoğun sarkıt yağmuru!", themeColor: "#c77dff", isBossLevel: false },
     { id: 96, world: "BÖLGE 10: OMEGA GALAKSİ", shortName: "Kozmik Kule", name: "Bölüm 97: Sonsuzluk Kulesi Tırmanışı", desc: "Trambolinler, duvar zıplama bacaları ve hareketli testerelerle dolu uzay kulesi!", themeColor: "#7209b7", isBossLevel: false },
     { id: 97, world: "BÖLGE 10: OMEGA GALAKSİ", shortName: "İmparatorluk Yolu", name: "Bölüm 98: Kozmik İmparatorluk Yolu", desc: "Buz, Hız bandı, Lazer kapısı, Rüzgar akımı ve Trambolin mekaniklerinin hepsi tek bölümde!", themeColor: "#ffd166", isBossLevel: false },
@@ -456,7 +465,7 @@ function resolveCampaignSemanticProfile(levelIndex, info, worldIdx) {
         stalactites: /sarkit|buz sarkit|maden|lagim|kutup sarkit/.test(text),
         crumble: /coken|kirilan|kabusu|zehirli akrep|zincirli|bogaz|karadelik|ucurum/.test(text),
         tower: /baca|kule|tirmanis|sancak|surlar|ucan kuleler|bambu|catilar/.test(text),
-        portals: /portal|solucan|labirent|aurora|shogun|hazine odasi|kaos portal|boyut/.test(text),
+        portals: /portal|solucan|labirent|aurora|shogun|hazine odasi|kaos portal|boyut|isinlan/.test(text),
         zeroG: /yercekimi|manyetik|yildiz tozu|yorunge|uzay|kozmik|omega/.test(text),
         laser: /lazer|guvenlik sistemi|dojo|izgara|elektrik|enerji kapilari|plazma uretim/.test(text),
         wind: /ruzgar|firtina|kasirga|hava akim|tipi|bozkir|pulsar|stratosfer/.test(text),
@@ -672,7 +681,7 @@ function buildCampaignRegularCourse(params) {
 
     // Common Open-Sky Starting Deck (13 tiles wide, unobstructed for clean elevator boarding!)
     addGround(0, 12, 13, 5, 'ground', worldIdx === 4 ? 'ice' : 'normal');
-    signs.push({ x: 240, y: 12 * TILE_SIZE - 55, text: `${info.name} — ${info.desc.slice(0, 72)}` });
+    signs.push({ x: 240, y: 12 * TILE_SIZE - 55, text: `${info.name} — ${truncateSignText(info.desc, 72)}` });
     mysteryBlocks.push({ x: 5.0 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: powerRotation[levelIndex % 3] });
     mysteryBlocks.push({ x: 7.0 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: powerRotation[(levelIndex + 1) % 3] });
     mysteryBlocks.push({ x: 9.0 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: powerRotation[(levelIndex + 2) % 3] });
@@ -1024,7 +1033,7 @@ function createLevelData(levelIndex) {
             // BÖLÜM 1 (KOLAY): Geniş platformlar, lav yok, sadece 2 yavaş Slime, kolay öğrenme
             addGround(0, 12, 22, 5);
             signs.push({ x: 200, y: 12 * TILE_SIZE - 55, text: "Bölüm 1 (Kolay): A/D Koş | W/Boşluk Hızlı Zıpla" });
-            signs.push({ x: 560, y: 12 * TILE_SIZE - 55, text: "[?] Bloklarına Alttan Vur -> Ateş Topu & Kalkan!" });
+            signs.push({ x: 375, y: 12 * TILE_SIZE - 55, text: "[?] Bloklarına Alttan Vur -> Ateş Topu & Kalkan!" });
 
             mysteryBlocks.push({ x: 9 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: 'fire' });
             mysteryBlocks.push({ x: 10 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: 'coins' });
@@ -1044,7 +1053,7 @@ function createLevelData(levelIndex) {
             // Checkpoint 1 + Easy Wall Jump
             addGround(40, 12, 26, 5);
             checkpoints.push({ x: 41.5 * TILE_SIZE, y: 12 * TILE_SIZE - 64 });
-            signs.push({ x: 44.5 * TILE_SIZE, y: 12 * TILE_SIZE - 55, text: "Duvara Zıpla -> Duvardan Sek! (Wall Jump)" });
+            signs.push({ x: 46.1 * TILE_SIZE, y: 12 * TILE_SIZE - 55, text: "Duvara Zıpla -> Duvardan Sek! (Wall Jump)" });
 
             addGround(47, 5, 2, 7, 'wall');
             addGround(42.8, 9.6, 2.4, 0.7, 'platform');
@@ -2661,7 +2670,7 @@ function createTrollLevelData(trollIndex) {
         signs.push({
             x: 220,
             y: 12 * TILE_SIZE - 55,
-            text: `😡 ${info.name} (Kademe ${tier}/5): ${info.desc.slice(0, 74)}`
+            text: `😡 ${info.name} (Kademe ${tier}/5): ${truncateSignText(info.desc, 74)}`
         });
 
         const uraniumSlot = idx % 3;
