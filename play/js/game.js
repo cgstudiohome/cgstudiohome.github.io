@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 99;
-const MARINEXT_APP_VERSION_NAME = "1.8.22";
+const MARINEXT_APP_VERSION_CODE = 100;
+const MARINEXT_APP_VERSION_NAME = "1.8.23";
 window.MARINEXT_APP_VERSION_CODE = MARINEXT_APP_VERSION_CODE;
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
@@ -1897,6 +1897,8 @@ class Game {
         this._cachedSafeTopThreshold = null;
         this._bgSkyGrad = null;
         this._bgSkyGradKey = "";
+        this._touchCalStage1Preview = null;
+        this._touchCalHidMap = false;
         this._mapBgDirty = true;
         this._lastFrozenDrawKey = "";
         this._lastHudFpsText = "";
@@ -2542,6 +2544,8 @@ class Game {
         }
         this._cachedSafeTopThreshold = null;
         this._bgSkyGradKey = "";
+        this._touchCalStage1Preview = null;
+        this._touchCalHidMap = false;
         this._mapBgDirty = true;
         this._lastFrozenDrawKey = "";
         const isRidingSub = Boolean(this.subChamber && (this.subChamber.rideState === "descending" || this.subChamber.rideState === "ascending"));
@@ -2944,6 +2948,8 @@ class Game {
         this._perfTierLowSamples = 0;
         this._bgSkyGrad = null;
         this._bgSkyGradKey = "";
+        this._touchCalStage1Preview = null;
+        this._touchCalHidMap = false;
         this._mapBgDirty = true;
         this._lastFrozenDrawKey = "";
         if (typeof this.clearAllRenderCaches === "function") {
@@ -5930,6 +5936,12 @@ class Game {
         }
         this._pendingAfterTouchCalibrate = typeof pendingCallback === "function" ? pendingCallback : null;
         this._touchCalibratingPreview = true;
+        this._touchCalStage1Preview = null;
+        const mapEl = document.getElementById("screen-map");
+        this._touchCalHidMap = Boolean(mapEl && !mapEl.classList.contains("hidden"));
+        if (mapEl && this._touchCalHidMap) {
+            mapEl.classList.add("hidden");
+        }
         this.resetInputs();
         if (typeof window.applyMarinextExtendedUI === "function") {
             window.applyMarinextExtendedUI(this);
@@ -5944,10 +5956,14 @@ class Game {
         touchRoot.classList.add("touch-calibrating-preview");
         const hasAnyAct2Ab = this.isAbilityUnlocked("dash") || this.isAbilityUnlocked("slam") || this.isAbilityUnlocked("timeSlow");
         touchRoot.classList.toggle("touch-cal-hide-locked-abilities", !hasAnyAct2Ab);
+        this._mapBgDirty = true;
+        this._lastFrozenDrawKey = "";
+        this.draw(1);
     }
 
     closePhoneTouchCalibrationModal(persistDone = true) {
         this._touchCalibratingPreview = false;
+        this._touchCalStage1Preview = null;
         const modal = document.getElementById("screen-touch-calibrate");
         const backdrop = document.getElementById("touch-cal-backdrop");
         const touchRoot = document.getElementById("touch-controls");
@@ -5959,6 +5975,12 @@ class Game {
             if (this.state !== "playing") {
                 touchRoot.classList.add("hidden");
             }
+        }
+        const wasHidMap = Boolean(this._touchCalHidMap);
+        this._touchCalHidMap = false;
+        if (wasHidMap && this.state === "map") {
+            const mapEl = document.getElementById("screen-map");
+            if (mapEl) mapEl.classList.remove("hidden");
         }
         this.resetInputs();
         const cb = this._pendingAfterTouchCalibrate;
@@ -5981,9 +6003,171 @@ class Game {
                 this.showQuickToast(msg, "#06d6a0", 3800);
             }
         }
+        this._mapBgDirty = true;
+        this._lastFrozenDrawKey = "";
+        this.draw(1);
         if (typeof cb === "function") {
             cb();
         }
+    }
+
+    getTouchCalStage1Preview() {
+        if (this._touchCalStage1Preview) return this._touchCalStage1Preview;
+        if (typeof window.createLevelData !== "function") return null;
+        const data = window.createLevelData(0);
+        if (!data) return null;
+        const solids = (data.solids || []).filter((s) => !s.isSubChamberSolid && s.y < 850 && s.x < 2200);
+        const mysteryBlocks = (data.mysteryBlocks || []).filter((b) => b.y < 850 && b.x < 2200).map((b) => ({
+            x: b.x, y: b.y, w: window.TILE_SIZE || 48, h: window.TILE_SIZE || 48
+        }));
+        const jumpPads = (data.jumpPads || []).filter((jp) => jp.y < 850 && jp.x < 2200);
+        const coins = (data.coins || []).filter((c) => !c.isSubMissionOrb && c.y < 850 && c.x < 2200);
+        const enemies = window.Enemy
+            ? (data.enemies || []).filter((e) => !e.isSubMissionEnemy && e.y < 850 && e.x < 2200).map((e) => new window.Enemy(e, 0))
+            : [];
+        const player = window.Player
+            ? new window.Player(120, 12 * (window.TILE_SIZE || 48) - 60, { ...this.getPlayerUpgrades(), underwater: false })
+            : null;
+        if (player) {
+            player.onGround = true;
+            player.facing = 1;
+            player.animTime = 0;
+            player.vx = 0;
+            player.vy = 0;
+        }
+        this._touchCalStage1Preview = { solids, mysteryBlocks, jumpPads, coins, enemies, player };
+        return this._touchCalStage1Preview;
+    }
+
+    drawTouchCalibrationStage1Preview(ctx) {
+        const preview = this.getTouchCalStage1Preview();
+        const prevLvl = this.selectedLevel;
+        const prevTroll = this.isTrollMode;
+        const prevAct2 = this.isAct2Mode;
+        const prevCamX = this.camera.x;
+        const prevCamY = this.camera.y;
+        try {
+            this.selectedLevel = 0;
+            this.isTrollMode = false;
+            this.isAct2Mode = false;
+            this.camera.x = 0;
+            this.camera.y = 0;
+            this.drawBackground(ctx);
+        } finally {
+            this.selectedLevel = prevLvl;
+            this.isTrollMode = prevTroll;
+            this.isAct2Mode = prevAct2;
+            this.camera.x = prevCamX;
+            this.camera.y = prevCamY;
+        }
+        if (!preview) return;
+        const viewW = this.viewW || 1280;
+        const viewH = this.viewH || 720;
+
+        ctx.save();
+        // Overworld Crystal Caves ground & platforms
+        for (const s of preview.solids) {
+            if (s.x > viewW + 40 || s.x + s.w < -40) continue;
+            const drawH = Math.max(s.h, s.y >= 520 ? (viewH - s.y + 40) : s.h);
+            ctx.fillStyle = s.type === "platform" ? "#1c264a" : "#0e172a";
+            ctx.fillRect(s.x, s.y, s.w, drawH);
+            ctx.strokeStyle = "rgba(0, 242, 254, 0.16)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (let gx = s.x + 48; gx < Math.min(s.x + s.w, viewW + 40); gx += 48) {
+                ctx.moveTo(gx, s.y);
+                ctx.lineTo(gx, s.y + drawH);
+            }
+            for (let gy = s.y + 48; gy < s.y + drawH; gy += 48) {
+                ctx.moveTo(s.x, gy);
+                ctx.lineTo(Math.min(s.x + s.w, viewW + 40), gy);
+            }
+            ctx.stroke();
+            ctx.fillStyle = "#00f2fe";
+            ctx.fillRect(s.x, s.y, s.w, 4);
+        }
+
+        // Golden [?] Mystery Blocks
+        for (const b of preview.mysteryBlocks) {
+            if (b.x > viewW + 40 || b.x + b.w < -40) continue;
+            ctx.fillStyle = "#f59e0b";
+            ctx.fillRect(b.x, b.y, b.w, b.h);
+            ctx.strokeStyle = "#fde68a";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(b.x + 1, b.y + 1, b.w - 2, b.h - 2);
+            ctx.fillStyle = "#451a03";
+            ctx.font = "bold 24px 'Segoe UI', sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("?", b.x + b.w / 2, b.y + b.h / 2 + 1);
+        }
+
+        // Super Trampolines
+        for (const jp of preview.jumpPads) {
+            const padW = jp.w || 58;
+            const padH = jp.h || 22;
+            if (jp.x > viewW + 40 || jp.x + padW < -40) continue;
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(jp.x + 2, jp.y + padH - 7, padW - 4, 7);
+            ctx.strokeStyle = "#00f2fe";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(jp.x + 13, jp.y + padH - 7);
+            ctx.lineTo(jp.x + 13, jp.y + 6);
+            ctx.moveTo(jp.x + padW - 13, jp.y + padH - 7);
+            ctx.lineTo(jp.x + padW - 13, jp.y + 6);
+            ctx.stroke();
+            ctx.fillStyle = "#06d6a0";
+            ctx.fillRect(jp.x, jp.y, padW, 7);
+        }
+
+        // Emeralds, Gold Coins & Crystals
+        const collSprites = typeof this.getCollectibleSprites === "function" ? this.getCollectibleSprites(false) : null;
+        for (const c of preview.coins) {
+            if (c.x > viewW + 30 || c.x < -30) continue;
+            if (c.type === "emerald") {
+                const spr = collSprites && collSprites.emerald;
+                if (spr) {
+                    const ew = spr._cssW || 28;
+                    const eh = spr._cssH || 34;
+                    ctx.drawImage(spr, c.x - ew / 2, c.y - eh / 2, ew, eh);
+                } else {
+                    ctx.fillStyle = "#06d6a0";
+                    ctx.beginPath();
+                    ctx.moveTo(c.x, c.y - 14);
+                    ctx.lineTo(c.x + 11, c.y);
+                    ctx.lineTo(c.x, c.y + 14);
+                    ctx.lineTo(c.x - 11, c.y);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+            } else if (c.type === "gold_coin") {
+                const gs = typeof this.getGoldCoinSprites === "function" ? this.getGoldCoinSprites(false) : null;
+                if (gs && gs.front) {
+                    const gw = gs.size || 24;
+                    ctx.drawImage(gs.front, c.x - gw / 2, c.y - gw / 2, gw, gw);
+                }
+            } else {
+                const spr = collSprites && collSprites.crystal;
+                if (spr) {
+                    const cw = spr._cssW || 24;
+                    const ch = spr._cssH || 28;
+                    ctx.drawImage(spr, c.x - cw / 2, c.y - ch / 2, cw, ch);
+                }
+            }
+        }
+
+        // Slimes / Overworld Enemies
+        for (const en of preview.enemies) {
+            if (en.x > viewW + 60 || en.x + (en.w || 34) < -60) continue;
+            en.draw(ctx);
+        }
+
+        // Player's Equipped Hero standing ready at spawn
+        if (preview.player) {
+            preview.player.draw(ctx);
+        }
+        ctx.restore();
     }
 
     clearAdPauseState() {
@@ -11473,6 +11657,8 @@ class Game {
             if (el) el.classList.add("hidden");
         });
         this._touchCalibratingPreview = false;
+        this._touchCalStage1Preview = null;
+        this._touchCalHidMap = false;
         const touchCalBackdrop = document.getElementById("touch-cal-backdrop");
         if (touchCalBackdrop) touchCalBackdrop.classList.add("hidden");
         if (window.MarinextTvPad && typeof window.MarinextTvPad.stopRemoteTextEdit === "function") {
@@ -12405,6 +12591,8 @@ class Game {
             this.clearAllRenderCaches(true);
         }
         if (this._activeCrumblesBuf) this._activeCrumblesBuf.length = 0;
+        this._touchCalStage1Preview = null;
+        this._touchCalHidMap = false;
         this._mapBgDirty = true;
         this._lastFrozenDrawKey = "";
         this._bgSkyGradKey = "";
@@ -17740,7 +17928,7 @@ class Game {
         const ctx = this.ctx;
         const rs = this._effectiveRenderScale || this.renderScale || 1;
         if (this.state !== "playing") {
-            const frozenKey = `${this.state}_${this.selectedWorldFilter}_${this.isAct2Mode}_${this.isTrollMode}_${this.canvas.width}_${this.canvas.height}`;
+            const frozenKey = `${this.state}_${this.selectedWorldFilter}_${this.isAct2Mode}_${this.isTrollMode}_${this.canvas.width}_${this.canvas.height}_${this._touchCalibratingPreview ? 1 : 0}`;
             if (!this._mapBgDirty && this._lastFrozenDrawKey === frozenKey) {
                 return;
             }
@@ -17753,6 +17941,10 @@ class Game {
         const sx = this.viewW ? (this.canvas.width / this.viewW) : rs;
         const sy = this.viewH ? (this.canvas.height / this.viewH) : rs;
         ctx.setTransform(sx, 0, 0, sy, 0, 0);
+        if (this._touchCalibratingPreview && this.state === "map") {
+            this.drawTouchCalibrationStage1Preview(ctx);
+            return;
+        }
         const isRidingSubNow = Boolean(this.subChamber && (this.subChamber.rideState === "descending" || this.subChamber.rideState === "ascending"));
         const hideOverworldInSub = Boolean(this.state !== "map" && this.inSubChamber && this.subChamber && !isRidingSubNow);
         if (hideOverworldInSub) {
