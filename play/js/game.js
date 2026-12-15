@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 100;
-const MARINEXT_APP_VERSION_NAME = "1.8.23";
+const MARINEXT_APP_VERSION_CODE = 101;
+const MARINEXT_APP_VERSION_NAME = "1.8.24";
 window.MARINEXT_APP_VERSION_CODE = MARINEXT_APP_VERSION_CODE;
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
@@ -1898,7 +1898,9 @@ class Game {
         this._bgSkyGrad = null;
         this._bgSkyGradKey = "";
         this._touchCalStage1Preview = null;
-        this._touchCalHidMap = false;
+        if (document.body) {
+            document.body.classList.remove("touch-cal-preview-active");
+        }
         this._mapBgDirty = true;
         this._lastFrozenDrawKey = "";
         this._lastHudFpsText = "";
@@ -2269,8 +2271,9 @@ class Game {
                 splashEl.classList.add("hidden");
                 splashEl.style.opacity = "";
                 if (splashAnimId) cancelAnimationFrame(splashAnimId);
-                const openedConsent = this.maybeShowFirstRunConsent();
-                if (!openedConsent) {
+                const openedLang = typeof this.maybeShowFirstRunLanguage === "function" ? this.maybeShowFirstRunLanguage() : false;
+                const openedConsent = !openedLang ? this.maybeShowFirstRunConsent() : false;
+                if (!openedLang && !openedConsent) {
                     setTimeout(() => {
                         if (typeof this.maybeShowPhoneTouchCalibration === "function") {
                             this.maybeShowPhoneTouchCalibration();
@@ -2284,6 +2287,27 @@ class Game {
         };
         splashEl.addEventListener("click", dismissSplash);
         setTimeout(dismissSplash, 1450);
+    }
+
+    shouldShowFirstRunLanguage() {
+        try {
+            if (this.state !== "map") return false;
+            if (localStorage.getItem("marinext_first_lang_confirmed_v1") === "1") return false;
+            if (localStorage.getItem("marinext_privacy_consent_v1")) return false;
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    maybeShowFirstRunLanguage() {
+        try {
+            if (!this.shouldShowFirstRunLanguage()) return false;
+            this.openLanguageModal({ firstRun: true });
+            return true;
+        } catch (e) {
+            return false;
+        }
     }
 
     maybeShowFirstRunConsent() {
@@ -2545,7 +2569,9 @@ class Game {
         this._cachedSafeTopThreshold = null;
         this._bgSkyGradKey = "";
         this._touchCalStage1Preview = null;
-        this._touchCalHidMap = false;
+        if (document.body) {
+            document.body.classList.remove("touch-cal-preview-active");
+        }
         this._mapBgDirty = true;
         this._lastFrozenDrawKey = "";
         const isRidingSub = Boolean(this.subChamber && (this.subChamber.rideState === "descending" || this.subChamber.rideState === "ascending"));
@@ -2949,7 +2975,9 @@ class Game {
         this._bgSkyGrad = null;
         this._bgSkyGradKey = "";
         this._touchCalStage1Preview = null;
-        this._touchCalHidMap = false;
+        if (document.body) {
+            document.body.classList.remove("touch-cal-preview-active");
+        }
         this._mapBgDirty = true;
         this._lastFrozenDrawKey = "";
         if (typeof this.clearAllRenderCaches === "function") {
@@ -5837,12 +5865,14 @@ class Game {
             const calVal = Math.max(100, Math.min(155, clamped));
             if (String(calSlider.value) !== String(calVal)) calSlider.value = String(calVal);
         }
+        const fmtPct = (n) => (this.lang === "tr" ? `%${n}` : `${n}%`);
         const calValEl = document.getElementById("touch-cal-val");
         if (calValEl) {
-            calValEl.textContent = `${clamped}%`;
+            calValEl.textContent = fmtPct(clamped);
         }
         document.querySelectorAll(".touch-cal-preset-btn").forEach((btn) => {
             const targetPct = Number(btn.getAttribute("data-scale")) || 0;
+            btn.textContent = fmtPct(targetPct);
             btn.classList.toggle("active", targetPct === clamped);
         });
         if (persist) {
@@ -5902,15 +5932,17 @@ class Game {
 
     maybeShowPhoneTouchCalibration(opts = {}) {
         const fromWhatsNew = Boolean(opts && opts.fromWhatsNew);
+        const fromOnboarding = Boolean(opts && opts.fromOnboarding);
         try {
             if (this.state !== "map" || this._updateCheckInFlight || this._touchCalibratingPreview) return false;
+            if (this._langModalFirstRun || (typeof this.shouldShowFirstRunLanguage === "function" && this.shouldShowFirstRunLanguage())) return false;
             if (!this.shouldShowPhoneTouchCalibration()) return false;
-            if (!fromWhatsNew) {
+            if (!fromWhatsNew && !fromOnboarding) {
                 const lastSeenVer = localStorage.getItem("marinext2100_last_seen_version");
                 if (lastSeenVer !== String(MARINEXT_APP_VERSION_CODE)) return false;
             }
             const blockingIds = [
-                "screen-splash-intro", "screen-first-consent", "screen-update",
+                "screen-splash-intro", "screen-language", "screen-first-consent", "screen-update",
                 "screen-whats-new", "screen-tutorial", "screen-vip-expired",
                 "screen-settings", "screen-tv-pad", "screen-tv-pad-intro",
                 "screen-mobile-pad", "screen-gamepad-remap", "screen-profile"
@@ -5927,6 +5959,12 @@ class Game {
     }
 
     openPhoneTouchCalibrationModal(pendingCallback = null) {
+        if (this._touchCalibratingPreview) {
+            if (typeof pendingCallback === "function") {
+                this._pendingAfterTouchCalibrate = pendingCallback;
+            }
+            return;
+        }
         const modal = document.getElementById("screen-touch-calibrate");
         const backdrop = document.getElementById("touch-cal-backdrop");
         const touchRoot = document.getElementById("touch-controls");
@@ -5937,10 +5975,8 @@ class Game {
         this._pendingAfterTouchCalibrate = typeof pendingCallback === "function" ? pendingCallback : null;
         this._touchCalibratingPreview = true;
         this._touchCalStage1Preview = null;
-        const mapEl = document.getElementById("screen-map");
-        this._touchCalHidMap = Boolean(mapEl && !mapEl.classList.contains("hidden"));
-        if (mapEl && this._touchCalHidMap) {
-            mapEl.classList.add("hidden");
+        if (document.body) {
+            document.body.classList.add("touch-cal-preview-active");
         }
         this.resetInputs();
         if (typeof window.applyMarinextExtendedUI === "function") {
@@ -5964,6 +6000,9 @@ class Game {
     closePhoneTouchCalibrationModal(persistDone = true) {
         this._touchCalibratingPreview = false;
         this._touchCalStage1Preview = null;
+        if (document.body) {
+            document.body.classList.remove("touch-cal-preview-active");
+        }
         const modal = document.getElementById("screen-touch-calibrate");
         const backdrop = document.getElementById("touch-cal-backdrop");
         const touchRoot = document.getElementById("touch-controls");
@@ -5976,36 +6015,53 @@ class Game {
                 touchRoot.classList.add("hidden");
             }
         }
-        const wasHidMap = Boolean(this._touchCalHidMap);
-        this._touchCalHidMap = false;
-        if (wasHidMap && this.state === "map") {
+        if (this.state === "map") {
             const mapEl = document.getElementById("screen-map");
-            if (mapEl) mapEl.classList.remove("hidden");
+            if (mapEl) {
+                mapEl.classList.remove("hidden");
+                mapEl.style.opacity = "";
+                mapEl.style.visibility = "";
+            }
+            try { this.updateMapUI(); } catch (e) {}
         }
         this.resetInputs();
         const cb = this._pendingAfterTouchCalibrate;
         this._pendingAfterTouchCalibrate = null;
         if (persistDone) {
-            const finalPct = Math.max(100, Math.min(155, Number(this.touchControlsScalePct) || 100));
-            this.applyTouchControlsScale(finalPct, true);
             try {
+                const finalPct = Math.max(100, Math.min(155, Number(this.touchControlsScalePct) || 100));
+                this.applyTouchControlsScale(finalPct, true);
                 localStorage.setItem("marinext_touch_scale_calibrated_v1", "1");
+                if (window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
+                    window.MarinextAnalytics.logEvent("touch_scale_calibrated", {
+                        scale_pct: finalPct,
+                        device_form_factor: window.MarinextTV ? window.MarinextTV.getFormFactor() : "mobile"
+                    });
+                }
+                if (!cb) {
+                    const fallbackToast = this.lang === "tr"
+                        ? `🎛️ Tuş boyutu %${finalPct} kaydedildi! İstediğiniz zaman Ayarlar'dan değiştirebilirsiniz.`
+                        : `🎛️ Touch buttons set to ${finalPct}%! You can change this anytime in Settings.`;
+                    const msg = (window.getMarinextUiText && window.getMarinextUiText(this.lang, "touchCalSavedToast", { pct: finalPct }))
+                        || fallbackToast;
+                    this.showQuickToast(msg, "#06d6a0", 3800);
+                }
             } catch (e) {}
-            if (window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
-                window.MarinextAnalytics.logEvent("touch_scale_calibrated", {
-                    scale_pct: finalPct,
-                    device_form_factor: window.MarinextTV ? window.MarinextTV.getFormFactor() : "mobile"
-                });
-            }
-            if (!cb) {
-                const msg = (window.getMarinextUiText && window.getMarinextUiText(this.lang, "touchCalSavedToast", { pct: finalPct }))
-                    || `🎛️ Tuş boyutu %${finalPct} kaydedildi! İstediğiniz zaman Ayarlar'dan değiştirebilirsiniz.`;
-                this.showQuickToast(msg, "#06d6a0", 3800);
-            }
         }
         this._mapBgDirty = true;
         this._lastFrozenDrawKey = "";
-        this.draw(1);
+        try { this.draw(1); } catch (e) {}
+        if (typeof requestAnimationFrame === "function") {
+            requestAnimationFrame(() => {
+                if (!this._touchCalibratingPreview && document.body) {
+                    document.body.classList.remove("touch-cal-preview-active");
+                }
+                if (this.state === "map" && !this._touchCalibratingPreview) {
+                    const mapEl = document.getElementById("screen-map");
+                    if (mapEl) mapEl.classList.remove("hidden");
+                }
+            });
+        }
         if (typeof cb === "function") {
             cb();
         }
@@ -7172,7 +7228,7 @@ class Game {
         const btnTouchCalSave = document.getElementById("btn-touch-cal-save");
         if (btnTouchCalSave) {
             btnTouchCalSave.addEventListener("click", () => {
-                window.sfx.powerUpSpawn();
+                try { window.sfx.powerUpSpawn(); } catch (e) {}
                 this.closePhoneTouchCalibrationModal(true);
             });
         }
@@ -7666,6 +7722,7 @@ class Game {
                 localStorage.removeItem("marinext2100_save_v5_season1");
                 localStorage.removeItem("shadow_jumper_audio_v1");
                 localStorage.removeItem("marinext_privacy_consent_v1");
+                localStorage.removeItem("marinext_first_lang_confirmed_v1");
                 localStorage.removeItem("marinext_walkthrough_seen");
                 localStorage.removeItem("marinext_touch_scale_calibrated_v1");
                 localStorage.removeItem("marinext_touch_controls_scale");
@@ -8002,18 +8059,20 @@ class Game {
         const btnAcceptFirstConsent = document.getElementById("btn-accept-first-consent");
         if (btnAcceptFirstConsent) {
             btnAcceptFirstConsent.addEventListener("click", () => {
-                window.sfx.powerUpSpawn();
+                try { window.sfx.powerUpSpawn(); } catch (e) {}
                 try {
+                    localStorage.setItem("marinext_first_lang_confirmed_v1", "1");
                     localStorage.setItem("marinext_privacy_consent_v1", String(Date.now()));
                     localStorage.setItem("marinext2100_last_seen_version", String(MARINEXT_APP_VERSION_CODE));
                 } catch (e) {}
                 const fcModal = document.getElementById("screen-first-consent");
                 if (fcModal) fcModal.classList.add("hidden");
+                this.applyLanguage();
                 if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
                     window.MarinextTV.scheduleFocusSync(60);
                 }
                 if (typeof this.maybeShowPhoneTouchCalibration === "function") {
-                    setTimeout(() => this.maybeShowPhoneTouchCalibration(), 180);
+                    setTimeout(() => this.maybeShowPhoneTouchCalibration({ fromOnboarding: true }), 180);
                 }
                 if (window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
                     window.MarinextTvPad.scheduleStartupIntroCheck(350);
@@ -8533,8 +8592,32 @@ class Game {
         if (btnHudLang) btnHudLang.addEventListener("click", openLangHandler);
 
         const closeLangHandler = () => {
-            window.sfx.coin();
-            document.getElementById("screen-language").classList.add("hidden");
+            try { window.sfx.coin(); } catch (e) {}
+            const wasFirstRun = Boolean(this._langModalFirstRun);
+            this._langModalFirstRun = false;
+            const langEl = document.getElementById("screen-language");
+            if (langEl) {
+                langEl.classList.remove("lang-first-run-mode");
+                langEl.classList.add("hidden");
+            }
+            if (wasFirstRun) {
+                try {
+                    localStorage.setItem("marinext_first_lang_confirmed_v1", "1");
+                } catch (e) {}
+                this.applyLanguage();
+                const openedConsent = this.maybeShowFirstRunConsent();
+                if (!openedConsent) {
+                    setTimeout(() => {
+                        if (typeof this.maybeShowPhoneTouchCalibration === "function") {
+                            this.maybeShowPhoneTouchCalibration({ fromOnboarding: true });
+                        }
+                    }, 180);
+                    if (window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
+                        window.MarinextTvPad.scheduleStartupIntroCheck(450);
+                    }
+                }
+                return;
+            }
             if (this.state === "lang_in_game") {
                 this.state = "playing";
                 this.updateHUD();
@@ -8550,7 +8633,7 @@ class Game {
         const langOverlay = document.getElementById("screen-language");
         if (langOverlay) {
             langOverlay.addEventListener("click", (e) => {
-                if (e.target === langOverlay) {
+                if (e.target === langOverlay && !this._langModalFirstRun) {
                     closeLangHandler();
                 }
             });
@@ -8990,11 +9073,17 @@ class Game {
         this.startAct2CelebrationAnim();
     }
 
-    openLanguageModal() {
+    openLanguageModal(opts = {}) {
+        const isFirstRun = Boolean(opts && opts.firstRun);
+        this._langModalFirstRun = isFirstRun;
+        const langModalEl = document.getElementById("screen-language");
+        if (langModalEl) {
+            langModalEl.classList.toggle("lang-first-run-mode", isFirstRun);
+        }
         const grid = document.getElementById("lang-options-grid");
+        const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
         if (grid) {
             grid.innerHTML = "";
-            const t = (k, v) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k, v) : "");
 
             // 0. Automatic Device / Phone Language Option (Default Active!)
             const detectedCode = this.detectDeviceLanguage();
@@ -9015,14 +9104,14 @@ class Game {
                 this.langAuto = true;
                 this.lang = this.detectDeviceLanguage();
                 this.saveProgress();
-                window.sfx.emerald();
+                try { window.sfx.emerald(); } catch (e) {}
                 this.applyLanguage();
-                this.openLanguageModal();
+                this.openLanguageModal({ firstRun: isFirstRun });
             });
             grid.appendChild(autoCard);
 
             LANGUAGES.forEach((l) => {
-                const isSelected = !this.langAuto && l.code === this.lang;
+                const isSelected = isFirstRun ? (l.code === this.lang) : (!this.langAuto && l.code === this.lang);
                 const card = document.createElement("div");
                 card.className = `lang-option-card ${isSelected ? "selected" : ""}`;
                 const subName = this.lang === "tr" ? l.trName : l.native;
@@ -9037,14 +9126,30 @@ class Game {
                     this.langAuto = false;
                     this.lang = l.code;
                     this.saveProgress();
-                    window.sfx.emerald();
+                    try { window.sfx.emerald(); } catch (e) {}
                     this.applyLanguage();
-                    this.openLanguageModal();
+                    this.openLanguageModal({ firstRun: isFirstRun });
                 });
                 grid.appendChild(card);
             });
         }
-        document.getElementById("screen-language").classList.remove("hidden");
+        const titleEl = document.getElementById("lang-modal-title");
+        const subEl = document.getElementById("lang-modal-sub");
+        const btnConfirm = document.getElementById("btn-close-lang");
+        const dLang = LANG_DICT[this.lang] || LANG_DICT.en || LANG_DICT.tr;
+        if (isFirstRun) {
+            if (titleEl) titleEl.textContent = t("firstLangTitle") || dLang.langModalTitle;
+            if (subEl) subEl.textContent = t("firstLangSub") || dLang.langModalSub;
+            if (btnConfirm) btnConfirm.textContent = t("firstLangConfirmBtn") || dLang.btnCloseLang;
+        } else {
+            if (titleEl && dLang.langModalTitle) titleEl.textContent = dLang.langModalTitle;
+            if (subEl && dLang.langModalSub) subEl.textContent = dLang.langModalSub;
+            if (btnConfirm && dLang.btnCloseLang) btnConfirm.textContent = dLang.btnCloseLang;
+        }
+        if (langModalEl) langModalEl.classList.remove("hidden");
+        if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
+            window.MarinextTV.scheduleFocusSync(60);
+        }
     }
 
     invalidateHudCache() {
@@ -11658,7 +11763,10 @@ class Game {
         });
         this._touchCalibratingPreview = false;
         this._touchCalStage1Preview = null;
-        this._touchCalHidMap = false;
+        this._langModalFirstRun = false;
+        if (document.body) {
+            document.body.classList.remove("touch-cal-preview-active");
+        }
         const touchCalBackdrop = document.getElementById("touch-cal-backdrop");
         if (touchCalBackdrop) touchCalBackdrop.classList.add("hidden");
         if (window.MarinextTvPad && typeof window.MarinextTvPad.stopRemoteTextEdit === "function") {
@@ -12592,7 +12700,9 @@ class Game {
         }
         if (this._activeCrumblesBuf) this._activeCrumblesBuf.length = 0;
         this._touchCalStage1Preview = null;
-        this._touchCalHidMap = false;
+        if (document.body) {
+            document.body.classList.remove("touch-cal-preview-active");
+        }
         this._mapBgDirty = true;
         this._lastFrozenDrawKey = "";
         this._bgSkyGradKey = "";
@@ -12635,9 +12745,10 @@ class Game {
         this.updateMapUI();
         this.updateVipEntryButtonsUI();
 
-        // Check First-Run Privacy & Terms Consent
-        const openedConsent = this.maybeShowFirstRunConsent();
-        if (this._pendingUpdateCheck && !openedConsent && !this.isTrollMode && !this._updateModalDismissedThisSession) {
+        // Check First-Run Onboarding (Step 1: Language Confirm -> Step 2: Privacy & Terms Consent)
+        const openedLang = typeof this.maybeShowFirstRunLanguage === "function" ? this.maybeShowFirstRunLanguage() : false;
+        const openedConsent = !openedLang ? this.maybeShowFirstRunConsent() : false;
+        if (this._pendingUpdateCheck && !openedLang && !openedConsent && !this.isTrollMode && !this._updateModalDismissedThisSession) {
             const expEl = document.getElementById("screen-vip-expired");
             const expClosed = !expEl || expEl.classList.contains("hidden");
             if (expClosed) {
