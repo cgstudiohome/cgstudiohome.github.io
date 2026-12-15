@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 95;
-const MARINEXT_APP_VERSION_NAME = "1.8.18";
+const MARINEXT_APP_VERSION_CODE = 96;
+const MARINEXT_APP_VERSION_NAME = "1.8.19";
 window.MARINEXT_APP_VERSION_CODE = MARINEXT_APP_VERSION_CODE;
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
@@ -4755,27 +4755,56 @@ class Game {
     }
 
     getLocalizedSignText(sg) {
-        if (this.isAndroidTvMode() && !this.isTrollMode && !this.isAct2Mode && this.selectedLevel === 0 && sg && typeof sg.text === "string" && sg.text.includes("A/D")) {
+        if (!this.isTrollMode && !this.isAct2Mode && this.selectedLevel === 0 && sg && typeof sg.text === "string" && sg.text.includes("A/D")) {
             const tv = window.MarinextTV;
             const tvMode = tv ? tv.inputMode : "tv_remote";
-            const hasCustom = !!(tvMode === "gamepad" && tv && typeof tv.hasCustomGamepadMap === "function" && tv.hasCustomGamepadMap());
-            if (hasCustom) {
+            if (this.isAndroidTvMode()) {
+                if (tvMode === "gamepad") {
+                    const hasCustom = !!(tv && typeof tv.hasCustomGamepadMap === "function" && tv.hasCustomGamepadMap());
+                    if (hasCustom) {
+                        const baseSign = (window.getMarinextUiText ? window.getMarinextUiText(this.lang, "tvSignHintGamepad") : "");
+                        if (baseSign) {
+                            const jLbl = tv.getActionButtonLabel("jump");
+                            const fLbl = tv.getActionButtonLabel("fire");
+                            return baseSign
+                                .replace(/([:+•\s])A(?=[!:\s)])/g, "$1\u0001")
+                                .replace(/X \/ RT/g, "\u0002")
+                                .replace(/\u0001/g, jLbl)
+                                .replace(/\u0002/g, fLbl);
+                        }
+                    }
+                    const swapped = !!(tv && typeof tv.isAbSwapped === "function" && tv.isAbSwapped());
+                    const signKey = swapped ? "tvSignHintGamepadSwapped" : "tvSignHintGamepad";
+                    const gpTxt = (window.getMarinextUiText ? window.getMarinextUiText(this.lang, signKey) : "")
+                        || (swapped && window.getMarinextUiText ? window.getMarinextUiText(this.lang, "tvSignHintGamepad") : "");
+                    if (gpTxt) return gpTxt;
+                } else if (tvMode === "phone_pad") {
+                    const phoneTxt = window.getMarinextUiText ? window.getMarinextUiText(this.lang, "tvSignHintPhone") : "";
+                    if (phoneTxt) return phoneTxt;
+                } else if (tvMode === "keyboard") {
+                    const kbTxt = window.getMarinextUiText ? window.getMarinextUiText(this.lang, "pcSignHintKeyboard") : "";
+                    if (kbTxt) return kbTxt;
+                } else {
+                    const remoteTxt = window.getMarinextUiText ? window.getMarinextUiText(this.lang, "tvSignHintRemote") : "";
+                    if (remoteTxt) return remoteTxt;
+                }
+            } else if (tvMode === "gamepad" && tv) {
                 const baseSign = (window.getMarinextUiText ? window.getMarinextUiText(this.lang, "tvSignHintGamepad") : "");
                 if (baseSign) {
-                    const jLbl = tv.getActionButtonLabel("jump");
-                    const fLbl = tv.getActionButtonLabel("fire");
+                    const jLbl = typeof tv.getActionButtonLabel === "function" ? tv.getActionButtonLabel("jump") : "A";
+                    const fLbl = typeof tv.getActionButtonLabel === "function" ? tv.getActionButtonLabel("fire") : "X";
                     return baseSign
                         .replace(/([:+•\s])A(?=[!:\s)])/g, "$1\u0001")
                         .replace(/X \/ RT/g, "\u0002")
                         .replace(/\u0001/g, jLbl)
                         .replace(/\u0002/g, fLbl);
                 }
+            } else {
+                const isTouchDevice = this.isNativeAndroid() || ("ontouchstart" in window) || ((typeof navigator !== "undefined") && Number(navigator.maxTouchPoints || 0) > 0);
+                const signKey = isTouchDevice ? "mobileSignHintTouch" : "pcSignHintKeyboard";
+                const devTxt = window.getMarinextUiText ? window.getMarinextUiText(this.lang, signKey) : "";
+                if (devTxt) return devTxt;
             }
-            const swapped = !!(tvMode === "gamepad" && tv && typeof tv.isAbSwapped === "function" && tv.isAbSwapped());
-            const signKey = tvMode === "gamepad" ? (swapped ? "tvSignHintGamepadSwapped" : "tvSignHintGamepad") : "tvSignHintRemote";
-            const tvTxt = (window.getMarinextUiText ? window.getMarinextUiText(this.lang, signKey) : "")
-                || (swapped && window.getMarinextUiText ? window.getMarinextUiText(this.lang, "tvSignHintGamepad") : "");
-            if (tvTxt) return tvTxt;
         }
         if (this.lang === "tr") return sg.text;
         if (typeof window.translateMarinextGameText === "function" && sg && sg.text) {
@@ -18219,23 +18248,38 @@ class Game {
         if (this.inSubChamber || (this.subChamber && this.subChamber.rideState !== "idle")) return;
 
         const px = this.player.x;
+        const elevX = (this.subChamber && this.subChamber.pipeIn && Number.isFinite(this.subChamber.pipeIn.x))
+            ? this.subChamber.pipeIn.x
+            : 648;
+        const mainJumpPad = (this.jumpPads || []).find((j) => j && j.y < 1200 && Number.isFinite(j.x));
+        const jpX = mainJumpPad ? mainJumpPad.x : 1257.6;
+        const cp1X = (this.checkpoints && this.checkpoints[0] && Number.isFinite(this.checkpoints[0].x))
+            ? this.checkpoints[0].x
+            : 1992;
+        const portalX = (this.portal && Number.isFinite(this.portal.x)) ? this.portal.x : 4128;
+
         let hintKey = null;
 
-        if (px < 360) {
+        if (px < 340) {
             hintKey = "move";
-        } else if (px >= 360 && px < 660) {
+        } else if (px >= 340 && px < 535) {
             hintKey = "blocks";
-        } else if (px >= 660 && px < 1050) {
-            hintKey = "enemy";
-        } else if (px >= 1050 && px < 1650) {
-            if (!this.subChamber || !this.subChamber.completed) {
+        } else if (px >= 535 && px < elevX - 24) {
+            const firstEnemyAlive = (this.enemies || []).some((e) => e && !e.dead && e.x < 900);
+            if (firstEnemyAlive) {
+                hintKey = "enemy";
+            }
+        } else if (px >= elevX - 24 && px < elevX + 260) {
+            if (this.subChamber && !this.subChamber.completed) {
                 hintKey = "elevator";
             }
-        } else if (px >= 1650 && px < 2250) {
+        } else if (px >= jpX - 180 && px < jpX + 340) {
             hintKey = "jumpPad";
-        } else if (px >= 2250 && px < 2750) {
+        } else if (px >= cp1X - 180 && px < cp1X + 60) {
+            hintKey = "checkpoint";
+        } else if (px >= cp1X + 60 && px < 2680) {
             hintKey = "wallJump";
-        } else if (px >= 2750) {
+        } else if (px >= portalX - 480) {
             hintKey = "portal";
         }
 
@@ -18248,7 +18292,8 @@ class Game {
                 blocks: "▲ Zıpla ve [?] kutularına alttan vur! Güç kazan!",
                 enemy: "Düşman! 🔥 Ateş Topuyla vur veya kafasına zıpla!",
                 elevator: "🛗 Asansöre bin! Yeraltı görevlerine in!",
-                jumpPad: "⚡ Tramboline bas! 🚩 Bayrak kayıt noktasıdır.",
+                jumpPad: "🚀 Tramboline bas! Yüksek platforma fırlarsın!",
+                checkpoint: "🚩 Bayrak Kayıt Noktasıdır! Düşersen buradan ücretsiz doğarsın!",
                 wallJump: "🧗‍♂️ Duvara çarptığında tekrar ▲ Zıpla! (Duvardan Sek)",
                 portal: "🌀 Harika! Bitiş Portalı'na gir ve bölümü bitir!"
             },
@@ -18258,7 +18303,8 @@ class Game {
                 blocks: "Jump ▲ and hit [?] boxes from below for Power-ups!",
                 enemy: "Enemy ahead! Strike with 🔥 Fireball or stomp head!",
                 elevator: "Ride 🛗 Elevator down for secret bonus missions!",
-                jumpPad: "Step on ⚡ Trampoline! 🚩 Flag is your Checkpoint.",
+                jumpPad: "🚀 Step on the Trampoline to launch onto the high ledge!",
+                checkpoint: "🚩 Flag is your Checkpoint! Free respawn here if you fall!",
                 wallJump: "🧗‍♂️ Touch wall and tap ▲ Jump again to Wall-Bounce!",
                 portal: "🌀 Awesome! Enter the Exit Portal to win Level 1!"
             },
@@ -18268,7 +18314,8 @@ class Game {
                 blocks: "▲ 점프하여 [?] 상자를 아래에서 머리로 치세요!",
                 enemy: "적 출현! 🔥 파이어볼로 공격하거나 밟으세요!",
                 elevator: "🛗 엘리베이터를 타고 비밀 지하 임무로 가세요!",
-                jumpPad: "⚡ 트램펄린을 밟으세요! 🚩 깃발은 체크포인트입니다.",
+                jumpPad: "🚀 트램펄린을 밟으면 높은 발판으로 뛰어오릅니다!",
+                checkpoint: "🚩 깃발은 체크포인트입니다! 떨어지면 여기서 무료로 부활합니다!",
                 wallJump: "🧗‍♂️ 벽에 닿았을 때 다시 ▲ 점프하여 벽을 차세요!",
                 portal: "🌀 완벽합니다! 출구 포털로 들어가 승리하세요!"
             },
@@ -18278,7 +18325,8 @@ class Game {
                 blocks: "▲ ジャンプして [?] ボックスを下から叩こう！",
                 enemy: "敵だ！🔥 ファイヤーボールで撃つか踏みつけよう！",
                 elevator: "🛗 エレベーターに乗って地下の秘密任務へ！",
-                jumpPad: "⚡ トランポリンを踏もう！🚩 旗は中間地点です。",
+                jumpPad: "🚀 トランポリンを踏んで高い足場へ飛び上がろう！",
+                checkpoint: "🚩 旗は中間地点です！落ちてもここから無料で復活できます！",
                 wallJump: "🧗‍♂️ 壁に触れたら再び ▲ ジャンプで壁キック！",
                 portal: "🌀 見事！出口ポータルに入ってステージ1クリア！"
             },
@@ -18288,7 +18336,8 @@ class Game {
                 blocks: "▲ 跳跃并从下方撞击 [?] 宝箱获取能量！",
                 enemy: "小心敌人！用 🔥 火球消灭它或踩击其头部！",
                 elevator: "乘坐 🛗 电梯进入地下秘密任务！",
-                jumpPad: "踩上 ⚡ 弹跳垫！🚩 旗帜为存档检查点。",
+                jumpPad: "🚀 踩上弹跳垫，一口气飞上高处平台！",
+                checkpoint: "🚩 旗帜是检查点！掉落后可在此免费复活继续！",
                 wallJump: "🧗‍♂️ 碰墙时再次点击 ▲ 跳跃完成蹬墙跳！",
                 portal: "🌀 太棒了！进入终点传送门通关第1关！"
             },
@@ -18298,7 +18347,8 @@ class Game {
                 blocks: "▲ Прыгайте и бейте снизу по блокам [?]!",
                 enemy: "Враг! Бейте 🔥 Огнём или прыгните на голову!",
                 elevator: "Садитесь в 🛗 Лифт для тайных подземных миссий!",
-                jumpPad: "Наступите на ⚡ Батут! 🚩 Флаг — точка сохранения.",
+                jumpPad: "🚀 Наступите на Батут, чтобы взлететь на верхнюю платформу!",
+                checkpoint: "🚩 Флаг — точка сохранения! При падении возродитесь здесь бесплатно!",
                 wallJump: "🧗‍♂️ Коснитесь стены и нажмите ▲ Прыжок для отскока!",
                 portal: "🌀 Отлично! Войдите в Портал для победы!"
             },
@@ -18308,7 +18358,8 @@ class Game {
                 blocks: "¡Salta ▲ y golpea los bloques [?] desde abajo!",
                 enemy: "¡Enemigo! ¡Ataca con 🔥 Bola de fuego o salta encima!",
                 elevator: "¡Sube al 🛗 Ascensor para misiones subterráneas!",
-                jumpPad: "¡Pisa el ⚡ Trampolín! La 🚩 Bandera es tu Checkpoint.",
+                jumpPad: "🚀 ¡Pisa el Trampolín para saltar hasta la plataforma alta!",
+                checkpoint: "🚩 ¡La Bandera es tu Checkpoint! ¡Reaparece gratis aquí si caes!",
                 wallJump: "🧗‍♂️ ¡Toca la pared y pulsa ▲ Salto para rebotar!",
                 portal: "¡🌀 ¡Genial! ¡Entra al Portal para ganar el Nivel 1!"
             },
@@ -18318,7 +18369,8 @@ class Game {
                 blocks: "Sautez ▲ et frappez les blocs [?] par en dessous !",
                 enemy: "Ennemi ! Frappez avec 🔥 Boule de feu ou écrasez-le !",
                 elevator: "Prenez 🛗 l'Ascenseur pour les missions secrètes !",
-                jumpPad: "Marchez sur le ⚡ Tremplin ! Le 🚩 drapeau est le Checkpoint.",
+                jumpPad: "🚀 Sautez sur le Tremplin pour atteindre la plateforme haute !",
+                checkpoint: "🚩 Le drapeau est votre Checkpoint ! Réapparaissez ici gratuitement !",
                 wallJump: "🧗‍♂️ Touchez le mur et sautez ▲ pour rebondir !",
                 portal: "🌀 Bravo ! Entrez dans le Portail pour gagner !"
             },
@@ -18328,7 +18380,8 @@ class Game {
                 blocks: "Salta ▲ e colpisci i blocchi [?] dal basso!",
                 enemy: "Nemico! Colpisci con 🔥 Palla di fuoco o schiaccialo!",
                 elevator: "Sali sull'🛗 Ascensore per le missioni segrete!",
-                jumpPad: "Salta sul ⚡ Trampolino! La 🚩 bandiera è il Checkpoint.",
+                jumpPad: "🚀 Salta sul Trampolino per lanciarti sulla piattaforma alta!",
+                checkpoint: "🚩 La Bandiera è il Checkpoint! Qui rinasci gratis se cadi!",
                 wallJump: "🧗‍♂️ Tocca il muro e premi ▲ Salto per rimbalzare!",
                 portal: "🌀 Ottimo! Entra nel Portale per vincere il Livello 1!"
             }
@@ -18339,14 +18392,12 @@ class Game {
                 move: "Kumandadan ◀ Sol ve ▶ Sağ ok tuşlarıyla koş!",
                 blocks: "▲ Yukarı okla zıpla ve [?] kutularına alttan vur!",
                 enemy: "Düşman! OK tuşuyla 🔥 Ateş Topu at veya kafasına zıpla!",
-                jumpPad: "⚡ Tramboline bas! 🚩 Bayrak kayıt noktasıdır.",
                 wallJump: "🧗‍♂️ Duvara değince tekrar ▲ Yukarı okla duvardan sek!"
             },
             en: {
                 move: "Use ◀ Left & ▶ Right D-Pad arrows to run!",
                 blocks: "Press ▲ Up to jump & hit [?] boxes from below!",
                 enemy: "Enemy ahead! Press OK for 🔥 Fireball or stomp head!",
-                jumpPad: "Step on ⚡ Trampoline! 🚩 Flag is your Checkpoint.",
                 wallJump: "🧗‍♂️ Touch the wall & press ▲ Up again to Wall-Bounce!"
             },
             ko: {
@@ -18393,11 +18444,142 @@ class Game {
             }
         };
 
+        const LEVEL1_BALLOON_GUIDES_GAMEPAD = {
+            tr: {
+                move: "🎮 Analog çubuk veya D-Pad ile koş!",
+                blocks: "{JUMP} ile zıpla ve [?] kutularına alttan vur! Güç kazan!",
+                enemy: "Düşman! {FIRE} ile 🔥 Ateş Topu at veya kafasına zıpla!",
+                wallJump: "🧗‍♂️ Duvara değince tekrar {JUMP} bas! (Duvardan Sek)"
+            },
+            en: {
+                move: "🎮 Use Left Stick or D-Pad to run!",
+                blocks: "Press {JUMP} to jump & hit [?] boxes from below!",
+                enemy: "Enemy ahead! Press {FIRE} for 🔥 Fireball or stomp head!",
+                wallJump: "🧗‍♂️ Touch wall & press {JUMP} again to Wall-Bounce!"
+            },
+            ko: {
+                move: "🎮 아날로그 스틱이나 D-Pad로 달리세요!",
+                blocks: "{JUMP} 버튼으로 점프해 [?] 상자를 아래에서 치세요!",
+                enemy: "적 출현! {FIRE} 버튼으로 🔥 파이어볼 공격 또는 밟기!",
+                wallJump: "🧗‍♂️ 벽에 닿으면 {JUMP} 버튼을 다시 눌러 벽 점프!"
+            },
+            ja: {
+                move: "🎮 スティックまたは十字キーで走ろう！",
+                blocks: "{JUMP} でジャンプして [?] ボックスを下から叩こう！",
+                enemy: "敵だ！{FIRE} で 🔥 ファイア攻撃か踏みつけよう！",
+                wallJump: "🧗‍♂️ 壁に触れたら再び {JUMP} で壁キック！"
+            },
+            zh: {
+                move: "🎮 使用左摇杆或十字键奔跑！",
+                blocks: "按 {JUMP} 跳跃并从下方撞击 [?] 宝箱获取能量！",
+                enemy: "前方敌人！按 {FIRE} 发射 🔥 火球或踩击其头部！",
+                wallJump: "🧗‍♂️ 碰墙时再次按下 {JUMP} 完成蹬墙跳！"
+            },
+            ru: {
+                move: "🎮 Бегите левым стиком или крестовиной (D-Pad)!",
+                blocks: "Нажмите {JUMP}, чтобы прыгнуть и ударить блок [?] снизу!",
+                enemy: "Враг! Нажмите {FIRE} для 🔥 Огня или прыгните сверху!",
+                wallJump: "🧗‍♂️ Коснитесь стены и нажмите {JUMP} для отскока!"
+            },
+            es: {
+                move: "🎮 ¡Corre con el Stick izquierdo o la cruceta!",
+                blocks: "¡Pulsa {JUMP} para saltar y golpear los bloques [?]!",
+                enemy: "¡Enemigo! ¡Pulsa {FIRE} para 🔥 Fuego o salta encima!",
+                wallJump: "🧗‍♂️ ¡Toca la pared y pulsa {JUMP} de nuevo para rebotar!"
+            },
+            fr: {
+                move: "🎮 Courez avec le Stick gauche ou la croix !",
+                blocks: "Appuyez sur {JUMP} pour sauter et frapper les blocs [?] !",
+                enemy: "Ennemi ! Appuyez sur {FIRE} pour 🔥 Boule de feu ou sautez dessus !",
+                wallJump: "🧗‍♂️ Touchez le mur et appuyez sur {JUMP} pour rebondir !"
+            },
+            it: {
+                move: "🎮 Corri con la levetta sinistra o il D-Pad!",
+                blocks: "Premi {JUMP} per saltare e colpire i blocchi [?] dal basso!",
+                enemy: "Nemico! Premi {FIRE} per 🔥 Fuoco o schiaccialo!",
+                wallJump: "🧗‍♂️ Tocca il muro e premi {JUMP} per rimbalzare!"
+            }
+        };
+
+        const LEVEL1_BALLOON_GUIDES_KEYBOARD = {
+            tr: {
+                move: "⌨️ A / D veya ◀ / ▶ ok tuşlarıyla koş!",
+                blocks: "W / Boşluk ile zıpla ve [?] kutularına alttan vur!",
+                enemy: "Düşman! X ile 🔥 Ateş Topu at veya kafasına zıpla!",
+                wallJump: "🧗‍♂️ Duvara değince tekrar W / Boşluk bas! (Duvardan Sek)"
+            },
+            en: {
+                move: "⌨️ Press A / D or ◀ / ▶ Arrow keys to run!",
+                blocks: "Press W / Space to jump & hit [?] boxes from below!",
+                enemy: "Enemy ahead! Press X for 🔥 Fireball or stomp head!",
+                wallJump: "🧗‍♂️ Touch wall & press W / Space again to Wall-Bounce!"
+            },
+            ko: {
+                move: "⌨️ A / D 또는 ◀ / ▶ 방향키로 달리세요!",
+                blocks: "W / Space로 점프해 [?] 상자를 아래에서 치세요!",
+                enemy: "적 출현! X 키로 🔥 파이어볼 공격 또는 밟으세요!",
+                wallJump: "🧗‍♂️ 벽에 닿으면 W / Space를 다시 눌러 벽 점프!"
+            },
+            ja: {
+                move: "⌨️ A / D または ◀ / ▶ キーで走ろう！",
+                blocks: "W / Spaceでジャンプして [?] ボックスを下から叩こう！",
+                enemy: "敵だ！Xキーで 🔥 ファイア攻撃か踏みつけよう！",
+                wallJump: "🧗‍♂️ 壁に触れたら再び W / Space で壁キック！"
+            },
+            zh: {
+                move: "⌨️ 按 A / D 或 ◀ / ▶ 方向键奔跑！",
+                blocks: "按 W / 空格键跳跃并从下方撞击 [?] 宝箱！",
+                enemy: "前方敌人！按 X 发射 🔥 火球或踩击其头部！",
+                wallJump: "🧗‍♂️ 碰墙时再按 W / 空格键即可蹬墙跳！"
+            },
+            ru: {
+                move: "⌨️ Бегите клавишами A / D или стрелками ◀ / ▶!",
+                blocks: "Прыгайте на W / Пробел и бейте блоки [?] снизу!",
+                enemy: "Враг! Нажмите X для 🔥 Огненного шара или прыгните сверху!",
+                wallJump: "🧗‍♂️ Коснитесь стены и нажмите W / Пробел для отскока!"
+            },
+            es: {
+                move: "⌨️ ¡Corre con A / D o las flechas ◀ / ▶!",
+                blocks: "¡Salta con W / Espacio y golpea los bloques [?]!",
+                enemy: "¡Enemigo! ¡Pulsa X para 🔥 Bola de fuego o salta encima!",
+                wallJump: "🧗‍♂️ ¡Toca la pared y pulsa W / Espacio para rebotar!"
+            },
+            fr: {
+                move: "⌨️ Courez avec A / D ou les flèches ◀ / ▶ !",
+                blocks: "Sautez avec W / Espace et frappez les blocs [?] !",
+                enemy: "Ennemi ! Appuyez sur X pour 🔥 Boule de feu ou sautez dessus !",
+                wallJump: "🧗‍♂️ Touchez le mur et appuyez sur W / Espace pour rebondir !"
+            },
+            it: {
+                move: "⌨️ Corri con A / D o le frecce ◀ / ▶!",
+                blocks: "Salta con W / Spazio e colpisci i blocchi [?] dal basso!",
+                enemy: "Nemico! Premi X per 🔥 Fuoco o schiaccialo!",
+                wallJump: "🧗‍♂️ Tocca il muro e premi ancora W / Spazio per rimbalzare!"
+            }
+        };
+
+        const tv = window.MarinextTV;
+        const tvMode = tv ? tv.inputMode : "";
+        const isTv = this.isAndroidTvMode();
+        const isTouchCapable = this.isNativeAndroid() || ("ontouchstart" in window) || ((typeof navigator !== "undefined") && Number(navigator.maxTouchPoints || 0) > 0);
         const baseLangData = LEVEL1_BALLOON_GUIDES[this.lang] || LEVEL1_BALLOON_GUIDES.en;
-        const tvOverride = (this.isAndroidTvMode() && (!window.MarinextTV || window.MarinextTV.inputMode === "tv_remote"))
-            ? (LEVEL1_BALLOON_GUIDES_TV[this.lang] || LEVEL1_BALLOON_GUIDES_TV.en)
-            : null;
-        const langData = tvOverride ? { ...baseLangData, ...tvOverride } : baseLangData;
+
+        let modeOverride = null;
+        if (tvMode === "gamepad") {
+            const gpDict = LEVEL1_BALLOON_GUIDES_GAMEPAD[this.lang] || LEVEL1_BALLOON_GUIDES_GAMEPAD.en;
+            const jLbl = (tv && typeof tv.getActionButtonLabel === "function") ? tv.getActionButtonLabel("jump") : "A";
+            const fLbl = (tv && typeof tv.getActionButtonLabel === "function") ? tv.getActionButtonLabel("fire") : "X";
+            modeOverride = {};
+            for (const k of Object.keys(gpDict)) {
+                modeOverride[k] = gpDict[k].replace(/\{JUMP\}/g, jLbl).replace(/\{FIRE\}/g, fLbl);
+            }
+        } else if (isTv && tvMode === "tv_remote") {
+            modeOverride = LEVEL1_BALLOON_GUIDES_TV[this.lang] || LEVEL1_BALLOON_GUIDES_TV.en;
+        } else if (tvMode === "keyboard" || (!isTv && tvMode !== "phone_pad" && !isTouchCapable)) {
+            modeOverride = LEVEL1_BALLOON_GUIDES_KEYBOARD[this.lang] || LEVEL1_BALLOON_GUIDES_KEYBOARD.en;
+        }
+
+        const langData = modeOverride ? { ...baseLangData, ...modeOverride } : baseLangData;
         const text = langData[hintKey];
         if (!text) return;
         if (hintKey === "portal" && !this.getPortalQuotaStatus().unlocked) return;
