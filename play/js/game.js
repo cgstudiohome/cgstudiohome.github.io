@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 97;
-const MARINEXT_APP_VERSION_NAME = "1.8.20";
+const MARINEXT_APP_VERSION_CODE = 98;
+const MARINEXT_APP_VERSION_NAME = "1.8.21";
 window.MARINEXT_APP_VERSION_CODE = MARINEXT_APP_VERSION_CODE;
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
@@ -2262,8 +2262,15 @@ class Game {
                 splashEl.style.opacity = "";
                 if (splashAnimId) cancelAnimationFrame(splashAnimId);
                 const openedConsent = this.maybeShowFirstRunConsent();
-                if (!openedConsent && window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
-                    window.MarinextTvPad.scheduleStartupIntroCheck(900);
+                if (!openedConsent) {
+                    setTimeout(() => {
+                        if (typeof this.maybeShowPhoneTouchCalibration === "function") {
+                            this.maybeShowPhoneTouchCalibration();
+                        }
+                    }, 220);
+                    if (window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
+                        window.MarinextTvPad.scheduleStartupIntroCheck(900);
+                    }
                 }
             }, 350);
         };
@@ -2376,7 +2383,7 @@ class Game {
                 suffix = ms > 0 ? ` • ${relayLbl} ${ms}ms` : ` • ${relayLbl}`;
                 pill.classList.add("pill-relay");
             }
-            if (ms >= 180) {
+            if (pad && pad.hostHighRttWarn) {
                 pill.classList.add("pill-high-rtt");
             }
             pill.textContent = (t("hudPhonePadBadge") || "📱 Telefon Kumandası • A: Zıpla • OK: Ateş") + suffix;
@@ -2393,6 +2400,9 @@ class Game {
             pill.classList.remove("hidden");
         } else {
             pill.classList.add("hidden");
+        }
+        if (this._touchCalibratingPreview && typeof this.isPhoneTouchCalibrationEligible === "function" && !this.isPhoneTouchCalibrationEligible()) {
+            this.closePhoneTouchCalibrationModal(false);
         }
     }
 
@@ -2488,6 +2498,9 @@ class Game {
             const unfoldedFoldable = !isTv && !isTabletop && vpW >= 560 && vpH >= 560 && screenRatio >= 0.85 && screenRatio <= 1.50;
             document.body.classList.toggle("marinext-foldable-unfolded", unfoldedFoldable);
             document.body.classList.toggle("marinext-compact-split", !isTv && (vpW < 560 || stageH < 430));
+        }
+        if (this._touchCalibratingPreview && typeof this.isPhoneTouchCalibrationEligible === "function" && !this.isPhoneTouchCalibrationEligible()) {
+            this.closePhoneTouchCalibrationModal(false);
         }
 
         const maxPxCfg = (this.perfConfig && this.perfConfig.maxPixels) || 1250000;
@@ -2646,6 +2659,9 @@ class Game {
                     if (typeof this.clearGoldCoinSprites === "function") {
                         this.clearGoldCoinSprites();
                     }
+                    if (typeof this.clearCollectibleSprites === "function") {
+                        this.clearCollectibleSprites();
+                    }
                 }
                 if (this.perfConfig && this.renderScale > this.perfConfig.minScale) {
                     this.renderScale = this.perfConfig.minScale;
@@ -2694,6 +2710,9 @@ class Game {
             if (typeof this.clearGoldCoinSprites === "function") {
                 this.clearGoldCoinSprites();
             }
+            if (typeof this.clearCollectibleSprites === "function") {
+                this.clearCollectibleSprites();
+            }
             if (this._darkModeSpotlightCanvas) {
                 this._darkModeSpotlightCanvas.width = 0;
                 this._darkModeSpotlightCanvas.height = 0;
@@ -2719,6 +2738,76 @@ class Game {
             if (entry && entry.edge) { entry.edge.width = 0; entry.edge.height = 0; }
         }
         this._goldCoinSprites = null;
+    }
+
+    clearCollectibleSprites() {
+        const cache = this._collectibleSprites;
+        if (!cache) return;
+        for (const k of Object.keys(cache)) {
+            const entry = cache[k];
+            if (entry && entry.emerald) { entry.emerald.width = 0; entry.emerald.height = 0; }
+            if (entry && entry.crystal) { entry.crystal.width = 0; entry.crystal.height = 0; }
+        }
+        this._collectibleSprites = null;
+    }
+
+    getCollectibleSprites(allowShadowBlur) {
+        if (typeof document === "undefined") return null;
+        const dpr = window.MarinextSpriteCache && typeof window.MarinextSpriteCache.getSpriteDprBucket === "function"
+            ? window.MarinextSpriteCache.getSpriteDprBucket()
+            : 1;
+        const key = `${allowShadowBlur ? "glow" : "flat"}_${dpr}`;
+        if (this._collectibleSprites && this._collectibleSprites[key]) {
+            return this._collectibleSprites[key];
+        }
+        const pad = allowShadowBlur ? 14 : 3;
+        const bakeDiamond = (halfW, halfH, outerCol, innerCol, innerHalfW, innerHalfH, lineW, glowCol) => {
+            const cssW = (halfW + pad) * 2;
+            const cssH = (halfH + pad) * 2;
+            const c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(cssW * dpr));
+            c.height = Math.max(1, Math.round(cssH * dpr));
+            const sctx = c.getContext("2d");
+            if (!sctx) return null;
+            sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const cx = cssW / 2;
+            const cy = cssH / 2;
+            if (allowShadowBlur && glowCol) {
+                sctx.shadowColor = glowCol;
+                sctx.shadowBlur = 12;
+            }
+            sctx.fillStyle = outerCol;
+            sctx.strokeStyle = "#ffffff";
+            sctx.lineWidth = lineW;
+            sctx.beginPath();
+            sctx.moveTo(cx, cy - halfH);
+            sctx.lineTo(cx + halfW, cy);
+            sctx.lineTo(cx, cy + halfH);
+            sctx.lineTo(cx - halfW, cy);
+            sctx.closePath();
+            sctx.fill();
+            sctx.stroke();
+
+            if (allowShadowBlur) sctx.shadowBlur = 0;
+            sctx.fillStyle = innerCol;
+            sctx.beginPath();
+            sctx.moveTo(cx, cy - innerHalfH);
+            sctx.lineTo(cx + innerHalfW, cy);
+            sctx.lineTo(cx, cy + innerHalfH);
+            sctx.lineTo(cx - innerHalfW, cy);
+            sctx.closePath();
+            sctx.fill();
+            c._cssW = cssW;
+            c._cssH = cssH;
+            return c;
+        };
+        if (!this._collectibleSprites) this._collectibleSprites = {};
+        const built = {
+            emerald: bakeDiamond(13, 16, "#06d6a0", "#b8f2e6", 6, 8, 1.5, "#06d6a0"),
+            crystal: bakeDiamond(8.5, 11, "#00f2fe", "#d0f8ff", 4.2, 5.5, 1.4, "#00f2fe")
+        };
+        this._collectibleSprites[key] = built;
+        return built;
     }
 
     getGoldCoinSprites(allowShadowBlur) {
@@ -4059,7 +4148,10 @@ class Game {
             this._updateModalDismissedThisSession = true;
             if (updateScreen) updateScreen.classList.add("hidden");
             setTimeout(() => {
-                this.checkStartupWhatsNew();
+                const shownWhatsNew = this.checkStartupWhatsNew();
+                if (!shownWhatsNew && typeof this.maybeShowPhoneTouchCalibration === "function") {
+                    this.maybeShowPhoneTouchCalibration();
+                }
                 if (window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
                     window.MarinextTvPad.scheduleStartupIntroCheck(400);
                 }
@@ -4277,6 +4369,9 @@ class Game {
         } finally {
             this._updateCheckInFlight = false;
             if (!openedUpdateModal && updateScreen && updateScreen.classList.contains("hidden")) {
+                if (typeof this.maybeShowPhoneTouchCalibration === "function") {
+                    this.maybeShowPhoneTouchCalibration();
+                }
                 if (window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
                     window.MarinextTvPad.scheduleStartupIntroCheck(350);
                 }
@@ -4285,6 +4380,7 @@ class Game {
     }
 
     showWhatsNewModal(manualOpen = false) {
+        this._whatsNewManualOpen = Boolean(manualOpen);
         const cat = (window.MARINEXT_WHATS_NEW_DATA && window.MARINEXT_WHATS_NEW_DATA[this.lang])
             || (window.MARINEXT_WHATS_NEW_DATA && window.MARINEXT_WHATS_NEW_DATA.en)
             || (window.MARINEXT_WHATS_NEW_DATA && window.MARINEXT_WHATS_NEW_DATA.tr)
@@ -4322,6 +4418,9 @@ class Game {
             try {
                 localStorage.setItem("marinext2100_last_seen_version", String(MARINEXT_APP_VERSION_CODE));
             } catch (e) {}
+            if (!this._whatsNewManualOpen && typeof this.maybeShowPhoneTouchCalibration === "function") {
+                setTimeout(() => this.maybeShowPhoneTouchCalibration({ fromWhatsNew: true }), 180);
+            }
             if (window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
                 window.MarinextTvPad.scheduleStartupIntroCheck(350);
             }
@@ -4355,19 +4454,23 @@ class Game {
             if (hasConsent && lastSeenVer !== String(MARINEXT_APP_VERSION_CODE)) {
                 const updateScreen = document.getElementById("screen-update");
                 const firstConsentScreen = document.getElementById("screen-first-consent");
+                const touchCalScreen = document.getElementById("screen-touch-calibrate");
                 const tutorialScreen = document.getElementById("screen-tutorial");
                 const tvIntroScreen = document.getElementById("screen-tv-pad-intro");
                 const tvPadScreen = document.getElementById("screen-tv-pad");
                 const isAnyModalOpen = (updateScreen && !updateScreen.classList.contains("hidden")) ||
                                        (firstConsentScreen && !firstConsentScreen.classList.contains("hidden")) ||
+                                       (touchCalScreen && !touchCalScreen.classList.contains("hidden")) ||
                                        (tutorialScreen && !tutorialScreen.classList.contains("hidden")) ||
                                        (tvIntroScreen && !tvIntroScreen.classList.contains("hidden")) ||
                                        (tvPadScreen && !tvPadScreen.classList.contains("hidden"));
                 if (!isAnyModalOpen) {
                     this.showWhatsNewModal(false);
+                    return true;
                 }
             }
         } catch (e) {}
+        return false;
     }
 
     getHighestClearedCampaignLevel() {
@@ -5537,6 +5640,10 @@ class Game {
                     this.selectedTrollLevel = idx;
                     this.isTrollMode = true;
                     document.getElementById("screen-troll").classList.add("hidden");
+                    if (this.shouldShowPhoneTouchCalibration()) {
+                        this.openPhoneTouchCalibrationModal(() => this.startLevel(this.selectedTrollLevel, true));
+                        return;
+                    }
                     this.startLevel(this.selectedTrollLevel, true);
                 }
             });
@@ -5713,10 +5820,163 @@ class Game {
         if (valEl) {
             valEl.textContent = `${clamped}%`;
         }
+        const calSlider = document.getElementById("touch-cal-slider");
+        if (calSlider) {
+            const calVal = Math.max(100, Math.min(155, clamped));
+            if (String(calSlider.value) !== String(calVal)) calSlider.value = String(calVal);
+        }
+        const calValEl = document.getElementById("touch-cal-val");
+        if (calValEl) {
+            calValEl.textContent = `${clamped}%`;
+        }
+        document.querySelectorAll(".touch-cal-preset-btn").forEach((btn) => {
+            const targetPct = Number(btn.getAttribute("data-scale")) || 0;
+            btn.classList.toggle("active", targetPct === clamped);
+        });
         if (persist) {
             try {
                 localStorage.setItem("marinext_touch_controls_scale", String(clamped));
             } catch (e) {}
+        }
+    }
+
+    isPhoneTouchCalibrationEligible() {
+        if (this.isAndroidTvMode()) return false;
+        if (document.body && (
+            document.body.classList.contains("tv-mode") ||
+            document.body.classList.contains("marinext-hw-input-active") ||
+            document.body.classList.contains("marinext-foldable-unfolded") ||
+            document.body.classList.contains("marinext-tabletop-mode")
+        )) {
+            return false;
+        }
+        const tv = window.MarinextTV;
+        if (tv && tv.inputMode && tv.inputMode !== "touch") return false;
+        const coarse = !window.matchMedia || window.matchMedia("(pointer: coarse)").matches;
+        const hasTouch = this.isNativeAndroid() || ("ontouchstart" in window) || ((typeof navigator !== "undefined") && Number(navigator.maxTouchPoints || 0) > 0 && coarse);
+        if (!hasTouch) return false;
+        const dm = this._nativeDisplayMetrics || {};
+        const swDp = Number(dm.smallestScreenWidthDp) || 0;
+        if (swDp > 0) {
+            if (swDp >= 600 || dm.isTabletopMode || dm.formFactor === "tablet" || dm.formFactor === "android_tv") {
+                return false;
+            }
+        } else {
+            const vv = window.visualViewport;
+            const vpW = Math.round((vv && vv.width) || window.innerWidth || 0);
+            const vpH = Math.round((vv && vv.height) || window.innerHeight || 0);
+            const minVp = Math.min(vpW, vpH);
+            const minSc = (typeof screen !== "undefined" && screen.width && screen.height)
+                ? Math.min(screen.width, screen.height)
+                : minVp;
+            if (minVp >= 561 || minSc >= 600) return false;
+        }
+        const curW = Math.round(window.innerWidth || 0);
+        const curH = Math.round(window.innerHeight || 0);
+        if (curH > curW && curW > 0) return false;
+        return true;
+    }
+
+    shouldShowPhoneTouchCalibration() {
+        try {
+            if (!this.isPhoneTouchCalibrationEligible()) return false;
+            if (!localStorage.getItem("marinext_privacy_consent_v1")) return false;
+            if (localStorage.getItem("marinext_touch_scale_calibrated_v1") === "1") return false;
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    maybeShowPhoneTouchCalibration(opts = {}) {
+        const fromWhatsNew = Boolean(opts && opts.fromWhatsNew);
+        try {
+            if (this.state !== "map" || this._updateCheckInFlight || this._touchCalibratingPreview) return false;
+            if (!this.shouldShowPhoneTouchCalibration()) return false;
+            if (!fromWhatsNew) {
+                const lastSeenVer = localStorage.getItem("marinext2100_last_seen_version");
+                if (lastSeenVer !== String(MARINEXT_APP_VERSION_CODE)) return false;
+            }
+            const blockingIds = [
+                "screen-splash-intro", "screen-first-consent", "screen-update",
+                "screen-whats-new", "screen-tutorial", "screen-vip-expired",
+                "screen-settings", "screen-tv-pad", "screen-tv-pad-intro",
+                "screen-mobile-pad", "screen-gamepad-remap", "screen-profile"
+            ];
+            for (const id of blockingIds) {
+                const el = document.getElementById(id);
+                if (el && !el.classList.contains("hidden")) return false;
+            }
+            this.openPhoneTouchCalibrationModal(null);
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    openPhoneTouchCalibrationModal(pendingCallback = null) {
+        const modal = document.getElementById("screen-touch-calibrate");
+        const backdrop = document.getElementById("touch-cal-backdrop");
+        const touchRoot = document.getElementById("touch-controls");
+        if (!modal || !touchRoot) {
+            if (typeof pendingCallback === "function") pendingCallback();
+            return;
+        }
+        this._pendingAfterTouchCalibrate = typeof pendingCallback === "function" ? pendingCallback : null;
+        this._touchCalibratingPreview = true;
+        this.resetInputs();
+        if (typeof window.applyMarinextExtendedUI === "function") {
+            window.applyMarinextExtendedUI(this);
+        }
+        const curPct = Number(this.touchControlsScalePct) || 100;
+        const initPct = Math.max(100, Math.min(155, curPct));
+        this.applyTouchControlsScale(initPct, false);
+
+        if (backdrop) backdrop.classList.remove("hidden");
+        modal.classList.remove("hidden");
+        touchRoot.classList.remove("hidden");
+        touchRoot.classList.add("touch-calibrating-preview");
+        const hasAnyAct2Ab = this.isAbilityUnlocked("dash") || this.isAbilityUnlocked("slam") || this.isAbilityUnlocked("timeSlow");
+        touchRoot.classList.toggle("touch-cal-hide-locked-abilities", !hasAnyAct2Ab);
+    }
+
+    closePhoneTouchCalibrationModal(persistDone = true) {
+        this._touchCalibratingPreview = false;
+        const modal = document.getElementById("screen-touch-calibrate");
+        const backdrop = document.getElementById("touch-cal-backdrop");
+        const touchRoot = document.getElementById("touch-controls");
+        if (modal) modal.classList.add("hidden");
+        if (backdrop) backdrop.classList.add("hidden");
+        if (touchRoot) {
+            touchRoot.classList.remove("touch-calibrating-preview", "touch-cal-hide-locked-abilities");
+            touchRoot.querySelectorAll(".touch-btn.pressed").forEach((b) => b.classList.remove("pressed"));
+            if (this.state !== "playing") {
+                touchRoot.classList.add("hidden");
+            }
+        }
+        this.resetInputs();
+        const cb = this._pendingAfterTouchCalibrate;
+        this._pendingAfterTouchCalibrate = null;
+        if (persistDone) {
+            const finalPct = Math.max(100, Math.min(155, Number(this.touchControlsScalePct) || 100));
+            this.applyTouchControlsScale(finalPct, true);
+            try {
+                localStorage.setItem("marinext_touch_scale_calibrated_v1", "1");
+            } catch (e) {}
+            if (window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
+                window.MarinextAnalytics.logEvent("touch_scale_calibrated", {
+                    scale_pct: finalPct,
+                    device_form_factor: window.MarinextTV ? window.MarinextTV.getFormFactor() : "mobile"
+                });
+            }
+            if (!cb) {
+                const msg = (window.getMarinextUiText && window.getMarinextUiText(this.lang, "touchCalSavedToast", { pct: finalPct }))
+                    || `🎛️ Tuş boyutu %${finalPct} kaydedildi! İstediğiniz zaman Ayarlar'dan değiştirebilirsiniz.`;
+                this.showQuickToast(msg, "#06d6a0", 3800);
+            }
+        }
+        if (typeof cb === "function") {
+            cb();
         }
     }
 
@@ -5818,6 +6078,13 @@ class Game {
         if (firstConsentScreen && !firstConsentScreen.classList.contains("hidden")) {
             if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
                 window.MarinextTV.scheduleFocusSync(40);
+            }
+            return true;
+        }
+        const touchCalScreen = document.getElementById("screen-touch-calibrate");
+        if (touchCalScreen && !touchCalScreen.classList.contains("hidden")) {
+            if (typeof this.closePhoneTouchCalibrationModal === "function") {
+                this.closePhoneTouchCalibrationModal(true);
             }
             return true;
         }
@@ -6145,6 +6412,11 @@ class Game {
             btn.addEventListener("touchstart", (e) => {
                 if (e.cancelable) e.preventDefault();
                 e.stopPropagation();
+                if (this._touchCalibratingPreview) {
+                    btn.classList.add("pressed");
+                    return;
+                }
+                if (this.state !== "playing") return;
                 if (role === "fire" && (!this.player || !this.player.hasFire)) {
                     this.syncFireButtonUI();
                     return;
@@ -6157,10 +6429,22 @@ class Game {
                 syncInputState();
             }, { passive: false });
 
+            btn.addEventListener("touchend", () => {
+                if (this._touchCalibratingPreview) btn.classList.remove("pressed");
+            }, { passive: true });
+            btn.addEventListener("touchcancel", () => {
+                if (this._touchCalibratingPreview) btn.classList.remove("pressed");
+            }, { passive: true });
+
             // Desktop mouse fallback (only for mouse, never interferes with touch)
             btn.addEventListener("mousedown", (e) => {
                 if (e.button !== 0) return;
                 e.preventDefault();
+                if (this._touchCalibratingPreview) {
+                    btn.classList.add("pressed");
+                    return;
+                }
+                if (this.state !== "playing") return;
                 if (role === "fire" && (!this.player || !this.player.hasFire)) {
                     this.syncFireButtonUI();
                     return;
@@ -6168,6 +6452,12 @@ class Game {
                 this.activeMouseBtn = role;
                 triggerRoleDown(role);
                 syncInputState();
+            });
+            btn.addEventListener("mouseup", () => {
+                if (this._touchCalibratingPreview) btn.classList.remove("pressed");
+            });
+            btn.addEventListener("mouseleave", () => {
+                if (this._touchCalibratingPreview) btn.classList.remove("pressed");
             });
         });
 
@@ -6238,16 +6528,35 @@ class Game {
             el.addEventListener("touchstart", (e) => {
                 if (e.cancelable) e.preventDefault();
                 e.stopPropagation();
+                if (this._touchCalibratingPreview) {
+                    el.classList.add("pressed");
+                    return;
+                }
+                if (this.state !== "playing") return;
                 if (el.disabled || el.classList.contains("ability-locked")) return;
                 fn();
                 this.syncAbilityTouchButtonsUI(true);
             }, { passive: false });
+            el.addEventListener("touchend", () => {
+                if (this._touchCalibratingPreview) el.classList.remove("pressed");
+            }, { passive: true });
+            el.addEventListener("touchcancel", () => {
+                if (this._touchCalibratingPreview) el.classList.remove("pressed");
+            }, { passive: true });
             el.addEventListener("mousedown", (e) => {
                 if (e.button !== 0) return;
                 e.preventDefault();
+                if (this._touchCalibratingPreview) {
+                    el.classList.add("pressed");
+                    return;
+                }
+                if (this.state !== "playing") return;
                 if (el.disabled || el.classList.contains("ability-locked")) return;
                 fn();
                 this.syncAbilityTouchButtonsUI(true);
+            });
+            el.addEventListener("mouseup", () => {
+                if (this._touchCalibratingPreview) el.classList.remove("pressed");
             });
         });
     }
@@ -6262,6 +6571,10 @@ class Game {
                         window.MarinextAnalytics.logEvent("tv_paywall_shown", { level: 101 + this.selectedAct2Level, source: "play_btn" });
                     }
                     this.openVipStore("tv_level_gate");
+                    return;
+                }
+                if (this.shouldShowPhoneTouchCalibration()) {
+                    this.openPhoneTouchCalibrationModal(() => this.startLevel(this.selectedAct2Level, false, true));
                     return;
                 }
                 this.startLevel(this.selectedAct2Level, false, true);
@@ -6648,6 +6961,29 @@ class Game {
             btnTouchScaleReset.addEventListener("click", () => {
                 window.sfx.coin();
                 this.applyTouchControlsScale(100, true);
+            });
+        }
+        const touchCalSlider = document.getElementById("touch-cal-slider");
+        if (touchCalSlider) {
+            touchCalSlider.addEventListener("input", () => {
+                this.applyTouchControlsScale(touchCalSlider.value, false);
+            });
+            touchCalSlider.addEventListener("change", () => {
+                this.applyTouchControlsScale(touchCalSlider.value, false);
+            });
+        }
+        document.querySelectorAll(".touch-cal-preset-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                window.sfx.coin();
+                const pct = Number(btn.getAttribute("data-scale")) || 100;
+                this.applyTouchControlsScale(pct, false);
+            });
+        });
+        const btnTouchCalSave = document.getElementById("btn-touch-cal-save");
+        if (btnTouchCalSave) {
+            btnTouchCalSave.addEventListener("click", () => {
+                window.sfx.powerUpSpawn();
+                this.closePhoneTouchCalibrationModal(true);
             });
         }
 
@@ -7141,6 +7477,9 @@ class Game {
                 localStorage.removeItem("shadow_jumper_audio_v1");
                 localStorage.removeItem("marinext_privacy_consent_v1");
                 localStorage.removeItem("marinext_walkthrough_seen");
+                localStorage.removeItem("marinext_touch_scale_calibrated_v1");
+                localStorage.removeItem("marinext_touch_controls_scale");
+                this.applyTouchControlsScale(100, false);
                 localStorage.removeItem("marinext2100_lb_cache_v5");
                 localStorage.removeItem("marinext2100_lb_cache_v6");
                 if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.clearLocalBackup === "function") {
@@ -7482,6 +7821,9 @@ class Game {
                 if (fcModal) fcModal.classList.add("hidden");
                 if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
                     window.MarinextTV.scheduleFocusSync(60);
+                }
+                if (typeof this.maybeShowPhoneTouchCalibration === "function") {
+                    setTimeout(() => this.maybeShowPhoneTouchCalibration(), 180);
                 }
                 if (window.MarinextTvPad && typeof window.MarinextTvPad.scheduleStartupIntroCheck === "function") {
                     window.MarinextTvPad.scheduleStartupIntroCheck(350);
@@ -8070,12 +8412,15 @@ class Game {
             });
         }
 
-        const btnPlayTroll = document.getElementById("btn-play-troll");
         if (btnPlayTroll) {
             btnPlayTroll.addEventListener("click", () => {
                 window.sfx.init();
                 this.isTrollMode = true;
                 document.getElementById("screen-troll").classList.add("hidden");
+                if (this.shouldShowPhoneTouchCalibration()) {
+                    this.openPhoneTouchCalibrationModal(() => this.startLevel(this.selectedTrollLevel, true));
+                    return;
+                }
                 this.startLevel(this.selectedTrollLevel, true);
             });
         }
@@ -11116,10 +11461,13 @@ class Game {
         this._celFromLevel100Victory = false;
         this._studioReturnModalState = null;
         this._victoryEpoch = (this._victoryEpoch || 0) + 1;
-        ["screen-map", "screen-shop", "screen-customize", "screen-character", "screen-modal", "screen-settings", "screen-gamepad-remap", "screen-profile", "screen-avatar-picker", "screen-insufficient-balance", "screen-language", "screen-troll", "screen-tournament-reward", "screen-ad-overlay", "screen-ad-consent", "screen-privacy", "screen-terms", "screen-whats-new", "screen-feedback", "screen-leaderboard", "screen-rate-app", "screen-tutorial", "screen-update", "screen-vip-store", "screen-vip-expired", "screen-act2-locked", "screen-act2-celebration", "screen-tv-pad", "screen-tv-pad-intro", "screen-mobile-pad", "web-play-install-card"].forEach((id) => {
+        ["screen-map", "screen-shop", "screen-customize", "screen-character", "screen-modal", "screen-settings", "screen-gamepad-remap", "screen-profile", "screen-avatar-picker", "screen-insufficient-balance", "screen-language", "screen-troll", "screen-tournament-reward", "screen-ad-overlay", "screen-ad-consent", "screen-privacy", "screen-terms", "screen-whats-new", "screen-feedback", "screen-leaderboard", "screen-rate-app", "screen-tutorial", "screen-update", "screen-touch-calibrate", "screen-vip-store", "screen-vip-expired", "screen-act2-locked", "screen-act2-celebration", "screen-tv-pad", "screen-tv-pad-intro", "screen-mobile-pad", "web-play-install-card"].forEach((id) => {
             const el = document.getElementById(id);
             if (el) el.classList.add("hidden");
         });
+        this._touchCalibratingPreview = false;
+        const touchCalBackdrop = document.getElementById("touch-cal-backdrop");
+        if (touchCalBackdrop) touchCalBackdrop.classList.add("hidden");
         if (window.MarinextTvPad && typeof window.MarinextTvPad.stopRemoteTextEdit === "function") {
             window.MarinextTvPad.stopRemoteTextEdit(false);
         }
@@ -11140,6 +11488,7 @@ class Game {
         document.getElementById("hud").classList.remove("hidden");
         const touchControlsEl = document.getElementById("touch-controls");
         if (touchControlsEl) {
+            touchControlsEl.classList.remove("touch-calibrating-preview", "touch-cal-hide-locked-abilities");
             touchControlsEl.classList.toggle("hidden", this.isAndroidTvMode());
         }
         if (this.activeCheckpoint) {
@@ -12056,7 +12405,11 @@ class Game {
         const act2BannerMap = document.getElementById("modal-act2-banner");
         if (act2BannerMap) act2BannerMap.classList.add("hidden");
         document.getElementById("hud").classList.add("hidden");
-        document.getElementById("touch-controls").classList.add("hidden");
+        const touchRootMap = document.getElementById("touch-controls");
+        if (touchRootMap) {
+            touchRootMap.classList.remove("touch-calibrating-preview", "touch-cal-hide-locked-abilities");
+            touchRootMap.classList.add("hidden");
+        }
         this.updateGuideToggleUI();
         const mapFpsEl = document.getElementById("map-fps");
         if (mapFpsEl) {
@@ -13143,6 +13496,10 @@ class Game {
     }
 
     startCampaignLevelWithFirstTutorial(levelIdx) {
+        if (this.shouldShowPhoneTouchCalibration()) {
+            this.openPhoneTouchCalibrationModal(() => this.startCampaignLevelWithFirstTutorial(levelIdx));
+            return;
+        }
         if (this.shouldShowFirstPlayTutorial(levelIdx)) {
             this._pendingStartAfterTutorial = { levelIdx: Number(levelIdx) || 0, isTroll: false, isAct2: false };
             this.openTutorialModal(0);
@@ -15938,20 +16295,26 @@ class Game {
             }
         }
 
-        // Collect Coins & Ancient Emeralds (❖) + Magnet Attraction
+        // Collect Coins & Ancient Emeralds (❖) + Magnet Attraction (AABB fast-reject)
+        const hasMagnet = Boolean(this.player && this.player.hasMagnet);
         const magnetRange = (this.player && this.player.magnetRadius) || 175;
+        const magnetRangeSq = magnetRange * magnetRange;
+        const reach = hasMagnet ? Math.max(36, magnetRange) : 36;
+        const coinPcx = this.player.x + this.player.w / 2;
+        const coinPcy = this.player.y + this.player.h / 2;
         const scoreMult = (this.player && this.player.scoreMult) || 1;
         for (const c of this.coins) {
             if (c.collected) continue;
-            c.anim += 0.08;
-            const dx = (this.player.x + this.player.w / 2) - c.x;
-            const dy = (this.player.y + this.player.h / 2) - c.y;
-            const dist = Math.hypot(dx, dy);
-            if (this.player.hasMagnet && !c.isTrollTeleport && !c.isFakeEmerald && dist < magnetRange && dist > 5) {
-                c.x += (dx / dist) * 6.8;
-                c.y += (dy / dist) * 6.8;
+            const dx = coinPcx - c.x;
+            const dy = coinPcy - c.y;
+            if (Math.abs(dx) > reach || Math.abs(dy) > reach) continue;
+            const distSq = dx * dx + dy * dy;
+            if (hasMagnet && !c.isTrollTeleport && !c.isFakeEmerald && distSq < magnetRangeSq && distSq > 25) {
+                const distM = Math.sqrt(distSq);
+                c.x += (dx / distM) * 6.8;
+                c.y += (dy / distM) * 6.8;
             }
-            if (dist < 32) {
+            if (distSq < 1024) {
                 if (c.type === "emerald" && c.isTrollTeleport) {
                     // 😡 TROLL TRAP #3: Specific Ancient Emerald Teleports Player Back to Level Start!
                     window.sfx.teleport();
@@ -16891,39 +17254,57 @@ class Game {
         if (!this.inSubChamber && !isRiding && effViewMaxY < sc.y - 24) return;
 
         ctx.save();
-        // 0. Extend dark subterranean rock buffer around/above the cavern only when inside or riding
-        const fillLeft = Math.min(sc.x - 420, viewMinX - 80);
-        const fillRight = Math.max(sc.x + sc.w + 420, viewMaxX + 80);
-        const fillTop = (this.inSubChamber && !isRiding) ? Math.min(sc.y - 420, effViewMinY - 120) : sc.y;
-        const fillBottom = Math.max(sc.y + sc.h + 240, effViewMaxY + 120);
-        ctx.fillStyle = sc.themeBg0 || "#030b14";
-        ctx.fillRect(fillLeft, fillTop, fillRight - fillLeft, fillBottom - fillTop);
-
-        // 1. Deep Subterranean Cyber-Brick Cavern Backdrop (Level-Specific Biome Theme!)
-        const subGradKey = `${sc.y}_${sc.h}_${sc.themeBg0 || ""}_${sc.themeBg1 || ""}_${sc.themeBg2 || ""}`;
-        if (!sc._cachedBgGrad || sc._cachedBgGradKey !== subGradKey) {
-            const bgGrad = ctx.createLinearGradient(0, sc.y, 0, sc.y + sc.h);
-            bgGrad.addColorStop(0, sc.themeBg0 || "#030b14");
-            bgGrad.addColorStop(0.5, sc.themeBg1 || "#061826");
-            bgGrad.addColorStop(1, sc.themeBg2 || "#040d18");
-            sc._cachedBgGrad = bgGrad;
-            sc._cachedBgGradKey = subGradKey;
+        // 0. Extend dark subterranean rock buffer around/above the cavern only when inside or riding (viewport-clipped)
+        const rawFillLeft = Math.min(sc.x - 420, viewMinX - 80);
+        const rawFillRight = Math.max(sc.x + sc.w + 420, viewMaxX + 80);
+        const rawFillTop = (this.inSubChamber && !isRiding) ? Math.min(sc.y - 420, effViewMinY - 120) : sc.y;
+        const rawFillBottom = Math.max(sc.y + sc.h + 240, effViewMaxY + 120);
+        const fillLeft = Math.max(rawFillLeft, viewMinX);
+        const fillRight = Math.min(rawFillRight, viewMaxX);
+        const fillTop = Math.max(rawFillTop, effViewMinY);
+        const fillBottom = Math.min(rawFillBottom, effViewMaxY);
+        if (fillRight > fillLeft && fillBottom > fillTop) {
+            ctx.fillStyle = sc.themeBg0 || "#030b14";
+            ctx.fillRect(fillLeft, fillTop, fillRight - fillLeft, fillBottom - fillTop);
         }
-        ctx.fillStyle = sc._cachedBgGrad;
-        ctx.fillRect(sc.x, sc.y, sc.w, sc.h);
 
-        // 2. Classic Mario Underground Brick Grid Pattern (1 batched draw call + vertical cull)
+        // 1. Deep Subterranean Cyber-Brick Cavern Backdrop (viewport-clipped; solid fill on fastGradients)
+        const scVisL = Math.max(sc.x, viewMinX);
+        const scVisR = Math.min(sc.x + sc.w, viewMaxX);
+        const scVisT = Math.max(sc.y, effViewMinY);
+        const scVisB = Math.min(sc.y + sc.h, effViewMaxY);
+        if (scVisR > scVisL && scVisB > scVisT) {
+            if (this.perfConfig && this.perfConfig.fastGradients) {
+                ctx.fillStyle = sc.themeBg1 || "#061826";
+            } else {
+                const subGradKey = `${sc.y}_${sc.h}_${sc.themeBg0 || ""}_${sc.themeBg1 || ""}_${sc.themeBg2 || ""}`;
+                if (!sc._cachedBgGrad || sc._cachedBgGradKey !== subGradKey) {
+                    const bgGrad = ctx.createLinearGradient(0, sc.y, 0, sc.y + sc.h);
+                    bgGrad.addColorStop(0, sc.themeBg0 || "#030b14");
+                    bgGrad.addColorStop(0.5, sc.themeBg1 || "#061826");
+                    bgGrad.addColorStop(1, sc.themeBg2 || "#040d18");
+                    sc._cachedBgGrad = bgGrad;
+                    sc._cachedBgGradKey = subGradKey;
+                }
+                ctx.fillStyle = sc._cachedBgGrad;
+            }
+            ctx.fillRect(scVisL, scVisT, scVisR - scVisL, scVisB - scVisT);
+        }
+
+        // 2. Classic Mario Underground Brick Grid Pattern (1 batched draw call + 2D viewport cull)
         ctx.strokeStyle = sc.themeGrid || "rgba(16, 185, 129, 0.14)";
         ctx.lineWidth = 1.5;
         const brickW = 64;
         const brickH = 32;
         let rowIdx = 0;
+        const bxMaxLimit = Math.min(sc.x + sc.w - brickW, viewMaxX);
         ctx.beginPath();
         for (let by = sc.y + 48; by < sc.y + sc.h - 48; by += brickH) {
             if (by + brickH >= effViewMinY && by <= effViewMaxY) {
                 const offset = (rowIdx % 2) * (brickW / 2);
-                for (let bx = sc.x + offset; bx < sc.x + sc.w - brickW; bx += brickW) {
-                    if (bx + brickW < viewMinX || bx > viewMaxX) continue;
+                const rowBaseX = sc.x + offset;
+                const firstBx = rowBaseX + Math.max(0, Math.floor((viewMinX - brickW - rowBaseX) / brickW)) * brickW;
+                for (let bx = firstBx; bx < bxMaxLimit; bx += brickW) {
                     ctx.rect(bx, by, brickW, brickH);
                 }
             }
@@ -16931,10 +17312,29 @@ class Game {
         }
         ctx.stroke();
 
-        // 3. Glowing Neon Biome Cavern Ceiling & Floor Trim
-        ctx.strokeStyle = sc.themeBorder || "#10b981";
-        ctx.lineWidth = 3;
-        ctx.strokeRect(sc.x + 2, sc.y + 2, sc.w - 4, sc.h - 4);
+        // 3. Glowing Neon Biome Cavern Ceiling & Floor Trim (viewport-clipped)
+        if (scVisR > scVisL) {
+            ctx.strokeStyle = sc.themeBorder || "#10b981";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            if (sc.y + 4 >= effViewMinY && sc.y <= effViewMaxY) {
+                ctx.moveTo(scVisL, sc.y + 2);
+                ctx.lineTo(scVisR, sc.y + 2);
+            }
+            if (sc.y + sc.h >= effViewMinY && sc.y + sc.h - 4 <= effViewMaxY) {
+                ctx.moveTo(scVisL, sc.y + sc.h - 2);
+                ctx.lineTo(scVisR, sc.y + sc.h - 2);
+            }
+            if (sc.x + 4 >= viewMinX && sc.x <= viewMaxX && scVisB > scVisT) {
+                ctx.moveTo(sc.x + 2, scVisT);
+                ctx.lineTo(sc.x + 2, scVisB);
+            }
+            if (sc.x + sc.w >= viewMinX && sc.x + sc.w - 4 <= viewMaxX && scVisB > scVisT) {
+                ctx.moveTo(sc.x + sc.w - 2, scVisT);
+                ctx.lineTo(sc.x + sc.w - 2, scVisB);
+            }
+            ctx.stroke();
+        }
 
         // 4. Live Underground Mission Objective Banner (cached sprite!)
         const rawBanner = sc.completed
@@ -17346,7 +17746,14 @@ class Game {
         const sx = this.viewW ? (this.canvas.width / this.viewW) : rs;
         const sy = this.viewH ? (this.canvas.height / this.viewH) : rs;
         ctx.setTransform(sx, 0, 0, sy, 0, 0);
-        this.drawBackground(ctx);
+        const isRidingSubNow = Boolean(this.subChamber && (this.subChamber.rideState === "descending" || this.subChamber.rideState === "ascending"));
+        const hideOverworldInSub = Boolean(this.state !== "map" && this.inSubChamber && this.subChamber && !isRidingSubNow);
+        if (hideOverworldInSub) {
+            ctx.fillStyle = (this.subChamber && this.subChamber.themeBg0) || "#030b14";
+            ctx.fillRect(0, 0, this.viewW || 1280, this.viewH || 720);
+        } else {
+            this.drawBackground(ctx);
+        }
 
         if (this.state === "map") return;
 
@@ -17369,8 +17776,6 @@ class Game {
         const viewMaxX = renderCamX + (this.viewW || 1280) + 160;
         const viewMinY = renderCamY - 140;
         const viewMaxY = renderCamY + (this.viewH || 720) + 140;
-        const isRidingSubNow = Boolean(this.subChamber && (this.subChamber.rideState === "descending" || this.subChamber.rideState === "ascending"));
-        const hideOverworldInSub = Boolean(this.inSubChamber && this.subChamber && !isRidingSubNow);
         const subCutY = this.subChamber ? (this.subChamber.y - 20) : 99999;
 
         this.drawSubChamberZone(ctx, viewMinX, viewMaxX, renderCamY, viewMinY, viewMaxY);
@@ -17739,33 +18144,49 @@ class Game {
             ctx.textBaseline = "alphabetic";
             for (const s of this.solids) {
                 if (hideOverworldInSub && s.y + s.h < subCutY) continue;
-                if (s.x + s.w < viewMinX || s.x > viewMaxX || s.y + s.h < viewMinY || s.y > viewMaxY) continue;
+                const visL = Math.max(s.x, viewMinX);
+                const visR = Math.min(s.x + s.w, viewMaxX);
+                const visW = visR - visL;
+                if (visW <= 0 || s.y + s.h < viewMinY || s.y > viewMaxY) continue;
                 const isIce = s.surfaceType === "ice";
                 const isBoost = s.surfaceType === "boost";
                 const strokeCol = s.type === "wall" ? "#b537f2" : (isIce ? "#90e0ef" : (isBoost ? "#ffd166" : themeColor));
                 ctx.fillStyle = isIce ? "#0a2239" : (isBoost ? "#191528" : "#0b0e1f");
                 ctx.strokeStyle = strokeCol;
-                ctx.fillRect(s.x, s.y, s.w, s.h);
-                ctx.strokeRect(s.x, s.y, s.w, s.h);
+                ctx.fillRect(visL, s.y, visW, s.h);
+                ctx.strokeRect(visL, s.y, visW, s.h);
 
-                ctx.fillStyle = strokeCol;
-                ctx.fillRect(s.x + 2, s.y, s.w - 4, isIce || isBoost ? 6 : 4);
+                const hiL = Math.max(s.x + 2, viewMinX);
+                const hiR = Math.min(s.x + s.w - 2, viewMaxX);
+                if (hiR > hiL) {
+                    ctx.fillStyle = strokeCol;
+                    ctx.fillRect(hiL, s.y, hiR - hiL, isIce || isBoost ? 6 : 4);
+                }
                 if (isIce) {
-                    ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
-                    ctx.fillRect(s.x + 8, s.y + 1, Math.max(12, s.w - 16), 2);
-                } else if (isBoost) {
-                    ctx.strokeStyle = "#06d6a0";
-                    ctx.lineWidth = 1.8;
-                    ctx.beginPath();
-                    for (let bx = s.x + 22; bx < s.x + s.w - 20; bx += 56) {
-                        for (let k = 0; k < 3; k++) {
-                            const cxv = bx + k * 6;
-                            ctx.moveTo(cxv - 3, s.y + 8);
-                            ctx.lineTo(cxv + 2, s.y + 12);
-                            ctx.lineTo(cxv - 3, s.y + 16);
-                        }
+                    const iceL = Math.max(s.x + 8, viewMinX);
+                    const iceR = Math.min(s.x + s.w - 8, viewMaxX);
+                    if (iceR > iceL) {
+                        ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+                        ctx.fillRect(iceL, s.y + 1, iceR - iceL, 2);
                     }
-                    ctx.stroke();
+                } else if (isBoost) {
+                    const firstBx = s.x + 22 + Math.max(0, Math.ceil((visL - (s.x + 22)) / 56)) * 56;
+                    const maxBx = Math.min(s.x + s.w - 20, visR);
+                    if (firstBx < maxBx) {
+                        ctx.strokeStyle = "#06d6a0";
+                        ctx.lineWidth = 1.8;
+                        ctx.beginPath();
+                        for (let bx = firstBx; bx < maxBx; bx += 56) {
+                            for (let k = 0; k < 3; k++) {
+                                const cxv = bx + k * 6;
+                                ctx.moveTo(cxv - 3, s.y + 8);
+                                ctx.lineTo(cxv + 2, s.y + 12);
+                                ctx.lineTo(cxv - 3, s.y + 16);
+                            }
+                        }
+                        ctx.stroke();
+                        ctx.lineWidth = 2.5;
+                    }
                 }
             }
         } else {
@@ -17783,24 +18204,36 @@ class Game {
                 ctx.fill();
                 ctx.stroke();
 
-                ctx.fillStyle = ctx.strokeStyle;
-                ctx.fillRect(s.x + 2, s.y, s.w - 4, isIce || isBoost ? 6 : 4);
+                const hiL = Math.max(s.x + 2, viewMinX);
+                const hiR = Math.min(s.x + s.w - 2, viewMaxX);
+                if (hiR > hiL) {
+                    ctx.fillStyle = ctx.strokeStyle;
+                    ctx.fillRect(hiL, s.y, hiR - hiL, isIce || isBoost ? 6 : 4);
+                }
                 if (isIce) {
-                    ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
-                    ctx.fillRect(s.x + 8, s.y + 1, Math.max(12, s.w - 16), 2);
-                } else if (isBoost) {
-                    ctx.strokeStyle = "#06d6a0";
-                    ctx.lineWidth = 1.8;
-                    ctx.beginPath();
-                    for (let bx = s.x + 22; bx < s.x + s.w - 20; bx += 56) {
-                        for (let k = 0; k < 3; k++) {
-                            const cxv = bx + k * 6;
-                            ctx.moveTo(cxv - 3, s.y + 8);
-                            ctx.lineTo(cxv + 2, s.y + 12);
-                            ctx.lineTo(cxv - 3, s.y + 16);
-                        }
+                    const iceL = Math.max(s.x + 8, viewMinX);
+                    const iceR = Math.min(s.x + s.w - 8, viewMaxX);
+                    if (iceR > iceL) {
+                        ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+                        ctx.fillRect(iceL, s.y + 1, iceR - iceL, 2);
                     }
-                    ctx.stroke();
+                } else if (isBoost) {
+                    const firstBx = s.x + 22 + Math.max(0, Math.ceil((viewMinX - (s.x + 22)) / 56)) * 56;
+                    const maxBx = Math.min(s.x + s.w - 20, viewMaxX);
+                    if (firstBx < maxBx) {
+                        ctx.strokeStyle = "#06d6a0";
+                        ctx.lineWidth = 1.8;
+                        ctx.beginPath();
+                        for (let bx = firstBx; bx < maxBx; bx += 56) {
+                            for (let k = 0; k < 3; k++) {
+                                const cxv = bx + k * 6;
+                                ctx.moveTo(cxv - 3, s.y + 8);
+                                ctx.lineTo(cxv + 2, s.y + 12);
+                                ctx.lineTo(cxv - 3, s.y + 16);
+                            }
+                        }
+                        ctx.stroke();
+                    }
                 }
                 ctx.restore();
             }
@@ -17817,23 +18250,33 @@ class Game {
             }
             for (const s of this.solids) {
                 if (s.isTrollTrapFloor || s.type === "wall") continue;
-                if (s.x + s.w < viewMinX || s.x > viewMaxX) continue;
+                const bL = Math.max(s.x, viewMinX);
+                const bR = Math.min(s.x + s.w, viewMaxX);
+                if (bR <= bL) continue;
                 if (s.y < 11.5 * window.TILE_SIZE || s.y + s.h < 680) continue;
                 const colTop = Math.max(abyssTop - 4, s.y + s.h - 2);
                 const colH = Math.max(0, maxBedrockY - colTop);
                 if (colH <= 0) continue;
                 ctx.fillStyle = "#090d1e";
-                ctx.fillRect(s.x, colTop, s.w, colH);
+                ctx.fillRect(bL, colTop, bR - bL, colH);
                 ctx.strokeStyle = "rgba(0, 242, 254, 0.22)";
                 ctx.lineWidth = 1.5;
                 ctx.beginPath();
-                ctx.moveTo(s.x + 1, colTop);
-                ctx.lineTo(s.x + 1, colTop + colH);
-                ctx.moveTo(s.x + s.w - 1, colTop);
-                ctx.lineTo(s.x + s.w - 1, colTop + colH);
-                for (let sy = colTop + 24; sy < colTop + colH - 12; sy += 38) {
-                    ctx.moveTo(s.x + 10, sy);
-                    ctx.lineTo(s.x + s.w - 10, sy);
+                if (s.x >= viewMinX && s.x <= viewMaxX) {
+                    ctx.moveTo(s.x + 1, colTop);
+                    ctx.lineTo(s.x + 1, colTop + colH);
+                }
+                if (s.x + s.w >= viewMinX && s.x + s.w <= viewMaxX) {
+                    ctx.moveTo(s.x + s.w - 1, colTop);
+                    ctx.lineTo(s.x + s.w - 1, colTop + colH);
+                }
+                const strL = Math.max(s.x + 10, viewMinX);
+                const strR = Math.min(s.x + s.w - 10, viewMaxX);
+                if (strR > strL) {
+                    for (let sy = colTop + 24; sy < colTop + colH - 12; sy += 38) {
+                        ctx.moveTo(strL, sy);
+                        ctx.lineTo(strR, sy);
+                    }
                 }
                 ctx.stroke();
             }
@@ -18038,21 +18481,25 @@ class Game {
             }
         }
 
-        for (const st of this.stalactites) {
-            if (hideOverworldInSub && st.y + st.h < subCutY) continue;
-            if (st.state === "gone" || st.x + st.w < viewMinX || st.x > viewMaxX || st.y + st.h < viewMinY || st.y > viewMaxY) continue;
-            ctx.save();
-            ctx.fillStyle = "#12263a";
-            ctx.strokeStyle = "#00f2fe";
-            ctx.lineWidth = 2;
+        if (this.stalactites && this.stalactites.length > 0) {
+            let hasVisStal = false;
             ctx.beginPath();
-            ctx.moveTo(st.x, st.y);
-            ctx.lineTo(st.x + st.w, st.y);
-            ctx.lineTo(st.x + st.w / 2, st.y + st.h);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-            ctx.restore();
+            for (const st of this.stalactites) {
+                if (hideOverworldInSub && st.y + st.h < subCutY) continue;
+                if (st.state === "gone" || st.x + st.w < viewMinX || st.x > viewMaxX || st.y + st.h < viewMinY || st.y > viewMaxY) continue;
+                hasVisStal = true;
+                ctx.moveTo(st.x, st.y);
+                ctx.lineTo(st.x + st.w, st.y);
+                ctx.lineTo(st.x + st.w / 2, st.y + st.h);
+                ctx.closePath();
+            }
+            if (hasVisStal) {
+                ctx.fillStyle = "#12263a";
+                ctx.strokeStyle = "#00f2fe";
+                ctx.lineWidth = 2;
+                ctx.fill();
+                ctx.stroke();
+            }
         }
 
         for (const saw of this.saws) {
@@ -18225,42 +18672,53 @@ class Game {
             }
         }
 
-        // Draw Coins & Faceted Ancient Emeralds (❖) — vertical culled & shadow-free on lite/balanced
+        // Draw Coins & Faceted Ancient Emeralds (❖) — vertical culled & DPI-crisp sprite-cached
         ctx.save();
         ctx.font = "bold 9px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
+        const coinAnimTickOff = (this.levelTick || 0) * 0.08;
+        const collectibleSprites = this.getCollectibleSprites(allowShadowBlur);
+        const emSpr = collectibleSprites ? collectibleSprites.emerald : null;
+        const crSpr = collectibleSprites ? collectibleSprites.crystal : null;
         for (const c of this.coins) {
             if (hideOverworldInSub && c.y + 24 < subCutY) continue;
             if (c.collected || c.x + 20 < viewMinX || c.x - 20 > viewMaxX || c.y + 24 < viewMinY || c.y - 24 > viewMaxY) continue;
-            const bobY = c.y + Math.sin(c.anim) * 4;
+            const cAnim = (c.anim || 0) + coinAnimTickOff;
+            const bobY = c.y + Math.sin(cAnim) * 4;
             if (c.type === "emerald") {
-                ctx.fillStyle = "#06d6a0";
-                ctx.strokeStyle = "#ffffff";
-                ctx.lineWidth = 1.5;
-                if (allowShadowBlur) {
-                    ctx.shadowColor = "#06d6a0";
-                    ctx.shadowBlur = 12;
-                }
-                ctx.beginPath();
-                ctx.moveTo(c.x, bobY - 16);
-                ctx.lineTo(c.x + 13, bobY);
-                ctx.lineTo(c.x, bobY + 16);
-                ctx.lineTo(c.x - 13, bobY);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
+                if (emSpr) {
+                    const cw = emSpr._cssW || 32;
+                    const ch = emSpr._cssH || 38;
+                    ctx.drawImage(emSpr, c.x - cw / 2, bobY - ch / 2, cw, ch);
+                } else {
+                    ctx.fillStyle = "#06d6a0";
+                    ctx.strokeStyle = "#ffffff";
+                    ctx.lineWidth = 1.5;
+                    if (allowShadowBlur) {
+                        ctx.shadowColor = "#06d6a0";
+                        ctx.shadowBlur = 12;
+                    }
+                    ctx.beginPath();
+                    ctx.moveTo(c.x, bobY - 16);
+                    ctx.lineTo(c.x + 13, bobY);
+                    ctx.lineTo(c.x, bobY + 16);
+                    ctx.lineTo(c.x - 13, bobY);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
 
-                // Inner facet shine
-                if (allowShadowBlur) ctx.shadowBlur = 0;
-                ctx.fillStyle = "#b8f2e6";
-                ctx.beginPath();
-                ctx.moveTo(c.x, bobY - 8);
-                ctx.lineTo(c.x + 6, bobY);
-                ctx.lineTo(c.x, bobY + 8);
-                ctx.lineTo(c.x - 6, bobY);
-                ctx.closePath();
-                ctx.fill();
+                    // Inner facet shine
+                    if (allowShadowBlur) ctx.shadowBlur = 0;
+                    ctx.fillStyle = "#b8f2e6";
+                    ctx.beginPath();
+                    ctx.moveTo(c.x, bobY - 8);
+                    ctx.lineTo(c.x + 6, bobY);
+                    ctx.lineTo(c.x, bobY + 8);
+                    ctx.lineTo(c.x - 6, bobY);
+                    ctx.closePath();
+                    ctx.fill();
+                }
             } else if (c.type === "sub_star") {
                 // ★ Glowing Golden Underground Mission Star (Alt Platform Görev Yıldızı)
                 if (allowShadowBlur) {
@@ -18273,7 +18731,7 @@ class Game {
                 ctx.beginPath();
                 for (let i = 0; i < 10; i++) {
                     const rad = i % 2 === 0 ? 14 : 6.2;
-                    const a = (i * Math.PI) / 5 - Math.PI / 2 + Math.sin(c.anim * 0.7) * 0.12;
+                    const a = (i * Math.PI) / 5 - Math.PI / 2 + Math.sin(cAnim * 0.7) * 0.12;
                     const sx = c.x + Math.cos(a) * rad;
                     const sy = bobY + Math.sin(a) * rad;
                     if (i === 0) ctx.moveTo(sx, sy);
@@ -18282,9 +18740,10 @@ class Game {
                 ctx.closePath();
                 ctx.fill();
                 ctx.stroke();
+                if (allowShadowBlur) ctx.shadowBlur = 0;
             } else if (c.type === "gold_coin") {
                 // Realistic 3D Spinning Golden Coin (cached offscreen sprites with crisp ★)
-                const spinW = Math.max(3.5, Math.abs(Math.cos(c.anim * 1.15)) * 11);
+                const spinW = Math.max(3.5, Math.abs(Math.cos(cAnim * 1.15)) * 11);
                 const sprites = this.getGoldCoinSprites(allowShadowBlur);
                 const bmp = sprites ? (spinW > 5.5 ? sprites.front : sprites.edge) : null;
                 if (bmp && sprites) {
@@ -18317,32 +18776,38 @@ class Game {
                 }
             } else {
                 // Faceted Cyan Blue Crystal (◆) matching HUD & Shop
-                ctx.fillStyle = "#00f2fe";
-                ctx.strokeStyle = "#ffffff";
-                ctx.lineWidth = 1.4;
-                if (allowShadowBlur) {
-                    ctx.shadowColor = "#00f2fe";
-                    ctx.shadowBlur = 10;
-                }
-                ctx.beginPath();
-                ctx.moveTo(c.x, bobY - 11);
-                ctx.lineTo(c.x + 8.5, bobY);
-                ctx.lineTo(c.x, bobY + 11);
-                ctx.lineTo(c.x - 8.5, bobY);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
+                if (crSpr) {
+                    const cw = crSpr._cssW || 24;
+                    const ch = crSpr._cssH || 28;
+                    ctx.drawImage(crSpr, c.x - cw / 2, bobY - ch / 2, cw, ch);
+                } else {
+                    ctx.fillStyle = "#00f2fe";
+                    ctx.strokeStyle = "#ffffff";
+                    ctx.lineWidth = 1.4;
+                    if (allowShadowBlur) {
+                        ctx.shadowColor = "#00f2fe";
+                        ctx.shadowBlur = 10;
+                    }
+                    ctx.beginPath();
+                    ctx.moveTo(c.x, bobY - 11);
+                    ctx.lineTo(c.x + 8.5, bobY);
+                    ctx.lineTo(c.x, bobY + 11);
+                    ctx.lineTo(c.x - 8.5, bobY);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
 
-                // Inner crystal facet shine
-                if (allowShadowBlur) ctx.shadowBlur = 0;
-                ctx.fillStyle = "#d0f8ff";
-                ctx.beginPath();
-                ctx.moveTo(c.x, bobY - 5.5);
-                ctx.lineTo(c.x + 4.2, bobY);
-                ctx.lineTo(c.x, bobY + 5.5);
-                ctx.lineTo(c.x - 4.2, bobY);
-                ctx.closePath();
-                ctx.fill();
+                    // Inner crystal facet shine
+                    if (allowShadowBlur) ctx.shadowBlur = 0;
+                    ctx.fillStyle = "#d0f8ff";
+                    ctx.beginPath();
+                    ctx.moveTo(c.x, bobY - 5.5);
+                    ctx.lineTo(c.x + 4.2, bobY);
+                    ctx.lineTo(c.x, bobY + 5.5);
+                    ctx.lineTo(c.x - 4.2, bobY);
+                    ctx.closePath();
+                    ctx.fill();
+                }
             }
         }
         ctx.restore();
