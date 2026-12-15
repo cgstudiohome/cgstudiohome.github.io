@@ -4768,7 +4768,7 @@ class Game {
                             const fLbl = tv.getActionButtonLabel("fire");
                             return baseSign
                                 .replace(/([:+•\s])A(?=[!:\s)])/g, "$1\u0001")
-                                .replace(/X \/ RT/g, "\u0002")
+                                .replace(/(?:X \/ RT|([:+•\s])X(?=[!:\s)]))/g, (m, p1) => (p1 ? `${p1}\u0002` : "\u0002"))
                                 .replace(/\u0001/g, jLbl)
                                 .replace(/\u0002/g, fLbl);
                         }
@@ -4795,7 +4795,7 @@ class Game {
                     const fLbl = typeof tv.getActionButtonLabel === "function" ? tv.getActionButtonLabel("fire") : "X";
                     return baseSign
                         .replace(/([:+•\s])A(?=[!:\s)])/g, "$1\u0001")
-                        .replace(/X \/ RT/g, "\u0002")
+                        .replace(/(?:X \/ RT|([:+•\s])X(?=[!:\s)]))/g, (m, p1) => (p1 ? `${p1}\u0002` : "\u0002"))
                         .replace(/\u0001/g, jLbl)
                         .replace(/\u0002/g, fLbl);
                 }
