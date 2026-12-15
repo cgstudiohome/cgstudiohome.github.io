@@ -3109,9 +3109,11 @@ class Player {
                     } else if (activeWallDir === -1 && Math.abs(this.x - (s.x + s.w)) <= 8) {
                         wallTopY = Math.min(wallTopY, s.y);
                     }
-                    const gap = activeWallDir === 1 ? (this.x - (s.x + s.w)) : (s.x - (this.x + this.w));
-                    if (gap >= 10 && gap <= 220) {
-                        hasOppositeWall = true;
+                    if (s.h >= 100) {
+                        const gap = activeWallDir === 1 ? (this.x - (s.x + s.w)) : (s.x - (this.x + this.w));
+                        if (gap >= 10 && gap <= 220) {
+                            hasOppositeWall = true;
+                        }
                     }
                 }
                 const pressingTowardWall = (activeWallDir === 1 && (input.right || recentTowardWall))
@@ -3168,17 +3170,9 @@ class Player {
             }
         }
 
-        const isIrPulseJump = Boolean(
-            tvRemoteAssist && tvMod && (
-                tvMod._remoteTransport === "tv_ir_pulse" ||
-                (tvMod._lastJumpPressDurMs > 0 && tvMod._lastJumpPressDurMs < 120)
-            )
-        );
         if (!input.jumpHeld && (this.springBoostTimer || 0) <= 0) {
             if (!tvRemoteAssist && this.vy * gravDir < -5.0) {
                 this.vy *= 0.75;
-            } else if (tvRemoteAssist && !isIrPulseJump && this.vy * gravDir < -8.5) {
-                this.vy *= 0.88;
             }
         }
         if (tvRemoteAssist && downHeld && !this.onGround && !this.isGroundSlamming && this.vy * gravDir < -2.0) {
