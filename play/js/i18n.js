@@ -8013,123 +8013,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.19" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.20" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "💡 v1.8.19 — Bölüm 1 Rehberi, Temiz Tabelalar & 17 Boss Netliği",
-        "subtitle": "1. Bölümdeki rehber balonları gerçek nesnelere hizalandı; tüm tabelalar, Boss can bilgileri ve 9 dil eksiksiz düzenlendi!",
+        "title": "⚡ v1.8.20 — Tüm 200 Bölümde Akıcı 60 FPS & Sıfır Görüntü Kaybı",
+        "subtitle": "Rüzgar, yerçekimi, lav, karanlık mağara, yeraltı asansörleri ve tüm Boss savaşları görüntü netliği hiç düşmeden süper akıcı hale getirildi!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🚩", "title": "Tam Yerinde Bölüm 1 Rehber Balonları", "desc": "Trambolin ve Kayıt Bayrağı ipuçları ayrıldı; asansör, düşman, [?] kutuları, duvar zıplama ve portal balonları tam gerçek noktalarında çıkar." },
-            { "icon": "🎮", "title": "Cihaza Özel Akıllı İpuçları (9 Dil)", "desc": "Telefon, Tablet, Gamepad (özel tuşlarınız dahil), TV Kumandası ve PC Klavyesi artık her zaman kendi tuşlarınızı gösterir." },
-            { "icon": "🪧", "title": "Kesiksiz Tabelalar & Temiz Bölüm 1 Yerleşimi", "desc": "Yüzlerce bölüm başı tabelasında kelime ortasından kesilmeler giderildi; 1. Bölüm tabelaları kutu ve basamakların önünü kapatmayacak şekilde taşındı." },
-            { "icon": "⚔️", "title": "17 Boss Canı & Bölüm 38 Işınlanma Uyumu", "desc": "Bölüm 15'ten 95'e kadar tüm Boss açıklamaları gerçek savaş canlarıyla eşitlendi ve Bölüm 38'e ışınlanma kapıları eklendi." },
-            { "icon": "🌍", "title": "Eksiksiz 9 Dil & Kontrol Koruması", "desc": "Trol sürpriz mesajları dahil tüm yazılar 9 dile eksiksiz çevrildi; tüm kontrol ve fizik dengeleri birebir korundu." }
+            { "icon": "⚡", "title": "200 Bölümün Tamamında Akıcı 60 FPS", "desc": "Bölüm 5–7 rüzgar ve yerçekimi alanları, Öte Evren karanlık mağaraları, lav bölgeleri ve tüm 200 bölümde takılmalar kökten temizlendi." },
+            { "icon": "💎", "title": "Sıfır Görüntü Kaybıyla Hızlandırma", "desc": "Çözünürlük ve görsel keskinlik korunarak tabelalar, rehber balonları, gizem kutuları ve efektler çok daha hızlı işleniyor." },
+            { "icon": "⚔️", "title": "Akıcı Boss Savaşları & Yeraltı Asansörleri", "desc": "Yoğun Boss arenaları, tipi/kar efektleri ve yeraltı asansörlü bonus odalarda kare düşüşleri giderildi." },
+            { "icon": "📱", "title": "Android TV & Telefon Oyun Kolu Uyumu", "desc": "Aynı Wi-Fi üzerinde telefon kumandası bağlantısı gereksiz kontrollerden arındırıldı; TV, Gamepad ve dokunmatik tepkiler keskinleşti." },
+            { "icon": "🎯", "title": "Tüm Kontrol Tipleri %100 Korundu", "desc": "Bluetooth TV Kumandası, IR Kumanda, Gamepad, Telefon Kolu, Dokunmatik ve Klavye kontrolleri aynı akışla eksiksiz çalışır." }
         ]
     },
     "en": {
-        "title": "💡 v1.8.19 — Stage 1 Guide Polish, Clean Signs & Boss Clarity",
-        "subtitle": "Aligned Stage 1 speech bubbles to exact level objects, fixed sign cut-offs, synced 17 Boss HP descriptions, and verified all 9 languages!",
+        "title": "⚡ v1.8.20 — Smooth 60 FPS Across All 200 Stages (Zero Quality Loss)",
+        "subtitle": "Wind, gravity, lava, dark caves, underground elevators, and every Boss battle now run silky-smooth with full visual sharpness!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🚩", "title": "Accurate Stage 1 Guide Balloons", "desc": "Separated Trampoline and Flag Checkpoint hints so every tip—elevator, enemy, [?] blocks, wall-bounce, and portal—appears at the exact spot." },
-            { "icon": "🎮", "title": "Device-Aware Control Hints (9 Languages)", "desc": "Touch screens, Gamepads (including your custom bindings), TV Remotes, and PC Keyboards now always show matching button prompts." },
-            { "icon": "🪧", "title": "Clean Whole-Word Signs & Better Placement", "desc": "Eliminated mid-word cut-offs across nearly 100 in-level signs and repositioned Stage 1 signs cleanly ahead of blocks and stairs." },
-            { "icon": "⚔️", "title": "Synced 17 Boss Descriptions & Stage 38 Portals", "desc": "Updated Boss health descriptions from Stages 15 to 95 to match real arena health, and activated warp portals in Stage 38." },
-            { "icon": "🌍", "title": "Complete 9-Language Parity & Untouched Controls", "desc": "Translated missing Troll Mode popups across all 9 languages while keeping every controller and physics feel 100% intact." }
+            { "icon": "⚡", "title": "Silky-Smooth 60 FPS in All 200 Stages", "desc": "Eliminated sudden drops in Stage 5–7 wind and gravity zones, Beyondverse dark caves, lava pits, and action-packed worlds." },
+            { "icon": "💎", "title": "Zero Visual Compromise", "desc": "Full screen resolution and crisp particle details stay intact while signs, guide balloons, mystery blocks, and effects run much faster." },
+            { "icon": "⚔️", "title": "Faster Boss Arenas & Bonus Elevators", "desc": "Cleared frame stutters during intense Boss fights, blizzard effects, and brick-lined underground elevator chambers." },
+            { "icon": "📱", "title": "Crisp Android TV & Phone Controller Sync", "desc": "Streamlined background connection checks on Wi-Fi so Phone Controller and Android TV gameplay stay responsive and steady." },
+            { "icon": "🎯", "title": "All 6 Controller Modes Preserved", "desc": "Bluetooth TV Remote, IR Remote, Gamepad, Phone Controller, Touch, and Keyboard feel and bindings remain 100% untouched." }
         ]
     },
     "ko": {
-        "title": "💡 v1.8.19 — 1단계 가이드 정렬, 깔끔한 표지판 & 보스 정보 개선",
-        "subtitle": "1단계 말풍선 위치를 실제 오브젝트에 맞추고, 잘린 표지판과 17개 보스 체력 안내, 9개 언어 번역을 완벽하게 정리했습니다!",
+        "title": "⚡ v1.8.20 — 전 200개 스테이지 부드러운 60 FPS (화질 저하 없음)",
+        "subtitle": "바람, 중력, 용암, 어두운 동굴, 지하 엘리베이터, 보스전까지 선명한 화질을 유지한 채 훨씬 쾌적해졌습니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🚩", "title": "정확한 위치의 1단계 가이드 말풍선", "desc": "트램펄린과 체크포인트 깃발 안내를 분리해 엘리베이터·적·[?] 상자·벽 점프·포털 힌트가 제 위치에서 표시됩니다." },
-            { "icon": "🎮", "title": "기기 맞춤형 조작 힌트 (9개 언어)", "desc": "터치·게임패드(커스텀 키 포함)·TV 리모컨·키보드 환경에 맞는 정확한 조작 버튼 안내가 자동 표시됩니다." },
-            { "icon": "🪧", "title": "단어 잘림 없는 깔끔한 표지판", "desc": "단어 중간에서 잘리던 스테이지 표지판을 정리하고, 1단계 표지판을 상자와 계단 앞으로 재배치했습니다." },
-            { "icon": "⚔️", "title": "17개 보스 체력 일치 & 38단계 포털 추가", "desc": "15~95단계 보스 설명의 체력 수치를 실제 전투와 맞추고 38단계 워프 포털을 활성화했습니다." },
-            { "icon": "🌍", "title": "9개 언어 완전 번역 & 기존 조작 유지", "desc": "트롤 모드 깜짝 메시지까지 9개 언어로 완성했으며 모든 컨트롤러와 물리 감각은 그대로 유지됩니다." }
+            { "icon": "⚡", "title": "전 200개 스테이지 60 FPS 최적화", "desc": "5~7단계 바람·중력 구역, 비욘드버스 어두운 동굴, 용암 지대 등 전 구간의 프레임 드롭을 개선했습니다." },
+            { "icon": "💎", "title": "선명한 화질 100% 유지", "desc": "해상도와 효과를 낮추지 않고도 표지판, 가이드 말풍선, 미스터리 상자와 이펙트가 훨씬 빠르게 동작합니다." },
+            { "icon": "⚔️", "title": "쾌적한 보스전 & 지하 엘리베이터", "desc": "화려한 보스전과 눈보라 효과, 지하 보너스 방에서도 끊김 없는 전투를 즐기세요." },
+            { "icon": "📱", "title": "Android TV 및 스마트폰 패드 안정화", "desc": "같은 Wi-Fi에서 스마트폰 컨트롤러 연결 부하를 줄여 더욱 즉각적인 조작감을 제공합니다." },
+            { "icon": "🎯", "title": "모든 조작 방식 그대로 유지", "desc": "블루투스/IR TV 리모컨, 게임패드, 스마트폰 패드, 터치, 키보드 조작감이 100% 동일하게 보존됩니다." }
         ]
     },
     "ja": {
-        "title": "💡 v1.8.19 — ステージ1ガイド位置調整・看板＆ボス表記修正",
-        "subtitle": "ステージ1のガイド吹き出しを実際の配置に合わせ、途切れた看板や17体のボスHP表記、9言語対応を丁寧に整えました！",
+        "title": "⚡ v1.8.20 — 全200ステージ滑らか60FPS＆画質そのまま高速化",
+        "subtitle": "風・重力・溶岩・暗闇ステージや地下エレベーター、ボス戦まで美しい画質のまま超快適に生まれ変わりました！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🚩", "title": "正確な位置で出るステージ1ガイド", "desc": "トランポリンと旗の中間地点の案内を分離し、エレベーター・敵・[?]ブロック・壁キック・ポータルが正しい場所で案内されます。" },
-            { "icon": "🎮", "title": "デバイス別コントロール案内（9言語）", "desc": "タッチ操作・ゲームパッド（自由配置反映）・TVリモコン・PCキーボードに合わせ、常に適切なボタン案内を表示します。" },
-            { "icon": "🪧", "title": "文字切れのない看板＆見やすい配置", "desc": "約100ステージの途中で切れていた看板を単語単位で綺麗に整え、ステージ1の看板もブロックや階段の前に移動しました。" },
-            { "icon": "⚔️", "title": "17体のボスHP表記同期＆ステージ38ワープ", "desc": "ステージ15〜95のボス説明のHP表記を実際の数値に揃え、ステージ38にワープポータルを追加しました。" },
-            { "icon": "🌍", "title": "9言語完全対応＆操作感そのまま", "desc": "トロールモードの演出文言も全9言語に翻訳し、各コントローラーの操作性や挙動は一切変えずそのまま保護しています。" }
+            { "icon": "⚡", "title": "全200ステージで安定した60FPS", "desc": "ステージ5〜7の風・重力ゾーン、ビヨンドバースの暗闇、溶岩エリアでの処理落ちを根本から解消しました。" },
+            { "icon": "💎", "title": "画質劣化ゼロのスピードアップ", "desc": "解像度やエフェクトの鮮やかさを保ったまま、看板・ガイド吹き出し・ハテナボックス描画を大幅に軽量化。" },
+            { "icon": "⚔️", "title": "ボス戦＆地下エレベーターも軽快", "desc": "激しいボス戦や吹雪エフェクト、地下ボーナス部屋の動作が一段とスムーズになりました。" },
+            { "icon": "📱", "title": "Android TV＆スマホパッド快適連携", "desc": "Wi-Fi接続中の通信負荷を抑え、Android TVとスマホコントローラーの応答性をさらに高めました。" },
+            { "icon": "🎯", "title": "全6種類の操作方式をそのまま保護", "desc": "Bluetooth/IRリモコン、ゲームパッド、スマホパッド、タッチ、キーボードの操作感は一切変更せず維持しています。" }
         ]
     },
     "zh": {
-        "title": "💡 v1.8.19 — 第 1 关引导对齐、完整路牌与 Boss 信息校准",
-        "subtitle": "将第 1 关气泡引导精准对齐真实场景机关，修复截断路牌与 17 个 Boss 血量描述，并补全 9 种语言本地化！",
+        "title": "⚡ v1.8.20 — 全 200 关丝滑 60 帧，画质零妥协",
+        "subtitle": "风区、重力区、岩浆、黑暗洞穴、地下电梯与全部 Boss 战都在保持高清画质的同时大幅提速！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🚩", "title": "精准对齐的第 1 关气泡提示", "desc": "拆分弹跳垫与存档旗帜提示，让电梯、敌人、[?] 宝箱、蹬墙跳与传送门提示都在准确位置出现。" },
-            { "icon": "🎮", "title": "智能匹配设备的操作提示（9 种语言）", "desc": "手机触屏、手柄（含自定义按键）、电视遥控与电脑键盘都会显示对应的按键指引。" },
-            { "icon": "🪧", "title": "告别断词的路牌与更佳摆放", "desc": "修复近百个关卡路牌的断句截断，并将第 1 关路牌移至方块与台阶前方更显眼的位置。" },
-            { "icon": "⚔️", "title": "校准 17 位 Boss 血量与第 38 关传送门", "desc": "同步第 15 至 95 关 Boss 描述中的真实血量数值，并为第 38 关正式启用空间传送门。" },
-            { "icon": "🌍", "title": "9 种语言无遗漏且手感零改动", "desc": "补齐恶搞模式提示语的 9 国语言翻译，所有控制器与物理手感保持完全稳定不变。" }
+            { "icon": "⚡", "title": "全 200 关稳定畅享 60 帧", "desc": "彻底改善第 5–7 关风区与重力区、异界黑暗洞穴、岩浆陷阱及高密度场景的掉帧问题。" },
+            { "icon": "💎", "title": "高清画质 100% 保留", "desc": "不降低分辨率也不牺牲特效细节，让路牌、气泡引导、问号宝箱与粒子效果运行更快更省力。" },
+            { "icon": "⚔️", "title": "Boss 大战与地下电梯更顺滑", "desc": "优化激战 Boss 舞台、暴雪特效与砖墙地下奖励密室的流畅度，出招躲避更跟手。" },
+            { "icon": "📱", "title": "Android TV 与手机手柄稳定同步", "desc": "精简局域网连接时的后台检测，让手机遥控手柄与电视画面配合更加稳健跟手。" },
+            { "icon": "🎯", "title": "全面保留 6 种操控体验", "desc": "蓝牙/红外电视遥控器、游戏手柄、手机手柄、触屏与键盘的原有手感与按键设置完全不变。" }
         ]
     },
     "ru": {
-        "title": "💡 v1.8.19 — Точные подсказки 1-го уровня, таблички и боссы",
-        "subtitle": "Подсказки на 1-м уровне привязаны к реальным объектам, исправлены обрезанные таблички, описания 17 боссов и переводы на 9 языках!",
+        "title": "⚡ v1.8.20 — Плавные 60 FPS во всех 200 уровнях без потери графики",
+        "subtitle": "Зоны ветра и гравитации, лава, тёмные пещеры, подземные лифты и все битвы с боссами стали максимально плавными при полной чёткости!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🚩", "title": "Точные подсказки на 1-м уровне", "desc": "Подсказки про батут и флаг сохранения разделены — советы про лифт, врага, блоки [?], отскок и портал теперь появляются строго на своих местах." },
-            { "icon": "🎮", "title": "Умные подсказки под ваше устройство (9 языков)", "desc": "Сенсор, геймпад (включая вашу раскладку), пульт ТВ и клавиатура ПК теперь показывают только актуальные кнопки." },
-            { "icon": "🪧", "title": "Аккуратные таблички без обрывов слов", "desc": "Исправлена обрезка слов на табличках почти в 100 уровнях, а таблички 1-го уровня сдвинуты перед блоками и ступенями." },
-            { "icon": "⚔️", "title": "Точное ХП 17 боссов и телепорты на 38-м уровне", "desc": "Описания боссов с 15-го по 95-й уровень теперь совпадают с их реальным здоровьем, а на 38-м уровне работают телепорты." },
-            { "icon": "🌍", "title": "Полный перевод на 9 языков без изменения физики", "desc": "Переведены недостающие сообщения тролль-режима на все 9 языков; все контроллеры и физика сохранены без изменений." }
+            { "icon": "⚡", "title": "Стабильные 60 FPS во всех 200 уровнях", "desc": "Устранены просадки в зонах ветра и гравитации (уровни 5–7), тёмных пещерах Запределья и лавовых аренах." },
+            { "icon": "💎", "title": "Ускорение без потери качества", "desc": "Чёткость экрана и яркие эффекты полностью сохранены, а таблички, подсказки и блоки [?] работают заметно быстрее." },
+            { "icon": "⚔️", "title": "Плавные боссы и подземные лифты", "desc": "Убраны подтормаживания в битвах с боссами, во время метелей и в кирпичных бонусных комнатах под землёй." },
+            { "icon": "📱", "title": "Стабильность Android TV и контроллера на телефоне", "desc": "Снижена фоновая нагрузка на сеть при игре через телефон-геймпад по Wi-Fi для чёткого отклика." },
+            { "icon": "🎯", "title": "Все 6 способов управления сохранены", "desc": "Bluetooth и ИК-пульт ТВ, геймпад, телефон-контроллер, сенсор и клавиатура работают абсолютно так же, как раньше." }
         ]
     },
     "it": {
-        "title": "💡 v1.8.19 — Guida Livello 1 Precisa, Cartelli & Boss Allineati",
-        "subtitle": "Fumetti del Livello 1 allineati agli oggetti reali, cartelli leggibili senza tagli, 17 descrizioni Boss corrette e 9 lingue complete!",
+        "title": "⚡ v1.8.20 — 60 FPS Fluidi in Tutti i 200 Livelli Senza Perdite Visive",
+        "subtitle": "Vento, gravità, lava, grotte buie, ascensori sotterranei e ogni scontro Boss ora girano fluidissimi mantenendo tutta la nitidezza!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🚩", "title": "Fumetti Guida Precisi al Livello 1", "desc": "Separati gli avvisi di Trampolino e Bandiera Checkpoint: ascensore, nemico, blocchi [?], salto sul muro e portale appaiono esattamente al punto giusto." },
-            { "icon": "🎮", "title": "Comandi Adattivi per Ogni Dispositivo (9 Lingue)", "desc": "Touch, Gamepad (inclusi i tasti personalizzati), Telecomando TV e Tastiera PC mostrano sempre i comandi corretti." },
-            { "icon": "🪧", "title": "Cartelli Interi e Posizionamento Migliorato", "desc": "Eliminati i tagli a metà parola in quasi 100 livelli e spostati i cartelli del Livello 1 davanti a blocchi e scalini." },
-            { "icon": "⚔️", "title": "Vita Boss Sincronizzata & Portali al Livello 38", "desc": "Allineate le descrizioni di 17 Boss (Livelli 15–95) alla loro vera salute e attivati i portali di teletrasporto al Livello 38." },
-            { "icon": "🌍", "title": "Copertura Totale in 9 Lingue & Controlli Intatti", "desc": "Completate le traduzioni mancanti della modalità Troll in tutte le 9 lingue mantenendo controlli e fisica invariati al 100%." }
+            { "icon": "⚡", "title": "60 FPS Costanti in Tutti i 200 Livelli", "desc": "Eliminati i cali di fluidità nelle zone vento e gravità (Livelli 5–7), nelle grotte oscure Oltreverso e nelle aree di lava." },
+            { "icon": "💎", "title": "Massima Velocità, Zero Compromessi Grafici", "desc": "Risoluzione ed effetti restano nitidi al 100% mentre cartelli, fumetti guida, blocchi [?] e particelle scorrono velocissimi." },
+            { "icon": "⚔️", "title": "Boss Arena e Ascensori Sottobosco Più Scattanti", "desc": "Risolti i rallentamenti durante gli scontri con i Boss, le bufere di neve e le stanze bonus sotterranee." },
+            { "icon": "📱", "title": "Sincronia Perfetta tra Android TV e Controller Telefono", "desc": "Ottimizzata la stabilità di connessione su Wi-Fi per comandi pronti e senza interruzioni su ogni schermo." },
+            { "icon": "🎯", "title": "Tutti i 6 Sistemi di Controllo Intatti", "desc": "Telecomando TV Bluetooth/IR, Gamepad, Controller Telefono, Touch e Tastiera mantengono esattamente la stessa risposta." }
         ]
     },
     "es": {
-        "title": "💡 v1.8.19 — Guía del Nivel 1 Alineada, Carteles y Jefes Claros",
-        "subtitle": "Alineamos las burbujas del Nivel 1 con los objetos reales, limpiamos carteles cortados, sincronizamos 17 Jefes y revisamos los 9 idiomas!",
+        "title": "⚡ v1.8.20 — 60 FPS Fluidos en los 200 Niveles Sin Perder Nitidez",
+        "subtitle": "Zonas de viento, gravedad, lava, cuevas oscuras, ascensores y todos los Jefes ahora funcionan súper fluidos conservando toda su calidad!",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🚩", "title": "Burbujas Exactas en el Nivel 1", "desc": "Separamos los avisos del Trampolín y la Bandera Checkpoint para que cada pista (ascensor, enemigo, bloques [?], muro y portal) salga en su sitio exacto." },
-            { "icon": "🎮", "title": "Consejos Adaptados a Tu Control (9 Idiomas)", "desc": "Pantalla táctil, Gamepad (con tus botones personalizados), Mando TV y Teclado PC siempre muestran los botones que estás usando." },
-            { "icon": "🪧", "title": "Carteles Sin Cortes y Mejor Ubicados", "desc": "Corregimos palabras cortadas en casi 100 carteles y adelantamos los carteles del Nivel 1 frente a bloques y escalones." },
-            { "icon": "⚔️", "title": "Vida Exacta de 17 Jefes y Portales en Nivel 38", "desc": "Actualizamos la salud mostrada en las descripciones de los Jefes (Niveles 15–95) y activamos los portales del Nivel 38." },
-            { "icon": "🌍", "title": "9 Idiomas Completos y Controles Intactos", "desc": "Tradujimos textos faltantes del Modo Troll a los 9 idiomas manteniendo intacta toda la física y respuesta de los controles." }
+            { "icon": "⚡", "title": "60 FPS Suaves en los 200 Niveles", "desc": "Eliminamos las caídas en zonas de viento y gravedad (Niveles 5–7), cuevas oscuras del Más Allá y escenarios con lava." },
+            { "icon": "💎", "title": "Más Velocidad Sin Bajar Calidad Visual", "desc": "La nitidez y los efectos siguen intactos mientras carteles, burbujas guía, bloques [?] y partículas rinden mucho más rápido." },
+            { "icon": "⚔️", "title": "Combates Contra Jefes y Ascensores Más Ágiles", "desc": "Adiós a los tirones en batallas contra Jefes, efectos de ventisca y salas subterráneas de ladrillo." },
+            { "icon": "📱", "title": "Conexión Fluida en Android TV y Mando del Teléfono", "desc": "Aligeramos las comprobaciones en segundo plano por Wi-Fi para disfrutar de una respuesta estable y precisa." },
+            { "icon": "🎯", "title": "Los 6 Controles 100% Intactos", "desc": "Mando TV Bluetooth/IR, Gamepad, Mando en Teléfono, Táctil y Teclado conservan exactamente la misma respuesta." }
         ]
     },
     "fr": {
-        "title": "💡 v1.8.19 — Guide Niveau 1 Calé, Panneaux & Boss Cohérents",
-        "subtitle": "Bulles d'aide du Niveau 1 alignées sur les vrais objets, panneaux sans coupure, 17 descriptions de Boss exactes et 9 langues complètes !",
+        "title": "⚡ v1.8.20 — 60 FPS Fluides sur les 200 Niveaux Sans Perte Visuelle",
+        "subtitle": "Vent, gravité, lave, grottes sombres, ascenseurs souterrains et tous les combats de Boss tournent désormais à pleine fluidité et netteté !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🚩", "title": "Bulles d'Aide Précises au Niveau 1", "desc": "Les indices du Tremplin et du Drapeau Checkpoint sont séparés : ascenseur, ennemi, blocs [?], saut mural et portail s'affichent au bon endroit." },
-            { "icon": "🎮", "title": "Indications Adaptées à Votre Contrôle (9 Langues)", "desc": "Écran tactile, Manette (touches personnalisées incluses), Télécommande TV et Clavier PC affichent désormais toujours vos vraies touches." },
-            { "icon": "🪧", "title": "Panneaux Lisibles Sans Mots Coupés", "desc": "Suppression des coupures en plein mot sur près de 100 panneaux et repositionnement clair devant les blocs et marches du Niveau 1." },
-            { "icon": "⚔️", "title": "PV Exacts de 17 Boss & Portails au Niveau 38", "desc": "Les descriptions de 17 Boss (Niveaux 15 à 95) reflètent leur vraie vie et les portails de téléportation du Niveau 38 sont actifs." },
-            { "icon": "🌍", "title": "9 Langues Complètes & Contrôles Préservés", "desc": "Traduction complète des messages du Mode Troll dans les 9 langues tout en gardant contrôles et physique inchangés à 100%." }
+            { "icon": "⚡", "title": "60 FPS Fluides sur Tous les 200 Niveaux", "desc": "Suppression des ralentissements dans les zones de vent et gravité (Niveaux 5–7), grottes sombres et bassins de lave." },
+            { "icon": "💎", "title": "Accélération Sans Aucun Compromis Visuel", "desc": "La finesse d'image et les effets restent intacts tandis que panneaux, bulles d'aide et blocs [?] s'affichent bien plus vite." },
+            { "icon": "⚔️", "title": "Boss & Salles Souterraines Plus Réactifs", "desc": "Fluidité renforcée lors des affrontements contre les Boss, tempêtes de neige et bonus souterrains." },
+            { "icon": "📱", "title": "Confort Optimal sur Android TV & Manette Téléphone", "desc": "Allègement des vérifications Wi-Fi en arrière-plan pour un pilotage toujours vif sur grand écran." },
+            { "icon": "🎯", "title": "Les 6 Modes de Contrôle Préservés à 100%", "desc": "Télécommande TV Bluetooth/IR, Manette, Manette Téléphone, Tactile et Clavier gardent exactement le même ressenti." }
         ]
     }
 };
