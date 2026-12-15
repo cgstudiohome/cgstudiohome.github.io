@@ -536,8 +536,8 @@
                             <span id="settings-tv-assist-label">🎯 TV Kumanda Modu</span>
                             <strong id="settings-tv-assist-text" class="settings-badge-status status-fps">AKILLI YAYLI ZIPLAMA ↻</strong>
                         </button>
-                        <button id="btn-toggle-gamepad-ab" class="settings-row-btn" type="button" title="Nintendo Switch / 8BitDo veya Standart Xbox/PS A/B Tuş Düzeni">
-                            <span id="settings-gamepad-ab-label">🎮 Gamepad Tuş Düzeni</span>
+                        <button id="btn-toggle-gamepad-ab" class="settings-row-btn" type="button" title="Gamepad Tuş Düzeni &amp; Özel Atama">
+                            <span id="settings-gamepad-ab-label">🎮 Gamepad Tuş Düzeni &amp; Atama</span>
                             <strong id="settings-gamepad-ab-text" class="settings-badge-status status-fps">OTOMATİK ↻</strong>
                         </button>
                         <button id="btn-settings-tv-pad" class="settings-row-btn tv-only-row" type="button">
@@ -602,7 +602,7 @@
                         AYARLARI KAYDET VE DÖN ✓
                     </button>
                 </div>
-                <button id="settings-version-badge" type="button" class="settings-version-badge" title="Yüklü Sürüm & Profil">v1.8.16 (93)</button>
+                <button id="settings-version-badge" type="button" class="settings-version-badge" title="Yüklü Sürüm & Profil">v1.8.17 (94)</button>
             </div>
         </div>
 
@@ -1327,6 +1327,52 @@
                 <div id="tv-pad-wifi-notice" class="tv-wifi-notice" role="note">
                     <span class="tv-wifi-badge">📺 ⇄ 📶 Wi-Fi ⇄ 📱</span>
                     <span id="tv-pad-wifi-text">En hızlı ve gecikmesiz kontrol için TV ile telefonun aynı Wi-Fi ağında olması önerilir (farklı ağ veya mobil veride yedek bağlantı çalışabilir, hafif gecikme olabilir).</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🎮 Custom Gamepad Button Remapping & Presets Modal (9 Languages, Menu-Safe) -->
+        <div id="screen-gamepad-remap" class="overlay-screen hidden" style="z-index: 9526;">
+            <div class="modal-card gp-remap-card">
+                <button id="btn-close-gp-remap-x" class="modal-close-x" type="button" title="Kapat (ESC)">✕</button>
+                <h2 id="gp-remap-title" class="gp-remap-title">🎮 Gamepad Tuş Atama &amp; Düzen</h2>
+                <p id="gp-remap-sub" class="gp-remap-sub">Hazır bir düzen seçin veya herhangi bir eylemi seçip Gamepad üzerindeki yeni tuşa basın.</p>
+
+                <div class="gp-remap-presets">
+                    <button id="btn-gp-preset-auto" class="gp-remap-preset-btn" type="button">🔄 Otomatik</button>
+                    <button id="btn-gp-preset-standard" class="gp-remap-preset-btn" type="button">🎮 Standart (Xbox/PS)</button>
+                    <button id="btn-gp-preset-nintendo" class="gp-remap-preset-btn" type="button">🕹️ Nintendo B↔A</button>
+                </div>
+
+                <div id="gp-remap-list" class="gp-remap-list">
+                    <button id="btn-gp-bind-jump" class="gp-remap-row-btn" data-gp-action="jump" type="button">
+                        <span id="gp-act-label-jump">🦘 Zıplama (Basılı: Yüksek)</span>
+                        <strong id="gp-act-key-jump" class="gp-remap-key-pill">A</strong>
+                    </button>
+                    <button id="btn-gp-bind-fire" class="gp-remap-row-btn" data-gp-action="fire" type="button">
+                        <span id="gp-act-label-fire">🔥 Ateş Etme</span>
+                        <strong id="gp-act-key-fire" class="gp-remap-key-pill">X</strong>
+                    </button>
+                    <button id="btn-gp-bind-dash" class="gp-remap-row-btn" data-gp-action="dash" type="button">
+                        <span id="gp-act-label-dash">⚡ Faz Atılması (Dash)</span>
+                        <strong id="gp-act-key-dash" class="gp-remap-key-pill">B</strong>
+                    </button>
+                    <button id="btn-gp-bind-slam" class="gp-remap-row-btn" data-gp-action="slam" type="button">
+                        <span id="gp-act-label-slam">💥 Zemin Darbesi</span>
+                        <strong id="gp-act-key-slam" class="gp-remap-key-pill">L1</strong>
+                    </button>
+                    <button id="btn-gp-bind-slow" class="gp-remap-row-btn" data-gp-action="slow" type="button">
+                        <span id="gp-act-label-slow">⏱️ Krono-Fren (Zaman)</span>
+                        <strong id="gp-act-key-slow" class="gp-remap-key-pill">Y</strong>
+                    </button>
+                </div>
+
+                <div id="gp-remap-status-hint" class="gp-remap-status">💡 Değiştirmek istediğiniz eylemin üstüne tıklayın; çakışan tuş otomatik yer değiştirir.</div>
+                <div id="gp-remap-menu-safe-note" class="gp-remap-safe-note">🛡️ Güvenlik: Menü Onay/Geri, Yön ve Duraklatma tuşları kilitlenmeye karşı sabit korunur.</div>
+
+                <div class="gp-remap-footer">
+                    <button id="btn-gp-remap-reset" class="secondary-btn" type="button">↺ Varsayılana Sıfırla</button>
+                    <button id="btn-close-gp-remap" class="primary-btn" type="button">KAYDET VE KAPAT ✓</button>
                 </div>
             </div>
         </div>
