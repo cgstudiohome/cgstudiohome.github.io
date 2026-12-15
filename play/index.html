@@ -602,7 +602,7 @@
                         AYARLARI KAYDET VE DÖN ✓
                     </button>
                 </div>
-                <button id="settings-version-badge" type="button" class="settings-version-badge" title="Yüklü Sürüm & Profil">v1.8.20 (97)</button>
+                <button id="settings-version-badge" type="button" class="settings-version-badge" title="Yüklü Sürüm & Profil">v1.8.21 (98)</button>
             </div>
         </div>
 
@@ -849,6 +849,32 @@
                         📖 Gizlilik Politikasını İncele
                     </button>
                 </div>
+            </div>
+        </div>
+
+        <!-- First-Run Phone Touch Controls Calibration Modal (Live Bottom Preview) -->
+        <div id="touch-cal-backdrop" class="hidden" aria-hidden="true"></div>
+        <div id="screen-touch-calibrate" class="overlay-screen hidden" style="z-index: 9996;">
+            <div class="touch-cal-card">
+                <div class="touch-cal-head">
+                    <div class="touch-cal-head-left">
+                        <span class="touch-cal-anim-badge" aria-hidden="true">👆↔️</span>
+                        <h2 id="touch-cal-title">Ekran Tuş Boyutunu Ayarla</h2>
+                    </div>
+                    <strong id="touch-cal-val" class="mpad-size-badge">100%</strong>
+                </div>
+                <p id="touch-cal-desc">Alttaki yön ve ateş tuşlarına dokunup ekranınıza en rahat ebatı şimdi seçin:</p>
+                <div class="touch-cal-slider-row">
+                    <input id="touch-cal-slider" class="mpad-size-slider" type="range" min="100" max="155" step="5" value="100" aria-label="Touch Buttons Size" />
+                </div>
+                <div class="touch-cal-presets">
+                    <button type="button" class="touch-cal-preset-btn active" data-scale="100">%100</button>
+                    <button type="button" class="touch-cal-preset-btn" data-scale="120">%120</button>
+                    <button type="button" class="touch-cal-preset-btn" data-scale="140">%140</button>
+                    <button type="button" class="touch-cal-preset-btn" data-scale="155">%155</button>
+                </div>
+                <div id="touch-cal-settings-note">⚙️ Bu boyutu daha sonra dilediğiniz zaman Ayarlar menüsünden tekrar değiştirebilirsiniz.</div>
+                <button id="btn-touch-cal-save" type="button" class="primary-btn">✓ Boyutu Kaydet ve Devam Et</button>
             </div>
         </div>
 
