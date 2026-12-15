@@ -2946,6 +2946,83 @@
                 es: "🎛️ Botones guardados al {pct}%! Puedes cambiarlo en Ajustes.",
                 fr: "🎛️ Touches réglées à {pct}% ! Modifiable dans les Paramètres.",
                 it: "🎛️ Tasti salvati al {pct}%! Modificabili dalle Impostazioni."
+            },
+            splashBadge: {
+                tr: "⚡ 120 FPS ULTRA AKICI SİBER-PLATFORM MOTORU",
+                en: "⚡ 120 FPS ULTRA-SMOOTH CYBER PLATFORM ENGINE",
+                ko: "⚡ 120 FPS 초고속 사이버 플랫포머 엔진",
+                ja: "⚡ 120 FPS 超滑らかサイバープラットフォームエンジン",
+                zh: "⚡ 120 帧超流畅赛博平台引擎",
+                ru: "⚡ УЛЬТРАПЛАВНЫЙ 120 FPS КИБЕР-ПЛАТФОРМЕР",
+                es: "⚡ MOTOR CYBER-PLATAFORMA 120 FPS ULTRA FLUIDO",
+                fr: "⚡ MOTEUR CYBER-PLATEFORME 120 FPS ULTRA FLUIDE",
+                it: "⚡ MOTORE CYBER-PLATFORM 120 FPS ULTRA FLUIDO"
+            },
+            splashSub: {
+                tr: "200 Bölüm • 15 Aksiyon Dünyası • 19 Tarihi & Siber Kahraman",
+                en: "200 Stages • 15 Action Worlds • 19 Historical & Cyber Heroes",
+                ko: "200개 스테이지 • 15개 액션 월드 • 19명의 영웅",
+                ja: "全200ステージ • 15ワールド • 19人のヒーロー",
+                zh: "200 个关卡 • 15 大动作世界 • 19 位英雄",
+                ru: "200 уровней • 15 миров экшена • 19 героев",
+                es: "200 Niveles • 15 Mundos de Acción • 19 Héroes",
+                fr: "200 Niveaux • 15 Mondes d'Action • 19 Héros",
+                it: "200 Livelli • 15 Mondi d'Azione • 19 Eroi"
+            },
+            splashLoading: {
+                tr: "Dünyalar ve Kahramanlar Yükleniyor...",
+                en: "Loading Worlds and Heroes...",
+                ko: "월드와 영웅을 불러오는 중...",
+                ja: "ワールドとヒーローを読み込み中...",
+                zh: "正在加载世界与英雄...",
+                ru: "Загрузка миров и героев...",
+                es: "Cargando mundos y héroes...",
+                fr: "Chargement des mondes et héros...",
+                it: "Caricamento di mondi ed eroi..."
+            },
+            firstLangTitle: {
+                tr: "🌍 HOŞ GELDİNİZ! DİLİNİZİ ONAYLAYIN",
+                en: "🌍 WELCOME! CONFIRM YOUR LANGUAGE",
+                ko: "🌍 환영합니다! 언어를 확인해 주세요",
+                ja: "🌍 ようこそ！言語を確認してください",
+                zh: "🌍 欢迎！请确认您的游戏语言",
+                ru: "🌍 ДОБРО ПОЖАЛОВАТЬ! ВЫБЕРИТЕ ЯЗЫК",
+                es: "🌍 ¡BIENVENIDO! CONFIRMA TU IDIOMA",
+                fr: "🌍 BIENVENUE ! CONFIRMEZ VOTRE LANGUE",
+                it: "🌍 BENVENUTO! CONFERMA LA LINGUA"
+            },
+            firstLangSub: {
+                tr: "Cihaz diliniz otomatik seçildi. İsterseniz başka bir dil seçip onaylayarak devam edin:",
+                en: "Your device language was detected automatically. Keep it or pick another language to continue:",
+                ko: "기기 언어가 자동으로 선택되었습니다. 그대로 진행하거나 원하는 언어를 선택하세요:",
+                ja: "端末の言語を自動選択しました。このまま進むか別の言語を選んでください：",
+                zh: "已自动匹配您的设备语言，可直接确认或切换其他语言后继续：",
+                ru: "Язык устройства выбран автоматически. Подтвердите его или выберите другой:",
+                es: "Detectamos el idioma de tu dispositivo. Confírmalo o elige otro para continuar:",
+                fr: "Votre langue a été détectée automatiquement. Confirmez ou choisissez-en une autre :",
+                it: "La lingua del dispositivo è stata rilevata. Confermala o scegline un'altra:"
+            },
+            firstLangConfirmBtn: {
+                tr: "✓ Dili Onayla ve Devam Et",
+                en: "✓ Confirm Language & Continue",
+                ko: "✓ 언어 확인하고 계속하기",
+                ja: "✓ この言語で続ける",
+                zh: "✓ 确认语言并继续",
+                ru: "✓ Подтвердить язык и продолжить",
+                es: "✓ Confirmar Idioma y Continuar",
+                fr: "✓ Confirmer et Continuer",
+                it: "✓ Conferma Lingua e Continua"
+            },
+            charTabVip: {
+                tr: "👑 VIP Özel (8)",
+                en: "👑 VIP Exclusive (8)",
+                ko: "👑 VIP 전용 (8)",
+                ja: "👑 VIP限定 (8)",
+                zh: "👑 VIP 专属 (8)",
+                ru: "👑 VIP Особые (8)",
+                es: "👑 Exclusivos VIP (8)",
+                fr: "👑 Exclusivités VIP (8)",
+                it: "👑 Esclusivi VIP (8)"
             }
         };
         if (V1810_UI_TEXT[key]) {
@@ -6038,11 +6115,27 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             setTxt("btn-read-first-privacy", fcData.readBtn);
         }
 
-        // First-Run Phone Touch Controls Calibration Modal (v1.8.21)
+        // Splash Screen & Character Filter Tabs (9 Languages)
+        setTxt("splash-badge-pill", t("splashBadge"));
+        setTxt("splash-sub-text", t("splashSub"));
+        setTxt("splash-status-label", t("splashLoading"));
+        setTxt("char-tab-all", t("charFilterAll", { count: 19 }));
+        setTxt("char-tab-vip", t("charTabVip"));
+        setTxt("char-tab-owned", t("charFilterOwned"));
+        setTxt("char-tab-locked", t("charFilterLocked"));
+
+        // First-Run Phone Touch Controls Calibration Modal (v1.8.24)
         setTxt("touch-cal-title", t("touchCalTitle"));
         setTxt("touch-cal-desc", t("touchCalDesc"));
         setTxt("touch-cal-settings-note", t("touchCalSettingsNote"));
         setTxt("btn-touch-cal-save", t("touchCalSaveBtn"));
+        const curTouchPct = Math.max(80, Math.min(155, Number((game && game.touchControlsScalePct) || 100)));
+        const fmtPct = (n) => (lang === "tr" ? `%${n}` : `${n}%`);
+        setTxt("touch-cal-val", fmtPct(curTouchPct));
+        document.querySelectorAll(".touch-cal-preset-btn").forEach((btn) => {
+            const p = Number(btn.getAttribute("data-scale")) || 100;
+            btn.textContent = fmtPct(p);
+        });
 
         // Act II Mystery Gate & Celebration Modals
         setTxt("act2-locked-title", t("act2LockedTitle"));
@@ -8077,120 +8170,120 @@ window.MARINEXT_QUALITY_I18N = {
 // Full 9-Language "What's New in v1.8.20" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🎮 v1.8.23 — 1. Bölüm Sahneli Tuş Boyutu Kalibrasyonu & 200 Bölüm 60 FPS",
+        "title": "🎮 v1.8.24 — İlk Açılış Sırası, Harita Dönüşü & 9 Dil Tam Uyumu",
         "subtitle": "Telefonlarda parmak ölçüne göre canlı tuş büyütme rehberi eklendi; 2. Bölüm, yeraltı mağaraları ve 200 bölümde performans ile Telefon Kolu tepkisi pürüzsüzleştirildi!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🖐️", "title": "1. Bölüm Sahnesi Üzerinde Tuş Boyutu Kalibrasyonu", "desc": "Telefon kullanıcıları oyuna başlamadan önce 1. Bölüm açılış sahnesini arka planda canlı görerek yön ve ateş tuşlarını %100–%155 arasında ayarlayabilir; dilediğinde Ayarlar'dan tekrar değiştirebilir." },
+            { "icon": "🖐️", "title": "1. Bölüm Sahneli Kalibrasyon & Kesintisiz Harita Dönüşü", "desc": "Telefonlarda tuş boyutunu 1. Bölüm üzerinde kaydeder kaydetmez harita menüsüne sorunsuz dönüş garantilendi." },
             { "icon": "⚡", "title": "2. Bölüm & 200 Bölümde Sıfır Kayıplı 60 FPS", "desc": "2. Bölüm mağaraları, parlak zümrütler, sarkan sarkıtlar ve gizli odalarda kare düşüşleri görüntü netliği hiç azalmadan temizlendi." },
             { "icon": "📱", "title": "Ultra Kararlı Telefon Oyun Kolu (3–5 ms)", "desc": "Aynı Wi-Fi üzerinde Telefon Kolu ile TV bağlantısında gereksiz uyarı titremeleri kaldırıldı; tepki süresi 3–5 ms bandında sabit akıyor." },
             { "icon": "⚔️", "title": "Canlı Kahramanlar & Keskin Boss Arenaları", "desc": "Özel pelerinli kahraman efektleri, düşman animasyonları ve yoğun Boss sahneleri tüm dünyalarda daha yüksek hızla çiziliyor." },
-            { "icon": "🎯", "title": "Tüm Kontrol Tipleri %100 Korundu", "desc": "Bluetooth TV Kumandası, IR Kumanda, Gamepad, Telefon Kolu, Dokunmatik ve Klavye kontrolleri mevcut haliyle eksiksiz çalışır." }
+            { "icon": "🌍", "title": "İlk Açılışta Cihaz Dili Onayı & Sıralı Kurulum", "desc": "Oyun açılışında önce cihaz diliniz seçili gelir; onay sonrası Kullanım Şartları ve ardından telefon tuş boyutu ayarı sunulur." },
         ]
     },
     "en": {
-        "title": "🎮 v1.8.23 — Stage 1 Live Preview Touch Calibration & 200-Stage 60 FPS",
+        "title": "🎮 v1.8.24 — Guided Startup Flow, Instant Map Return & 9-Language Polish",
         "subtitle": "Calibrate on-screen phone buttons live to fit your hands, enjoy crisp 60 FPS in Stage 2 caves & all 200 stages, and rock-solid Phone Controller play!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🖐️", "title": "Touch Calibration Over Live Stage 1 Scene", "desc": "Phone players see the Stage 1 opening scene live behind the corner buttons while scaling controls between 100% and 155%—and can adjust anytime in Settings." },
+            { "icon": "🖐️", "title": "Live Stage 1 Calibration & Seamless Map Return", "desc": "Fixed a phone transition issue so saving your touch button size returns cleanly to the interactive World Map every time." },
             { "icon": "⚡", "title": "Stage 2 & All 200 Stages at Smooth 60 FPS", "desc": "Underground chambers, glowing emeralds, hanging stalactites, and coins render with full sharpness and zero stutter drops." },
             { "icon": "📱", "title": "Steady 3–5 ms Phone Controller Sync", "desc": "Removed false latency spike alerts on Wi-Fi so your phone gamepad stays snappy and dependable on Android TV." },
             { "icon": "⚔️", "title": "Crisp Heroes & Fast Boss Arenas", "desc": "Hero cape glows, creature animations, and intense Boss encounters flow seamlessly across all worlds." },
-            { "icon": "🎯", "title": "All 6 Control Modes 100% Preserved", "desc": "Bluetooth TV Remote, IR Remote, Gamepad, Phone Controller, Touch, and Keyboard feel and bindings remain untouched." }
+            { "icon": "🌍", "title": "Language First Onboarding & Zero Leaks", "desc": "First launch auto-selects your device language to confirm, followed by Terms & Privacy and live phone touch button sizing across all 9 languages." },
         ]
     },
     "ko": {
-        "title": "🎮 v1.8.23 — 1스테이지 실시간 배경 버튼 설정 & 200스테이지 60 FPS",
+        "title": "🎮 v1.8.24 — 첫 실행 언어 확인, 부드러운 맵 복귀 & 9개 언어 완성",
         "subtitle": "손 크기에 맞춰 터치 버튼을 실시간으로 키우고, 2단계 지하 동굴과 전 구간 60 FPS·초안정 스마트폰 패드 응답을 즐기세요!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🖐️", "title": "1스테이지 실제 화면 위 버튼 크기 조절", "desc": "첫 실행 시 1스테이지 시작 장면을 배경으로 보며 터치 버튼을 100%~155%로 맞춤 설정하고, 설정에서 언제든 바꿀 수 있습니다." },
+            { "icon": "🖐️", "title": "1스테이지 버튼 설정 후 완벽한 맵 복귀", "desc": "휴대폰에서 버튼 크기를 저장한 뒤 월드 맵 화면으로 즉시 깔끔하게 돌아가도록 개선했습니다." },
             { "icon": "⚡", "title": "2단계 & 전 200스테이지 화질 유지 60 FPS", "desc": "지하 동굴, 빛나는 에메랄드, 종유석, 코인 연출이 선명한 화질을 유지한 채 끊김 없이 작동합니다." },
             { "icon": "📱", "title": "안정적인 3~5 ms 스마트폰 패드 연결", "desc": "Wi-Fi 연결 중 불필요한 지연 경고를 없애 Android TV와의 조작 반응이 한층 매끄러워졌습니다." },
             { "icon": "⚔️", "title": "화려한 영웅 효과 & 쾌적한 보스전", "desc": "망토 이펙트, 몬스터 동작, 박진감 넘치는 보스 무대가 모든 월드에서 한결 가볍게 실행됩니다." },
-            { "icon": "🎯", "title": "6가지 모든 조작 방식 100% 보존", "desc": "블루투스/IR TV 리모컨, 게임패드, 스마트폰 패드, 터치, 키보드 조작감이 그대로 유지됩니다." }
+            { "icon": "🌍", "title": "언어 확인 우선 시작 & 9개 언어 정밀 적용", "desc": "첫 실행 시 기기 언어가 자동 선택된 화면으로 시작해 약관 동의, 터치 크기 설정 순서로 매끄럽게 이어집니다." },
         ]
     },
     "ja": {
-        "title": "🎮 v1.8.23 — ステージ1実画面ボタン調整＆全200ステージ60FPS",
+        "title": "🎮 v1.8.24 — 言語優先オンボーディング＆マップ復帰修正",
         "subtitle": "スマホ画面の操作ボタンを指に合うサイズへその場で調整！ステージ2の地下室も全200ステージも高画質のまま超滑らかになりました。",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🖐️", "title": "ステージ1開始シーンを見ながらボタン調整", "desc": "実際のステージ1画面を背景にタッチボタンを100%〜155%で調整でき、後から設定画面でいつでも変更できます。" },
+            { "icon": "🖐️", "title": "ステージ1調整後のマップ復帰を確実化", "desc": "スマホでボタンサイズを保存したあと、確実にワールドマップへ戻るよう遷移を修正しました。" },
             { "icon": "⚡", "title": "ステージ2＆全200ステージ高精細60FPS", "desc": "地下空間、輝くエメラルド、鍾乳石、コイン描画の美しさを保ったまま処理落ちを解消しました。" },
             { "icon": "📱", "title": "安定3〜5msのスマホパッド連携", "desc": "Wi-Fi接続時の一時的な遅延警告を抑え、Android TVでのスマホ操作がより快適で安定しました。" },
             { "icon": "⚔️", "title": "滑らかなヒーロー演出＆ボス戦", "desc": "マントの光や敵のモーション、白熱のボスバトルがすべてのワールドでさらに軽快に動作します。" },
-            { "icon": "🎯", "title": "全6種類の操作モードを100%維持", "desc": "Bluetooth/IRリモコン、ゲームパッド、スマホパッド、タッチ、キーボードの操作感はそのまま保護されています。" }
+            { "icon": "🌍", "title": "初回起動フローと9言語表示を完全統一", "desc": "初回起動時は端末言語を自動選択した言語確認から始まり、利用規約・タッチ調整へと順に進みます。" },
         ]
     },
     "zh": {
-        "title": "🎮 v1.8.23 — 第1关实景按钮缩放向导与全 200 关 60 帧",
+        "title": "🎮 v1.8.24 — 新手引导顺序升级、地图顺畅返回与 9 语言全覆盖",
         "subtitle": "手机玩家可在开玩前实时调节触控按键大小；第 2 关地下洞穴与全 200 关保持高清画质并大幅提升手机手柄稳定性！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🖐️", "title": "第 1 关实景背景下的按键校准", "desc": "手机玩家可直接在第 1 关开场画面前将按键大小在 100%–155% 间实时调整到位，日后也能在设置中随时更改。" },
+            { "icon": "🖐️", "title": "实景按键校准后稳定返回地图", "desc": "修复手机端保存按键大小后地图显示异常的问题，保存即顺滑返回主地图并保持 100%–155% 手感。" },
             { "icon": "⚡", "title": "第 2 关与全 200 关高清 60 帧", "desc": "地下密室、发光绿宝石、钟乳石与金币特效在保持 100% 锐利画质的同时彻底告别卡顿。" },
             { "icon": "📱", "title": "稳如 3–5 ms 的手机遥控手柄体验", "desc": "优化局域网延迟提示判断，消除误报闪烁，让手机手柄操控 Android TV 更顺畅跟手。" },
             { "icon": "⚔️", "title": "炫酷英雄特效与丝滑 Boss 战", "desc": "英雄披风、敌人动画与高密度 Boss 战场在各大世界中的表现更加轻快流畅。" },
-            { "icon": "🎯", "title": "全部 6 种操控方式 100% 保留", "desc": "蓝牙/红外电视遥控器、游戏手柄、手机手柄、触屏与键盘的原有手感与按键逻辑完全不变。" }
+            { "icon": "🌍", "title": "语言优先确认与全 9 种语言零混杂", "desc": "首次启动自动选中设备语言，确认后再进入隐私条款与按键大小调节，全界面文本纯正统一。" },
         ]
     },
     "ru": {
-        "title": "🎮 v1.8.23 — Калибровка кнопок на фоне 1-го уровня и 60 FPS",
+        "title": "🎮 v1.8.24 — Выбор языка при старте, возврат на карту и 9 языков",
         "subtitle": "Настройте размер сенсорных кнопок прямо на экране телефона! Уровень 2, пещеры и все 200 уровней стали сверхплавными без потери качества.",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🖐️", "title": "Настройка кнопок поверх сцены 1-го уровня", "desc": "На телефоне кнопки увеличиваются от 100% до 155% прямо на фоне первого уровня, а изменить выбор всегда можно в Настройках." },
+            { "icon": "🖐️", "title": "Надёжный возврат на карту после калибровки", "desc": "Исправлен переход на смартфоне: после сохранения размера кнопок экран сразу и чисто возвращается к карте уровней." },
             { "icon": "⚡", "title": "Стабильные 60 FPS на 2-м и всех 200 уровнях", "desc": "Подземные залы, сияющие изумруды, сталактиты и монеты рисуются чётко и плавно без единой просадки." },
             { "icon": "📱", "title": "Ровный отклик смартфон-контроллера (3–5 мс)", "desc": "Убраны лишние скачки предупреждений по Wi-Fi для максимально стабильного управления Android TV с телефона." },
             { "icon": "⚔️", "title": "Быстрые герои и динамичные битвы с боссами", "desc": "Эффекты плащей, анимации врагов и насыщенные арены боссов работают заметно быстрее во всех мирах." },
-            { "icon": "🎯", "title": "Все 6 способов управления сохранены на 100%", "desc": "Bluetooth и ИК-пульт ТВ, геймпад, телефон-контроллер, сенсор и клавиатура работают полностью как прежде." }
+            { "icon": "🌍", "title": "Старт с языка устройства и чистота 9 языков", "desc": "При первом запуске сразу предлагается язык вашего телефона, затем правила и калибровка кнопок — без смешения языков." },
         ]
     },
     "it": {
-        "title": "🎮 v1.8.23 — Calibrazione Tasti su Livello 1 e 60 FPS su 200 Livelli",
+        "title": "🎮 v1.8.24 — Avvio Guidato con Lingua, Ritorno Mappa e 9 Lingue",
         "subtitle": "Regola subito i tasti touch del telefono in base alle tue dita, goditi il Livello 2 e tutti i 200 livelli a 60 FPS nitidi e una sincronia impeccabile!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🖐️", "title": "Calibrazione Tasti sulla Scena del Livello 1", "desc": "Su telefono regoli i tasti dal 100% al 155% vedendo la scena iniziale del Livello 1 dietro i controlli, sempre modificabili dalle Impostazioni." },
+            { "icon": "🖐️", "title": "Ritorno Immediato alla Mappa dopo il Salvataggio", "desc": "Risolto il problema su smartphone: salvando la dimensione dei tasti si torna subito in modo pulito alla mappa dei mondi." },
             { "icon": "⚡", "title": "Livello 2 e Tutti i 200 Livelli a 60 FPS Nitidi", "desc": "Camere sotterranee, smeraldi brillanti, stalattiti e monete scorrono fluidissimi senza alcun calo di qualità." },
             { "icon": "📱", "title": "Controller Telefono Stabile sui 3–5 ms", "desc": "Eliminati i falsi avvisi di latenza su Wi-Fi per un controllo scattante e affidabile su Android TV." },
             { "icon": "⚔️", "title": "Eroi Brillanti e Arene Boss Reattive", "desc": "Effetti dei mantelli, animazioni dei nemici e combattimenti Boss intensi ora girano con leggerezza ovunque." },
-            { "icon": "🎯", "title": "Tutti i 6 Metodi di Controllo Intatti al 100%", "desc": "Telecomando TV Bluetooth/IR, Gamepad, Controller Telefono, Touch e Tastiera mantengono intatta la loro risposta." }
+            { "icon": "🌍", "title": "Conferma Lingua al Primo Avvio e Zero Sconfinamenti", "desc": "All'avvio trovi già selezionata la lingua del tuo dispositivo, seguita da Termini e calibrazione tasti in 9 lingue pure." },
         ]
     },
     "es": {
-        "title": "🎮 v1.8.23 — Calibración con Escena del Nivel 1 y 60 FPS en 200 Niveles",
+        "title": "🎮 v1.8.24 — Inicio con Idioma, Regreso al Mapa y 9 Idiomas Puros",
         "subtitle": "Ajusta el tamaño de los botones táctiles en tu teléfono al instante y disfruta del Nivel 2 y los 200 niveles a 60 FPS sin perder nitidez!",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🖐️", "title": "Calibración con el Nivel 1 de Fondo", "desc": "Ajusta los botones táctiles del 100% al 155% sobre la escena real de inicio del Nivel 1 y vuelve a cambiarlos cuando quieras en Ajustes." },
+            { "icon": "🖐️", "title": "Regreso Limpio al Mapa tras Ajustar Botones", "desc": "Corregido el cambio de pantalla en teléfonos: al guardar el tamaño de tus botones vuelves al mapa de mundos sin fallos." },
             { "icon": "⚡", "title": "Nivel 2 y los 200 Niveles a 60 FPS Puros", "desc": "Salas subterráneas, esmeraldas brillantes, estalactitas y monedas se muestran súper fluidas conservando toda la definición." },
             { "icon": "📱", "title": "Mando del Teléfono Firme en 3–5 ms", "desc": "Quitamos las alertas falsas de latencia por Wi-Fi para ofrecer una respuesta sólida y continua en Android TV." },
             { "icon": "⚔️", "title": "Héroes Ágiles y Combates Contra Jefes", "desc": "Capas especiales, animaciones de enemigos y arenas de Jefes se dibujan con gran rapidez en cada mundo." },
-            { "icon": "🎯", "title": "Los 6 Controles Preservados al 100%", "desc": "Mando TV Bluetooth/IR, Gamepad, Mando en Teléfono, Táctil y Teclado mantienen intacta su respuesta original." }
+            { "icon": "🌍", "title": "Selección Inicial de Idioma y 9 Idiomas Completos", "desc": "Al abrir por primera vez aparece tu idioma detectado para confirmarlo, luego los Términos y el ajuste táctil sin mezclas." },
         ]
     },
     "fr": {
-        "title": "🎮 v1.8.23 — Calibrage sur le Niveau 1 & 60 FPS sur les 200 Niveaux",
+        "title": "🎮 v1.8.24 — Démarrage par Langue, Retour Carte & 9 Langues Pures",
         "subtitle": "Adaptez en direct la taille des boutons sur votre téléphone et profitez du Niveau 2 et des 200 niveaux à 60 FPS nets sans aucune perte visuelle !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🖐️", "title": "Calibrage Tactile sur la Scène du Niveau 1", "desc": "Réglez vos touches de 100% à 155% avec l'écran de départ du Niveau 1 en direct derrière les boutons, modifiable ensuite dans Paramètres." },
+            { "icon": "🖐️", "title": "Retour Fluide vers la Carte après Calibrage", "desc": "Correction d'écran sur mobile : enregistrer la taille des touches ramène instantanément et proprement sur la carte des mondes." },
             { "icon": "⚡", "title": "Niveau 2 & 200 Niveaux à 60 FPS Constants", "desc": "Salles souterraines, émeraudes brillantes, stalactites et pièces restent parfaitement fluides et nettes à 100%." },
             { "icon": "📱", "title": "Manette Téléphone Stable à 3–5 ms", "desc": "Suppression des alertes Wi-Fi intempestives pour un pilotage réactif et régulier sur Android TV." },
             { "icon": "⚔️", "title": "Héros Dynamiques & Combats de Boss Fluides", "desc": "Effets de cape, animations ennemies et arènes de Boss gagnent encore en réactivité dans tous les mondes." },
-            { "icon": "🎯", "title": "Les 6 Modes de Contrôle Préservés à 100%", "desc": "Télécommande TV Bluetooth/IR, Manette, Manette Téléphone, Tactile et Clavier conservent exactement le même ressenti." }
+            { "icon": "🌍", "title": "Choix de Langue en Premier & 9 Langues Cohérentes", "desc": "Au premier lancement, votre langue détectée est présélectionnée avant les Conditions puis le calibrage des touches." },
         ]
     }
 };
