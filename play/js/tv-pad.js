@@ -1168,7 +1168,7 @@
                             return;
                         }
                     }
-                    if (this._hostLastActivityAt > 0 && (now - this._hostLastActivityAt) > 2500) {
+                    if (this._hostLastActivityAt > 0 && (now - this._hostLastActivityAt) > 6000) {
                         this.verifyHostHealthAsync(code, token);
                     }
                 }
@@ -1497,7 +1497,8 @@
                     const warnChanged = prevWarn !== nextWarn;
                     const nowMs = Date.now();
                     const isPlayingNow = Boolean(window.game && window.game.state === "playing");
-                    const allowHudSync = !isPlayingNow || !this._lastHudRttSyncAt || (nowMs - this._lastHudRttSyncAt) >= 2500;
+                    const healthyMinMs = (isPlayingNow && !warnChanged && !prevWarn && !nextWarn) ? 8000 : 2500;
+                    const allowHudSync = !isPlayingNow || !this._lastHudRttSyncAt || (nowMs - this._lastHudRttSyncAt) >= healthyMinMs;
                     if (allowHudSync && window.game && typeof window.game.syncInputModeHUD === "function" && (warnChanged || Math.abs(nextMs - prevMs) >= 10)) {
                         this._lastHudRttSyncAt = nowMs;
                         window.game.syncInputModeHUD();
