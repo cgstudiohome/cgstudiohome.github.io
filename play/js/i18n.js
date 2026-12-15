@@ -2675,6 +2675,28 @@
             fr: "◀▶ Courir • ▲ Sauter • OK Feu",
             it: "◀▶ Corri • ▲ Salta • OK Fuoco"
         },
+        mobileSignHintTouch: {
+            tr: "◀▶ Koş • ▲ Zıpla • 🔥 Ateş",
+            en: "◀▶ Run • ▲ Jump • 🔥 Fire",
+            ko: "◀▶ 이동 • ▲ 점프 • 🔥 발사",
+            ja: "◀▶ 移動 • ▲ ジャンプ • 🔥 攻撃",
+            zh: "◀▶ 移动 • ▲ 跳跃 • 🔥 发射",
+            ru: "◀▶ Бег • ▲ Прыжок • 🔥 Огонь",
+            es: "◀▶ Correr • ▲ Saltar • 🔥 Fuego",
+            fr: "◀▶ Courir • ▲ Sauter • 🔥 Feu",
+            it: "◀▶ Corri • ▲ Salta • 🔥 Fuoco"
+        },
+        pcSignHintKeyboard: {
+            tr: "A/D Koş • W/Boşluk Zıpla • X Ateş",
+            en: "A/D Run • W/Space Jump • X Fire",
+            ko: "A/D 이동 • W/Space 점프 • X 발사",
+            ja: "A/D 移動 • W/Space ジャンプ • X 攻撃",
+            zh: "A/D 移动 • W/空格 跳跃 • X 发射",
+            ru: "A/D Бег • W/Пробел Прыжок • X Огонь",
+            es: "A/D Correr • W/Espacio Saltar • X Fuego",
+            fr: "A/D Courir • W/Espace Sauter • X Feu",
+            it: "A/D Corri • W/Spazio Salta • X Fuoco"
+        },
         tvSignHintGamepad: {
             tr: "🎮 Sol/D-Pad Koş • A Zıpla • X Ateş",
             en: "🎮 Stick/D-Pad Run • A Jump • X Fire",
@@ -6741,6 +6763,16 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             zh: "🙃 惊喜巨魔弹簧！弹飞啦！",
             ja: "🙃 サプライズ・トロールバネ！"
         },
+        "🤡 SÜRPRİZ TROL YAYI! HAVAYA UÇTUN!": {
+            en: "🤡 SURPRISE TROLL SPRING!",
+            ru: "🤡 СЮРПРИЗ! ТРОЛЛЬ-ПРУЖИНА!",
+            it: "🤡 MOLLA TROLL A SORPRESA!",
+            es: "🤡 ¡RESORTE TROLL SORPRESA!",
+            fr: "🤡 RESSORT TROLL SURPRISE !",
+            ko: "🤡 깜짝 트롤 스프링 발동!",
+            zh: "🤡 惊喜巨魔弹簧！弹飞啦！",
+            ja: "🤡 サプライズ・トロールバネ！"
+        },
         "😈 GÖKTEN SÜRPRİZ TROL PUSUSU!": {
             en: "😈 SKY TROLL AMBUSH!",
             ru: "😈 НЕБЕСНАЯ ТРОЛЛЬ-ЗАСАДА!",
@@ -7981,123 +8013,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.18" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.19" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "📺 v1.8.18 — Mi Box & TV Kumandası Bölüm 1 Konfor Paketi",
-        "subtitle": "Bluetooth TV kumandaları için tek başparmak Akıllı Zıplama & Bölüm 1 duvar geçişi rahatlatıldı; diğer tüm kontrol tipleri birebir korundu!",
+        "title": "💡 v1.8.19 — Bölüm 1 Rehberi, Temiz Tabelalar & 17 Boss Netliği",
+        "subtitle": "1. Bölümdeki rehber balonları gerçek nesnelere hizalandı; tüm tabelalar, Boss can bilgileri ve 9 dil eksiksiz düzenlendi!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "📺", "title": "Tek Başparmakla Rahat Yön + Zıplama Geçişi", "desc": "Mi Box ve Android TV kumandalarında sağ/sol tuşundan yukarı tuşuna tek başparmakla geçiş süresi genişletildi ve tam zıplama yüksekliği korundu." },
-            { "icon": "🎯", "title": "Uçurum Kenarı Güvenli Platform İnişi", "desc": "Havada ileri taşıma desteği artık karakter platforma güvenle girene dek kesilmez; uçurum kenarından düşmeler önlendi." },
-            { "icon": "🧱", "title": "1. Bölüm Duvar Tırmanışı & Çift Basamak", "desc": "Basamakların karakteri duvardan geriye itmesi düzeltildi ve yeni başlayanlar için ikinci rahat tırmanma basamağı eklendi." },
-            { "icon": "🛡️", "title": "Kumandaların Yanlışlıkla Klavye Sayılması Önlenir", "desc": "Bluetooth TV kumandaları harici klavye olarak algılanmaz; tüm TV zıplama yardımları daima açık kalır." },
-            { "icon": "🎮", "title": "Gamepad & Telefon Kolu Aynen Korundu", "desc": "Özel Gamepad Tuş Atama, Telefon Oyun Kolu, dokunmatik ve klavye kontrollerinde hiçbir davranış değiştirilmedi." }
+            { "icon": "🚩", "title": "Tam Yerinde Bölüm 1 Rehber Balonları", "desc": "Trambolin ve Kayıt Bayrağı ipuçları ayrıldı; asansör, düşman, [?] kutuları, duvar zıplama ve portal balonları tam gerçek noktalarında çıkar." },
+            { "icon": "🎮", "title": "Cihaza Özel Akıllı İpuçları (9 Dil)", "desc": "Telefon, Tablet, Gamepad (özel tuşlarınız dahil), TV Kumandası ve PC Klavyesi artık her zaman kendi tuşlarınızı gösterir." },
+            { "icon": "🪧", "title": "Kesiksiz Tabelalar & Temiz Bölüm 1 Yerleşimi", "desc": "Yüzlerce bölüm başı tabelasında kelime ortasından kesilmeler giderildi; 1. Bölüm tabelaları kutu ve basamakların önünü kapatmayacak şekilde taşındı." },
+            { "icon": "⚔️", "title": "17 Boss Canı & Bölüm 38 Işınlanma Uyumu", "desc": "Bölüm 15'ten 95'e kadar tüm Boss açıklamaları gerçek savaş canlarıyla eşitlendi ve Bölüm 38'e ışınlanma kapıları eklendi." },
+            { "icon": "🌍", "title": "Eksiksiz 9 Dil & Kontrol Koruması", "desc": "Trol sürpriz mesajları dahil tüm yazılar 9 dile eksiksiz çevrildi; tüm kontrol ve fizik dengeleri birebir korundu." }
         ]
     },
     "en": {
-        "title": "📺 v1.8.18 — Mi Box & TV Remote Stage 1 Comfort Update",
-        "subtitle": "Refined single-thumb Smart Arc timing & Stage 1 climb specifically for TV remotes while leaving Gamepad, Phone & Touch completely untouched!",
+        "title": "💡 v1.8.19 — Stage 1 Guide Polish, Clean Signs & Boss Clarity",
+        "subtitle": "Aligned Stage 1 speech bubbles to exact level objects, fixed sign cut-offs, synced 17 Boss HP descriptions, and verified all 9 languages!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "📺", "title": "Relaxed Single-Thumb D-Pad Timing & Full Jump", "desc": "Gives Mi Box & Android TV remotes extra thumb transition time between Left/Right and Up while keeping jumps at full height." },
-            { "icon": "🎯", "title": "Safe Platform-Center Arc Cut-off", "desc": "Smart air carry stays active until your character cleanly clears the landing ledge instead of dropping at the front edge." },
-            { "icon": "🧱", "title": "Stage 1 Wall Pushback Fix & Easy Staircase", "desc": "Low steps near tall walls no longer trigger reverse bounce, and Stage 1 now offers a smooth two-step beginner climb." },
-            { "icon": "🛡️", "title": "Strict Hardware Keyboard Separation", "desc": "Ensures Bluetooth TV remotes never get misclassified as hardware keyboards so TV jump assists stay active." },
-            { "icon": "🎮", "title": "Zero Changes to Gamepad & Phone Controller", "desc": "Custom Gamepad button mapping, Phone Controller, touch, and keyboard physics remain 100% isolated and unchanged." }
+            { "icon": "🚩", "title": "Accurate Stage 1 Guide Balloons", "desc": "Separated Trampoline and Flag Checkpoint hints so every tip—elevator, enemy, [?] blocks, wall-bounce, and portal—appears at the exact spot." },
+            { "icon": "🎮", "title": "Device-Aware Control Hints (9 Languages)", "desc": "Touch screens, Gamepads (including your custom bindings), TV Remotes, and PC Keyboards now always show matching button prompts." },
+            { "icon": "🪧", "title": "Clean Whole-Word Signs & Better Placement", "desc": "Eliminated mid-word cut-offs across nearly 100 in-level signs and repositioned Stage 1 signs cleanly ahead of blocks and stairs." },
+            { "icon": "⚔️", "title": "Synced 17 Boss Descriptions & Stage 38 Portals", "desc": "Updated Boss health descriptions from Stages 15 to 95 to match real arena health, and activated warp portals in Stage 38." },
+            { "icon": "🌍", "title": "Complete 9-Language Parity & Untouched Controls", "desc": "Translated missing Troll Mode popups across all 9 languages while keeping every controller and physics feel 100% intact." }
         ]
     },
     "ko": {
-        "title": "📺 v1.8.18 — Mi Box & TV 리모컨 1단계 조작 개선",
-        "subtitle": "게임패드·폰 컨트롤러·터치는 전혀 건드리지 않고 TV 리모컨의 한 손 조작과 1단계 벽 점프만 정밀하게 다듬었습니다!",
+        "title": "💡 v1.8.19 — 1단계 가이드 정렬, 깔끔한 표지판 & 보스 정보 개선",
+        "subtitle": "1단계 말풍선 위치를 실제 오브젝트에 맞추고, 잘린 표지판과 17개 보스 체력 안내, 9개 언어 번역을 완벽하게 정리했습니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "📺", "title": "여유로운 한 손 엄지 전환 & 풀 점프 유지", "desc": "Mi Box 및 Android TV 리모컨에서 좌/우 후 위 버튼으로 옮기는 여유 시간을 넓히고 점프 높이를 100% 유지합니다." },
-            { "icon": "🎯", "title": "안전한 발판 중앙 착지 판정", "desc": "발판 모서리에 살짝 닿았다고 공중 보조가 끊기지 않고 안정적으로 안착할 때까지 이어집니다." },
-            { "icon": "🧱", "title": "1단계 벽 반발 오류 수정 & 초보자 발판", "desc": "낮은 계단이 벽으로 오인되던 문제를 해결하고 1단계에 쉬운 2단 발판을 추가했습니다." },
-            { "icon": "🛡️", "title": "블루투스 리모컨·키보드 철저 분리", "desc": "TV 리모컨이 외장 키보드로 오인되지 않아 TV 점프 보조가 항상 유지됩니다." },
-            { "icon": "🎮", "title": "게임패드 및 폰 컨트롤러 무변경 유지", "desc": "커스텀 게임패드 키 설정, 스마트폰 컨트롤러, 터치 조작은 기존 그대로 보존됩니다." }
+            { "icon": "🚩", "title": "정확한 위치의 1단계 가이드 말풍선", "desc": "트램펄린과 체크포인트 깃발 안내를 분리해 엘리베이터·적·[?] 상자·벽 점프·포털 힌트가 제 위치에서 표시됩니다." },
+            { "icon": "🎮", "title": "기기 맞춤형 조작 힌트 (9개 언어)", "desc": "터치·게임패드(커스텀 키 포함)·TV 리모컨·키보드 환경에 맞는 정확한 조작 버튼 안내가 자동 표시됩니다." },
+            { "icon": "🪧", "title": "단어 잘림 없는 깔끔한 표지판", "desc": "단어 중간에서 잘리던 스테이지 표지판을 정리하고, 1단계 표지판을 상자와 계단 앞으로 재배치했습니다." },
+            { "icon": "⚔️", "title": "17개 보스 체력 일치 & 38단계 포털 추가", "desc": "15~95단계 보스 설명의 체력 수치를 실제 전투와 맞추고 38단계 워프 포털을 활성화했습니다." },
+            { "icon": "🌍", "title": "9개 언어 완전 번역 & 기존 조작 유지", "desc": "트롤 모드 깜짝 메시지까지 9개 언어로 완성했으며 모든 컨트롤러와 물리 감각은 그대로 유지됩니다." }
         ]
     },
     "ja": {
-        "title": "📺 v1.8.18 — Mi Box・TVリモコン ステージ1快適化",
-        "subtitle": "ゲームパッドやスマホ操作に一切影響を与えず、TVリモコンの片手操作とステージ1の壁越えだけを快適に改善しました！",
+        "title": "💡 v1.8.19 — ステージ1ガイド位置調整・看板＆ボス表記修正",
+        "subtitle": "ステージ1のガイド吹き出しを実際の配置に合わせ、途切れた看板や17体のボスHP表記、9言語対応を丁寧に整えました！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "📺", "title": "片手親指操作の間合い改善＆最大ジャンプ", "desc": "Mi Box等で左右から上へ指を移す猶予を広げ、空中移動時にジャンプ高さが途中で切れないようにしました。" },
-            { "icon": "🎯", "title": "安全な着地補助判定", "desc": "足先が端に1px触れただけで補助が切れず、足場へしっかり乗るまで前方へ運びます。" },
-            { "icon": "🧱", "title": "ステージ1の壁反発修正＆初心者ステップ", "desc": "低い足場が反対側の壁と誤判定される不具合を修正し、登りやすい2段ステップを配置しました。" },
-            { "icon": "🛡️", "title": "リモコンと外付けキーボードの厳密分離", "desc": "Bluetooth TVリモコンがキーボード扱いにならず、TV専用ジャンプ補助が常に有効になります。" },
-            { "icon": "🎮", "title": "他コントローラーへの影響ゼロ", "desc": "ゲームパッド自由配置・スマホコントローラー・タッチ・キーボード操作は完全にそのまま維持されます。" }
+            { "icon": "🚩", "title": "正確な位置で出るステージ1ガイド", "desc": "トランポリンと旗の中間地点の案内を分離し、エレベーター・敵・[?]ブロック・壁キック・ポータルが正しい場所で案内されます。" },
+            { "icon": "🎮", "title": "デバイス別コントロール案内（9言語）", "desc": "タッチ操作・ゲームパッド（自由配置反映）・TVリモコン・PCキーボードに合わせ、常に適切なボタン案内を表示します。" },
+            { "icon": "🪧", "title": "文字切れのない看板＆見やすい配置", "desc": "約100ステージの途中で切れていた看板を単語単位で綺麗に整え、ステージ1の看板もブロックや階段の前に移動しました。" },
+            { "icon": "⚔️", "title": "17体のボスHP表記同期＆ステージ38ワープ", "desc": "ステージ15〜95のボス説明のHP表記を実際の数値に揃え、ステージ38にワープポータルを追加しました。" },
+            { "icon": "🌍", "title": "9言語完全対応＆操作感そのまま", "desc": "トロールモードの演出文言も全9言語に翻訳し、各コントローラーの操作性や挙動は一切変えずそのまま保護しています。" }
         ]
     },
     "zh": {
-        "title": "📺 v1.8.18 — 小米盒子与电视遥控器第 1 关手感优化",
-        "subtitle": "完全不影响手柄、手机手柄与触控操作，专为电视遥控器优化单拇指跳跃节奏与第 1 关爬墙体验！",
+        "title": "💡 v1.8.19 — 第 1 关引导对齐、完整路牌与 Boss 信息校准",
+        "subtitle": "将第 1 关气泡引导精准对齐真实场景机关，修复截断路牌与 17 个 Boss 血量描述，并补全 9 种语言本地化！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "📺", "title": "宽松的单拇指切键时间与完整跳高", "desc": "在小米盒子等电视遥控器上放宽左右转上键的切换窗口，并保持每一次跳跃达到完整高度。" },
-            { "icon": "🎯", "title": "安全的平台中心落地判定", "desc": "智能空中推进会持续至角色重心稳稳踏上平台，不再因脚尖刚擦边而提前坠落。" },
-            { "icon": "🧱", "title": "修复第 1 关墙壁弹回并增设新手台阶", "desc": "低矮台阶不再被误判为对面墙壁，并为第 1 关高墙增加轻松的两级台阶。" },
-            { "icon": "🛡️", "title": "严格区分遥控器与外接键盘", "desc": "蓝牙电视遥控器不会被误识别为实体键盘，电视辅助始终有效。" },
-            { "icon": "🎮", "title": "其余操控方式零改动", "desc": "自定义手柄按键、手机虚拟手柄、触屏与键盘手感保持百分之百稳定不变。" }
+            { "icon": "🚩", "title": "精准对齐的第 1 关气泡提示", "desc": "拆分弹跳垫与存档旗帜提示，让电梯、敌人、[?] 宝箱、蹬墙跳与传送门提示都在准确位置出现。" },
+            { "icon": "🎮", "title": "智能匹配设备的操作提示（9 种语言）", "desc": "手机触屏、手柄（含自定义按键）、电视遥控与电脑键盘都会显示对应的按键指引。" },
+            { "icon": "🪧", "title": "告别断词的路牌与更佳摆放", "desc": "修复近百个关卡路牌的断句截断，并将第 1 关路牌移至方块与台阶前方更显眼的位置。" },
+            { "icon": "⚔️", "title": "校准 17 位 Boss 血量与第 38 关传送门", "desc": "同步第 15 至 95 关 Boss 描述中的真实血量数值，并为第 38 关正式启用空间传送门。" },
+            { "icon": "🌍", "title": "9 种语言无遗漏且手感零改动", "desc": "补齐恶搞模式提示语的 9 国语言翻译，所有控制器与物理手感保持完全稳定不变。" }
         ]
     },
     "ru": {
-        "title": "📺 v1.8.18 — Удобный пульт ТВ для 1-го уровня (Mi Box)",
-        "subtitle": "Точечные улучшения для пульта Android TV и 1-го уровня без каких-либо изменений для геймпадов, телефона и сенсора!",
+        "title": "💡 v1.8.19 — Точные подсказки 1-го уровня, таблички и боссы",
+        "subtitle": "Подсказки на 1-м уровне привязаны к реальным объектам, исправлены обрезанные таблички, описания 17 боссов и переводы на 9 языках!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "📺", "title": "Комфортное управление одним пальцем и полный прыжок", "desc": "Увеличено время переноса пальца с Вправо/Влево на Вверх на пульте Mi Box с сохранением полной высоты прыжка." },
-            { "icon": "🎯", "title": "Безопасное дотягивание до центра платформы", "desc": "Поддержка в воздухе не отключается на самом краю, пока персонаж надёжно не окажется над платформой." },
-            { "icon": "🧱", "title": "Исправлено отталкивание у стены на 1-м уровне", "desc": "Низкая ступенька больше не считается встречной стеной, а для новичков добавлен удобный двухступенчатый подъём." },
-            { "icon": "🛡️", "title": "Точное отличие пульта от клавиатуры", "desc": "Bluetooth-пульт ТВ гарантированно не распознаётся как внешняя клавиатура и сохраняет все помощники ТВ." },
-            { "icon": "🎮", "title": "Другие способы управления не затронуты", "desc": "Своя раскладка геймпада, контроллер на телефоне, клавиатура и сенсор работают без единого изменения." }
+            { "icon": "🚩", "title": "Точные подсказки на 1-м уровне", "desc": "Подсказки про батут и флаг сохранения разделены — советы про лифт, врага, блоки [?], отскок и портал теперь появляются строго на своих местах." },
+            { "icon": "🎮", "title": "Умные подсказки под ваше устройство (9 языков)", "desc": "Сенсор, геймпад (включая вашу раскладку), пульт ТВ и клавиатура ПК теперь показывают только актуальные кнопки." },
+            { "icon": "🪧", "title": "Аккуратные таблички без обрывов слов", "desc": "Исправлена обрезка слов на табличках почти в 100 уровнях, а таблички 1-го уровня сдвинуты перед блоками и ступенями." },
+            { "icon": "⚔️", "title": "Точное ХП 17 боссов и телепорты на 38-м уровне", "desc": "Описания боссов с 15-го по 95-й уровень теперь совпадают с их реальным здоровьем, а на 38-м уровне работают телепорты." },
+            { "icon": "🌍", "title": "Полный перевод на 9 языков без изменения физики", "desc": "Переведены недостающие сообщения тролль-режима на все 9 языков; все контроллеры и физика сохранены без изменений." }
         ]
     },
     "it": {
-        "title": "📺 v1.8.18 — Comfort Telecomando TV al Livello 1 (Mi Box)",
-        "subtitle": "Migliorata la giocabilità a un pollice su telecomandi TV e il Livello 1, lasciando Gamepad, Smartphone e Touch intatti!",
+        "title": "💡 v1.8.19 — Guida Livello 1 Precisa, Cartelli & Boss Allineati",
+        "subtitle": "Fumetti del Livello 1 allineati agli oggetti reali, cartelli leggibili senza tagli, 17 descrizioni Boss corrette e 9 lingue complete!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "📺", "title": "Tempismo a Un Pollice Rilassato & Salto Pieno", "desc": "Più tempo sui telecomandi Mi Box per passare da Destra/Sinistra a Su mantenendo sempre la massima altezza di salto." },
-            { "icon": "🎯", "title": "Atterraggio Sicuro al Centro Piattaforma", "desc": "La spinta aerea intelligente continua finché il personaggio non supera con sicurezza il bordo della piattaforma." },
-            { "icon": "🧱", "title": "Fix Muro Livello 1 & Doppia Scala Principianti", "desc": "I gradini bassi non attivano più il rimbalzo inverso sul muro, ora superabile anche con due comodi gradini." },
-            { "icon": "🛡️", "title": "Separazione Rigida da Tastiere Esterni", "desc": "I telecomandi Bluetooth non vengono mai scambiati per tastiere, mantenendo sempre attivi gli aiuti TV." },
-            { "icon": "🎮", "title": "Zero Modifiche su Gamepad & Pad Telefono", "desc": "Rimappatura Gamepad, Controller Smartphone, Touch e Tastiera restano invariati e isolati al 100%." }
+            { "icon": "🚩", "title": "Fumetti Guida Precisi al Livello 1", "desc": "Separati gli avvisi di Trampolino e Bandiera Checkpoint: ascensore, nemico, blocchi [?], salto sul muro e portale appaiono esattamente al punto giusto." },
+            { "icon": "🎮", "title": "Comandi Adattivi per Ogni Dispositivo (9 Lingue)", "desc": "Touch, Gamepad (inclusi i tasti personalizzati), Telecomando TV e Tastiera PC mostrano sempre i comandi corretti." },
+            { "icon": "🪧", "title": "Cartelli Interi e Posizionamento Migliorato", "desc": "Eliminati i tagli a metà parola in quasi 100 livelli e spostati i cartelli del Livello 1 davanti a blocchi e scalini." },
+            { "icon": "⚔️", "title": "Vita Boss Sincronizzata & Portali al Livello 38", "desc": "Allineate le descrizioni di 17 Boss (Livelli 15–95) alla loro vera salute e attivati i portali di teletrasporto al Livello 38." },
+            { "icon": "🌍", "title": "Copertura Totale in 9 Lingue & Controlli Intatti", "desc": "Completate le traduzioni mancanti della modalità Troll in tutte le 9 lingue mantenendo controlli e fisica invariati al 100%." }
         ]
     },
     "es": {
-        "title": "📺 v1.8.18 — Mando TV Cómodo en el Nivel 1 (Mi Box)",
-        "subtitle": "Pulimos el salto con un solo pulgar en mandos TV y la pared del Nivel 1 sin tocar en absoluto Gamepad, Móvil ni Táctil.",
+        "title": "💡 v1.8.19 — Guía del Nivel 1 Alineada, Carteles y Jefes Claros",
+        "subtitle": "Alineamos las burbujas del Nivel 1 con los objetos reales, limpiamos carteles cortados, sincronizamos 17 Jefes y revisamos los 9 idiomas!",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "📺", "title": "Transición Suave con Un Pulgar y Salto Completo", "desc": "Da más margen en mandos Mi Box al pasar de Derecha/Izquierda a Arriba manteniendo toda la altura del salto." },
-            { "icon": "🎯", "title": "Aterrizaje Seguro en el Centro de Plataformas", "desc": "El impulso aéreo inteligente ya no se corta al rozar el borde por 1 píxel y acompaña hasta pisar firme." },
-            { "icon": "🧱", "title": "Arreglo de Pared y Escalera Fácil en Nivel 1", "desc": "Los escalones bajos ya no empujan hacia atrás en la pared y añadimos dos peldaños cómodos para principiantes." },
-            { "icon": "🛡️", "title": "Separación Estricta de Teclados Externos", "desc": "Evita que un mando Bluetooth se confunda con teclado físico para conservar las ayudas de TV." },
-            { "icon": "🎮", "title": "Sin Cambios en Gamepad ni Mando Móvil", "desc": "La configuración personalizada de Gamepad, Mando en Móvil, táctil y teclado siguen exactamente igual." }
+            { "icon": "🚩", "title": "Burbujas Exactas en el Nivel 1", "desc": "Separamos los avisos del Trampolín y la Bandera Checkpoint para que cada pista (ascensor, enemigo, bloques [?], muro y portal) salga en su sitio exacto." },
+            { "icon": "🎮", "title": "Consejos Adaptados a Tu Control (9 Idiomas)", "desc": "Pantalla táctil, Gamepad (con tus botones personalizados), Mando TV y Teclado PC siempre muestran los botones que estás usando." },
+            { "icon": "🪧", "title": "Carteles Sin Cortes y Mejor Ubicados", "desc": "Corregimos palabras cortadas en casi 100 carteles y adelantamos los carteles del Nivel 1 frente a bloques y escalones." },
+            { "icon": "⚔️", "title": "Vida Exacta de 17 Jefes y Portales en Nivel 38", "desc": "Actualizamos la salud mostrada en las descripciones de los Jefes (Niveles 15–95) y activamos los portales del Nivel 38." },
+            { "icon": "🌍", "title": "9 Idiomas Completos y Controles Intactos", "desc": "Tradujimos textos faltantes del Modo Troll a los 9 idiomas manteniendo intacta toda la física y respuesta de los controles." }
         ]
     },
     "fr": {
-        "title": "📺 v1.8.18 — Confort Télécommande TV au Niveau 1 (Mi Box)",
-        "subtitle": "Ajustements ciblés pour le jeu à un pouce sur télécommande TV au Niveau 1, sans toucher aux Manettes, Mobile ni Tactile !",
+        "title": "💡 v1.8.19 — Guide Niveau 1 Calé, Panneaux & Boss Cohérents",
+        "subtitle": "Bulles d'aide du Niveau 1 alignées sur les vrais objets, panneaux sans coupure, 17 descriptions de Boss exactes et 9 langues complètes !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "📺", "title": "Timing au Pouce Détendu & Saut Complet", "desc": "Accorde plus de temps sur télécommande Mi Box entre Gauche/Droite et Haut tout en gardant la pleine hauteur de saut." },
-            { "icon": "🎯", "title": "Atterrissage Sûr au Centre des Plateformes", "desc": "La trajectoire assistée reste active jusqu'à franchir franchement le bord sans lâcher le joueur dans le vide." },
-            { "icon": "🧱", "title": "Mur Niveau 1 Corrigé & Double Marche Facile", "desc": "Les petites marches ne renvoient plus en arrière sur le mur et le Niveau 1 propose deux marches accessibles." },
-            { "icon": "🛡️", "title": "Séparation Stricte Clavier / Télécommande", "desc": "Garantit qu'une télécommande Bluetooth reste en mode TV avec ses aides de saut actives." },
-            { "icon": "🎮", "title": "Aucun Impact sur Manettes & Mobile", "desc": "Les touches Manette personnalisées, la Manette Mobile, le tactile et le clavier restent 100% inchangés." }
+            { "icon": "🚩", "title": "Bulles d'Aide Précises au Niveau 1", "desc": "Les indices du Tremplin et du Drapeau Checkpoint sont séparés : ascenseur, ennemi, blocs [?], saut mural et portail s'affichent au bon endroit." },
+            { "icon": "🎮", "title": "Indications Adaptées à Votre Contrôle (9 Langues)", "desc": "Écran tactile, Manette (touches personnalisées incluses), Télécommande TV et Clavier PC affichent désormais toujours vos vraies touches." },
+            { "icon": "🪧", "title": "Panneaux Lisibles Sans Mots Coupés", "desc": "Suppression des coupures en plein mot sur près de 100 panneaux et repositionnement clair devant les blocs et marches du Niveau 1." },
+            { "icon": "⚔️", "title": "PV Exacts de 17 Boss & Portails au Niveau 38", "desc": "Les descriptions de 17 Boss (Niveaux 15 à 95) reflètent leur vraie vie et les portails de téléportation du Niveau 38 sont actifs." },
+            { "icon": "🌍", "title": "9 Langues Complètes & Contrôles Préservés", "desc": "Traduction complète des messages du Mode Troll dans les 9 langues tout en gardant contrôles et physique inchangés à 100%." }
         ]
     }
 };
