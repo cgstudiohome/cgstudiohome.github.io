@@ -7981,123 +7981,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.17" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.18" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🎮 v1.8.17 — Evrensel Gamepad Atama & TV Krono Kısayolları",
-        "subtitle": "9 dilde Özel Gamepad Tuş Atama paneli, TV kumandasından Krono-Fren erişimi ve akıllı kontrol tavsiyeleri!",
+        "title": "📺 v1.8.18 — Mi Box & TV Kumandası Bölüm 1 Konfor Paketi",
+        "subtitle": "Bluetooth TV kumandaları için tek başparmak Akıllı Zıplama & Bölüm 1 duvar geçişi rahatlatıldı; diğer tüm kontrol tipleri birebir korundu!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🎛️", "title": "Özel Gamepad Tuş Atama & Hazır Profiller", "desc": "Ayarlar'dan Zıplama, Ateş, Atılma, Darbe ve Krono tuşlarını istediğiniz gamepad tuşuna atayın veya Otomatik/Standart/Nintendo seçin." },
-            { "icon": "⏱️", "title": "TV Kumandasıyla Krono-Fren & Kısayollar", "desc": "Krono hazırken BT kumandada OK tuşuna kısa basılı tutarak Zaman Yavaşlatın; tam kumandalarda Kırmızı/Mavi/Medya tuşları aktif." },
-            { "icon": "📱", "title": "Net & Gerekçeli TV Kontrol Rehberi", "desc": "Boss ve çift tuş gerektiren sahnelerde Gamepad'in neden avantajlı olduğu ve yoksa telefonun 3 sn'de nasıl Gamepad olacağı açıkça anlatılır." },
-            { "icon": "🛡️", "title": "İkinci Gamepad Kayma Koruması", "desc": "Birden fazla gamepad takılıyken boşta duran ikinci kolun analog kaymaları aktif oyuncuyu bozmaz." },
-            { "icon": "⌨️", "title": "Android TV Harici Klavye Desteği", "desc": "Android TV'ye USB/Bluetooth klavye bağlandığında ok tuşları ve WASD çakışmadan tam klavye olarak algılanır." }
+            { "icon": "📺", "title": "Tek Başparmakla Rahat Yön + Zıplama Geçişi", "desc": "Mi Box ve Android TV kumandalarında sağ/sol tuşundan yukarı tuşuna tek başparmakla geçiş süresi genişletildi ve tam zıplama yüksekliği korundu." },
+            { "icon": "🎯", "title": "Uçurum Kenarı Güvenli Platform İnişi", "desc": "Havada ileri taşıma desteği artık karakter platforma güvenle girene dek kesilmez; uçurum kenarından düşmeler önlendi." },
+            { "icon": "🧱", "title": "1. Bölüm Duvar Tırmanışı & Çift Basamak", "desc": "Basamakların karakteri duvardan geriye itmesi düzeltildi ve yeni başlayanlar için ikinci rahat tırmanma basamağı eklendi." },
+            { "icon": "🛡️", "title": "Kumandaların Yanlışlıkla Klavye Sayılması Önlenir", "desc": "Bluetooth TV kumandaları harici klavye olarak algılanmaz; tüm TV zıplama yardımları daima açık kalır." },
+            { "icon": "🎮", "title": "Gamepad & Telefon Kolu Aynen Korundu", "desc": "Özel Gamepad Tuş Atama, Telefon Oyun Kolu, dokunmatik ve klavye kontrollerinde hiçbir davranış değiştirilmedi." }
         ]
     },
     "en": {
-        "title": "🎮 v1.8.17 — Custom Gamepad Remap & TV Chrono Controls",
-        "subtitle": "9-language Custom Gamepad Button Remapping, TV Remote Time-Slow access & clear context-aware controller guidance!",
+        "title": "📺 v1.8.18 — Mi Box & TV Remote Stage 1 Comfort Update",
+        "subtitle": "Refined single-thumb Smart Arc timing & Stage 1 climb specifically for TV remotes while leaving Gamepad, Phone & Touch completely untouched!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🎛️", "title": "Custom Gamepad Remapping & Presets", "desc": "Rebind Jump, Fire, Dash, Slam, and Chrono-Slow in Settings, swap conflicts safely, or pick Auto/Standard/Nintendo presets." },
-            { "icon": "⏱️", "title": "TV Remote Time-Slow & Quick Keys", "desc": "Hold OK briefly when Time-Slow is ready on Bluetooth remotes without delaying Fire; full remotes also support Color/Media keys." },
-            { "icon": "📱", "title": "Clear Context-Aware TV Guidance", "desc": "Explains why Bosses & wall-climbs benefit from a Gamepad—and how to turn your phone into a wireless gamepad via QR in 3s." },
-            { "icon": "🛡️", "title": "Multi-Gamepad Drift Isolation", "desc": "Prevents an idle second controller from hijacking movement while preserving multi-interface USB/Bluetooth gamepads." },
-            { "icon": "⌨️", "title": "Android TV External Keyboard Support", "desc": "Connecting a USB/Bluetooth keyboard to Android TV cleanly shows Keyboard controls without flipping back to TV Remote." }
+            { "icon": "📺", "title": "Relaxed Single-Thumb D-Pad Timing & Full Jump", "desc": "Gives Mi Box & Android TV remotes extra thumb transition time between Left/Right and Up while keeping jumps at full height." },
+            { "icon": "🎯", "title": "Safe Platform-Center Arc Cut-off", "desc": "Smart air carry stays active until your character cleanly clears the landing ledge instead of dropping at the front edge." },
+            { "icon": "🧱", "title": "Stage 1 Wall Pushback Fix & Easy Staircase", "desc": "Low steps near tall walls no longer trigger reverse bounce, and Stage 1 now offers a smooth two-step beginner climb." },
+            { "icon": "🛡️", "title": "Strict Hardware Keyboard Separation", "desc": "Ensures Bluetooth TV remotes never get misclassified as hardware keyboards so TV jump assists stay active." },
+            { "icon": "🎮", "title": "Zero Changes to Gamepad & Phone Controller", "desc": "Custom Gamepad button mapping, Phone Controller, touch, and keyboard physics remain 100% isolated and unchanged." }
         ]
     },
     "ko": {
-        "title": "🎮 v1.8.17 — 커스텀 게임패드 키 설정 & TV 크로노 조작",
-        "subtitle": "9개 언어 게임패드 버튼 커스텀 패널, TV 리모컨 시간 감속 단축키 및 상황별 컨트롤 안내!",
+        "title": "📺 v1.8.18 — Mi Box & TV 리모컨 1단계 조작 개선",
+        "subtitle": "게임패드·폰 컨트롤러·터치는 전혀 건드리지 않고 TV 리모컨의 한 손 조작과 1단계 벽 점프만 정밀하게 다듬었습니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🎛️", "title": "게임패드 버튼 사용자 설정 & 프리셋", "desc": "설정에서 점프·발사·대시·찍기·시간 감속 버튼을 자유롭게 바꾸거나 자동/표준/닌텐도 프리셋을 선택하세요." },
-            { "icon": "⏱️", "title": "TV 리모컨 시간 감속 & 확장 키", "desc": "시간 감속이 준비되면 OK를 짧게 길게 눌러 발동하며, 풀 리모컨의 컬러/미디어 키도 지원합니다." },
-            { "icon": "📱", "title": "상황별 TV 컨트롤 추천 이유 안내", "desc": "보스전·벽 타기에서 게임패드가 유리한 이유와 패드가 없을 때 QR로 스마트폰을 연결하는 법을 명확히 안내합니다." },
-            { "icon": "🛡️", "title": "다중 게임패드 드리프트 차단", "desc": "두 번째 패드가 연결되어 있어도 대기 중인 패드의 스틱 흔들림이 플레이를 방해하지 않습니다." },
-            { "icon": "⌨️", "title": "Android TV 외장 키보드 인식", "desc": "TV에 USB/블루투스 키보드를 연결하면 방향키와 WASD가 충돌 없이 키보드 모드로 작동합니다." }
+            { "icon": "📺", "title": "여유로운 한 손 엄지 전환 & 풀 점프 유지", "desc": "Mi Box 및 Android TV 리모컨에서 좌/우 후 위 버튼으로 옮기는 여유 시간을 넓히고 점프 높이를 100% 유지합니다." },
+            { "icon": "🎯", "title": "안전한 발판 중앙 착지 판정", "desc": "발판 모서리에 살짝 닿았다고 공중 보조가 끊기지 않고 안정적으로 안착할 때까지 이어집니다." },
+            { "icon": "🧱", "title": "1단계 벽 반발 오류 수정 & 초보자 발판", "desc": "낮은 계단이 벽으로 오인되던 문제를 해결하고 1단계에 쉬운 2단 발판을 추가했습니다." },
+            { "icon": "🛡️", "title": "블루투스 리모컨·키보드 철저 분리", "desc": "TV 리모컨이 외장 키보드로 오인되지 않아 TV 점프 보조가 항상 유지됩니다." },
+            { "icon": "🎮", "title": "게임패드 및 폰 컨트롤러 무변경 유지", "desc": "커스텀 게임패드 키 설정, 스마트폰 컨트롤러, 터치 조작은 기존 그대로 보존됩니다." }
         ]
     },
     "ja": {
-        "title": "🎮 v1.8.17 — カスタムパッド設定＆TVリモコン時空操作",
-        "subtitle": "9言語対応ゲームパッド自由キー配置、TVリモコンからの時間減速、わかりやすいコントロール案内！",
+        "title": "📺 v1.8.18 — Mi Box・TVリモコン ステージ1快適化",
+        "subtitle": "ゲームパッドやスマホ操作に一切影響を与えず、TVリモコンの片手操作とステージ1の壁越えだけを快適に改善しました！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🎛️", "title": "ゲームパッドボタン自由配置＆プリセット", "desc": "設定からジャンプ・攻撃・ダッシュ・落下・時間減速を自由に割り当て、自動/標準/Nintendo配列を選べます。" },
-            { "icon": "⏱️", "title": "TVリモコン時間減速＆カラーキー対応", "desc": "時間減速が使える時はOK長押しで発動可能（通常時の攻撃遅延なし）。カラー/メディアキーにも対応しました。" },
-            { "icon": "📱", "title": "わかりやすい状況別コントローラー案内", "desc": "ボス戦や壁キックでゲームパッドが快適な理由と、なくてもQRでスマホを3秒パッド化できる方法を明記しました。" },
-            { "icon": "🛡️", "title": "複数ゲームパッド誤入力ガード", "desc": "2つ目のコントローラーが繋がっていても、待機側スティックの誤入力で操作が乱れません。" },
-            { "icon": "⌨️", "title": "Android TV 外付けキーボード表示", "desc": "TVにUSB/Bluetoothキーボードを接続した際、矢印キーでもTVリモコンに戻らずキーボード表示を維持します。" }
+            { "icon": "📺", "title": "片手親指操作の間合い改善＆最大ジャンプ", "desc": "Mi Box等で左右から上へ指を移す猶予を広げ、空中移動時にジャンプ高さが途中で切れないようにしました。" },
+            { "icon": "🎯", "title": "安全な着地補助判定", "desc": "足先が端に1px触れただけで補助が切れず、足場へしっかり乗るまで前方へ運びます。" },
+            { "icon": "🧱", "title": "ステージ1の壁反発修正＆初心者ステップ", "desc": "低い足場が反対側の壁と誤判定される不具合を修正し、登りやすい2段ステップを配置しました。" },
+            { "icon": "🛡️", "title": "リモコンと外付けキーボードの厳密分離", "desc": "Bluetooth TVリモコンがキーボード扱いにならず、TV専用ジャンプ補助が常に有効になります。" },
+            { "icon": "🎮", "title": "他コントローラーへの影響ゼロ", "desc": "ゲームパッド自由配置・スマホコントローラー・タッチ・キーボード操作は完全にそのまま維持されます。" }
         ]
     },
     "zh": {
-        "title": "🎮 v1.8.17 — 自定义手柄改键与电视时空快捷键",
-        "subtitle": "新增9国语言手柄按键自定义面板、电视遥控时空减速触发及清晰的场景化操控提示！",
+        "title": "📺 v1.8.18 — 小米盒子与电视遥控器第 1 关手感优化",
+        "subtitle": "完全不影响手柄、手机手柄与触控操作，专为电视遥控器优化单拇指跳跃节奏与第 1 关爬墙体验！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🎛️", "title": "手柄按键自由自定义与预设方案", "desc": "可在设置中自定义跳跃、开火、冲刺、猛击与时空减速按键，并支持自动/标准/任天堂预设切换。" },
-            { "icon": "⏱️", "title": "电视遥控触发时空减速与快捷键", "desc": "时空减速就绪时短按住OK即可开启（平时开火零延迟），全功能遥控器还支持彩色与媒体快捷键。" },
-            { "icon": "📱", "title": "清楚的场景化 TV 操控指南", "desc": "明确说明 Boss 战与双键操作推荐手柄的原因，无手柄时可 3 秒扫码把手机变成无线手柄。" },
-            { "icon": "🛡️", "title": "副手柄摇杆漂移隔离", "desc": "同时连接多个手柄时，闲置副手柄的轻微摇杆漂移不会干扰主玩家操控。" },
-            { "icon": "⌨️", "title": "Android TV 外接键盘完美适配", "desc": "电视连接 USB/蓝牙键盘时可正确显示键盘操作徽标，方向键与 WASD 流畅切换。" }
+            { "icon": "📺", "title": "宽松的单拇指切键时间与完整跳高", "desc": "在小米盒子等电视遥控器上放宽左右转上键的切换窗口，并保持每一次跳跃达到完整高度。" },
+            { "icon": "🎯", "title": "安全的平台中心落地判定", "desc": "智能空中推进会持续至角色重心稳稳踏上平台，不再因脚尖刚擦边而提前坠落。" },
+            { "icon": "🧱", "title": "修复第 1 关墙壁弹回并增设新手台阶", "desc": "低矮台阶不再被误判为对面墙壁，并为第 1 关高墙增加轻松的两级台阶。" },
+            { "icon": "🛡️", "title": "严格区分遥控器与外接键盘", "desc": "蓝牙电视遥控器不会被误识别为实体键盘，电视辅助始终有效。" },
+            { "icon": "🎮", "title": "其余操控方式零改动", "desc": "自定义手柄按键、手机虚拟手柄、触屏与键盘手感保持百分之百稳定不变。" }
         ]
     },
     "ru": {
-        "title": "🎮 v1.8.17 — Своя раскладка геймпада и Хроно на пульте ТВ",
-        "subtitle": "Панель настройки кнопок геймпада на 9 языках, Хроно с пульта ТВ и понятные советы по управлению!",
+        "title": "📺 v1.8.18 — Удобный пульт ТВ для 1-го уровня (Mi Box)",
+        "subtitle": "Точечные улучшения для пульта Android TV и 1-го уровня без каких-либо изменений для геймпадов, телефона и сенсора!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🎛️", "title": "Переназначение кнопок геймпада и профили", "desc": "Настройте Прыжок, Огонь, Рывок, Удар и Хроно на любые кнопки или выберите профили Авто/Стандарт/Nintendo." },
-            { "icon": "⏱️", "title": "Хроно и быстрые клавиши с пульта ТВ", "desc": "Короткое удержание OK при готовом Хроно включает замедление времени; работают цветные и медиа-кнопки." },
-            { "icon": "📱", "title": "Понятные подсказки управления на ТВ", "desc": "Объясняем, почему для боссов удобнее геймпад и как за 3 секунды превратить телефон в геймпад по QR." },
-            { "icon": "🛡️", "title": "Защита от дрифта второго геймпада", "desc": "Свободный второй геймпад больше не сбивает движение активного игрока лёгким дрифтом стика." },
-            { "icon": "⌨️", "title": "Поддержка внешней клавиатуры на Android TV", "desc": "USB/Bluetooth-клавиатуры корректно определяются на Android TV со своим значком управления." }
+            { "icon": "📺", "title": "Комфортное управление одним пальцем и полный прыжок", "desc": "Увеличено время переноса пальца с Вправо/Влево на Вверх на пульте Mi Box с сохранением полной высоты прыжка." },
+            { "icon": "🎯", "title": "Безопасное дотягивание до центра платформы", "desc": "Поддержка в воздухе не отключается на самом краю, пока персонаж надёжно не окажется над платформой." },
+            { "icon": "🧱", "title": "Исправлено отталкивание у стены на 1-м уровне", "desc": "Низкая ступенька больше не считается встречной стеной, а для новичков добавлен удобный двухступенчатый подъём." },
+            { "icon": "🛡️", "title": "Точное отличие пульта от клавиатуры", "desc": "Bluetooth-пульт ТВ гарантированно не распознаётся как внешняя клавиатура и сохраняет все помощники ТВ." },
+            { "icon": "🎮", "title": "Другие способы управления не затронуты", "desc": "Своя раскладка геймпада, контроллер на телефоне, клавиатура и сенсор работают без единого изменения." }
         ]
     },
     "it": {
-        "title": "🎮 v1.8.17 — Tasti Gamepad Personalizzati & Crono su TV",
-        "subtitle": "Pannello rimappatura gamepad in 9 lingue, Rallentamento Crono dal telecomando TV e guida contestuale!",
+        "title": "📺 v1.8.18 — Comfort Telecomando TV al Livello 1 (Mi Box)",
+        "subtitle": "Migliorata la giocabilità a un pollice su telecomandi TV e il Livello 1, lasciando Gamepad, Smartphone e Touch intatti!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🎛️", "title": "Rimappatura Tasti & Profili Gamepad", "desc": "Riassegna Salto, Fuoco, Scatto, Schianto e Crono in Impostazioni o scegli i profili Auto/Standard/Nintendo." },
-            { "icon": "⏱️", "title": "Crono & Scorciatoie su Telecomando TV", "desc": "Tieni premuto OK quando il Crono è pronto (nessun ritardo sul fuoco normale); tasti Rosso/Blu/Media supportati." },
-            { "icon": "📱", "title": "Consigli Chiari sui Controlli TV", "desc": "Spiega perché Boss e doppi salti favoriscono il Gamepad—o come usare lo smartphone via QR in 3 secondi." },
-            { "icon": "🛡️", "title": "Isolamento Deriva Secondo Gamepad", "desc": "Evita che un secondo pad collegato e fermo interferisca col movimento dell'analogico attivo." },
-            { "icon": "⌨️", "title": "Supporto Tastiera Esterna su Android TV", "desc": "Le tastiere USB/Bluetooth su Android TV mostrano correttamente i controlli tastiera senza tornare a TV Remote." }
+            { "icon": "📺", "title": "Tempismo a Un Pollice Rilassato & Salto Pieno", "desc": "Più tempo sui telecomandi Mi Box per passare da Destra/Sinistra a Su mantenendo sempre la massima altezza di salto." },
+            { "icon": "🎯", "title": "Atterraggio Sicuro al Centro Piattaforma", "desc": "La spinta aerea intelligente continua finché il personaggio non supera con sicurezza il bordo della piattaforma." },
+            { "icon": "🧱", "title": "Fix Muro Livello 1 & Doppia Scala Principianti", "desc": "I gradini bassi non attivano più il rimbalzo inverso sul muro, ora superabile anche con due comodi gradini." },
+            { "icon": "🛡️", "title": "Separazione Rigida da Tastiere Esterni", "desc": "I telecomandi Bluetooth non vengono mai scambiati per tastiere, mantenendo sempre attivi gli aiuti TV." },
+            { "icon": "🎮", "title": "Zero Modifiche su Gamepad & Pad Telefono", "desc": "Rimappatura Gamepad, Controller Smartphone, Touch e Tastiera restano invariati e isolati al 100%." }
         ]
     },
     "es": {
-        "title": "🎮 v1.8.17 — Botones Gamepad Libres y Crono en Mando TV",
-        "subtitle": "Panel de reasignación de gamepad en 9 idiomas, Freno Temporal desde mando TV y guía contextual clara.",
+        "title": "📺 v1.8.18 — Mando TV Cómodo en el Nivel 1 (Mi Box)",
+        "subtitle": "Pulimos el salto con un solo pulgar en mandos TV y la pared del Nivel 1 sin tocar en absoluto Gamepad, Móvil ni Táctil.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🎛️", "title": "Botones Gamepad Personalizables y Perfiles", "desc": "Reasigna Salto, Fuego, Impulso, Golpe y Crono en Ajustes o elige Auto/Estándar/Nintendo con intercambio seguro." },
-            { "icon": "⏱️", "title": "Freno Temporal y Atajos en Mando TV", "desc": "Mantén OK un instante con Crono listo sin retrasar disparos; teclas Rojo/Azul/Media activas en mandos completos." },
-            { "icon": "📱", "title": "Avisos TV Claros y Contextuales", "desc": "Explica por qué los Jefes recomiendan Gamepad y cómo convertir tu móvil en mando inalámbrico por QR en 3s." },
-            { "icon": "🛡️", "title": "Aislamiento de Deriva del Segundo Mando", "desc": "Impide que un segundo mando inactivo interfiera con el jugador activo manteniendo mandos multi-interfaz." },
-            { "icon": "⌨️", "title": "Soporte de Teclado Externo en Android TV", "desc": "Los teclados USB/Bluetooth en Android TV muestran su indicador propio sin volver atrás al usar flechas." }
+            { "icon": "📺", "title": "Transición Suave con Un Pulgar y Salto Completo", "desc": "Da más margen en mandos Mi Box al pasar de Derecha/Izquierda a Arriba manteniendo toda la altura del salto." },
+            { "icon": "🎯", "title": "Aterrizaje Seguro en el Centro de Plataformas", "desc": "El impulso aéreo inteligente ya no se corta al rozar el borde por 1 píxel y acompaña hasta pisar firme." },
+            { "icon": "🧱", "title": "Arreglo de Pared y Escalera Fácil en Nivel 1", "desc": "Los escalones bajos ya no empujan hacia atrás en la pared y añadimos dos peldaños cómodos para principiantes." },
+            { "icon": "🛡️", "title": "Separación Estricta de Teclados Externos", "desc": "Evita que un mando Bluetooth se confunda con teclado físico para conservar las ayudas de TV." },
+            { "icon": "🎮", "title": "Sin Cambios en Gamepad ni Mando Móvil", "desc": "La configuración personalizada de Gamepad, Mando en Móvil, táctil y teclado siguen exactamente igual." }
         ]
     },
     "fr": {
-        "title": "🎮 v1.8.17 — Boutons Manette Libres & Chrono TV",
-        "subtitle": "Panneau de personnalisation manette en 9 langues, Ralenti Chrono sur télécommande TV et conseils contextuels !",
+        "title": "📺 v1.8.18 — Confort Télécommande TV au Niveau 1 (Mi Box)",
+        "subtitle": "Ajustements ciblés pour le jeu à un pouce sur télécommande TV au Niveau 1, sans toucher aux Manettes, Mobile ni Tactile !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🎛️", "title": "Personnalisation des Boutons & Profils", "desc": "Réassignez Saut, Feu, Dash, Frappe et Chrono dans les Paramètres ou choisissez Auto/Standard/Nintendo." },
-            { "icon": "⏱️", "title": "Chrono & Raccourcis Télécommande TV", "desc": "Maintenez OK brièvement quand le Chrono est prêt (zéro latence sinon) ; touches Rouge/Bleue/Média actives." },
-            { "icon": "📱", "title": "Conseils TV Clairs selon la Situation", "desc": "Explique l'avantage d'une manette contre les Boss et comment utiliser votre mobile par QR en 3 secondes." },
-            { "icon": "🛡️", "title": "Isolation Anti-Dérive 2e Manette", "desc": "Empêche une seconde manette au repos de perturber le stick actif tout en préservant les manettes multi-interfaces." },
-            { "icon": "⌨️", "title": "Clavier Externe sur Android TV", "desc": "Un clavier USB/Bluetooth branché sur Android TV affiche bien le mode Clavier sans revenir à la télécommande." }
+            { "icon": "📺", "title": "Timing au Pouce Détendu & Saut Complet", "desc": "Accorde plus de temps sur télécommande Mi Box entre Gauche/Droite et Haut tout en gardant la pleine hauteur de saut." },
+            { "icon": "🎯", "title": "Atterrissage Sûr au Centre des Plateformes", "desc": "La trajectoire assistée reste active jusqu'à franchir franchement le bord sans lâcher le joueur dans le vide." },
+            { "icon": "🧱", "title": "Mur Niveau 1 Corrigé & Double Marche Facile", "desc": "Les petites marches ne renvoient plus en arrière sur le mur et le Niveau 1 propose deux marches accessibles." },
+            { "icon": "🛡️", "title": "Séparation Stricte Clavier / Télécommande", "desc": "Garantit qu'une télécommande Bluetooth reste en mode TV avec ses aides de saut actives." },
+            { "icon": "🎮", "title": "Aucun Impact sur Manettes & Mobile", "desc": "Les touches Manette personnalisées, la Manette Mobile, le tactile et le clavier restent 100% inchangés." }
         ]
     }
 };
