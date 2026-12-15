@@ -15,11 +15,305 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 96;
-const MARINEXT_APP_VERSION_NAME = "1.8.19";
+const MARINEXT_APP_VERSION_CODE = 97;
+const MARINEXT_APP_VERSION_NAME = "1.8.20";
 window.MARINEXT_APP_VERSION_CODE = MARINEXT_APP_VERSION_CODE;
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
+
+const WORLD_BG_PALETTES = [
+    ["#05060f", "#0c1026", "#160d29", "rgba(0, 242, 254, 0.35)"],   // Bölge 1: Kristal
+    ["#06141f", "#0a2239", "#132e42", "rgba(144, 224, 239, 0.38)"], // Bölge 2: Buzul
+    ["#0d061a", "#1b0b2e", "#2d124d", "rgba(181, 55, 242, 0.36)"],  // Bölge 3: Gölge
+    ["#1a0808", "#2d0c0e", "#451411", "rgba(255, 109, 0, 0.38)"],   // Bölge 4: Magma
+    ["#041418", "#072a30", "#0b3d42", "rgba(6, 214, 160, 0.36)"],   // Bölge 5: Siber
+    ["#140f04", "#281e08", "#3d2c0d", "rgba(255, 209, 102, 0.36)"], // Bölge 6: Çöl
+    ["#06071b", "#101238", "#1d1852", "rgba(114, 9, 183, 0.38)"],   // Bölge 7: Kozmik
+    ["#05190d", "#0b2e18", "#124224", "rgba(112, 224, 0, 0.35)"],   // Bölge 8: Biyo-Zehir
+    ["#081326", "#11284c", "#1d3d70", "rgba(76, 201, 240, 0.38)"],  // Bölge 9: Gökyüzü
+    ["#160419", "#2b0830", "#480ca8", "rgba(247, 37, 133, 0.40)"]   // Bölge 10: İmparatorluk
+];
+
+const ACT2_BG_PALETTES = [
+    ["#031824", "#062c3f", "#09425a", "rgba(0, 242, 254, 0.40)"],   // Dünya 11: Atlantis
+    ["#071b0e", "#102f1b", "#1c1238", "rgba(56, 176, 0, 0.38)"],   // Dünya 12: Biyo-Orman
+    ["#1a1204", "#2e2008", "#47300d", "rgba(255, 209, 102, 0.38)"], // Dünya 13: Saat Kulesi
+    ["#081809", "#123015", "#1c4518", "rgba(128, 237, 153, 0.38)"], // Dünya 14: Asit Rafinerisi
+    ["#100720", "#221042", "#311859", "rgba(224, 170, 255, 0.40)"]  // Dünya 15: Ayna Katedrali
+];
+
+const LEVEL1_BALLOON_GUIDES = {
+    tr: {
+        badge: "💡 REHBER",
+        move: "◀ Sol ve ▶ Sağ butonlarına basarak koş!",
+        blocks: "▲ Zıpla ve [?] kutularına alttan vur! Güç kazan!",
+        enemy: "Düşman! 🔥 Ateş Topuyla vur veya kafasına zıpla!",
+        elevator: "🛗 Asansöre bin! Yeraltı görevlerine in!",
+        jumpPad: "🚀 Tramboline bas! Yüksek platforma fırlarsın!",
+        checkpoint: "🚩 Bayrak Kayıt Noktasıdır! Düşersen buradan ücretsiz doğarsın!",
+        wallJump: "🧗‍♂️ Duvara çarptığında tekrar ▲ Zıpla! (Duvardan Sek)",
+        portal: "🌀 Harika! Bitiş Portalı'na gir ve bölümü bitir!"
+    },
+    en: {
+        badge: "💡 GUIDE",
+        move: "Tap ◀ Left & ▶ Right buttons to run!",
+        blocks: "Jump ▲ and hit [?] boxes from below for Power-ups!",
+        enemy: "Enemy ahead! Strike with 🔥 Fireball or stomp head!",
+        elevator: "Ride 🛗 Elevator down for secret bonus missions!",
+        jumpPad: "🚀 Step on the Trampoline to launch onto the high ledge!",
+        checkpoint: "🚩 Flag is your Checkpoint! Free respawn here if you fall!",
+        wallJump: "🧗‍♂️ Touch wall and tap ▲ Jump again to Wall-Bounce!",
+        portal: "🌀 Awesome! Enter the Exit Portal to win Level 1!"
+    },
+    ko: {
+        badge: "💡 가이드",
+        move: "◀ 왼쪽 및 ▶ 오른쪽 버튼을 눌러 달리세요!",
+        blocks: "▲ 점프하여 [?] 상자를 아래에서 머리로 치세요!",
+        enemy: "적 출현! 🔥 파이어볼로 공격하거나 밟으세요!",
+        elevator: "🛗 엘리베이터를 타고 비밀 지하 임무로 가세요!",
+        jumpPad: "🚀 트램펄린을 밟으면 높은 발판으로 뛰어오릅니다!",
+        checkpoint: "🚩 깃발은 체크포인트입니다! 떨어지면 여기서 무료로 부활합니다!",
+        wallJump: "🧗‍♂️ 벽에 닿았을 때 다시 ▲ 점프하여 벽을 차세요!",
+        portal: "🌀 완벽합니다! 출구 포털로 들어가 승리하세요!"
+    },
+    ja: {
+        badge: "💡 ガイド",
+        move: "◀ 左・▶ 右ボタンを押して走ろう！",
+        blocks: "▲ ジャンプして [?] ボックスを下から叩こう！",
+        enemy: "敵だ！🔥 ファイヤーボールで撃つか踏みつけよう！",
+        elevator: "🛗 エレベーターに乗って地下の秘密任務へ！",
+        jumpPad: "🚀 トランポリンを踏んで高い足場へ飛び上がろう！",
+        checkpoint: "🚩 旗は中間地点です！落ちてもここから無料で復活できます！",
+        wallJump: "🧗‍♂️ 壁に触れたら再び ▲ ジャンプで壁キック！",
+        portal: "🌀 見事！出口ポータルに入ってステージ1クリア！"
+    },
+    zh: {
+        badge: "💡 指南",
+        move: "点击 ◀ 左和 ▶ 右按钮进行奔跑！",
+        blocks: "▲ 跳跃并从下方撞击 [?] 宝箱获取能量！",
+        enemy: "小心敌人！用 🔥 火球消灭它或踩击其头部！",
+        elevator: "乘坐 🛗 电梯进入地下秘密任务！",
+        jumpPad: "🚀 踩上弹跳垫，一口气飞上高处平台！",
+        checkpoint: "🚩 旗帜是检查点！掉落后可在此免费复活继续！",
+        wallJump: "🧗‍♂️ 碰墙时再次点击 ▲ 跳跃完成蹬墙跳！",
+        portal: "🌀 太棒了！进入终点传送门通关第1关！"
+    },
+    ru: {
+        badge: "💡 СОВЕТ",
+        move: "Нажимайте ◀ Влево и ▶ Вправо для бега!",
+        blocks: "▲ Прыгайте и бейте снизу по блокам [?]!",
+        enemy: "Враг! Бейте 🔥 Огнём или прыгните на голову!",
+        elevator: "Садитесь в 🛗 Лифт для тайных подземных миссий!",
+        jumpPad: "🚀 Наступите на Батут, чтобы взлететь на верхнюю платформу!",
+        checkpoint: "🚩 Флаг — точка сохранения! При падении возродитесь здесь бесплатно!",
+        wallJump: "🧗‍♂️ Коснитесь стены и нажмите ▲ Прыжок для отскока!",
+        portal: "🌀 Отлично! Войдите в Портал для победы!"
+    },
+    es: {
+        badge: "💡 GUÍA",
+        move: "¡Pulsa ◀ Izquierda y ▶ Derecha para correr!",
+        blocks: "¡Salta ▲ y golpea los bloques [?] desde abajo!",
+        enemy: "¡Enemigo! ¡Ataca con 🔥 Bola de fuego o salta encima!",
+        elevator: "¡Sube al 🛗 Ascensor para misiones subterráneas!",
+        jumpPad: "🚀 ¡Pisa el Trampolín para saltar hasta la plataforma alta!",
+        checkpoint: "🚩 ¡La Bandera es tu Checkpoint! ¡Reaparece gratis aquí si caes!",
+        wallJump: "🧗‍♂️ ¡Toca la pared y pulsa ▲ Salto para rebotar!",
+        portal: "¡🌀 ¡Genial! ¡Entra al Portal para ganar el Nivel 1!"
+    },
+    fr: {
+        badge: "💡 GUIDE",
+        move: "Appuyez sur ◀ Gauche et ▶ Droite pour courir !",
+        blocks: "Sautez ▲ et frappez les blocs [?] par en dessous !",
+        enemy: "Ennemi ! Frappez avec 🔥 Boule de feu ou écrasez-le !",
+        elevator: "Prenez 🛗 l'Ascenseur pour les missions secrètes !",
+        jumpPad: "🚀 Sautez sur le Tremplin pour atteindre la plateforme haute !",
+        checkpoint: "🚩 Le drapeau est votre Checkpoint ! Réapparaissez ici gratuitement !",
+        wallJump: "🧗‍♂️ Touchez le mur et sautez ▲ pour rebondir !",
+        portal: "🌀 Bravo ! Entrez dans le Portail pour gagner !"
+    },
+    it: {
+        badge: "💡 GUIDA",
+        move: "Premi ◀ Sinistra e ▶ Destra per correre!",
+        blocks: "Salta ▲ e colpisci i blocchi [?] dal basso!",
+        enemy: "Nemico! Colpisci con 🔥 Palla di fuoco o schiaccialo!",
+        elevator: "Sali sull'🛗 Ascensore per le missioni segrete!",
+        jumpPad: "🚀 Salta sul Trampolino per lanciarti sulla piattaforma alta!",
+        checkpoint: "🚩 La Bandiera è il Checkpoint! Qui rinasci gratis se cadi!",
+        wallJump: "🧗‍♂️ Tocca il muro e premi ancora ▲ Salto per rimbalzare!",
+        portal: "🌀 Ottimo! Entra nel Portale per vincere il Livello 1!"
+    }
+};
+
+const LEVEL1_BALLOON_GUIDES_TV = {
+    tr: {
+        move: "Kumandadan ◀ Sol ve ▶ Sağ ok tuşlarıyla koş!",
+        blocks: "▲ Yukarı okla zıpla ve [?] kutularına alttan vur!",
+        enemy: "Düşman! OK tuşuyla 🔥 Ateş Topu at veya kafasına zıpla!",
+        wallJump: "🧗‍♂️ Duvara değince tekrar ▲ Yukarı okla duvardan sek!"
+    },
+    en: {
+        move: "Use ◀ Left & ▶ Right D-Pad arrows to run!",
+        blocks: "Press ▲ Up to jump & hit [?] boxes from below!",
+        enemy: "Enemy ahead! Press OK for 🔥 Fireball or stomp head!",
+        wallJump: "🧗‍♂️ Touch the wall & press ▲ Up again to Wall-Bounce!"
+    },
+    ko: {
+        move: "리모컨 ◀ 왼쪽 / ▶ 오른쪽 방향키로 달리세요!",
+        blocks: "▲ 위쪽 키로 점프해 [?] 상자를 아래에서 치세요!",
+        enemy: "적 출현! 확인(OK) 키로 🔥 파이어볼 공격 또는 밟기!",
+        wallJump: "🧗‍♂️ 벽에 닿으면 ▲ 위쪽 키를 다시 눌러 벽 점프!"
+    },
+    ja: {
+        move: "リモコンの ◀ 左・▶ 右キーで走ろう！",
+        blocks: "▲ 上キーでジャンプして [?] ボックスを叩こう！",
+        enemy: "敵だ！決定(OK)キーで 🔥 ファイア攻撃か踏みつけ！",
+        wallJump: "🧗‍♂️ 壁に触れたら ▲ 上キーで壁キック！"
+    },
+    zh: {
+        move: "使用遥控器 ◀ 左 / ▶ 右方向键奔跑！",
+        blocks: "按 ▲ 上方向键跳跃并从下方撞击 [?] 宝箱！",
+        enemy: "前方敌人！按确认(OK)键发射 🔥 火球或踩击头部！",
+        wallJump: "🧗‍♂️ 碰墙时再按 ▲ 上键即可蹬墙跳！"
+    },
+    ru: {
+        move: "Нажимайте стрелки ◀ Влево и ▶ Вправо на пульте для бега!",
+        blocks: "Прыгните ▲ вверх и ударьте снизу по блоку [?]!",
+        enemy: "Враг! Нажмите OK для 🔥 Огненного шара или прыгните сверху!",
+        wallJump: "🧗‍♂️ Коснитесь стены и снова нажмите ▲ Вверх для отскока!"
+    },
+    es: {
+        move: "¡Usa las flechas ◀ Izquierda y ▶ Derecha para correr!",
+        blocks: "¡Pulsa ▲ Arriba para saltar y golpear bloques [?]!",
+        enemy: "¡Enemigo! ¡Pulsa OK para lanzar 🔥 Bola de fuego o salta encima!",
+        wallJump: "🧗‍♂️ ¡Toca la pared y pulsa ▲ Arriba para rebotar!"
+    },
+    fr: {
+        move: "Utilisez les flèches ◀ Gauche et ▶ Droite pour courir !",
+        blocks: "Appuyez sur ▲ Haut pour sauter et frapper les blocs [?] !",
+        enemy: "Ennemi ! Appuyez sur OK pour 🔥 Boule de feu ou sautez dessus !",
+        wallJump: "🧗‍♂️ Touchez le mur et appuyez sur ▲ Haut pour rebondir !"
+    },
+    it: {
+        move: "Usa le frecce ◀ Sinistra e ▶ Destra del telecomando per correre!",
+        blocks: "Premi ▲ Su per saltare e colpire i blocchi [?] dal basso!",
+        enemy: "Nemico! Premi OK per 🔥 Palla di fuoco o schiaccialo!",
+        wallJump: "🧗‍♂️ Tocca il muro e premi ancora ▲ Su per rimbalzare!"
+    }
+};
+
+const LEVEL1_BALLOON_GUIDES_GAMEPAD = {
+    tr: {
+        move: "🎮 Analog çubuk veya D-Pad ile koş!",
+        blocks: "{JUMP} ile zıpla ve [?] kutularına alttan vur! Güç kazan!",
+        enemy: "Düşman! {FIRE} ile 🔥 Ateş Topu at veya kafasına zıpla!",
+        wallJump: "🧗‍♂️ Duvara değince tekrar {JUMP} bas! (Duvardan Sek)"
+    },
+    en: {
+        move: "🎮 Use Left Stick or D-Pad to run!",
+        blocks: "Press {JUMP} to jump & hit [?] boxes from below!",
+        enemy: "Enemy ahead! Press {FIRE} for 🔥 Fireball or stomp head!",
+        wallJump: "🧗‍♂️ Touch wall & press {JUMP} again to Wall-Bounce!"
+    },
+    ko: {
+        move: "🎮 아날로그 스틱이나 D-Pad로 달리세요!",
+        blocks: "{JUMP} 버튼으로 점프해 [?] 상자를 아래에서 치세요!",
+        enemy: "적 출현! {FIRE} 버튼으로 🔥 파이어볼 공격 또는 밟기!",
+        wallJump: "🧗‍♂️ 벽에 닿으면 {JUMP} 버튼을 다시 눌러 벽 점프!"
+    },
+    ja: {
+        move: "🎮 スティックまたは十字キーで走ろう！",
+        blocks: "{JUMP} でジャンプして [?] ボックスを下から叩こう！",
+        enemy: "敵だ！{FIRE} で 🔥 ファイア攻撃か踏みつけよう！",
+        wallJump: "🧗‍♂️ 壁に触れたら再び {JUMP} で壁キック！"
+    },
+    zh: {
+        move: "🎮 使用左摇杆或十字键奔跑！",
+        blocks: "按 {JUMP} 跳跃并从下方撞击 [?] 宝箱获取能量！",
+        enemy: "前方敌人！按 {FIRE} 发射 🔥 火球或踩击其头部！",
+        wallJump: "🧗‍♂️ 碰墙时再次按下 {JUMP} 完成蹬墙跳！"
+    },
+    ru: {
+        move: "🎮 Бегите левым стиком или крестовиной (D-Pad)!",
+        blocks: "Нажмите {JUMP}, чтобы прыгнуть и ударить блок [?] снизу!",
+        enemy: "Враг! Нажмите {FIRE} для 🔥 Огня или прыгните сверху!",
+        wallJump: "🧗‍♂️ Коснитесь стены и нажмите {JUMP} для отскока!"
+    },
+    es: {
+        move: "🎮 ¡Corre con el Stick izquierdo o la cruceta!",
+        blocks: "¡Pulsa {JUMP} para saltar y golpear los bloques [?]!",
+        enemy: "¡Enemigo! ¡Pulsa {FIRE} para 🔥 Fuego o salta encima!",
+        wallJump: "🧗‍♂️ ¡Toca la pared y pulsa {JUMP} de nuevo para rebotar!"
+    },
+    fr: {
+        move: "🎮 Courez avec le Stick gauche ou la croix !",
+        blocks: "Appuyez sur {JUMP} pour sauter et frapper les blocs [?] !",
+        enemy: "Ennemi ! Appuyez sur {FIRE} pour 🔥 Boule de feu ou sautez dessus !",
+        wallJump: "🧗‍♂️ Touchez le mur et appuyez sur {JUMP} pour rebondir !"
+    },
+    it: {
+        move: "🎮 Corri con la levetta sinistra o il D-Pad!",
+        blocks: "Premi {JUMP} per saltare e colpire i blocchi [?] dal basso!",
+        enemy: "Nemico! Premi {FIRE} per 🔥 Fuoco o schiaccialo!",
+        wallJump: "🧗‍♂️ Tocca il muro e premi {JUMP} per rimbalzare!"
+    }
+};
+
+const LEVEL1_BALLOON_GUIDES_KEYBOARD = {
+    tr: {
+        move: "⌨️ A / D veya ◀ / ▶ ok tuşlarıyla koş!",
+        blocks: "W / Boşluk ile zıpla ve [?] kutularına alttan vur!",
+        enemy: "Düşman! X ile 🔥 Ateş Topu at veya kafasına zıpla!",
+        wallJump: "🧗‍♂️ Duvara değince tekrar W / Boşluk bas! (Duvardan Sek)"
+    },
+    en: {
+        move: "⌨️ Press A / D or ◀ / ▶ Arrow keys to run!",
+        blocks: "Press W / Space to jump & hit [?] boxes from below!",
+        enemy: "Enemy ahead! Press X for 🔥 Fireball or stomp head!",
+        wallJump: "🧗‍♂️ Touch wall & press W / Space again to Wall-Bounce!"
+    },
+    ko: {
+        move: "⌨️ A / D 또는 ◀ / ▶ 방향키로 달리세요!",
+        blocks: "W / Space로 점프해 [?] 상자를 아래에서 치세요!",
+        enemy: "적 출현! X 키로 🔥 파이어볼 공격 또는 밟으세요!",
+        wallJump: "🧗‍♂️ 벽에 닿으면 W / Space를 다시 눌러 벽 점프!"
+    },
+    ja: {
+        move: "⌨️ A / D または ◀ / ▶ キーで走ろう！",
+        blocks: "W / Spaceでジャンプして [?] ボックスを下から叩こう！",
+        enemy: "敵だ！Xキーで 🔥 ファイア攻撃か踏みつけよう！",
+        wallJump: "🧗‍♂️ 壁に触れたら再び W / Space で壁キック！"
+    },
+    zh: {
+        move: "⌨️ 按 A / D 或 ◀ / ▶ 方向键奔跑！",
+        blocks: "按 W / 空格键跳跃并从下方撞击 [?] 宝箱！",
+        enemy: "前方敌人！按 X 发射 🔥 火球或踩击其头部！",
+        wallJump: "🧗‍♂️ 碰墙时再按 W / 空格键即可蹬墙跳！"
+    },
+    ru: {
+        move: "⌨️ Бегите клавишами A / D или стрелками ◀ / ▶!",
+        blocks: "Прыгайте на W / Пробел и бейте блоки [?] снизу!",
+        enemy: "Враг! Нажмите X для 🔥 Огненного шара или прыгните сверху!",
+        wallJump: "🧗‍♂️ Коснитесь стены и нажмите W / Пробел для отскока!"
+    },
+    es: {
+        move: "⌨️ ¡Corre con A / D o las flechas ◀ / ▶!",
+        blocks: "¡Salta con W / Espacio y golpea los bloques [?]!",
+        enemy: "¡Enemigo! ¡Pulsa X para 🔥 Bola de fuego o salta encima!",
+        wallJump: "🧗‍♂️ ¡Toca la pared y pulsa W / Espacio para rebotar!"
+    },
+    fr: {
+        move: "⌨️ Courez avec A / D ou les flèches ◀ / ▶ !",
+        blocks: "Sautez avec W / Espace et frappez les blocs [?] !",
+        enemy: "Ennemi ! Appuyez sur X pour 🔥 Boule de feu ou sautez dessus !",
+        wallJump: "🧗‍♂️ Touchez le mur et appuyez sur W / Espace pour rebondir !"
+    },
+    it: {
+        move: "⌨️ Corri con A / D o le frecce ◀ / ▶!",
+        blocks: "Salta con W / Spazio e colpisci i blocchi [?] dal basso!",
+        enemy: "Nemico! Premi X per 🔥 Fuoco o schiaccialo!",
+        wallJump: "🧗‍♂️ Tocca il muro e premi ancora W / Spazio per rimbalzare!"
+    }
+};
 
 const TOURNAMENT_MILESTONES = [
     { id: "m_5", level: 5, stage: 1, coins: 60, emeralds: 12, crystals: 0, itemId: "skin_crimson", category: "skin", icon: "🩸" },
@@ -1641,6 +1935,13 @@ class Game {
 
         this.state = "map";
         this.invalidateHudCache();
+        if (typeof this.invalidatePortalQuotaCache === "function") {
+            this.invalidatePortalQuotaCache();
+        }
+        if (typeof this.clearAllRenderCaches === "function") {
+            this.clearAllRenderCaches(true);
+        }
+        if (this._activeCrumblesBuf) this._activeCrumblesBuf.length = 0;
         this.selectedLevel = 0;
         this.unlockedLevels = 1;
         this.unlockedAchievements = new Set();
@@ -1658,6 +1959,9 @@ class Game {
         this._bossPowerUpDamageMult = 1;
         this.inSubChamber = false;
         this.subChamber = null;
+        if (typeof this.invalidatePortalQuotaCache === "function") {
+            this.invalidatePortalQuotaCache();
+        }
         this.isAdPaused = false;
         this._interstitialInFlight = false;
         this._victoryEpoch = 0;
@@ -2333,11 +2637,15 @@ class Game {
                 if (Array.isArray(this.particles) && this.particles.length > 16) {
                     this.particles.length = 16;
                 }
-                if (window.FloatingText && typeof window.FloatingText.clearCache === "function") {
-                    window.FloatingText.clearCache();
-                }
-                if (typeof this.clearGoldCoinSprites === "function") {
-                    this.clearGoldCoinSprites();
+                if (typeof this.clearAllRenderCaches === "function") {
+                    this.clearAllRenderCaches(true);
+                } else {
+                    if (window.FloatingText && typeof window.FloatingText.clearCache === "function") {
+                        window.FloatingText.clearCache();
+                    }
+                    if (typeof this.clearGoldCoinSprites === "function") {
+                        this.clearGoldCoinSprites();
+                    }
                 }
                 if (this.perfConfig && this.renderScale > this.perfConfig.minScale) {
                     this.renderScale = this.perfConfig.minScale;
@@ -2345,6 +2653,53 @@ class Game {
                 }
             } catch (e) {}
         };
+    }
+
+    getTranslatedGameText(rawText) {
+        if (rawText === undefined || rawText === null) return "";
+        const raw = String(rawText);
+        const lang = this.lang || "en";
+        if (!this._gameTextCache || this._gameTextCacheLang !== lang) {
+            this._gameTextCache = new Map();
+            this._gameTextCacheLang = lang;
+        }
+        const cached = this._gameTextCache.get(raw);
+        if (cached !== undefined) return cached;
+        const resolved = typeof window.translateMarinextGameText === "function"
+            ? window.translateMarinextGameText(raw, lang)
+            : raw;
+        if (this._gameTextCache.size > 120) this._gameTextCache.clear();
+        this._gameTextCache.set(raw, resolved);
+        return resolved;
+    }
+
+    clearAllRenderCaches(includeStaticEntities = false) {
+        if (window.FloatingText && typeof window.FloatingText.clearCache === "function") {
+            window.FloatingText.clearCache();
+        }
+        if (this._speechBalloonCache && typeof this._speechBalloonCache.forEach === "function") {
+            this._speechBalloonCache.forEach((entry) => {
+                if (entry && entry.canvas) {
+                    entry.canvas.width = 0;
+                    entry.canvas.height = 0;
+                }
+            });
+            this._speechBalloonCache.clear();
+        }
+        this._portalMissingSummaryCache = null;
+        this._portalMissingSummaryCacheKey = "";
+        this._gameTextCache = null;
+        this._gameTextCacheLang = "";
+        if (includeStaticEntities) {
+            if (typeof this.clearGoldCoinSprites === "function") {
+                this.clearGoldCoinSprites();
+            }
+            if (this._darkModeSpotlightCanvas) {
+                this._darkModeSpotlightCanvas.width = 0;
+                this._darkModeSpotlightCanvas.height = 0;
+                this._darkModeSpotlightCanvas = null;
+            }
+        }
     }
 
     getNumericTargetFps() {
@@ -2496,6 +2851,9 @@ class Game {
         this._bgSkyGradKey = "";
         this._mapBgDirty = true;
         this._lastFrozenDrawKey = "";
+        if (typeof this.clearAllRenderCaches === "function") {
+            this.clearAllRenderCaches(true);
+        }
     }
 
     getQualityModeLabel() {
@@ -2645,6 +3003,9 @@ class Game {
         this._bossPowerUpDamageMult = 1;
         this.inSubChamber = false;
         this.subChamber = null;
+        if (typeof this.invalidatePortalQuotaCache === "function") {
+            this.invalidatePortalQuotaCache();
+        }
         this.ownedCharacters = ["default"];
         this.equippedHeroChar = "default";
         this.ownedItems = [
@@ -5316,7 +5677,7 @@ class Game {
 
         if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected" && typeof window.MarinextTvPad.pushHostContextIfChanged === "function") {
             const nowMs = Date.now();
-            if (forcePadSync || coreChanged || (slamChanged && (!this._lastPadCtxPushAt || (nowMs - this._lastPadCtxPushAt) >= 250))) {
+            if (forcePadSync || coreChanged || (slamChanged && (!this._lastPadCtxPushAt || (nowMs - this._lastPadCtxPushAt) >= 500))) {
                 this._lastPadCtxPushAt = nowMs;
                 window.MarinextTvPad.pushHostContextIfChanged(false);
             }
@@ -8165,6 +8526,9 @@ class Game {
 
     applyLanguage() {
         this.invalidateHudCache();
+        if (typeof this.clearAllRenderCaches === "function") {
+            this.clearAllRenderCaches(false);
+        }
         if (this.langAuto) {
             this.lang = this.detectDeviceLanguage();
         }
@@ -10451,6 +10815,10 @@ class Game {
         this.clearAdPauseState();
         this.resetInputs();
         this.resizeCanvas();
+        if (typeof this.clearAllRenderCaches === "function") {
+            this.clearAllRenderCaches(false);
+        }
+        if (this._activeCrumblesBuf) this._activeCrumblesBuf.length = 0;
         this._pendingResumeAfterVictoryMode = "";
         this.isTrollMode = Boolean(isTroll);
         this.isAct2Mode = !this.isTrollMode && Boolean(isAct2);
@@ -10699,6 +11067,7 @@ class Game {
                 relics: Math.max(0, savedRelics - passedRelics)
             };
         }
+        this.invalidatePortalQuotaCache();
         this.player.prevX = this.player.x;
         this.player.prevY = this.player.y;
         this._maxOverworldX = Math.max(120, this.player.x);
@@ -10839,12 +11208,24 @@ class Game {
     }
 
     computeLevelPortalQuota() {
-        const mainItems = (this.coins || []).filter((c) => !c.isTrollTeleport && c.y < 900);
-        const mainEmeralds = mainItems.filter((c) => c.type === "emerald").length;
-        const mainCrystals = mainItems.filter((c) => c.type === "coin" || !c.type).length;
-        const mainGold = mainItems.filter((c) => c.type === "gold_coin").length;
+        let mainEmeralds = 0;
+        let mainCrystals = 0;
+        let mainGold = 0;
+        const coinsArr = this.coins || [];
+        for (let i = 0; i < coinsArr.length; i++) {
+            const c = coinsArr[i];
+            if (c.isTrollTeleport || c.y >= 900) continue;
+            if (c.type === "emerald") mainEmeralds++;
+            else if (c.type === "gold_coin") mainGold++;
+            else mainCrystals++;
+        }
         const mainKeys = (this.sealKeys || []).length;
-        const mainEnemies = (this.enemies || []).filter((e) => !e.isSubMissionEnemy && !e.isSplitChild).length;
+        let mainEnemies = 0;
+        const enemiesArr = this.enemies || [];
+        for (let i = 0; i < enemiesArr.length; i++) {
+            const e = enemiesArr[i];
+            if (!e.isSubMissionEnemy && !e.isSplitChild) mainEnemies++;
+        }
         const mainRelics = (this.relicChests || []).length;
         const isBossStage = Boolean(this.boss) || Boolean(this.levelInfo && this.levelInfo.isBossLevel);
 
@@ -10864,6 +11245,7 @@ class Game {
                 mainEnemies,
                 mainRelics
             };
+            this.invalidatePortalQuotaCache();
             return;
         }
 
@@ -10905,6 +11287,7 @@ class Game {
                 mainEnemies,
                 mainRelics: 0
             };
+            this.invalidatePortalQuotaCache();
             if (this.getPortalQuotaStatus().unlocked) {
                 this.portalQuotaUnlockedNotified = true;
             }
@@ -10946,6 +11329,7 @@ class Game {
                 mainEnemies,
                 mainRelics
             };
+            this.invalidatePortalQuotaCache();
             if (this.getPortalQuotaStatus().unlocked) {
                 this.portalQuotaUnlockedNotified = true;
             }
@@ -10984,6 +11368,7 @@ class Game {
             mainEnemies,
             mainRelics: 0
         };
+        this.invalidatePortalQuotaCache();
         if (this.getPortalQuotaStatus().unlocked) {
             this.portalQuotaUnlockedNotified = true;
         }
@@ -11029,10 +11414,32 @@ class Game {
         return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
     }
 
-    getPortalQuotaStatus() {
+    invalidatePortalQuotaCache() {
+        this._portalQuotaCache = null;
+        this._portalQuotaCacheSig = "";
+        this._portalQuotaVersion = (this._portalQuotaVersion || 0) + 1;
+        this._portalMissingSummaryCache = null;
+        this._portalMissingSummaryCacheKey = "";
+    }
+
+    getPortalQuotaStatus(forceRecompute = false) {
         const cfg = this.portalQuotaConfig;
+        const sig = `${this._portalQuotaVersion || 0}|${this.collectedEmeralds || 0}|${this.collectedCoins || 0}|${this.collectedGoldCoins || 0}|${this.collectedSealKeys || 0}|${this.act2EnemiesDefeated || 0}|${cfg && cfg.enabled ? 1 : 0}`;
+        if (!forceRecompute && this._portalQuotaCache && this._portalQuotaCacheSig === sig) {
+            return this._portalQuotaCache;
+        }
+        let rawKeysCount = 0;
+        const keysArr = this.sealKeys || [];
+        for (let i = 0; i < keysArr.length; i++) {
+            if (keysArr[i].collected) rawKeysCount++;
+        }
+        let rawRelicsCount = 0;
+        const relicsArr = this.relicChests || [];
+        for (let i = 0; i < relicsArr.length; i++) {
+            if (relicsArr[i].opened) rawRelicsCount++;
+        }
         if (!cfg || !cfg.enabled) {
-            return {
+            const res = {
                 enabled: false,
                 unlocked: true,
                 gotEmeralds: 0,
@@ -11052,17 +11459,32 @@ class Game {
                 missingGold: 0,
                 missingKeys: 0,
                 missingEnemies: 0,
-                missingRelics: 0
+                missingRelics: 0,
+                rawKeysCount,
+                rawRelicsCount
             };
+            this._portalQuotaCache = res;
+            this._portalQuotaCacheSig = sig;
+            return res;
         }
         const credit = this.quotaResumeCredit || { em: 0, cr: 0, gc: 0, keys: 0, enemies: 0, relics: 0 };
-        const mainCollected = (this.coins || []).filter((c) => c.collected && !c.isTrollTeleport && c.y < 900);
-        const rawEm = (credit.em || 0) + mainCollected.filter((c) => c.type === "emerald").length;
-        const rawCr = (credit.cr || 0) + mainCollected.filter((c) => c.type === "coin" || !c.type).length;
-        const rawGc = (credit.gc || 0) + mainCollected.filter((c) => c.type === "gold_coin").length;
-        const rawKeys = (credit.keys || 0) + (this.sealKeys || []).filter((k) => k.collected).length;
+        let colEm = 0;
+        let colCr = 0;
+        let colGc = 0;
+        const coinsArr = this.coins || [];
+        for (let i = 0; i < coinsArr.length; i++) {
+            const c = coinsArr[i];
+            if (!c.collected || c.isTrollTeleport || c.y >= 900) continue;
+            if (c.type === "emerald") colEm++;
+            else if (c.type === "gold_coin") colGc++;
+            else colCr++;
+        }
+        const rawEm = (credit.em || 0) + colEm;
+        const rawCr = (credit.cr || 0) + colCr;
+        const rawGc = (credit.gc || 0) + colGc;
+        const rawKeys = (credit.keys || 0) + rawKeysCount;
         const rawEnemies = (credit.enemies || 0) + (this.act2EnemiesDefeated || 0);
-        const rawRelics = (credit.relics || 0) + (this.relicChests || []).filter((r) => r.opened).length;
+        const rawRelics = (credit.relics || 0) + rawRelicsCount;
 
         const gotEmeralds = Math.min(cfg.mainEmeralds || rawEm, rawEm);
         const gotCrystals = Math.min(cfg.mainCrystals || rawCr, rawCr);
@@ -11078,7 +11500,7 @@ class Game {
         const missingEnemies = Math.max(0, (cfg.reqEnemies || 0) - gotEnemies);
         const missingRelics = Math.max(0, (cfg.reqRelics || 0) - gotRelics);
 
-        return {
+        const res = {
             enabled: true,
             unlocked:
                 missingEmeralds === 0 &&
@@ -11104,48 +11526,63 @@ class Game {
             missingGold,
             missingKeys,
             missingEnemies,
-            missingRelics
+            missingRelics,
+            rawKeysCount,
+            rawRelicsCount
         };
+        this._portalQuotaCache = res;
+        this._portalQuotaCacheSig = sig;
+        return res;
     }
 
     getPortalMissingSummary() {
         const q = this.getPortalQuotaStatus();
+        const sumKey = `${this.lang}|${q.enabled ? 1 : 0}|${q.unlocked ? 1 : 0}|${q.gotEmeralds}|${q.gotCrystals}|${q.gotGold}|${q.gotKeys}|${q.gotEnemies}|${q.gotRelics}`;
+        if (this._portalMissingSummaryCache && this._portalMissingSummaryCacheKey === sumKey) {
+            return this._portalMissingSummaryCache;
+        }
         const cat = (window.MARINEXT_PORTAL_QUOTA_I18N && (window.MARINEXT_PORTAL_QUOTA_I18N[this.lang] || window.MARINEXT_PORTAL_QUOTA_I18N.en)) || {};
+        let out;
         if (!q.enabled || q.unlocked) {
-            return {
+            out = {
                 badgeLocked: "",
                 text: cat.hudOpen || "🌀 KAPI AÇIK ✓",
                 shortHud: cat.hudOpen || "🌀 KAPI AÇIK ✓",
                 gateTag: ""
             };
+        } else {
+            const parts = [];
+            if (q.missingKeys > 0) parts.push(String(cat.itemKey || "{n} Mühür Anahtarı (🔑)").replace("{n}", q.missingKeys));
+            if (q.missingEmeralds > 0) parts.push(String(cat.itemEmerald || "{n} Antik Zümrüt (❖)").replace("{n}", q.missingEmeralds));
+            if (q.missingCrystals > 0) parts.push(String(cat.itemCrystal || "{n} Kristal (◆)").replace("{n}", q.missingCrystals));
+            if (q.missingGold > 0) parts.push(String(cat.itemGold || "{n} Altın Coin (✪)").replace("{n}", q.missingGold));
+            if (q.missingEnemies > 0) parts.push(String(cat.itemEnemy || "{n} Düşman Temizle (⚔️)").replace("{n}", q.missingEnemies));
+            if (q.missingRelics > 0) parts.push(String(cat.itemRelic || "{n} Gizli Sandık (💎)").replace("{n}", q.missingRelics));
+            const itemsText = parts.join(cat.conjunction || ", ");
+            const hudParts = [];
+            if (q.reqKeys > 0) hudParts.push(`🔑 ${Math.min(q.gotKeys, q.reqKeys)}/${q.reqKeys}`);
+            if (q.reqEmeralds > 0) hudParts.push(`❖ ${Math.min(q.gotEmeralds, q.reqEmeralds)}/${q.reqEmeralds}`);
+            if (q.reqCrystals > 0) hudParts.push(`◆ ${Math.min(q.gotCrystals, q.reqCrystals)}/${q.reqCrystals}`);
+            if (q.reqGold > 0) hudParts.push(`✪ ${Math.min(q.gotGold, q.reqGold)}/${q.reqGold}`);
+            if (q.reqEnemies > 0) hudParts.push(`⚔️ ${Math.min(q.gotEnemies, q.reqEnemies)}/${q.reqEnemies}`);
+            if (q.reqRelics > 0) hudParts.push(`💎 ${Math.min(q.gotRelics, q.reqRelics)}/${q.reqRelics}`);
+            out = {
+                badgeLocked: cat.badgeLocked || "🔒 BİTİRME KAPISI KİLİTLİ",
+                text: String(cat.balloonMissing || "Geçmek için {items} daha toplamalısın!").replace("{items}", itemsText),
+                shortHud: `🔒 ${hudParts.join(" • ")}`,
+                gateTag: cat.gateLockedLabel || "🔒 KİLİTLİ"
+            };
         }
-        const parts = [];
-        if (q.missingKeys > 0) parts.push(String(cat.itemKey || "{n} Mühür Anahtarı (🔑)").replace("{n}", q.missingKeys));
-        if (q.missingEmeralds > 0) parts.push(String(cat.itemEmerald || "{n} Antik Zümrüt (❖)").replace("{n}", q.missingEmeralds));
-        if (q.missingCrystals > 0) parts.push(String(cat.itemCrystal || "{n} Kristal (◆)").replace("{n}", q.missingCrystals));
-        if (q.missingGold > 0) parts.push(String(cat.itemGold || "{n} Altın Coin (✪)").replace("{n}", q.missingGold));
-        if (q.missingEnemies > 0) parts.push(String(cat.itemEnemy || "{n} Düşman Temizle (⚔️)").replace("{n}", q.missingEnemies));
-        if (q.missingRelics > 0) parts.push(String(cat.itemRelic || "{n} Gizli Sandık (💎)").replace("{n}", q.missingRelics));
-        const itemsText = parts.join(cat.conjunction || ", ");
-        const hudParts = [];
-        if (q.reqKeys > 0) hudParts.push(`🔑 ${Math.min(q.gotKeys, q.reqKeys)}/${q.reqKeys}`);
-        if (q.reqEmeralds > 0) hudParts.push(`❖ ${Math.min(q.gotEmeralds, q.reqEmeralds)}/${q.reqEmeralds}`);
-        if (q.reqCrystals > 0) hudParts.push(`◆ ${Math.min(q.gotCrystals, q.reqCrystals)}/${q.reqCrystals}`);
-        if (q.reqGold > 0) hudParts.push(`✪ ${Math.min(q.gotGold, q.reqGold)}/${q.reqGold}`);
-        if (q.reqEnemies > 0) hudParts.push(`⚔️ ${Math.min(q.gotEnemies, q.reqEnemies)}/${q.reqEnemies}`);
-        if (q.reqRelics > 0) hudParts.push(`💎 ${Math.min(q.gotRelics, q.reqRelics)}/${q.reqRelics}`);
-        return {
-            badgeLocked: cat.badgeLocked || "🔒 BİTİRME KAPISI KİLİTLİ",
-            text: String(cat.balloonMissing || "Geçmek için {items} daha toplamalısın!").replace("{items}", itemsText),
-            shortHud: `🔒 ${hudParts.join(" • ")}`,
-            gateTag: cat.gateLockedLabel || "🔒 KİLİTLİ"
-        };
+        this._portalMissingSummaryCache = out;
+        this._portalMissingSummaryCacheKey = sumKey;
+        return out;
     }
 
     recordEnemyDefeated(en) {
         if (!en || en._countedInQuota || en.isSubMissionEnemy || en.isSplitChild) return;
         en._countedInQuota = true;
         this.act2EnemiesDefeated = (this.act2EnemiesDefeated || 0) + 1;
+        this.invalidatePortalQuotaCache();
         this.checkPortalQuotaUnlockNotify();
         this.updateHUD();
     }
@@ -11605,6 +12042,13 @@ class Game {
         this._victoryEpoch = (this._victoryEpoch || 0) + 1;
         this.state = "map";
         this.invalidateHudCache();
+        if (typeof this.invalidatePortalQuotaCache === "function") {
+            this.invalidatePortalQuotaCache();
+        }
+        if (typeof this.clearAllRenderCaches === "function") {
+            this.clearAllRenderCaches(true);
+        }
+        if (this._activeCrumblesBuf) this._activeCrumblesBuf.length = 0;
         this._mapBgDirty = true;
         this._lastFrozenDrawKey = "";
         this._bgSkyGradKey = "";
@@ -14794,10 +15238,10 @@ class Game {
         }
 
         const keysReq = (this.portal && this.portal.requiredKeys) || 0;
-        const collectedKeysCount = (this.sealKeys || []).filter((k) => k.collected).length;
-        const openedRelicsCount = (this.relicChests || []).filter((r) => r.opened).length;
         const tsSec = Math.ceil((this.timeSlowTimer || 0) / 60);
         const qHud = this.getPortalQuotaStatus();
+        const collectedKeysCount = qHud.rawKeysCount !== undefined ? qHud.rawKeysCount : 0;
+        const openedRelicsCount = qHud.rawRelicsCount !== undefined ? qHud.rawRelicsCount : 0;
 
         const badgesKey = `${keysReq}_${this.collectedSealKeys}_${collectedKeysCount}_${qHud.enabled ? 1 : 0}_${qHud.gotKeys || 0}_${tsSec}`;
         if (this._hudKeyBadges !== badgesKey) {
@@ -14885,14 +15329,16 @@ class Game {
 
     update() {
         if (this.isAdPaused || this._multiWindowAutoPaused || (window.sfx && window.sfx.adPlaying)) return;
-        const isLiteOrTv = (this.perfConfig && this.perfConfig.tier === "lite") || this.isAndroidTvMode();
-        this._previewTickToggle = !this._previewTickToggle;
-        if (!isLiteOrTv || this._previewTickToggle) {
-            this.drawCustomizePreview();
-            this.drawCharacterPreview();
+        if (this.state !== "playing") {
+            const isLiteOrTv = (this.perfConfig && this.perfConfig.tier === "lite") || this.isAndroidTvMode();
+            this._previewTickToggle = !this._previewTickToggle;
+            if (!isLiteOrTv || this._previewTickToggle) {
+                this.drawCustomizePreview();
+                this.drawCharacterPreview();
+            }
+            return;
         }
-
-        if (this.state !== "playing") return;
+        const isLiteOrTv = (this.perfConfig && this.perfConfig.tier === "lite") || this.isAndroidTvMode();
 
         const sporeLimit = (this.perfConfig && this.perfConfig.bgSporesCount) || this.bgSpores.length;
         const sporeWrapH = this.viewH || 720;
@@ -14946,7 +15392,9 @@ class Game {
             mp.currentVy = mp.y - prevY;
         }
 
-        const activeCrumbles = [];
+        if (!this._activeCrumblesBuf) this._activeCrumblesBuf = [];
+        const activeCrumbles = this._activeCrumblesBuf;
+        activeCrumbles.length = 0;
         for (const cp of this.crumblePlatforms) {
             if (cp.state === "idle") {
                 activeCrumbles.push(cp);
@@ -15574,6 +16022,7 @@ class Game {
                     window.sfx.coin();
                     this.spawnParticles(c.x, c.y, 8, "#00f2fe", 2.8);
                 }
+                this.invalidatePortalQuotaCache();
                 this.checkPortalQuotaUnlockNotify();
                 this.updateHUD();
             }
@@ -15719,7 +16168,8 @@ class Game {
             }
             const portalRect = { x: this.portal.x, y: this.portal.y, w: 56, h: 86 };
             if (this.player.intersects(portalRect)) {
-                if (!quotaState.unlocked) {
+                const liveQuota = this.getPortalQuotaStatus(true);
+                if (!liveQuota.unlocked) {
                     this.portalLockedBounceTick = this.levelTick;
                     if (this.player.vx > 0) {
                         this.player.vx = -2.2;
@@ -15739,16 +16189,16 @@ class Game {
                             is_troll: Boolean(this.isTrollMode),
                             is_act2: Boolean(this.isAct2Mode),
                             in_sub_chamber: "0",
-                            missing_em: quotaState.missingEmeralds,
-                            missing_cr: quotaState.missingCrystals,
-                            missing_gc: quotaState.missingGold,
-                            missing_keys: quotaState.missingKeys || 0,
-                            missing_enemies: quotaState.missingEnemies || 0,
-                            missing_relics: quotaState.missingRelics || 0
+                            missing_em: liveQuota.missingEmeralds,
+                            missing_cr: liveQuota.missingCrystals,
+                            missing_gc: liveQuota.missingGold,
+                            missing_keys: liveQuota.missingKeys || 0,
+                            missing_enemies: liveQuota.missingEnemies || 0,
+                            missing_relics: liveQuota.missingRelics || 0
                         });
                     }
-                } else if ((this.portal.requiredKeys || 0) > 0 && (quotaState.enabled ? quotaState.gotKeys : (this.collectedSealKeys || 0)) < this.portal.requiredKeys) {
-                    const gotKeysFallback = quotaState.enabled ? quotaState.gotKeys : (this.collectedSealKeys || 0);
+                } else if ((this.portal.requiredKeys || 0) > 0 && (liveQuota.enabled ? liveQuota.gotKeys : (this.collectedSealKeys || 0)) < this.portal.requiredKeys) {
+                    const gotKeysFallback = liveQuota.enabled ? liveQuota.gotKeys : (this.collectedSealKeys || 0);
                     if (this.player.vx > 0) this.player.vx = -2.2;
                     if (!this._lastPortalLockSfxTick || (this.levelTick - this._lastPortalLockSfxTick) > 55) {
                         this._lastPortalLockSfxTick = this.levelTick;
@@ -15865,29 +16315,10 @@ class Game {
         const camYOffset = -(this.camera.y || 0) * 0.22;
 
         const worldIdx = Math.min(9, Math.max(0, Math.floor((this.selectedLevel || 0) / 10)));
-        const worldPalettes = [
-            ["#05060f", "#0c1026", "#160d29", "rgba(0, 242, 254, 0.35)"],   // Bölge 1: Kristal
-            ["#06141f", "#0a2239", "#132e42", "rgba(144, 224, 239, 0.38)"], // Bölge 2: Buzul
-            ["#0d061a", "#1b0b2e", "#2d124d", "rgba(181, 55, 242, 0.36)"],  // Bölge 3: Gölge
-            ["#1a0808", "#2d0c0e", "#451411", "rgba(255, 109, 0, 0.38)"],   // Bölge 4: Magma
-            ["#041418", "#072a30", "#0b3d42", "rgba(6, 214, 160, 0.36)"],   // Bölge 5: Siber
-            ["#140f04", "#281e08", "#3d2c0d", "rgba(255, 209, 102, 0.36)"], // Bölge 6: Çöl
-            ["#06071b", "#101238", "#1d1852", "rgba(114, 9, 183, 0.38)"],   // Bölge 7: Kozmik
-            ["#05190d", "#0b2e18", "#124224", "rgba(112, 224, 0, 0.35)"],   // Bölge 8: Biyo-Zehir
-            ["#081326", "#11284c", "#1d3d70", "rgba(76, 201, 240, 0.38)"],  // Bölge 9: Gökyüzü
-            ["#160419", "#2b0830", "#480ca8", "rgba(247, 37, 133, 0.40)"]   // Bölge 10: İmparatorluk
-        ];
-        const act2Palettes = [
-            ["#031824", "#062c3f", "#09425a", "rgba(0, 242, 254, 0.40)"],   // Dünya 11: Atlantis
-            ["#071b0e", "#102f1b", "#1c1238", "rgba(56, 176, 0, 0.38)"],   // Dünya 12: Biyo-Orman
-            ["#1a1204", "#2e2008", "#47300d", "rgba(255, 209, 102, 0.38)"], // Dünya 13: Saat Kulesi
-            ["#081809", "#123015", "#1c4518", "rgba(128, 237, 153, 0.38)"], // Dünya 14: Asit Rafinerisi
-            ["#100720", "#221042", "#311859", "rgba(224, 170, 255, 0.40)"]  // Dünya 15: Ayna Katedrali
-        ];
         const act2WorldIdx = Math.min(4, Math.max(0, Math.floor((this.selectedAct2Level || 0) / 10)));
         const pal = this.isTrollMode
             ? ["#1c0414", "#2d0722", "#470a32", "rgba(255, 42, 133, 0.42)"]
-            : (this.isAct2Mode ? (act2Palettes[act2WorldIdx] || act2Palettes[0]) : (worldPalettes[worldIdx] || worldPalettes[0]));
+            : (this.isAct2Mode ? (ACT2_BG_PALETTES[act2WorldIdx] || ACT2_BG_PALETTES[0]) : (WORLD_BG_PALETTES[worldIdx] || WORLD_BG_PALETTES[0]));
 
         // Cached 1D sky gradient + batched GPU vector parallax layers (zero megapixel offscreen blits!)
         const skyKey = `${pal[0]}_${pal[1]}_${pal[2]}_${h}`;
@@ -15921,9 +16352,11 @@ class Game {
         const offset2 = -(((this.camera.x * 0.38) % 340) + 340) % 340;
         const archY = Math.floor(120 + camYOffset * 0.8);
         const archH = Math.max(80, h - 120);
+        ctx.beginPath();
         for (let x = offset2; x < w + 340; x += 340) {
-            ctx.strokeRect(Math.floor(x + 60), archY, 140, archH);
+            ctx.rect(Math.floor(x + 60), archY, 140, archH);
         }
+        ctx.stroke();
 
         ctx.fillStyle = pal[3];
         const sporeLimit = (this.perfConfig && this.perfConfig.bgSporesCount) || this.bgSpores.length;
@@ -15955,25 +16388,26 @@ class Game {
         const tilt = Math.sin(ub.wobble || 0) * 0.06;
         ctx.rotate(tilt);
 
-        // 0. Vertical Laser Warning Trajectory Line Below Nose Cone
-        ctx.save();
-        ctx.strokeStyle = "rgba(112, 224, 0, 0.28)";
-        ctx.setLineDash([6, 6]);
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(0, 32);
-        ctx.lineTo(0, 175);
-        ctx.stroke();
-        ctx.restore();
+        // 0. Vertical Laser Warning Trajectory Line Below Nose Cone (GPU dash rects)
+        ctx.fillStyle = "rgba(112, 224, 0, 0.28)";
+        for (let ly = 32; ly < 175; ly += 12) {
+            ctx.fillRect(-1, ly, 2, 6);
+        }
 
         // 1. Top Rocket Thruster Flame / Radioactive Plume
         const flameLen = 18 + Math.sin((ub.wobble || 0) * 4) * 6;
-        const flameGrad = ctx.createLinearGradient(0, -34, 0, -34 - flameLen);
-        flameGrad.addColorStop(0, "#ffffff");
-        flameGrad.addColorStop(0.35, "#aacc00");
-        flameGrad.addColorStop(0.75, "#38b000");
-        flameGrad.addColorStop(1, "rgba(56, 176, 0, 0)");
-        ctx.fillStyle = flameGrad;
+        const fastGrad = Boolean(this.perfConfig && this.perfConfig.fastGradients);
+        const fastTiles = Boolean(this.perfConfig && this.perfConfig.fastTiles);
+        if (fastGrad) {
+            ctx.fillStyle = "#aacc00";
+        } else {
+            const flameGrad = ctx.createLinearGradient(0, -34, 0, -34 - flameLen);
+            flameGrad.addColorStop(0, "#ffffff");
+            flameGrad.addColorStop(0.35, "#aacc00");
+            flameGrad.addColorStop(0.75, "#38b000");
+            flameGrad.addColorStop(1, "rgba(56, 176, 0, 0)");
+            ctx.fillStyle = flameGrad;
+        }
         ctx.beginPath();
         ctx.moveTo(-8, -32);
         ctx.quadraticCurveTo(0, -36 - flameLen, 8, -32);
@@ -15998,18 +16432,27 @@ class Game {
         ctx.fillRect(-2, -33, 4, 15);
 
         // 3. Bulbous Armored Nuclear Warhead Casing (Fat-Man + Torpedo Body)
-        const bodyGrad = ctx.createLinearGradient(-18, 0, 18, 0);
-        bodyGrad.addColorStop(0, "#141a22");
-        bodyGrad.addColorStop(0.35, "#334155");
-        bodyGrad.addColorStop(0.7, "#1e293b");
-        bodyGrad.addColorStop(1, "#0f141c");
-        ctx.fillStyle = bodyGrad;
+        if (fastGrad) {
+            ctx.fillStyle = "#1e293b";
+        } else {
+            const bodyGrad = ctx.createLinearGradient(-18, 0, 18, 0);
+            bodyGrad.addColorStop(0, "#141a22");
+            bodyGrad.addColorStop(0.35, "#334155");
+            bodyGrad.addColorStop(0.7, "#1e293b");
+            bodyGrad.addColorStop(1, "#0f141c");
+            ctx.fillStyle = bodyGrad;
+        }
         ctx.strokeStyle = "#70e000";
         ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.roundRect(-16, -18, 32, 34, 12);
-        ctx.fill();
-        ctx.stroke();
+        if (fastTiles) {
+            ctx.fillRect(-16, -18, 32, 34);
+            ctx.strokeRect(-16, -18, 32, 34);
+        } else {
+            ctx.beginPath();
+            ctx.roundRect(-16, -18, 32, 34, 12);
+            ctx.fill();
+            ctx.stroke();
+        }
 
         // 4. Yellow & Black Nuclear Hazard Stripes Band
         ctx.fillStyle = "#ffd166";
@@ -16092,14 +16535,24 @@ class Game {
 
         // Mushroom Stem
         const stemH = 22 + p * 54;
-        const stemGrad = ctx.createLinearGradient(0, 0, 0, -stemH);
-        stemGrad.addColorStop(0, "#38b000");
-        stemGrad.addColorStop(0.5, "#aacc00");
-        stemGrad.addColorStop(1, "#ffd166");
-        ctx.fillStyle = stemGrad;
-        ctx.beginPath();
-        ctx.roundRect(-10 - p * 6, -stemH, 20 + p * 12, stemH, 8);
-        ctx.fill();
+        const fastGradEx = Boolean(this.perfConfig && this.perfConfig.fastGradients);
+        const fastTilesEx = Boolean(this.perfConfig && this.perfConfig.fastTiles);
+        if (fastGradEx) {
+            ctx.fillStyle = "#aacc00";
+        } else {
+            const stemGrad = ctx.createLinearGradient(0, 0, 0, -stemH);
+            stemGrad.addColorStop(0, "#38b000");
+            stemGrad.addColorStop(0.5, "#aacc00");
+            stemGrad.addColorStop(1, "#ffd166");
+            ctx.fillStyle = stemGrad;
+        }
+        if (fastTilesEx) {
+            ctx.fillRect(-10 - p * 6, -stemH, 20 + p * 12, stemH);
+        } else {
+            ctx.beginPath();
+            ctx.roundRect(-10 - p * 6, -stemH, 20 + p * 12, stemH, 8);
+            ctx.fill();
+        }
 
         // Mushroom Cloud Cap
         ctx.shadowColor = "#70e000";
@@ -16142,19 +16595,25 @@ class Game {
                 ctx.fillStyle = "#091e3a";
                 ctx.fillRect(visL, hz.y + 4, visW, hz.h - 4);
             } else {
-                const glowGrad = ctx.createLinearGradient(0, hz.y - 26, 0, hz.y + hz.h);
-                glowGrad.addColorStop(0, "rgba(0, 242, 254, 0)");
-                glowGrad.addColorStop(0.28, "rgba(0, 242, 254, 0.22)");
-                glowGrad.addColorStop(0.55, "rgba(58, 12, 163, 0.78)");
-                glowGrad.addColorStop(1, "#050716");
-                ctx.fillStyle = glowGrad;
-                ctx.fillRect(visL, hz.y - 24, visW, hz.h + 24);
+                const hzGradKey = `${hz.y}_${hz.h}`;
+                if (!hz._elecGlowGrad || hz._gradKey !== hzGradKey) {
+                    const glowGrad = ctx.createLinearGradient(0, hz.y - 26, 0, hz.y + hz.h);
+                    glowGrad.addColorStop(0, "rgba(0, 242, 254, 0)");
+                    glowGrad.addColorStop(0.28, "rgba(0, 242, 254, 0.22)");
+                    glowGrad.addColorStop(0.55, "rgba(58, 12, 163, 0.78)");
+                    glowGrad.addColorStop(1, "#050716");
+                    hz._elecGlowGrad = glowGrad;
 
-                const baseGrad = ctx.createLinearGradient(0, hz.y, 0, hz.y + hz.h);
-                baseGrad.addColorStop(0, "#091e3a");
-                baseGrad.addColorStop(0.45, "#10002b");
-                baseGrad.addColorStop(1, "#03040c");
-                ctx.fillStyle = baseGrad;
+                    const baseGrad = ctx.createLinearGradient(0, hz.y, 0, hz.y + hz.h);
+                    baseGrad.addColorStop(0, "#091e3a");
+                    baseGrad.addColorStop(0.45, "#10002b");
+                    baseGrad.addColorStop(1, "#03040c");
+                    hz._elecBaseGrad = baseGrad;
+                    hz._gradKey = hzGradKey;
+                }
+                ctx.fillStyle = hz._elecGlowGrad;
+                ctx.fillRect(visL, hz.y - 24, visW, hz.h + 24);
+                ctx.fillStyle = hz._elecBaseGrad;
                 ctx.fillRect(visL, hz.y + 4, visW, hz.h - 4);
             }
 
@@ -16192,20 +16651,22 @@ class Game {
             if (hz.x >= visL - 18 && hz.x <= visR + 18) drawElectrode(hz.x, true);
             if (hz.x + hz.w >= visL - 18 && hz.x + hz.w <= visR + 18) drawElectrode(hz.x + hz.w, false);
 
-            // Multi-layered Jagged Lightning Bolts Snapping Across Visible Span
+            // Multi-layered Jagged Lightning Bolts Snapping Across Visible Span (zero per-arc alloc)
             const segments = Math.max(4, Math.floor(visW / (fastGrad ? 34 : 22)));
             const stepX = visW / segments;
             const arcMax = fastGrad ? 2 : 3;
+            if (!this._elecArcPtsBuf) this._elecArcPtsBuf = [];
+            const pts = this._elecArcPtsBuf;
 
             for (let arcIdx = 0; arcIdx < arcMax; arcIdx++) {
                 const baseY = hz.y + 2 + arcIdx * 9;
                 const phase = t * (4.2 + arcIdx * 1.3) + arcIdx * 2.1;
+                pts.length = 0;
 
                 ctx.strokeStyle = arcIdx === 1 ? "#ffd166" : "#00f2fe";
                 ctx.lineWidth = arcIdx === 0 ? 3.2 : 2.2;
                 ctx.beginPath();
                 ctx.moveTo(visL + 4, baseY);
-                const pts = [];
                 for (let s = 1; s < segments; s++) {
                     const px = visL + s * stepX;
                     const jitter = Math.sin(phase + s * 2.9) * 8 + Math.cos(phase * 1.7 - s * 4.1) * 5;
@@ -16249,107 +16710,172 @@ class Game {
                 ctx.fillStyle = "rgba(255, 109, 0, 0.26)";
                 ctx.fillRect(visL, hz.y - 20, visW, 30);
             } else {
-                const heatGrad = ctx.createLinearGradient(0, hz.y - 28, 0, hz.y + 12);
-                heatGrad.addColorStop(0, "rgba(255, 84, 0, 0)");
-                heatGrad.addColorStop(0.6, "rgba(255, 109, 0, 0.24)");
-                heatGrad.addColorStop(1, "rgba(255, 190, 11, 0.55)");
-                ctx.fillStyle = heatGrad;
+                const lavaGradKey = `${hz.y}_${hz.h}`;
+                if (!hz._lavaHeatGrad || hz._gradKey !== lavaGradKey) {
+                    const heatGrad = ctx.createLinearGradient(0, hz.y - 28, 0, hz.y + 12);
+                    heatGrad.addColorStop(0, "rgba(255, 84, 0, 0)");
+                    heatGrad.addColorStop(0.6, "rgba(255, 109, 0, 0.24)");
+                    heatGrad.addColorStop(1, "rgba(255, 190, 11, 0.55)");
+                    hz._lavaHeatGrad = heatGrad;
+
+                    const lavaGrad = ctx.createLinearGradient(0, hz.y - 4, 0, hz.y + hz.h);
+                    lavaGrad.addColorStop(0, "#fff3b0");
+                    lavaGrad.addColorStop(0.12, "#ffbe0b");
+                    lavaGrad.addColorStop(0.32, "#ff5400");
+                    lavaGrad.addColorStop(0.68, "#d00000");
+                    lavaGrad.addColorStop(1, "#2b0307");
+                    hz._lavaBodyGrad = lavaGrad;
+                    hz._gradKey = lavaGradKey;
+                }
+                ctx.fillStyle = hz._lavaHeatGrad;
                 ctx.fillRect(visL, hz.y - 26, visW, 38);
             }
 
-            // Batched Leaping Flame Tongues (2 draw calls total instead of ~80/pit!)
+            // Batched Leaping Flame Tongues (2 draw calls total, zero quadratic tessellation on fastGrad)
             const flameStep = fastGrad ? 44 : 26;
             const startFx = Math.max(hz.x + 8, Math.floor(visL / flameStep) * flameStep);
-            ctx.fillStyle = "rgba(255, 72, 0, 0.88)";
-            ctx.beginPath();
+            if (!this._lavaFlameBuf) this._lavaFlameBuf = [];
+            const flameBuf = this._lavaFlameBuf;
+            flameBuf.length = 0;
             for (let fx = startFx; fx < visR - 8; fx += flameStep) {
                 const fPhase = t * 2.4 + fx * 0.09;
                 const flameH = 10 + Math.sin(fPhase) * 7 + Math.cos(fPhase * 1.6) * 4;
                 const sway = Math.sin(fPhase * 1.3) * 5;
                 const waveBaseY = hz.y + Math.sin(t * 1.8 + fx * 0.05) * 3;
+                flameBuf.push(fx, flameH, sway, waveBaseY);
+            }
+
+            ctx.fillStyle = "rgba(255, 72, 0, 0.88)";
+            ctx.beginPath();
+            for (let i = 0; i < flameBuf.length; i += 4) {
+                const fx = flameBuf[i];
+                const flameH = flameBuf[i + 1];
+                const sway = flameBuf[i + 2];
+                const waveBaseY = flameBuf[i + 3];
                 ctx.moveTo(fx - 9, waveBaseY + 6);
-                ctx.quadraticCurveTo(fx - 4 + sway * 0.5, waveBaseY - flameH * 0.6, fx + sway, waveBaseY - flameH);
-                ctx.quadraticCurveTo(fx + 5 + sway * 0.5, waveBaseY - flameH * 0.5, fx + 9, waveBaseY + 6);
+                if (fastGrad) {
+                    ctx.lineTo(fx + sway, waveBaseY - flameH);
+                } else {
+                    ctx.quadraticCurveTo(fx - 4 + sway * 0.5, waveBaseY - flameH * 0.6, fx + sway, waveBaseY - flameH);
+                }
+                if (fastGrad) {
+                    ctx.lineTo(fx + 9, waveBaseY + 6);
+                } else {
+                    ctx.quadraticCurveTo(fx + 5 + sway * 0.5, waveBaseY - flameH * 0.5, fx + 9, waveBaseY + 6);
+                }
                 ctx.closePath();
             }
             ctx.fill();
 
             ctx.fillStyle = "rgba(255, 224, 102, 0.92)";
             ctx.beginPath();
-            for (let fx = startFx; fx < visR - 8; fx += flameStep) {
-                const fPhase = t * 2.4 + fx * 0.09;
-                const flameH = 10 + Math.sin(fPhase) * 7 + Math.cos(fPhase * 1.6) * 4;
-                const sway = Math.sin(fPhase * 1.3) * 5;
-                const waveBaseY = hz.y + Math.sin(t * 1.8 + fx * 0.05) * 3;
+            for (let i = 0; i < flameBuf.length; i += 4) {
+                const fx = flameBuf[i];
+                const flameH = flameBuf[i + 1];
+                const sway = flameBuf[i + 2];
+                const waveBaseY = flameBuf[i + 3];
                 ctx.moveTo(fx - 5, waveBaseY + 5);
-                ctx.quadraticCurveTo(fx + sway * 0.6, waveBaseY - flameH * 0.62, fx + 5, waveBaseY + 5);
+                if (fastGrad) {
+                    ctx.lineTo(fx + sway * 0.6, waveBaseY - flameH * 0.62);
+                    ctx.lineTo(fx + 5, waveBaseY + 5);
+                } else {
+                    ctx.quadraticCurveTo(fx + sway * 0.6, waveBaseY - flameH * 0.62, fx + 5, waveBaseY + 5);
+                }
                 ctx.closePath();
             }
             ctx.fill();
 
-            // Undulating Molten Magma Pool Body (viewport-clipped)
-            if (fastGrad) {
-                ctx.fillStyle = "#e63900";
-            } else {
-                const lavaGrad = ctx.createLinearGradient(0, hz.y - 4, 0, hz.y + hz.h);
-                lavaGrad.addColorStop(0, "#fff3b0");
-                lavaGrad.addColorStop(0.12, "#ffbe0b");
-                lavaGrad.addColorStop(0.32, "#ff5400");
-                lavaGrad.addColorStop(0.68, "#d00000");
-                lavaGrad.addColorStop(1, "#2b0307");
-                ctx.fillStyle = lavaGrad;
-            }
+            // Undulating Molten Magma Pool Body (viewport-clipped, single trig pass shared with crust)
+            ctx.fillStyle = fastGrad ? "#e63900" : hz._lavaBodyGrad;
             const waveStep = fastGrad ? 28 : 16;
-            ctx.beginPath();
-            ctx.moveTo(visL, hz.y + hz.h);
-            ctx.lineTo(visL, hz.y + 2);
+            if (!this._lavaWaveBuf) this._lavaWaveBuf = [];
+            const waveBuf = this._lavaWaveBuf;
+            waveBuf.length = 0;
             for (let wx = visL; wx <= visR; wx += waveStep) {
                 const clampedX = Math.min(wx, visR);
                 const wy = hz.y + Math.sin(t * 2.1 + clampedX * 0.055) * 3.5 + Math.cos(t * 1.4 - clampedX * 0.09) * 2;
-                ctx.lineTo(clampedX, wy);
+                waveBuf.push(clampedX, wy);
+            }
+
+            ctx.beginPath();
+            ctx.moveTo(visL, hz.y + hz.h);
+            ctx.lineTo(visL, hz.y + 2);
+            for (let i = 0; i < waveBuf.length; i += 2) {
+                ctx.lineTo(waveBuf[i], waveBuf[i + 1]);
             }
             ctx.lineTo(visR, hz.y + hz.h);
             ctx.closePath();
             ctx.fill();
 
-            // White-Hot Incandescent Magma Crust Line
+            // White-Hot Incandescent Magma Crust Line (reuses waveBuf)
             ctx.strokeStyle = "#fff3b0";
             ctx.lineWidth = 2.6;
             ctx.beginPath();
-            for (let wx = visL; wx <= visR; wx += waveStep) {
-                const clampedX = Math.min(wx, visR);
-                const wy = hz.y + Math.sin(t * 2.1 + clampedX * 0.055) * 3.5 + Math.cos(t * 1.4 - clampedX * 0.09) * 2;
-                if (wx === visL) ctx.moveTo(clampedX, wy);
-                else ctx.lineTo(clampedX, wy);
+            for (let i = 0; i < waveBuf.length; i += 2) {
+                if (i === 0) ctx.moveTo(waveBuf[i], waveBuf[i + 1]);
+                else ctx.lineTo(waveBuf[i], waveBuf[i + 1]);
             }
             ctx.stroke();
 
-            // Viewport-Clipped Bubbling Blisters & Embers
+            // Viewport-Clipped Bubbling Blisters & Embers (batched by fill color)
             const bubbleCount = Math.min(fastGrad ? 6 : 12, Math.max(2, Math.floor(visW / 56)));
+            if (!this._lavaBubbleBuf) this._lavaBubbleBuf = [];
+            const bBuf = this._lavaBubbleBuf;
+            bBuf.length = 0;
             for (let b = 0; b < bubbleCount; b++) {
                 const cycle = (t * 0.85 + b * 1.37) % 1;
                 const bx = visL + 16 + ((b * 47 + Math.sin(b * 3 + t) * 8) % Math.max(20, visW - 32));
                 const by = hz.y + hz.h - 6 - cycle * Math.max(12, hz.h - 10);
                 const br = 2.5 + Math.sin(cycle * Math.PI) * 3.2;
-
-                ctx.fillStyle = cycle > 0.78 ? "#fff3b0" : "#ff9e00";
-                if (fastGrad) {
-                    ctx.fillRect(bx - br, by - br, br * 2, br * 2);
-                    const emberY = hz.y - 4 - ((t * 18 + b * 13) % 24);
-                    const emberX = bx + Math.sin(t * 2 + b) * 6;
-                    ctx.fillStyle = "#ffd166";
-                    ctx.fillRect(emberX - 1.5, emberY - 1.5, 3, 3);
-                } else {
-                    ctx.beginPath();
-                    ctx.arc(bx, by, br, 0, Math.PI * 2);
-                    ctx.fill();
-                    const emberY = hz.y - 4 - ((t * 18 + b * 13) % 24);
-                    const emberX = bx + Math.sin(t * 2 + b) * 6;
-                    ctx.fillStyle = "#ffd166";
-                    ctx.beginPath();
-                    ctx.arc(emberX, emberY, 1.8, 0, Math.PI * 2);
-                    ctx.fill();
+                const emberY = hz.y - 4 - ((t * 18 + b * 13) % 24);
+                const emberX = bx + Math.sin(t * 2 + b) * 6;
+                bBuf.push(bx, by, br, cycle > 0.78 ? 1 : 0, emberX, emberY);
+            }
+            if (fastGrad) {
+                ctx.fillStyle = "#ff9e00";
+                for (let i = 0; i < bBuf.length; i += 6) {
+                    if (bBuf[i + 3] === 0) {
+                        const r = bBuf[i + 2];
+                        ctx.fillRect(bBuf[i] - r, bBuf[i + 1] - r, r * 2, r * 2);
+                    }
                 }
+                ctx.fillStyle = "#fff3b0";
+                for (let i = 0; i < bBuf.length; i += 6) {
+                    if (bBuf[i + 3] === 1) {
+                        const r = bBuf[i + 2];
+                        ctx.fillRect(bBuf[i] - r, bBuf[i + 1] - r, r * 2, r * 2);
+                    }
+                }
+                ctx.fillStyle = "#ffd166";
+                for (let i = 0; i < bBuf.length; i += 6) {
+                    ctx.fillRect(bBuf[i + 4] - 1.5, bBuf[i + 5] - 1.5, 3, 3);
+                }
+            } else {
+                ctx.fillStyle = "#ff9e00";
+                ctx.beginPath();
+                for (let i = 0; i < bBuf.length; i += 6) {
+                    if (bBuf[i + 3] === 0) {
+                        ctx.moveTo(bBuf[i] + bBuf[i + 2], bBuf[i + 1]);
+                        ctx.arc(bBuf[i], bBuf[i + 1], bBuf[i + 2], 0, Math.PI * 2);
+                    }
+                }
+                ctx.fill();
+                ctx.fillStyle = "#fff3b0";
+                ctx.beginPath();
+                for (let i = 0; i < bBuf.length; i += 6) {
+                    if (bBuf[i + 3] === 1) {
+                        ctx.moveTo(bBuf[i] + bBuf[i + 2], bBuf[i + 1]);
+                        ctx.arc(bBuf[i], bBuf[i + 1], bBuf[i + 2], 0, Math.PI * 2);
+                    }
+                }
+                ctx.fill();
+                ctx.fillStyle = "#ffd166";
+                ctx.beginPath();
+                for (let i = 0; i < bBuf.length; i += 6) {
+                    ctx.moveTo(bBuf[i + 4] + 1.8, bBuf[i + 5]);
+                    ctx.arc(bBuf[i + 4], bBuf[i + 5], 1.8, 0, Math.PI * 2);
+                }
+                ctx.fill();
             }
         }
 
@@ -16386,52 +16912,73 @@ class Game {
         ctx.fillStyle = sc._cachedBgGrad;
         ctx.fillRect(sc.x, sc.y, sc.w, sc.h);
 
-        // 2. Classic Mario Underground Brick Grid Pattern (Biome-Tinted)
+        // 2. Classic Mario Underground Brick Grid Pattern (1 batched draw call + vertical cull)
         ctx.strokeStyle = sc.themeGrid || "rgba(16, 185, 129, 0.14)";
         ctx.lineWidth = 1.5;
         const brickW = 64;
         const brickH = 32;
         let rowIdx = 0;
+        ctx.beginPath();
         for (let by = sc.y + 48; by < sc.y + sc.h - 48; by += brickH) {
-            const offset = (rowIdx % 2) * (brickW / 2);
-            for (let bx = sc.x + offset; bx < sc.x + sc.w - brickW; bx += brickW) {
-                if (bx + brickW < viewMinX || bx > viewMaxX) continue;
-                ctx.strokeRect(bx, by, brickW, brickH);
+            if (by + brickH >= effViewMinY && by <= effViewMaxY) {
+                const offset = (rowIdx % 2) * (brickW / 2);
+                for (let bx = sc.x + offset; bx < sc.x + sc.w - brickW; bx += brickW) {
+                    if (bx + brickW < viewMinX || bx > viewMaxX) continue;
+                    ctx.rect(bx, by, brickW, brickH);
+                }
             }
             rowIdx++;
         }
+        ctx.stroke();
 
         // 3. Glowing Neon Biome Cavern Ceiling & Floor Trim
         ctx.strokeStyle = sc.themeBorder || "#10b981";
         ctx.lineWidth = 3;
         ctx.strokeRect(sc.x + 2, sc.y + 2, sc.w - 4, sc.h - 4);
 
-        // 4. Live Underground Mission Objective Banner
-        const trTxt = (msg) => (typeof window.translateMarinextGameText === "function" ? window.translateMarinextGameText(msg, this.lang) : msg);
+        // 4. Live Underground Mission Objective Banner (cached sprite!)
         const rawBanner = sc.completed
             ? "🟢 ALT PLATFORM GÖREVİ TAMAMLANDI ✓ • SAĞDAKİ ASANSÖRLE ANA BÖLÜME ÇIK ▲"
             : `🟢 ALT PLATFORM GÖREV SAHNESİ • 🎯 HEDEF: ${sc.progress || 0}/${sc.goal || 4} ★ • ÇIKIŞ: SAĞ ASANSÖR ▲`;
-        const bannerText = trTxt(rawBanner);
+        const bannerText = this.getTranslatedGameText(rawBanner);
 
         const bannerCenterX = Math.max(
             sc.x + 360,
             Math.min(sc.x + sc.w - 360, (viewMinX + viewMaxX) / 2)
         );
         const bannerY = sc.y + 66;
-        ctx.font = "bold 14px 'Segoe UI', sans-serif";
-        const bw = Math.max(380, ctx.measureText(bannerText).width + 38);
-        ctx.fillStyle = "rgba(4, 18, 28, 0.92)";
-        ctx.strokeStyle = sc.completed ? "#06d6a0" : "#ffd166";
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.roundRect(bannerCenterX - bw / 2, bannerY - 18, bw, 34, 9);
-        ctx.fill();
-        ctx.stroke();
+        const fastTilesSc = Boolean(this.perfConfig && this.perfConfig.fastTiles);
+        const bannerColor = sc.completed ? "#06d6a0" : "#ffd166";
+        const bannerSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+            text: bannerText,
+            font: "bold 14px 'Segoe UI', sans-serif",
+            color: bannerColor,
+            bgFill: "rgba(4, 18, 28, 0.92)",
+            bgStroke: bannerColor,
+            bgLineWidth: 2.2,
+            radius: fastTilesSc ? 0 : 9,
+            padX: 16,
+            fixedH: 34,
+            minW: 380
+        });
+        if (bannerSpr) {
+            ctx.drawImage(bannerSpr.canvas, bannerCenterX - bannerSpr.cssW / 2, bannerY - 1 - bannerSpr.cssH / 2, bannerSpr.cssW, bannerSpr.cssH);
+        } else {
+            ctx.font = "bold 14px 'Segoe UI', sans-serif";
+            const bw = Math.max(380, ctx.measureText(bannerText).width + 38);
+            ctx.fillStyle = "rgba(4, 18, 28, 0.92)";
+            ctx.strokeStyle = bannerColor;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.roundRect(bannerCenterX - bw / 2, bannerY - 18, bw, 34, 9);
+            ctx.fill();
+            ctx.stroke();
 
-        ctx.fillStyle = sc.completed ? "#06d6a0" : "#ffd166";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(bannerText, bannerCenterX, bannerY - 1);
+            ctx.fillStyle = bannerColor;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(bannerText, bannerCenterX, bannerY - 1);
+        }
         ctx.restore();
     }
 
@@ -16478,19 +17025,28 @@ class Game {
             }
             ctx.stroke();
 
-            // Animated Directional Neon Chevrons Along Visible Shaft Span
+            // Animated Directional Neon Chevrons Along Visible Shaft Span (1 batched triangle path)
             ctx.fillStyle = isDownShaft ? "rgba(0, 242, 254, 0.55)" : "rgba(6, 214, 160, 0.55)";
-            ctx.font = "bold 11px sans-serif";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
             const scrollOffset = ((now * 0.06) % 52) * (isDownShaft ? 1 : -1);
             const startCy = Math.max(topY + 28, Math.floor((visTop - (topY + 28)) / 52) * 52 + (topY + 28));
+            const midX = sx + sw / 2;
+            ctx.beginPath();
             for (let cy = startCy; cy < Math.min(botY - 24, visBot); cy += 52) {
                 const drawY = cy + scrollOffset;
                 if (drawY > visTop && drawY < visBot) {
-                    ctx.fillText(isDownShaft ? "▼" : "▲", sx + sw / 2, drawY);
+                    if (isDownShaft) {
+                        ctx.moveTo(midX - 5, drawY - 4);
+                        ctx.lineTo(midX + 5, drawY - 4);
+                        ctx.lineTo(midX, drawY + 5);
+                    } else {
+                        ctx.moveTo(midX - 5, drawY + 4);
+                        ctx.lineTo(midX + 5, drawY + 4);
+                        ctx.lineTo(midX, drawY - 5);
+                    }
+                    ctx.closePath();
                 }
             }
+            ctx.fill();
             ctx.restore();
         };
 
@@ -16520,6 +17076,7 @@ class Game {
 
         // 2. Helper to Draw Elevator Cabin Interior & Roof Header (drawn behind player)
         const fastGrad = Boolean(this.perfConfig && this.perfConfig.fastGradients);
+        const fastTilesCabin = Boolean(this.perfConfig && this.perfConfig.fastTiles);
         const drawCabinInterior = (px, py, pw, ph, badgeRaw, badgeColor, floorCode, isMovingCabin = false) => {
             if (px + pw < viewMinX - 90 || px > viewMaxX + 90 || py + ph < viewMinY - 50 || py > viewMaxY + 50) return;
             ctx.save();
@@ -16538,34 +17095,63 @@ class Game {
                 ctx.fillRect(px + 8, py + ph - 2, pw - 16, thrustH);
             }
 
-            // Cabin Back Wall Gradient
+            // Cabin Back Wall Gradient (cached locally on sc)
             if (fastGrad) {
                 ctx.fillStyle = "#082235";
             } else {
-                const wallGrad = ctx.createLinearGradient(px, py, px, py + ph);
-                wallGrad.addColorStop(0, "#0f172a");
-                wallGrad.addColorStop(0.5, "#06283d");
-                wallGrad.addColorStop(1, "#091e2c");
-                ctx.fillStyle = wallGrad;
+                if (!this._cabinWallGrad || this._cabinWallGradPh !== ph) {
+                    const wg = ctx.createLinearGradient(0, 0, 0, ph);
+                    wg.addColorStop(0, "#0f172a");
+                    wg.addColorStop(0.5, "#06283d");
+                    wg.addColorStop(1, "#091e2c");
+                    this._cabinWallGrad = wg;
+                    this._cabinWallGradPh = ph;
+                }
+                ctx.save();
+                ctx.translate(px, py);
+                ctx.fillStyle = this._cabinWallGrad;
+                if (fastTilesCabin) {
+                    ctx.fillRect(0, 12, pw, ph - 12);
+                } else {
+                    ctx.beginPath();
+                    ctx.roundRect(0, 12, pw, ph - 12, 6);
+                    ctx.fill();
+                }
+                ctx.restore();
             }
             ctx.strokeStyle = badgeColor || "#00f2fe";
             ctx.lineWidth = 2.4;
-            ctx.beginPath();
-            ctx.roundRect(px, py + 12, pw, ph - 12, 6);
-            ctx.fill();
-            ctx.stroke();
+            if (fastTilesCabin) {
+                if (fastGrad) ctx.fillRect(px, py + 12, pw, ph - 12);
+                ctx.strokeRect(px, py + 12, pw, ph - 12);
+            } else {
+                ctx.beginPath();
+                ctx.roundRect(px, py + 12, pw, ph - 12, 6);
+                if (fastGrad) ctx.fill();
+                ctx.stroke();
+            }
 
             // Interior Vertical Neon Light Strips
             ctx.fillStyle = "rgba(0, 242, 254, 0.42)";
             ctx.fillRect(px + 6, py + 18, 3, ph - 30);
             ctx.fillRect(px + pw - 9, py + 18, 3, ph - 30);
 
-            // Interior Center Holographic Emblem
+            // Interior Center Holographic Vector Triangle (zero fillText)
             ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
-            ctx.font = "bold 18px sans-serif";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText(floorCode.includes("▼") ? "▼" : "▲", px + pw / 2, py + ph * 0.52);
+            const emCx = px + pw / 2;
+            const emCy = py + ph * 0.52;
+            ctx.beginPath();
+            if (floorCode.includes("▼")) {
+                ctx.moveTo(emCx - 7, emCy - 5);
+                ctx.lineTo(emCx + 7, emCy - 5);
+                ctx.lineTo(emCx, emCy + 6);
+            } else {
+                ctx.moveTo(emCx - 7, emCy + 5);
+                ctx.lineTo(emCx + 7, emCy + 5);
+                ctx.lineTo(emCx, emCy - 6);
+            }
+            ctx.closePath();
+            ctx.fill();
 
             // Heavy Steel Floor Deck Inside Cabin
             ctx.fillStyle = "#1e293b";
@@ -16574,41 +17160,73 @@ class Game {
             ctx.fillRect(px + 2, py + ph - 10, pw - 4, 9);
             ctx.strokeRect(px + 2, py + ph - 10, pw - 4, 9);
 
-            // Top Digital Elevator Header & Floor Display
+            // Top Digital Elevator Header & Floor Display (cached text badge)
             ctx.fillStyle = "#090d16";
             ctx.strokeStyle = badgeColor || "#00f2fe";
             ctx.lineWidth = 2.2;
-            ctx.beginPath();
-            ctx.roundRect(px - 3, py, pw + 6, 15, 4);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = badgeColor || "#00f2fe";
-            ctx.font = "bold 9.5px 'Segoe UI', sans-serif";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText(floorCode, px + pw / 2, py + 7.5);
-
-            // Floating Localized Status Badge Above Elevator Cabin
-            if (badgeRaw) {
-                const labelTxt = trTxt(badgeRaw);
-                ctx.font = "bold 11.5px 'Segoe UI', sans-serif";
-                const tw = ctx.measureText(labelTxt).width + 18;
-                const bx = px + pw / 2;
-                const by = py - 16 + (isMovingCabin ? 0 : pulse);
-
-                ctx.fillStyle = "rgba(6, 18, 30, 0.92)";
-                ctx.strokeStyle = badgeColor || "#00f2fe";
-                ctx.lineWidth = 1.8;
+            if (fastTilesCabin) {
+                ctx.fillRect(px - 3, py, pw + 6, 15);
+                ctx.strokeRect(px - 3, py, pw + 6, 15);
+            } else {
                 ctx.beginPath();
-                ctx.roundRect(bx - tw / 2, by - 12, tw, 22, 6);
+                ctx.roundRect(px - 3, py, pw + 6, 15, 4);
                 ctx.fill();
                 ctx.stroke();
+            }
 
-                ctx.fillStyle = badgeColor || "#6ee7b7";
+            const fcSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                text: floorCode,
+                font: "bold 9.5px 'Segoe UI', sans-serif",
+                color: badgeColor || "#00f2fe",
+                padX: 2,
+                padY: 1,
+                fixedH: 13
+            });
+            if (fcSpr) {
+                ctx.drawImage(fcSpr.canvas, px + pw / 2 - fcSpr.cssW / 2, py + 7.5 - fcSpr.cssH / 2, fcSpr.cssW, fcSpr.cssH);
+            } else {
+                ctx.fillStyle = badgeColor || "#00f2fe";
+                ctx.font = "bold 9.5px 'Segoe UI', sans-serif";
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
-                ctx.fillText(labelTxt, bx, by - 1);
+                ctx.fillText(floorCode, px + pw / 2, py + 7.5);
+            }
+
+            // Floating Localized Status Badge Above Elevator Cabin (cached sprite!)
+            if (badgeRaw) {
+                const labelTxt = this.getTranslatedGameText(badgeRaw);
+                const bx = px + pw / 2;
+                const by = py - 16 + (isMovingCabin ? 0 : pulse);
+                const colB = badgeColor || "#00f2fe";
+                const bSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                    text: labelTxt,
+                    font: "bold 11.5px 'Segoe UI', sans-serif",
+                    color: badgeColor || "#6ee7b7",
+                    bgFill: "rgba(6, 18, 30, 0.92)",
+                    bgStroke: colB,
+                    bgLineWidth: 1.8,
+                    radius: fastTilesCabin ? 0 : 6,
+                    padX: 9,
+                    fixedH: 22
+                });
+                if (bSpr) {
+                    ctx.drawImage(bSpr.canvas, bx - bSpr.cssW / 2, by - 1 - bSpr.cssH / 2, bSpr.cssW, bSpr.cssH);
+                } else {
+                    ctx.font = "bold 11.5px 'Segoe UI', sans-serif";
+                    const tw = ctx.measureText(labelTxt).width + 18;
+                    ctx.fillStyle = "rgba(6, 18, 30, 0.92)";
+                    ctx.strokeStyle = colB;
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    ctx.roundRect(bx - tw / 2, by - 12, tw, 22, 6);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = badgeColor || "#6ee7b7";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    ctx.fillText(labelTxt, bx, by - 1);
+                }
             }
             ctx.restore();
         };
@@ -16735,6 +17353,8 @@ class Game {
         const fastTiles = Boolean(this.perfConfig && this.perfConfig.fastTiles);
         const fastGradients = Boolean(this.perfConfig && this.perfConfig.fastGradients);
         const allowShadowBlur = Boolean(this.perfConfig && this.perfConfig.allowShadowBlur);
+        const tvDraw = window.MarinextTV;
+        const ctrlSig = `${this.lang}|${this.isAndroidTvMode() ? 1 : 0}|${(tvDraw && tvDraw.inputMode) || ""}|${(tvDraw && typeof tvDraw.getActionButtonLabel === "function") ? tvDraw.getActionButtonLabel("jump") : ""}|${(tvDraw && typeof tvDraw.getActionButtonLabel === "function") ? tvDraw.getActionButtonLabel("fire") : ""}|${(tvDraw && typeof tvDraw.isAbSwapped === "function" && tvDraw.isAbSwapped()) ? 1 : 0}`;
 
         ctx.save();
         const shakeX = (Math.random() - 0.5) * this.camera.shake;
@@ -16756,20 +17376,37 @@ class Game {
         this.drawSubChamberZone(ctx, viewMinX, viewMaxX, renderCamY, viewMinY, viewMaxY);
 
         const d = LANG_DICT[this.lang] || LANG_DICT.en || LANG_DICT.tr;
+        const gzTxt = d.lowGravityText || "🌌 DÜŞÜK YERÇEKİMİ ALANI";
         for (const gz of (this.gravityZones || [])) {
             if (hideOverworldInSub && gz.y + gz.h < subCutY) continue;
             if (gz.x + gz.w < viewMinX || gz.x > viewMaxX || gz.y + gz.h < viewMinY || gz.y > viewMaxY) continue;
+            const gx0 = Math.max(gz.x, viewMinX);
+            const gx1 = Math.min(gz.x + gz.w, viewMaxX);
+            const gy0 = Math.max(gz.y, viewMinY);
+            const gy1 = Math.min(gz.y + gz.h, viewMaxY);
+            if (gx1 <= gx0 || gy1 <= gy0) continue;
             ctx.save();
             ctx.fillStyle = "rgba(181, 55, 242, 0.12)";
             ctx.strokeStyle = "rgba(181, 55, 242, 0.45)";
             ctx.lineWidth = 2;
-            ctx.fillRect(gz.x, gz.y, gz.w, gz.h);
+            ctx.fillRect(gx0, gy0, gx1 - gx0, gy1 - gy0);
             ctx.strokeRect(gz.x, gz.y, gz.w, gz.h);
 
-            ctx.fillStyle = "rgba(224, 170, 255, 0.5)";
-            ctx.font = "bold 13px sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText(d.lowGravityText || "🌌 DÜŞÜK YERÇEKİMİ ALANI", gz.x + gz.w / 2, gz.y + 24);
+            const gzSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                text: gzTxt,
+                font: "bold 13px sans-serif",
+                color: "rgba(224, 170, 255, 0.68)",
+                padX: 4,
+                padY: 3
+            });
+            if (gzSpr) {
+                ctx.drawImage(gzSpr.canvas, gz.x + gz.w / 2 - gzSpr.cssW / 2, gz.y + 18 - gzSpr.cssH / 2, gzSpr.cssW, gzSpr.cssH);
+            } else {
+                ctx.fillStyle = "rgba(224, 170, 255, 0.5)";
+                ctx.font = "bold 13px sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText(gzTxt, gz.x + gz.w / 2, gz.y + 24);
+            }
             ctx.restore();
         }
 
@@ -16865,18 +17502,39 @@ class Game {
                     }
                     ctx.stroke();
 
-                    // Bold directional chevrons showing exact push direction
-                    ctx.fillStyle = "#ffd166";
-                    ctx.font = "bold 13px sans-serif";
-                    ctx.textAlign = "center";
+                    // Bold directional chevrons showing exact push direction (cached sprite)
                     const rawArrowStr = dir > 0 ? "🌀 RÜZGAR FANI İTİYOR >>>" : "<<< 🌀 RÜZGAR FANI İTİYOR";
-                    const arrowStr = typeof window.translateMarinextGameText === "function"
-                        ? window.translateMarinextGameText(rawArrowStr, this.lang)
-                        : rawArrowStr;
-                    ctx.fillText(arrowStr, wz.x + wz.w / 2, wz.y + 22);
-                    ctx.fillStyle = "rgba(0, 242, 254, 0.9)";
-                    ctx.font = "bold 15px sans-serif";
-                    ctx.fillText(dir > 0 ? ">>>   >>>   >>>" : "<<<   <<<   <<<", wz.x + wz.w / 2, wz.y + wz.h / 2);
+                    const arrowStr = this.getTranslatedGameText(rawArrowStr);
+                    const wLblSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                        text: arrowStr,
+                        font: "bold 13px sans-serif",
+                        color: "#ffd166",
+                        padX: 4,
+                        padY: 3
+                    });
+                    if (wLblSpr) {
+                        ctx.drawImage(wLblSpr.canvas, wz.x + wz.w / 2 - wLblSpr.cssW / 2, wz.y + 17 - wLblSpr.cssH / 2, wLblSpr.cssW, wLblSpr.cssH);
+                    } else {
+                        ctx.fillStyle = "#ffd166";
+                        ctx.font = "bold 13px sans-serif";
+                        ctx.textAlign = "center";
+                        ctx.fillText(arrowStr, wz.x + wz.w / 2, wz.y + 22);
+                    }
+                    const wChSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                        text: dir > 0 ? ">>>   >>>   >>>" : "<<<   <<<   <<<",
+                        font: "bold 15px sans-serif",
+                        color: "rgba(0, 242, 254, 0.9)",
+                        padX: 4,
+                        padY: 3
+                    });
+                    if (wChSpr) {
+                        ctx.drawImage(wChSpr.canvas, wz.x + wz.w / 2 - wChSpr.cssW / 2, wz.y + wz.h / 2 - 5 - wChSpr.cssH / 2, wChSpr.cssW, wChSpr.cssH);
+                    } else {
+                        ctx.fillStyle = "rgba(0, 242, 254, 0.9)";
+                        ctx.font = "bold 15px sans-serif";
+                        ctx.textAlign = "center";
+                        ctx.fillText(dir > 0 ? ">>>   >>>   >>>" : "<<<   <<<   <<<", wz.x + wz.w / 2, wz.y + wz.h / 2);
+                    }
 
                     // Side-Mounted Giant Industrial Wind Fan Unit
                     const fanX = dir > 0 ? wz.x + 18 : wz.x + wz.w - 18;
@@ -16911,16 +17569,39 @@ class Game {
                     }
                     ctx.stroke();
 
-                    // Bold Updraft + Side Push Chevrons inside the Wind Zone
-                    ctx.fillStyle = "rgba(0, 242, 254, 0.92)";
-                    ctx.font = "bold 14px sans-serif";
-                    ctx.textAlign = "center";
+                    // Bold Updraft + Side Push Chevrons inside the Wind Zone (cached sprite)
                     const rawMidChevron = fx > 0.12 ? "▲▲ SAĞA & YUKARI RÜZGAR İTİŞİ >>>" : (fx < -0.12 ? "<<< SOLA & YUKARI RÜZGAR İTİŞİ ▲▲" : "▲ ▲ ▲ YUKARI RÜZGAR İTİŞİ ▲ ▲ ▲");
-                    const midChevron = typeof window.translateMarinextGameText === "function"
-                        ? window.translateMarinextGameText(rawMidChevron, this.lang)
-                        : rawMidChevron;
-                    ctx.fillText(midChevron, wz.x + wz.w / 2, wz.y + Math.min(90, wz.h * 0.35));
-                    ctx.fillText("▲   ▲   ▲", wz.x + wz.w / 2, wz.y + Math.min(160, wz.h * 0.62));
+                    const midChevron = this.getTranslatedGameText(rawMidChevron);
+                    const upLblSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                        text: midChevron,
+                        font: "bold 14px sans-serif",
+                        color: "rgba(0, 242, 254, 0.92)",
+                        padX: 4,
+                        padY: 3
+                    });
+                    if (upLblSpr) {
+                        ctx.drawImage(upLblSpr.canvas, wz.x + wz.w / 2 - upLblSpr.cssW / 2, wz.y + Math.min(90, wz.h * 0.35) - 5 - upLblSpr.cssH / 2, upLblSpr.cssW, upLblSpr.cssH);
+                    } else {
+                        ctx.fillStyle = "rgba(0, 242, 254, 0.92)";
+                        ctx.font = "bold 14px sans-serif";
+                        ctx.textAlign = "center";
+                        ctx.fillText(midChevron, wz.x + wz.w / 2, wz.y + Math.min(90, wz.h * 0.35));
+                    }
+                    const upArrSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                        text: "▲   ▲   ▲",
+                        font: "bold 14px sans-serif",
+                        color: "rgba(0, 242, 254, 0.92)",
+                        padX: 4,
+                        padY: 3
+                    });
+                    if (upArrSpr) {
+                        ctx.drawImage(upArrSpr.canvas, wz.x + wz.w / 2 - upArrSpr.cssW / 2, wz.y + Math.min(160, wz.h * 0.62) - 5 - upArrSpr.cssH / 2, upArrSpr.cssW, upArrSpr.cssH);
+                    } else {
+                        ctx.fillStyle = "rgba(0, 242, 254, 0.92)";
+                        ctx.font = "bold 14px sans-serif";
+                        ctx.textAlign = "center";
+                        ctx.fillText("▲   ▲   ▲", wz.x + wz.w / 2, wz.y + Math.min(160, wz.h * 0.62));
+                    }
 
                     // Bottom-Mounted Giant Industrial Updraft Turbine Fan Housing
                     const housingH = 30;
@@ -16969,14 +17650,23 @@ class Game {
                         drawTurbineRotor(sideX, sideY + 14, 12, -wt * 4.6);
                     }
 
-                    // Clear Label Badge on the Fan Unit
-                    ctx.fillStyle = "#ffd166";
-                    ctx.font = "bold 11.5px sans-serif";
-                    ctx.textAlign = "center";
-                    const fanLbl = typeof window.translateMarinextGameText === "function"
-                        ? window.translateMarinextGameText("🌀 DEV RÜZGAR FANI", this.lang)
-                        : "🌀 DEV RÜZGAR FANI";
-                    ctx.fillText(fanLbl, wz.x + wz.w / 2, housingY - 6);
+                    // Clear Label Badge on the Fan Unit (cached sprite)
+                    const fanLbl = this.getTranslatedGameText("🌀 DEV RÜZGAR FANI");
+                    const fanSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                        text: fanLbl,
+                        font: "bold 11.5px sans-serif",
+                        color: "#ffd166",
+                        padX: 4,
+                        padY: 3
+                    });
+                    if (fanSpr) {
+                        ctx.drawImage(fanSpr.canvas, wz.x + wz.w / 2 - fanSpr.cssW / 2, housingY - 10 - fanSpr.cssH / 2, fanSpr.cssW, fanSpr.cssH);
+                    } else {
+                        ctx.fillStyle = "#ffd166";
+                        ctx.font = "bold 11.5px sans-serif";
+                        ctx.textAlign = "center";
+                        ctx.fillText(fanLbl, wz.x + wz.w / 2, housingY - 6);
+                    }
                 }
                 ctx.restore();
             }
@@ -16990,26 +17680,48 @@ class Game {
             for (const sg of this.signs) {
                 if (hideOverworldInSub && sg.y < subCutY) continue;
                 if (sg.x + 260 < viewMinX || sg.x - 260 > viewMaxX || sg.y + 30 < viewMinY || sg.y - 30 > viewMaxY) continue;
-                const signTxt = this.getLocalizedSignText(sg);
-                if (!sg._cachedW || sg._cachedTxt !== signTxt) {
-                    sg._cachedW = ctx.measureText(signTxt).width + 26;
-                    sg._cachedTxt = signTxt;
+                if (sg._cachedCtrlSig !== ctrlSig || !sg._cachedTxt) {
+                    sg._cachedTxt = this.getLocalizedSignText(sg);
+                    sg._cachedCtrlSig = ctrlSig;
+                    sg._cachedW = 0;
                 }
-                const tw = sg._cachedW;
-                const boxX = Math.max(8, sg.x - tw / 2);
-                ctx.fillStyle = "rgba(10, 14, 30, 0.82)";
-                ctx.strokeStyle = "rgba(0, 242, 254, 0.4)";
-                if (fastTiles) {
-                    ctx.fillRect(boxX, sg.y - 18, tw, 34);
-                    ctx.strokeRect(boxX, sg.y - 18, tw, 34);
+                const signTxt = sg._cachedTxt;
+                const sgSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                    text: signTxt,
+                    font: "600 14px 'Segoe UI', sans-serif",
+                    color: "#d9f8ff",
+                    bgFill: "rgba(10, 14, 30, 0.82)",
+                    bgStroke: "rgba(0, 242, 254, 0.4)",
+                    bgLineWidth: 1.5,
+                    radius: fastTiles ? 0 : 8,
+                    padX: 12,
+                    fixedH: 34
+                });
+                if (sgSpr) {
+                    const padS = sgSpr.pad || 0;
+                    const drawBoxW = sgSpr.boxW || sgSpr.cssW;
+                    const boxX = Math.max(8, sg.x - drawBoxW / 2);
+                    ctx.drawImage(sgSpr.canvas, boxX - padS, sg.y - 18 - padS, sgSpr.cssW, sgSpr.cssH);
                 } else {
-                    ctx.beginPath();
-                    ctx.roundRect(boxX, sg.y - 18, tw, 34, 8);
-                    ctx.fill();
-                    ctx.stroke();
+                    if (!sg._cachedW) {
+                        sg._cachedW = ctx.measureText(signTxt).width + 26;
+                    }
+                    const tw = sg._cachedW;
+                    const boxX = Math.max(8, sg.x - tw / 2);
+                    ctx.fillStyle = "rgba(10, 14, 30, 0.82)";
+                    ctx.strokeStyle = "rgba(0, 242, 254, 0.4)";
+                    if (fastTiles) {
+                        ctx.fillRect(boxX, sg.y - 18, tw, 34);
+                        ctx.strokeRect(boxX, sg.y - 18, tw, 34);
+                    } else {
+                        ctx.beginPath();
+                        ctx.roundRect(boxX, sg.y - 18, tw, 34, 8);
+                        ctx.fill();
+                        ctx.stroke();
+                    }
+                    ctx.fillStyle = "#d9f8ff";
+                    ctx.fillText(signTxt, boxX + tw / 2, sg.y - 1);
                 }
-                ctx.fillStyle = "#d9f8ff";
-                ctx.fillText(signTxt, boxX + tw / 2, sg.y - 1);
             }
         }
 
@@ -17042,10 +17754,18 @@ class Game {
                     ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
                     ctx.fillRect(s.x + 8, s.y + 1, Math.max(12, s.w - 16), 2);
                 } else if (isBoost) {
-                    ctx.fillStyle = "#06d6a0";
-                    for (let bx = s.x + 28; bx < s.x + s.w - 20; bx += 56) {
-                        ctx.fillText("»»»", bx, s.y + 16);
+                    ctx.strokeStyle = "#06d6a0";
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    for (let bx = s.x + 22; bx < s.x + s.w - 20; bx += 56) {
+                        for (let k = 0; k < 3; k++) {
+                            const cxv = bx + k * 6;
+                            ctx.moveTo(cxv - 3, s.y + 8);
+                            ctx.lineTo(cxv + 2, s.y + 12);
+                            ctx.lineTo(cxv - 3, s.y + 16);
+                        }
                     }
+                    ctx.stroke();
                 }
             }
         } else {
@@ -17069,12 +17789,18 @@ class Game {
                     ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
                     ctx.fillRect(s.x + 8, s.y + 1, Math.max(12, s.w - 16), 2);
                 } else if (isBoost) {
-                    ctx.fillStyle = "#06d6a0";
-                    ctx.font = "bold 11px sans-serif";
-                    ctx.textAlign = "center";
-                    for (let bx = s.x + 28; bx < s.x + s.w - 20; bx += 56) {
-                        ctx.fillText("»»»", bx, s.y + 16);
+                    ctx.strokeStyle = "#06d6a0";
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    for (let bx = s.x + 22; bx < s.x + s.w - 20; bx += 56) {
+                        for (let k = 0; k < 3; k++) {
+                            const cxv = bx + k * 6;
+                            ctx.moveTo(cxv - 3, s.y + 8);
+                            ctx.lineTo(cxv + 2, s.y + 12);
+                            ctx.lineTo(cxv - 3, s.y + 16);
+                        }
                     }
+                    ctx.stroke();
                 }
                 ctx.restore();
             }
@@ -17187,14 +17913,23 @@ class Game {
                     ctx.stroke();
                 }
 
-                // Energy core stripe & upward launch chevron
-                ctx.fillStyle = "#ffd166";
-                ctx.font = "bold 9.5px sans-serif";
-                ctx.textAlign = "center";
-                const supLbl = typeof window.translateMarinextGameText === "function"
-                    ? window.translateMarinextGameText("▲ SÜPER ▲", this.lang)
-                    : "▲ SÜPER ▲";
-                ctx.fillText(supLbl, jp.x + padW / 2, topPlateY - 4);
+                // Energy core stripe & upward launch chevron (cached sprite)
+                const supLbl = this.getTranslatedGameText("▲ SÜPER ▲");
+                const supSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                    text: supLbl,
+                    font: "bold 9.5px sans-serif",
+                    color: "#ffd166",
+                    padX: 3,
+                    padY: 2
+                });
+                if (supSpr) {
+                    ctx.drawImage(supSpr.canvas, jp.x + padW / 2 - supSpr.cssW / 2, topPlateY - 7 - supSpr.cssH / 2, supSpr.cssW, supSpr.cssH);
+                } else {
+                    ctx.fillStyle = "#ffd166";
+                    ctx.font = "bold 9.5px sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText(supLbl, jp.x + padW / 2, topPlateY - 4);
+                }
 
                 // Expanding shockwave ring when bouncing
                 if (jp.anim > 0) {
@@ -17396,37 +18131,45 @@ class Game {
                     ctx.fill();
                     ctx.stroke();
                 }
-                ctx.fillStyle = "#ffffff";
-                ctx.font = "bold 10px sans-serif";
-                ctx.textAlign = "center";
-                const sprLbl = typeof window.translateMarinextGameText === "function"
-                    ? window.translateMarinextGameText("🙃 TROL YAY", this.lang)
-                    : "🙃 TROL YAY";
-                ctx.fillText(sprLbl, sp.x + sp.w / 2, sp.y - lift - 4);
+                const sprLbl = this.getTranslatedGameText("🙃 TROL YAY");
+                const tSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                    text: sprLbl,
+                    font: "bold 10px sans-serif",
+                    color: "#ffffff",
+                    padX: 3,
+                    padY: 2
+                });
+                if (tSpr) {
+                    ctx.drawImage(tSpr.canvas, sp.x + sp.w / 2 - tSpr.cssW / 2, sp.y - lift - 7 - tSpr.cssH / 2, tSpr.cssW, tSpr.cssH);
+                } else {
+                    ctx.fillStyle = "#ffffff";
+                    ctx.font = "bold 10px sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText(sprLbl, sp.x + sp.w / 2, sp.y - lift - 4);
+                }
                 ctx.restore();
             }
         }
 
         for (const tp of this.teleporters) {
-            [
-                { x: tp.x1, y: tp.y1 },
-                { x: tp.x2, y: tp.y2 }
-            ].forEach((node) => {
-                if (hideOverworldInSub && node.y + 60 < subCutY) return;
-                if (node.x + 50 < viewMinX || node.x - 20 > viewMaxX || node.y + 60 < viewMinY || node.y - 20 > viewMaxY) return;
+            for (let ti = 0; ti < 2; ti++) {
+                const nx = ti === 0 ? tp.x1 : tp.x2;
+                const ny = ti === 0 ? tp.y1 : tp.y2;
+                if (hideOverworldInSub && ny + 60 < subCutY) continue;
+                if (nx + 50 < viewMinX || nx - 20 > viewMaxX || ny + 60 < viewMinY || ny - 20 > viewMaxY) continue;
                 ctx.save();
                 ctx.strokeStyle = tp.color;
                 ctx.lineWidth = 3.5;
                 ctx.beginPath();
-                ctx.ellipse(node.x + 22, node.y + 28, 18, 28, 0, 0, Math.PI * 2);
+                ctx.ellipse(nx + 22, ny + 28, 18, 28, 0, 0, Math.PI * 2);
                 ctx.stroke();
 
                 ctx.fillStyle = "rgba(0, 242, 254, 0.2)";
                 ctx.beginPath();
-                ctx.ellipse(node.x + 22, node.y + 28, 11, 20, 0, 0, Math.PI * 2);
+                ctx.ellipse(nx + 22, ny + 28, 11, 20, 0, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.restore();
-            });
+            }
         }
 
         if (fastTiles) {
@@ -17443,8 +18186,20 @@ class Game {
                 ctx.strokeStyle = color;
                 ctx.fillRect(mb.x + 2, mb.y + 2, mb.w - 4, mb.h - 4);
                 ctx.strokeRect(mb.x + 2, mb.y + 2, mb.w - 4, mb.h - 4);
-                ctx.fillStyle = color;
-                ctx.fillText(isHitUranium ? "☢" : (mb.hit ? "•" : "?"), mb.x + mb.w / 2, mb.y + mb.h / 2 + 1);
+                const glyph = isHitUranium ? "☢" : (mb.hit ? "•" : "?");
+                const mbSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                    text: glyph,
+                    font: "bold 22px sans-serif",
+                    color,
+                    padX: 3,
+                    padY: 3
+                });
+                if (mbSpr) {
+                    ctx.drawImage(mbSpr.canvas, mb.x + mb.w / 2 - mbSpr.cssW / 2, mb.y + mb.h / 2 + 1 - mbSpr.cssH / 2, mbSpr.cssW, mbSpr.cssH);
+                } else {
+                    ctx.fillStyle = color;
+                    ctx.fillText(glyph, mb.x + mb.w / 2, mb.y + mb.h / 2 + 1);
+                }
             }
         } else {
             for (const mb of this.mysteryBlocks) {
@@ -17625,29 +18380,56 @@ class Game {
                 }
 
                 ctx.shadowBlur = 0;
-                ctx.font = "bold 20px 'Segoe UI Emoji', sans-serif";
-                ctx.textAlign = "center";
-                ctx.textBaseline = "middle";
-                ctx.fillStyle = "#fde68a";
-                ctx.fillText("🔒", px, py);
+                const lockSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                    text: "🔒",
+                    font: "bold 20px 'Segoe UI Emoji', sans-serif",
+                    color: "#fde68a",
+                    padX: 3,
+                    padY: 3
+                });
+                if (lockSpr) {
+                    ctx.drawImage(lockSpr.canvas, px - lockSpr.cssW / 2, py - lockSpr.cssH / 2, lockSpr.cssW, lockSpr.cssH);
+                } else {
+                    ctx.font = "bold 20px 'Segoe UI Emoji', sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    ctx.fillStyle = "#fde68a";
+                    ctx.fillText("🔒", px, py);
+                }
 
                 const tagTxt = summary.shortHud || "🔒";
-                ctx.font = "bold 10.5px 'Segoe UI', sans-serif";
-                const tagW = Math.max(82, ctx.measureText(tagTxt).width + 14);
-                ctx.fillStyle = "rgba(12, 14, 28, 0.92)";
-                ctx.strokeStyle = "rgba(245, 158, 11, 0.85)";
-                ctx.lineWidth = 1.5;
-                if (fastTiles) {
-                    ctx.fillRect(px - tagW / 2, py - 68, tagW, 19);
-                    ctx.strokeRect(px - tagW / 2, py - 68, tagW, 19);
+                const tagSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                    text: tagTxt,
+                    font: "bold 10.5px 'Segoe UI', sans-serif",
+                    color: "#fde68a",
+                    bgFill: "rgba(12, 14, 28, 0.92)",
+                    bgStroke: "rgba(245, 158, 11, 0.85)",
+                    bgLineWidth: 1.5,
+                    radius: fastTiles ? 0 : 6,
+                    padX: 7,
+                    fixedH: 19,
+                    minW: 82
+                });
+                if (tagSpr) {
+                    ctx.drawImage(tagSpr.canvas, px - tagSpr.cssW / 2, py - 58.5 - tagSpr.cssH / 2, tagSpr.cssW, tagSpr.cssH);
                 } else {
-                    ctx.beginPath();
-                    ctx.roundRect(px - tagW / 2, py - 68, tagW, 19, 6);
-                    ctx.fill();
-                    ctx.stroke();
+                    ctx.font = "bold 10.5px 'Segoe UI', sans-serif";
+                    const tagW = Math.max(82, ctx.measureText(tagTxt).width + 14);
+                    ctx.fillStyle = "rgba(12, 14, 28, 0.92)";
+                    ctx.strokeStyle = "rgba(245, 158, 11, 0.85)";
+                    ctx.lineWidth = 1.5;
+                    if (fastTiles) {
+                        ctx.fillRect(px - tagW / 2, py - 68, tagW, 19);
+                        ctx.strokeRect(px - tagW / 2, py - 68, tagW, 19);
+                    } else {
+                        ctx.beginPath();
+                        ctx.roundRect(px - tagW / 2, py - 68, tagW, 19, 6);
+                        ctx.fill();
+                        ctx.stroke();
+                    }
+                    ctx.fillStyle = "#fde68a";
+                    ctx.fillText(tagTxt, px, py - 58.5);
                 }
-                ctx.fillStyle = "#fde68a";
-                ctx.fillText(tagTxt, px, py - 58.5);
             } else {
                 const isDodgingTrollPortal = this.isTrollMode && this.portal.trollDodgesRemaining > 0;
                 const pStroke = isDodgingTrollPortal ? "#ff2a85" : "#00f2fe";
@@ -17707,8 +18489,13 @@ class Game {
         if (this.particles.length > 0) {
             ctx.save();
             try {
+                let lastPtColor = "";
                 for (const pt of this.particles) {
-                    if (pt.x >= viewMinX && pt.x <= viewMaxX && pt.y >= viewMinY - 40 && pt.y <= viewMaxY + 40) pt.draw(ctx);
+                    if (pt.x >= viewMinX && pt.x <= viewMaxX && pt.y >= viewMinY - 40 && pt.y <= viewMaxY + 40) {
+                        const sameColor = pt.color === lastPtColor;
+                        if (!sameColor) lastPtColor = pt.color;
+                        pt.draw(ctx, sameColor);
+                    }
                 }
             } finally {
                 ctx.restore();
@@ -17789,6 +18576,7 @@ class Game {
                 if (Math.hypot(pcx - sk.x, pcy - sk.y) < 34) {
                     sk.collected = true;
                     this.collectedSealKeys = (this.collectedSealKeys || 0) + 1;
+                    this.invalidatePortalQuotaCache();
                     window.sfx.emerald();
                     this.spawnParticles(sk.x, sk.y, 18, "#ffd166", 4.5);
                     const req = (this.portal && this.portal.requiredKeys) || this.sealKeys.length || 3;
@@ -17805,6 +18593,7 @@ class Game {
                 if (rc.opened) continue;
                 if (Math.hypot(pcx - rc.x, pcy - rc.y) < 42) {
                     rc.opened = true;
+                    this.invalidatePortalQuotaCache();
                     if (!this.act2RelicsOpened) this.act2RelicsOpened = {};
                     this.act2RelicsOpened[rc.chestId] = true;
                     if (rc.cosmeticId && Array.isArray(this.ownedItems) && !this.ownedItems.includes(rc.cosmeticId)) {
@@ -17877,19 +18666,33 @@ class Game {
         const allowShadowBlur = Boolean(this.perfConfig && this.perfConfig.allowShadowBlur);
         for (const rz of (this.reverseGravityZones || [])) {
             if (rz.x + rz.w < viewMinX || rz.x > viewMaxX || rz.y + rz.h < viewMinY || rz.y > viewMaxY) continue;
+            const rx0 = Math.max(rz.x, viewMinX);
+            const rx1 = Math.min(rz.x + rz.w, viewMaxX);
+            const ry0 = Math.max(rz.y, viewMinY);
+            const ry1 = Math.min(rz.y + rz.h, viewMaxY);
+            if (rx1 <= rx0 || ry1 <= ry0) continue;
             ctx.save();
             ctx.fillStyle = "rgba(168, 85, 247, 0.14)";
             ctx.strokeStyle = "rgba(216, 180, 254, 0.55)";
             ctx.lineWidth = 2;
-            ctx.fillRect(rz.x, rz.y, rz.w, rz.h);
+            ctx.fillRect(rx0, ry0, rx1 - rx0, ry1 - ry0);
             ctx.strokeRect(rz.x, rz.y, rz.w, rz.h);
-            ctx.fillStyle = "rgba(233, 213, 255, 0.72)";
-            ctx.font = "bold 12px sans-serif";
-            ctx.textAlign = "center";
-            const revGravTxt = typeof window.translateMarinextGameText === "function"
-                ? window.translateMarinextGameText("🙃 TERS YERÇEKİMİ ▲▲", this.lang)
-                : "🙃 TERS YERÇEKİMİ ▲▲";
-            ctx.fillText(revGravTxt, rz.x + rz.w / 2, rz.y + 22);
+            const revGravTxt = this.getTranslatedGameText("🙃 TERS YERÇEKİMİ ▲▲");
+            const rgSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                text: revGravTxt,
+                font: "bold 12px sans-serif",
+                color: "rgba(233, 213, 255, 0.78)",
+                padX: 4,
+                padY: 3
+            });
+            if (rgSpr) {
+                ctx.drawImage(rgSpr.canvas, rz.x + rz.w / 2 - rgSpr.cssW / 2, rz.y + 17 - rgSpr.cssH / 2, rgSpr.cssW, rgSpr.cssH);
+            } else {
+                ctx.fillStyle = "rgba(233, 213, 255, 0.72)";
+                ctx.font = "bold 12px sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText(revGravTxt, rz.x + rz.w / 2, rz.y + 22);
+            }
             ctx.restore();
         }
         for (const pb of (this.phaseBlocks || [])) {
@@ -17933,10 +18736,21 @@ class Game {
             ctx.lineTo(cb.x + cb.w * 0.45, cb.y + cb.h * 0.6);
             ctx.lineTo(cb.x + cb.w - 14, cb.y + cb.h - 4);
             ctx.stroke();
-            ctx.fillStyle = "#ffd166";
-            ctx.font = "bold 13px sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText("💥", cb.x + cb.w / 2, cb.y + cb.h * 0.65);
+            const crackSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                text: "💥",
+                font: "bold 13px sans-serif",
+                color: "#ffd166",
+                padX: 3,
+                padY: 3
+            });
+            if (crackSpr) {
+                ctx.drawImage(crackSpr.canvas, cb.x + cb.w / 2 - crackSpr.cssW / 2, cb.y + cb.h * 0.65 - 4 - crackSpr.cssH / 2, crackSpr.cssW, crackSpr.cssH);
+            } else {
+                ctx.fillStyle = "#ffd166";
+                ctx.font = "bold 13px sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText("💥", cb.x + cb.w / 2, cb.y + cb.h * 0.65);
+            }
             ctx.restore();
         }
         for (const bs of (this.bubbleStations || [])) {
@@ -17950,9 +18764,20 @@ class Game {
             ctx.arc(bs.x, bs.y + Math.sin(tNow) * 4, (bs.r || 22) + pulse, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
-            ctx.font = "16px sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText("🫧", bs.x, bs.y + 6);
+            const bsSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                text: "🫧",
+                font: "16px sans-serif",
+                color: "#ffffff",
+                padX: 3,
+                padY: 3
+            });
+            if (bsSpr) {
+                ctx.drawImage(bsSpr.canvas, bs.x - bsSpr.cssW / 2, bs.y + 1 - bsSpr.cssH / 2, bsSpr.cssW, bsSpr.cssH);
+            } else {
+                ctx.font = "16px sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText("🫧", bs.x, bs.y + 6);
+            }
             ctx.restore();
         }
         for (const sc of (this.sporeClouds || [])) {
@@ -17963,13 +18788,23 @@ class Game {
             ctx.lineWidth = 2;
             ctx.fillRect(sc.x, sc.y, sc.w, sc.h);
             ctx.strokeRect(sc.x, sc.y, sc.w, sc.h);
-            ctx.font = "bold 13px sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillStyle = sc.active ? "#d8f3dc" : "#e9d5ff";
-            const sporeTxt = sc.active
-                ? (typeof window.translateMarinextGameText === "function" ? window.translateMarinextGameText("🍄 ZEHİRLİ SPOR!", this.lang) : "🍄 ZEHİRLİ SPOR!")
-                : "🍄 ...";
-            ctx.fillText(sporeTxt, sc.x + sc.w / 2, sc.y + 20);
+            const sporeTxt = sc.active ? this.getTranslatedGameText("🍄 ZEHİRLİ SPOR!") : "🍄 ...";
+            const scCol = sc.active ? "#d8f3dc" : "#e9d5ff";
+            const spSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                text: sporeTxt,
+                font: "bold 13px sans-serif",
+                color: scCol,
+                padX: 4,
+                padY: 3
+            });
+            if (spSpr) {
+                ctx.drawImage(spSpr.canvas, sc.x + sc.w / 2 - spSpr.cssW / 2, sc.y + 15 - spSpr.cssH / 2, spSpr.cssW, spSpr.cssH);
+            } else {
+                ctx.font = "bold 13px sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillStyle = scCol;
+                ctx.fillText(sporeTxt, sc.x + sc.w / 2, sc.y + 20);
+            }
             ctx.restore();
         }
         for (const sp of (this.shieldPads || [])) {
@@ -17980,23 +18815,47 @@ class Game {
             ctx.lineWidth = 2;
             ctx.fillRect(sp.x, sp.y, sp.w, sp.h);
             ctx.strokeRect(sp.x, sp.y, sp.w, sp.h);
-            ctx.fillStyle = "#ffffff";
-            ctx.font = "bold 12px sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText("🛡", sp.x + sp.w / 2, sp.y - 6);
+            const shSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                text: "🛡",
+                font: "bold 12px sans-serif",
+                color: "#ffffff",
+                padX: 3,
+                padY: 3
+            });
+            if (shSpr) {
+                ctx.drawImage(shSpr.canvas, sp.x + sp.w / 2 - shSpr.cssW / 2, sp.y - 10 - shSpr.cssH / 2, shSpr.cssW, shSpr.cssH);
+            } else {
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 12px sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText("🛡", sp.x + sp.w / 2, sp.y - 6);
+            }
             ctx.restore();
         }
         for (const sk of (this.sealKeys || [])) {
             if (sk.collected || sk.x + 30 < viewMinX || sk.x - 30 > viewMaxX || sk.y + 30 < viewMinY || sk.y - 30 > viewMaxY) continue;
             ctx.save();
             const by = sk.y + Math.sin(tNow * 1.6) * 5;
-            if (allowShadowBlur) {
-                ctx.shadowColor = "#ffd166";
-                ctx.shadowBlur = 12;
+            const keySpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                text: "🔑",
+                font: "22px sans-serif",
+                color: "#ffd166",
+                padX: 4,
+                padY: 4,
+                shadowColor: allowShadowBlur ? "#ffd166" : "",
+                shadowBlur: allowShadowBlur ? 12 : 0
+            });
+            if (keySpr) {
+                ctx.drawImage(keySpr.canvas, sk.x - keySpr.cssW / 2, by - keySpr.cssH / 2, keySpr.cssW, keySpr.cssH);
+            } else {
+                if (allowShadowBlur) {
+                    ctx.shadowColor = "#ffd166";
+                    ctx.shadowBlur = 12;
+                }
+                ctx.font = "22px sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText("🔑", sk.x, by + 6);
             }
-            ctx.font = "22px sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText("🔑", sk.x, by + 6);
             ctx.restore();
         }
         for (const rc of (this.relicChests || [])) {
@@ -18014,9 +18873,20 @@ class Game {
                 ctx.fill();
                 ctx.stroke();
             }
-            ctx.font = "16px sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText(rc.opened ? "✓" : "💎", rc.x, rc.y + 3);
+            const rcSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                text: rc.opened ? "✓" : "💎",
+                font: "16px sans-serif",
+                color: "#ffffff",
+                padX: 3,
+                padY: 3
+            });
+            if (rcSpr) {
+                ctx.drawImage(rcSpr.canvas, rc.x - rcSpr.cssW / 2, rc.y - 2 - rcSpr.cssH / 2, rcSpr.cssW, rcSpr.cssH);
+            } else {
+                ctx.font = "16px sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText(rc.opened ? "✓" : "💎", rc.x, rc.y + 3);
+            }
             ctx.restore();
         }
     }
@@ -18051,17 +18921,22 @@ class Game {
         if (this.chaseWall && (!this.boss || !this.boss.dead)) {
             ctx.save();
             const cw = this.chaseWall;
-            const wGrad = ctx.createLinearGradient(cw.x - 180, 0, cw.x + 24, 0);
-            wGrad.addColorStop(0, "rgba(255, 0, 85, 0.85)");
-            wGrad.addColorStop(0.85, "rgba(255, 42, 133, 0.55)");
-            wGrad.addColorStop(1, "rgba(255, 209, 102, 0.95)");
-            ctx.fillStyle = wGrad;
-            ctx.fillRect(cw.x - 420, -200, 440, 1100);
+            ctx.translate(cw.x, 0);
+            if (!this._chaseWallGrad || this._chaseWallGradCtx !== ctx) {
+                const wGrad = ctx.createLinearGradient(-180, 0, 24, 0);
+                wGrad.addColorStop(0, "rgba(255, 0, 85, 0.85)");
+                wGrad.addColorStop(0.85, "rgba(255, 42, 133, 0.55)");
+                wGrad.addColorStop(1, "rgba(255, 209, 102, 0.95)");
+                this._chaseWallGrad = wGrad;
+                this._chaseWallGradCtx = ctx;
+            }
+            ctx.fillStyle = this._chaseWallGrad;
+            ctx.fillRect(-420, -200, 440, 1100);
             ctx.strokeStyle = "#ffffff";
             ctx.lineWidth = 4;
             ctx.beginPath();
-            ctx.moveTo(cw.x + 18, -200);
-            ctx.lineTo(cw.x + 18, 900);
+            ctx.moveTo(18, -200);
+            ctx.lineTo(18, 900);
             ctx.stroke();
             ctx.restore();
         }
@@ -18078,16 +18953,49 @@ class Game {
             ctx.restore();
         }
         if (this.levelInfo && this.levelInfo.darkMode && this.player) {
-            ctx.save();
             const lx = this.player.x + this.player.w / 2;
             const ly = this.player.y + this.player.h / 2;
-            const darkGrad = ctx.createRadialGradient(lx, ly, 95, lx, ly, 310);
-            darkGrad.addColorStop(0, "rgba(0, 0, 0, 0)");
-            darkGrad.addColorStop(0.55, "rgba(3, 5, 16, 0.62)");
-            darkGrad.addColorStop(1, "rgba(2, 4, 14, 0.95)");
-            ctx.fillStyle = darkGrad;
-            ctx.fillRect(renderCamX - 100, renderCamY - 200, drawViewW + 200, drawViewH + 400);
-            ctx.restore();
+            if (!this._darkModeSpotlightCanvas && typeof document !== "undefined") {
+                const sc = document.createElement("canvas");
+                sc.width = 256;
+                sc.height = 256;
+                const sctx = sc.getContext("2d");
+                if (sctx) {
+                    const g = sctx.createRadialGradient(128, 128, 38, 128, 128, 124);
+                    g.addColorStop(0, "rgba(0, 0, 0, 0)");
+                    g.addColorStop(0.55, "rgba(3, 5, 16, 0.62)");
+                    g.addColorStop(1, "rgba(2, 4, 14, 0.95)");
+                    sctx.fillStyle = g;
+                    sctx.fillRect(0, 0, 256, 256);
+                    this._darkModeSpotlightCanvas = sc;
+                }
+            }
+            const spot = this._darkModeSpotlightCanvas;
+            if (spot && spot.width > 0) {
+                const sx = Math.round(lx - 320);
+                const sy = Math.round(ly - 320);
+                const sw = 640;
+                const sh = 640;
+                ctx.drawImage(spot, sx, sy, sw, sh);
+                const vx0 = Math.floor(renderCamX - 120);
+                const vy0 = Math.floor(renderCamY - 220);
+                const vx1 = Math.ceil(renderCamX + drawViewW + 120);
+                const vy1 = Math.ceil(renderCamY + drawViewH + 220);
+                ctx.fillStyle = "rgba(2, 4, 14, 0.95)";
+                if (sy + 1 > vy0) ctx.fillRect(vx0, vy0, vx1 - vx0, (sy + 1) - vy0);
+                if (vy1 > sy + sh - 1) ctx.fillRect(vx0, sy + sh - 1, vx1 - vx0, vy1 - (sy + sh - 1));
+                if (sx + 1 > vx0) ctx.fillRect(vx0, sy, (sx + 1) - vx0, sh);
+                if (vx1 > sx + sw - 1) ctx.fillRect(sx + sw - 1, sy, vx1 - (sx + sw - 1), sh);
+            } else {
+                ctx.save();
+                const darkGrad = ctx.createRadialGradient(lx, ly, 95, lx, ly, 310);
+                darkGrad.addColorStop(0, "rgba(0, 0, 0, 0)");
+                darkGrad.addColorStop(0.55, "rgba(3, 5, 16, 0.62)");
+                darkGrad.addColorStop(1, "rgba(2, 4, 14, 0.95)");
+                ctx.fillStyle = darkGrad;
+                ctx.fillRect(renderCamX - 100, renderCamY - 200, drawViewW + 200, drawViewH + 400);
+                ctx.restore();
+            }
         }
         if ((this.timeSlowTimer || 0) > 0) {
             ctx.save();
@@ -18118,91 +19026,165 @@ class Game {
 
     drawPlayerSpeechBalloon(ctx, badgeText, text, accentColor = "#00f2fe") {
         if (!this.player || !text) return;
-        ctx.save();
         const now = Date.now();
         const bounceY = Math.sin(now * 0.005) * 3;
         const bubbleX = this.player.x + 16;
         const bubbleY = this.player.y - 74 + bounceY;
         const maxBubbleW = Math.max(280, (this.canvas ? (this.viewW || 1280) : 640) - 24);
-        const maxLineW = maxBubbleW - 40;
+        const allowShadowBlur = Boolean(this.perfConfig && this.perfConfig.allowShadowBlur);
+        const fastTilesSb = Boolean(this.perfConfig && this.perfConfig.fastTiles);
+        const dprBucket = window.MarinextSpriteCache ? window.MarinextSpriteCache.getSpriteDprBucket() : 1;
+        const sbKey = `${badgeText}|${text}|${accentColor}|${Math.round(maxBubbleW)}|${dprBucket}|${allowShadowBlur ? 1 : 0}|${fastTilesSb ? 1 : 0}`;
+        if (!this._speechBalloonCache) this._speechBalloonCache = new Map();
+        let entry = this._speechBalloonCache.get(sbKey);
+        if (entry && (!entry.canvas || entry.canvas.width <= 0)) {
+            this._speechBalloonCache.delete(sbKey);
+            entry = null;
+        }
+        if (entry) {
+            this._speechBalloonCache.delete(sbKey);
+            this._speechBalloonCache.set(sbKey, entry);
+        } else if (typeof document !== "undefined") {
+            const c = document.createElement("canvas");
+            const sctx = c.getContext("2d");
+            if (sctx) {
+                const maxLineW = maxBubbleW - 40;
+                sctx.font = "bold 14.5px 'Segoe UI', system-ui, sans-serif";
+                const badgeW = sctx.measureText(badgeText).width + 20;
+                const wrapSpeechText = (str, limitW) => {
+                    const words = String(str || "").trim().split(/\s+/).filter(Boolean);
+                    if (words.length <= 1) {
+                        if (sctx.measureText(str).width <= limitW) return [str];
+                        const mid = Math.ceil(str.length / 2);
+                        return [str.slice(0, mid), str.slice(mid)];
+                    }
+                    const midTarget = str.length / 2;
+                    let bestSplit = -1;
+                    let bestScore = Infinity;
+                    for (let i = 1; i < words.length; i++) {
+                        const l1 = words.slice(0, i).join(" ");
+                        const l2 = words.slice(i).join(" ");
+                        const w1 = sctx.measureText(l1).width;
+                        const w2 = sctx.measureText(l2).width;
+                        if (w1 <= limitW && w2 <= limitW) {
+                            const score = Math.abs(l1.length - midTarget) + Math.abs(w1 - w2) * 0.25;
+                            if (score < bestScore) {
+                                bestScore = score;
+                                bestSplit = i;
+                            }
+                        }
+                    }
+                    if (bestSplit > 0) {
+                        return [words.slice(0, bestSplit).join(" "), words.slice(bestSplit).join(" ")];
+                    }
+                    const splitAt = Math.max(1, Math.ceil(words.length / 2));
+                    return [words.slice(0, splitAt).join(" "), words.slice(splitAt).join(" ")];
+                };
+                let fontPx = 19;
+                sctx.font = `bold ${fontPx}px 'Segoe UI', system-ui, sans-serif`;
+                let lines = [text];
+                let maxLineWidth = sctx.measureText(text).width;
+                if (maxLineWidth > maxLineW) {
+                    fontPx = 18;
+                    sctx.font = `bold ${fontPx}px 'Segoe UI', system-ui, sans-serif`;
+                    lines = wrapSpeechText(text, maxLineW);
+                    maxLineWidth = Math.max(...lines.map((ln) => sctx.measureText(ln).width));
+                    if (maxLineWidth > maxLineW) {
+                        fontPx = 16.5;
+                        sctx.font = `bold ${fontPx}px 'Segoe UI', system-ui, sans-serif`;
+                        lines = wrapSpeechText(text, maxLineW);
+                        maxLineWidth = Math.max(...lines.map((ln) => sctx.measureText(ln).width));
+                    }
+                }
+                const boxW = Math.min(maxBubbleW, Math.max(badgeW + 36, maxLineWidth + 40));
+                const boxH = lines.length > 1 ? 88 : 69;
+                const pad = allowShadowBlur ? 18 : 4;
+                const cssW = Math.ceil(boxW + pad * 2);
+                const cssH = Math.ceil(boxH + pad * 2);
+                c.width = cssW * dprBucket;
+                c.height = cssH * dprBucket;
+                sctx.setTransform(dprBucket, 0, 0, dprBucket, 0, 0);
 
-        ctx.font = "bold 14.5px 'Segoe UI', system-ui, sans-serif";
-        const badgeW = ctx.measureText(badgeText).width + 20;
+                if (allowShadowBlur) {
+                    sctx.shadowColor = accentColor;
+                    sctx.shadowBlur = 18;
+                }
+                sctx.fillStyle = "rgba(4, 10, 24, 0.94)";
+                sctx.strokeStyle = accentColor;
+                sctx.lineWidth = 2.6;
+                if (fastTilesSb || typeof sctx.roundRect !== "function") {
+                    sctx.fillRect(pad, pad, boxW, boxH);
+                    sctx.strokeRect(pad, pad, boxW, boxH);
+                } else {
+                    sctx.beginPath();
+                    sctx.roundRect(pad, pad, boxW, boxH, 15);
+                    sctx.fill();
+                    sctx.stroke();
+                }
 
-        const wrapSpeechText = (str, limitW) => {
-            const words = String(str || "").trim().split(/\s+/).filter(Boolean);
-            if (words.length <= 1) {
-                if (ctx.measureText(str).width <= limitW) return [str];
-                const mid = Math.ceil(str.length / 2);
-                return [str.slice(0, mid), str.slice(mid)];
-            }
-            const midTarget = str.length / 2;
-            let bestSplit = -1;
-            let bestScore = Infinity;
-            for (let i = 1; i < words.length; i++) {
-                const l1 = words.slice(0, i).join(" ");
-                const l2 = words.slice(i).join(" ");
-                const w1 = ctx.measureText(l1).width;
-                const w2 = ctx.measureText(l2).width;
-                if (w1 <= limitW && w2 <= limitW) {
-                    const score = Math.abs(l1.length - midTarget) + Math.abs(w1 - w2) * 0.25;
-                    if (score < bestScore) {
-                        bestScore = score;
-                        bestSplit = i;
+                sctx.shadowBlur = 0;
+                sctx.fillStyle = "rgba(255, 209, 102, 0.22)";
+                sctx.strokeStyle = "rgba(255, 209, 102, 0.55)";
+                sctx.lineWidth = 1.2;
+                if (fastTilesSb || typeof sctx.roundRect !== "function") {
+                    sctx.fillRect(pad + 14, pad + 9, badgeW, 22);
+                    sctx.strokeRect(pad + 14, pad + 9, badgeW, 22);
+                } else {
+                    sctx.beginPath();
+                    sctx.roundRect(pad + 14, pad + 9, badgeW, 22, 6);
+                    sctx.fill();
+                    sctx.stroke();
+                }
+
+                sctx.fillStyle = "#ffd166";
+                sctx.font = "bold 14.5px 'Segoe UI', system-ui, sans-serif";
+                sctx.textAlign = "center";
+                sctx.textBaseline = "middle";
+                sctx.fillText(badgeText, pad + 14 + badgeW / 2, pad + 20);
+
+                sctx.fillStyle = "#f0fdff";
+                sctx.font = `bold ${fontPx}px 'Segoe UI', system-ui, sans-serif`;
+                if (lines.length > 1) {
+                    sctx.fillText(lines[0], pad + boxW / 2, pad + 47);
+                    sctx.fillText(lines[1], pad + boxW / 2, pad + 70);
+                } else {
+                    sctx.fillText(lines[0], pad + boxW / 2, pad + 48);
+                }
+
+                entry = { canvas: c, cssW, cssH, boxW, boxH, pad };
+                this._speechBalloonCache.set(sbKey, entry);
+                while (this._speechBalloonCache.size > 8) {
+                    const oldK = this._speechBalloonCache.keys().next().value;
+                    const oldE = this._speechBalloonCache.get(oldK);
+                    this._speechBalloonCache.delete(oldK);
+                    if (oldE && oldE.canvas) {
+                        oldE.canvas.width = 0;
+                        oldE.canvas.height = 0;
                     }
                 }
             }
-            if (bestSplit > 0) {
-                return [words.slice(0, bestSplit).join(" "), words.slice(bestSplit).join(" ")];
-            }
-            const splitAt = Math.max(1, Math.ceil(words.length / 2));
-            return [words.slice(0, splitAt).join(" "), words.slice(splitAt).join(" ")];
-        };
-
-        let fontPx = 19;
-        ctx.font = `bold ${fontPx}px 'Segoe UI', system-ui, sans-serif`;
-        let lines = [text];
-        let maxLineWidth = ctx.measureText(text).width;
-        if (maxLineWidth > maxLineW) {
-            fontPx = 18;
-            ctx.font = `bold ${fontPx}px 'Segoe UI', system-ui, sans-serif`;
-            lines = wrapSpeechText(text, maxLineW);
-            maxLineWidth = Math.max(...lines.map((ln) => ctx.measureText(ln).width));
-            if (maxLineWidth > maxLineW) {
-                fontPx = 16.5;
-                ctx.font = `bold ${fontPx}px 'Segoe UI', system-ui, sans-serif`;
-                lines = wrapSpeechText(text, maxLineW);
-                maxLineWidth = Math.max(...lines.map((ln) => ctx.measureText(ln).width));
-            }
         }
+        if (!entry || !entry.canvas) return;
 
-        const boxW = Math.min(maxBubbleW, Math.max(badgeW + 36, maxLineWidth + 40));
-        const boxH = lines.length > 1 ? 88 : 69;
-
+        const { boxW, boxH, pad, cssW, cssH } = entry;
         let boxX = bubbleX - boxW / 2;
         let boxY = bubbleY - boxH;
-
         const isNearTop = (boxY - (this.camera ? this.camera.y : 0)) < 16;
         if (isNearTop) {
             boxY = this.player.y + 62 + bounceY;
         }
-
         const camMinX = this.camera ? (this.camera.x + 10) : 10;
         const camMaxX = this.camera ? (this.camera.x + (this.viewW || 1280) - boxW - 10) : 500;
         boxX = Math.max(camMinX, Math.min(boxX, camMaxX));
         const tailX = Math.max(boxX + 20, Math.min(bubbleX, boxX + boxW - 20));
 
-        ctx.shadowColor = accentColor;
-        ctx.shadowBlur = 18;
+        ctx.drawImage(entry.canvas, boxX - pad, boxY - pad, cssW, cssH);
+
+        // Live 3-vertex pointer tail (zero cache invalidation on movement or flip)
+        ctx.save();
         ctx.fillStyle = "rgba(4, 10, 24, 0.94)";
         ctx.strokeStyle = accentColor;
         ctx.lineWidth = 2.6;
-
-        ctx.beginPath();
-        ctx.roundRect(boxX, boxY, boxW, boxH, 15);
-        ctx.fill();
-        ctx.stroke();
-
         ctx.beginPath();
         if (isNearTop) {
             ctx.moveTo(tailX - 11, boxY + 0.5);
@@ -18213,33 +19195,8 @@ class Game {
             ctx.lineTo(tailX, boxY + boxH + 12);
             ctx.lineTo(tailX + 11, boxY + boxH - 0.5);
         }
-        ctx.fillStyle = "rgba(4, 10, 24, 0.94)";
         ctx.fill();
         ctx.stroke();
-
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = "rgba(255, 209, 102, 0.22)";
-        ctx.strokeStyle = "rgba(255, 209, 102, 0.55)";
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.roundRect(boxX + 14, boxY + 9, badgeW, 22, 6);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#ffd166";
-        ctx.font = "bold 14.5px 'Segoe UI', system-ui, sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(badgeText, boxX + 14 + badgeW / 2, boxY + 20);
-
-        ctx.fillStyle = "#f0fdff";
-        ctx.font = `bold ${fontPx}px 'Segoe UI', system-ui, sans-serif`;
-        if (lines.length > 1) {
-            ctx.fillText(lines[0], boxX + boxW / 2, boxY + 47);
-            ctx.fillText(lines[1], boxX + boxW / 2, boxY + 70);
-        } else {
-            ctx.fillText(lines[0], boxX + boxW / 2, boxY + 48);
-        }
         ctx.restore();
     }
 
@@ -18285,306 +19242,33 @@ class Game {
 
         if (!hintKey) return;
 
-        const LEVEL1_BALLOON_GUIDES = {
-            tr: {
-                badge: "💡 REHBER",
-                move: "◀ Sol ve ▶ Sağ butonlarına basarak koş!",
-                blocks: "▲ Zıpla ve [?] kutularına alttan vur! Güç kazan!",
-                enemy: "Düşman! 🔥 Ateş Topuyla vur veya kafasına zıpla!",
-                elevator: "🛗 Asansöre bin! Yeraltı görevlerine in!",
-                jumpPad: "🚀 Tramboline bas! Yüksek platforma fırlarsın!",
-                checkpoint: "🚩 Bayrak Kayıt Noktasıdır! Düşersen buradan ücretsiz doğarsın!",
-                wallJump: "🧗‍♂️ Duvara çarptığında tekrar ▲ Zıpla! (Duvardan Sek)",
-                portal: "🌀 Harika! Bitiş Portalı'na gir ve bölümü bitir!"
-            },
-            en: {
-                badge: "💡 GUIDE",
-                move: "Tap ◀ Left & ▶ Right buttons to run!",
-                blocks: "Jump ▲ and hit [?] boxes from below for Power-ups!",
-                enemy: "Enemy ahead! Strike with 🔥 Fireball or stomp head!",
-                elevator: "Ride 🛗 Elevator down for secret bonus missions!",
-                jumpPad: "🚀 Step on the Trampoline to launch onto the high ledge!",
-                checkpoint: "🚩 Flag is your Checkpoint! Free respawn here if you fall!",
-                wallJump: "🧗‍♂️ Touch wall and tap ▲ Jump again to Wall-Bounce!",
-                portal: "🌀 Awesome! Enter the Exit Portal to win Level 1!"
-            },
-            ko: {
-                badge: "💡 가이드",
-                move: "◀ 왼쪽 및 ▶ 오른쪽 버튼을 눌러 달리세요!",
-                blocks: "▲ 점프하여 [?] 상자를 아래에서 머리로 치세요!",
-                enemy: "적 출현! 🔥 파이어볼로 공격하거나 밟으세요!",
-                elevator: "🛗 엘리베이터를 타고 비밀 지하 임무로 가세요!",
-                jumpPad: "🚀 트램펄린을 밟으면 높은 발판으로 뛰어오릅니다!",
-                checkpoint: "🚩 깃발은 체크포인트입니다! 떨어지면 여기서 무료로 부활합니다!",
-                wallJump: "🧗‍♂️ 벽에 닿았을 때 다시 ▲ 점프하여 벽을 차세요!",
-                portal: "🌀 완벽합니다! 출구 포털로 들어가 승리하세요!"
-            },
-            ja: {
-                badge: "💡 ガイド",
-                move: "◀ 左・▶ 右ボタンを押して走ろう！",
-                blocks: "▲ ジャンプして [?] ボックスを下から叩こう！",
-                enemy: "敵だ！🔥 ファイヤーボールで撃つか踏みつけよう！",
-                elevator: "🛗 エレベーターに乗って地下の秘密任務へ！",
-                jumpPad: "🚀 トランポリンを踏んで高い足場へ飛び上がろう！",
-                checkpoint: "🚩 旗は中間地点です！落ちてもここから無料で復活できます！",
-                wallJump: "🧗‍♂️ 壁に触れたら再び ▲ ジャンプで壁キック！",
-                portal: "🌀 見事！出口ポータルに入ってステージ1クリア！"
-            },
-            zh: {
-                badge: "💡 指南",
-                move: "点击 ◀ 左和 ▶ 右按钮进行奔跑！",
-                blocks: "▲ 跳跃并从下方撞击 [?] 宝箱获取能量！",
-                enemy: "小心敌人！用 🔥 火球消灭它或踩击其头部！",
-                elevator: "乘坐 🛗 电梯进入地下秘密任务！",
-                jumpPad: "🚀 踩上弹跳垫，一口气飞上高处平台！",
-                checkpoint: "🚩 旗帜是检查点！掉落后可在此免费复活继续！",
-                wallJump: "🧗‍♂️ 碰墙时再次点击 ▲ 跳跃完成蹬墙跳！",
-                portal: "🌀 太棒了！进入终点传送门通关第1关！"
-            },
-            ru: {
-                badge: "💡 СОВЕТ",
-                move: "Нажимайте ◀ Влево и ▶ Вправо для бега!",
-                blocks: "▲ Прыгайте и бейте снизу по блокам [?]!",
-                enemy: "Враг! Бейте 🔥 Огнём или прыгните на голову!",
-                elevator: "Садитесь в 🛗 Лифт для тайных подземных миссий!",
-                jumpPad: "🚀 Наступите на Батут, чтобы взлететь на верхнюю платформу!",
-                checkpoint: "🚩 Флаг — точка сохранения! При падении возродитесь здесь бесплатно!",
-                wallJump: "🧗‍♂️ Коснитесь стены и нажмите ▲ Прыжок для отскока!",
-                portal: "🌀 Отлично! Войдите в Портал для победы!"
-            },
-            es: {
-                badge: "💡 GUÍA",
-                move: "¡Pulsa ◀ Izquierda y ▶ Derecha para correr!",
-                blocks: "¡Salta ▲ y golpea los bloques [?] desde abajo!",
-                enemy: "¡Enemigo! ¡Ataca con 🔥 Bola de fuego o salta encima!",
-                elevator: "¡Sube al 🛗 Ascensor para misiones subterráneas!",
-                jumpPad: "🚀 ¡Pisa el Trampolín para saltar hasta la plataforma alta!",
-                checkpoint: "🚩 ¡La Bandera es tu Checkpoint! ¡Reaparece gratis aquí si caes!",
-                wallJump: "🧗‍♂️ ¡Toca la pared y pulsa ▲ Salto para rebotar!",
-                portal: "¡🌀 ¡Genial! ¡Entra al Portal para ganar el Nivel 1!"
-            },
-            fr: {
-                badge: "💡 GUIDE",
-                move: "Appuyez sur ◀ Gauche et ▶ Droite pour courir !",
-                blocks: "Sautez ▲ et frappez les blocs [?] par en dessous !",
-                enemy: "Ennemi ! Frappez avec 🔥 Boule de feu ou écrasez-le !",
-                elevator: "Prenez 🛗 l'Ascenseur pour les missions secrètes !",
-                jumpPad: "🚀 Sautez sur le Tremplin pour atteindre la plateforme haute !",
-                checkpoint: "🚩 Le drapeau est votre Checkpoint ! Réapparaissez ici gratuitement !",
-                wallJump: "🧗‍♂️ Touchez le mur et sautez ▲ pour rebondir !",
-                portal: "🌀 Bravo ! Entrez dans le Portail pour gagner !"
-            },
-            it: {
-                badge: "💡 GUIDA",
-                move: "Premi ◀ Sinistra e ▶ Destra per correre!",
-                blocks: "Salta ▲ e colpisci i blocchi [?] dal basso!",
-                enemy: "Nemico! Colpisci con 🔥 Palla di fuoco o schiaccialo!",
-                elevator: "Sali sull'🛗 Ascensore per le missioni segrete!",
-                jumpPad: "🚀 Salta sul Trampolino per lanciarti sulla piattaforma alta!",
-                checkpoint: "🚩 La Bandiera è il Checkpoint! Qui rinasci gratis se cadi!",
-                wallJump: "🧗‍♂️ Tocca il muro e premi ▲ Salto per rimbalzare!",
-                portal: "🌀 Ottimo! Entra nel Portale per vincere il Livello 1!"
-            }
-        };
-
-        const LEVEL1_BALLOON_GUIDES_TV = {
-            tr: {
-                move: "Kumandadan ◀ Sol ve ▶ Sağ ok tuşlarıyla koş!",
-                blocks: "▲ Yukarı okla zıpla ve [?] kutularına alttan vur!",
-                enemy: "Düşman! OK tuşuyla 🔥 Ateş Topu at veya kafasına zıpla!",
-                wallJump: "🧗‍♂️ Duvara değince tekrar ▲ Yukarı okla duvardan sek!"
-            },
-            en: {
-                move: "Use ◀ Left & ▶ Right D-Pad arrows to run!",
-                blocks: "Press ▲ Up to jump & hit [?] boxes from below!",
-                enemy: "Enemy ahead! Press OK for 🔥 Fireball or stomp head!",
-                wallJump: "🧗‍♂️ Touch the wall & press ▲ Up again to Wall-Bounce!"
-            },
-            ko: {
-                move: "리모컨 ◀ 왼쪽 / ▶ 오른쪽 방향키로 달리세요!",
-                blocks: "▲ 위쪽 키로 점프해 [?] 상자를 아래에서 치세요!",
-                enemy: "적 출현! 확인(OK) 키로 🔥 파이어볼 공격 또는 밟기!",
-                wallJump: "🧗‍♂️ 벽에 닿으면 ▲ 위쪽 키를 다시 눌러 벽 점프!"
-            },
-            ja: {
-                move: "リモコンの ◀ 左・▶ 右キーで走ろう！",
-                blocks: "▲ 上キーでジャンプして [?] ボックスを叩こう！",
-                enemy: "敵だ！決定(OK)キーで 🔥 ファイア攻撃か踏みつけ！",
-                wallJump: "🧗‍♂️ 壁に触れたら ▲ 上キーで壁キック！"
-            },
-            zh: {
-                move: "使用遥控器 ◀ 左 / ▶ 右方向键奔跑！",
-                blocks: "按 ▲ 上方向键跳跃并从下方撞击 [?] 宝箱！",
-                enemy: "前方敌人！按确认(OK)键发射 🔥 火球或踩击头部！",
-                wallJump: "🧗‍♂️ 碰墙时再按 ▲ 上键即可蹬墙跳！"
-            },
-            ru: {
-                move: "Нажимайте стрелки ◀ Влево и ▶ Вправо на пульте для бега!",
-                blocks: "Прыгните ▲ вверх и ударьте снизу по блоку [?]!",
-                enemy: "Враг! Нажмите OK для 🔥 Огненного шара или прыгните сверху!",
-                wallJump: "🧗‍♂️ Коснитесь стены и снова нажмите ▲ Вверх для отскока!"
-            },
-            es: {
-                move: "¡Usa las flechas ◀ Izquierda y ▶ Derecha para correr!",
-                blocks: "¡Pulsa ▲ Arriba para saltar y golpear bloques [?]!",
-                enemy: "¡Enemigo! ¡Pulsa OK para lanzar 🔥 Bola de fuego o salta encima!",
-                wallJump: "🧗‍♂️ ¡Toca la pared y pulsa ▲ Arriba para rebotar!"
-            },
-            fr: {
-                move: "Utilisez les flèches ◀ Gauche et ▶ Droite pour courir !",
-                blocks: "Appuyez sur ▲ Haut pour sauter et frapper les blocs [?] !",
-                enemy: "Ennemi ! Appuyez sur OK pour 🔥 Boule de feu ou sautez dessus !",
-                wallJump: "🧗‍♂️ Touchez le mur et appuyez sur ▲ Haut pour rebondir !"
-            },
-            it: {
-                move: "Usa le frecce ◀ Sinistra e ▶ Destra del telecomando per correre!",
-                blocks: "Premi ▲ Su per saltare e colpire i blocchi [?] dal basso!",
-                enemy: "Nemico! Premi OK per 🔥 Palla di fuoco o schiaccialo!",
-                wallJump: "🧗‍♂️ Tocca il muro e premi ancora ▲ Su per rimbalzare!"
-            }
-        };
-
-        const LEVEL1_BALLOON_GUIDES_GAMEPAD = {
-            tr: {
-                move: "🎮 Analog çubuk veya D-Pad ile koş!",
-                blocks: "{JUMP} ile zıpla ve [?] kutularına alttan vur! Güç kazan!",
-                enemy: "Düşman! {FIRE} ile 🔥 Ateş Topu at veya kafasına zıpla!",
-                wallJump: "🧗‍♂️ Duvara değince tekrar {JUMP} bas! (Duvardan Sek)"
-            },
-            en: {
-                move: "🎮 Use Left Stick or D-Pad to run!",
-                blocks: "Press {JUMP} to jump & hit [?] boxes from below!",
-                enemy: "Enemy ahead! Press {FIRE} for 🔥 Fireball or stomp head!",
-                wallJump: "🧗‍♂️ Touch wall & press {JUMP} again to Wall-Bounce!"
-            },
-            ko: {
-                move: "🎮 아날로그 스틱이나 D-Pad로 달리세요!",
-                blocks: "{JUMP} 버튼으로 점프해 [?] 상자를 아래에서 치세요!",
-                enemy: "적 출현! {FIRE} 버튼으로 🔥 파이어볼 공격 또는 밟기!",
-                wallJump: "🧗‍♂️ 벽에 닿으면 {JUMP} 버튼을 다시 눌러 벽 점프!"
-            },
-            ja: {
-                move: "🎮 スティックまたは十字キーで走ろう！",
-                blocks: "{JUMP} でジャンプして [?] ボックスを下から叩こう！",
-                enemy: "敵だ！{FIRE} で 🔥 ファイア攻撃か踏みつけよう！",
-                wallJump: "🧗‍♂️ 壁に触れたら再び {JUMP} で壁キック！"
-            },
-            zh: {
-                move: "🎮 使用左摇杆或十字键奔跑！",
-                blocks: "按 {JUMP} 跳跃并从下方撞击 [?] 宝箱获取能量！",
-                enemy: "前方敌人！按 {FIRE} 发射 🔥 火球或踩击其头部！",
-                wallJump: "🧗‍♂️ 碰墙时再次按下 {JUMP} 完成蹬墙跳！"
-            },
-            ru: {
-                move: "🎮 Бегите левым стиком или крестовиной (D-Pad)!",
-                blocks: "Нажмите {JUMP}, чтобы прыгнуть и ударить блок [?] снизу!",
-                enemy: "Враг! Нажмите {FIRE} для 🔥 Огня или прыгните сверху!",
-                wallJump: "🧗‍♂️ Коснитесь стены и нажмите {JUMP} для отскока!"
-            },
-            es: {
-                move: "🎮 ¡Corre con el Stick izquierdo o la cruceta!",
-                blocks: "¡Pulsa {JUMP} para saltar y golpear los bloques [?]!",
-                enemy: "¡Enemigo! ¡Pulsa {FIRE} para 🔥 Fuego o salta encima!",
-                wallJump: "🧗‍♂️ ¡Toca la pared y pulsa {JUMP} de nuevo para rebotar!"
-            },
-            fr: {
-                move: "🎮 Courez avec le Stick gauche ou la croix !",
-                blocks: "Appuyez sur {JUMP} pour sauter et frapper les blocs [?] !",
-                enemy: "Ennemi ! Appuyez sur {FIRE} pour 🔥 Boule de feu ou sautez dessus !",
-                wallJump: "🧗‍♂️ Touchez le mur et appuyez sur {JUMP} pour rebondir !"
-            },
-            it: {
-                move: "🎮 Corri con la levetta sinistra o il D-Pad!",
-                blocks: "Premi {JUMP} per saltare e colpire i blocchi [?] dal basso!",
-                enemy: "Nemico! Premi {FIRE} per 🔥 Fuoco o schiaccialo!",
-                wallJump: "🧗‍♂️ Tocca il muro e premi {JUMP} per rimbalzare!"
-            }
-        };
-
-        const LEVEL1_BALLOON_GUIDES_KEYBOARD = {
-            tr: {
-                move: "⌨️ A / D veya ◀ / ▶ ok tuşlarıyla koş!",
-                blocks: "W / Boşluk ile zıpla ve [?] kutularına alttan vur!",
-                enemy: "Düşman! X ile 🔥 Ateş Topu at veya kafasına zıpla!",
-                wallJump: "🧗‍♂️ Duvara değince tekrar W / Boşluk bas! (Duvardan Sek)"
-            },
-            en: {
-                move: "⌨️ Press A / D or ◀ / ▶ Arrow keys to run!",
-                blocks: "Press W / Space to jump & hit [?] boxes from below!",
-                enemy: "Enemy ahead! Press X for 🔥 Fireball or stomp head!",
-                wallJump: "🧗‍♂️ Touch wall & press W / Space again to Wall-Bounce!"
-            },
-            ko: {
-                move: "⌨️ A / D 또는 ◀ / ▶ 방향키로 달리세요!",
-                blocks: "W / Space로 점프해 [?] 상자를 아래에서 치세요!",
-                enemy: "적 출현! X 키로 🔥 파이어볼 공격 또는 밟으세요!",
-                wallJump: "🧗‍♂️ 벽에 닿으면 W / Space를 다시 눌러 벽 점프!"
-            },
-            ja: {
-                move: "⌨️ A / D または ◀ / ▶ キーで走ろう！",
-                blocks: "W / Spaceでジャンプして [?] ボックスを下から叩こう！",
-                enemy: "敵だ！Xキーで 🔥 ファイア攻撃か踏みつけよう！",
-                wallJump: "🧗‍♂️ 壁に触れたら再び W / Space で壁キック！"
-            },
-            zh: {
-                move: "⌨️ 按 A / D 或 ◀ / ▶ 方向键奔跑！",
-                blocks: "按 W / 空格键跳跃并从下方撞击 [?] 宝箱！",
-                enemy: "前方敌人！按 X 发射 🔥 火球或踩击其头部！",
-                wallJump: "🧗‍♂️ 碰墙时再按 W / 空格键即可蹬墙跳！"
-            },
-            ru: {
-                move: "⌨️ Бегите клавишами A / D или стрелками ◀ / ▶!",
-                blocks: "Прыгайте на W / Пробел и бейте блоки [?] снизу!",
-                enemy: "Враг! Нажмите X для 🔥 Огненного шара или прыгните сверху!",
-                wallJump: "🧗‍♂️ Коснитесь стены и нажмите W / Пробел для отскока!"
-            },
-            es: {
-                move: "⌨️ ¡Corre con A / D o las flechas ◀ / ▶!",
-                blocks: "¡Salta con W / Espacio y golpea los bloques [?]!",
-                enemy: "¡Enemigo! ¡Pulsa X para 🔥 Bola de fuego o salta encima!",
-                wallJump: "🧗‍♂️ ¡Toca la pared y pulsa W / Espacio para rebotar!"
-            },
-            fr: {
-                move: "⌨️ Courez avec A / D ou les flèches ◀ / ▶ !",
-                blocks: "Sautez avec W / Espace et frappez les blocs [?] !",
-                enemy: "Ennemi ! Appuyez sur X pour 🔥 Boule de feu ou sautez dessus !",
-                wallJump: "🧗‍♂️ Touchez le mur et appuyez sur W / Espace pour rebondir !"
-            },
-            it: {
-                move: "⌨️ Corri con A / D o le frecce ◀ / ▶!",
-                blocks: "Salta con W / Spazio e colpisci i blocchi [?] dal basso!",
-                enemy: "Nemico! Premi X per 🔥 Fuoco o schiaccialo!",
-                wallJump: "🧗‍♂️ Tocca il muro e premi ancora W / Spazio per rimbalzare!"
-            }
-        };
-
         const tv = window.MarinextTV;
         const tvMode = tv ? tv.inputMode : "";
         const isTv = this.isAndroidTvMode();
         const isTouchCapable = this.isNativeAndroid() || ("ontouchstart" in window) || ((typeof navigator !== "undefined") && Number(navigator.maxTouchPoints || 0) > 0);
         const baseLangData = LEVEL1_BALLOON_GUIDES[this.lang] || LEVEL1_BALLOON_GUIDES.en;
 
-        let modeOverride = null;
+        let rawText = null;
         if (tvMode === "gamepad") {
             const gpDict = LEVEL1_BALLOON_GUIDES_GAMEPAD[this.lang] || LEVEL1_BALLOON_GUIDES_GAMEPAD.en;
-            const jLbl = (tv && typeof tv.getActionButtonLabel === "function") ? tv.getActionButtonLabel("jump") : "A";
-            const fLbl = (tv && typeof tv.getActionButtonLabel === "function") ? tv.getActionButtonLabel("fire") : "X";
-            modeOverride = {};
-            for (const k of Object.keys(gpDict)) {
-                modeOverride[k] = gpDict[k].replace(/\{JUMP\}/g, jLbl).replace(/\{FIRE\}/g, fLbl);
+            if (gpDict && gpDict[hintKey]) {
+                const jLbl = (tv && typeof tv.getActionButtonLabel === "function") ? tv.getActionButtonLabel("jump") : "A";
+                const fLbl = (tv && typeof tv.getActionButtonLabel === "function") ? tv.getActionButtonLabel("fire") : "X";
+                rawText = gpDict[hintKey].replace(/\{JUMP\}/g, jLbl).replace(/\{FIRE\}/g, fLbl);
             }
         } else if (isTv && tvMode === "tv_remote") {
-            modeOverride = LEVEL1_BALLOON_GUIDES_TV[this.lang] || LEVEL1_BALLOON_GUIDES_TV.en;
+            const tvDict = LEVEL1_BALLOON_GUIDES_TV[this.lang] || LEVEL1_BALLOON_GUIDES_TV.en;
+            rawText = tvDict ? tvDict[hintKey] : null;
         } else if (tvMode === "keyboard" || (!isTv && tvMode !== "phone_pad" && !isTouchCapable)) {
-            modeOverride = LEVEL1_BALLOON_GUIDES_KEYBOARD[this.lang] || LEVEL1_BALLOON_GUIDES_KEYBOARD.en;
+            const kbDict = LEVEL1_BALLOON_GUIDES_KEYBOARD[this.lang] || LEVEL1_BALLOON_GUIDES_KEYBOARD.en;
+            rawText = kbDict ? kbDict[hintKey] : null;
         }
 
-        const langData = modeOverride ? { ...baseLangData, ...modeOverride } : baseLangData;
-        const text = langData[hintKey];
+        const text = rawText || baseLangData[hintKey];
         if (!text) return;
         if (hintKey === "portal" && !this.getPortalQuotaStatus().unlocked) return;
 
-        this.drawPlayerSpeechBalloon(ctx, langData.badge || "💡 GUIDE", text, "#00f2fe");
+        this.drawPlayerSpeechBalloon(ctx, baseLangData.badge || "💡 GUIDE", text, "#00f2fe");
     }
 
     // ============================================================================
@@ -19961,7 +20645,7 @@ class Game {
                                 this.autoPerfTier = this.autoPerfTier === "ultra" ? "balanced" : "lite";
                                 this._perfTierLowSamples = 0;
                                 this._perfLowSamples = 0;
-                                this.clearGoldCoinSprites();
+                                this.clearAllRenderCaches(true);
                                 this.applyPerformanceProfile(false);
                                 this.resizeCanvas();
                             }
@@ -19971,7 +20655,8 @@ class Game {
                         this._perfLowSamples = 0;
                         this._perfTierLowSamples = 0;
                         const maxUpCap = Math.min(this.perfConfig.maxScale, this._lastBudgetRs || this.perfConfig.maxScale);
-                        if (this._perfHighSamples >= 14 && this.renderScale < maxUpCap - 0.01) {
+                        const skipMidLevelTvUpscale = this.isAndroidTvMode() && this.perfConfig.tier === "lite";
+                        if (!skipMidLevelTvUpscale && this._perfHighSamples >= 14 && this.renderScale < maxUpCap - 0.01) {
                             this.renderScale = Math.min(maxUpCap, Number((this.renderScale + 0.1).toFixed(2)));
                             this._perfHighSamples = 0;
                             this.resizeCanvas();
