@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Marinext 2100 — Resmi Telefon &amp; Tablet TV Oyun Kolu</title>
-    <meta name="description" content="Android TV üzerindeki Marinext 2100 oyununu telefon veya tabletinizle gecikmesiz LAN P2P oyun kolu olarak oynayın. Kurulum yok, güvenlik uyarısı yok.">
+    <meta name="description" content="Android TV üzerindeki Marinext 2100 oyununu telefon veya tabletinizle oynayın. Uygulama indirmez, hesap veya şifre istemez.">
     <meta name="robots" content="noindex, follow">
     <meta name="theme-color" content="#050711">
     <meta name="mobile-web-app-capable" content="yes">
@@ -1280,14 +1280,14 @@
     <div id="setup-screen">
         <div class="setup-card">
             <div class="brand-row">
-                <span class="ssl-pill">🔒 HTTPS Güvenli • CG Studio Home</span>
+                <span id="ssl-pill" class="ssl-pill">🔒 Resmi Oyun Kolu • CG Studio Home</span>
                 <button id="btn-toggle-lang" class="lang-btn" type="button">TR / EN</button>
             </div>
             <div class="setup-grid">
                 <div class="setup-info-col">
                     <img src="https://cgstudiohome.com/assets/icon-192.png" alt="Marinext 2100" class="app-icon">
                     <h1 id="ui-title">📺 TV Telefon Oyun Kolu</h1>
-                    <p id="ui-sub" class="sub">Android TV ekranındaki 4 haneli kodu aşağıya gir veya TV'deki QR kodu okut. Uygulama indirmeden, aynı Wi-Fi üzerinden doğrudan düşük gecikmeli oyun kolu açılır.</p>
+                    <p id="ui-sub" class="sub">Android TV ekranındaki 4 haneli kodu gir veya QR okut. Uygulama indirmez • Hesap/şifre istemez • Tarayıcı izni istemez (PIN ile kamera da gerekmez).</p>
                     <div id="setup-wifi-warning" class="wifi-warning-box" role="note">
                         <span class="wifi-visual-badge">📺 ⇄ 📶 Wi-Fi ⇄ 📱</span>
                         <span id="setup-wifi-text">En akıcı ve gecikmesiz kontrol için TV ile aynı Wi-Fi ağı önerilir (farklı ağ veya mobil veride yedek bağlantı çalışabilir, hafif gecikme olabilir).</span>
@@ -1314,7 +1314,7 @@
         <div class="deck-topbar">
             <div class="top-left-group">
                 <button id="btn-disconnect" class="mini-btn danger" type="button">✕ Kes</button>
-                <span id="deck-conn-pill" class="conn-pill">🟢 Bağlı • LAN P2P</span>
+                <span id="deck-conn-pill" class="conn-pill">🟢 Bağlı • Doğrudan Wi-Fi</span>
             </div>
             <div class="top-actions">
                 <button id="btn-open-remote-kb" class="mini-btn kb-trigger hidden" type="button">⌨️ Klavye</button>
@@ -1326,7 +1326,7 @@
         </div>
 
         <div id="deck-relay-warning" class="relay-warning-banner hidden" role="status">
-            <span id="deck-relay-warning-text">📶 Doğrudan LAN yerine Bulut Yedek kullanılıyor. En düşük gecikme için TV ile aynı Wi-Fi ağına bağlanın.</span>
+            <span id="deck-relay-warning-text">📶 Uzaktan Bağlantı aktif. En düşük gecikme için TV ile aynı Wi-Fi ağına bağlanın.</span>
             <button id="btn-dismiss-relay-warn" class="relay-warn-close" type="button" aria-label="Kapat">✕</button>
         </div>
 
@@ -1421,8 +1421,9 @@
         const LANG_ORDER = ["tr", "en", "ko", "ja", "zh", "ru", "it", "es", "fr"];
         const I18N = {
             tr: {
+                sslPill: "🔒 Resmi Oyun Kolu • CG Studio Home",
                 title: "📺 TV Telefon Oyun Kolu",
-                sub: "Android TV ekranındaki 4 haneli kodu gir. Hiç uygulama indirmeden, aynı Wi-Fi üzerinden doğrudan LAN P2P oyun kolu olarak bağlanır.",
+                sub: "Android TV ekranındaki 4 haneli kodu gir veya QR okut. Uygulama indirmez • Hesap/şifre istemez • Tarayıcı izni istemez (PIN ile kamera da gerekmez).",
                 connect: "🎮 TV'YE BAĞLAN",
                 connecting: "🔄 TV oturumu bulunuyor...",
                 badCode: "⚠️ Lütfen TV ekranındaki 4 haneli kodu gir.",
@@ -1432,8 +1433,8 @@
                 disconnect: "✕ Kes",
                 back: "↩ Geri",
                 tip: "En rahat oyun kolu düzeni için telefonunu yan çevir!",
-                lan: "🟢 LAN P2P",
-                cloud: "🟡 Bulut Yedek",
+                lan: "🟢 Doğrudan Wi-Fi",
+                cloud: "🟡 Uzaktan Bağlantı",
                 fsBtn: "⛶ Tam Ekran",
                 fsExitBtn: "🗗 Tam Ekrandan Çık",
                 iosFsGuide: "📱 iPhone Safari tam ekran ipucu: Adres çubuğundaki 'aA' simgesinden 'Araç Çubuğunu Gizle' seçin veya Paylaş ⬆ → Ana Ekrana Ekle.",
@@ -1442,7 +1443,7 @@
                 fsCurtainSub: "Tarayıcı alt/üst çubuklarının elinize değmemesi için kumandayı tam ekran açın.",
                 fsCurtainBtn: "⛶ TAM EKRAN KUMANDAYI BAŞLAT",
                 fsCurtainSkip: "Tarayıcıda devam et",
-                nativeTip: "💡 Telefonunuzda Marinext 2100 yüklüyse Ayarlar → TV Oyun Kolu üzerinden de çubuksuz tam ekran bağlanabilirsiniz.",
+                nativeTip: "💡 İsteğe bağlı: Telefonunda Marinext 2100 yüklüyse doğrudan Kol Modu'nu açabilirsin.",
                 kbBtn: "⌨️ Klavye",
                 kbClear: "🗑️ Temizle",
                 kbCancel: "✕ İptal",
@@ -1458,15 +1459,16 @@
                 sizeTitle: "🎮 Oyun Tuşları & Dokunma Alanı",
                 sizeReset: "↺ Sıfırla",
                 sizeDone: "✓ Tamam",
-                wifiWarn: "En akıcı ve gecikmesiz kontrol için TV ile aynı Wi-Fi ağı önerilir (farklı ağ veya mobil veride yedek bağlantı çalışabilir, hafif gecikme olabilir).",
+                wifiWarn: "En akıcı kontrol için TV ile aynı Wi-Fi ağı önerilir (farklı ağ veya mobil veride uzaktan bağlantı çalışabilir, hafif gecikme olabilir).",
                 offlineErr: "⚠️ İnternet bağlantısı yok. Lütfen Wi-Fi veya mobil veri bağlantınızı kontrol edin.",
                 notFoundWifi: "⚠️ Bu kodla aktif TV oturumu bulunamadı. TV ekranındaki kodu doğrulayın (en hızlı eşleşme için aynı Wi-Fi önerilir).",
-                relayWarn: "📶 Bulut Yedek aktif — farklı ağ veya mobil veride gecikme yaşanabilir; en akıcı oyun için aynı Wi-Fi önerilir.",
+                relayWarn: "📶 Uzaktan Bağlantı aktif — farklı ağ veya mobil veride gecikme yaşanabilir; en akıcı oyun için aynı Wi-Fi önerilir.",
                 reconnectBtn: "🔄 Yeniden Bağlan ({code})"
             },
             en: {
+                sslPill: "🔒 Official Controller • CG Studio Home",
                 title: "📺 TV Phone Gamepad",
-                sub: "Enter the 4-digit code shown on your Android TV. Zero app install required — pairs over encrypted HTTPS with direct LAN P2P low-latency input.",
+                sub: "Enter the 4-digit code on your Android TV or scan the QR. No app download • No account/password • No browser permissions (no camera needed with PIN).",
                 connect: "🎮 CONNECT TO TV",
                 connecting: "🔄 Locating TV session...",
                 badCode: "⚠️ Please enter the 4-digit TV code.",
@@ -1476,8 +1478,8 @@
                 disconnect: "✕ Disconnect",
                 back: "↩ Back",
                 tip: "Rotate your phone sideways for the best gamepad layout!",
-                lan: "🟢 LAN P2P",
-                cloud: "🟡 Cloud Relay",
+                lan: "🟢 Direct Wi-Fi",
+                cloud: "🟡 Remote",
                 fsBtn: "⛶ Fullscreen",
                 fsExitBtn: "🗗 Exit Fullscreen",
                 iosFsGuide: "📱 iPhone Safari fullscreen tip: Tap 'aA' in the address bar → Hide Toolbar, or Share ⬆ → Add to Home Screen.",
@@ -1486,7 +1488,7 @@
                 fsCurtainSub: "Launch edge-to-edge fullscreen so browser bars never get in the way of your thumbs.",
                 fsCurtainBtn: "⛶ START FULLSCREEN GAMEPAD",
                 fsCurtainSkip: "Continue in browser window",
-                nativeTip: "💡 Already have Marinext 2100 installed on your phone? Open Settings → TV Gamepad in the app for native fullscreen.",
+                nativeTip: "💡 Optional: If Marinext 2100 is installed on your phone, you can open Controller Mode directly.",
                 kbBtn: "⌨️ Keyboard",
                 kbClear: "🗑️ Clear",
                 kbCancel: "✕ Cancel",
@@ -1502,15 +1504,16 @@
                 sizeTitle: "🎮 Game Buttons & Touch Area",
                 sizeReset: "↺ Reset",
                 sizeDone: "✓ Done",
-                wifiWarn: "Same Wi-Fi as Android TV is recommended for instant, zero-lag control (different networks or mobile data may work via cloud relay with slight delay).",
+                wifiWarn: "Same Wi-Fi as Android TV is recommended for instant control (different networks or mobile data may work remotely with slight delay).",
                 offlineErr: "⚠️ Phone is offline. Check your Wi-Fi or mobile data connection.",
                 notFoundWifi: "⚠️ No active TV session found. Verify the 4-digit TV PIN (same Wi-Fi is recommended for fastest pairing).",
-                relayWarn: "📶 Cloud Relay active — slight delay may occur on another network/mobile data; same Wi-Fi is recommended.",
+                relayWarn: "📶 Remote connection active — slight delay may occur on another network/mobile data; same Wi-Fi is recommended.",
                 reconnectBtn: "🔄 Reconnect ({code})"
             },
             ko: {
+                sslPill: "🔒 공식 컨트롤러 • CG Studio Home",
                 title: "📺 TV 모바일 게임패드",
-                sub: "Android TV 화면의 4자리 코드를 입력하세요. 앱 설치 없이 암호화된 HTTPS 및 LAN P2P로 초저지연 연결됩니다.",
+                sub: "Android TV의 4자리 코드를 입력하거나 QR을 스캔하세요. 앱 설치 없음 • 계정/비밀번호 없음 • 브라우저 권한 없음(PIN 사용 시 카메라도 불필요).",
                 connect: "🎮 TV에 연결",
                 connecting: "🔄 TV 세션 검색 중...",
                 badCode: "⚠️ 4자리 TV 코드를 입력하세요.",
@@ -1520,8 +1523,8 @@
                 disconnect: "✕ 연결 해제",
                 back: "↩ 뒤로",
                 tip: "최적의 게임패드 배치를 위해 휴대폰을 가로로 돌려주세요!",
-                lan: "🟢 LAN P2P",
-                cloud: "🟡 클라우드 릴레이",
+                lan: "🟢 직접 Wi-Fi",
+                cloud: "🟡 원격 연결",
                 fsBtn: "⛶ 전체 화면",
                 fsExitBtn: "🗗 전체 화면 종료",
                 iosFsGuide: "📱 iPhone Safari 전체 화면 팁: 주소창의 '가/aA' → 도구 막대 가리기를 누르거나 공유 ⬆ → 홈 화면에 추가하세요.",
@@ -1530,7 +1533,7 @@
                 fsCurtainSub: "브라우저 바가 손에 닿지 않도록 전체 화면으로 시작하세요.",
                 fsCurtainBtn: "⛶ 전체 화면 게임패드 시작",
                 fsCurtainSkip: "브라우저 창에서 계속",
-                nativeTip: "💡 휴대폰에 Marinext 2100이 설치되어 있다면 설정 → TV 게임패드에서도 연결할 수 있습니다.",
+                nativeTip: "💡 선택 사항: 휴대폰에 Marinext 2100이 설치되어 있으면 컨트롤러 모드를 바로 열 수 있습니다.",
                 kbBtn: "⌨️ 키보드",
                 kbClear: "🗑️ 지우기",
                 kbCancel: "✕ 취소",
@@ -1546,15 +1549,16 @@
                 sizeTitle: "🎮 게임 버튼 & 터치 영역",
                 sizeReset: "↺ 초기화",
                 sizeDone: "✓ 완료",
-                wifiWarn: "지연 없는 쾌적한 조작을 위해 TV와 같은 Wi-Fi 연결을 권장합니다 (다른 네트워크/모바일 데이터에서도 클라우드로 연결될 수 있으나 약간의 지연이 발생할 수 있습니다).",
+                wifiWarn: "지연 없는 쾌적한 조작을 위해 TV와 같은 Wi-Fi 연결을 권장합니다 (다른 네트워크/모바일 데이터에서도 원격 연결될 수 있으나 약간의 지연이 발생할 수 있습니다).",
                 offlineErr: "⚠️ 오프라인 상태입니다. Wi-Fi 또는 모바일 데이터 연결을 확인해 주세요.",
                 notFoundWifi: "⚠️ 활성 TV 세션을 찾을 수 없습니다. TV 화면의 PIN 코드를 확인하세요 (같은 Wi-Fi 권장).",
-                relayWarn: "📶 클라우드 릴레이 연결됨 — 모바일 데이터나 다른 망에서는 약간의 지연이 생길 수 있으며 같은 Wi-Fi를 권장합니다.",
+                relayWarn: "📶 원격 연결 활성 — 모바일 데이터나 다른 망에서는 약간의 지연이 생길 수 있으며 같은 Wi-Fi를 권장합니다.",
                 reconnectBtn: "🔄 다시 연결 ({code})"
             },
             ja: {
+                sslPill: "🔒 公式コントローラー • CG Studio Home",
                 title: "📺 TV スマホゲームパッド",
-                sub: "Android TVに表示された4桁のコードを入力してください。アプリ不要・暗号化HTTPSとLAN P2Pで低遅延接続します。",
+                sub: "Android TVの4桁コードを入力するかQRをスキャン。アプリ不要・アカウント不要・ブラウザ許可不要（PIN入力ならカメラも不要）。",
                 connect: "🎮 TVに接続",
                 connecting: "🔄 TVセッションを検索中...",
                 badCode: "⚠️ 4桁のTVコードを入力してください。",
@@ -1564,8 +1568,8 @@
                 disconnect: "✕ 切断",
                 back: "↩ 戻る",
                 tip: "快適に操作するため、スマホを横向きにしてください！",
-                lan: "🟢 LAN P2P",
-                cloud: "🟡 クラウド中継",
+                lan: "🟢 直接Wi-Fi",
+                cloud: "🟡 リモート",
                 fsBtn: "⛶ 全画面",
                 fsExitBtn: "🗗 全画面終了",
                 iosFsGuide: "📱 iPhone Safari全画面ヒント：アドレスバーの「ぁあ/aA」→「ツールバーを非表示」、または共有 ⬆ →「ホーム画面に追加」。",
@@ -1574,7 +1578,7 @@
                 fsCurtainSub: "ブラウザのバーが指に当たらないよう全画面で起動できます。",
                 fsCurtainBtn: "⛶ 全画面ゲームパッドを開始",
                 fsCurtainSkip: "ブラウザのまま続ける",
-                nativeTip: "💡 スマホにMarinext 2100が入っている場合は 設定 → TVゲームパッドからも接続できます。",
+                nativeTip: "💡 任意：スマホにMarinext 2100が入っている場合はコントローラーモードを直接開けます。",
                 kbBtn: "⌨️ キーボード",
                 kbClear: "🗑️ 消去",
                 kbCancel: "✕ 閉じる",
@@ -1590,15 +1594,16 @@
                 sizeTitle: "🎮 操作ボタン＆タッチ範囲",
                 sizeReset: "↺ リセット",
                 sizeDone: "✓ 完了",
-                wifiWarn: "低遅延で快適に操作するためTVと同じWi-Fiを推奨します（別回線やモバイル通信でもクラウド経由で繋がる場合がありますが、遅延が生じることがあります）。",
+                wifiWarn: "低遅延で快適に操作するためTVと同じWi-Fiを推奨します（別回線やモバイル通信でもリモート接続できる場合がありますが、遅延が生じることがあります）。",
                 offlineErr: "⚠️ オフラインです。Wi-Fiまたはモバイル通信の接続を確認してください。",
                 notFoundWifi: "⚠️ アクティブなTVセッションが見つかりません。TVの4桁コードをご確認ください（同じWi-Fi推奨）。",
-                relayWarn: "📶 クラウド中継中 — 別回線やモバイル通信では遅延が出る場合があります。同じWi-Fiをおすすめします。",
+                relayWarn: "📶 リモート接続中 — 別回線やモバイル通信では遅延が出る場合があります。同じWi-Fiをおすすめします。",
                 reconnectBtn: "🔄 再接続 ({code})"
             },
             zh: {
+                sslPill: "🔒 官方手柄 • CG Studio Home",
                 title: "📺 电视手机游戏手柄",
-                sub: "输入 Android TV 上的 4 位配对码。无需安装应用，通过加密 HTTPS 与局域网 P2P 直连操控。",
+                sub: "输入 Android TV 上的 4 位配对码或扫码。无需下载应用 • 无需账号密码 • 无需浏览器权限（输码无需相机）。",
                 connect: "🎮 连接电视",
                 connecting: "🔄 正在连接电视...",
                 badCode: "⚠️ 请输入 4 位电视配对码。",
@@ -1608,8 +1613,8 @@
                 disconnect: "✕ 断开",
                 back: "↩ 返回",
                 tip: "请将手机横屏放置，获得最佳手柄布局！",
-                lan: "🟢 局域网 P2P",
-                cloud: "🟡 云端中继",
+                lan: "🟢 直连 Wi-Fi",
+                cloud: "🟡 远程连接",
                 fsBtn: "⛶ 全屏",
                 fsExitBtn: "🗗 退出全屏",
                 iosFsGuide: "📱 iPhone Safari 全屏提示：点击地址栏“大小/aA”→“隐藏工具栏”，或点分享 ⬆ →“添加到主屏幕”。",
@@ -1618,7 +1623,7 @@
                 fsCurtainSub: "一键全屏开启手柄，避免误触浏览器导航栏。",
                 fsCurtainBtn: "⛶ 全屏启动手柄",
                 fsCurtainSkip: "在浏览器窗口中继续",
-                nativeTip: "💡 如果手机已安装 Marinext 2100，也可在 设置 → 电视手柄 中原生全屏连接。",
+                nativeTip: "💡 可选：若手机已安装 Marinext 2100，可直接打开手柄模式。",
                 kbBtn: "⌨️ 键盘",
                 kbClear: "🗑️ 清空",
                 kbCancel: "✕ 取消",
@@ -1634,15 +1639,16 @@
                 sizeTitle: "🎮 游戏按键与触控区域",
                 sizeReset: "↺ 重置",
                 sizeDone: "✓ 完成",
-                wifiWarn: "为获得零延迟流畅操控，建议与电视连接同一 Wi-Fi（不同网络或移动数据也可通过云端中继连接，但可能会有轻微延迟）。",
+                wifiWarn: "为获得流畅操控，建议与电视连接同一 Wi-Fi（不同网络或移动数据也可远程连接，但可能会有轻微延迟）。",
                 offlineErr: "⚠️ 手机当前离线。请检查 Wi-Fi 或移动数据连接。",
                 notFoundWifi: "⚠️ 未找到电视会话。请核对电视屏幕上的 4 位配对码（建议同一 Wi-Fi）。",
-                relayWarn: "📶 云端中继连接中 — 不同网络或移动数据可能产生延迟，建议连接电视所在 Wi-Fi。",
+                relayWarn: "📶 远程连接中 — 不同网络或移动数据可能产生延迟，建议连接电视所在 Wi-Fi。",
                 reconnectBtn: "🔄 重新连接 ({code})"
             },
             ru: {
+                sslPill: "🔒 Официальный пульт • CG Studio Home",
                 title: "📺 Смартфон-геймпад для ТВ",
-                sub: "Введите 4-значный код с экрана Android TV. Установка не требуется — прямое соединение LAN P2P по HTTPS.",
+                sub: "Введите 4-значный код с Android TV или отсканируйте QR. Без установки • Без аккаунта/пароля • Без разрешений (с PIN камера не нужна).",
                 connect: "🎮 ПОДКЛЮЧИТЬ К ТВ",
                 connecting: "🔄 Поиск сеанса ТВ...",
                 badCode: "⚠️ Введите 4-значный код с ТВ.",
@@ -1652,8 +1658,8 @@
                 disconnect: "✕ Откл.",
                 back: "↩ Назад",
                 tip: "Поверните телефон горизонтально для удобного управления!",
-                lan: "🟢 LAN P2P",
-                cloud: "🟡 Облако",
+                lan: "🟢 Прямой Wi-Fi",
+                cloud: "🟡 Удалённо",
                 fsBtn: "⛶ Полный экран",
                 fsExitBtn: "🗗 Выйти из полного экрана",
                 iosFsGuide: "📱 Совет для Safari на iPhone: нажмите «aA» в адресной строке → Скрыть панель или Поделиться ⬆ → На экран «Домой».",
@@ -1662,7 +1668,7 @@
                 fsCurtainSub: "Запустите полноэкранный режим, чтобы панели браузера не мешали игре.",
                 fsCurtainBtn: "⛶ ЗАПУСТИТЬ ВО ВЕСЬ ЭКРАН",
                 fsCurtainSkip: "Продолжить в браузере",
-                nativeTip: "💡 Если на телефоне установлен Marinext 2100, можно подключиться через Настройки → Геймпад ТВ.",
+                nativeTip: "💡 По желанию: если на телефоне установлен Marinext 2100, можно сразу открыть режим геймпада.",
                 kbBtn: "⌨️ Клавиатура",
                 kbClear: "🗑️ Очистить",
                 kbCancel: "✕ Отмена",
@@ -1678,15 +1684,16 @@
                 sizeTitle: "🎮 Игровые кнопки и зона касания",
                 sizeReset: "↺ Сброс",
                 sizeDone: "✓ Готово",
-                wifiWarn: "Для минимальной задержки рекомендуется одна сеть Wi-Fi с ТВ (в другой сети или по мобильному интернету возможно подключение через облако с небольшой задержкой).",
+                wifiWarn: "Для минимальной задержки рекомендуется одна сеть Wi-Fi с ТВ (в другой сети или по мобильному интернету возможно удалённое подключение с небольшой задержкой).",
                 offlineErr: "⚠️ Нет подключения к сети. Проверьте Wi-Fi или мобильный интернет.",
                 notFoundWifi: "⚠️ Активный сеанс ТВ не найден. Проверьте 4-значный код на экране ТВ (рекомендуется один Wi-Fi).",
-                relayWarn: "📶 Облачный режим — в другой сети или при мобильном интернете возможна задержка; рекомендуется один Wi-Fi с ТВ.",
+                relayWarn: "📶 Удалённое подключение — в другой сети или при мобильном интернете возможна задержка; рекомендуется один Wi-Fi с ТВ.",
                 reconnectBtn: "🔄 Переподключить ({code})"
             },
             it: {
+                sslPill: "🔒 Controller Ufficiale • CG Studio Home",
                 title: "📺 Gamepad Mobile per TV",
-                sub: "Inserisci il codice a 4 cifre mostrato su Android TV. Nessuna app da installare: connessione diretta LAN P2P su HTTPS.",
+                sub: "Inserisci il codice a 4 cifre su Android TV o scansiona il QR. Nessuna app • Nessun account/password • Nessun permesso (col PIN non serve fotocamera).",
                 connect: "🎮 CONNETTI ALLA TV",
                 connecting: "🔄 Ricerca sessione TV...",
                 badCode: "⚠️ Inserisci il codice TV a 4 cifre.",
@@ -1696,8 +1703,8 @@
                 disconnect: "✕ Disconnetti",
                 back: "↩ Indietro",
                 tip: "Ruota il telefono in orizzontale per il miglior layout del gamepad!",
-                lan: "🟢 LAN P2P",
-                cloud: "🟡 Cloud Relay",
+                lan: "🟢 Wi-Fi Diretto",
+                cloud: "🟡 Remoto",
                 fsBtn: "⛶ Schermo intero",
                 fsExitBtn: "🗗 Esci schermo intero",
                 iosFsGuide: "📱 Suggerimento Safari iPhone: tocca 'aA' nella barra degli indirizzi → Nascondi barra, oppure Condividi ⬆ → Aggiungi alla schermata Home.",
@@ -1706,7 +1713,7 @@
                 fsCurtainSub: "Avvia a schermo intero per evitare tocchi accidentali sulle barre del browser.",
                 fsCurtainBtn: "⛶ AVVIA A SCHERMO INTERO",
                 fsCurtainSkip: "Continua nel browser",
-                nativeTip: "💡 Hai già Marinext 2100 sul telefono? Puoi collegarti anche da Impostazioni → Gamepad TV.",
+                nativeTip: "💡 Opzionale: se hai Marinext 2100 sul telefono, puoi aprire direttamente la modalità Controller.",
                 kbBtn: "⌨️ Tastiera",
                 kbClear: "🗑️ Cancella",
                 kbCancel: "✕ Annulla",
@@ -1722,15 +1729,16 @@
                 sizeTitle: "🎮 Pulsanti di Gioco & Area Tocco",
                 sizeReset: "↺ Ripristina",
                 sizeDone: "✓ Fatto",
-                wifiWarn: "Per la massima reattività senza ritardi si consiglia lo stesso Wi-Fi della TV (su rete mobile o altro router potrebbe funzionare via cloud con lievi ritardi).",
+                wifiWarn: "Per la massima reattività si consiglia lo stesso Wi-Fi della TV (su rete mobile o altro router funziona da remoto con lievi ritardi).",
                 offlineErr: "⚠️ Sei offline. Controlla la connessione Wi-Fi o dati mobili.",
                 notFoundWifi: "⚠️ Sessione TV non trovata. Verifica il codice PIN sullo schermo della TV (stesso Wi-Fi consigliato).",
-                relayWarn: "📶 Cloud Relay attivo — su reti diverse o dati mobili possono esserci ritardi; consigliato lo stesso Wi-Fi.",
+                relayWarn: "📶 Connessione remota attiva — su reti diverse o dati mobili possono esserci ritardi; consigliato lo stesso Wi-Fi.",
                 reconnectBtn: "🔄 Riconnetti ({code})"
             },
             es: {
+                sslPill: "🔒 Mando Oficial • CG Studio Home",
                 title: "📺 Mando Móvil para TV",
-                sub: "Introduce el código de 4 dígitos de tu Android TV. Sin instalar nada — conexión directa LAN P2P por HTTPS.",
+                sub: "Introduce el código de 4 dígitos de tu Android TV o escanea el QR. Sin descargas • Sin cuenta/contraseña • Sin permisos (con PIN no necesitas cámara).",
                 connect: "🎮 CONECTAR A LA TV",
                 connecting: "🔄 Buscando sesión TV...",
                 badCode: "⚠️ Introduce el código de 4 dígitos.",
@@ -1740,8 +1748,8 @@
                 disconnect: "✕ Cortar",
                 back: "↩ Atrás",
                 tip: "¡Gira tu móvil en horizontal para el mejor diseño de mando!",
-                lan: "🟢 LAN P2P",
-                cloud: "🟡 Nube Relay",
+                lan: "🟢 Wi-Fi Directo",
+                cloud: "🟡 Remoto",
                 fsBtn: "⛶ Pantalla completa",
                 fsExitBtn: "🗗 Salir pantalla completa",
                 iosFsGuide: "📱 Consejo Safari iPhone: toca 'aA' en la barra → Ocultar barra de herramientas, o Compartir ⬆ → Añadir a pantalla de inicio.",
@@ -1750,7 +1758,7 @@
                 fsCurtainSub: "Inicia en pantalla completa para que las barras del navegador no estorben.",
                 fsCurtainBtn: "⛶ INICIAR PANTALLA COMPLETA",
                 fsCurtainSkip: "Continuar en el navegador",
-                nativeTip: "💡 ¿Ya tienes Marinext 2100 en tu móvil? También puedes conectar desde Ajustes → Mando TV.",
+                nativeTip: "💡 Opcional: si tienes Marinext 2100 en tu móvil, puedes abrir directamente el Modo Mando.",
                 kbBtn: "⌨️ Teclado",
                 kbClear: "🗑️ Borrar",
                 kbCancel: "✕ Cancelar",
@@ -1766,15 +1774,16 @@
                 sizeTitle: "🎮 Botones de Juego y Zona Táctil",
                 sizeReset: "↺ Restablecer",
                 sizeDone: "✓ Listo",
-                wifiWarn: "Para jugar sin retraso recomendamos usar el mismo Wi-Fi que tu TV (con datos móviles u otra red también puede conectar vía nube con algo de latencia).",
+                wifiWarn: "Para jugar sin retraso recomendamos usar el mismo Wi-Fi que tu TV (con datos móviles u otra red también puede conectar de forma remota con algo de latencia).",
                 offlineErr: "⚠️ Sin conexión. Comprueba tu conexión Wi-Fi o de datos móviles.",
                 notFoundWifi: "⚠️ No se encontró sesión TV. Revisa el código de 4 dígitos en la TV (se recomienda mismo Wi-Fi).",
-                relayWarn: "📶 Modo Nube Relay — puede haber ligero retraso fuera del mismo Wi-Fi; recomendamos el Wi-Fi del TV.",
+                relayWarn: "📶 Conexión remota activa — puede haber ligero retraso fuera del mismo Wi-Fi; recomendamos el Wi-Fi del TV.",
                 reconnectBtn: "🔄 Reconectar ({code})"
             },
             fr: {
+                sslPill: "🔒 Manette Officielle • CG Studio Home",
                 title: "📺 Manette Mobile pour TV",
-                sub: "Entrez le code à 4 chiffres affiché sur Android TV. Sans installation — connexion directe LAN P2P sur HTTPS.",
+                sub: "Entrez le code à 4 chiffres sur Android TV ou scannez le QR. Sans téléchargement • Sans compte/mot de passe • Sans autorisation (pas de caméra avec PIN).",
                 connect: "🎮 CONNECTER À LA TV",
                 connecting: "🔄 Recherche de session TV...",
                 badCode: "⚠️ Saisissez le code TV à 4 chiffres.",
@@ -1784,8 +1793,8 @@
                 disconnect: "✕ Quitter",
                 back: "↩ Retour",
                 tip: "Tournez votre téléphone à l'horizontale pour une prise en main idéale !",
-                lan: "🟢 LAN P2P",
-                cloud: "🟡 Relais Cloud",
+                lan: "🟢 Wi-Fi Direct",
+                cloud: "🟡 Distant",
                 fsBtn: "⛶ Plein écran",
                 fsExitBtn: "🗗 Quitter plein écran",
                 iosFsGuide: "📱 Astuce Safari iPhone : touchez « aA » dans la barre d'adresse → Masquer la barre, ou Partager ⬆ → Sur l'écran d'accueil.",
@@ -1794,7 +1803,7 @@
                 fsCurtainSub: "Lancez en plein écran pour éviter tout appui involontaire sur la barre du navigateur.",
                 fsCurtainBtn: "⛶ LANCER EN PLEIN ÉCRAN",
                 fsCurtainSkip: "Continuer dans le navigateur",
-                nativeTip: "💡 Vous avez Marinext 2100 sur mobile ? Connectez-vous aussi via Paramètres → Manette TV.",
+                nativeTip: "💡 Optionnel : si Marinext 2100 est installé sur votre téléphone, ouvrez directement le Mode Manette.",
                 kbBtn: "⌨️ Clavier",
                 kbClear: "🗑️ Effacer",
                 kbCancel: "✕ Annuler",
@@ -1810,10 +1819,10 @@
                 sizeTitle: "🎮 Boutons de Jeu & Zone Tactile",
                 sizeReset: "↺ Réinit.",
                 sizeDone: "✓ OK",
-                wifiWarn: "Pour une réactivité optimale sans latence, le même Wi-Fi que la TV est conseillé (en 4G/5G ou autre réseau, la connexion relais peut fonctionner avec un léger délai).",
+                wifiWarn: "Pour une réactivité optimale, le même Wi-Fi que la TV est conseillé (en 4G/5G ou autre réseau, la connexion distante fonctionne avec un léger délai).",
                 offlineErr: "⚠️ Hors ligne. Vérifiez votre connexion Wi-Fi ou données mobiles.",
                 notFoundWifi: "⚠️ Aucune session TV trouvée. Vérifiez le code PIN affiché sur la TV (même Wi-Fi conseillé).",
-                relayWarn: "📶 Relais Cloud actif — un léger délai est possible hors du même Wi-Fi ; utilisez le Wi-Fi de la TV de préférence.",
+                relayWarn: "📶 Connexion distante active — un léger délai est possible hors du même Wi-Fi ; utilisez le Wi-Fi de la TV de préférence.",
                 reconnectBtn: "🔄 Reconnecter ({code})"
             }
         };
@@ -2096,6 +2105,7 @@
 
         function applyLang() {
             const d = I18N[lang] || I18N.en;
+            if ($("ssl-pill") && d.sslPill) $("ssl-pill").textContent = d.sslPill;
             if ($("btn-toggle-lang")) $("btn-toggle-lang").textContent = "🌐 " + lang.toUpperCase();
             $("ui-title").textContent = d.title;
             $("ui-sub").textContent = d.sub;
@@ -2472,6 +2482,13 @@
             $("btn-connect").disabled = true;
             updateReconnectButtonUI();
             $("setup-status").textContent = isAuto ? (d.reconnecting || d.connecting).replace("{code}", code) : d.connecting;
+            const pairSource = launchedViaUrlCode ? "qr_auto" : "pin_manual";
+            if (typeof gtag === "function") {
+                gtag("event", "kumanda_pair_attempt", {
+                    source: pairSource,
+                    device_form_factor: "web"
+                });
+            }
 
             try {
                 let res = await fetch(`${RTDB_BASE}/${code}.json`, { cache: "no-store" });
@@ -2533,6 +2550,11 @@
                             device_form_factor: "web",
                             tv_input_mode: "phone_pad",
                             pad_transport: trMode,
+                            pad_latency_ms: latencyMs
+                        });
+                        gtag("event", "kumanda_pair_result", {
+                            source: pairSource,
+                            category: trMode,
                             pad_latency_ms: latencyMs
                         });
                     }
@@ -2804,6 +2826,13 @@
                         }
                     }, 1800);
                     return;
+                }
+                if (typeof gtag === "function") {
+                    gtag("event", "kumanda_pair_result", {
+                        source: pairSource,
+                        category: "failed",
+                        pad_latency_ms: 0
+                    });
                 }
                 $("setup-status").textContent = isOfflineNow ? (d.offlineErr || d.wifiWarn) : (d.notFoundWifi || d.notFound);
             }
