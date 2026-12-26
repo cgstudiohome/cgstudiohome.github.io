@@ -11,6 +11,32 @@
     const GAMEPAD_ACTION_KEYS = ["jump", "fire", "dash", "slam", "slow"];
     const DEFAULT_GAMEPAD_MAP = { jump: "BUTTON_A", fire: "BUTTON_X", dash: "BUTTON_B", slam: "BUTTON_L1", slow: "BUTTON_Y" };
     const GAMEPAD_CUSTOM_STORAGE_KEY = "marinext_gamepad_custom_map_v1";
+    const TV_REMOTE_TUNING = {
+        irMaxMs: 165,
+        btHoldMs: 320,
+        dirHoldRunMs: 160,
+        jumpWinIdleMs: 240,
+        jumpWinRunMs: 520,
+        airExtendMs: 520,
+        landingVy: 3.8,
+        landingDistPx: 110,
+        descentAirFriction: 0.80,
+        crumbleGraceFrames: 22
+    };
+
+    function checkSolidList(arr, pCenterX, pyBot, distPx) {
+        if (!Array.isArray(arr)) return false;
+        const limit = distPx || TV_REMOTE_TUNING.landingDistPx;
+        for (let i = 0; i < arr.length; i++) {
+            const s = arr[i];
+            if (!s || s.broken || s.state === "gone") continue;
+            const margin = Math.min(14, s.w * 0.25);
+            if (pCenterX >= (s.x + margin) && pCenterX <= (s.x + s.w - margin) && s.y >= pyBot - 2 && s.y <= pyBot + limit) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     const FOCUS_SELECTOR = [
         "button:not([disabled]):not(.hidden)",
@@ -43,11 +69,16 @@
         _pendingPassiveGamepadName: "",
         _remoteLastDir: 0,
         _remoteLastDirAt: 0,
+        _remoteLastDirHoldMs: 0,
         _remoteDirDownAt: Object.create(null),
         _remotePulseSamples: [],
         _remoteConsecShortPulses: 0,
+        _remoteConsecBtHolds: 0,
         _remoteSustainedHoldSeen: false,
         _remoteTransport: "",
+        _remoteTransportLogged: false,
+        _rawRemoteLeft: false,
+        _rawRemoteRight: false,
         _irBridgeDir: 0,
         _irBridgeUntil: 0,
         _irPrevOnGround: true,
@@ -290,8 +321,28 @@
             return Boolean(
                 this.isTvMode &&
                 (this.inputMode || "tv_remote") === "tv_remote" &&
-                this.tvRemoteAssistMode !== "classic"
+                this.tvRemoteAssistMode !== "classic" &&
+                !this._hasHtml5Gamepad
             );
+        },
+
+        hasLandingSurfaceBelow(player, solidsList, distPx) {
+            if (!player) return false;
+            return checkSolidList(solidsList, player.x + player.w * 0.5, player.y + player.h, distPx || TV_REMOTE_TUNING.landingDistPx);
+        },
+
+        logRemoteTransportOnce(transport, source) {
+            if (this._remoteTransportLogged || !transport) return;
+            this._remoteTransportLogged = true;
+            try {
+                if (window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
+                    window.MarinextAnalytics.logEvent("tv_remote_transport_detected", {
+                        pad_transport: transport,
+                        source: source || "js_pulse",
+                        tv_assist_mode: this.tvRemoteAssistMode || "smart_arc"
+                    });
+                }
+            } catch (e) {}
         },
 
         shouldPromotePhonePad() {
@@ -568,15 +619,17 @@
             return this._remoteLastDir === dir && (Date.now() - (this._remoteLastDirAt || 0)) <= windowMs;
         },
 
-        confirmBtRemote() {
+        confirmBtRemote(source = "native_repeat") {
             const prev = this._remoteTransport;
             this._remoteSustainedHoldSeen = true;
             this._remoteConsecShortPulses = 0;
+            this._remoteConsecBtHolds = 0;
             this._remotePulseSamples.length = 0;
             this._remoteTransport = "tv_bt_dpad";
             this._padTransport = "tv_bt_dpad";
             this._irBridgeDir = 0;
             this._irBridgeUntil = 0;
+            this.logRemoteTransportOnce("tv_bt_dpad", source);
             if (prev !== "tv_bt_dpad") {
                 const game = window.game;
                 if (game && typeof game.syncInputModeHUD === "function") {
@@ -1212,9 +1265,6 @@
                     this.setInputMode("keyboard");
                 }
             } else if (this.isTvMode && sourceType === "tv_remote" && isDown && this.inputMode !== "phone_pad" && this.inputMode !== "app_pad") {
-                if (isRepeat && (rawKeyName === "DPAD_LEFT" || rawKeyName === "DPAD_RIGHT")) {
-                    this.confirmBtRemote();
-                }
                 if (this.inputMode !== "gamepad" && this.inputMode !== "keyboard") {
                     this.setInputMode("tv_remote");
                 } else if (
@@ -1340,10 +1390,16 @@
                         const downAt = this._remoteDirDownAt[keyName] || 0;
                         delete this._remoteDirDownAt[keyName];
                         const dur = downAt > 0 ? Math.max(1, now - downAt) : 0;
+                        if (dur > 0) this._remoteLastDirHoldMs = dur;
                         const prevTransport = this._remoteTransport;
-                        if (dur >= 175) {
-                            this.confirmBtRemote();
-                        } else if (dur > 0 && dur <= 105) {
+                        if (dur >= TV_REMOTE_TUNING.btHoldMs) {
+                            this._remoteConsecShortPulses = 0;
+                            this._remoteConsecBtHolds = (this._remoteConsecBtHolds || 0) + 1;
+                            if (this._remoteConsecBtHolds >= 2) {
+                                this.confirmBtRemote("js_hold");
+                            }
+                        } else if (dur > 0 && dur <= TV_REMOTE_TUNING.irMaxMs) {
+                            this._remoteConsecBtHolds = 0;
                             this._remoteConsecShortPulses = (this._remoteConsecShortPulses || 0) + 1;
                             this._remotePulseSamples.push(dur);
                             if (this._remotePulseSamples.length > 5) this._remotePulseSamples.shift();
@@ -1354,13 +1410,11 @@
                                 this._remoteSustainedHoldSeen = false;
                                 this._remoteTransport = "tv_ir_pulse";
                                 this._padTransport = "tv_ir_pulse";
+                                this.logRemoteTransportOnce("tv_ir_pulse", "js_pulse");
                             }
-                        } else if (dur > 105) {
-                            this._remoteConsecShortPulses = 0;
-                            if (!this._remoteTransport) {
-                                this._remoteTransport = "tv_bt_dpad";
-                                this._padTransport = "tv_bt_dpad";
-                            }
+                        } else if (dur > TV_REMOTE_TUNING.irMaxMs) {
+                            // Neutral band (166..319 ms): neither locks BT nor resets IR short-pulse counter
+                            this._remoteConsecBtHolds = 0;
                         }
                         if (this._remoteTransport && this._remoteTransport !== prevTransport) {
                             if (game && typeof game.syncInputModeHUD === "function") {
@@ -1380,8 +1434,8 @@
                             const p = game && game.player;
                             const speedMult = (p && p.speedMult) ? Math.max(1, p.speedMult) : 1;
                             const isSlippery = Boolean(p && (p.currentSurface === "ice" || p.currentSurface === "boost"));
-                            let bridgeMs = Math.round(Math.max(45, Math.min(110, 110 / speedMult)));
-                            if (isSlippery) bridgeMs = Math.min(bridgeMs, 50);
+                            let bridgeMs = Math.round(Math.max(120, Math.min(210, 210 / speedMult)));
+                            if (isSlippery) bridgeMs = Math.min(bridgeMs, 75);
                             this._irBridgeDir = dir;
                             this._irBridgeUntil = now + bridgeMs;
                         }
@@ -1476,6 +1530,7 @@
                     if (this.inputMode === "tv_remote" && this.tvRemoteAssistMode !== "classic") {
                         const p = game.player;
                         const onMidairWall = Boolean(p && !p.onGround && (p.onWall !== 0 || p.wallCoyoteTimer > 0));
+                        const isMidairDoubleJump = Boolean(p && !p.onGround && p.jumpsLeft > 0 && !onMidairWall);
                         let arcDir = 0;
                         if (this._nativeKeys.DPAD_RIGHT && !this._nativeKeys.DPAD_LEFT) {
                             arcDir = 1;
@@ -1485,16 +1540,25 @@
                             arcDir = this._irBridgeDir;
                         } else if (this.tvRemoteAssistMode === "auto_run" && this._autoRunDir !== 0) {
                             arcDir = this._autoRunDir;
+                        } else if (isMidairDoubleJump) {
+                            if (this._remoteAirAssistDir !== 0) {
+                                arcDir = this._remoteAirAssistDir;
+                            } else if (Math.abs(p.vx) > 0.35) {
+                                arcDir = p.vx > 0 ? 1 : -1;
+                            }
                         } else if (!onMidairWall) {
                             const tapElapsed = now - (this._remoteLastDirAt || 0);
+                            const lastDirKey = this._remoteLastDir === 1 ? "DPAD_RIGHT" : "DPAD_LEFT";
+                            const activeDownAt = this._remoteDirDownAt[lastDirKey] || 0;
+                            const lastHoldMs = activeDownAt > 0 ? Math.max(1, now - activeDownAt) : (this._remoteLastDirHoldMs || 0);
                             const hasMomentumInDir = Boolean(p && Math.abs(p.vx) > 0.45 && ((p.vx > 0 ? 1 : -1) === this._remoteLastDir));
-                            const allowedWindow = hasMomentumInDir ? 720 : 580;
+                            const allowedWindow = (lastHoldMs >= TV_REMOTE_TUNING.dirHoldRunMs && hasMomentumInDir)
+                                ? TV_REMOTE_TUNING.jumpWinRunMs
+                                : TV_REMOTE_TUNING.jumpWinIdleMs;
                             if (this._remoteLastDir !== 0 && tapElapsed <= allowedWindow) {
                                 arcDir = this._remoteLastDir;
-                            } else if (p && Math.abs(p.vx) > 0.35) {
+                            } else if (p && Math.abs(p.vx) > 0.35 && lastHoldMs >= TV_REMOTE_TUNING.dirHoldRunMs) {
                                 arcDir = p.vx > 0 ? 1 : -1;
-                            } else if (p && !p.onGround && this._remoteLastDir !== 0 && tapElapsed <= 850) {
-                                arcDir = this._remoteLastDir;
                             }
                         }
                         if (arcDir !== 0 && onMidairWall && p && (p.onWall === arcDir || p.lastWallDir === arcDir)) {
@@ -1502,9 +1566,13 @@
                         }
                         if (arcDir !== 0 && !onMidairWall) {
                             this._remoteAirAssistDir = arcDir;
-                            this._remoteAirAssistStartedAt = now;
-                            this._remoteAirAssistUntil = now + 860;
-                            this._remoteAirAssistLaunched = false;
+                            if (isMidairDoubleJump) {
+                                this._remoteAirAssistUntil = Math.max(this._remoteAirAssistUntil || 0, now + TV_REMOTE_TUNING.airExtendMs);
+                            } else {
+                                this._remoteAirAssistStartedAt = now;
+                                this._remoteAirAssistUntil = now + 860;
+                                this._remoteAirAssistLaunched = false;
+                            }
                         }
                     }
                 } else if (keyName === "DPAD_DOWN") {
@@ -2165,6 +2233,8 @@
             const game = window.game;
             if (!game) return;
             if (now < this._inputIgnoreUntil) {
+                this._rawRemoteLeft = false;
+                this._rawRemoteRight = false;
                 if (typeof game.setExternalControllerHeld === "function") {
                     game.setExternalControllerHeld(false, false, false);
                 }
@@ -2187,6 +2257,8 @@
                 (gp && (gp.jump || gp.dpadUp)) ||
                 (this._phonePadActive && this._phonePadState.jump)
             );
+            this._rawRemoteLeft = heldLeft;
+            this._rawRemoteRight = heldRight;
 
             if (this.inputMode === "tv_remote") {
                 const p = game.player;
@@ -2220,22 +2292,12 @@
                     const hitWall = Boolean(p && p.onWall !== 0);
                     const specialPhysics = Boolean(p && ((p.springBoostTimer || 0) > 0 || p.inLowGravity || p.inUnderwater || p.inReverseGravity));
                     let landingOnPlatform = false;
-                    if (this._remoteAirAssistLaunched && p && !p.onGround && vySigned >= 3.8 && !p.inReverseGravity) {
+                    if (this._remoteAirAssistLaunched && p && !p.onGround && vySigned >= TV_REMOTE_TUNING.landingVy && !p.inReverseGravity) {
                         const pCenterX = p.x + p.w * 0.5;
                         const pyBot = p.y + p.h;
-                        const checkSolidList = (arr) => {
-                            if (!Array.isArray(arr)) return false;
-                            for (let i = 0; i < arr.length; i++) {
-                                const s = arr[i];
-                                if (!s || s.broken || s.state === "gone") continue;
-                                const margin = Math.min(14, s.w * 0.25);
-                                if (pCenterX >= (s.x + margin) && pCenterX <= (s.x + s.w - margin) && s.y >= pyBot - 2 && s.y <= pyBot + 110) {
-                                    return true;
-                                }
-                            }
-                            return false;
-                        };
-                        landingOnPlatform = checkSolidList(game.solids) || checkSolidList(game.movingPlatforms) || checkSolidList(game.crumbleBlocks);
+                        landingOnPlatform = checkSolidList(game.solids, pCenterX, pyBot, TV_REMOTE_TUNING.landingDistPx)
+                            || checkSolidList(game.movingPlatforms, pCenterX, pyBot, TV_REMOTE_TUNING.landingDistPx)
+                            || checkSolidList(game.crumblePlatforms, pCenterX, pyBot, TV_REMOTE_TUNING.landingDistPx);
                     }
                     const reachedArcCutoff = Boolean(this._remoteAirAssistLaunched && p && (p.onGround || landingOnPlatform));
                     if (reachedArcCutoff || landedWithoutLaunch || hitWall || specialPhysics || this._nativeKeys.DPAD_DOWN || now > this._remoteAirAssistUntil || reversing) {
