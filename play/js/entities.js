@@ -3323,7 +3323,20 @@ class Player {
             : airAccelBase * tvAirRamp;
         const accel = baseAccel * this.speedMult;
         const groundFriction = isIce ? 0.965 : (tvRemoteAssist ? 0.72 : 0.78);
-        const airFriction = tvRemoteAssist ? 0.89 : 0.86;
+        let airFriction = tvRemoteAssist ? 0.89 : 0.86;
+        if (
+            tvRemoteAssist &&
+            tvMod &&
+            !tvMod._rawRemoteLeft &&
+            !tvMod._rawRemoteRight &&
+            !this.onGround &&
+            !this.inReverseGravity &&
+            this.vy >= 3.8 &&
+            typeof tvMod.hasLandingSurfaceBelow === "function" &&
+            tvMod.hasLandingSurfaceBelow(this, allSolids, 110)
+        ) {
+            airFriction = Math.min(airFriction, 0.80);
+        }
         const friction = this.onGround ? groundFriction : airFriction;
 
         if (effLeft) {
@@ -3447,6 +3460,25 @@ class Player {
                 this.isGroundSlamming = false;
                 triggerPhaseFlip();
                 window.sfx.doubleJump();
+                if (game && !game._doubleJumpLearned) {
+                    game._doubleJumpLearned = true;
+                    try {
+                        localStorage.setItem("marinext_double_jump_hint_done", "1");
+                    } catch (e) {}
+                    try {
+                        if (window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
+                            const attemptDurSec = game._levelAttemptStartMs
+                                ? Math.max(0, Math.round((Date.now() - game._levelAttemptStartMs) / 1000))
+                                : 0;
+                            window.MarinextAnalytics.logEvent("double_jump_learned", {
+                                level: game.isAct2Mode ? (101 + (game.selectedAct2Level || 0)) : ((game.isTrollMode ? game.selectedTrollLevel : game.selectedLevel) + 1),
+                                tv_input_mode: (tvMod && tvMod.inputMode) || "touch",
+                                pad_transport: (tvMod && tvMod._padTransport) || "",
+                                duration_sec: attemptDurSec
+                            });
+                        }
+                    } catch (e) {}
+                }
                 game.spawnParticles(this.x + this.w / 2, this.y + (this.inReverseGravity ? 0 : this.h), 14, this.inUnderwater ? "#00f2fe" : "#ff2a85", 4);
             }
         }
@@ -3595,8 +3627,11 @@ class Player {
                         if (s.isMovingPlatform) this.ridingPlatform = s;
                         if (s.isCrumble && s.state === 'idle') {
                             s.state = 'shaking';
-                            s.timer = Math.max(14, 34 - game.selectedLevel * 2);
+                            s.timer = Math.max(14, 34 - game.selectedLevel * 2) + (tvRemoteAssist && !game.isTrollMode ? 22 : 0);
+                            this._lastCrumbleTouchAt = Date.now();
                             window.sfx.crumble();
+                        } else if (s.isCrumble) {
+                            this._lastCrumbleTouchAt = Date.now();
                         }
                         if (wasSlamming) {
                             this.isGroundSlamming = false;
