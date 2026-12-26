@@ -4814,8 +4814,37 @@ body.tv-mode .mobile-only-row {
 .tv-pad-sub {
     color: #cbd5e1;
     font-size: 13px;
-    margin-bottom: 14px;
-    line-height: 1.45;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.tv-pad-trust-line {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 10px;
+    padding: 5px 10px;
+    margin: 0 auto 4px;
+    max-width: 650px;
+    line-height: 1.35;
+}
+
+.tv-pad-publisher-line {
+    font-size: 11px;
+    font-weight: 700;
+    color: #93c5fd;
+    margin: 0 auto 8px;
+    line-height: 1.3;
+}
+
+.tv-pad-app-alt-note {
+    font-size: 11px;
+    color: #94a3b8;
+    margin: 6px auto 0;
+    max-width: 620px;
+    line-height: 1.3;
 }
 
 .tv-pad-grid {
@@ -5621,7 +5650,7 @@ body.tv-mode .mobile-only-row {
     max-width: 780px;
     width: 94%;
     text-align: center;
-    padding: 22px 24px;
+    padding: 16px 20px;
     border: 1.5px solid rgba(0, 242, 254, 0.45);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 36px rgba(0, 242, 254, 0.16);
 }
@@ -5647,16 +5676,16 @@ body.tv-mode .mobile-only-row {
 }
 
 .tv-intro-sub {
-    font-size: 13px;
+    font-size: 12.5px;
     color: #cbd5e1;
     max-width: 640px;
-    margin: 0 auto 14px;
-    line-height: 1.45;
+    margin: 0 auto 8px;
+    line-height: 1.35;
 }
 
 .tv-intro-stage {
     position: relative;
-    height: 196px;
+    height: 166px;
     border-radius: 18px;
     background: radial-gradient(circle at center, rgba(16, 28, 62, 0.96) 0%, rgba(5, 8, 22, 0.98) 100%);
     border: 1.5px solid rgba(56, 189, 248, 0.35);
@@ -5664,7 +5693,7 @@ body.tv-mode .mobile-only-row {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .tv-intro-scene {
