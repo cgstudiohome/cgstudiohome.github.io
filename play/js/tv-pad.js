@@ -316,9 +316,9 @@
         }
         const fallback = {
             tvPadStatusWaiting: "📱 Waiting for phone... Enter the 4-digit PIN or scan the QR code.",
-            tvPadStatusHandshake: "🔄 Phone detected, setting up direct LAN P2P...",
-            tvPadStatusConnectedP2P: "🟢 Connected (LAN P2P • {ms} ms)",
-            tvPadStatusConnectedRelay: "🟡 Connected (Cloud Relay • {ms} ms)",
+            tvPadStatusHandshake: "🔄 Phone detected, connecting...",
+            tvPadStatusConnectedP2P: "🟢 Connected (Direct Wi-Fi • {ms} ms)",
+            tvPadStatusConnectedRelay: "🟡 Connected (Remote • {ms} ms)",
             tvPadConnectedToast: "📱 Phone Controller Connected ({mode})!",
             tvPadDisconnectedToast: "📱 Phone controller disconnected.",
             tvPadStandbyToast: "📱 Phone link paused — game held safely. Reconnect with PIN {code}.",
@@ -425,6 +425,9 @@
             // TV Host modal labels
             setTxtIf("tv-pad-modal-title", "tvPadModalTitle");
             setTxtIf("tv-pad-modal-sub", "tvPadModalSub");
+            setTxtIf("tv-pad-trust-line", "tvPadTrustLine");
+            setTxtIf("tv-pad-publisher-line", "tvPadPublisherLine");
+            setTxtIf("tv-pad-app-alt-note", "tvPadAppAltNote");
             setTxtIf("tv-pad-pin-label", "tvPadPinLabel");
             setTxtIf("tv-pad-url-label", "tvPadUrlLabel");
             setTxtIf("btn-tv-pad-newcode", "tvPadNewCodeBtn");
@@ -502,6 +505,9 @@
             setText("tv-intro-badge", "tvPadIntroBadge");
             setText("tv-intro-title", "tvPadIntroTitle");
             setText("tv-intro-sub", "tvPadIntroSub");
+            setText("tv-intro-trust-line", "tvPadTrustLine");
+            setText("tv-intro-publisher-line", "tvPadPublisherLine");
+            setText("tv-intro-app-alt-note", "tvPadAppAltNote");
             setText("btn-tv-intro-connect", "tvPadIntroConnectBtn");
             setText("btn-tv-intro-skip", "tvPadIntroSkipBtn");
             setText("btn-tv-intro-hide", "tvPadIntroHideBtn");
@@ -522,10 +528,19 @@
             }, Math.max(0, Number(delayMs) || 0));
         },
 
-        openIntroShowcase() {
+        openIntroShowcase(source = "startup") {
             const modal = document.getElementById("screen-tv-pad-intro");
             if (!modal) return;
             this._introShownThisRun = true;
+            this._introOpenedAt = Date.now();
+            this._introSource = source || "startup";
+            if (window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
+                window.MarinextAnalytics.logEvent("tv_pad_intro_shown", {
+                    source: this._introSource,
+                    tv_input_mode: (window.MarinextTV && window.MarinextTV.inputMode) || "tv_remote",
+                    device_form_factor: window.MarinextTV ? window.MarinextTV.getFormFactor() : "android_tv"
+                });
+            }
             this.renderIntroShowcaseTexts();
             this.setIntroStage(1);
             if (window.MarinextTV && typeof window.MarinextTV.armMenuInputGuard === "function") {
@@ -546,7 +561,7 @@
             }
         },
 
-        closeIntroShowcase(permanentlyHide = false) {
+        closeIntroShowcase(permanentlyHide = false, action = "") {
             if (this._introStageTimer) {
                 clearInterval(this._introStageTimer);
                 this._introStageTimer = null;
@@ -555,7 +570,16 @@
                 try { localStorage.setItem("marinext_tv_pad_intro_hide", "1"); } catch (e) {}
             }
             const modal = document.getElementById("screen-tv-pad-intro");
+            const wasOpen = Boolean(modal && !modal.classList.contains("hidden"));
             if (modal) modal.classList.add("hidden");
+            if (wasOpen && action && window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
+                const durSec = this._introOpenedAt ? Math.max(0, Math.round((Date.now() - this._introOpenedAt) / 1000)) : 0;
+                window.MarinextAnalytics.logEvent("tv_pad_intro_action", {
+                    source: action,
+                    duration_sec: durSec
+                });
+            }
+            this._introOpenedAt = 0;
             if (window.MarinextTV && typeof window.MarinextTV.scheduleFocusSync === "function") {
                 window.MarinextTV.scheduleFocusSync(60);
             }
@@ -729,9 +753,12 @@
             }
         },
 
-        openHostModal() {
+        openHostModal(source = "") {
             const modal = document.getElementById("screen-tv-pad");
             if (!modal) return;
+            this._hostModalSource = source || this._pendingHostSource || "map";
+            this._pendingHostSource = "";
+            this._hostModalOpenedAt = Date.now();
             modal.classList.remove("hidden");
             const staleHandshake = (this.hostState === "handshake" && (Date.now() - (this._hostAnswerAt || 0)) > 6500);
             if (!this.hostCode || this.hostState === "idle" || (this.hostState === "connected" && !this.isHostConnectionHealthy()) || staleHandshake) {
@@ -749,7 +776,17 @@
 
         closeHostModal() {
             const modal = document.getElementById("screen-tv-pad");
+            const wasOpen = Boolean(modal && !modal.classList.contains("hidden"));
             if (modal) modal.classList.add("hidden");
+            if (wasOpen && window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
+                const durSec = this._hostModalOpenedAt ? Math.max(0, Math.round((Date.now() - this._hostModalOpenedAt) / 1000)) : 0;
+                window.MarinextAnalytics.logEvent("tv_pad_modal_closed", {
+                    source: this._hostModalSource || "map",
+                    category: this.hostState === "connected" ? "connected" : "abandoned",
+                    duration_sec: durSec
+                });
+            }
+            this._hostModalOpenedAt = 0;
             if (window.game && typeof window.game.syncModalTvPadCtaUI === "function") {
                 window.game.syncModalTvPadCtaUI();
             }
@@ -1046,6 +1083,7 @@
 
             if (window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
                 window.MarinextAnalytics.logEvent("tv_pad_session_started", {
+                    source: this._hostModalSource || "map",
                     device_form_factor: window.MarinextTV ? window.MarinextTV.getFormFactor() : "android_tv"
                 });
             }
@@ -1446,7 +1484,10 @@
             this.renderHostModalUI();
             this.pushHostContextIfChanged(true);
             if (window.game && typeof window.game.showQuickToast === "function") {
-                const modeLbl = transport === "webrtc_lan" ? "LAN P2P" : "Cloud Relay";
+                const rawModeLbl = transport === "webrtc_lan"
+                    ? (window.getMarinextUiText ? window.getMarinextUiText(window.game.lang, "hudPadLan") : "Direct Wi-Fi")
+                    : (window.getMarinextUiText ? window.getMarinextUiText(window.game.lang, "hudPadRelay") : "Remote");
+                const modeLbl = String(rawModeLbl || (transport === "webrtc_lan" ? "Direct Wi-Fi" : "Remote")).replace(/^[^\s]+\s+/, "");
                 window.game.showQuickToast(txt("tvPadConnectedToast", { mode: modeLbl }), "#06d6a0", 3600);
             }
             setTimeout(() => {
@@ -2212,7 +2253,7 @@
                                 const prevMs = Number(this.clientLatencyMs) || 45;
                                 this.clientLatencyMs = Math.round(prevMs * 0.7 + rawSample * 0.3);
                                 if (typeof this.setMobileStatus === "function") {
-                                    this.setMobileStatus(this.clientTxt("mobilePadStatusConnected", { transport: "Cloud Relay", ms: this.clientLatencyMs }));
+                                    this.setMobileStatus(this.clientTxt("mobilePadStatusConnected", { transport: (window.getMarinextUiText ? window.getMarinextUiText((window.game && window.game.lang) || "en", "hudPadRelay") : "Remote").replace(/^[^\s]+\s+/, ""), ms: this.clientLatencyMs }));
                                 }
                                 const rawCtx = await cr.json();
                                 if (typeof rawCtx === "string" && rawCtx !== this._clientLastRelayCtxRaw) {
@@ -2246,7 +2287,7 @@
                                         const dt = ((typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now()) - t0;
                                         const rawSample = Math.max(15, Math.min(999, Math.round(dt + 28)));
                                         this.clientLatencyMs = Math.round((Number(this.clientLatencyMs) || 45) * 0.7 + rawSample * 0.3);
-                                        this.setMobileStatus(this.clientTxt("mobilePadStatusConnected", { transport: "Cloud Relay", ms: this.clientLatencyMs }));
+                                        this.setMobileStatus(this.clientTxt("mobilePadStatusConnected", { transport: (window.getMarinextUiText ? window.getMarinextUiText((window.game && window.game.lang) || "en", "hudPadRelay") : "Remote").replace(/^[^\s]+\s+/, ""), ms: this.clientLatencyMs }));
                                     }
                                 }).catch(() => {});
                             }
@@ -2346,7 +2387,7 @@
                                         : rawSample;
                                     this._clientRttSeeded = true;
                                     this.clientLatencyMs = ms;
-                                    this.setMobileStatus(this.clientTxt("mobilePadStatusConnected", { transport: "LAN P2P", ms }));
+                                    this.setMobileStatus(this.clientTxt("mobilePadStatusConnected", { transport: (window.getMarinextUiText ? window.getMarinextUiText((window.game && window.game.lang) || "en", "hudPadLan") : "Direct Wi-Fi").replace(/^[^\s]+\s+/, ""), ms }));
                                     const rttCh = (this._clientCmdCh && this._clientCmdCh.readyState === "open")
                                         ? this._clientCmdCh
                                         : ((this._clientPadCh && this._clientPadCh.readyState === "open") ? this._clientPadCh : null);
@@ -2578,7 +2619,11 @@
             this.updateMobileReconnectUI();
             this.updateMobileRelayWarningUI();
             if (active) {
-                const trLbl = this.clientTransport === "webrtc_lan" ? "LAN P2P" : "Cloud Relay";
+                const langNow = (window.game && window.game.lang) || "en";
+                const rawLbl = this.clientTransport === "webrtc_lan"
+                    ? (window.getMarinextUiText ? window.getMarinextUiText(langNow, "hudPadLan") : "Direct Wi-Fi")
+                    : (window.getMarinextUiText ? window.getMarinextUiText(langNow, "hudPadRelay") : "Remote");
+                const trLbl = rawLbl.replace(/^[^\s]+\s+/, "");
                 this.setMobileStatus(this.clientTxt("mobilePadStatusConnected", { transport: trLbl, ms: this.clientLatencyMs || 12 }));
             }
         },
