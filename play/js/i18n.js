@@ -2664,49 +2664,60 @@
             fr: "📱 Manette Mobile • A : Sauter • OK : Feu",
             it: "📱 Pad Telefono • A: Salta • OK: Fuoco"
         },
+        tvSignHintPhone: {
+            tr: "📱 ◀▶ Koş • ▲/▲×2 Zıpla • OK Ateş",
+            en: "📱 ◀▶ Run • ▲/▲×2 Jump • OK Fire",
+            ko: "📱 ◀▶ 이동 • ▲/▲×2 점프 • OK 발사",
+            ja: "📱 ◀▶ 移動 • ▲/▲×2 跳ぶ • OK 攻撃",
+            zh: "📱 ◀▶ 移动 • ▲/▲×2 跳跃 • OK 发射",
+            ru: "📱 ◀▶ Бег • ▲/▲×2 Прыжок • OK Огонь",
+            es: "📱 ◀▶ Correr • ▲/▲×2 Saltar • OK Fuego",
+            fr: "📱 ◀▶ Courir • ▲/▲×2 Sauter • OK Feu",
+            it: "📱 ◀▶ Corri • ▲/▲×2 Salta • OK Fuoco"
+        },
         tvSignHintRemote: {
-            tr: "◀▶ Koş • ▲ Zıpla • OK Ateş",
-            en: "◀▶ Run • ▲ Jump • OK Fire",
-            ko: "◀▶ 이동 • ▲ 점프 • OK 발사",
-            ja: "◀▶ 移動 • ▲ ジャンプ • OK 攻撃",
-            zh: "◀▶ 移动 • ▲ 跳跃 • OK 发射",
-            ru: "◀▶ Бег • ▲ Прыжок • OK Огонь",
-            es: "◀▶ Correr • ▲ Saltar • OK Fuego",
-            fr: "◀▶ Courir • ▲ Sauter • OK Feu",
-            it: "◀▶ Corri • ▲ Salta • OK Fuoco"
+            tr: "◀▶ Koş • ▲/▲×2 Zıpla • OK Ateş • ▼ Darbe",
+            en: "◀▶ Run • ▲/▲×2 Jump • OK Fire • ▼ Slam",
+            ko: "◀▶ 이동 • ▲/▲×2 점프 • OK 발사 • ▼ 찍기",
+            ja: "◀▶ 移動 • ▲/▲×2 跳ぶ • OK 攻撃 • ▼ 落下",
+            zh: "◀▶ 移动 • ▲/▲×2 跳跃 • OK 发射 • ▼ 猛击",
+            ru: "◀▶ Бег • ▲/▲×2 Прыжок • OK Огонь • ▼ Удар",
+            es: "◀▶ Correr • ▲/▲×2 Saltar • OK Fuego • ▼ Golpe",
+            fr: "◀▶ Courir • ▲/▲×2 Sauter • OK Feu • ▼ Frappe",
+            it: "◀▶ Corri • ▲/▲×2 Salta • OK Fuoco • ▼ Schianto"
         },
         mobileSignHintTouch: {
-            tr: "◀▶ Koş • ▲ Zıpla • 🔥 Ateş",
-            en: "◀▶ Run • ▲ Jump • 🔥 Fire",
-            ko: "◀▶ 이동 • ▲ 점프 • 🔥 발사",
-            ja: "◀▶ 移動 • ▲ ジャンプ • 🔥 攻撃",
-            zh: "◀▶ 移动 • ▲ 跳跃 • 🔥 发射",
-            ru: "◀▶ Бег • ▲ Прыжок • 🔥 Огонь",
-            es: "◀▶ Correr • ▲ Saltar • 🔥 Fuego",
-            fr: "◀▶ Courir • ▲ Sauter • 🔥 Feu",
-            it: "◀▶ Corri • ▲ Salta • 🔥 Fuoco"
+            tr: "◀▶ Koş • ▲/▲×2 Zıpla • 🔥 Ateş",
+            en: "◀▶ Run • ▲/▲×2 Jump • 🔥 Fire",
+            ko: "◀▶ 이동 • ▲/▲×2 점프 • 🔥 발사",
+            ja: "◀▶ 移動 • ▲/▲×2 跳ぶ • 🔥 攻撃",
+            zh: "◀▶ 移动 • ▲/▲×2 跳跃 • 🔥 发射",
+            ru: "◀▶ Бег • ▲/▲×2 Прыжок • 🔥 Огонь",
+            es: "◀▶ Correr • ▲/▲×2 Saltar • 🔥 Fuego",
+            fr: "◀▶ Courir • ▲/▲×2 Sauter • 🔥 Feu",
+            it: "◀▶ Corri • ▲/▲×2 Salta • 🔥 Fuoco"
         },
         pcSignHintKeyboard: {
-            tr: "A/D Koş • W/Boşluk Zıpla • X Ateş",
-            en: "A/D Run • W/Space Jump • X Fire",
-            ko: "A/D 이동 • W/Space 점프 • X 발사",
-            ja: "A/D 移動 • W/Space ジャンプ • X 攻撃",
-            zh: "A/D 移动 • W/空格 跳跃 • X 发射",
-            ru: "A/D Бег • W/Пробел Прыжок • X Огонь",
-            es: "A/D Correr • W/Espacio Saltar • X Fuego",
-            fr: "A/D Courir • W/Espace Sauter • X Feu",
-            it: "A/D Corri • W/Spazio Salta • X Fuoco"
+            tr: "A/D Koş • W/Boşluk ×2 Zıpla • X Ateş",
+            en: "A/D Run • W/Space ×2 Jump • X Fire",
+            ko: "A/D 이동 • W/Space ×2 점프 • X 발사",
+            ja: "A/D 移動 • W/Space ×2 跳ぶ • X 攻撃",
+            zh: "A/D 移动 • W/空格 ×2 跳跃 • X 发射",
+            ru: "A/D Бег • W/Пробел ×2 Прыжок • X Огонь",
+            es: "A/D Correr • W/Espacio ×2 Saltar • X Fuego",
+            fr: "A/D Courir • W/Espace ×2 Sauter • X Feu",
+            it: "A/D Corri • W/Spazio ×2 Salta • X Fuoco"
         },
         tvSignHintGamepad: {
-            tr: "🎮 Sol/D-Pad Koş • A Zıpla • X Ateş",
-            en: "🎮 Stick/D-Pad Run • A Jump • X Fire",
-            ko: "🎮 스틱/D패드 이동 • A 점프 • X 발사",
-            ja: "🎮 スティック移動 • A ジャンプ • X 攻撃",
-            zh: "🎮 摇杆/十字键移动 • A 跳跃 • X 发射",
-            ru: "🎮 Стик/D-Pad Бег • A Прыжок • X Огонь",
-            es: "🎮 Stick/Pad Correr • A Saltar • X Fuego",
-            fr: "🎮 Stick/Croix Courir • A Sauter • X Feu",
-            it: "🎮 Stick/D-Pad Corri • A Salta • X Fuoco"
+            tr: "🎮 Stick/D-Pad Koş • A ×2 Zıpla • X Ateş",
+            en: "🎮 Stick/D-Pad Run • A ×2 Jump • X Fire",
+            ko: "🎮 스틱/D패드 이동 • A ×2 점프 • X 발사",
+            ja: "🎮 スティック移動 • A ×2 跳ぶ • X 攻撃",
+            zh: "🎮 摇杆/十字键移动 • A ×2 跳跃 • X 发射",
+            ru: "🎮 Стик/D-Pad Бег • A ×2 Прыжок • X Огонь",
+            es: "🎮 Stick/Pad Correr • A ×2 Saltar • X Fuego",
+            fr: "🎮 Stick/Croix Courir • A ×2 Sauter • X Feu",
+            it: "🎮 Stick/D-Pad Corri • A ×2 Salta • X Fuoco"
         },
         tvOkJumpHint: {
             tr: "📺 Zıplamak için ▲ Yukarı tuşuna bas! [?] Blokları 🔥 Ateş verir",
@@ -2783,37 +2794,37 @@
                 it: "🎮 Gamepad • B: Salta • X: Spara"
             },
             tvSignHintGamepadSwapped: {
-                tr: "Sol Çubuk / D-Pad: Koş • B: Zıpla (Duvara Yön+B Tırman!) • X / RT: Ateş • L1 / R1: Yetenek",
-                en: "Left Stick / D-Pad: Move • B: Jump (Dir+B Wall Climb!) • X / RT: Shoot • L1 / R1: Power",
-                ko: "왼쪽 스틱 / 십자키: 이동 • B: 점프 (방향+B 벽 타기!) • X / RT: 발사 • L1 / R1: 스킬",
-                ja: "左スティック / 十字キー: 移動 • B: ジャンプ (方向+B 壁登り!) • X / RT: 射撃 • L1 / R1: スキル",
-                zh: "左摇杆 / 十字键: 移动 • B: 跳跃 (方向+B 爬墙!) • X / RT: 射击 • L1 / R1: 技能",
-                ru: "Стик / Крестовина: Бег • B: Прыжок (Напр+B Стена!) • X / RT: Огонь • L1 / R1: Навык",
-                es: "Stick Izq / Cruceta: Mover • B: Saltar (Dir+B Trepar!) • X / RT: Disparar • L1 / R1: Poder",
-                fr: "Stick / Croix : Bouger • B : Sauter (Dir+B Grimper !) • X / RT : Tir • L1 / R1 : Pouvoir",
-                it: "Stick / D-Pad: Muovi • B: Salta (Dir+B Scala!) • X / RT: Spara • L1 / R1: Potere"
+                tr: "🎮 Stick/D-Pad Koş • B ×2 Zıpla • X Ateş • L1/R1 Güç",
+                en: "🎮 Stick/D-Pad Run • B ×2 Jump • X Fire • L1/R1 Power",
+                ko: "🎮 스틱/D패드 이동 • B ×2 점프 • X 발사 • L1/R1 스킬",
+                ja: "🎮 スティック移動 • B ×2 跳ぶ • X 攻撃 • L1/R1 スキル",
+                zh: "🎮 摇杆/十字键移动 • B ×2 跳跃 • X 发射 • L1/R1 技能",
+                ru: "🎮 Стик/D-Pad Бег • B ×2 Прыжок • X Огонь • L1/R1 Навык",
+                es: "🎮 Stick/Pad Correr • B ×2 Saltar • X Fuego • L1/R1 Poder",
+                fr: "🎮 Stick/Croix Courir • B ×2 Sauter • X Feu • L1/R1 Pouvoir",
+                it: "🎮 Stick/D-Pad Corri • B ×2 Salta • X Fuoco • L1/R1 Potere"
             },
             hudPadLan: {
-                tr: "⚡ LAN",
-                en: "⚡ LAN",
-                ko: "⚡ LAN",
-                ja: "⚡ LAN",
-                zh: "⚡ 局域网",
-                ru: "⚡ LAN",
-                es: "⚡ LAN",
-                fr: "⚡ LAN",
-                it: "⚡ LAN"
+                tr: "🟢 Doğrudan",
+                en: "🟢 Direct",
+                ko: "🟢 직접",
+                ja: "🟢 直接",
+                zh: "🟢 直连",
+                ru: "🟢 Прямое",
+                es: "🟢 Directo",
+                fr: "🟢 Direct",
+                it: "🟢 Diretto"
             },
             hudPadRelay: {
-                tr: "☁️ Bulut",
-                en: "☁️ Relay",
-                ko: "☁️ 릴레이",
-                ja: "☁️ リレー",
-                zh: "☁️ 中继",
-                ru: "☁️ Реле",
-                es: "☁️ Relay",
-                fr: "☁️ Relais",
-                it: "☁️ Relay"
+                tr: "🟡 Uzaktan",
+                en: "🟡 Remote",
+                ko: "🟡 원격",
+                ja: "🟡 リモート",
+                zh: "🟡 远程",
+                ru: "🟡 Удалённо",
+                es: "🟡 Remoto",
+                fr: "🟡 Distant",
+                it: "🟡 Remoto"
             },
             btnAdBossPowerup: {
                 tr: "⚔️ BOSS GÜÇLENDİRME İLE TEKRAR DENE (+1 ♥ + 🛡 + %20 Hasar • Reklam)",
@@ -5023,7 +5034,7 @@ window.MARINEXT_TUTORIAL_DATA = {
                 "badge": "Zıplama & Duvar Sıçraması",
                 "icon": "🧗‍♂️",
                 "title": "Yüksek Zıplama & Duvardan Sekme",
-                "desc": "Ekranın sağ altındaki <strong>▲ Zıpla</strong> tuşuna basarak tuzakların üzerinden atlayın. Dik duvarlara tırmanmak için <em>duvara değer değmez tekrar zıplayın</em> (Duvardan Sekme / Wall Jump)!"
+                "desc": "Ekranın sağ altındaki <strong>▲ Zıpla</strong> tuşuna <strong>peş peşe 2 kez (▲ ×2)</strong> basarak havada daha yükseğe çıkın! Dik duvarlara tırmanmak için <em>duvara değer değmez tekrar zıplayın</em> (Duvardan Sekme)!"
             },
             {
                 "badge": "Gizemli Bloklar & Yetenekler",
@@ -5064,7 +5075,7 @@ window.MARINEXT_TUTORIAL_DATA = {
                 "badge": "Jump & Wall Bounce",
                 "icon": "🧗‍♂️",
                 "title": "High Jumps & Wall Bouncing",
-                "desc": "Tap the <strong>▲ Jump</strong> button to leap over hazards. When touching sheer walls, tap jump again immediately to perform a <em>Wall Jump</em>!"
+                "desc": "Tap <strong>▲ Jump twice in a row (▲ ×2)</strong> to double-jump higher over gaps and hazards! When touching sheer walls, tap jump again immediately to perform a <em>Wall Jump</em>!"
             },
             {
                 "badge": "Mystery Blocks & Power-ups",
@@ -5105,7 +5116,7 @@ window.MARINEXT_TUTORIAL_DATA = {
                 "badge": "점프 & 벽 타기",
                 "icon": "🧗‍♂️",
                 "title": "높은 점프 & 벽 점프 기술",
-                "desc": "화면 오른쪽 아래의 <strong>▲ 점프</strong> 버튼을 눌러 함정을 뛰어넘으세요. 벽에 닿았을 때 점프를 다시 누르면 <em>벽 차기 점프(Wall Jump)</em>가 발동합니다!"
+                "desc": "<strong>▲ 점프</strong> 버튼을 <strong>연속 2번(▲ ×2)</strong> 눌러 더 높이 이단 점프하세요! 벽에 닿았을 때 다시 누르면 <em>벽 차기 점프(Wall Jump)</em>가 발동합니다!"
             },
             {
                 "badge": "미스터리 블록 & 파워업",
@@ -5146,7 +5157,7 @@ window.MARINEXT_TUTORIAL_DATA = {
                 "badge": "ジャンプ＆壁キック",
                 "icon": "🧗‍♂️",
                 "title": "大ジャンプと壁蹴りアクション",
-                "desc": "画面右下の <strong>▲ ジャンプ</strong> でトラップを飛び越えます。壁に触れた瞬間に再度ジャンプを押すと<em>壁キック（Wall Jump）</em>が可能です！"
+                "desc": "<strong>▲ ジャンプ</strong> を<strong>2回続けて (▲ ×2)</strong> 押すと空中でさらに高く二段ジャンプできます！壁に触れた瞬間に再度押すと<em>壁キック（Wall Jump）</em>が可能です！"
             },
             {
                 "badge": "ハテナブロック＆パワーアップ",
@@ -5187,7 +5198,7 @@ window.MARINEXT_TUTORIAL_DATA = {
                 "badge": "跳跃与蹬墙跳",
                 "icon": "🧗‍♂️",
                 "title": "强力跳跃与蹬墙反弹",
-                "desc": "点击右下方的 <strong>▲ 跳跃</strong> 键跃过险境。碰到垂直墙壁时立刻再次按跳跃，即可施展<em>蹬墙跳 (Wall Jump)</em>！"
+                "desc": "连续点击两次 <strong>▲ 跳跃 (▲ ×2)</strong> 可在空中施展二段跳，跃上更高平台！碰到垂直墙壁时立刻再按跳跃，即可<em>蹬墙跳 (Wall Jump)</em>！"
             },
             {
                 "badge": "神秘问号砖块",
@@ -5228,7 +5239,7 @@ window.MARINEXT_TUTORIAL_DATA = {
                 "badge": "Прыжок и отскок от стены",
                 "icon": "🧗‍♂️",
                 "title": "Высокие прыжки и Wall Jump",
-                "desc": "Нажимайте <strong>▲ Прыжок</strong> для преодоления препятствий. Коснувшись стены, сразу нажмите прыжок повторно, чтобы совершить <em>отскок от стены (Wall Jump)</em>!"
+                "desc": "Нажмите <strong>▲ Прыжок дважды подряд (▲ ×2)</strong> для высокого двойного прыжка в воздухе! Коснувшись стены, сразу нажмите прыжок снова для <em>отскока (Wall Jump)</em>!"
             },
             {
                 "badge": "Блоки с вопросом [?]",
@@ -5269,7 +5280,7 @@ window.MARINEXT_TUTORIAL_DATA = {
                 "badge": "Salto e Rimbalzo a Parete",
                 "icon": "🧗‍♂️",
                 "title": "Grandi Salti e Wall Jump",
-                "desc": "Premi <strong>▲ Salta</strong> per superare le trappole. Quando tocchi un muro, salta di nuovo per eseguire un <em>Wall Jump</em>!"
+                "desc": "Premi <strong>▲ Salta due volte di fila (▲ ×2)</strong> per un doppio salto più alto in aria! Quando tocchi un muro, salta di nuovo per un <em>Wall Jump</em>!"
             },
             {
                 "badge": "Blocchi Misteriosi [?]",
@@ -5310,7 +5321,7 @@ window.MARINEXT_TUTORIAL_DATA = {
                 "badge": "Salto y Rebote en Paredes",
                 "icon": "🧗‍♂️",
                 "title": "Saltos Altos y Wall Jump",
-                "desc": "Toca <strong>▲ Salto</strong> para superar peligros. ¡Al tocar una pared vertical, presiona salto nuevamente para hacer un <em>Wall Jump</em>!"
+                "desc": "¡Toca <strong>▲ Salto dos veces seguidas (▲ ×2)</strong> para hacer un doble salto más alto en el aire! Al tocar una pared vertical, pulsa salto de nuevo para un <em>Wall Jump</em>."
             },
             {
                 "badge": "Bloques Sorpresa [?]",
@@ -5351,7 +5362,7 @@ window.MARINEXT_TUTORIAL_DATA = {
                 "badge": "Saut et Rebond Mural",
                 "icon": "🧗‍♂️",
                 "title": "Sauts et Wall Jump",
-                "desc": "Appuyez sur <strong>▲ Saut</strong> pour franchir les obstacles. En touchant un mur vertical, sautez à nouveau pour effectuer un <em>Wall Jump</em> !"
+                "desc": "Appuyez <strong>2 fois de suite sur ▲ Saut (▲ ×2)</strong> pour un double saut plus haut en l'air ! En touchant un mur vertical, sautez à nouveau pour un <em>Wall Jump</em> !"
             },
             {
                 "badge": "Blocs Mystères [?]",
@@ -5378,16 +5389,16 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             "desc": "TV kumandasının <strong>◀ Sol / ▶ Sağ</strong> yön tuşları, Bluetooth/USB gamepad yön/analog çubuğu veya kablosuz <strong>Telefon Oyun Kolu</strong> ile kahramanınızı yönlendirin."
         },
         {
-            "badge": "Zıplama & Duvar Sıçraması",
+            "badge": "Zıplama, Çift Zıplama & Duvar",
             "icon": "🧗‍♂️",
-            "title": "Yüksek Zıplama & Duvardan Sekme",
-            "desc": "TV kumandasında <strong>▲ Yukarı / OK</strong>, gamepad'de <strong>A</strong> veya Telefon Kolunda <strong>▲ Zıpla</strong> tuşuna basın. Dik duvara değer değmez tekrar zıplayarak yukarı tırmanın!"
+            "title": "Çift Zıplama (▲ ×2) & Duvardan Sekme",
+            "desc": "TV kumandasında <strong>▲ Yukarı</strong> (havada tekrar <strong>▲ ×2</strong> = daha yüksek!), gamepad'de <strong>A</strong> veya Telefon Kolunda <strong>▲ Zıpla</strong> tuşuna basın. Dik duvara değince tekrar zıplayarak tırmanın!"
         },
         {
-            "badge": "Gizemli Bloklar & Saldırı",
+            "badge": "Güçler, Ateş, Atılma & Darbe",
             "icon": "📦",
-            "title": "[?] Blokları & 🔥 Ateş Topu",
-            "desc": "Sarı <strong>[?]</strong> bloklarına alttan vurarak <strong>🔥 Ateş Topu</strong>, <strong>🛡️ Kalkan</strong> ve <strong>⚡ Hız</strong> kazanın. Ateş etmek için TV kumandasında <strong>OK / ▼</strong>, gamepad'de <strong>X / Y / B</strong> veya Telefon Kolunda <strong>🔥</strong> kullanın!"
+            "title": "[?] Blokları, OK Eylemi & ▼ Darbe",
+            "desc": "Sarı <strong>[?]</strong> bloklarından <strong>🔥 Ateş Topu</strong>, <strong>🛡️ Kalkan</strong> ve <strong>⚡ Hız</strong> kazanın. TV kumandasında <strong>OK</strong> Ateş/Atılma (BT'de uzun bas: Krono), <strong>▼</strong> ise Yere Çakma yapar. Gamepad: <strong>X</strong> Ateş • <strong>B</strong> Atılma • <strong>L1</strong> Darbe • <strong>Y</strong> Krono."
         }
     ],
     "en": [
@@ -5398,16 +5409,16 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             "desc": "Steer your hero with your TV remote's <strong>◀ Left / ▶ Right</strong> D-Pad, a Bluetooth/USB gamepad stick, or the wireless <strong>Phone Controller</strong>."
         },
         {
-            "badge": "Jump & Wall Bounce",
+            "badge": "Jump, Double Jump & Wall",
             "icon": "🧗‍♂️",
-            "title": "High Jumps & Wall Bouncing",
-            "desc": "Press <strong>▲ Up / OK</strong> on your TV remote, <strong>A</strong> on your gamepad, or <strong>▲ Jump</strong> on the Phone Controller. Tap jump again upon touching a wall to climb!"
+            "title": "Double Jump (▲ ×2) & Wall Bounce",
+            "desc": "Press <strong>▲ Up</strong> on your TV remote (<strong>▲ ×2</strong> mid-air to jump higher!), <strong>A</strong> on your gamepad, or <strong>▲ Jump</strong> on the Phone Controller. Tap jump again on a wall to climb!"
         },
         {
-            "badge": "Mystery Blocks & Attacks",
+            "badge": "Powers, Fire, Dash & Slam",
             "icon": "📦",
-            "title": "[?] Blocks & 🔥 Fireball",
-            "desc": "Hit yellow <strong>[?]</strong> blocks from below for <strong>🔥 Fireballs</strong>, <strong>🛡️ Shields</strong>, and <strong>⚡ Speed</strong>. Fire with TV remote <strong>OK / ▼</strong>, gamepad <strong>X / Y / B</strong>, or Phone Controller <strong>🔥</strong>!"
+            "title": "[?] Blocks, OK Action & ▼ Slam",
+            "desc": "Hit yellow <strong>[?]</strong> blocks for <strong>🔥 Fireballs</strong>, <strong>🛡️ Shields</strong>, and <strong>⚡ Speed</strong>. TV remote: <strong>OK</strong> fires/dashes (hold on BT for Chrono), <strong>▼</strong> Ground Slams. Gamepad: <strong>X</strong> Fire • <strong>B</strong> Dash • <strong>L1</strong> Slam • <strong>Y</strong> Chrono."
         }
     ],
     "ko": [
@@ -5418,16 +5429,16 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             "desc": "TV 리모컨의 <strong>◀ 왼쪽 / ▶ 오른쪽</strong> 방향 버튼, 블루투스/USB 게임패드 스틱 또는 무선 <strong>휴대폰 컨트롤러</strong>로 영웅을 이동하세요."
         },
         {
-            "badge": "점프 & 벽 점프",
+            "badge": "점프, 이단 점프 & 벽 점프",
             "icon": "🧗‍♂️",
-            "title": "높이 점프 & 벽 차기",
-            "desc": "TV 리모컨 <strong>▲ 위 / OK</strong>, 게임패드 <strong>A</strong> 또는 휴대폰 컨트롤러 <strong>▲</strong> 버튼으로 점프하세요. 벽에 닿자마자 한 번 더 누르면 벽을 타고 오릅니다!"
+            "title": "이단 점프 (▲ ×2) & 벽 차기",
+            "desc": "TV 리모컨 <strong>▲ 위</strong> (공중에서 한 번 더 <strong>▲ ×2</strong> = 더 높이!), 게임패드 <strong>A</strong> 또는 휴대폰 컨트롤러 <strong>▲</strong>로 점프하세요. 벽에 닿자마자 한 번 더 누르면 올라갑니다!"
         },
         {
-            "badge": "미스터리 블록 & 공격",
+            "badge": "파워업, 발사, 대시 & 찍기",
             "icon": "📦",
-            "title": "[?] 블록 & 🔥 파이어볼",
-            "desc": "노란색 <strong>[?]</strong> 블록을 아래에서 쳐서 <strong>🔥 파이어볼</strong>, <strong>🛡️ 실드</strong>, <strong>⚡ 스피드</strong>를 얻으세요. 발사는 TV 리모컨 <strong>OK / ▼</strong>, 게임패드 <strong>X / Y / B</strong> 또는 <strong>🔥</strong> 버튼입니다!"
+            "title": "[?] 블록, OK 액션 & ▼ 찍기",
+            "desc": "노란색 <strong>[?]</strong> 블록에서 <strong>🔥 파이어볼</strong>, <strong>🛡️ 실드</strong>, <strong>⚡ 스피드</strong>를 얻으세요. TV 리모컨: <strong>OK</strong> 발사/대시 (BT 길게: 시간 감속), <strong>▼</strong> 내려찍기. 게임패드: <strong>X</strong> 발사 • <strong>B</strong> 대시 • <strong>L1</strong> 찍기 • <strong>Y</strong> 감속."
         }
     ],
     "ja": [
@@ -5438,16 +5449,16 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             "desc": "TVリモコンの <strong>◀ 左 / ▶ 右</strong> 十字キー、Bluetooth/USBゲームパッドのスティック、またはワイヤレスの<strong>スマホコントローラー</strong>でキャラクターを操作できます。"
         },
         {
-            "badge": "ジャンプ & 壁キック",
+            "badge": "ジャンプ・二段ジャンプ・壁キック",
             "icon": "🧗‍♂️",
-            "title": "大ジャンプ & 壁キック",
-            "desc": "TVリモコンの <strong>▲ 上 / OK</strong>、ゲームパッドの <strong>A</strong>、またはスマホコントローラーの <strong>▲</strong> でジャンプ！壁に触れた瞬間に再度押すと壁を登れます。"
+            "title": "二段ジャンプ (▲ ×2) & 壁キック",
+            "desc": "TVリモコンの <strong>▲ 上</strong>（空中でもう一度 <strong>▲ ×2</strong> でさらに高く！）、ゲームパッドの <strong>A</strong>、スマホコントローラーの <strong>▲</strong> でジャンプ。壁に触れてすぐ再押しで登れます！"
         },
         {
-            "badge": "ハテナブロック & 攻撃",
+            "badge": "パワー・攻撃・ダッシュ・落下",
             "icon": "📦",
-            "title": "[?] ブロック & 🔥 ファイア攻撃",
-            "desc": "黄色の <strong>[?]</strong> ブロックを下から叩いて <strong>🔥 ファイア</strong>・<strong>🛡️ シールド</strong>・<strong>⚡ 加速</strong>を獲得！TVリモコンの <strong>OK / ▼</strong>、ゲームパッドの <strong>X / Y / B</strong>、または <strong>🔥</strong> で発射できます。"
+            "title": "[?] ブロック・OK 操作・▼ 急降下",
+            "desc": "黄色の <strong>[?]</strong> ブロックで <strong>🔥 ファイア</strong>・<strong>🛡️ シールド</strong>・<strong>⚡ 加速</strong>を獲得。TVリモコン: <strong>OK</strong> 攻撃/ダッシュ（BT長押しで時間減速）、<strong>▼</strong> 急降下。パッド: <strong>X</strong> 攻撃 • <strong>B</strong> ダッシュ • <strong>L1</strong> 落下 • <strong>Y</strong> 時間。"
         }
     ],
     "zh": [
@@ -5458,16 +5469,16 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             "desc": "使用电视遥控器 <strong>◀ 左 / ▶ 右</strong> 方向键、蓝牙/USB 游戏手柄摇杆，或无线<strong>手机手柄</strong>控制英雄移动。"
         },
         {
-            "badge": "跳跃与蹬墙跳",
+            "badge": "跳跃、二段跳与蹬墙跳",
             "icon": "🧗‍♂️",
-            "title": "高跳与蹬墙攀爬",
-            "desc": "按电视遥控器 <strong>▲ 上 / OK</strong>、手柄 <strong>A</strong> 键或手机手柄 <strong>▲</strong> 跳跃。贴近墙壁时再次点击跳跃即可完成蹬墙跳！"
+            "title": "二段跳 (▲ ×2) & 蹬墙攀爬",
+            "desc": "按电视遥控器 <strong>▲ 上</strong>（空中再按一次 <strong>▲ ×2</strong> 跳更高！）、手柄 <strong>A</strong> 键或手机手柄 <strong>▲</strong> 跳跃。贴墙时再次按跳即可攀爬！"
         },
         {
-            "badge": "神秘方块与攻击",
+            "badge": "道具、攻击、冲刺与猛击",
             "icon": "📦",
-            "title": "[?] 方块与 🔥 火球",
-            "desc": "从下方顶撞黄色 <strong>[?]</strong> 方块获取 <strong>🔥 火球</strong>、<strong>🛡️ 护盾</strong> 与 <strong>⚡ 极速</strong>。按遥控器 <strong>OK / ▼</strong>、手柄 <strong>X / Y / B</strong> 或 <strong>🔥</strong> 键发射火球！"
+            "title": "[?] 方块、OK 键与 ▼ 震地",
+            "desc": "撞击黄色 <strong>[?]</strong> 方块获取 <strong>🔥 火球</strong>、<strong>🛡️ 护盾</strong> 与 <strong>⚡ 极速</strong>。遥控器: <strong>OK</strong> 发射/冲刺（蓝牙长按减速），<strong>▼</strong> 震地猛击。手柄: <strong>X</strong> 火球 • <strong>B</strong> 冲刺 • <strong>L1</strong> 猛击 • <strong>Y</strong> 减速。"
         }
     ],
     "ru": [
@@ -5478,16 +5489,16 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             "desc": "Управляйте героем с помощью кнопок пульта <strong>◀ Влево / ▶ Вправо</strong>, стика Bluetooth/USB-геймпада или беспроводного <strong>Мобильного пульта</strong>."
         },
         {
-            "badge": "Прыжок и отскок от стены",
+            "badge": "Прыжок, двойной прыжок и стена",
             "icon": "🧗‍♂️",
-            "title": "Высокие прыжки и отскоки",
-            "desc": "Нажмите <strong>▲ Вверх / OK</strong> на ТВ-пульте, <strong>A</strong> на геймпаде или <strong>▲</strong> на мобильном пульте. Нажмите прыжок снова у стены, чтобы оттолкнуться!"
+            "title": "Двойной прыжок (▲ ×2) и Wall Jump",
+            "desc": "Нажмите <strong>▲ Вверх</strong> на ТВ-пульте (<strong>▲ ×2</strong> в воздухе — выше!), <strong>A</strong> на геймпаде или <strong>▲</strong> на мобильном пульте. Повторите прыжок у стены, чтобы взобраться!"
         },
         {
-            "badge": "Тайные блоки и атака",
+            "badge": "Бонусы, огонь, рывок и удар",
             "icon": "📦",
-            "title": "Блоки [?] и 🔥 Огненный шар",
-            "desc": "Ударьте жёлтый блок <strong>[?]</strong> снизу, чтобы получить <strong>🔥 Огненный шар</strong>, <strong>🛡️ Щит</strong> и <strong>⚡ Ускорение</strong>. Стреляйте кнопкой пульта <strong>OK / ▼</strong>, <strong>X / Y / B</strong> на геймпаде или <strong>🔥</strong>!"
+            "title": "Блоки [?], OK и ▼ Удар о землю",
+            "desc": "Бейте блоки <strong>[?]</strong> снизу за <strong>🔥 Огнём</strong>, <strong>🛡️ Щитом</strong> и <strong>⚡ Скоростью</strong>. ТВ-пульт: <strong>OK</strong> огонь/рывок (удерж. на BT — хроно), <strong>▼</strong> удар вниз. Геймпад: <strong>X</strong> огонь • <strong>B</strong> рывок • <strong>L1</strong> удар • <strong>Y</strong> хроно."
         }
     ],
     "it": [
@@ -5498,16 +5509,16 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             "desc": "Guida l'eroe con le frecce <strong>◀ Sinistra / ▶ Destra</strong> del telecomando TV, con lo stick del gamepad Bluetooth/USB o con il <strong>Controller Telefono</strong>."
         },
         {
-            "badge": "Salto & Rimbalzo sul Muro",
+            "badge": "Salto, Doppio Salto & Muro",
             "icon": "🧗‍♂️",
-            "title": "Salti Alti e Wall Jump",
-            "desc": "Premi <strong>▲ Su / OK</strong> sul telecomando, <strong>A</strong> sul gamepad o <strong>▲</strong> sul Controller Telefono. Tocca una parete e ripremi subito salto per arrampicarti!"
+            "title": "Doppio Salto (▲ ×2) e Wall Jump",
+            "desc": "Premi <strong>▲ Su</strong> sul telecomando (<strong>▲ ×2</strong> in aria per salire di più!), <strong>A</strong> sul gamepad o <strong>▲</strong> sul Controller Telefono. Tocca un muro e ripremi salto per arrampicarti!"
         },
         {
-            "badge": "Blocchi Misteriosi & Attacco",
+            "badge": "Poteri, Fuoco, Scatto & Schianto",
             "icon": "📦",
-            "title": "Blocchi [?] e 🔥 Palla di Fuoco",
-            "desc": "Colpisci dal basso i blocchi gialli <strong>[?]</strong> per ottenere <strong>🔥 Palle di Fuoco</strong>, <strong>🛡️ Scudi</strong> e <strong>⚡ Velocità</strong>. Spara con <strong>OK / ▼</strong> sul telecomando, <strong>X / Y / B</strong> sul gamepad o <strong>🔥</strong>!"
+            "title": "Blocchi [?], OK e ▼ Schianto",
+            "desc": "Colpisci i blocchi gialli <strong>[?]</strong> per <strong>🔥 Fuoco</strong>, <strong>🛡️ Scudo</strong> e <strong>⚡ Velocità</strong>. Telecomando: <strong>OK</strong> fuoco/scatto (tieni su BT per Crono), <strong>▼</strong> schianto. Gamepad: <strong>X</strong> Fuoco • <strong>B</strong> Scatto • <strong>L1</strong> Schianto • <strong>Y</strong> Crono."
         }
     ],
     "es": [
@@ -5518,16 +5529,16 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             "desc": "Controla a tu héroe con las flechas <strong>◀ Izquierda / ▶ Derecha</strong> del mando de TV, el stick de tu gamepad Bluetooth/USB o el <strong>Mando Móvil</strong>."
         },
         {
-            "badge": "Salto y Rebote en Pared",
+            "badge": "Salto, Doble Salto y Pared",
             "icon": "🧗‍♂️",
-            "title": "Saltos Altos y Wall Jump",
-            "desc": "Pulsa <strong>▲ Arriba / OK</strong> en el mando TV, <strong>A</strong> en el gamepad o <strong>▲</strong> en el Mando Móvil. ¡Al tocar una pared, vuelve a saltar para impulsarte arriba!"
+            "title": "Doble Salto (▲ ×2) y Wall Jump",
+            "desc": "Pulsa <strong>▲ Arriba</strong> en el mando TV (<strong>▲ ×2</strong> en el aire para subir más), <strong>A</strong> en el gamepad o <strong>▲</strong> en el Mando Móvil. ¡Toca una pared y salta otra vez para escalar!"
         },
         {
-            "badge": "Bloques [?] y Ataque",
+            "badge": "Poderes, Fuego, Impulso y Golpe",
             "icon": "📦",
-            "title": "Bloques [?] y 🔥 Bola de Fuego",
-            "desc": "Golpea los bloques amarillos <strong>[?]</strong> desde abajo para conseguir <strong>🔥 Bolas de Fuego</strong>, <strong>🛡️ Escudos</strong> y <strong>⚡ Velocidad</strong>. Dispara con <strong>OK / ▼</strong>, <strong>X / Y / B</strong> o <strong>🔥</strong>!"
+            "title": "Bloques [?], Acción OK y ▼ Golpe",
+            "desc": "Golpea bloques amarillos <strong>[?]</strong> para <strong>🔥 Fuego</strong>, <strong>🛡️ Escudo</strong> y <strong>⚡ Velocidad</strong>. Mando TV: <strong>OK</strong> fuego/impulso (mantén en BT para Crono), <strong>▼</strong> golpe al suelo. Gamepad: <strong>X</strong> Fuego • <strong>B</strong> Impulso • <strong>L1</strong> Golpe • <strong>Y</strong> Crono."
         }
     ],
     "fr": [
@@ -5538,16 +5549,16 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             "desc": "Dirigez votre héros avec les flèches <strong>◀ Gauche / ▶ Droite</strong> de la télécommande TV, le stick de votre manette Bluetooth/USB ou la <strong>Manette Mobile</strong>."
         },
         {
-            "badge": "Saut et Rebond Mural",
+            "badge": "Saut, Double Saut et Mur",
             "icon": "🧗‍♂️",
-            "title": "Sauts Hauts et Wall Jump",
-            "desc": "Appuyez sur <strong>▲ Haut / OK</strong> sur la télécommande, <strong>A</strong> sur la manette ou <strong>▲</strong> sur la Manette Mobile. Répétez le saut au contact d'un mur pour grimper !"
+            "title": "Double Saut (▲ ×2) et Wall Jump",
+            "desc": "Appuyez sur <strong>▲ Haut</strong> sur la télécommande (<strong>▲ ×2</strong> en l'air pour sauter plus haut !), <strong>A</strong> sur la manette ou <strong>▲</strong> sur la Manette Mobile. Répétez le saut au mur pour grimper !"
         },
         {
-            "badge": "Blocs Mystères [?] & Attaque",
+            "badge": "Pouvoirs, Feu, Dash & Frappe",
             "icon": "📦",
-            "title": "Blocs [?] et 🔥 Boule de Feu",
-            "desc": "Frappez les blocs jaunes <strong>[?]</strong> par-dessous pour obtenir <strong>🔥 Boules de Feu</strong>, <strong>🛡️ Boucliers</strong> et <strong>⚡ Vitesse</strong>. Tirez avec <strong>OK / ▼</strong>, <strong>X / Y / B</strong> ou <strong>🔥</strong> !"
+            "title": "Blocs [?], Action OK & ▼ Frappe",
+            "desc": "Frappez les blocs jaunes <strong>[?]</strong> pour <strong>🔥 Feu</strong>, <strong>🛡️ Bouclier</strong> et <strong>⚡ Vitesse</strong>. Télécommande : <strong>OK</strong> feu/dash (maintien BT : Chrono), <strong>▼</strong> frappe au sol. Manette : <strong>X</strong> Feu • <strong>B</strong> Dash • <strong>L1</strong> Frappe • <strong>Y</strong> Chrono."
         }
     ]
 };
@@ -8167,123 +8178,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.20" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.25" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🎮 v1.8.24 — İlk Açılış Sırası, Harita Dönüşü & 9 Dil Tam Uyumu",
-        "subtitle": "Telefonlarda parmak ölçüne göre canlı tuş büyütme rehberi eklendi; 2. Bölüm, yeraltı mağaraları ve 200 bölümde performans ile Telefon Kolu tepkisi pürüzsüzleştirildi!",
+        "title": "🚀 v1.8.25 — Akıllı TV Kumandası, Çift Zıplama & Sade Güven",
+        "subtitle": "Kızılötesi ve Bluetooth TV kumandalarında daha adil köprüler, yumuşak iniş, tüm cihazlarda çift zıplama (▲ ×2) rehberi ve daha anlaşılır Telefon Oyun Kolu!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🖐️", "title": "1. Bölüm Sahneli Kalibrasyon & Kesintisiz Harita Dönüşü", "desc": "Telefonlarda tuş boyutunu 1. Bölüm üzerinde kaydeder kaydetmez harita menüsüne sorunsuz dönüş garantilendi." },
-            { "icon": "⚡", "title": "2. Bölüm & 200 Bölümde Sıfır Kayıplı 60 FPS", "desc": "2. Bölüm mağaraları, parlak zümrütler, sarkan sarkıtlar ve gizli odalarda kare düşüşleri görüntü netliği hiç azalmadan temizlendi." },
-            { "icon": "📱", "title": "Ultra Kararlı Telefon Oyun Kolu (3–5 ms)", "desc": "Aynı Wi-Fi üzerinde Telefon Kolu ile TV bağlantısında gereksiz uyarı titremeleri kaldırıldı; tepki süresi 3–5 ms bandında sabit akıyor." },
-            { "icon": "⚔️", "title": "Canlı Kahramanlar & Keskin Boss Arenaları", "desc": "Özel pelerinli kahraman efektleri, düşman animasyonları ve yoğun Boss sahneleri tüm dünyalarda daha yüksek hızla çiziliyor." },
-            { "icon": "🌍", "title": "İlk Açılışta Cihaz Dili Onayı & Sıralı Kurulum", "desc": "Oyun açılışında önce cihaz diliniz seçili gelir; onay sonrası Kullanım Şartları ve ardından telefon tuş boyutu ayarı sunulur." },
+            { "icon": "📺", "title": "IR & BT TV Kumandasında Çok Daha Rahat Geçişler", "desc": "Çöken köprülerde ek tepki süresi, dar platformlara yumuşak iniş ve tek dokunuşta istem dışı fırlamayı önleyen daha dengeli zıplama desteği eklendi." },
+            { "icon": "▲", "title": "Tüm Cihazlarda Çift Zıplama (▲ ×2) Rehberi", "desc": "1. Bölüm konuşma balonuna ve tabelalara çift zıplama göstergesi eklendi; TV başlangıç kılavuzundaki tuş anlatımları gerçek eşlemeyle güncellendi." },
+            { "icon": "📱", "title": "Telefon Oyun Kolunda Sade & Güven Veren Bilgilendirme", "desc": "Teknik terimler kaldırıldı: uygulama indirmez, hesap/şifre istemez ve PIN ile kamera izni bile gerekmez; bağlantılar artık 'Doğrudan Wi-Fi' veya 'Uzaktan' görünür." },
+            { "icon": "🌉", "title": "137 Çöken Köprülü & Hareketli Platformlu Bölüm İyileşti", "desc": "Bölüm 2, 8 ve 11+ dahil tüm macera dünyalarında köprüler ve hareketli platformlar TV kumandasıyla çok daha öngörülebilir algılanır." },
+            { "icon": "🎮", "title": "Diğer Tüm Kontrollerde Sıfır Değişiklik & 9 Dil Uyumu", "desc": "Gamepad, Telefon Kolu, Dokunmatik ve Klavye hissiyatı korunurken tüm yeni rehber ve bilgilendirmeler 9 dilde eksiksiz eşitlendi." }
         ]
     },
     "en": {
-        "title": "🎮 v1.8.24 — Guided Startup Flow, Instant Map Return & 9-Language Polish",
-        "subtitle": "Calibrate on-screen phone buttons live to fit your hands, enjoy crisp 60 FPS in Stage 2 caves & all 200 stages, and rock-solid Phone Controller play!",
+        "title": "🚀 v1.8.25 — Smarter TV Remote, Double Jump & Clear Trust",
+        "subtitle": "Fairer crumble bridges and softer landings on IR/BT TV remotes, universal double-jump (▲ ×2) guidance on every device, and simpler Phone Controller pairing!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🖐️", "title": "Live Stage 1 Calibration & Seamless Map Return", "desc": "Fixed a phone transition issue so saving your touch button size returns cleanly to the interactive World Map every time." },
-            { "icon": "⚡", "title": "Stage 2 & All 200 Stages at Smooth 60 FPS", "desc": "Underground chambers, glowing emeralds, hanging stalactites, and coins render with full sharpness and zero stutter drops." },
-            { "icon": "📱", "title": "Steady 3–5 ms Phone Controller Sync", "desc": "Removed false latency spike alerts on Wi-Fi so your phone gamepad stays snappy and dependable on Android TV." },
-            { "icon": "⚔️", "title": "Crisp Heroes & Fast Boss Arenas", "desc": "Hero cape glows, creature animations, and intense Boss encounters flow seamlessly across all worlds." },
-            { "icon": "🌍", "title": "Language First Onboarding & Zero Leaks", "desc": "First launch auto-selects your device language to confirm, followed by Terms & Privacy and live phone touch button sizing across all 9 languages." },
+            { "icon": "📺", "title": "Smoother IR & BT TV Remote Platforming", "desc": "Added extra crumble-bridge reaction time, gentle landing braking on narrow ledges, and tighter jump timing so quick taps stay predictable." },
+            { "icon": "▲", "title": "Universal Double Jump (▲ ×2) Guide", "desc": "Level 1 signs and speech balloons now teach double-jumping (▲ ×2) on all 5 input types, and the TV guide reflects actual OK/▼ controls." },
+            { "icon": "📱", "title": "Plain, Honest Phone Controller Messaging", "desc": "Replaced technical terms with clear reassurance: no app download, no account/password, no browser permissions (no camera needed with PIN)." },
+            { "icon": "🌉", "title": "Improved Detection Across 137 Bridge Stages", "desc": "Crumble bridges and moving platforms across Stages 2, 8, and 11+ are now recognized accurately during TV remote landings." },
+            { "icon": "🎮", "title": "Zero Regression on Other Controls & 9 Languages", "desc": "Gamepad, Phone Controller, Touch, and Keyboard physics stay untouched while every new tip ships cleanly in all 9 languages." }
         ]
     },
     "ko": {
-        "title": "🎮 v1.8.24 — 첫 실행 언어 확인, 부드러운 맵 복귀 & 9개 언어 완성",
-        "subtitle": "손 크기에 맞춰 터치 버튼을 실시간으로 키우고, 2단계 지하 동굴과 전 구간 60 FPS·초안정 스마트폰 패드 응답을 즐기세요!",
+        "title": "🚀 v1.8.25 — 더 쉬워진 TV 리모컨, 이단 점프 & 간편한 연결 안내",
+        "subtitle": "IR/블루투스 TV 리모컨의 무너지는 다리 여유 시간과 부드러운 착지, 모든 기기 이단 점프(▲ ×2) 안내, 쉬워진 휴대폰 컨트롤러 문구!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🖐️", "title": "1스테이지 버튼 설정 후 완벽한 맵 복귀", "desc": "휴대폰에서 버튼 크기를 저장한 뒤 월드 맵 화면으로 즉시 깔끔하게 돌아가도록 개선했습니다." },
-            { "icon": "⚡", "title": "2단계 & 전 200스테이지 화질 유지 60 FPS", "desc": "지하 동굴, 빛나는 에메랄드, 종유석, 코인 연출이 선명한 화질을 유지한 채 끊김 없이 작동합니다." },
-            { "icon": "📱", "title": "안정적인 3~5 ms 스마트폰 패드 연결", "desc": "Wi-Fi 연결 중 불필요한 지연 경고를 없애 Android TV와의 조작 반응이 한층 매끄러워졌습니다." },
-            { "icon": "⚔️", "title": "화려한 영웅 효과 & 쾌적한 보스전", "desc": "망토 이펙트, 몬스터 동작, 박진감 넘치는 보스 무대가 모든 월드에서 한결 가볍게 실행됩니다." },
-            { "icon": "🌍", "title": "언어 확인 우선 시작 & 9개 언어 정밀 적용", "desc": "첫 실행 시 기기 언어가 자동 선택된 화면으로 시작해 약관 동의, 터치 크기 설정 순서로 매끄럽게 이어집니다." },
+            { "icon": "📺", "title": "IR·BT TV 리모컨 조작 안정화", "desc": "무너지는 다리 여유 시간 추가, 좁은 발판 착지 감속 및 점프 타이밍 개선으로 리모컨 조작이 훨씬 쉬워졌습니다." },
+            { "icon": "▲", "title": "전 기기 이단 점프(▲ ×2) 가이드", "desc": "1스테이지 말풍선·표지판과 TV 조작 안내에 이단 점프(▲ ×2)와 실제 OK/▼ 기능을 정확히 반영했습니다." },
+            { "icon": "📱", "title": "누구나 이해하는 휴대폰 컨트롤러 안내", "desc": "복잡한 용어를 빼고 앱 설치·계정·권한 불필요(PIN 사용 시 카메라 불필요) 안내와 '직접 Wi-Fi / 원격' 표시로 바꿨습니다." },
+            { "icon": "🌉", "title": "137개 다리 스테이지 인식 개선", "desc": "2·8·11단계 이상에서 무너지는 다리와 이동 발판 착지 판정이 정확히 작동합니다." },
+            { "icon": "🎮", "title": "기존 컨트롤 유지 & 9개 언어 통일", "desc": "게임패드·터치·키보드 조작감은 그대로 유지하며 모든 신규 안내를 9개 언어로 완성했습니다." }
         ]
     },
     "ja": {
-        "title": "🎮 v1.8.24 — 言語優先オンボーディング＆マップ復帰修正",
-        "subtitle": "スマホ画面の操作ボタンを指に合うサイズへその場で調整！ステージ2の地下室も全200ステージも高画質のまま超滑らかになりました。",
+        "title": "🚀 v1.8.25 — 快適なTVリモコン・二段ジャンプ案内・わかりやすい接続",
+        "subtitle": "赤外線/Bluetoothリモコンで崩れる橋が渡りやすくなり、全機種で二段ジャンプ(▲ ×2)ガイドと安心のスマホ接続表示を追加！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🖐️", "title": "ステージ1調整後のマップ復帰を確実化", "desc": "スマホでボタンサイズを保存したあと、確実にワールドマップへ戻るよう遷移を修正しました。" },
-            { "icon": "⚡", "title": "ステージ2＆全200ステージ高精細60FPS", "desc": "地下空間、輝くエメラルド、鍾乳石、コイン描画の美しさを保ったまま処理落ちを解消しました。" },
-            { "icon": "📱", "title": "安定3〜5msのスマホパッド連携", "desc": "Wi-Fi接続時の一時的な遅延警告を抑え、Android TVでのスマホ操作がより快適で安定しました。" },
-            { "icon": "⚔️", "title": "滑らかなヒーロー演出＆ボス戦", "desc": "マントの光や敵のモーション、白熱のボスバトルがすべてのワールドでさらに軽快に動作します。" },
-            { "icon": "🌍", "title": "初回起動フローと9言語表示を完全統一", "desc": "初回起動時は端末言語を自動選択した言語確認から始まり、利用規約・タッチ調整へと順に進みます。" },
+            { "icon": "📺", "title": "IR/BT TVリモコンでの操作が大幅に快適に", "desc": "崩れる橋の猶予時間追加、狭い足場での着地減速、不意の横飛びを抑えるジャンプ判定で遊びやすくなりました。" },
+            { "icon": "▲", "title": "全デバイス対応の二段ジャンプ(▲ ×2)案内", "desc": "ステージ1の吹き出しと看板で二段ジャンプを案内し、TV操作ガイドのOK/▼説明も実際の操作に修正しました。" },
+            { "icon": "📱", "title": "専門用語をなくした安心のスマホ接続表示", "desc": "アプリ不要・アカウント不要・許可不要（PINならカメラも不要）と分かりやすく表示し、「直接Wi-Fi／リモート」に簡素化。" },
+            { "icon": "🌉", "title": "崩れる橋137ステージの着地判定を改善", "desc": "ステージ2・8・11以降を含む多くの足場でTVリモコン時の着地が安定しました。" },
+            { "icon": "🎮", "title": "他の操作系はそのまま＆9言語完全対応", "desc": "ゲームパッド・タッチ・キーボードの手触りを保ちつつ、新しい案内を全9言語で統一しました。" }
         ]
     },
     "zh": {
-        "title": "🎮 v1.8.24 — 新手引导顺序升级、地图顺畅返回与 9 语言全覆盖",
-        "subtitle": "手机玩家可在开玩前实时调节触控按键大小；第 2 关地下洞穴与全 200 关保持高清画质并大幅提升手机手柄稳定性！",
+        "title": "🚀 v1.8.25 — 更稳的电视遥控、二段跳指引与透明信任说明",
+        "subtitle": "红外与蓝牙电视遥控器过桥更从容，全设备加入二段跳 (▲ ×2) 提示，手机手柄页面更直观易懂！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🖐️", "title": "实景按键校准后稳定返回地图", "desc": "修复手机端保存按键大小后地图显示异常的问题，保存即顺滑返回主地图并保持 100%–155% 手感。" },
-            { "icon": "⚡", "title": "第 2 关与全 200 关高清 60 帧", "desc": "地下密室、发光绿宝石、钟乳石与金币特效在保持 100% 锐利画质的同时彻底告别卡顿。" },
-            { "icon": "📱", "title": "稳如 3–5 ms 的手机遥控手柄体验", "desc": "优化局域网延迟提示判断，消除误报闪烁，让手机手柄操控 Android TV 更顺畅跟手。" },
-            { "icon": "⚔️", "title": "炫酷英雄特效与丝滑 Boss 战", "desc": "英雄披风、敌人动画与高密度 Boss 战场在各大世界中的表现更加轻快流畅。" },
-            { "icon": "🌍", "title": "语言优先确认与全 9 种语言零混杂", "desc": "首次启动自动选中设备语言，确认后再进入隐私条款与按键大小调节，全界面文本纯正统一。" },
+            { "icon": "📺", "title": "红外/蓝牙电视遥控操控更友好", "desc": "增加崩塌桥缓冲时间、窄平台着陆轻减速，并优化原地起跳避免误冲。" },
+            { "icon": "▲", "title": "全设备通用二段跳 (▲ ×2) 教学", "desc": "第1关气泡和路牌新增二段跳提示，并修正了电视指南中的 OK/▼ 实际按键说明。" },
+            { "icon": "📱", "title": "清晰直白的手机手柄安心提示", "desc": "去除技术术语，直白说明无需下载应用、无需账号密码、无需浏览器权限（输码连相机也不需要）。" },
+            { "icon": "🌉", "title": "优化 137 个崩塌桥关卡判定", "desc": "修复第 2、8 及 11+ 关崩塌桥识别，电视遥控落点更稳。" },
+            { "icon": "🎮", "title": "其他操作零改动 & 9 语言统一", "desc": "手柄、触控与键盘手感保持不变，全部新提示同步支持 9 种语言。" }
         ]
     },
     "ru": {
-        "title": "🎮 v1.8.24 — Выбор языка при старте, возврат на карту и 9 языков",
-        "subtitle": "Настройте размер сенсорных кнопок прямо на экране телефона! Уровень 2, пещеры и все 200 уровней стали сверхплавными без потери качества.",
+        "title": "🚀 v1.8.25 — Удобный ТВ-пульт, двойной прыжок и понятные подсказки",
+        "subtitle": "Комфортные мосты и мягкое приземление на IR/BT пультах, обучение двойному прыжку (▲ ×2) на всех устройствах и понятный текст для смартфон-пульта!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🖐️", "title": "Надёжный возврат на карту после калибровки", "desc": "Исправлен переход на смартфоне: после сохранения размера кнопок экран сразу и чисто возвращается к карте уровней." },
-            { "icon": "⚡", "title": "Стабильные 60 FPS на 2-м и всех 200 уровнях", "desc": "Подземные залы, сияющие изумруды, сталактиты и монеты рисуются чётко и плавно без единой просадки." },
-            { "icon": "📱", "title": "Ровный отклик смартфон-контроллера (3–5 мс)", "desc": "Убраны лишние скачки предупреждений по Wi-Fi для максимально стабильного управления Android TV с телефона." },
-            { "icon": "⚔️", "title": "Быстрые герои и динамичные битвы с боссами", "desc": "Эффекты плащей, анимации врагов и насыщенные арены боссов работают заметно быстрее во всех мирах." },
-            { "icon": "🌍", "title": "Старт с языка устройства и чистота 9 языков", "desc": "При первом запуске сразу предлагается язык вашего телефона, затем правила и калибровка кнопок — без смешения языков." },
+            { "icon": "📺", "title": "Удобнее играть с ИК- и BT-пульта ТВ", "desc": "Добавлен запас времени на разрушающихся мостах, мягкое торможение при посадке и более предсказуемые прыжки." },
+            { "icon": "▲", "title": "Обучение двойному прыжку (▲ ×2) везде", "desc": "Подсказки 1-го уровня и таблички показывают двойной прыжок на всех 5 типах управления, а справка ТВ исправлена." },
+            { "icon": "📱", "title": "Простые и честные подписи для мобильного пульта", "desc": "Убраны сложные термины: без установки, без аккаунта и без разрешений (с PIN камера тоже не нужна)." },
+            { "icon": "🌉", "title": "Точное распознавание 137 уровней с мостами", "desc": "Разрушающиеся мосты и движущиеся платформы на уровнях 2, 8 и 11+ стали намного надёжнее." },
+            { "icon": "🎮", "title": "Другие контроллеры без изменений и 9 языков", "desc": "Геймпад, тач и клавиатура сохранили прежний отклик, все тексты обновлены на 9 языках." }
         ]
     },
     "it": {
-        "title": "🎮 v1.8.24 — Avvio Guidato con Lingua, Ritorno Mappa e 9 Lingue",
-        "subtitle": "Regola subito i tasti touch del telefono in base alle tue dita, goditi il Livello 2 e tutti i 200 livelli a 60 FPS nitidi e una sincronia impeccabile!",
+        "title": "🚀 v1.8.25 — Telecomando TV più facile, Doppio Salto e Messaggi Chiari",
+        "subtitle": "Ponti friabili più generosi e atterraggio morbido su telecomandi IR/BT, guida doppio salto (▲ ×2) ovunque e abbinamento telefono più chiaro!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🖐️", "title": "Ritorno Immediato alla Mappa dopo il Salvataggio", "desc": "Risolto il problema su smartphone: salvando la dimensione dei tasti si torna subito in modo pulito alla mappa dei mondi." },
-            { "icon": "⚡", "title": "Livello 2 e Tutti i 200 Livelli a 60 FPS Nitidi", "desc": "Camere sotterranee, smeraldi brillanti, stalattiti e monete scorrono fluidissimi senza alcun calo di qualità." },
-            { "icon": "📱", "title": "Controller Telefono Stabile sui 3–5 ms", "desc": "Eliminati i falsi avvisi di latenza su Wi-Fi per un controllo scattante e affidabile su Android TV." },
-            { "icon": "⚔️", "title": "Eroi Brillanti e Arene Boss Reattive", "desc": "Effetti dei mantelli, animazioni dei nemici e combattimenti Boss intensi ora girano con leggerezza ovunque." },
-            { "icon": "🌍", "title": "Conferma Lingua al Primo Avvio e Zero Sconfinamenti", "desc": "All'avvio trovi già selezionata la lingua del tuo dispositivo, seguita da Termini e calibrazione tasti in 9 lingue pure." },
+            { "icon": "📺", "title": "Esperienza IR & BT TV molto più fluida", "desc": "Più tempo sui ponti che crollano, frenata dolce in atterraggio sulle piattaforme strette e salti più prevedibili." },
+            { "icon": "▲", "title": "Guida al Doppio Salto (▲ ×2) su tutti i dispositivi", "desc": "Cartelli e fumetti del Livello 1 insegnano il doppio salto e la guida TV mostra ora i veri tasti OK/▼." },
+            { "icon": "📱", "title": "Avvisi semplici e trasparenti per il Pad Telefono", "desc": "Via i termini tecnici: nessuna app, nessun account, nessun permesso (con PIN non serve nemmeno la fotocamera)." },
+            { "icon": "🌉", "title": "Migliore rilevamento su 137 livelli con ponti", "desc": "I ponti friabili e le piattaforme mobili nei livelli 2, 8 e 11+ vengono ora riconosciuti con precisione." },
+            { "icon": "🎮", "title": "Altri comandi invariati e 9 lingue complete", "desc": "Gamepad, Touch e Tastiera restano invariati; tutti i nuovi testi sono tradotti nelle 9 lingue." }
         ]
     },
     "es": {
-        "title": "🎮 v1.8.24 — Inicio con Idioma, Regreso al Mapa y 9 Idiomas Puros",
-        "subtitle": "Ajusta el tamaño de los botones táctiles en tu teléfono al instante y disfruta del Nivel 2 y los 200 niveles a 60 FPS sin perder nitidez!",
+        "title": "🚀 v1.8.25 — Mando TV más cómodo, Doble Salto y Confianza Clara",
+        "subtitle": "Puentes más justos y aterrizajes suaves en mandos IR/BT, guía universal de doble salto (▲ ×2) y textos simples en el mando del teléfono.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🖐️", "title": "Regreso Limpio al Mapa tras Ajustar Botones", "desc": "Corregido el cambio de pantalla en teléfonos: al guardar el tamaño de tus botones vuelves al mapa de mundos sin fallos." },
-            { "icon": "⚡", "title": "Nivel 2 y los 200 Niveles a 60 FPS Puros", "desc": "Salas subterráneas, esmeraldas brillantes, estalactitas y monedas se muestran súper fluidas conservando toda la definición." },
-            { "icon": "📱", "title": "Mando del Teléfono Firme en 3–5 ms", "desc": "Quitamos las alertas falsas de latencia por Wi-Fi para ofrecer una respuesta sólida y continua en Android TV." },
-            { "icon": "⚔️", "title": "Héroes Ágiles y Combates Contra Jefes", "desc": "Capas especiales, animaciones de enemigos y arenas de Jefes se dibujan con gran rapidez en cada mundo." },
-            { "icon": "🌍", "title": "Selección Inicial de Idioma y 9 Idiomas Completos", "desc": "Al abrir por primera vez aparece tu idioma detectado para confirmarlo, luego los Términos y el ajuste táctil sin mezclas." },
+            { "icon": "📺", "title": "Control mucho más cómodo en Mandos IR y BT", "desc": "Más tiempo en puentes que se rompen, frenado suave al aterrizar y saltos más predecibles en toques cortos." },
+            { "icon": "▲", "title": "Guía de Doble Salto (▲ ×2) en todos los dispositivos", "desc": "Los carteles y globos del Nivel 1 muestran el doble salto y la guía TV refleja los controles reales OK/▼." },
+            { "icon": "📱", "title": "Mensajes claros y honestos en el Mando Móvil", "desc": "Sin jerga técnica: sin descargas, sin cuenta ni permisos (con PIN ni siquiera necesitas cámara)." },
+            { "icon": "🌉", "title": "Detección mejorada en 137 niveles con puentes", "desc": "Puentes frágiles y plataformas móviles en niveles 2, 8 y 11+ ahora se detectan correctamente." },
+            { "icon": "🎮", "title": "Sin cambios en otros mandos y 9 idiomas listos", "desc": "Gamepad, Táctil y Teclado conservan su respuesta original; todos los textos nuevos están en 9 idiomas." }
         ]
     },
     "fr": {
-        "title": "🎮 v1.8.24 — Démarrage par Langue, Retour Carte & 9 Langues Pures",
-        "subtitle": "Adaptez en direct la taille des boutons sur votre téléphone et profitez du Niveau 2 et des 200 niveaux à 60 FPS nets sans aucune perte visuelle !",
+        "title": "🚀 v1.8.25 — Télécommande TV plus simple, Double Saut & Clarté",
+        "subtitle": "Ponts fragiles plus tolérants et atterrissage doux sur télécommandes IR/BT, guide double saut (▲ ×2) universel et texte clair pour la manette mobile !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🖐️", "title": "Retour Fluide vers la Carte après Calibrage", "desc": "Correction d'écran sur mobile : enregistrer la taille des touches ramène instantanément et proprement sur la carte des mondes." },
-            { "icon": "⚡", "title": "Niveau 2 & 200 Niveaux à 60 FPS Constants", "desc": "Salles souterraines, émeraudes brillantes, stalactites et pièces restent parfaitement fluides et nettes à 100%." },
-            { "icon": "📱", "title": "Manette Téléphone Stable à 3–5 ms", "desc": "Suppression des alertes Wi-Fi intempestives pour un pilotage réactif et régulier sur Android TV." },
-            { "icon": "⚔️", "title": "Héros Dynamiques & Combats de Boss Fluides", "desc": "Effets de cape, animations ennemies et arènes de Boss gagnent encore en réactivité dans tous les mondes." },
-            { "icon": "🌍", "title": "Choix de Langue en Premier & 9 Langues Cohérentes", "desc": "Au premier lancement, votre langue détectée est présélectionnée avant les Conditions puis le calibrage des touches." },
+            { "icon": "📺", "title": "Confort accru sur télécommandes IR & BT", "desc": "Temps supplémentaire sur les ponts qui s'effondrent, freinage doux à l'atterrissage et sauts plus prévisibles." },
+            { "icon": "▲", "title": "Guide Double Saut (▲ ×2) sur tous les appareils", "desc": "Les bulles et panneaux du Niveau 1 expliquent le double saut et le guide TV affiche les vraies touches OK/▼." },
+            { "icon": "📱", "title": "Message simple et rassurant pour la Manette Mobile", "desc": "Fini le jargon technique : sans téléchargement, sans compte ni autorisation (avec le code PIN, même pas de caméra)." },
+            { "icon": "🌉", "title": "Détection corrigée sur 137 niveaux à ponts", "desc": "Ponts fragiles et plateformes mobiles des niveaux 2, 8 et 11+ sont mieux reconnus sur télécommande TV." },
+            { "icon": "🎮", "title": "Autres contrôles inchangés & 9 langues alignées", "desc": "Manette, Tactile et Clavier restent intacts tandis que tous les nouveaux textes sont alignés en 9 langues." }
         ]
     }
 };
