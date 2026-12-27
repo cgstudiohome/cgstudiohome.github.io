@@ -1032,8 +1032,8 @@ function createLevelData(levelIndex) {
         case 0: {
             // BÖLÜM 1 (KOLAY): Geniş platformlar, lav yok, sadece 2 yavaş Slime, kolay öğrenme
             addGround(0, 12, 22, 5);
-            signs.push({ x: 200, y: 12 * TILE_SIZE - 55, text: "Bölüm 1 (Kolay): A/D Koş | W/Boşluk Hızlı Zıpla" });
-            signs.push({ x: 375, y: 12 * TILE_SIZE - 55, text: "[?] Bloklarına Alttan Vur -> Ateş Topu & Kalkan!" });
+            signs.push({ x: 185, y: 12 * TILE_SIZE - 55, text: "Bölüm 1 (Kolay): A/D Koş | W/Boşluk Hızlı Zıpla" });
+            signs.push({ x: 525, y: 12 * TILE_SIZE - 55, text: "[?] Bloklarına Alttan Vur -> Ateş Topu & Kalkan!" });
 
             mysteryBlocks.push({ x: 9 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: 'fire' });
             mysteryBlocks.push({ x: 10 * TILE_SIZE, y: 8.5 * TILE_SIZE, content: 'coins' });
@@ -1052,19 +1052,19 @@ function createLevelData(levelIndex) {
 
             // Checkpoint 1 + Easy Wall Jump
             addGround(40, 12, 26, 5);
-            checkpoints.push({ x: 41.5 * TILE_SIZE, y: 12 * TILE_SIZE - 64 });
-            signs.push({ x: 46.1 * TILE_SIZE, y: 12 * TILE_SIZE - 55, text: "Duvara Zıpla -> Duvardan Sek! (Wall Jump)" });
+            checkpoints.push({ x: 40.6 * TILE_SIZE, y: 12 * TILE_SIZE - 64 });
+            signs.push({ x: 45.2 * TILE_SIZE, y: 12 * TILE_SIZE - 55, text: "Duvara Zıpla -> Duvardan Sek! (Wall Jump)" });
 
             addGround(47, 5, 2, 7, 'wall');
-            addGround(42.8, 9.6, 2.4, 0.7, 'platform');
-            addGround(44.4, 7.3, 1.9, 0.7, 'platform');
-            coins.push({ x: 44.9 * TILE_SIZE, y: 7.6 * TILE_SIZE, type: 'coin' });
-            coins.push({ x: 46.1 * TILE_SIZE, y: 6.2 * TILE_SIZE, type: 'coin' });
+            addGround(41.6, 9.7, 2.0, 0.7, 'platform');
+            addGround(42.9, 7.4, 1.8, 0.7, 'platform');
+            coins.push({ x: 43.8 * TILE_SIZE, y: 6.4 * TILE_SIZE, type: 'coin' });
+            coins.push({ x: 45.6 * TILE_SIZE, y: 5.5 * TILE_SIZE, type: 'coin' });
             addGround(52, 4, 2, 6, 'wall');
             for (let i = 0; i < 4; i++) {
                 coins.push({ x: 50.5 * TILE_SIZE, y: (9 - i * 1.2) * TILE_SIZE, type: 'coin' });
             }
-            coins.push({ x: 45 * TILE_SIZE, y: 11.1 * TILE_SIZE, type: 'emerald' });
+            coins.push({ x: 45.5 * TILE_SIZE, y: 11.1 * TILE_SIZE, type: 'emerald' });
 
             coins.push({ x: 60 * TILE_SIZE, y: 11.1 * TILE_SIZE, type: 'emerald' });
 
