@@ -11,8 +11,9 @@
     const GAMEPAD_ACTION_KEYS = ["jump", "fire", "dash", "slam", "slow"];
     const DEFAULT_GAMEPAD_MAP = { jump: "BUTTON_A", fire: "BUTTON_X", dash: "BUTTON_B", slam: "BUTTON_L1", slow: "BUTTON_Y" };
     const GAMEPAD_CUSTOM_STORAGE_KEY = "marinext_gamepad_custom_map_v1";
+    const TV_REMOTE_TYPE_STORAGE_KEY = "marinext_tv_remote_type_v1";
     const TV_REMOTE_TUNING = {
-        irMaxMs: 165,
+        irMaxMs: 210,
         btHoldMs: 380,
         irPulseChainGapMs: 360,
         dirHoldRunMs: 160,
@@ -58,6 +59,7 @@
         isTvMode: false,
         inputMode: "touch", // "touch" | "keyboard" | "tv_remote" | "gamepad" | "phone_pad" | "app_pad"
         tvRemoteAssistMode: "smart_arc", // "smart_arc" | "auto_run" | "classic"
+        tvRemoteTypeOverride: "auto", // "auto" | "bt" | "ir"
         gamepadAbSwapMode: "auto", // "auto" | "on" | "off"
         focusedEl: null,
         _initialized: false,
@@ -65,6 +67,8 @@
         _exitArmTime: 0,
         _lastGamepadConnLogged: "",
         activeGamepadName: "",
+        _lastNativeGamepadName: "",
+        _nativeGamepadConnected: false,
         _padTransport: "",
         _lastNativeGamepadAt: 0,
         _pendingPassiveGamepadName: "",
@@ -74,8 +78,10 @@
         _remoteDirDownAt: Object.create(null),
         _remotePulseSamples: [],
         _remoteConsecShortPulses: 0,
-        _remoteConsecBtHolds: 0,
         _remoteSustainedHoldSeen: false,
+        _detectedRemoteTransport: "",
+        _detectedBtLocked: false,
+        _detectedIrLocked: false,
         _btHardwareLocked: false,
         _irHardwareLocked: false,
         _remoteLastPulseDir: 0,
@@ -187,6 +193,12 @@
                 }
             } catch (e) {}
             try {
+                const savedRemoteType = localStorage.getItem(TV_REMOTE_TYPE_STORAGE_KEY);
+                if (savedRemoteType === "auto" || savedRemoteType === "bt" || savedRemoteType === "ir") {
+                    this.tvRemoteTypeOverride = savedRemoteType;
+                }
+            } catch (e) {}
+            try {
                 const savedAb = localStorage.getItem("marinext_gamepad_ab_swap");
                 if (savedAb === "auto" || savedAb === "on" || savedAb === "off") {
                     this.gamepadAbSwapMode = savedAb;
@@ -200,13 +212,13 @@
                 if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.isBtRemoteConfirmed === "function") {
                     try {
                         if (window.MarinextCloudBridge.isBtRemoteConfirmed()) {
-                            this._btHardwareLocked = true;
-                            this._remoteSustainedHoldSeen = true;
-                            this._remoteTransport = "tv_bt_dpad";
-                            this._padTransport = "tv_bt_dpad";
+                            this._detectedBtLocked = true;
+                            this._detectedIrLocked = false;
+                            this._detectedRemoteTransport = "tv_bt_dpad";
                         }
                     } catch (e) {}
                 }
+                this.applyEffectiveRemoteTransport(false);
                 const applyTvBodyClass = () => {
                     if (document.body) {
                         document.body.classList.add("tv-mode");
@@ -218,8 +230,12 @@
                     document.addEventListener("DOMContentLoaded", applyTvBodyClass);
                 }
             } else {
-                const hasTouch = ("ontouchstart" in window) || ((navigator && navigator.maxTouchPoints) > 0);
-                this.inputMode = hasTouch ? "touch" : "keyboard";
+                this.inputMode = this.getFallbackInputMode();
+            }
+            if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.hasConnectedGamepad === "function") {
+                try {
+                    this._nativeGamepadConnected = Boolean(window.MarinextCloudBridge.hasConnectedGamepad());
+                } catch (e) {}
             }
 
             this.setupInputListeners();
@@ -247,8 +263,44 @@
             return "web";
         },
 
+        getFallbackInputMode() {
+            if (this.isTvMode) {
+                if (window.MarinextTvPad && window.MarinextTvPad.hostState === "connected") {
+                    return window.MarinextTvPad.hostClientKind === "app" ? "app_pad" : "phone_pad";
+                }
+                return "tv_remote";
+            }
+            const hasTouch = ("ontouchstart" in window) || ((navigator && navigator.maxTouchPoints) > 0);
+            return hasTouch ? "touch" : "keyboard";
+        },
+
         setInputMode(mode) {
             if (!mode || this.inputMode === mode) return;
+            const prevMode = this.inputMode;
+            if (prevMode === "tv_remote" && mode !== "tv_remote") {
+                if (this._okHoldTimer) {
+                    clearTimeout(this._okHoldTimer);
+                    this._okHoldTimer = 0;
+                }
+                this._okHoldArmedAt = 0;
+                this._okHoldConsumed = false;
+                this._irBridgeDir = 0;
+                this._irBridgeUntil = 0;
+                this._remoteAirAssistDir = 0;
+                this._remoteAirAssistUntil = 0;
+                this._remoteAirAssistLaunched = false;
+                this._autoRunDir = 0;
+                this._rawRemoteLeft = false;
+                this._rawRemoteRight = false;
+                this._remoteDirDownAt = Object.create(null);
+            } else if (prevMode === "gamepad" && mode !== "gamepad") {
+                this._nativeKeys = Object.create(null);
+                this._rawNativeKeys = Object.create(null);
+                this._rawToLogicalKey = Object.create(null);
+                this._nativeAxisX = 0;
+                this._nativeAxisY = 0;
+                this._nativeHatY = 0;
+            }
             this.inputMode = mode;
             if (mode === "gamepad" || mode === "tv_remote" || mode === "phone_pad" || mode === "app_pad" || mode === "keyboard") {
                 if (typeof this.ensureFocusObserverAttached === "function") {
@@ -418,6 +470,11 @@
             // On Native Android TV WebView, MainActivity native InputManager is single source of truth;
             // ignore WebView navigator.getGamepads() so Chromium consumer-control/IR remotes never spoof gamepads.
             if (this.isTvMode && window.MarinextCloudBridge) return false;
+            // On non-TV native Android, suppress HTML5 polling dynamically when native bridge drives a gamepad
+            // (cached JS state avoids 60-120Hz JNI calls while preserving HTML5 fallback for exotic USB-C/BT pads).
+            if (!this.isTvMode && window.MarinextCloudBridge && (this._nativeGamepadConnected || (Date.now() - (this._lastNativeGamepadAt || 0)) < 2500)) {
+                return false;
+            }
             if (this.isLikelyNonGamepadName(gp.id)) return false;
             if (!Array.isArray(gp.buttons)) return false;
             return Boolean(
@@ -625,22 +682,39 @@
             return this._remoteLastDir === dir && (Date.now() - (this._remoteLastDirAt || 0)) <= windowMs;
         },
 
-        confirmBtRemote(source = "native_repeat") {
+        getTvRemoteTypeOverride() {
+            return (this.tvRemoteTypeOverride === "bt" || this.tvRemoteTypeOverride === "ir") ? this.tvRemoteTypeOverride : "auto";
+        },
+
+        applyEffectiveRemoteTransport(notifyHud = true) {
             const prev = this._remoteTransport;
-            this._btHardwareLocked = true;
-            this._irHardwareLocked = false;
-            this._remoteSustainedHoldSeen = true;
-            this._remoteConsecShortPulses = 0;
-            this._remoteConsecBtHolds = 0;
-            this._remoteLastPulseDir = 0;
-            this._remoteLastPulseUpAt = 0;
-            this._remotePulseSamples.length = 0;
-            this._remoteTransport = "tv_bt_dpad";
-            this._padTransport = "tv_bt_dpad";
-            this._irBridgeDir = 0;
-            this._irBridgeUntil = 0;
-            this.logRemoteTransportOnce("tv_bt_dpad", source);
-            if (prev !== "tv_bt_dpad") {
+            const ov = this.getTvRemoteTypeOverride();
+            if (ov === "bt") {
+                this._btHardwareLocked = true;
+                this._irHardwareLocked = false;
+                this._remoteSustainedHoldSeen = true;
+                this._remoteTransport = "tv_bt_dpad";
+                this._padTransport = "tv_bt_dpad";
+                this._irBridgeDir = 0;
+                this._irBridgeUntil = 0;
+            } else if (ov === "ir") {
+                this._irHardwareLocked = true;
+                this._btHardwareLocked = false;
+                this._remoteSustainedHoldSeen = false;
+                this._remoteTransport = "tv_ir_pulse";
+                this._padTransport = "tv_ir_pulse";
+            } else {
+                this._btHardwareLocked = Boolean(this._detectedBtLocked);
+                this._irHardwareLocked = Boolean(this._detectedIrLocked);
+                this._remoteSustainedHoldSeen = Boolean(this._detectedBtLocked);
+                this._remoteTransport = this._detectedRemoteTransport || "";
+                this._padTransport = this._detectedRemoteTransport || "";
+                if (this._btHardwareLocked) {
+                    this._irBridgeDir = 0;
+                    this._irBridgeUntil = 0;
+                }
+            }
+            if (notifyHud && prev !== this._remoteTransport) {
                 const game = window.game;
                 if (game && typeof game.syncInputModeHUD === "function") {
                     game.syncInputModeHUD(this.inputMode);
@@ -649,48 +723,76 @@
                     game.syncAnalyticsUserProperties();
                 }
             }
+        },
+
+        setTvRemoteTypeOverride(mode) {
+            if (mode !== "auto" && mode !== "bt" && mode !== "ir") return this.getTvRemoteTypeOverride();
+            const prevDetected = this._detectedRemoteTransport || "unknown";
+            this.tvRemoteTypeOverride = mode;
+            this._irBridgeDir = 0;
+            this._irBridgeUntil = 0;
+            this._remoteAirAssistDir = 0;
+            this._remoteAirAssistUntil = 0;
+            this._remoteAirAssistLaunched = false;
+            try {
+                localStorage.setItem(TV_REMOTE_TYPE_STORAGE_KEY, mode);
+            } catch (e) {}
+            this.applyEffectiveRemoteTransport(true);
+            const game = window.game;
+            if (game) {
+                if (typeof game.syncInputModeHUD === "function") game.syncInputModeHUD(this.inputMode);
+                if (typeof game.updateSettingsUI === "function") game.updateSettingsUI();
+                if (typeof game.syncModalTvPadCtaUI === "function") game.syncModalTvPadCtaUI();
+            }
+            if (window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
+                window.MarinextAnalytics.logEvent("tv_remote_type_override_changed", {
+                    tv_assist_mode: mode,
+                    pad_transport: prevDetected,
+                    device_form_factor: this.getFormFactor()
+                });
+            }
+            return mode;
+        },
+
+        cycleTvRemoteTypeOverride() {
+            const order = ["auto", "bt", "ir"];
+            const idx = order.indexOf(this.getTvRemoteTypeOverride());
+            return this.setTvRemoteTypeOverride(order[(idx + 1) % order.length]);
+        },
+
+        confirmBtRemote(source = "native_repeat") {
+            this._detectedBtLocked = true;
+            this._detectedIrLocked = false;
+            this._remoteConsecShortPulses = 0;
+            this._remoteLastPulseDir = 0;
+            this._remoteLastPulseUpAt = 0;
+            this._remotePulseSamples.length = 0;
+            this._detectedRemoteTransport = "tv_bt_dpad";
+            if (this.getTvRemoteTypeOverride() === "auto") {
+                this.logRemoteTransportOnce("tv_bt_dpad", source);
+            }
+            this.applyEffectiveRemoteTransport(true);
         },
 
         confirmIrRemote(source = "native_device") {
-            const prev = this._remoteTransport;
-            this._irHardwareLocked = true;
-            this._btHardwareLocked = false;
-            this._remoteSustainedHoldSeen = false;
-            this._remoteConsecBtHolds = 0;
-            this._remoteTransport = "tv_ir_pulse";
-            this._padTransport = "tv_ir_pulse";
-            this.logRemoteTransportOnce("tv_ir_pulse", source);
-            if (prev !== "tv_ir_pulse") {
-                const game = window.game;
-                if (game && typeof game.syncInputModeHUD === "function") {
-                    game.syncInputModeHUD(this.inputMode);
-                }
-                if (game && typeof game.syncAnalyticsUserProperties === "function") {
-                    game.syncAnalyticsUserProperties();
-                }
+            this._detectedIrLocked = true;
+            this._detectedBtLocked = false;
+            this._detectedRemoteTransport = "tv_ir_pulse";
+            if (this.getTvRemoteTypeOverride() === "auto") {
+                this.logRemoteTransportOnce("tv_ir_pulse", source);
             }
+            this.applyEffectiveRemoteTransport(true);
         },
 
         resetRemoteTransportForDevice() {
-            const prev = this._remoteTransport;
-            this._btHardwareLocked = false;
-            this._irHardwareLocked = false;
-            this._remoteSustainedHoldSeen = false;
+            this._detectedBtLocked = false;
+            this._detectedIrLocked = false;
             this._remoteConsecShortPulses = 0;
-            this._remoteConsecBtHolds = 0;
             this._remoteLastPulseDir = 0;
             this._remoteLastPulseUpAt = 0;
             this._remotePulseSamples.length = 0;
-            this._remoteTransport = "";
-            this._padTransport = "";
-            this._irBridgeDir = 0;
-            this._irBridgeUntil = 0;
-            if (prev !== "") {
-                const game = window.game;
-                if (game && typeof game.syncInputModeHUD === "function") {
-                    game.syncInputModeHUD(this.inputMode);
-                }
-            }
+            this._detectedRemoteTransport = "";
+            this.applyEffectiveRemoteTransport(true);
         },
 
         clearRuntimeInputs(graceMs) {
@@ -1291,16 +1393,51 @@
             }, true);
         },
 
+        restoreActiveGamepadName() {
+            if (this.activeGamepadName) return this.activeGamepadName;
+            let candidate = this._pendingPassiveGamepadName || this._lastNativeGamepadName || "";
+            if (!candidate && window.MarinextCloudBridge && typeof window.MarinextCloudBridge.getGamepadDiagnosticsJson === "function") {
+                try {
+                    const diag = JSON.parse(window.MarinextCloudBridge.getGamepadDiagnosticsJson() || "{}");
+                    if (diag && Array.isArray(diag.connectedNames) && diag.connectedNames[0]) {
+                        candidate = String(diag.connectedNames[0]).trim().slice(0, 64);
+                    }
+                } catch (e) {}
+            }
+            if (candidate) {
+                this.activeGamepadName = candidate;
+                this._lastNativeGamepadName = candidate;
+            }
+            return this.activeGamepadName;
+        },
+
+        syncRemainingGamepadName(deviceName) {
+            const cleanName = String(deviceName || "").trim().slice(0, 64);
+            if (!cleanName) return;
+            this._nativeGamepadConnected = true;
+            this._lastNativeGamepadName = cleanName;
+            if (this.inputMode === "gamepad") {
+                this.activeGamepadName = cleanName;
+                this._padTransport = "bluetooth_usb";
+                if (window.game && typeof window.game.syncInputModeHUD === "function") {
+                    window.game.syncInputModeHUD(this.inputMode);
+                }
+            }
+        },
+
         handleNativeKey(rawKeyName, isDown, isRepeat, sourceType) {
             if (!rawKeyName) return;
             const now = Date.now();
             if (sourceType === "gamepad") {
                 this._lastNativeGamepadAt = now;
+                this._nativeGamepadConnected = true;
                 if (this._pendingPassiveGamepadName) {
                     const promotedName = this._pendingPassiveGamepadName;
                     this._pendingPassiveGamepadName = "";
                     this.handleGamepadDeviceChange(true, promotedName, false, true);
                 } else {
+                    this.restoreActiveGamepadName();
+                    if (!this._padTransport) this._padTransport = "bluetooth_usb";
                     this.setInputMode("gamepad");
                 }
             } else if (sourceType === "keyboard") {
@@ -1444,7 +1581,7 @@
                         const dur = downAt > 0 ? Math.max(1, now - downAt) : 0;
                         if (dur > 0) this._remoteLastDirHoldMs = dur;
                         const prevTransport = this._remoteTransport;
-                        if (!this._btHardwareLocked && !this._irHardwareLocked) {
+                        if (!this._detectedBtLocked && !this._detectedIrLocked) {
                             if (dur >= TV_REMOTE_TUNING.btHoldMs) {
                                 this.confirmBtRemote("js_hold");
                             } else if (dur > 0 && dur <= TV_REMOTE_TUNING.irMaxMs) {
@@ -1454,13 +1591,15 @@
                                 this._remoteConsecShortPulses = isSameDirTrain ? ((this._remoteConsecShortPulses || 0) + 1) : 1;
                                 this._remoteLastPulseDir = dir;
                                 this._remoteLastPulseUpAt = now;
-                                if (!this._remoteSustainedHoldSeen && this._remoteConsecShortPulses >= 4) {
-                                    this._remoteTransport = "tv_ir_pulse";
-                                    this._padTransport = "tv_ir_pulse";
-                                    this.logRemoteTransportOnce("tv_ir_pulse", "js_pulse");
+                                if (this._remoteConsecShortPulses >= 3) {
+                                    this._detectedRemoteTransport = "tv_ir_pulse";
+                                    if (this.getTvRemoteTypeOverride() === "auto") {
+                                        this.logRemoteTransportOnce("tv_ir_pulse", "js_pulse");
+                                    }
+                                    this.applyEffectiveRemoteTransport(true);
                                 }
                             } else if (dur > TV_REMOTE_TUNING.irMaxMs) {
-                                // Neutral band (166..379 ms): neither locks BT nor accumulates IR pulses
+                                // Neutral band (211..379 ms): neither locks BT nor accumulates IR pulses
                                 this._remoteConsecShortPulses = 0;
                                 this._remoteLastPulseDir = 0;
                             }
@@ -1473,12 +1612,16 @@
                                 game.syncAnalyticsUserProperties();
                             }
                         }
-                        // Engage adaptive horizontal hold-bridge ONLY for confirmed IR pulse remotes (never for BT holds!)
+                        // Engage adaptive horizontal hold-bridge ONLY for genuine short IR pulses (dur <= 210 ms)
+                        // so hold-capable Type-B IR drivers (meson-ir/rc-core) and orphaned ACTION_UP never slide!
                         const isIrRelease = Boolean(
                             this.tvRemoteAssistMode !== "classic" &&
                             !this._btHardwareLocked &&
                             !this._remoteSustainedHoldSeen &&
-                            this._remoteTransport === "tv_ir_pulse"
+                            this._remoteTransport === "tv_ir_pulse" &&
+                            downAt > 0 &&
+                            dur > 0 &&
+                            dur <= TV_REMOTE_TUNING.irMaxMs
                         );
                         if (isIrRelease) {
                             const p = game && game.player;
@@ -1711,11 +1854,13 @@
             this._nativeHatY = hatDirY || 0;
             if (this._nativeAxisX !== 0 || this._nativeAxisY !== 0 || this._nativeHatY !== 0) {
                 this._lastNativeGamepadAt = now;
+                this._nativeGamepadConnected = true;
                 if (this._pendingPassiveGamepadName) {
                     const promotedName = this._pendingPassiveGamepadName;
                     this._pendingPassiveGamepadName = "";
                     this.handleGamepadDeviceChange(true, promotedName, false, true);
                 } else {
+                    this.restoreActiveGamepadName();
                     if (!this._padTransport) this._padTransport = "bluetooth_usb";
                     this.setInputMode("gamepad");
                     this.ensurePollActive();
@@ -1784,6 +1929,10 @@
             const cleanName = String(deviceName || "Gamepad").trim().slice(0, 64) || "Gamepad";
             if (connected) {
                 if (!fromNativeTrusted && this.isLikelyNonGamepadName(cleanName)) return;
+                if (fromNativeTrusted) {
+                    this._nativeGamepadConnected = true;
+                    this._lastNativeGamepadName = cleanName;
+                }
                 if (isStartupProbe && this.isTvMode) {
                     // Do not populate activeGamepadName/_padTransport or hijack tv_remote on passive boot probe
                     this._pendingPassiveGamepadName = cleanName;
@@ -1813,7 +1962,11 @@
                     window.game.showQuickToast(this.getGamepadToastText(true, cleanName), "#06d6a0", 4200);
                 }
             } else {
-                if (this.inputMode !== "gamepad" && this._pendingPassiveGamepadName) {
+                if (fromNativeTrusted) {
+                    this._nativeGamepadConnected = false;
+                    this._lastNativeGamepadName = "";
+                }
+                if (this.inputMode !== "gamepad") {
                     this._pendingPassiveGamepadName = "";
                     return;
                 }
@@ -1827,7 +1980,9 @@
                 if (!this.hasConnectedHtml5Gamepad() && !this._phonePadActive) {
                     this.activeGamepadName = "";
                     this._padTransport = "";
-                    this.setInputMode(this.isTvMode ? "tv_remote" : "touch");
+                    this.setInputMode(this.getFallbackInputMode());
+                } else if (this._phonePadActive) {
+                    this.setInputMode(this.getFallbackInputMode());
                 }
                 if (window.MarinextAnalytics && typeof window.MarinextAnalytics.logEvent === "function") {
                     window.MarinextAnalytics.logEvent("tv_gamepad_disconnected", {
@@ -1862,7 +2017,7 @@
                 if (!this.hasConnectedHtml5Gamepad()) {
                     this.activeGamepadName = "";
                     this._padTransport = "";
-                    this.setInputMode(this.isTvMode ? "tv_remote" : "touch");
+                    this.setInputMode(this.getFallbackInputMode());
                 }
             }
             if (window.MarinextTvPad && typeof window.MarinextTvPad.syncTvPadMapButtonUI === "function") {
@@ -2239,7 +2394,7 @@
             }
 
             // Gameplay continuous input merge (Native Keys + Native Axes + HTML5 Gamepad + Remote Momentum)
-            this.applyGameplayHeldInputs(gp, now);
+            this.applyGameplayHeldInputs(gp, now, suppressHtml5Dupes);
 
             if (gp) {
                 if (!suppressHtml5Dupes) {
@@ -2279,7 +2434,7 @@
             return true;
         },
 
-        applyGameplayHeldInputs(gp, now = Date.now()) {
+        applyGameplayHeldInputs(gp, now = Date.now(), suppressHtml5Dupes = false) {
             const game = window.game;
             if (!game) return;
             if (now < this._inputIgnoreUntil) {
@@ -2298,13 +2453,14 @@
                     this._phonePadState = { left: false, right: false, jump: false };
                 }
             }
-            let heldLeft = Boolean(this._nativeKeys.DPAD_LEFT || this._nativeAxisX < 0 || (gp && gp.left) || (this._phonePadActive && this._phonePadState.left));
-            let heldRight = Boolean(this._nativeKeys.DPAD_RIGHT || this._nativeAxisX > 0 || (gp && gp.right) || (this._phonePadActive && this._phonePadState.right));
+            const useGp = Boolean(gp && !suppressHtml5Dupes);
+            let heldLeft = Boolean(this._nativeKeys.DPAD_LEFT || this._nativeAxisX < 0 || (useGp && gp.left) || (this._phonePadActive && this._phonePadState.left));
+            let heldRight = Boolean(this._nativeKeys.DPAD_RIGHT || this._nativeAxisX > 0 || (useGp && gp.right) || (this._phonePadActive && this._phonePadState.right));
             let heldJump = Boolean(
                 this._nativeKeys.DPAD_UP ||
                 this._rawNativeKeys[this.getActionButtonId("jump")] ||
                 this._nativeHatY < 0 ||
-                (gp && (gp.jump || gp.dpadUp)) ||
+                (useGp && (gp.jump || gp.dpadUp)) ||
                 (this._phonePadActive && this._phonePadState.jump)
             );
             this._rawRemoteLeft = heldLeft;
@@ -2416,6 +2572,11 @@
             }
             if (!this._probeTimer) {
                 this._probeTimer = window.setInterval(() => {
+                    if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.hasConnectedGamepad === "function") {
+                        try {
+                            this._nativeGamepadConnected = Boolean(window.MarinextCloudBridge.hasConnectedGamepad());
+                        } catch (e) {}
+                    }
                     this._hasHtml5Gamepad = this.hasConnectedHtml5Gamepad();
                     if (this.shouldPollRaf()) {
                         this.ensurePollActive();
