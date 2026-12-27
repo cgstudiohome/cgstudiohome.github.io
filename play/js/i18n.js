@@ -8178,123 +8178,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.25" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.26" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🚀 v1.8.25 — Akıllı TV Kumandası, Çift Zıplama & Sade Güven",
-        "subtitle": "Kızılötesi ve Bluetooth TV kumandalarında daha adil köprüler, yumuşak iniş, tüm cihazlarda çift zıplama (▲ ×2) rehberi ve daha anlaşılır Telefon Oyun Kolu!",
+        "title": "🎯 v1.8.26 — Kilitli BT/IR Kumanda, Net Tabelalar & Tek Ekran TV",
+        "subtitle": "Bluetooth TV kumandaları artık oyun içinde IR moduna asla kaymaz; 1. Bölüm duvar tırmanışı ferahladı, tüm 200 bölümde tabelalar netleşti ve TV pencereleri tek bakışta tam sığıyor!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "📺", "title": "IR & BT TV Kumandasında Çok Daha Rahat Geçişler", "desc": "Çöken köprülerde ek tepki süresi, dar platformlara yumuşak iniş ve tek dokunuşta istem dışı fırlamayı önleyen daha dengeli zıplama desteği eklendi." },
-            { "icon": "▲", "title": "Tüm Cihazlarda Çift Zıplama (▲ ×2) Rehberi", "desc": "1. Bölüm konuşma balonuna ve tabelalara çift zıplama göstergesi eklendi; TV başlangıç kılavuzundaki tuş anlatımları gerçek eşlemeyle güncellendi." },
-            { "icon": "📱", "title": "Telefon Oyun Kolunda Sade & Güven Veren Bilgilendirme", "desc": "Teknik terimler kaldırıldı: uygulama indirmez, hesap/şifre istemez ve PIN ile kamera izni bile gerekmez; bağlantılar artık 'Doğrudan Wi-Fi' veya 'Uzaktan' görünür." },
-            { "icon": "🌉", "title": "137 Çöken Köprülü & Hareketli Platformlu Bölüm İyileşti", "desc": "Bölüm 2, 8 ve 11+ dahil tüm macera dünyalarında köprüler ve hareketli platformlar TV kumandasıyla çok daha öngörülebilir algılanır." },
-            { "icon": "🎮", "title": "Diğer Tüm Kontrollerde Sıfır Değişiklik & 9 Dil Uyumu", "desc": "Gamepad, Telefon Kolu, Dokunmatik ve Klavye hissiyatı korunurken tüm yeni rehber ve bilgilendirmeler 9 dilde eksiksiz eşitlendi." }
+            { "icon": "🎮", "title": "Kaya Gibi Sabit Bluetooth & IR TV Kumandası", "desc": "Bluetooth TV kumandası donanım düzeyinde kilitlenir; kısa basışlarda bile asla IR moduna düşmez ve oyun boyunca aynı tutarlı tepkiyi verir." },
+            { "icon": "🧗", "title": "Ferah 1. Bölüm Duvar Tırmanışı", "desc": "Dikey duvarın önündeki yardımcı platformlar biraz geriye çekildi; isteyen rahatça duvardan sekerek tırmanabilir veya basamakları kullanabilir." },
+            { "icon": "🪧", "title": "200 Bölümde Duvar/Nesne Üstü Net Tabelalar", "desc": "Tüm yönlendirme tabelaları artık blokların ve duvarların önünde çizilir, sol kenara ve birbirlerine değmeyecek şekilde hizalanır." },
+            { "icon": "📺", "title": "Kaydırmasız Tek Ekran TV Pencereleri", "desc": "Telefon Oyun Kolu tanıtımı, QR eşleştirme ve Sürüm Yenilikleri ekranları Android TV'de kaydırma yapmadan tek görüntüde eksiksiz görünür." },
+            { "icon": "▲", "title": "Diğer Tüm Kontrollerde Sıfır Değişiklik & 9 Dil", "desc": "Gamepad, Telefon Kolu, Dokunmatik ve Klavye hissiyatı korunurken tüm yenilikler 9 dilde tam uyumlu sunulur." }
         ]
     },
     "en": {
-        "title": "🚀 v1.8.25 — Smarter TV Remote, Double Jump & Clear Trust",
-        "subtitle": "Fairer crumble bridges and softer landings on IR/BT TV remotes, universal double-jump (▲ ×2) guidance on every device, and simpler Phone Controller pairing!",
+        "title": "🎯 v1.8.26 — Locked BT/IR Remote, Clear Signs & Single-Screen TV",
+        "subtitle": "Bluetooth TV remotes stay rock-solid without flipping into IR mode mid-level; Stage 1 wall-jumping opens up, signs stay crisp across 200 stages, and TV popups fit on one screen!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "📺", "title": "Smoother IR & BT TV Remote Platforming", "desc": "Added extra crumble-bridge reaction time, gentle landing braking on narrow ledges, and tighter jump timing so quick taps stay predictable." },
-            { "icon": "▲", "title": "Universal Double Jump (▲ ×2) Guide", "desc": "Level 1 signs and speech balloons now teach double-jumping (▲ ×2) on all 5 input types, and the TV guide reflects actual OK/▼ controls." },
-            { "icon": "📱", "title": "Plain, Honest Phone Controller Messaging", "desc": "Replaced technical terms with clear reassurance: no app download, no account/password, no browser permissions (no camera needed with PIN)." },
-            { "icon": "🌉", "title": "Improved Detection Across 137 Bridge Stages", "desc": "Crumble bridges and moving platforms across Stages 2, 8, and 11+ are now recognized accurately during TV remote landings." },
-            { "icon": "🎮", "title": "Zero Regression on Other Controls & 9 Languages", "desc": "Gamepad, Phone Controller, Touch, and Keyboard physics stay untouched while every new tip ships cleanly in all 9 languages." }
+            { "icon": "🎮", "title": "Rock-Solid Bluetooth & IR TV Remote Lock", "desc": "Once your TV remote hardware is confirmed, short taps never flip Bluetooth back into IR mode—keeping movement consistent all level long." },
+            { "icon": "🧗", "title": "Open Space for Stage 1 Wall Jumping", "desc": "Moved the optional step platforms back from the vertical wall so players have a clean, open shaft for vertical wall-bouncing." },
+            { "icon": "🪧", "title": "Readable, Non-Overlapping Signs (200 Stages)", "desc": "All level signs now draw above walls, blocks, and pipes with automatic spacing so nothing is clipped or covered." },
+            { "icon": "📺", "title": "Zero-Scroll Single-Screen TV Popups", "desc": "Phone Controller intro, QR pairing, and What's New screens fit completely on one Android TV screen without scrolling." },
+            { "icon": "▲", "title": "Other Controls Untouched & 9 Languages", "desc": "Gamepad, Phone Controller, Touch, and Keyboard feel stay unchanged while every update ships across all 9 languages." }
         ]
     },
     "ko": {
-        "title": "🚀 v1.8.25 — 더 쉬워진 TV 리모컨, 이단 점프 & 간편한 연결 안내",
-        "subtitle": "IR/블루투스 TV 리모컨의 무너지는 다리 여유 시간과 부드러운 착지, 모든 기기 이단 점프(▲ ×2) 안내, 쉬워진 휴대폰 컨트롤러 문구!",
+        "title": "🎯 v1.8.26 — 고정 BT/IR 리모컨, 선명한 표지판 & 한 화면 TV 창",
+        "subtitle": "블루투스 TV 리모컨이 플레이 중 IR 모드로 바뀌지 않으며, 1스테이지 벽 점프 공간과 200개 스테이지 표지판 가독성, TV 팝업 한 화면 구성을 완성했습니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "📺", "title": "IR·BT TV 리모컨 조작 안정화", "desc": "무너지는 다리 여유 시간 추가, 좁은 발판 착지 감속 및 점프 타이밍 개선으로 리모컨 조작이 훨씬 쉬워졌습니다." },
-            { "icon": "▲", "title": "전 기기 이단 점프(▲ ×2) 가이드", "desc": "1스테이지 말풍선·표지판과 TV 조작 안내에 이단 점프(▲ ×2)와 실제 OK/▼ 기능을 정확히 반영했습니다." },
-            { "icon": "📱", "title": "누구나 이해하는 휴대폰 컨트롤러 안내", "desc": "복잡한 용어를 빼고 앱 설치·계정·권한 불필요(PIN 사용 시 카메라 불필요) 안내와 '직접 Wi-Fi / 원격' 표시로 바꿨습니다." },
-            { "icon": "🌉", "title": "137개 다리 스테이지 인식 개선", "desc": "2·8·11단계 이상에서 무너지는 다리와 이동 발판 착지 판정이 정확히 작동합니다." },
-            { "icon": "🎮", "title": "기존 컨트롤 유지 & 9개 언어 통일", "desc": "게임패드·터치·키보드 조작감은 그대로 유지하며 모든 신규 안내를 9개 언어로 완성했습니다." }
+            { "icon": "🎮", "title": "안정적인 BT/IR TV 리모컨 고정", "desc": "짧게 여러 번 눌러도 블루투스 리모컨이 IR로 전환되지 않아 처음부터 끝까지 일관된 조작감을 유지합니다." },
+            { "icon": "🧗", "title": "넓어진 1스테이지 벽 점프 공간", "desc": "수직 벽 앞 보조 발판을 뒤로 옮겨 벽 차기 점프를 더 편하게 즐길 수 있습니다." },
+            { "icon": "🪧", "title": "200개 스테이지 겹침 없는 표지판", "desc": "모든 안내 표지판이 벽과 블록 위에 선명하게 표시되며 서로 겹치지 않도록 자동 정렬됩니다." },
+            { "icon": "📺", "title": "스크롤 없는 TV 전용 팝업", "desc": "스마트폰 컨트롤러 안내, QR 연결 및 업데이트 창이 Android TV 한 화면에 모두 들어옵니다." },
+            { "icon": "▲", "title": "기존 컨트롤 유지 & 9개 언어 지원", "desc": "게임패드·터치·키보드 조작감은 그대로 유지하며 모든 안내가 9개 언어로 제공됩니다." }
         ]
     },
     "ja": {
-        "title": "🚀 v1.8.25 — 快適なTVリモコン・二段ジャンプ案内・わかりやすい接続",
-        "subtitle": "赤外線/Bluetoothリモコンで崩れる橋が渡りやすくなり、全機種で二段ジャンプ(▲ ×2)ガイドと安心のスマホ接続表示を追加！",
+        "title": "🎯 v1.8.26 — 固定BT/IRリモコン・見やすい看板・1画面TV表示",
+        "subtitle": "Bluetoothリモコンがプレイ中にIRへ切り替わらず、ステージ1の壁キックも広々！全200ステージの看板とTVポップアップが見やすくなりました。",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "📺", "title": "IR/BT TVリモコンでの操作が大幅に快適に", "desc": "崩れる橋の猶予時間追加、狭い足場での着地減速、不意の横飛びを抑えるジャンプ判定で遊びやすくなりました。" },
-            { "icon": "▲", "title": "全デバイス対応の二段ジャンプ(▲ ×2)案内", "desc": "ステージ1の吹き出しと看板で二段ジャンプを案内し、TV操作ガイドのOK/▼説明も実際の操作に修正しました。" },
-            { "icon": "📱", "title": "専門用語をなくした安心のスマホ接続表示", "desc": "アプリ不要・アカウント不要・許可不要（PINならカメラも不要）と分かりやすく表示し、「直接Wi-Fi／リモート」に簡素化。" },
-            { "icon": "🌉", "title": "崩れる橋137ステージの着地判定を改善", "desc": "ステージ2・8・11以降を含む多くの足場でTVリモコン時の着地が安定しました。" },
-            { "icon": "🎮", "title": "他の操作系はそのまま＆9言語完全対応", "desc": "ゲームパッド・タッチ・キーボードの手触りを保ちつつ、新しい案内を全9言語で統一しました。" }
+            { "icon": "🎮", "title": "ブレないBT/IR TVリモコン判定", "desc": "一度Bluetoothリモコンと確認されたら短押しでもIRへ戻らず、常に安定した操作感を保ちます。" },
+            { "icon": "🧗", "title": "ステージ1の壁キック空間を拡大", "desc": "壁前の補助足場を少し下げて、垂直の壁キックがしやすい広いスペースを確保しました。" },
+            { "icon": "🪧", "title": "全200ステージで重ならない前面看板", "desc": "すべての看板を壁やブロックより前面に描画し、重なりや隠れを防ぎます。" },
+            { "icon": "📺", "title": "スクロール不要の1画面TVポップアップ", "desc": "スマホパッド案内・QR接続・更新情報画面がAndroid TVの1画面にすっきり収まります。" },
+            { "icon": "▲", "title": "他コントローラー不変＆9言語完全対応", "desc": "ゲームパッド・タッチ・キーボードの手触りを保ちつつ全9言語で提供します。" }
         ]
     },
     "zh": {
-        "title": "🚀 v1.8.25 — 更稳的电视遥控、二段跳指引与透明信任说明",
-        "subtitle": "红外与蓝牙电视遥控器过桥更从容，全设备加入二段跳 (▲ ×2) 提示，手机手柄页面更直观易懂！",
+        "title": "🎯 v1.8.26 — 锁定蓝牙/红外遥控、清晰路牌与一屏TV弹窗",
+        "subtitle": "蓝牙电视遥控器不再中途误切到红外模式；第1关蹬墙跳空间更宽敞，全200关路牌置顶不重叠，TV弹窗一屏尽览！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "📺", "title": "红外/蓝牙电视遥控操控更友好", "desc": "增加崩塌桥缓冲时间、窄平台着陆轻减速，并优化原地起跳避免误冲。" },
-            { "icon": "▲", "title": "全设备通用二段跳 (▲ ×2) 教学", "desc": "第1关气泡和路牌新增二段跳提示，并修正了电视指南中的 OK/▼ 实际按键说明。" },
-            { "icon": "📱", "title": "清晰直白的手机手柄安心提示", "desc": "去除技术术语，直白说明无需下载应用、无需账号密码、无需浏览器权限（输码连相机也不需要）。" },
-            { "icon": "🌉", "title": "优化 137 个崩塌桥关卡判定", "desc": "修复第 2、8 及 11+ 关崩塌桥识别，电视遥控落点更稳。" },
-            { "icon": "🎮", "title": "其他操作零改动 & 9 语言统一", "desc": "手柄、触控与键盘手感保持不变，全部新提示同步支持 9 种语言。" }
+            { "icon": "🎮", "title": "稳固锁定蓝牙/红外遥控模式", "desc": "确认蓝牙遥控器后即使连续短按也不会切回红外模式，全程手感统一。" },
+            { "icon": "🧗", "title": "第1关蹬墙跳区域更宽敞", "desc": "将垂直墙前的辅助阶梯稍微后移，方便玩家自由施展垂直蹬墙跳。" },
+            { "icon": "🪧", "title": "200关路牌置顶防重叠", "desc": "所有提示路牌均绘制在墙体与方块前方，并自动保持间距不遮挡。" },
+            { "icon": "📺", "title": "免滚动一屏电视弹窗", "desc": "手机手柄介绍、QR配对和更新说明界面在Android TV上一屏完整显示。" },
+            { "icon": "▲", "title": "其他操作零改动 & 9语言同步", "desc": "手柄、触控与键盘保持原有体验，全部内容支持9种语言。" }
         ]
     },
     "ru": {
-        "title": "🚀 v1.8.25 — Удобный ТВ-пульт, двойной прыжок и понятные подсказки",
-        "subtitle": "Комфортные мосты и мягкое приземление на IR/BT пультах, обучение двойному прыжку (▲ ×2) на всех устройствах и понятный текст для смартфон-пульта!",
+        "title": "🎯 v1.8.26 — Стабильный BT/IR пульт, чёткие таблички и ТВ без прокрутки",
+        "subtitle": "Bluetooth-пульт больше не скачет в IR-режим посреди уровня; на 1-м уровне шире зона Wall Jump, таблички поверх объектов и окна ТВ целиком на экране!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "📺", "title": "Удобнее играть с ИК- и BT-пульта ТВ", "desc": "Добавлен запас времени на разрушающихся мостах, мягкое торможение при посадке и более предсказуемые прыжки." },
-            { "icon": "▲", "title": "Обучение двойному прыжку (▲ ×2) везде", "desc": "Подсказки 1-го уровня и таблички показывают двойной прыжок на всех 5 типах управления, а справка ТВ исправлена." },
-            { "icon": "📱", "title": "Простые и честные подписи для мобильного пульта", "desc": "Убраны сложные термины: без установки, без аккаунта и без разрешений (с PIN камера тоже не нужна)." },
-            { "icon": "🌉", "title": "Точное распознавание 137 уровней с мостами", "desc": "Разрушающиеся мосты и движущиеся платформы на уровнях 2, 8 и 11+ стали намного надёжнее." },
-            { "icon": "🎮", "title": "Другие контроллеры без изменений и 9 языков", "desc": "Геймпад, тач и клавиатура сохранили прежний отклик, все тексты обновлены на 9 языках." }
+            { "icon": "🎮", "title": "Фиксация Bluetooth и IR ТВ-пульта", "desc": "Короткие нажатия больше не сбрасывают Bluetooth-пульт в IR-режим — отклик одинаковый на протяжении всего уровня." },
+            { "icon": "🧗", "title": "Свободный Wall Jump на 1-м уровне", "desc": "Вспомогательные ступени отодвинуты от вертикальной стены для удобного вертикального отскока." },
+            { "icon": "🪧", "title": "Чистые таблички на всех 200 уровнях", "desc": "Все подсказки рисуются поверх стен и блоков с автоматическим интервалом без перекрытий." },
+            { "icon": "📺", "title": "Окна ТВ в один экран без прокрутки", "desc": "Знакомство со смартфон-пультом, QR-код и экран обновлений целиком помещаются на ТВ." },
+            { "icon": "▲", "title": "Другие контроллеры без изменений и 9 языков", "desc": "Геймпад, тач и клавиатура сохранили прежний отклик; обновление доступно на 9 языках." }
         ]
     },
     "it": {
-        "title": "🚀 v1.8.25 — Telecomando TV più facile, Doppio Salto e Messaggi Chiari",
-        "subtitle": "Ponti friabili più generosi e atterraggio morbido su telecomandi IR/BT, guida doppio salto (▲ ×2) ovunque e abbinamento telefono più chiaro!",
+        "title": "🎯 v1.8.26 — Telecomando BT/IR Fisso, Cartelli Chiari e TV Senza Scroll",
+        "subtitle": "Il telecomando Bluetooth non passa più a IR durante il livello; più spazio al Wall Jump del Livello 1, cartelli sopra agli oggetti e popup TV su un solo schermo!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "📺", "title": "Esperienza IR & BT TV molto più fluida", "desc": "Più tempo sui ponti che crollano, frenata dolce in atterraggio sulle piattaforme strette e salti più prevedibili." },
-            { "icon": "▲", "title": "Guida al Doppio Salto (▲ ×2) su tutti i dispositivi", "desc": "Cartelli e fumetti del Livello 1 insegnano il doppio salto e la guida TV mostra ora i veri tasti OK/▼." },
-            { "icon": "📱", "title": "Avvisi semplici e trasparenti per il Pad Telefono", "desc": "Via i termini tecnici: nessuna app, nessun account, nessun permesso (con PIN non serve nemmeno la fotocamera)." },
-            { "icon": "🌉", "title": "Migliore rilevamento su 137 livelli con ponti", "desc": "I ponti friabili e le piattaforme mobili nei livelli 2, 8 e 11+ vengono ora riconosciuti con precisione." },
-            { "icon": "🎮", "title": "Altri comandi invariati e 9 lingue complete", "desc": "Gamepad, Touch e Tastiera restano invariati; tutti i nuovi testi sono tradotti nelle 9 lingue." }
+            { "icon": "🎮", "title": "Blocco Stabile per Telecomandi BT & IR", "desc": "I tocchi rapidi non riportano più il telecomando Bluetooth in modalità IR: risposta costante per tutto il livello." },
+            { "icon": "🧗", "title": "Più Spazio per il Wall Jump nel Livello 1", "desc": "Le piattaforme di supporto sono state arretrate per lasciare libera la parete verticale." },
+            { "icon": "🪧", "title": "Cartelli Nitidi in Tutti i 200 Livelli", "desc": "Ogni cartello viene ora disegnato davanti a muri e blocchi senza mai sovrapporsi." },
+            { "icon": "📺", "title": "Popup TV Completi Senza Scorrimento", "desc": "Introduzione del pad telefono, codice QR e Novità stanno comodamente in una sola schermata TV." },
+            { "icon": "▲", "title": "Altri Comandi Invariati e 9 Lingue", "desc": "Gamepad, Touch e Tastiera restano identici; ogni testo è disponibile nelle 9 lingue." }
         ]
     },
     "es": {
-        "title": "🚀 v1.8.25 — Mando TV más cómodo, Doble Salto y Confianza Clara",
-        "subtitle": "Puentes más justos y aterrizajes suaves en mandos IR/BT, guía universal de doble salto (▲ ×2) y textos simples en el mando del teléfono.",
+        "title": "🎯 v1.8.26 — Mando BT/IR Fijo, Carteles Claros y TV Sin Scroll",
+        "subtitle": "El mando Bluetooth ya no salta a IR en mitad del nivel; más espacio en el salto en pared del Nivel 1, carteles visibles en 200 niveles y ventanas TV en una sola vista.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "📺", "title": "Control mucho más cómodo en Mandos IR y BT", "desc": "Más tiempo en puentes que se rompen, frenado suave al aterrizar y saltos más predecibles en toques cortos." },
-            { "icon": "▲", "title": "Guía de Doble Salto (▲ ×2) en todos los dispositivos", "desc": "Los carteles y globos del Nivel 1 muestran el doble salto y la guía TV refleja los controles reales OK/▼." },
-            { "icon": "📱", "title": "Mensajes claros y honestos en el Mando Móvil", "desc": "Sin jerga técnica: sin descargas, sin cuenta ni permisos (con PIN ni siquiera necesitas cámara)." },
-            { "icon": "🌉", "title": "Detección mejorada en 137 niveles con puentes", "desc": "Puentes frágiles y plataformas móviles en niveles 2, 8 y 11+ ahora se detectan correctamente." },
-            { "icon": "🎮", "title": "Sin cambios en otros mandos y 9 idiomas listos", "desc": "Gamepad, Táctil y Teclado conservan su respuesta original; todos los textos nuevos están en 9 idiomas." }
+            { "icon": "🎮", "title": "Bloqueo Estable de Mando TV BT & IR", "desc": "Los toques cortos ya no cambian un mando Bluetooth a modo IR: la respuesta se mantiene constante todo el nivel." },
+            { "icon": "🧗", "title": "Más Espacio para Wall Jump en Nivel 1", "desc": "Alejamos los escalones opcionales de la pared vertical para facilitar el salto en pared." },
+            { "icon": "🪧", "title": "Carteles Sin Solaparse en 200 Niveles", "desc": "Todos los carteles ahora se dibujan por encima de paredes y bloques con espaciado automático." },
+            { "icon": "📺", "title": "Ventanas TV Completas Sin Desplazar", "desc": "La guía del mando móvil, el QR y las Novedades caben completos en una sola pantalla de TV." },
+            { "icon": "▲", "title": "Otros Controles Intactos y 9 Idiomas", "desc": "Gamepad, Táctil y Teclado conservan su respuesta original en los 9 idiomas." }
         ]
     },
     "fr": {
-        "title": "🚀 v1.8.25 — Télécommande TV plus simple, Double Saut & Clarté",
-        "subtitle": "Ponts fragiles plus tolérants et atterrissage doux sur télécommandes IR/BT, guide double saut (▲ ×2) universel et texte clair pour la manette mobile !",
+        "title": "🎯 v1.8.26 — Télécommande BT/IR Fixe, Panneaux Nets & TV Sans Scroll",
+        "subtitle": "La télécommande Bluetooth ne bascule plus en mode IR en pleine partie ; plus d'espace au Niveau 1, panneaux lisibles sur 200 niveaux et popups TV sur un seul écran !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "📺", "title": "Confort accru sur télécommandes IR & BT", "desc": "Temps supplémentaire sur les ponts qui s'effondrent, freinage doux à l'atterrissage et sauts plus prévisibles." },
-            { "icon": "▲", "title": "Guide Double Saut (▲ ×2) sur tous les appareils", "desc": "Les bulles et panneaux du Niveau 1 expliquent le double saut et le guide TV affiche les vraies touches OK/▼." },
-            { "icon": "📱", "title": "Message simple et rassurant pour la Manette Mobile", "desc": "Fini le jargon technique : sans téléchargement, sans compte ni autorisation (avec le code PIN, même pas de caméra)." },
-            { "icon": "🌉", "title": "Détection corrigée sur 137 niveaux à ponts", "desc": "Ponts fragiles et plateformes mobiles des niveaux 2, 8 et 11+ sont mieux reconnus sur télécommande TV." },
-            { "icon": "🎮", "title": "Autres contrôles inchangés & 9 langues alignées", "desc": "Manette, Tactile et Clavier restent intacts tandis que tous les nouveaux textes sont alignés en 9 langues." }
+            { "icon": "🎮", "title": "Verrouillage Stable BT & IR", "desc": "Les appuis courts ne font plus repasser une télécommande Bluetooth en IR : les sensations restent constantes." },
+            { "icon": "🧗", "title": "Plus d'Espace pour le Wall Jump (Niveau 1)", "desc": "Les plateformes d'appoint ont été reculées pour dégager la paroi verticale." },
+            { "icon": "🪧", "title": "Panneaux Lisibles sur 200 Niveaux", "desc": "Tous les panneaux s'affichent désormais au-dessus des murs et blocs sans chevauchement." },
+            { "icon": "📺", "title": "Fenêtres TV Complètes Sans Défilement", "desc": "L'intro de la manette mobile, le QR code et les Nouveautés tiennent sur un seul écran TV." },
+            { "icon": "▲", "title": "Autres Contrôles Intacts & 9 Langues", "desc": "Manette, Tactile et Clavier restent inchangés ; toutes les notes sont alignées en 9 langues." }
         ]
     }
 };
