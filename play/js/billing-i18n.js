@@ -2725,6 +2725,8 @@
             modalTvRemoteTypeTip: "📡 Kumandanız takılıyor veya fazladan kayıyorsa tipini tek tıkla değiştirin (Ayarlar'da da bulunur).",
             tvRemoteTypeChangedToast: "📡 TV Kumanda Tipi: {mode} (Ayarlar'dan da değiştirebilirsiniz)",
             tvIntroSettingsTip: "📡 İpucu: TV Kumanda Tipini (Otomatik / Bluetooth / IR) ve Gamepad tuşlarını Ayarlar veya duraklatma ekranından istediğin zaman değiştirebilirsin.",
+            tvIntroDirectWifiMs: "🟢 Doğrudan Wi-Fi • 12 ms",
+            tvIntroDirectWifi: "🟢 Doğrudan Wi-Fi",
             gpRemapConnectedHint: "🟢 Bağlı: {name} — Değiştirmek istediğin eyleme bas, ardından kol üzerindeki yeni tuşa dokun."
         },
         en: {
@@ -2762,6 +2764,8 @@
             modalTvRemoteTypeTip: "📡 If your remote feels laggy or slides extra, switch its type in one tap (also in Settings).",
             tvRemoteTypeChangedToast: "📡 TV Remote Type: {mode} (also changeable anytime in Settings)",
             tvIntroSettingsTip: "📡 Tip: You can switch TV Remote Type (Auto / Bluetooth / IR) and remap Gamepad buttons anytime in Settings or Pause.",
+            tvIntroDirectWifiMs: "🟢 Direct Wi-Fi • 12 ms",
+            tvIntroDirectWifi: "🟢 Direct Wi-Fi",
             gpRemapConnectedHint: "🟢 Connected: {name} — Select an action below, then press the new button on your controller."
         },
         ko: {
@@ -2799,6 +2803,8 @@
             modalTvRemoteTypeTip: "📡 리모컨이 끊기거나 미끄러지면 한 번 눌러 유형을 바꿔보세요 (설정에서도 변경 가능).",
             tvRemoteTypeChangedToast: "📡 TV 리모컨 유형: {mode} (설정에서 언제든 변경 가능)",
             tvIntroSettingsTip: "📡 팁: 설정 또는 일시정지 화면에서 TV 리모컨 유형(자동/블루투스/IR)과 게임패드 버튼을 언제든 바꿀 수 있습니다.",
+            tvIntroDirectWifiMs: "🟢 직접 Wi-Fi • 12 ms",
+            tvIntroDirectWifi: "🟢 직접 Wi-Fi",
             gpRemapConnectedHint: "🟢 연결됨: {name} — 아래 동작을 고른 뒤 컨트롤러의 새 버튼을 누르세요."
         },
         ja: {
@@ -2836,6 +2842,8 @@
             modalTvRemoteTypeTip: "📡 リモコンが途切れたり滑ったりする場合はワンタップで種別を切り替えできます（設定にもあり）。",
             tvRemoteTypeChangedToast: "📡 TVリモコン種別: {mode}（設定からいつでも変更可能）",
             tvIntroSettingsTip: "📡 ヒント: 設定やポーズ画面からTVリモコン種別（自動／Bluetooth／IR）やゲームパッド配置をいつでも変更できます。",
+            tvIntroDirectWifiMs: "🟢 直接 Wi-Fi • 12 ms",
+            tvIntroDirectWifi: "🟢 直接 Wi-Fi",
             gpRemapConnectedHint: "🟢 接続中: {name} — 下の項目を選んでコントローラーの新しいボタンを押してください。"
         },
         zh: {
@@ -2873,6 +2881,8 @@
             modalTvRemoteTypeTip: "📡 如果遥控器卡顿或松手后多滑一步，可一键切换类型（设置中也可修改）。",
             tvRemoteTypeChangedToast: "📡 电视遥控器类型：{mode}（可随时在设置中修改）",
             tvIntroSettingsTip: "📡 提示：您可随时在设置或暂停菜单切换遥控器类型（自动/蓝牙/IR）并自定义手柄按键。",
+            tvIntroDirectWifiMs: "🟢 直连 Wi-Fi • 12 ms",
+            tvIntroDirectWifi: "🟢 直连 Wi-Fi",
             gpRemapConnectedHint: "🟢 已连接：{name} — 选择下方动作后按下手柄上的新按键。"
         },
         ru: {
@@ -2910,6 +2920,8 @@
             modalTvRemoteTypeTip: "📡 Если пульт дёргается или скользит дальше, переключите тип одним нажатием (есть и в Настройках).",
             tvRemoteTypeChangedToast: "📡 Тип ТВ-пульта: {mode} (можно изменить в Настройках)",
             tvIntroSettingsTip: "📡 Совет: тип ТВ-пульта (Авто / Bluetooth / ИК) и кнопки геймпада можно сменить в Настройках или Паузе.",
+            tvIntroDirectWifiMs: "🟢 Прямой Wi-Fi • 12 мс",
+            tvIntroDirectWifi: "🟢 Прямой Wi-Fi",
             gpRemapConnectedHint: "🟢 Подключён: {name} — выберите действие и нажмите новую кнопку на геймпаде."
         },
         it: {
@@ -2947,6 +2959,8 @@
             modalTvRemoteTypeTip: "📡 Se il telecomando va a scatti o scivola troppo, cambia tipo con un tocco (anche nelle Impostazioni).",
             tvRemoteTypeChangedToast: "📡 Tipo Telecomando TV: {mode} (modificabile anche in Impostazioni)",
             tvIntroSettingsTip: "📡 Suggerimento: puoi cambiare il tipo di telecomando TV (Auto / Bluetooth / IR) e i tasti del Gamepad in Impostazioni o Pausa.",
+            tvIntroDirectWifiMs: "🟢 Wi-Fi diretto • 12 ms",
+            tvIntroDirectWifi: "🟢 Wi-Fi diretto",
             gpRemapConnectedHint: "🟢 Connesso: {name} — Seleziona un'azione qui sotto e premi il nuovo tasto sul controller."
         },
         es: {
@@ -2984,6 +2998,8 @@
             modalTvRemoteTypeTip: "📡 Si tu mando va a tirones o se desliza de más, cambia el tipo con un toque (también en Ajustes).",
             tvRemoteTypeChangedToast: "📡 Tipo de Mando TV: {mode} (también en Ajustes)",
             tvIntroSettingsTip: "📡 Consejo: puedes cambiar el tipo de mando TV (Auto / Bluetooth / IR) y los botones del Gamepad en Ajustes o Pausa.",
+            tvIntroDirectWifiMs: "🟢 Wi-Fi directo • 12 ms",
+            tvIntroDirectWifi: "🟢 Wi-Fi directo",
             gpRemapConnectedHint: "🟢 Conectado: {name} — Elige una acción y pulsa el nuevo botón en tu mando."
         },
         fr: {
@@ -3021,6 +3037,8 @@
             modalTvRemoteTypeTip: "📡 Si la télécommande saccade ou glisse trop, changez son type en un clic (aussi dans Paramètres).",
             tvRemoteTypeChangedToast: "📡 Type Télécommande TV : {mode} (modifiable dans Paramètres)",
             tvIntroSettingsTip: "📡 Astuce : changez le type de télécommande TV (Auto / Bluetooth / IR) et les boutons de manette dans Paramètres ou Pause.",
+            tvIntroDirectWifiMs: "🟢 Wi-Fi direct • 12 ms",
+            tvIntroDirectWifi: "🟢 Wi-Fi direct",
             gpRemapConnectedHint: "🟢 Connectée : {name} — Sélectionnez une action puis appuyez sur le nouveau bouton."
         }
     };
