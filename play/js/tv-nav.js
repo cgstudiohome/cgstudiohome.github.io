@@ -16,9 +16,16 @@
         irMaxMs: 210,
         btHoldMs: 380,
         irPulseChainGapMs: 360,
+        irRunChainGapMs: 320,
+        irBridgeMaxMs: 140,
+        irBridgeSlipperyMs: 65,
         dirHoldRunMs: 160,
         jumpWinIdleMs: 240,
         jumpWinRunMs: 520,
+        jumpRunVxMin: 1.25,
+        jumpThumbTransferMs: 280,
+        groundArcMaxMs: 560,
+        airDoubleJumpVxMin: 0.90,
         airExtendMs: 520,
         landingVy: 3.8,
         landingDistPx: 110,
@@ -90,6 +97,9 @@
         _remoteTransportLogged: false,
         _rawRemoteLeft: false,
         _rawRemoteRight: false,
+        _irRunChainDir: 0,
+        _irRunChainCount: 0,
+        _irRunChainAt: 0,
         _irBridgeDir: 0,
         _irBridgeUntil: 0,
         _irPrevOnGround: true,
@@ -284,6 +294,9 @@
                 }
                 this._okHoldArmedAt = 0;
                 this._okHoldConsumed = false;
+                this._irRunChainDir = 0;
+                this._irRunChainCount = 0;
+                this._irRunChainAt = 0;
                 this._irBridgeDir = 0;
                 this._irBridgeUntil = 0;
                 this._remoteAirAssistDir = 0;
@@ -792,6 +805,9 @@
             this._remoteLastPulseUpAt = 0;
             this._remotePulseSamples.length = 0;
             this._detectedRemoteTransport = "";
+            this._irRunChainDir = 0;
+            this._irRunChainCount = 0;
+            this._irRunChainAt = 0;
             this.applyEffectiveRemoteTransport(true);
         },
 
@@ -814,6 +830,9 @@
             this._remoteLastDir = 0;
             this._remoteLastDirAt = 0;
             this._remoteDirDownAt = Object.create(null);
+            this._irRunChainDir = 0;
+            this._irRunChainCount = 0;
+            this._irRunChainAt = 0;
             this._irBridgeDir = 0;
             this._irBridgeUntil = 0;
             this._dpadUpDownAt = 0;
@@ -1158,30 +1177,38 @@
 
                 if (dir === "left") {
                     if (dx >= -6) continue;
-                    primary = -dx;
-                    secondary = Math.abs(dy);
+                    const edgeGap = Math.max(0, curRect.left - r.right);
+                    primary = edgeGap > 0 ? edgeGap : -dx;
+                    const perpDist = cy < r.top ? (r.top - cy) : (cy > r.bottom ? (cy - r.bottom) : 0);
+                    secondary = perpDist + Math.abs(dy) * 0.04;
                     aligns = r.bottom > curRect.top && r.top < curRect.bottom;
                 } else if (dir === "right") {
                     if (dx <= 6) continue;
-                    primary = dx;
-                    secondary = Math.abs(dy);
+                    const edgeGap = Math.max(0, r.left - curRect.right);
+                    primary = edgeGap > 0 ? edgeGap : dx;
+                    const perpDist = cy < r.top ? (r.top - cy) : (cy > r.bottom ? (cy - r.bottom) : 0);
+                    secondary = perpDist + Math.abs(dy) * 0.04;
                     aligns = r.bottom > curRect.top && r.top < curRect.bottom;
                 } else if (dir === "up") {
                     if (dy >= -6) continue;
-                    primary = -dy;
-                    secondary = Math.abs(dx);
+                    const edgeGap = Math.max(0, curRect.top - r.bottom);
+                    primary = edgeGap > 0 ? edgeGap : -dy;
+                    const perpDist = cx < r.left ? (r.left - cx) : (cx > r.right ? (cx - r.right) : 0);
+                    secondary = perpDist + Math.abs(dx) * 0.04;
                     aligns = r.right > curRect.left && r.left < curRect.right;
                 } else if (dir === "down") {
                     if (dy <= 6) continue;
-                    primary = dy;
-                    secondary = Math.abs(dx);
+                    const edgeGap = Math.max(0, r.top - curRect.bottom);
+                    primary = edgeGap > 0 ? edgeGap : dy;
+                    const perpDist = cx < r.left ? (r.left - cx) : (cx > r.right ? (cx - r.right) : 0);
+                    secondary = perpDist + Math.abs(dx) * 0.04;
                     aligns = r.right > curRect.left && r.left < curRect.right;
                 } else {
                     continue;
                 }
 
-                // Strongly favor candidates overlapping on the perpendicular band
-                const weight = aligns ? 0.85 : 3.2;
+                // Favor candidates overlapping on the perpendicular band without penalizing full-width rows
+                const weight = aligns ? 1.2 : 3.2;
                 const score = primary + secondary * weight + (aligns ? 0 : 120);
                 if (score < bestScore) {
                     bestScore = score;
@@ -1612,8 +1639,22 @@
                                 game.syncAnalyticsUserProperties();
                             }
                         }
-                        // Engage adaptive horizontal hold-bridge ONLY for genuine short IR pulses (dur <= 210 ms)
-                        // so hold-capable Type-B IR drivers (meson-ir/rc-core) and orphaned ACTION_UP never slide!
+                        // Deterministic IR run-chain tracking: single isolated tap NEVER bridges!
+                        const isIrChainContinue = (this._irRunChainDir === dir)
+                            && (this._irRunChainAt > 0)
+                            && ((now - this._irRunChainAt) <= TV_REMOTE_TUNING.irRunChainGapMs)
+                            && downAt > 0 && dur > 0 && dur <= TV_REMOTE_TUNING.irMaxMs;
+                        if (downAt > 0 && dur > 0 && dur <= TV_REMOTE_TUNING.irMaxMs) {
+                            this._irRunChainCount = isIrChainContinue ? (this._irRunChainCount + 1) : 1;
+                            this._irRunChainDir = dir;
+                            this._irRunChainAt = now;
+                        } else {
+                            this._irRunChainCount = 0;
+                            this._irRunChainDir = 0;
+                            this._irRunChainAt = 0;
+                        }
+                        // Engage adaptive horizontal hold-bridge ONLY during active IR pulse-trains (>= 2 consecutive short pulses)
+                        // so single taps always move 1 crisp step and Type-B holds/orphaned ACTION_UP never slide!
                         const isIrRelease = Boolean(
                             this.tvRemoteAssistMode !== "classic" &&
                             !this._btHardwareLocked &&
@@ -1621,19 +1662,23 @@
                             this._remoteTransport === "tv_ir_pulse" &&
                             downAt > 0 &&
                             dur > 0 &&
-                            dur <= TV_REMOTE_TUNING.irMaxMs
+                            dur <= TV_REMOTE_TUNING.irMaxMs &&
+                            this._irRunChainCount >= 2
                         );
                         if (isIrRelease) {
                             const p = game && game.player;
                             const speedMult = (p && p.speedMult) ? Math.max(1, p.speedMult) : 1;
                             const isSlippery = Boolean(p && (p.currentSurface === "ice" || p.currentSurface === "boost"));
-                            let bridgeMs = Math.round(Math.max(120, Math.min(210, 210 / speedMult)));
-                            if (isSlippery) bridgeMs = Math.min(bridgeMs, 75);
+                            let bridgeMs = Math.round(Math.max(95, Math.min(TV_REMOTE_TUNING.irBridgeMaxMs, TV_REMOTE_TUNING.irBridgeMaxMs / speedMult)));
+                            if (isSlippery) bridgeMs = Math.min(bridgeMs, TV_REMOTE_TUNING.irBridgeSlipperyMs);
                             this._irBridgeDir = dir;
                             this._irBridgeUntil = now + bridgeMs;
                         }
                     }
                 } else if (isDown && !isRepeat && keyName === "DPAD_DOWN") {
+                    this._irRunChainDir = 0;
+                    this._irRunChainCount = 0;
+                    this._irRunChainAt = 0;
                     this._irBridgeDir = 0;
                     this._irBridgeUntil = 0;
                     this._remoteAirAssistDir = 0;
@@ -1724,34 +1769,44 @@
                         const p = game.player;
                         const onMidairWall = Boolean(p && !p.onGround && (p.onWall !== 0 || p.wallCoyoteTimer > 0));
                         const isMidairDoubleJump = Boolean(p && !p.onGround && p.jumpsLeft > 0 && !onMidairWall);
+                        const heldDir = (this._nativeKeys.DPAD_RIGHT && !this._nativeKeys.DPAD_LEFT)
+                            ? 1
+                            : ((this._nativeKeys.DPAD_LEFT && !this._nativeKeys.DPAD_RIGHT) ? -1 : 0);
+                        const vxNow = p ? (Number(p.vx) || 0) : 0;
+                        const vxAbs = Math.abs(vxNow);
+                        const vxDir = vxNow > 0 ? 1 : (vxNow < 0 ? -1 : 0);
                         let arcDir = 0;
-                        if (this._nativeKeys.DPAD_RIGHT && !this._nativeKeys.DPAD_LEFT) {
-                            arcDir = 1;
-                        } else if (this._nativeKeys.DPAD_LEFT && !this._nativeKeys.DPAD_RIGHT) {
-                            arcDir = -1;
-                        } else if (this._irBridgeDir !== 0 && now <= this._irBridgeUntil) {
-                            arcDir = this._irBridgeDir;
+                        if (heldDir !== 0) {
+                            arcDir = heldDir;
                         } else if (this.tvRemoteAssistMode === "auto_run" && this._autoRunDir !== 0) {
                             arcDir = this._autoRunDir;
                         } else if (isMidairDoubleJump) {
                             if (this._remoteAirAssistDir !== 0) {
                                 arcDir = this._remoteAirAssistDir;
-                            } else if (Math.abs(p.vx) > 0.35) {
-                                arcDir = p.vx > 0 ? 1 : -1;
+                            } else if (vxAbs >= TV_REMOTE_TUNING.airDoubleJumpVxMin) {
+                                arcDir = vxDir;
+                            } else {
+                                arcDir = 0;
                             }
                         } else if (!onMidairWall) {
                             const tapElapsed = now - (this._remoteLastDirAt || 0);
-                            const lastDirKey = this._remoteLastDir === 1 ? "DPAD_RIGHT" : "DPAD_LEFT";
-                            const activeDownAt = this._remoteDirDownAt[lastDirKey] || 0;
-                            const lastHoldMs = activeDownAt > 0 ? Math.max(1, now - activeDownAt) : (this._remoteLastDirHoldMs || 0);
-                            const hasMomentumInDir = Boolean(p && Math.abs(p.vx) > 0.45 && ((p.vx > 0 ? 1 : -1) === this._remoteLastDir));
-                            const allowedWindow = (lastHoldMs >= TV_REMOTE_TUNING.dirHoldRunMs && hasMomentumInDir)
-                                ? TV_REMOTE_TUNING.jumpWinRunMs
-                                : TV_REMOTE_TUNING.jumpWinIdleMs;
-                            if (this._remoteLastDir !== 0 && tapElapsed <= allowedWindow) {
-                                arcDir = this._remoteLastDir;
-                            } else if (p && Math.abs(p.vx) > 0.35 && lastHoldMs >= TV_REMOTE_TUNING.dirHoldRunMs) {
-                                arcDir = p.vx > 0 ? 1 : -1;
+                            const runningTransfer = (
+                                vxAbs >= TV_REMOTE_TUNING.jumpRunVxMin &&
+                                vxDir === this._remoteLastDir &&
+                                tapElapsed <= TV_REMOTE_TUNING.jumpThumbTransferMs
+                            );
+                            const activeIrRunBridge = (
+                                this._irBridgeDir !== 0 &&
+                                this._irBridgeDir === vxDir &&
+                                now <= this._irBridgeUntil &&
+                                vxAbs >= TV_REMOTE_TUNING.jumpRunVxMin
+                            );
+                            if (runningTransfer || activeIrRunBridge) {
+                                arcDir = vxDir;
+                            } else {
+                                arcDir = 0;
+                                this._irBridgeDir = 0;
+                                this._irBridgeUntil = 0;
                             }
                         }
                         if (arcDir !== 0 && onMidairWall && p && (p.onWall === arcDir || p.lastWallDir === arcDir)) {
@@ -1763,7 +1818,7 @@
                                 this._remoteAirAssistUntil = Math.max(this._remoteAirAssistUntil || 0, now + TV_REMOTE_TUNING.airExtendMs);
                             } else {
                                 this._remoteAirAssistStartedAt = now;
-                                this._remoteAirAssistUntil = now + 860;
+                                this._remoteAirAssistUntil = now + TV_REMOTE_TUNING.groundArcMaxMs;
                                 this._remoteAirAssistLaunched = false;
                             }
                         }
@@ -2477,10 +2532,19 @@
                     if (now > this._irBridgeUntil || oppHeld || justLanded || this._nativeKeys.DPAD_DOWN) {
                         this._irBridgeDir = 0;
                         this._irBridgeUntil = 0;
+                        if (justLanded) {
+                            this._irRunChainDir = 0;
+                            this._irRunChainCount = 0;
+                            this._irRunChainAt = 0;
+                        }
                     } else if (!heldLeft && !heldRight) {
                         if (this._irBridgeDir < 0) heldLeft = true;
                         else heldRight = true;
                     }
+                } else if (justLanded) {
+                    this._irRunChainDir = 0;
+                    this._irRunChainCount = 0;
+                    this._irRunChainAt = 0;
                 }
 
                 if (this.tvRemoteAssistMode === "auto_run" && this._autoRunDir !== 0 && !heldLeft && !heldRight) {
