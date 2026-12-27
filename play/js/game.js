@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 103;
-const MARINEXT_APP_VERSION_NAME = "1.8.26";
+const MARINEXT_APP_VERSION_CODE = 104;
+const MARINEXT_APP_VERSION_NAME = "1.8.27";
 window.MARINEXT_APP_VERSION_CODE = MARINEXT_APP_VERSION_CODE;
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
@@ -7281,6 +7281,33 @@ class Game {
             });
         }
 
+        const handleCycleTvRemoteType = () => {
+            window.sfx.coin();
+            if (!window.MarinextTV || typeof window.MarinextTV.cycleTvRemoteTypeOverride !== "function") return;
+            const nextMode = window.MarinextTV.cycleTvRemoteTypeOverride();
+            this.updateSettingsUI();
+            this.syncModalTvPadCtaUI();
+            const bt = (k, vars) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k, vars) : "");
+            const modeLabel = nextMode === "bt"
+                ? (bt("tvRemoteTypeBt") || "BLUETOOTH").replace(/\s*↻$/, "")
+                : (nextMode === "ir"
+                    ? (bt("tvRemoteTypeIr") || "IR").replace(/\s*↻$/, "")
+                    : (bt("tvRemoteTypeAuto") || "AUTO").replace(/\s*↻$/, ""));
+            const toastMsg = bt("tvRemoteTypeChangedToast", { mode: modeLabel })
+                || `📡 TV Remote Type: ${modeLabel}`;
+            if (typeof this.showQuickToast === "function") {
+                this.showQuickToast(toastMsg, nextMode === "bt" ? "#06d6a0" : (nextMode === "ir" ? "#ffd166" : "#38bdf8"), 2800);
+            }
+        };
+        const btnToggleTvRemoteType = document.getElementById("btn-toggle-tv-remote-type");
+        if (btnToggleTvRemoteType) {
+            btnToggleTvRemoteType.addEventListener("click", handleCycleTvRemoteType);
+        }
+        const btnModalTvRemoteType = document.getElementById("btn-modal-tv-remote-type");
+        if (btnModalTvRemoteType) {
+            btnModalTvRemoteType.addEventListener("click", handleCycleTvRemoteType);
+        }
+
         const btnToggleGamepadAb = document.getElementById("btn-toggle-gamepad-ab");
         if (btnToggleGamepadAb) {
             btnToggleGamepadAb.addEventListener("click", () => {
@@ -9660,13 +9687,27 @@ class Game {
         const bt = (k, vars) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k, vars) : "");
         const tvAssistLabelEl = document.getElementById("settings-tv-assist-label");
         const tvAssistTextEl = document.getElementById("settings-tv-assist-text");
-        if (tvAssistLabelEl) tvAssistLabelEl.textContent = bt("settingsTvAssistLabel") || "🎯 TV Kumanda Modu";
+        if (tvAssistLabelEl) tvAssistLabelEl.textContent = bt("settingsTvAssistLabel") || "🎯 TV Remote Mode";
         if (tvAssistTextEl && window.MarinextTV) {
             const am = window.MarinextTV.tvRemoteAssistMode || "smart_arc";
             tvAssistTextEl.textContent = am === "auto_run"
-                ? (bt("assistAutoRun") || "OTOMATİK KOŞU ↻")
-                : (am === "classic" ? (bt("assistClassic") || "KLASİK KUMANDA ↻") : (bt("assistSmartArc") || "AKILLI YAYLI ZIPLAMA ↻"));
+                ? (bt("assistAutoRun") || "AUTO-RUN ↻")
+                : (am === "classic" ? (bt("assistClassic") || "CLASSIC ↻") : (bt("assistSmartArc") || "SMART ARC ↻"));
             tvAssistTextEl.style.color = am === "auto_run" ? "#ffd166" : (am === "smart_arc" ? "#06d6a0" : "#38bdf8");
+        }
+        const tvRemoteTypeLabelEl = document.getElementById("settings-tv-remote-type-label");
+        const tvRemoteTypeTextEl = document.getElementById("settings-tv-remote-type-text");
+        const tvRemoteTypeBtn = document.getElementById("btn-toggle-tv-remote-type");
+        if (tvRemoteTypeLabelEl) tvRemoteTypeLabelEl.textContent = bt("settingsTvRemoteTypeLabel") || "📡 TV Remote Type";
+        if (tvRemoteTypeBtn) tvRemoteTypeBtn.title = bt("settingsTvRemoteTypeLabel") || tvRemoteTypeBtn.title;
+        if (tvRemoteTypeTextEl && window.MarinextTV) {
+            const rt = typeof window.MarinextTV.getTvRemoteTypeOverride === "function"
+                ? window.MarinextTV.getTvRemoteTypeOverride()
+                : (window.MarinextTV.tvRemoteTypeOverride || "auto");
+            tvRemoteTypeTextEl.textContent = rt === "bt"
+                ? (bt("tvRemoteTypeBt") || "BLUETOOTH ↻")
+                : (rt === "ir" ? (bt("tvRemoteTypeIr") || "IR ↻") : (bt("tvRemoteTypeAuto") || "AUTO ↻"));
+            tvRemoteTypeTextEl.style.color = rt === "bt" ? "#06d6a0" : (rt === "ir" ? "#ffd166" : "#38bdf8");
         }
         const uiT = (k) => (window.getMarinextUiText ? window.getMarinextUiText(this.lang, k) : "");
         const gamepadAbLabelEl = document.getElementById("settings-gamepad-ab-label");
@@ -12841,8 +12882,21 @@ class Game {
             window.MarinextTV.cancelGamepadCapture("cancelled");
         }
         this.renderGamepadRemapModal();
-        const bt = (k) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k) : "");
-        this.setGpRemapStatusHint(bt("gpRemapIdleHint") || "💡 Değiştirmek istediğiniz eylemin üstüne tıklayın; çakışan tuş otomatik yer değiştirir.", "idle");
+        const bt = (k, vars) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k, vars) : "");
+        const tv = window.MarinextTV;
+        let connectedPadName = (tv && (tv.activeGamepadName || tv._lastNativeGamepadName || tv._pendingPassiveGamepadName)) || "";
+        if (!connectedPadName && window.MarinextCloudBridge && typeof window.MarinextCloudBridge.getGamepadDiagnosticsJson === "function") {
+            try {
+                const diag = JSON.parse(window.MarinextCloudBridge.getGamepadDiagnosticsJson() || "{}");
+                if (diag && Array.isArray(diag.connectedNames) && diag.connectedNames[0]) {
+                    connectedPadName = String(diag.connectedNames[0]).trim().slice(0, 48);
+                }
+            } catch (e) {}
+        }
+        const initialHint = connectedPadName
+            ? (bt("gpRemapConnectedHint", { name: connectedPadName }) || `🟢 Connected: ${connectedPadName}`)
+            : (bt("gpRemapNeedGamepad") || bt("gpRemapIdleHint") || "💡 Select an action below to rebind it; conflicting buttons swap cleanly.");
+        this.setGpRemapStatusHint(initialHint, connectedPadName ? "idle" : "warn");
         modal.classList.remove("hidden");
         if (window.MarinextTV) {
             window.MarinextTV.scheduleFocusSync(45);
@@ -12913,44 +12967,72 @@ class Game {
         const effectiveMode = mode || (this.state === "victory"
             ? "victory"
             : (this.state === "paused" ? "pause" : (this._isTimeExpiredModal ? "time_expired" : "gameover")));
-        const canPromote = Boolean(
+        const tv = window.MarinextTV;
+        const isTvRemoteActive = Boolean(this.isAndroidTvMode() && tv && (tv.inputMode || "tv_remote") === "tv_remote");
+        const canPromotePhone = Boolean(
             effectiveMode !== "pause" &&
             (effectiveMode === "gameover" || effectiveMode === "time_expired" || effectiveMode === "victory") &&
-            window.MarinextTV &&
-            typeof window.MarinextTV.shouldPromotePhonePad === "function" &&
-            window.MarinextTV.shouldPromotePhonePad()
+            tv &&
+            typeof tv.shouldPromotePhonePad === "function" &&
+            tv.shouldPromotePhonePad()
         );
-        if (!canPromote) {
+        const canShowRemoteToggle = Boolean(
+            isTvRemoteActive &&
+            (effectiveMode === "gameover" || effectiveMode === "time_expired" || effectiveMode === "pause" || effectiveMode === "victory")
+        );
+        if (!canPromotePhone && !canShowRemoteToggle) {
             box.classList.add("hidden");
             return;
         }
-        const bt = (k) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k) : "");
+        const bt = (k, vars) => (window.getMarinextBillingText ? window.getMarinextBillingText(this.lang, k, vars) : "");
         const tipEl = document.getElementById("modal-tv-pad-cta-tip");
         const btnEl = document.getElementById("btn-modal-tv-pad");
+        const btnRemoteType = document.getElementById("btn-modal-tv-remote-type");
         const isBossOrPowers = Boolean(
             this.boss ||
             (this.levelInfo && this.levelInfo.isBossLevel) ||
             (typeof this.isAbilityUnlocked === "function" && (this.isAbilityUnlocked("dash") || this.isAbilityUnlocked("timeSlow")))
         );
-        const isIrRemote = Boolean(window.MarinextTV && window.MarinextTV._remoteTransport === "tv_ir_pulse");
+        const isIrRemote = Boolean(tv && tv._remoteTransport === "tv_ir_pulse");
         if (tipEl) {
-            let tipKey = effectiveMode === "victory" ? "modalTvPadTipVictory" : "modalTvPadTipFail";
-            if (isBossOrPowers) {
-                tipKey = "modalTvPadTipBoss";
-            } else if (effectiveMode !== "victory" && isIrRemote) {
-                tipKey = "modalTvPadTipIr";
+            if (!canPromotePhone && canShowRemoteToggle) {
+                tipEl.textContent = bt("modalTvRemoteTypeTip") || "📡 If your remote feels laggy or slides extra, switch its type in one tap (also in Settings).";
+            } else {
+                let tipKey = effectiveMode === "victory" ? "modalTvPadTipVictory" : "modalTvPadTipFail";
+                if (isBossOrPowers) {
+                    tipKey = "modalTvPadTipBoss";
+                } else if (effectiveMode !== "victory" && isIrRemote) {
+                    tipKey = "modalTvPadTipIr";
+                }
+                const fallbackTip = effectiveMode === "victory"
+                    ? "🎮 Want tighter Dash & Time-Slow control in upcoming Boss stages? Use a Gamepad — or turn your phone into one via QR!"
+                    : "🎮 Connect a Gamepad for tight jumps, wall-climbs, and powers — No gamepad? Turn your phone into a wireless gamepad in 3 seconds!";
+                tipEl.textContent = bt(tipKey) || fallbackTip;
             }
-            const fallbackTip = effectiveMode === "victory"
-                ? "🎮 İleri Boss bölümlerinde Atılma ve Krono kontrolü için Gamepad önerilir — Gamepad yoksa telefonunuzu 3 sn'de kablosuz Gamepad yapın!"
-                : "🎮 Çift tuşlu zıplama, duvar tırmanışı ve özel güçler için Gamepad önerilir — Gamepad'iniz yoksa telefonunuzu QR ile kablosuz Gamepad'e çevirin!";
-            tipEl.textContent = bt(tipKey) || fallbackTip;
         }
         if (btnEl) {
-            btnEl.textContent = bt("modalTvPadBtn") || "📱 TELEFON KUMANDASI İLE OYNA (QR)";
+            btnEl.classList.toggle("hidden", !canPromotePhone);
+            if (canPromotePhone) {
+                btnEl.textContent = bt("modalTvPadBtn") || "📱 PLAY WITH PHONE CONTROLLER (QR)";
+            }
+        }
+        if (btnRemoteType) {
+            btnRemoteType.classList.toggle("hidden", !canShowRemoteToggle);
+            if (canShowRemoteToggle) {
+                const rt = (tv && typeof tv.getTvRemoteTypeOverride === "function")
+                    ? tv.getTvRemoteTypeOverride()
+                    : ((tv && tv.tvRemoteTypeOverride) || "auto");
+                const modeLabel = rt === "bt"
+                    ? (bt("tvRemoteTypeBt") || "BLUETOOTH").replace(/\s*↻$/, "")
+                    : (rt === "ir"
+                        ? (bt("tvRemoteTypeIr") || "IR").replace(/\s*↻$/, "")
+                        : (bt("tvRemoteTypeAuto") || "AUTO").replace(/\s*↻$/, ""));
+                btnRemoteType.textContent = (bt("modalTvRemoteTypeBtn", { mode: modeLabel }) || `📡 Remote: ${modeLabel}`) + " ↻";
+            }
         }
         box.classList.remove("hidden");
         const modalEl = document.getElementById("screen-modal");
-        if (modalEl && !modalEl.classList.contains("hidden") && this._lastTvPadCtaLoggedEpoch !== this._modalOpenEpoch) {
+        if (canPromotePhone && modalEl && !modalEl.classList.contains("hidden") && this._lastTvPadCtaLoggedEpoch !== this._modalOpenEpoch) {
             this._lastTvPadCtaLoggedEpoch = this._modalOpenEpoch;
             if (window.MarinextAnalytics) {
                 window.MarinextAnalytics.logEvent("tv_pad_cta_shown", { mode: effectiveMode });
