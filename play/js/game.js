@@ -15,8 +15,8 @@ const ADMOB_CONFIG = {
 };
 window.ADMOB_CONFIG = ADMOB_CONFIG;
 
-const MARINEXT_APP_VERSION_CODE = 102;
-const MARINEXT_APP_VERSION_NAME = "1.8.25";
+const MARINEXT_APP_VERSION_CODE = 103;
+const MARINEXT_APP_VERSION_NAME = "1.8.26";
 window.MARINEXT_APP_VERSION_CODE = MARINEXT_APP_VERSION_CODE;
 const CURRENT_ECONOMY_VERSION = 2;
 const TIME_EXTENSION_LADDER = [15, 20, 25, 30];
@@ -4479,11 +4479,11 @@ class Game {
 
         if (listEl && Array.isArray(cat.items)) {
             listEl.innerHTML = cat.items.map(item => `
-                <div style="display:flex; align-items:flex-start; gap:12px; background:rgba(255,255,255,0.04); border:1px solid rgba(0,242,254,0.18); border-radius:10px; padding:10px 12px;">
-                    <div style="font-size:22px; line-height:1; flex-shrink:0; margin-top:1px;">${item.icon}</div>
-                    <div style="flex:1;">
-                        <div style="color:#00f2fe; font-size:13.5px; font-weight:700;">${item.title}</div>
-                        <div style="color:#cbd5e1; font-size:12px; margin-top:2px; line-height:1.45;">${item.desc}</div>
+                <div class="wn-item" style="display:flex; align-items:flex-start; gap:12px; background:rgba(255,255,255,0.04); border:1px solid rgba(0,242,254,0.18); border-radius:10px; padding:10px 12px;">
+                    <div class="wn-item-icon" style="font-size:22px; line-height:1; flex-shrink:0; margin-top:1px;">${item.icon}</div>
+                    <div style="flex:1; min-width:0;">
+                        <div class="wn-item-title" style="color:#00f2fe; font-size:13.5px; font-weight:700;">${item.title}</div>
+                        <div class="wn-item-desc" style="color:#cbd5e1; font-size:12px; margin-top:2px; line-height:1.45;">${item.desc}</div>
                     </div>
                 </div>
             `).join("");
@@ -11554,7 +11554,20 @@ class Game {
             hazardKind: hz.hazardKind || hz.type || (idx % 2 === 1 ? "electric" : "lava"),
             animSeed: idx * 1.73 + 0.4
         }));
-        this.signs = data.signs;
+        this.signs = Array.isArray(data.signs) ? data.signs.slice().sort((a, b) => (a.x || 0) - (b.x || 0)) : [];
+        let minSignX = 12;
+        const signWalls = [];
+        for (let i = 0; i < (this.solids || []).length; i++) {
+            const s = this.solids[i];
+            if (!s) continue;
+            if (s.x <= 8 && s.h >= 200) {
+                minSignX = Math.max(minSignX, s.x + s.w + 14);
+            } else if (s.h >= 200 && s.x > 400) {
+                signWalls.push(s);
+            }
+        }
+        this._signMinSafeX = minSignX;
+        this._signWalls = signWalls;
         this.portal = data.portal;
         this.teleporters = data.teleporters || [];
         this.gravityZones = data.gravityZones || [];
@@ -18444,59 +18457,6 @@ class Game {
             }
         }
 
-        if (this.signs && this.signs.length > 0) {
-            ctx.font = "600 14px 'Segoe UI', sans-serif";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.lineWidth = 1.5;
-            for (const sg of this.signs) {
-                if (hideOverworldInSub && sg.y < subCutY) continue;
-                if (sg.x + 260 < viewMinX || sg.x - 260 > viewMaxX || sg.y + 30 < viewMinY || sg.y - 30 > viewMaxY) continue;
-                if (sg._cachedCtrlSig !== ctrlSig || !sg._cachedTxt) {
-                    sg._cachedTxt = this.getLocalizedSignText(sg);
-                    sg._cachedCtrlSig = ctrlSig;
-                    sg._cachedW = 0;
-                }
-                const signTxt = sg._cachedTxt;
-                const sgSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
-                    text: signTxt,
-                    font: "600 14px 'Segoe UI', sans-serif",
-                    color: "#d9f8ff",
-                    bgFill: "rgba(10, 14, 30, 0.82)",
-                    bgStroke: "rgba(0, 242, 254, 0.4)",
-                    bgLineWidth: 1.5,
-                    radius: fastTiles ? 0 : 8,
-                    padX: 12,
-                    fixedH: 34
-                });
-                if (sgSpr) {
-                    const padS = sgSpr.pad || 0;
-                    const drawBoxW = sgSpr.boxW || sgSpr.cssW;
-                    const boxX = Math.max(8, sg.x - drawBoxW / 2);
-                    ctx.drawImage(sgSpr.canvas, boxX - padS, sg.y - 18 - padS, sgSpr.cssW, sgSpr.cssH);
-                } else {
-                    if (!sg._cachedW) {
-                        sg._cachedW = ctx.measureText(signTxt).width + 26;
-                    }
-                    const tw = sg._cachedW;
-                    const boxX = Math.max(8, sg.x - tw / 2);
-                    ctx.fillStyle = "rgba(10, 14, 30, 0.82)";
-                    ctx.strokeStyle = "rgba(0, 242, 254, 0.4)";
-                    if (fastTiles) {
-                        ctx.fillRect(boxX, sg.y - 18, tw, 34);
-                        ctx.strokeRect(boxX, sg.y - 18, tw, 34);
-                    } else {
-                        ctx.beginPath();
-                        ctx.roundRect(boxX, sg.y - 18, tw, 34, 8);
-                        ctx.fill();
-                        ctx.stroke();
-                    }
-                    ctx.fillStyle = "#d9f8ff";
-                    ctx.fillText(signTxt, boxX + tw / 2, sg.y - 1);
-                }
-            }
-        }
-
         for (const hz of this.hazards) {
             if (hideOverworldInSub && hz.y + hz.h < subCutY) continue;
             if (hz.x + hz.w < viewMinX || hz.x > viewMaxX || hz.y + hz.h + 40 < viewMinY || hz.y - 40 > viewMaxY) continue;
@@ -19284,6 +19244,8 @@ class Game {
             ctx.restore();
         }
 
+        this.drawLevelSigns(ctx, viewMinX, viewMaxX, viewMinY, viewMaxY, hideOverworldInSub, subCutY, fastTiles, ctrlSig);
+
         for (const p of this.powerUps) {
             if (hideOverworldInSub && p.y + p.h < subCutY) continue;
             if (p.x + p.w >= viewMinX && p.x <= viewMaxX && p.y + p.h >= viewMinY && p.y <= viewMaxY) p.draw(ctx);
@@ -19835,6 +19797,73 @@ class Game {
             ctx.lineWidth = 10;
             ctx.strokeRect(renderCamX + 4, renderCamY + 4, drawViewW - 8, drawViewH - 8);
             ctx.restore();
+        }
+    }
+
+    drawLevelSigns(ctx, viewMinX, viewMaxX, viewMinY, viewMaxY, hideOverworldInSub, subCutY, fastTiles, ctrlSig) {
+        if (!this.signs || this.signs.length === 0) return;
+        ctx.font = "600 14px 'Segoe UI', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.lineWidth = 1.5;
+        const minSafeX = this._signMinSafeX || 12;
+        const walls = this._signWalls || [];
+        let prevRight = -Infinity;
+        let prevY = -Infinity;
+        for (const sg of this.signs) {
+            if (hideOverworldInSub && sg.y < subCutY) continue;
+            if (sg.x + 340 < viewMinX || sg.x - 340 > viewMaxX || sg.y + 40 < viewMinY || sg.y - 40 > viewMaxY) continue;
+            if (sg._cachedCtrlSig !== ctrlSig || !sg._cachedTxt) {
+                sg._cachedTxt = this.getLocalizedSignText(sg);
+                sg._cachedCtrlSig = ctrlSig;
+                sg._cachedW = 0;
+            }
+            const signTxt = sg._cachedTxt;
+            const sgSpr = window.MarinextSpriteCache && window.MarinextSpriteCache.getOrBakeTextBadge({
+                text: signTxt,
+                font: "600 14px 'Segoe UI', sans-serif",
+                color: "#d9f8ff",
+                bgFill: "rgba(10, 14, 30, 0.88)",
+                bgStroke: "rgba(0, 242, 254, 0.5)",
+                bgLineWidth: 1.5,
+                radius: fastTiles ? 0 : 8,
+                padX: 12,
+                fixedH: 34
+            });
+            const drawBoxW = sgSpr ? (sgSpr.boxW || sgSpr.cssW) : (sg._cachedW || (sg._cachedW = ctx.measureText(signTxt).width + 26));
+            let boxX = Math.max(minSafeX, sg.x - drawBoxW / 2);
+            if (Math.abs(sg.y - prevY) < 42 && boxX < prevRight + 16) {
+                boxX = prevRight + 16;
+            }
+            for (let i = 0; i < walls.length; i++) {
+                const w = walls[i];
+                if (sg.y >= w.y - 20 && sg.y <= w.y + w.h + 20 && sg.x < w.x && (boxX + drawBoxW) > (w.x - 10)) {
+                    const clamped = Math.max(minSafeX, w.x - drawBoxW - 10);
+                    if (Math.abs(sg.y - prevY) >= 42 || clamped >= prevRight + 16) {
+                        boxX = clamped;
+                    }
+                }
+            }
+            if (sgSpr) {
+                const padS = sgSpr.pad || 0;
+                ctx.drawImage(sgSpr.canvas, boxX - padS, sg.y - 18 - padS, sgSpr.cssW, sgSpr.cssH);
+            } else {
+                ctx.fillStyle = "rgba(10, 14, 30, 0.88)";
+                ctx.strokeStyle = "rgba(0, 242, 254, 0.5)";
+                if (fastTiles) {
+                    ctx.fillRect(boxX, sg.y - 18, drawBoxW, 34);
+                    ctx.strokeRect(boxX, sg.y - 18, drawBoxW, 34);
+                } else {
+                    ctx.beginPath();
+                    ctx.roundRect(boxX, sg.y - 18, drawBoxW, 34, 8);
+                    ctx.fill();
+                    ctx.stroke();
+                }
+                ctx.fillStyle = "#d9f8ff";
+                ctx.fillText(signTxt, boxX + drawBoxW / 2, sg.y - 1);
+            }
+            prevRight = boxX + drawBoxW;
+            prevY = sg.y;
         }
     }
 
