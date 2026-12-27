@@ -13,7 +13,8 @@
     const GAMEPAD_CUSTOM_STORAGE_KEY = "marinext_gamepad_custom_map_v1";
     const TV_REMOTE_TUNING = {
         irMaxMs: 165,
-        btHoldMs: 320,
+        btHoldMs: 380,
+        irPulseChainGapMs: 360,
         dirHoldRunMs: 160,
         jumpWinIdleMs: 240,
         jumpWinRunMs: 520,
@@ -75,6 +76,10 @@
         _remoteConsecShortPulses: 0,
         _remoteConsecBtHolds: 0,
         _remoteSustainedHoldSeen: false,
+        _btHardwareLocked: false,
+        _irHardwareLocked: false,
+        _remoteLastPulseDir: 0,
+        _remoteLastPulseUpAt: 0,
         _remoteTransport: "",
         _remoteTransportLogged: false,
         _rawRemoteLeft: false,
@@ -195,6 +200,7 @@
                 if (window.MarinextCloudBridge && typeof window.MarinextCloudBridge.isBtRemoteConfirmed === "function") {
                     try {
                         if (window.MarinextCloudBridge.isBtRemoteConfirmed()) {
+                            this._btHardwareLocked = true;
                             this._remoteSustainedHoldSeen = true;
                             this._remoteTransport = "tv_bt_dpad";
                             this._padTransport = "tv_bt_dpad";
@@ -621,9 +627,13 @@
 
         confirmBtRemote(source = "native_repeat") {
             const prev = this._remoteTransport;
+            this._btHardwareLocked = true;
+            this._irHardwareLocked = false;
             this._remoteSustainedHoldSeen = true;
             this._remoteConsecShortPulses = 0;
             this._remoteConsecBtHolds = 0;
+            this._remoteLastPulseDir = 0;
+            this._remoteLastPulseUpAt = 0;
             this._remotePulseSamples.length = 0;
             this._remoteTransport = "tv_bt_dpad";
             this._padTransport = "tv_bt_dpad";
@@ -637,6 +647,48 @@
                 }
                 if (game && typeof game.syncAnalyticsUserProperties === "function") {
                     game.syncAnalyticsUserProperties();
+                }
+            }
+        },
+
+        confirmIrRemote(source = "native_device") {
+            const prev = this._remoteTransport;
+            this._irHardwareLocked = true;
+            this._btHardwareLocked = false;
+            this._remoteSustainedHoldSeen = false;
+            this._remoteConsecBtHolds = 0;
+            this._remoteTransport = "tv_ir_pulse";
+            this._padTransport = "tv_ir_pulse";
+            this.logRemoteTransportOnce("tv_ir_pulse", source);
+            if (prev !== "tv_ir_pulse") {
+                const game = window.game;
+                if (game && typeof game.syncInputModeHUD === "function") {
+                    game.syncInputModeHUD(this.inputMode);
+                }
+                if (game && typeof game.syncAnalyticsUserProperties === "function") {
+                    game.syncAnalyticsUserProperties();
+                }
+            }
+        },
+
+        resetRemoteTransportForDevice() {
+            const prev = this._remoteTransport;
+            this._btHardwareLocked = false;
+            this._irHardwareLocked = false;
+            this._remoteSustainedHoldSeen = false;
+            this._remoteConsecShortPulses = 0;
+            this._remoteConsecBtHolds = 0;
+            this._remoteLastPulseDir = 0;
+            this._remoteLastPulseUpAt = 0;
+            this._remotePulseSamples.length = 0;
+            this._remoteTransport = "";
+            this._padTransport = "";
+            this._irBridgeDir = 0;
+            this._irBridgeUntil = 0;
+            if (prev !== "") {
+                const game = window.game;
+                if (game && typeof game.syncInputModeHUD === "function") {
+                    game.syncInputModeHUD(this.inputMode);
                 }
             }
         },
@@ -1392,29 +1444,26 @@
                         const dur = downAt > 0 ? Math.max(1, now - downAt) : 0;
                         if (dur > 0) this._remoteLastDirHoldMs = dur;
                         const prevTransport = this._remoteTransport;
-                        if (dur >= TV_REMOTE_TUNING.btHoldMs) {
-                            this._remoteConsecShortPulses = 0;
-                            this._remoteConsecBtHolds = (this._remoteConsecBtHolds || 0) + 1;
-                            if (this._remoteConsecBtHolds >= 2) {
+                        if (!this._btHardwareLocked && !this._irHardwareLocked) {
+                            if (dur >= TV_REMOTE_TUNING.btHoldMs) {
                                 this.confirmBtRemote("js_hold");
+                            } else if (dur > 0 && dur <= TV_REMOTE_TUNING.irMaxMs) {
+                                const isSameDirTrain = (this._remoteLastPulseDir === dir)
+                                    && (this._remoteLastPulseUpAt > 0)
+                                    && ((now - this._remoteLastPulseUpAt) <= TV_REMOTE_TUNING.irPulseChainGapMs);
+                                this._remoteConsecShortPulses = isSameDirTrain ? ((this._remoteConsecShortPulses || 0) + 1) : 1;
+                                this._remoteLastPulseDir = dir;
+                                this._remoteLastPulseUpAt = now;
+                                if (!this._remoteSustainedHoldSeen && this._remoteConsecShortPulses >= 4) {
+                                    this._remoteTransport = "tv_ir_pulse";
+                                    this._padTransport = "tv_ir_pulse";
+                                    this.logRemoteTransportOnce("tv_ir_pulse", "js_pulse");
+                                }
+                            } else if (dur > TV_REMOTE_TUNING.irMaxMs) {
+                                // Neutral band (166..379 ms): neither locks BT nor accumulates IR pulses
+                                this._remoteConsecShortPulses = 0;
+                                this._remoteLastPulseDir = 0;
                             }
-                        } else if (dur > 0 && dur <= TV_REMOTE_TUNING.irMaxMs) {
-                            this._remoteConsecBtHolds = 0;
-                            this._remoteConsecShortPulses = (this._remoteConsecShortPulses || 0) + 1;
-                            this._remotePulseSamples.push(dur);
-                            if (this._remotePulseSamples.length > 5) this._remotePulseSamples.shift();
-                            if (
-                                (!this._remoteSustainedHoldSeen && this._remotePulseSamples.length >= 3) ||
-                                (this._remoteSustainedHoldSeen && this._remoteConsecShortPulses >= 4)
-                            ) {
-                                this._remoteSustainedHoldSeen = false;
-                                this._remoteTransport = "tv_ir_pulse";
-                                this._padTransport = "tv_ir_pulse";
-                                this.logRemoteTransportOnce("tv_ir_pulse", "js_pulse");
-                            }
-                        } else if (dur > TV_REMOTE_TUNING.irMaxMs) {
-                            // Neutral band (166..319 ms): neither locks BT nor resets IR short-pulse counter
-                            this._remoteConsecBtHolds = 0;
                         }
                         if (this._remoteTransport && this._remoteTransport !== prevTransport) {
                             if (game && typeof game.syncInputModeHUD === "function") {
@@ -1427,6 +1476,7 @@
                         // Engage adaptive horizontal hold-bridge ONLY for confirmed IR pulse remotes (never for BT holds!)
                         const isIrRelease = Boolean(
                             this.tvRemoteAssistMode !== "classic" &&
+                            !this._btHardwareLocked &&
                             !this._remoteSustainedHoldSeen &&
                             this._remoteTransport === "tv_ir_pulse"
                         );
