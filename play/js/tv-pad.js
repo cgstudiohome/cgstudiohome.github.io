@@ -509,6 +509,8 @@
             setText("tv-intro-publisher-line", "tvPadPublisherLine");
             setText("tv-intro-app-alt-note", "tvPadAppAltNote");
             setText("tv-intro-settings-tip", "tvIntroSettingsTip");
+            setText("tv-intro-stage2-pill", "tvIntroDirectWifiMs");
+            setText("tv-intro-stage3-pill", "tvIntroDirectWifi");
             setText("btn-tv-intro-connect", "tvPadIntroConnectBtn");
             setText("btn-tv-intro-skip", "tvPadIntroSkipBtn");
             setText("btn-tv-intro-hide", "tvPadIntroHideBtn");
