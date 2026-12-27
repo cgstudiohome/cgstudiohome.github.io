@@ -453,7 +453,10 @@
                     <button id="btn-to-map" class="secondary-btn">BÖLÜMDEN ÇIK VE HARİTAYA DÖN 🗺</button>
                     <div id="modal-tv-pad-cta" class="modal-tv-pad-cta hidden">
                         <div id="modal-tv-pad-cta-tip" class="modal-tv-pad-cta-tip">📱 Daha akıcı zıplama ve duvar tırmanışı için telefonunu kablosuz oyun koluna dönüştür!</div>
-                        <button id="btn-modal-tv-pad" type="button" class="secondary-btn modal-tv-pad-btn">📱 TELEFON KUMANDASI İLE OYNA (QR)</button>
+                        <div class="modal-tv-pad-actions">
+                            <button id="btn-modal-tv-pad" type="button" class="secondary-btn modal-tv-pad-btn">📱 TELEFON KUMANDASI İLE OYNA (QR)</button>
+                            <button id="btn-modal-tv-remote-type" type="button" class="secondary-btn modal-tv-remote-type-btn">📡 KUMANDA: OTOMATİK ↻</button>
+                        </div>
                     </div>
                     <div id="web-play-install-card" class="web-play-install-card hidden">
                         <div class="web-play-install-info">
@@ -536,6 +539,10 @@
                             <span id="settings-tv-assist-label">🎯 TV Kumanda Modu</span>
                             <strong id="settings-tv-assist-text" class="settings-badge-status status-fps">AKILLI YAYLI ZIPLAMA ↻</strong>
                         </button>
+                        <button id="btn-toggle-tv-remote-type" class="settings-row-btn tv-only-row" type="button" title="TV Kumanda Tipi (Otomatik / Bluetooth / IR)">
+                            <span id="settings-tv-remote-type-label">📡 TV Kumanda Tipi</span>
+                            <strong id="settings-tv-remote-type-text" class="settings-badge-status status-fps">OTOMATİK ↻</strong>
+                        </button>
                         <button id="btn-toggle-gamepad-ab" class="settings-row-btn" type="button" title="Gamepad Tuş Düzeni &amp; Özel Atama">
                             <span id="settings-gamepad-ab-label">🎮 Gamepad Tuş Düzeni &amp; Atama</span>
                             <strong id="settings-gamepad-ab-text" class="settings-badge-status status-fps">OTOMATİK ↻</strong>
@@ -546,17 +553,8 @@
                         <button id="btn-settings-mobile-pad" class="settings-row-btn mobile-only-row" type="button">
                             <span id="settings-mobile-pad-label">📺 TV'ye Oyun Kolu Olarak Bağlan</span>
                         </button>
-                        <button id="btn-settings-cloud-sync" class="settings-row-btn btn-cloud-row" type="button">
-                            🎮 Google Play Games &amp; Bulut Kayıt
-                        </button>
-                        <button id="btn-settings-vip" class="settings-row-btn btn-vip-row" type="button">
-                            👑 VIP Pass &amp; Reklamları Kaldır
-                        </button>
                         <button id="btn-privacy-consent" class="settings-row-btn btn-gdpr-row" type="button">
                             🔒 Reklam &amp; Gizlilik Tercihleri (GDPR)
-                        </button>
-                        <button id="btn-open-privacy" class="settings-row-btn btn-privacy-row" type="button">
-                            🛡️ Gizlilik Politikası / Privacy Policy
                         </button>
                     </div>
 
@@ -569,11 +567,20 @@
                         <button id="btn-settings-tutorial" class="settings-row-btn btn-tutorial-row" type="button">
                             📖 Başlangıç Kılavuzu &amp; Rehberi İncele
                         </button>
+                        <button id="btn-settings-cloud-sync" class="settings-row-btn btn-cloud-row" type="button">
+                            🎮 Google Play Games &amp; Bulut Kayıt
+                        </button>
+                        <button id="btn-settings-vip" class="settings-row-btn btn-vip-row" type="button">
+                            👑 VIP Pass &amp; Reklamları Kaldır
+                        </button>
                         <button id="btn-settings-rate-app" class="settings-row-btn btn-rate-row" type="button">
                             ⭐ Oyunu Puanla &amp; Değerlendir (Google Play)
                         </button>
                         <button id="btn-settings-feedback" class="settings-row-btn btn-feedback-row" type="button">
                             💬 Uygulama Hakkında Geri Bildirim &amp; Hata Bildir
+                        </button>
+                        <button id="btn-open-privacy" class="settings-row-btn btn-privacy-row" type="button">
+                            🛡️ Gizlilik Politikası / Privacy Policy
                         </button>
                         <button id="btn-settings-restart-level" class="settings-row-btn btn-restart-row" type="button">
                             🔄 Aktif Bölümü Sıfırla (Baştan Başla)
@@ -602,7 +609,7 @@
                         AYARLARI KAYDET VE DÖN ✓
                     </button>
                 </div>
-                <button id="settings-version-badge" type="button" class="settings-version-badge" title="Yüklü Sürüm & Profil">v1.8.26 (103)</button>
+                <button id="settings-version-badge" type="button" class="settings-version-badge" title="Yüklü Sürüm & Profil">v1.8.27 (104)</button>
             </div>
         </div>
 
@@ -1497,6 +1504,8 @@
                     <button type="button" class="tv-intro-dot" data-intro-step="3">3</button>
                     <div id="tv-intro-stage-caption" class="tv-intro-caption">1. Adım: 'Telefonumu Bağla'ya basıp telefon kamerasıyla TV'deki QR kodu okut.</div>
                 </div>
+
+                <p id="tv-intro-settings-tip" class="tv-intro-settings-tip">📡 İpucu: TV Kumanda Tipini (Otomatik / Bluetooth / IR) ve Gamepad tuşlarını Ayarlar veya duraklatma ekranından istediğin zaman değiştirebilirsin.</p>
 
                 <div class="tv-intro-actions">
                     <button id="btn-tv-intro-connect" class="primary-btn tv-intro-connect-btn" type="button">📱 TELEFONUMU BAĞLA</button>
