@@ -5386,7 +5386,7 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             "badge": "TV Kumanda & Oyun Kolu",
             "icon": "🕹️",
             "title": "Sağ ve Sol Hareket Tuşları",
-            "desc": "TV kumandasının <strong>◀ Sol / ▶ Sağ</strong> yön tuşları, Bluetooth/USB gamepad yön/analog çubuğu veya kablosuz <strong>Telefon Oyun Kolu</strong> ile kahramanınızı yönlendirin."
+            "desc": "TV kumandasının <strong>◀ Sol / ▶ Sağ</strong> yön tuşları, Bluetooth/USB gamepad yön/analog çubuğu veya kablosuz <strong>Telefon Oyun Kolu</strong> ile kahramanınızı yönlendirin. <strong>📡 İpucu:</strong> TV Kumanda Tipini (Otomatik / Bluetooth / IR) ve gamepad tuşlarını Ayarlar veya duraklatma ekranından değiştirebilirsiniz."
         },
         {
             "badge": "Zıplama, Çift Zıplama & Duvar",
@@ -5406,7 +5406,7 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             "badge": "TV Remote & Gamepad",
             "icon": "🕹️",
             "title": "Left & Right Movement",
-            "desc": "Steer your hero with your TV remote's <strong>◀ Left / ▶ Right</strong> D-Pad, a Bluetooth/USB gamepad stick, or the wireless <strong>Phone Controller</strong>."
+            "desc": "Steer your hero with your TV remote's <strong>◀ Left / ▶ Right</strong> D-Pad, a Bluetooth/USB gamepad stick, or the wireless <strong>Phone Controller</strong>. <strong>📡 Tip:</strong> You can switch TV Remote Type (Auto / Bluetooth / IR) and remap gamepad buttons anytime in Settings or Pause."
         },
         {
             "badge": "Jump, Double Jump & Wall",
@@ -5426,7 +5426,7 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             "badge": "TV 리모컨 & 게임패드",
             "icon": "🕹️",
             "title": "좌우 이동 조작",
-            "desc": "TV 리모컨의 <strong>◀ 왼쪽 / ▶ 오른쪽</strong> 방향 버튼, 블루투스/USB 게임패드 스틱 또는 무선 <strong>휴대폰 컨트롤러</strong>로 영웅을 이동하세요."
+            "desc": "TV 리모컨의 <strong>◀ 왼쪽 / ▶ 오른쪽</strong> 방향 버튼, 블루투스/USB 게임패드 스틱 또는 무선 <strong>휴대폰 컨트롤러</strong>로 영웅을 이동하세요. <strong>📡 팁:</strong> 설정 또는 일시정지 화면에서 TV 리모컨 유형(자동/블루투스/IR)과 게임패드 버튼을 언제든 바꿀 수 있습니다."
         },
         {
             "badge": "점프, 이단 점프 & 벽 점프",
@@ -5446,7 +5446,7 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             "badge": "TVリモコン & ゲームパッド",
             "icon": "🕹️",
             "title": "左右の移動操作",
-            "desc": "TVリモコンの <strong>◀ 左 / ▶ 右</strong> 十字キー、Bluetooth/USBゲームパッドのスティック、またはワイヤレスの<strong>スマホコントローラー</strong>でキャラクターを操作できます。"
+            "desc": "TVリモコンの <strong>◀ 左 / ▶ 右</strong> 十字キー、Bluetooth/USBゲームパッドのスティック、またはワイヤレスの<strong>スマホコントローラー</strong>でキャラクターを操作できます。<strong>📡 ヒント:</strong> 設定やポーズ画面からTVリモコン種別（自動／Bluetooth／IR）とパッド配置を変更できます。"
         },
         {
             "badge": "ジャンプ・二段ジャンプ・壁キック",
@@ -5466,7 +5466,7 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             "badge": "电视遥控器与手柄",
             "icon": "🕹️",
             "title": "左右移动控制",
-            "desc": "使用电视遥控器 <strong>◀ 左 / ▶ 右</strong> 方向键、蓝牙/USB 游戏手柄摇杆，或无线<strong>手机手柄</strong>控制英雄移动。"
+            "desc": "使用电视遥控器 <strong>◀ 左 / ▶ 右</strong> 方向键、蓝牙/USB 游戏手柄摇杆，或无线<strong>手机手柄</strong>控制英雄移动。<strong>📡 提示：</strong>可随时在设置或暂停菜单切换遥控器类型（自动/蓝牙/IR）并自定义手柄按键。"
         },
         {
             "badge": "跳跃、二段跳与蹬墙跳",
@@ -5486,7 +5486,7 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             "badge": "ТВ-пульт и геймпад",
             "icon": "🕹️",
             "title": "Движение влево и вправо",
-            "desc": "Управляйте героем с помощью кнопок пульта <strong>◀ Влево / ▶ Вправо</strong>, стика Bluetooth/USB-геймпада или беспроводного <strong>Мобильного пульта</strong>."
+            "desc": "Управляйте героем с помощью кнопок пульта <strong>◀ Влево / ▶ Вправо</strong>, стика Bluetooth/USB-геймпада или беспроводного <strong>Мобильного пульта</strong>. <strong>📡 Совет:</strong> тип ТВ-пульта (Авто / Bluetooth / ИК) и кнопки геймпада можно менять в Настройках или Паузе."
         },
         {
             "badge": "Прыжок, двойной прыжок и стена",
@@ -5506,7 +5506,7 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             "badge": "Telecomando TV & Gamepad",
             "icon": "🕹️",
             "title": "Movimento Destra e Sinistra",
-            "desc": "Guida l'eroe con le frecce <strong>◀ Sinistra / ▶ Destra</strong> del telecomando TV, con lo stick del gamepad Bluetooth/USB o con il <strong>Controller Telefono</strong>."
+            "desc": "Guida l'eroe con le frecce <strong>◀ Sinistra / ▶ Destra</strong> del telecomando TV, con lo stick del gamepad Bluetooth/USB o con il <strong>Controller Telefono</strong>. <strong>📡 Nota:</strong> puoi cambiare il tipo di telecomando TV (Auto / Bluetooth / IR) e i tasti del gamepad in Impostazioni o Pausa."
         },
         {
             "badge": "Salto, Doppio Salto & Muro",
@@ -5526,7 +5526,7 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             "badge": "Mando TV y Gamepad",
             "icon": "🕹️",
             "title": "Movimiento Izquierda y Derecha",
-            "desc": "Controla a tu héroe con las flechas <strong>◀ Izquierda / ▶ Derecha</strong> del mando de TV, el stick de tu gamepad Bluetooth/USB o el <strong>Mando Móvil</strong>."
+            "desc": "Controla a tu héroe con las flechas <strong>◀ Izquierda / ▶ Derecha</strong> del mando de TV, el stick de tu gamepad Bluetooth/USB o el <strong>Mando Móvil</strong>. <strong>📡 Consejo:</strong> puedes cambiar el tipo de mando TV (Auto / Bluetooth / IR) y los botones del gamepad en Ajustes o Pausa."
         },
         {
             "badge": "Salto, Doble Salto y Pared",
@@ -5546,7 +5546,7 @@ window.MARINEXT_TUTORIAL_TV_STEPS = {
             "badge": "Télécommande TV & Manette",
             "icon": "🕹️",
             "title": "Déplacement Gauche et Droite",
-            "desc": "Dirigez votre héros avec les flèches <strong>◀ Gauche / ▶ Droite</strong> de la télécommande TV, le stick de votre manette Bluetooth/USB ou la <strong>Manette Mobile</strong>."
+            "desc": "Dirigez votre héros avec les flèches <strong>◀ Gauche / ▶ Droite</strong> de la télécommande TV, le stick de votre manette Bluetooth/USB ou la <strong>Manette Mobile</strong>. <strong>📡 Astuce :</strong> changez le type de télécommande TV (Auto / Bluetooth / IR) et les boutons de manette dans Paramètres ou Pause."
         },
         {
             "badge": "Saut, Double Saut et Mur",
@@ -8178,123 +8178,123 @@ window.MARINEXT_QUALITY_I18N = {
     }
 };
 
-// Full 9-Language "What's New in v1.8.26" (Sürüm Yenilikleri) Catalog
+// Full 9-Language "What's New in v1.8.27" (Sürüm Yenilikleri) Catalog
 window.MARINEXT_WHATS_NEW_DATA = {
     "tr": {
-        "title": "🎯 v1.8.26 — Kilitli BT/IR Kumanda, Net Tabelalar & Tek Ekran TV",
-        "subtitle": "Bluetooth TV kumandaları artık oyun içinde IR moduna asla kaymaz; 1. Bölüm duvar tırmanışı ferahladı, tüm 200 bölümde tabelalar netleşti ve TV pencereleri tek bakışta tam sığıyor!",
+        "title": "🎮 v1.8.27 — Daha Akıllı TV Kumanda, Geniş Gamepad & Hızlı Seçim",
+        "subtitle": "Bluetooth ve Kızılötesi TV kumandaları artık çok daha hassas; geniş Bluetooth/USB oyun kolu desteği ve tek tıkla kumanda tipi seçimi hazır!",
         "btnOk": "🚀 HARİKA, OYNAMAYA BAŞLA!",
         "btnWeb": "🌐 Tüm Sürüm Notlarını & Geçmişi İncele ↗",
         "items": [
-            { "icon": "🎮", "title": "Kaya Gibi Sabit Bluetooth & IR TV Kumandası", "desc": "Bluetooth TV kumandası donanım düzeyinde kilitlenir; kısa basışlarda bile asla IR moduna düşmez ve oyun boyunca aynı tutarlı tepkiyi verir." },
-            { "icon": "🧗", "title": "Ferah 1. Bölüm Duvar Tırmanışı", "desc": "Dikey duvarın önündeki yardımcı platformlar biraz geriye çekildi; isteyen rahatça duvardan sekerek tırmanabilir veya basamakları kullanabilir." },
-            { "icon": "🪧", "title": "200 Bölümde Duvar/Nesne Üstü Net Tabelalar", "desc": "Tüm yönlendirme tabelaları artık blokların ve duvarların önünde çizilir, sol kenara ve birbirlerine değmeyecek şekilde hizalanır." },
-            { "icon": "📺", "title": "Kaydırmasız Tek Ekran TV Pencereleri", "desc": "Telefon Oyun Kolu tanıtımı, QR eşleştirme ve Sürüm Yenilikleri ekranları Android TV'de kaydırma yapmadan tek görüntüde eksiksiz görünür." },
-            { "icon": "▲", "title": "Diğer Tüm Kontrollerde Sıfır Değişiklik & 9 Dil", "desc": "Gamepad, Telefon Kolu, Dokunmatik ve Klavye hissiyatı korunurken tüm yenilikler 9 dilde tam uyumlu sunulur." }
+            { "icon": "📡", "title": "Tek Tıkla TV Kumanda Tipi (Otomatik / Bluetooth / IR)", "desc": "Artık TV Ayarlar'dan, duraklatma ekranından ve bölüm sonu penceresinden kumanda tipini anında seçebilirsiniz." },
+            { "icon": "🛑", "title": "Uzun Basmalı IR Kumandalarda Kayma Yok", "desc": "Kızılötesi kumandalarda uzun süre yön tuşuna basıp bıraktığınızda karakter fazladan kaymadan tam kenarda güvenle durur." },
+            { "icon": "🎮", "title": "Genişletilmiş Bluetooth & USB Gamepad Desteği", "desc": "Asistan tuşlu ve genel USB oyun kollarının tüm omuz/tetik tuşları tanınır; Nintendo otomatik A/B düzeni her geçişte korunur." },
+            { "icon": "🔌", "title": "Kesintisiz Tak-Çıkar & Çift Oyun Kolu Uyumu", "desc": "Oyuna geri dönerken bağlanan veya kopan kollar doğru algılanır; iki kol takılıyken biri çıkarsa oyun bölünmeden devam eder." },
+            { "icon": "📺", "title": "Kaydırmasız TV Ayarlar & Tuş Atama Ekranı", "desc": "Ayarlar ve Gamepad Tuş Atama pencereleri Android TV'de tek ekrana tam sığar ve bağlı oyun kolunuzun adını anında gösterir." }
         ]
     },
     "en": {
-        "title": "🎯 v1.8.26 — Locked BT/IR Remote, Clear Signs & Single-Screen TV",
-        "subtitle": "Bluetooth TV remotes stay rock-solid without flipping into IR mode mid-level; Stage 1 wall-jumping opens up, signs stay crisp across 200 stages, and TV popups fit on one screen!",
+        "title": "🎮 v1.8.27 — Smarter TV Remotes, Broader Gamepads & Quick Switch",
+        "subtitle": "Bluetooth and infrared TV remotes feel crisper than ever, with wider Bluetooth/USB gamepad support and one-tap remote type selection!",
         "btnOk": "🚀 AWESOME, LET'S PLAY!",
         "btnWeb": "🌐 View Full Release Notes & Changelog ↗",
         "items": [
-            { "icon": "🎮", "title": "Rock-Solid Bluetooth & IR TV Remote Lock", "desc": "Once your TV remote hardware is confirmed, short taps never flip Bluetooth back into IR mode—keeping movement consistent all level long." },
-            { "icon": "🧗", "title": "Open Space for Stage 1 Wall Jumping", "desc": "Moved the optional step platforms back from the vertical wall so players have a clean, open shaft for vertical wall-bouncing." },
-            { "icon": "🪧", "title": "Readable, Non-Overlapping Signs (200 Stages)", "desc": "All level signs now draw above walls, blocks, and pipes with automatic spacing so nothing is clipped or covered." },
-            { "icon": "📺", "title": "Zero-Scroll Single-Screen TV Popups", "desc": "Phone Controller intro, QR pairing, and What's New screens fit completely on one Android TV screen without scrolling." },
-            { "icon": "▲", "title": "Other Controls Untouched & 9 Languages", "desc": "Gamepad, Phone Controller, Touch, and Keyboard feel stay unchanged while every update ships across all 9 languages." }
+            { "icon": "📡", "title": "One-Tap TV Remote Type (Auto / Bluetooth / IR)", "desc": "Switch your TV remote type anytime from Settings, Pause, or the Restart popup—no guessing needed." },
+            { "icon": "🛑", "title": "No Extra Slide on Hold-Capable IR Remotes", "desc": "Holding a direction on an infrared remote and letting go now stops cleanly on platform edges with zero extra slide." },
+            { "icon": "🎮", "title": "Wider Bluetooth & USB Gamepad Support", "desc": "Assistant-button and generic USB controllers map shoulder/trigger buttons cleanly, and Nintendo A/B auto-layout stays preserved." },
+            { "icon": "🔌", "title": "Smooth Reconnect & Dual-Controller Safety", "desc": "Reconnected controllers sync smoothly after waking up, and unplugging a spare pad never interrupts play." },
+            { "icon": "📺", "title": "Zero-Scroll TV Settings & Remap Screen", "desc": "Settings and Gamepad Remapping fit neatly on one Android TV screen and show your connected controller name live." }
         ]
     },
     "ko": {
-        "title": "🎯 v1.8.26 — 고정 BT/IR 리모컨, 선명한 표지판 & 한 화면 TV 창",
-        "subtitle": "블루투스 TV 리모컨이 플레이 중 IR 모드로 바뀌지 않으며, 1스테이지 벽 점프 공간과 200개 스테이지 표지판 가독성, TV 팝업 한 화면 구성을 완성했습니다!",
+        "title": "🎮 v1.8.27 — 더 똑똑한 TV 리모컨, 넓은 게임패드 지원 & 빠른 전환",
+        "subtitle": "블루투스·적외선 TV 리모컨이 더 정확해지고, 다양한 블루투스/USB 게임패드 지원과 한 번에 바꾸는 리모컨 유형 선택이 추가되었습니다!",
         "btnOk": "🚀 좋아요, 바로 시작!",
         "btnWeb": "🌐 전체 패치 노트 보기 ↗",
         "items": [
-            { "icon": "🎮", "title": "안정적인 BT/IR TV 리모컨 고정", "desc": "짧게 여러 번 눌러도 블루투스 리모컨이 IR로 전환되지 않아 처음부터 끝까지 일관된 조작감을 유지합니다." },
-            { "icon": "🧗", "title": "넓어진 1스테이지 벽 점프 공간", "desc": "수직 벽 앞 보조 발판을 뒤로 옮겨 벽 차기 점프를 더 편하게 즐길 수 있습니다." },
-            { "icon": "🪧", "title": "200개 스테이지 겹침 없는 표지판", "desc": "모든 안내 표지판이 벽과 블록 위에 선명하게 표시되며 서로 겹치지 않도록 자동 정렬됩니다." },
-            { "icon": "📺", "title": "스크롤 없는 TV 전용 팝업", "desc": "스마트폰 컨트롤러 안내, QR 연결 및 업데이트 창이 Android TV 한 화면에 모두 들어옵니다." },
-            { "icon": "▲", "title": "기존 컨트롤 유지 & 9개 언어 지원", "desc": "게임패드·터치·키보드 조작감은 그대로 유지하며 모든 안내가 9개 언어로 제공됩니다." }
+            { "icon": "📡", "title": "원탭 TV 리모컨 유형 (자동 / 블루투스 / IR)", "desc": "설정, 일시정지, 재시작 창에서 언제든 TV 리모컨 유형을 한 번에 바꿀 수 있습니다." },
+            { "icon": "🛑", "title": "길게 누르는 IR 리모컨 미끄러짐 방지", "desc": "적외선 리모컨에서 방향키를 길게 눌렀다 떼도 발판 끝에서 깔끔하게 멈춥니다." },
+            { "icon": "🎮", "title": "향상된 블루투스 & USB 게임패드 호환성", "desc": "어시스턴트 버튼 패드와 일반 USB 게임패드 버튼이 지원되며 닌텐도 A/B 자동 배열이 유지됩니다." },
+            { "icon": "🔌", "title": "부드러운 재연결 & 2개 패드 보호", "desc": "절전 해제 후 패드 연결 상태를 정확히 맞추며 보조 패드를 빼도 게임이 끊기지 않습니다." },
+            { "icon": "📺", "title": "스크롤 없는 TV 설정 & 키 설정 화면", "desc": "설정과 게임패드 키 설정 화면이 한 화면에 깔끔하게 표시되고 연결된 패드 이름이 바로 보입니다." }
         ]
     },
     "ja": {
-        "title": "🎯 v1.8.26 — 固定BT/IRリモコン・見やすい看板・1画面TV表示",
-        "subtitle": "Bluetoothリモコンがプレイ中にIRへ切り替わらず、ステージ1の壁キックも広々！全200ステージの看板とTVポップアップが見やすくなりました。",
+        "title": "🎮 v1.8.27 — さらに快適なTVリモコン・幅広いパッド対応＆簡単切替",
+        "subtitle": "Bluetooth／赤外線リモコンの操作がより正確になり、各種Bluetooth/USBゲームパッド対応とワンタップ切替が加わりました！",
         "btnOk": "🚀 最高！プレイ開始",
         "btnWeb": "🌐 リリースノート全文を見る ↗",
         "items": [
-            { "icon": "🎮", "title": "ブレないBT/IR TVリモコン判定", "desc": "一度Bluetoothリモコンと確認されたら短押しでもIRへ戻らず、常に安定した操作感を保ちます。" },
-            { "icon": "🧗", "title": "ステージ1の壁キック空間を拡大", "desc": "壁前の補助足場を少し下げて、垂直の壁キックがしやすい広いスペースを確保しました。" },
-            { "icon": "🪧", "title": "全200ステージで重ならない前面看板", "desc": "すべての看板を壁やブロックより前面に描画し、重なりや隠れを防ぎます。" },
-            { "icon": "📺", "title": "スクロール不要の1画面TVポップアップ", "desc": "スマホパッド案内・QR接続・更新情報画面がAndroid TVの1画面にすっきり収まります。" },
-            { "icon": "▲", "title": "他コントローラー不変＆9言語完全対応", "desc": "ゲームパッド・タッチ・キーボードの手触りを保ちつつ全9言語で提供します。" }
+            { "icon": "📡", "title": "ワンタップTVリモコン種別（自動／BT／IR）", "desc": "設定・ポーズ・リトライ画面からいつでもリモコン種別を簡単に切り替えられます。" },
+            { "icon": "🛑", "title": "長押し対応IRリモコンでの余計な滑りを解消", "desc": "赤外線リモコンで長押しした後に離しても、足場の端でピタッと止まります。" },
+            { "icon": "🎮", "title": "幅広いBluetooth & USBゲームパッド対応", "desc": "アシスタントボタン付きや汎用USBパッドの肩ボタンに対応し、Nintendo自動配置も維持されます。" },
+            { "icon": "🔌", "title": "安心の再接続＆複数パッド管理", "desc": "復帰時に接続状態を正しく同期し、使っていないパッドを外してもプレイが中断されません。" },
+            { "icon": "📺", "title": "スクロール不要のTV設定＆ボタン設定画面", "desc": "設定とキー設定がAndroid TVの1画面にすっきり収まり、接続中パッド名が表示されます。" }
         ]
     },
     "zh": {
-        "title": "🎯 v1.8.26 — 锁定蓝牙/红外遥控、清晰路牌与一屏TV弹窗",
-        "subtitle": "蓝牙电视遥控器不再中途误切到红外模式；第1关蹬墙跳空间更宽敞，全200关路牌置顶不重叠，TV弹窗一屏尽览！",
+        "title": "🎮 v1.8.27 — 更智能的TV遥控、更广手柄兼容与一键切换",
+        "subtitle": "蓝牙与红外电视遥控手感更精准，全面升级蓝牙/USB手柄兼容并新增一键遥控类型切换！",
         "btnOk": "🚀 太棒了，立即开始！",
         "btnWeb": "🌐 查看完整更新日志 ↗",
         "items": [
-            { "icon": "🎮", "title": "稳固锁定蓝牙/红外遥控模式", "desc": "确认蓝牙遥控器后即使连续短按也不会切回红外模式，全程手感统一。" },
-            { "icon": "🧗", "title": "第1关蹬墙跳区域更宽敞", "desc": "将垂直墙前的辅助阶梯稍微后移，方便玩家自由施展垂直蹬墙跳。" },
-            { "icon": "🪧", "title": "200关路牌置顶防重叠", "desc": "所有提示路牌均绘制在墙体与方块前方，并自动保持间距不遮挡。" },
-            { "icon": "📺", "title": "免滚动一屏电视弹窗", "desc": "手机手柄介绍、QR配对和更新说明界面在Android TV上一屏完整显示。" },
-            { "icon": "▲", "title": "其他操作零改动 & 9语言同步", "desc": "手柄、触控与键盘保持原有体验，全部内容支持9种语言。" }
+            { "icon": "📡", "title": "一键切换TV遥控类型（自动/蓝牙/IR）", "desc": "现在可在设置、暂停和重开弹窗中随时一键切换遥控器类型。" },
+            { "icon": "🛑", "title": "长按型红外遥控不再多滑", "desc": "红外遥控器长按方向键松手后会在平台边缘干脆停下，不再意外滑落。" },
+            { "icon": "🎮", "title": "更广泛的蓝牙与USB手柄兼容", "desc": "支持带语音键和通用USB手柄的肩键/扳机键，并始终保留任天堂A/B自动布局。" },
+            { "icon": "🔌", "title": "顺畅重连与双手柄保护", "desc": "切回游戏时自动同步连接状态，拔出备用手柄也不会打断游玩。" },
+            { "icon": "📺", "title": "免滚动TV设置与改键界面", "desc": "设置与手柄改键界面完整贴合TV单屏，并实时显示当前已连接手柄名称。" }
         ]
     },
     "ru": {
-        "title": "🎯 v1.8.26 — Стабильный BT/IR пульт, чёткие таблички и ТВ без прокрутки",
-        "subtitle": "Bluetooth-пульт больше не скачет в IR-режим посреди уровня; на 1-м уровне шире зона Wall Jump, таблички поверх объектов и окна ТВ целиком на экране!",
+        "title": "🎮 v1.8.27 — Умный ТВ-пульт, больше геймпадов и быстрый выбор",
+        "subtitle": "Точнее работают Bluetooth- и ИК-пульты, расширена поддержка Bluetooth/USB-геймпадов и добавлен быстрый выбор типа пульта!",
         "btnOk": "🚀 ОТЛИЧНО, ПОЕХАЛИ!",
         "btnWeb": "🌐 Полный список изменений ↗",
         "items": [
-            { "icon": "🎮", "title": "Фиксация Bluetooth и IR ТВ-пульта", "desc": "Короткие нажатия больше не сбрасывают Bluetooth-пульт в IR-режим — отклик одинаковый на протяжении всего уровня." },
-            { "icon": "🧗", "title": "Свободный Wall Jump на 1-м уровне", "desc": "Вспомогательные ступени отодвинуты от вертикальной стены для удобного вертикального отскока." },
-            { "icon": "🪧", "title": "Чистые таблички на всех 200 уровнях", "desc": "Все подсказки рисуются поверх стен и блоков с автоматическим интервалом без перекрытий." },
-            { "icon": "📺", "title": "Окна ТВ в один экран без прокрутки", "desc": "Знакомство со смартфон-пультом, QR-код и экран обновлений целиком помещаются на ТВ." },
-            { "icon": "▲", "title": "Другие контроллеры без изменений и 9 языков", "desc": "Геймпад, тач и клавиатура сохранили прежний отклик; обновление доступно на 9 языках." }
+            { "icon": "📡", "title": "Выбор типа ТВ-пульта в одно нажатие", "desc": "Переключайте режим Авто / Bluetooth / ИК прямо в Настройках, Паузе или окне повтора уровня." },
+            { "icon": "🛑", "title": "Без лишнего скольжения на ИК-пультах", "desc": "После долгого удержания кнопки на ИК-пульте персонаж останавливается чётко у края платформы." },
+            { "icon": "🎮", "title": "Расширенная поддержка Bluetooth и USB геймпадов", "desc": "Корректно работают кнопки общих USB-геймпадов и моделей с кнопкой ассистента; авто-раскладка Nintendo сохраняется." },
+            { "icon": "🔌", "title": "Стабильное переподключение и два геймпада", "desc": "При возврате в игру список контроллеров обновляется, а отключение запасного не ставит паузу." },
+            { "icon": "📺", "title": "ТВ-настройки и раскладка на одном экране", "desc": "Меню настроек и назначения кнопок полностью помещаются на экране ТВ и показывают имя геймпада." }
         ]
     },
     "it": {
-        "title": "🎯 v1.8.26 — Telecomando BT/IR Fisso, Cartelli Chiari e TV Senza Scroll",
-        "subtitle": "Il telecomando Bluetooth non passa più a IR durante il livello; più spazio al Wall Jump del Livello 1, cartelli sopra agli oggetti e popup TV su un solo schermo!",
+        "title": "🎮 v1.8.27 — Telecomandi TV Smart, Più Gamepad e Cambio Rapido",
+        "subtitle": "Telecomandi Bluetooth e IR ancora più precisi, supporto ampliato per gamepad Bluetooth/USB e selezione rapida del tipo di telecomando!",
         "btnOk": "🚀 FANTASTICO, GIOCHIAMO!",
         "btnWeb": "🌐 Note di Rilascio Complete ↗",
         "items": [
-            { "icon": "🎮", "title": "Blocco Stabile per Telecomandi BT & IR", "desc": "I tocchi rapidi non riportano più il telecomando Bluetooth in modalità IR: risposta costante per tutto il livello." },
-            { "icon": "🧗", "title": "Più Spazio per il Wall Jump nel Livello 1", "desc": "Le piattaforme di supporto sono state arretrate per lasciare libera la parete verticale." },
-            { "icon": "🪧", "title": "Cartelli Nitidi in Tutti i 200 Livelli", "desc": "Ogni cartello viene ora disegnato davanti a muri e blocchi senza mai sovrapporsi." },
-            { "icon": "📺", "title": "Popup TV Completi Senza Scorrimento", "desc": "Introduzione del pad telefono, codice QR e Novità stanno comodamente in una sola schermata TV." },
-            { "icon": "▲", "title": "Altri Comandi Invariati e 9 Lingue", "desc": "Gamepad, Touch e Tastiera restano identici; ogni testo è disponibile nelle 9 lingue." }
+            { "icon": "📡", "title": "Tipo Telecomando TV in un Tocco (Auto / BT / IR)", "desc": "Cambia tipo in qualsiasi momento da Impostazioni, Pausa o dalla schermata di riavvio del livello." },
+            { "icon": "🛑", "title": "Stop Preciso sui Telecomandi IR a Pressione Continua", "desc": "Rilasciando una direzione tenuta premuta su IR l'eroe si ferma subito sul bordo senza scivolare." },
+            { "icon": "🎮", "title": "Supporto Amplificato Gamepad Bluetooth & USB", "desc": "Riconosciuti i tasti dorsali dei gamepad USB generici e con tasto assistente; layout Nintendo A/B sempre preservato." },
+            { "icon": "🔌", "title": "Riconnessione Fluida e Doppio Gamepad", "desc": "La ripresa sincronizza correttamente i controller e scollegare un pad inutilizzato non interrompe il gioco." },
+            { "icon": "📺", "title": "Impostazioni TV e Rimappatura in una Schermata", "desc": "Entrambe le schermate stanno su una sola vista TV e mostrano dal vivo il nome del gamepad collegato." }
         ]
     },
     "es": {
-        "title": "🎯 v1.8.26 — Mando BT/IR Fijo, Carteles Claros y TV Sin Scroll",
-        "subtitle": "El mando Bluetooth ya no salta a IR en mitad del nivel; más espacio en el salto en pared del Nivel 1, carteles visibles en 200 niveles y ventanas TV en una sola vista.",
+        "title": "🎮 v1.8.27 — Mando TV Inteligente, Más Gamepads y Cambio Rápido",
+        "subtitle": "Mandos Bluetooth e IR mucho más precisos, mayor compatibilidad Bluetooth/USB y cambio rápido del tipo de mando TV.",
         "btnOk": "🚀 ¡GENIAL, A JUGAR!",
         "btnWeb": "🌐 Notas de la Versión Completas ↗",
         "items": [
-            { "icon": "🎮", "title": "Bloqueo Estable de Mando TV BT & IR", "desc": "Los toques cortos ya no cambian un mando Bluetooth a modo IR: la respuesta se mantiene constante todo el nivel." },
-            { "icon": "🧗", "title": "Más Espacio para Wall Jump en Nivel 1", "desc": "Alejamos los escalones opcionales de la pared vertical para facilitar el salto en pared." },
-            { "icon": "🪧", "title": "Carteles Sin Solaparse en 200 Niveles", "desc": "Todos los carteles ahora se dibujan por encima de paredes y bloques con espaciado automático." },
-            { "icon": "📺", "title": "Ventanas TV Completas Sin Desplazar", "desc": "La guía del mando móvil, el QR y las Novedades caben completos en una sola pantalla de TV." },
-            { "icon": "▲", "title": "Otros Controles Intactos y 9 Idiomas", "desc": "Gamepad, Táctil y Teclado conservan su respuesta original en los 9 idiomas." }
+            { "icon": "📡", "title": "Tipo de Mando TV en un Toque (Auto / BT / IR)", "desc": "Cámbialo en cualquier momento desde Ajustes, Pausa o la ventana de reinicio del nivel." },
+            { "icon": "🛑", "title": "Sin Deslizamiento Extra en Mandos IR", "desc": "Al soltar una dirección mantenida en mandos infrarrojos, el héroe se detiene justo en el borde." },
+            { "icon": "🎮", "title": "Mayor Soporte para Gamepads Bluetooth y USB", "desc": "Mejor compatibilidad con mandos USB genéricos y con botón de asistente; el ajuste Nintendo A/B se conserva." },
+            { "icon": "🔌", "title": "Reconexión Suave y Dos Mandos", "desc": "Al volver al juego se actualizan los mandos conectados y desconectar uno inactivo no interrumpe la partida." },
+            { "icon": "📺", "title": "Ajustes y Mapeo TV en Una Sola Pantalla", "desc": "Ajustes y configuración de botones caben sin desplazamiento y muestran el nombre del mando conectado." }
         ]
     },
     "fr": {
-        "title": "🎯 v1.8.26 — Télécommande BT/IR Fixe, Panneaux Nets & TV Sans Scroll",
-        "subtitle": "La télécommande Bluetooth ne bascule plus en mode IR en pleine partie ; plus d'espace au Niveau 1, panneaux lisibles sur 200 niveaux et popups TV sur un seul écran !",
+        "title": "🎮 v1.8.27 — Télécommande TV Plus Smart & Plus de Manettes",
+        "subtitle": "Télécommandes Bluetooth et IR plus précises, compatibilité Bluetooth/USB élargie et sélection rapide du type de télécommande !",
         "btnOk": "🚀 SUPER, C'EST PARTI !",
         "btnWeb": "🌐 Notes de Version Complètes ↗",
         "items": [
-            { "icon": "🎮", "title": "Verrouillage Stable BT & IR", "desc": "Les appuis courts ne font plus repasser une télécommande Bluetooth en IR : les sensations restent constantes." },
-            { "icon": "🧗", "title": "Plus d'Espace pour le Wall Jump (Niveau 1)", "desc": "Les plateformes d'appoint ont été reculées pour dégager la paroi verticale." },
-            { "icon": "🪧", "title": "Panneaux Lisibles sur 200 Niveaux", "desc": "Tous les panneaux s'affichent désormais au-dessus des murs et blocs sans chevauchement." },
-            { "icon": "📺", "title": "Fenêtres TV Complètes Sans Défilement", "desc": "L'intro de la manette mobile, le QR code et les Nouveautés tiennent sur un seul écran TV." },
-            { "icon": "▲", "title": "Autres Contrôles Intacts & 9 Langues", "desc": "Manette, Tactile et Clavier restent inchangés ; toutes les notes sont alignées en 9 langues." }
+            { "icon": "📡", "title": "Type de Télécommande TV en un Clic (Auto / BT / IR)", "desc": "Changez le type à tout moment depuis Paramètres, Pause ou l'écran de redémarrage." },
+            { "icon": "🛑", "title": "Arrêt Net sur les Télécommandes IR", "desc": "En relâchant une direction maintenue sur une télécommande infrarouge, le héros s'arrête nettement au bord." },
+            { "icon": "🎮", "title": "Compatibilité Manettes Bluetooth & USB Élargie", "desc": "Prise en charge améliorée des gâchettes USB génériques et manettes avec bouton assistant ; l'ordre Nintendo A/B reste conservé." },
+            { "icon": "🔌", "title": "Reconnexion Fluide & Double Manette", "desc": "Les manettes se resynchronisent au retour en jeu et débrancher une manette inactive ne met pas en pause." },
+            { "icon": "📺", "title": "Paramètres & Boutons TV Sans Défilement", "desc": "Les deux fenêtres tiennent sur un seul écran TV et affichent le nom de la manette connectée." }
         ]
     }
 };
