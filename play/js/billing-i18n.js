@@ -2716,7 +2716,16 @@
             gpRemapSavedToast: "✅ {action} → [{button}] olarak atandı!",
             gpRemapResetToast: "↺ Gamepad tuşları varsayılan düzene döndürüldü.",
             hudGamepadBadgeDynamic: "🎮 Oyun Kolu • {jump}: Zıpla • {fire}: Ateş",
-            gamepadConnectedToastDynamic: "🎮 {name}: {jump} Zıpla • {fire} Ateş • {dash} Atılma • {slam} Darbe • {slow} Krono"
+            gamepadConnectedToastDynamic: "🎮 {name}: {jump} Zıpla • {fire} Ateş • {dash} Atılma • {slam} Darbe • {slow} Krono",
+            settingsTvRemoteTypeLabel: "📡 TV Kumanda Tipi",
+            tvRemoteTypeAuto: "OTOMATİK ↻",
+            tvRemoteTypeBt: "BLUETOOTH ↻",
+            tvRemoteTypeIr: "IR (KIZILÖTESİ) ↻",
+            modalTvRemoteTypeBtn: "📡 Kumanda: {mode}",
+            modalTvRemoteTypeTip: "📡 Kumandanız takılıyor veya fazladan kayıyorsa tipini tek tıkla değiştirin (Ayarlar'da da bulunur).",
+            tvRemoteTypeChangedToast: "📡 TV Kumanda Tipi: {mode} (Ayarlar'dan da değiştirebilirsiniz)",
+            tvIntroSettingsTip: "📡 İpucu: TV Kumanda Tipini (Otomatik / Bluetooth / IR) ve Gamepad tuşlarını Ayarlar veya duraklatma ekranından istediğin zaman değiştirebilirsin.",
+            gpRemapConnectedHint: "🟢 Bağlı: {name} — Değiştirmek istediğin eyleme bas, ardından kol üzerindeki yeni tuşa dokun."
         },
         en: {
             modalTvPadTipBoss: "🎮 Boss fights and Dash/Time-Slow powers are built for a Gamepad — No gamepad? Turn your phone into a wireless gamepad via QR in 3s!",
@@ -2744,7 +2753,16 @@
             gpRemapSavedToast: "✅ Bound {action} → [{button}]!",
             gpRemapResetToast: "↺ Gamepad bindings restored to default.",
             hudGamepadBadgeDynamic: "🎮 Gamepad • {jump}: Jump • {fire}: Fire",
-            gamepadConnectedToastDynamic: "🎮 {name}: {jump} Jump • {fire} Fire • {dash} Dash • {slam} Slam • {slow} Chrono"
+            gamepadConnectedToastDynamic: "🎮 {name}: {jump} Jump • {fire} Fire • {dash} Dash • {slam} Slam • {slow} Chrono",
+            settingsTvRemoteTypeLabel: "📡 TV Remote Type",
+            tvRemoteTypeAuto: "AUTO ↻",
+            tvRemoteTypeBt: "BLUETOOTH ↻",
+            tvRemoteTypeIr: "IR (INFRARED) ↻",
+            modalTvRemoteTypeBtn: "📡 Remote: {mode}",
+            modalTvRemoteTypeTip: "📡 If your remote feels laggy or slides extra, switch its type in one tap (also in Settings).",
+            tvRemoteTypeChangedToast: "📡 TV Remote Type: {mode} (also changeable anytime in Settings)",
+            tvIntroSettingsTip: "📡 Tip: You can switch TV Remote Type (Auto / Bluetooth / IR) and remap Gamepad buttons anytime in Settings or Pause.",
+            gpRemapConnectedHint: "🟢 Connected: {name} — Select an action below, then press the new button on your controller."
         },
         ko: {
             modalTvPadTipBoss: "🎮 보스전과 대시/시간 감속은 게임패드에 최적화되어 있습니다 — 패드가 없다면 QR로 스마트폰을 3초 만에 무선 게임패드로 연결해 보세요!",
@@ -2772,7 +2790,16 @@
             gpRemapSavedToast: "✅ {action} → [{button}] 설정 완료!",
             gpRemapResetToast: "↺ 게임패드 버튼이 기본값으로 복원되었습니다.",
             hudGamepadBadgeDynamic: "🎮 게임패드 • {jump}: 점프 • {fire}: 발사",
-            gamepadConnectedToastDynamic: "🎮 {name}: {jump} 점프 • {fire} 발사 • {dash} 대시 • {slam} 찍기 • {slow} 슬로우"
+            gamepadConnectedToastDynamic: "🎮 {name}: {jump} 점프 • {fire} 발사 • {dash} 대시 • {slam} 찍기 • {slow} 슬로우",
+            settingsTvRemoteTypeLabel: "📡 TV 리모컨 유형",
+            tvRemoteTypeAuto: "자동 ↻",
+            tvRemoteTypeBt: "블루투스 ↻",
+            tvRemoteTypeIr: "IR (적외선) ↻",
+            modalTvRemoteTypeBtn: "📡 리모컨: {mode}",
+            modalTvRemoteTypeTip: "📡 리모컨이 끊기거나 미끄러지면 한 번 눌러 유형을 바꿔보세요 (설정에서도 변경 가능).",
+            tvRemoteTypeChangedToast: "📡 TV 리모컨 유형: {mode} (설정에서 언제든 변경 가능)",
+            tvIntroSettingsTip: "📡 팁: 설정 또는 일시정지 화면에서 TV 리모컨 유형(자동/블루투스/IR)과 게임패드 버튼을 언제든 바꿀 수 있습니다.",
+            gpRemapConnectedHint: "🟢 연결됨: {name} — 아래 동작을 고른 뒤 컨트롤러의 새 버튼을 누르세요."
         },
         ja: {
             modalTvPadTipBoss: "🎮 ボス戦やダッシュ/時間減速にはゲームパッドが最適です — パッドがない場合はQRでスマホを3秒で無線ゲームパッドにできます！",
@@ -2800,7 +2827,16 @@
             gpRemapSavedToast: "✅ {action} → [{button}] に設定しました！",
             gpRemapResetToast: "↺ ゲームパッド設定を初期状態に戻しました。",
             hudGamepadBadgeDynamic: "🎮 パッド • {jump}: ジャンプ • {fire}: 攻撃",
-            gamepadConnectedToastDynamic: "🎮 {name}: {jump} ジャンプ • {fire} 攻撃 • {dash} ダッシュ • {slam} 落下 • {slow} 時間"
+            gamepadConnectedToastDynamic: "🎮 {name}: {jump} ジャンプ • {fire} 攻撃 • {dash} ダッシュ • {slam} 落下 • {slow} 時間",
+            settingsTvRemoteTypeLabel: "📡 TVリモコン種別",
+            tvRemoteTypeAuto: "自動 ↻",
+            tvRemoteTypeBt: "Bluetooth ↻",
+            tvRemoteTypeIr: "IR（赤外線） ↻",
+            modalTvRemoteTypeBtn: "📡 リモコン: {mode}",
+            modalTvRemoteTypeTip: "📡 リモコンが途切れたり滑ったりする場合はワンタップで種別を切り替えできます（設定にもあり）。",
+            tvRemoteTypeChangedToast: "📡 TVリモコン種別: {mode}（設定からいつでも変更可能）",
+            tvIntroSettingsTip: "📡 ヒント: 設定やポーズ画面からTVリモコン種別（自動／Bluetooth／IR）やゲームパッド配置をいつでも変更できます。",
+            gpRemapConnectedHint: "🟢 接続中: {name} — 下の項目を選んでコントローラーの新しいボタンを押してください。"
         },
         zh: {
             modalTvPadTipBoss: "🎮 Boss 战与冲刺/时间减速技能更适合使用手柄 — 没有手柄？扫码 3 秒把手机变成无线手柄！",
@@ -2828,7 +2864,16 @@
             gpRemapSavedToast: "✅ 已将 {action} 设为 [{button}]！",
             gpRemapResetToast: "↺ 已恢复手柄默认按键布局。",
             hudGamepadBadgeDynamic: "🎮 手柄 • {jump}: 跳跃 • {fire}: 开火",
-            gamepadConnectedToastDynamic: "🎮 {name}: {jump} 跳跃 • {fire} 开火 • {dash} 冲刺 • {slam} 猛击 • {slow} 减速"
+            gamepadConnectedToastDynamic: "🎮 {name}: {jump} 跳跃 • {fire} 开火 • {dash} 冲刺 • {slam} 猛击 • {slow} 减速",
+            settingsTvRemoteTypeLabel: "📡 电视遥控器类型",
+            tvRemoteTypeAuto: "自动 ↻",
+            tvRemoteTypeBt: "蓝牙 ↻",
+            tvRemoteTypeIr: "IR（红外） ↻",
+            modalTvRemoteTypeBtn: "📡 遥控器: {mode}",
+            modalTvRemoteTypeTip: "📡 如果遥控器卡顿或松手后多滑一步，可一键切换类型（设置中也可修改）。",
+            tvRemoteTypeChangedToast: "📡 电视遥控器类型：{mode}（可随时在设置中修改）",
+            tvIntroSettingsTip: "📡 提示：您可随时在设置或暂停菜单切换遥控器类型（自动/蓝牙/IR）并自定义手柄按键。",
+            gpRemapConnectedHint: "🟢 已连接：{name} — 选择下方动作后按下手柄上的新按键。"
         },
         ru: {
             modalTvPadTipBoss: "🎮 Для боссов, Рывка и Хроно-замедления идеально подходит геймпад — нет геймпада? Превратите телефон в беспроводной геймпад по QR за 3 сек!",
@@ -2856,7 +2901,16 @@
             gpRemapSavedToast: "✅ {action} → [{button}] сохранено!",
             gpRemapResetToast: "↺ Кнопки геймпада сброшены по умолчанию.",
             hudGamepadBadgeDynamic: "🎮 Геймпад • {jump}: Прыжок • {fire}: Огонь",
-            gamepadConnectedToastDynamic: "🎮 {name}: {jump} Прыжок • {fire} Огонь • {dash} Рывок • {slam} Удар • {slow} Хроно"
+            gamepadConnectedToastDynamic: "🎮 {name}: {jump} Прыжок • {fire} Огонь • {dash} Рывок • {slam} Удар • {slow} Хроно",
+            settingsTvRemoteTypeLabel: "📡 Тип ТВ-пульта",
+            tvRemoteTypeAuto: "АВТО ↻",
+            tvRemoteTypeBt: "BLUETOOTH ↻",
+            tvRemoteTypeIr: "ИК (IR) ↻",
+            modalTvRemoteTypeBtn: "📡 Пульт: {mode}",
+            modalTvRemoteTypeTip: "📡 Если пульт дёргается или скользит дальше, переключите тип одним нажатием (есть и в Настройках).",
+            tvRemoteTypeChangedToast: "📡 Тип ТВ-пульта: {mode} (можно изменить в Настройках)",
+            tvIntroSettingsTip: "📡 Совет: тип ТВ-пульта (Авто / Bluetooth / ИК) и кнопки геймпада можно сменить в Настройках или Паузе.",
+            gpRemapConnectedHint: "🟢 Подключён: {name} — выберите действие и нажмите новую кнопку на геймпаде."
         },
         it: {
             modalTvPadTipBoss: "🎮 Boss e poteri Scatto/Rallentamento danno il meglio col Gamepad — Nessun gamepad? Trasforma il telefono in gamepad wireless via QR in 3s!",
@@ -2884,7 +2938,16 @@
             gpRemapSavedToast: "✅ {action} → [{button}] assegnato!",
             gpRemapResetToast: "↺ Tasti gamepad ripristinati.",
             hudGamepadBadgeDynamic: "🎮 Gamepad • {jump}: Salto • {fire}: Fuoco",
-            gamepadConnectedToastDynamic: "🎮 {name}: {jump} Salto • {fire} Fuoco • {dash} Scatto • {slam} Schianto • {slow} Crono"
+            gamepadConnectedToastDynamic: "🎮 {name}: {jump} Salto • {fire} Fuoco • {dash} Scatto • {slam} Schianto • {slow} Crono",
+            settingsTvRemoteTypeLabel: "📡 Tipo Telecomando TV",
+            tvRemoteTypeAuto: "AUTO ↻",
+            tvRemoteTypeBt: "BLUETOOTH ↻",
+            tvRemoteTypeIr: "IR (INFRAROSSI) ↻",
+            modalTvRemoteTypeBtn: "📡 Telecomando: {mode}",
+            modalTvRemoteTypeTip: "📡 Se il telecomando va a scatti o scivola troppo, cambia tipo con un tocco (anche nelle Impostazioni).",
+            tvRemoteTypeChangedToast: "📡 Tipo Telecomando TV: {mode} (modificabile anche in Impostazioni)",
+            tvIntroSettingsTip: "📡 Suggerimento: puoi cambiare il tipo di telecomando TV (Auto / Bluetooth / IR) e i tasti del Gamepad in Impostazioni o Pausa.",
+            gpRemapConnectedHint: "🟢 Connesso: {name} — Seleziona un'azione qui sotto e premi il nuovo tasto sul controller."
         },
         es: {
             modalTvPadTipBoss: "🎮 Los Jefes y poderes (Impulso/Crono) brillan con Gamepad — ¿Sin mando? ¡Convierte tu móvil en mando inalámbrico por QR en 3s!",
@@ -2912,7 +2975,16 @@
             gpRemapSavedToast: "✅ {action} → [{button}] guardado!",
             gpRemapResetToast: "↺ Botones del gamepad restablecidos.",
             hudGamepadBadgeDynamic: "🎮 Mando • {jump}: Saltar • {fire}: Fuego",
-            gamepadConnectedToastDynamic: "🎮 {name}: {jump} Salta • {fire} Fuego • {dash} Impulso • {slam} Golpe • {slow} Crono"
+            gamepadConnectedToastDynamic: "🎮 {name}: {jump} Salta • {fire} Fuego • {dash} Impulso • {slam} Golpe • {slow} Crono",
+            settingsTvRemoteTypeLabel: "📡 Tipo de Mando TV",
+            tvRemoteTypeAuto: "AUTO ↻",
+            tvRemoteTypeBt: "BLUETOOTH ↻",
+            tvRemoteTypeIr: "IR (INFRARROJO) ↻",
+            modalTvRemoteTypeBtn: "📡 Mando: {mode}",
+            modalTvRemoteTypeTip: "📡 Si tu mando va a tirones o se desliza de más, cambia el tipo con un toque (también en Ajustes).",
+            tvRemoteTypeChangedToast: "📡 Tipo de Mando TV: {mode} (también en Ajustes)",
+            tvIntroSettingsTip: "📡 Consejo: puedes cambiar el tipo de mando TV (Auto / Bluetooth / IR) y los botones del Gamepad en Ajustes o Pausa.",
+            gpRemapConnectedHint: "🟢 Conectado: {name} — Elige una acción y pulsa el nuevo botón en tu mando."
         },
         fr: {
             modalTvPadTipBoss: "🎮 Les Boss et pouvoirs (Dash/Chrono) demandent de la précision — Pas de manette ? Transformez votre téléphone en manette sans fil par QR en 3s !",
@@ -2940,7 +3012,16 @@
             gpRemapSavedToast: "✅ {action} → [{button}] enregistré !",
             gpRemapResetToast: "↺ Boutons de la manette réinitialisés.",
             hudGamepadBadgeDynamic: "🎮 Manette • {jump} : Saut • {fire} : Feu",
-            gamepadConnectedToastDynamic: "🎮 {name} : {jump} Saut • {fire} Feu • {dash} Dash • {slam} Frappe • {slow} Chrono"
+            gamepadConnectedToastDynamic: "🎮 {name} : {jump} Saut • {fire} Feu • {dash} Dash • {slam} Frappe • {slow} Chrono",
+            settingsTvRemoteTypeLabel: "📡 Type Télécommande TV",
+            tvRemoteTypeAuto: "AUTO ↻",
+            tvRemoteTypeBt: "BLUETOOTH ↻",
+            tvRemoteTypeIr: "IR (INFRAROUGE) ↻",
+            modalTvRemoteTypeBtn: "📡 Télécommande : {mode}",
+            modalTvRemoteTypeTip: "📡 Si la télécommande saccade ou glisse trop, changez son type en un clic (aussi dans Paramètres).",
+            tvRemoteTypeChangedToast: "📡 Type Télécommande TV : {mode} (modifiable dans Paramètres)",
+            tvIntroSettingsTip: "📡 Astuce : changez le type de télécommande TV (Auto / Bluetooth / IR) et les boutons de manette dans Paramètres ou Pause.",
+            gpRemapConnectedHint: "🟢 Connectée : {name} — Sélectionnez une action puis appuyez sur le nouveau bouton."
         }
     };
 
