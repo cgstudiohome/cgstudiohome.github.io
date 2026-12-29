@@ -1,0 +1,27 @@
+{
+  "packageName": "com.cgstudiohome.folkgames",
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "channels": {
+    "production": 0,
+    "alpha": 0,
+    "internal": 1
+  },
+  "channelNames": {
+    "production": "",
+    "alpha": "",
+    "internal": "1.0.0"
+  },
+  "storeUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.folkgames",
+  "internalTestUrl": "https://play.google.com/apps/internaltest/4701314548105683667",
+  "notes": "v1.0.0 Dahili Test Lansmanı: 5 otantik geleneksel oyun tek çatıda (Şam Barjis / Peçiç / Pachisi, Maya Puluc 9 & 14, Kore Yut Nori Dairesel & Kare, Ashta Chamma 5x5 & 7x7 Chowka Bhara, Oware / Ayo Olopon), URP+SSAO 2.5D salon atmosferi ve canlı TR / EN / AR dil desteği!",
+  "remoteConfig": {
+    "ga4MeasurementId": "G-7ER5HLQSNZ",
+    "admobAppId": "ca-app-pub-1366538011855586~4125588317",
+    "interstitialEveryNMatches": 3,
+    "minSecondsBetweenInterstitials": 120,
+    "skipInterstitialAfterRewardedSeconds": 90,
+    "rewardedVictoryBonusGold": 100,
+    "bannerAnnouncement": ""
+  }
+}

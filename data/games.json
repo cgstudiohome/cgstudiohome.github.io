@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "studio": {
+    "name": "CG Studio Home & Labs",
+    "domain": "https://cgstudiohome.com/",
+    "contactEmail": "info@erpdanisman.com",
+    "admobPublisherId": "pub-1366538011855586",
+    "appAdsTxtUrl": "https://cgstudiohome.com/app-ads.txt",
+    "adsTxtUrl": "https://cgstudiohome.com/ads.txt",
+    "ga4MeasurementId": "G-7ER5HLQSNZ",
+    "updatedAt": "2026-12-29"
+  },
+  "games": [
+    {
+      "slug": "marinext2100",
+      "name": "Marinext 2100",
+      "packageName": "com.cgstudiohome.marinext2100",
+      "status": "live",
+      "version": {
+        "production": { "versionCode": 101, "versionName": "1.8.24" },
+        "internal": { "versionCode": 105, "versionName": "1.8.28" }
+      },
+      "languages": ["tr", "en", "ko", "ja", "zh", "ru", "es", "fr", "it"],
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.marinext2100",
+      "endpoints": {
+        "home": "/marinext2100/",
+        "versionJson": "/marinext2100/version.json",
+        "legacyRootVersionJson": "/version.json",
+        "releaseNotes": "/marinext2100/release-notes.html",
+        "privacyPolicy": "/marinext2100/privacy-policy.html",
+        "terms": "/marinext2100/terms.html"
+      }
+    },
+    {
+      "slug": "folk-games",
+      "name": "Folk Games: World Board Hub",
+      "packageName": "com.cgstudiohome.folkgames",
+      "status": "internal_testing",
+      "version": {
+        "production": { "versionCode": 0, "versionName": "" },
+        "internal": { "versionCode": 1, "versionName": "1.0.0" }
+      },
+      "languages": ["tr", "en", "ar"],
+      "admobAppId": "ca-app-pub-1366538011855586~4125588317",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.folkgames",
+      "internalTestUrl": "https://play.google.com/apps/internaltest/4701314548105683667",
+      "endpoints": {
+        "home": "/folk-games/",
+        "versionJson": "/folk-games/version.json",
+        "releaseNotes": "/folk-games/release-notes.html",
+        "privacyPolicy": "/folk-games/privacy-policy.html",
+        "accountDeletion": "/folk-games/account-deletion.html",
+        "terms": "/folk-games/terms.html"
+      }
+    }
+  ]
+}
