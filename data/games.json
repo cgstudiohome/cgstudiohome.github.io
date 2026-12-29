@@ -17,10 +17,26 @@
       "packageName": "com.cgstudiohome.marinext2100",
       "status": "live",
       "version": {
-        "production": { "versionCode": 101, "versionName": "1.8.24" },
-        "internal": { "versionCode": 105, "versionName": "1.8.28" }
+        "production": {
+          "versionCode": 101,
+          "versionName": "1.8.24"
+        },
+        "internal": {
+          "versionCode": 105,
+          "versionName": "1.8.28"
+        }
       },
-      "languages": ["tr", "en", "ko", "ja", "zh", "ru", "es", "fr", "it"],
+      "languages": [
+        "tr",
+        "en",
+        "ko",
+        "ja",
+        "zh",
+        "ru",
+        "es",
+        "fr",
+        "it"
+      ],
       "storeUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.marinext2100",
       "endpoints": {
         "home": "/marinext2100/",
@@ -37,10 +53,20 @@
       "packageName": "com.cgstudiohome.folkgames",
       "status": "internal_testing",
       "version": {
-        "production": { "versionCode": 0, "versionName": "" },
-        "internal": { "versionCode": 2, "versionName": "1.1.0" }
+        "production": {
+          "versionCode": 0,
+          "versionName": ""
+        },
+        "internal": {
+          "versionCode": 3,
+          "versionName": "1.1.1"
+        }
       },
-      "languages": ["tr", "en", "ar"],
+      "languages": [
+        "tr",
+        "en",
+        "ar"
+      ],
       "admobAppId": "ca-app-pub-1366538011855586~4125588317",
       "storeUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.folkgames",
       "internalTestUrl": "https://play.google.com/apps/internaltest/4701314548105683667",
