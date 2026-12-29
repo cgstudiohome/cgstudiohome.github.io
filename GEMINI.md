@@ -29,19 +29,23 @@ Aşağıdaki dosyalar canlı oyunları ve alan adını doğrudan etkilediğinden
 
 ---
 
-## 3. Dal + PR Akışı ve İzolasyon Kapısı
+## 3. Çoklu Bilgisayar (Multi-PC) Eşzamanlama, Dal + PR Akışı ve İzolasyon Kapısı
 
-- **Tek Yerel Kopya:** Bu depoyu her oyun projesinin içine ayrı ayrı klonlamayın; yalnızca `Y:\Github\cgstudiohome.github.io` dizinini kullanın.
-- **Her Güncellemeden Önce:**
+- **Farklı PC Farkındalığı:** Diğer oyun projeleri (`Marinext 2100`, `Folk Games`, gelecekteki oyunlar) **farklı bilgisayarlarda** yürütülüp aynı `cgstudiohome/cgstudiohome.github.io` havuzuna eşzamanlı güncellemeler gönderebilir.
+- **Yol Bağımsızlık & Tek Yerel Kopya:** Her PC'de yerel klasör yolu farklı olabilir (örn. `Y:\Github\cgstudiohome.github.io`, `D:\Projects\cgstudiohome.github.io`). Bu depoyu hiçbir oyun projesinin içine ayrı ayrı klonlamayın; her PC'de tek ortak yerel klasör kullanın.
+- **Zorunlu Tazelik & Çakışma Kapısı (Düzenleme ÖNCESİ ve Merge/Push ÖNCESİ):**
   ```powershell
-  Set-Location "Y:\Github\cgstudiohome.github.io"
+  git fetch origin
   git checkout main
   git pull --rebase origin main
   git checkout -b game/<oyun-slug>-<degisiklik>
   ```
-- **Birleştirme Öncesi Denetim (ZORUNLU):** `git status --short` ve `git diff --stat` çıktılarında **yalnızca hedeflenen oyunun klasörü** (+ gerekirse eklemeli `/data/games.json`, `/sitemap.xml` veya ana sayfa kartı) görünmelidir.
+  - Çalışırken başka bir PC `origin/main` dalına güncelleme attıysa, birleştirmeden önce `git rebase origin/main` çalıştırılır.
+  - **`main` dalına `git push --force` KESİNLİKLE YASAKTIR.**
+- **Birleştirme Öncesi Denetim (ZORUNLU):** `git status --short` ve `git diff --stat origin/main` çıktılarında **yalnızca hedeflenen oyunun `/<oyun-slug>/` klasörü** (+ gerekirse eklemeli `/data/games.json`, `/sitemap.xml` veya ana sayfa kartı) görünmelidir.
 - **Birleştirme & Temizlik:** Değişiklikler PR (veya doğrudan yerel `--no-ff` merge) ile `main` dalına alınır ve kısa ömürlü dal silinir.
 - **`/data/games.json` & `/sitemap.xml`:** Yalnızca **eklemeli (additive)** güncellenir; başka oyun kayıtları silinmez veya değiştirilmez.
+- **Yeni Oyun / Başka PC Şablonu:** Diğer oyun depolarının kendi kök `GEMINI.md` dosyasına [`GAME_REPO_GEMINI_TEMPLATE.md`](GAME_REPO_GEMINI_TEMPLATE.md) içeriğini yapıştırın; böylece kurallar Git ile her PC'ye otomatik taşınır.
 
 ---
 

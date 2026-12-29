@@ -35,12 +35,14 @@ Her oyun alt klasörünün standart yapısı:
 
 ---
 
-## 3. Önerilen Git Dal (Branch) & Pull Request Akışı
+## 3. Önerilen Git Dal (Branch), Çoklu PC (Multi-PC) & Pull Request Akışı
 
-1. **Tek Yerel Kopya Kullanın:** Bu depoyu her oyun projesinin içine kopyalamayın; tek bir ortak dizinde (`Y:\Github\cgstudiohome.github.io`) tutun.
-2. **Her Güncellemeden Önce `main` Güncelleyin:**
+> **Çoklu Bilgisayar Farkındalığı:** `Marinext 2100`, `Folk Games` ve yeni oyun projeleri **farklı bilgisayarlarda** geliştirilip bu depoya eşzamanlı güncelleme gönderebilir. Başka bir PC'nin yaptığı güncellemeyi ezmemek için aşağıdaki adımlar her PC'de zorunludur.
+
+1. **Tek Yerel Kopya (Yol Bağımsız):** Bu depoyu her oyun projesinin içine kopyalamayın; her PC'de tek ortak yerel dizinde (örn. `Y:\Github\cgstudiohome.github.io` veya `D:\Projects\cgstudiohome.github.io`) tutun.
+2. **Her Güncellemeden ÖNCE `main` Tazeliğini Çekin:**
    ```powershell
-   Set-Location "Y:\Github\cgstudiohome.github.io"
+   git fetch origin
    git checkout main
    git pull --rebase origin main
    ```
@@ -48,14 +50,19 @@ Her oyun alt klasörünün standart yapısı:
    ```powershell
    git checkout -b game/folk-games-v1.0.1
    ```
-4. **Sadece Kendi Klasörünüzü (+ gerekirse `data/games.json` & `sitemap.xml`) Düzenleyin ve Doğrulayın:**
+4. **Sadece Kendi Klasörünüzü (+ gerekirse eklemeli `data/games.json` & `sitemap.xml`) Düzenleyin ve Doğrulayın:**
    ```powershell
+   git fetch origin
+   git rebase origin/main
    git status --short
-   git diff --stat
+   git diff --stat origin/main
    ```
-5. **Commit → Push → PR → Squash & Merge:**
+5. **Commit → Push → PR → Squash & Merge (Force-Push YASAK):**
+   - **`main` dalına `git push --force` KESİNLİKLE YASAKTIR.**
    - GitHub'da PR açıp **Files changed** sekmesinde başka bir oyunun klasörünün değişmediğini kontrol edin ve birleştirin.
    - Birleştirme sonrası kısa ömürlü dalı silin.
+6. **Diğer Oyun Repolarına Şablon Ekleme (Her PC'ye Git ile Otomatik Taşınır):**
+   - Her oyun reposunun kendi kök `GEMINI.md` dosyasına [`GAME_REPO_GEMINI_TEMPLATE.md`](GAME_REPO_GEMINI_TEMPLATE.md) içeriğini ekleyin.
 
 ---
 
