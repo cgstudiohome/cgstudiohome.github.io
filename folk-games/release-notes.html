@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Folk Games: World Board Hub (com.cgstudiohome.folkgames) Official Release Notes / Sürüm Notları / سجل التحديثات — CG Studio Home.">
+  <meta name="google-adsense-account" content="ca-pub-1366538011855586">
+  <link rel="canonical" href="https://cgstudiohome.com/folk-games/release-notes.html">
+  <link rel="icon" type="image/png" href="/folk-games/assets/icon.png">
+  <title>Folk Games: World Board Hub — Sürüm Notları | Release Notes</title>
+  <!-- Unified GA4 Tag (cgstudiohome.com) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7ER5HLQSNZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7ER5HLQSNZ', { send_page_view: true });
+  </script>
+  <style>
+    :root {
+      --bg: #0c0e18;
+      --card: #16192a;
+      --entry: #1e2238;
+      --accent: #e5b84b;
+      --teal: #34d399;
+      --text: #edf1f8;
+      --muted: #9aa4bc;
+      --border: rgba(229, 184, 75, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #222748 0%, var(--bg) 68%);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 28px 14px 48px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px 30px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .brand {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--teal);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 25px; color: var(--accent); line-height: 1.25; }
+    .lang-tabs { display: flex; gap: 6px; }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #f3ce6f, #c9962c);
+      color: #16130a;
+      border-color: transparent;
+    }
+    .release-card {
+      background: var(--entry);
+      border: 1px solid rgba(229, 184, 75, 0.25);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .release-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .ver { font-size: 20px; font-weight: 800; color: var(--accent); }
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    p, li { font-size: 14.5px; margin-bottom: 8px; }
+    ul { padding-left: 22px; }
+    [dir="rtl"] ul { padding-left: 0; padding-right: 22px; }
+    a { color: #67e8f9; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+    .lang-panel { display: none; }
+    .lang-panel.active { display: block; }
+    footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <div class="brand">CG Studio Home · Folk Games Changelog</div>
+        <h1 id="page-title">Folk Games: World Board Hub — Sürüm Notları</h1>
+      </div>
+      <div class="lang-tabs">
+        <button class="tab-btn active" onclick="setLang('tr', this)">TR</button>
+        <button class="tab-btn" onclick="setLang('en', this)">EN</button>
+        <button class="tab-btn" onclick="setLang('ar', this)">AR</button>
+      </div>
+    </header>
+
+    <!-- TR -->
+    <section id="panel-tr" class="lang-panel active" lang="tr" dir="ltr">
+      <article class="release-card">
+        <div class="release-head">
+          <span class="ver">v1.0.0 (versionCode 1)</span>
+          <span class="pill">Dahili Test · 29 Aralık 2026</span>
+        </div>
+        <p><strong>İlk Resmi Dahili Test Sürümü:</strong> Beş köklü geleneksel masa oyununu tek çatıda, sıcak 2.5D URP + SSAO masa salonu atmosferiyle Android'e taşıdık.</p>
+        <ul>
+          <li><strong>Barjis / Peçiç / Pachisi:</strong> Şam, Levant, Peçiç ve klasik Pachisi yöresel matları, 6 deniz kabuğu fiziği, Hal (+1) bonusu ve güvenli X kaleleri.</li>
+          <li><strong>Maya Puluc (Bul):</strong> Belize 9 ve Q'eqchi' 14 şeritli tahtalar, 4 mısır tanesi, esir kulesi kurma ve ters yön kurtarma mekaniği.</li>
+          <li><strong>Kore Yut Nori:</strong> Dairesel ve kare Hanji tahtaları, 4 huş çubuğu, Back-Do hamlesi ve köşe kısayolları.</li>
+          <li><strong>Ashta Chamma &amp; Chowka Bhara:</strong> 5×5 ve 7×7 ızgara seçenekleri, iç-halka güvenli kaleler ve spiral yarış.</li>
+          <li><strong>Oware / Ayo Olopon:</strong> Gana maun ve Yoruba oyulmuş ahşap tahtalarında zarsız saf tohum dağıtım stratejisi.</li>
+          <li><strong>Canlı Dil Desteği (TR / EN / AR):</strong> Bağlı sağdan sola Arapça metin işleyici dahil anında dil değiştirme (216 anahtar).</li>
+          <li><strong>Altyapı &amp; Uyum:</strong> İmzalı IL2CPP ARM64+ARMv7 <code>.aab</code> paketi, Firebase Analytics/Crashlytics/Remote Config ve Google AdMob entegrasyonu.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- EN -->
+    <section id="panel-en" class="lang-panel" lang="en" dir="ltr">
+      <article class="release-card">
+        <div class="release-head">
+          <span class="ver">v1.0.0 (versionCode 1)</span>
+          <span class="pill">Internal Testing · December 29, 2026</span>
+        </div>
+        <p><strong>Initial Internal Testing Release:</strong> Five authentic traditional world board games brought together in one sunlit 2.5D URP + SSAO Android salon.</p>
+        <ul>
+          <li><strong>Barjis / Peçiç / Pachisi:</strong> Damascus, Levant, Peçiç, and classic Pachisi boards with 6 cowry shells, Khal (+1), and safe X castles.</li>
+          <li><strong>Maya Puluc (Bul):</strong> Belize 9-slab and Q'eqchi' 14-slab boards, 4 corn kernels, prisoner stacking towers, and rescue reversals.</li>
+          <li><strong>Korean Yut Nori:</strong> Circular and square Hanji boards, 4 birch sticks, Back-Do reversals, and corner shortcuts.</li>
+          <li><strong>Ashta Chamma &amp; Chowka Bhara:</strong> Switchable 5×5 and 7×7 grids with inner-ring safe castles and spiral races.</li>
+          <li><strong>Oware / Ayo Olopon:</strong> Pure no-dice sowing strategy on Ghana mahogany and Yoruba boards.</li>
+          <li><strong>Live Localization (TR / EN / AR):</strong> Instant switching including shaped right-to-left Arabic rendering (216 keys).</li>
+          <li><strong>Release Platform:</strong> Signed IL2CPP ARM64+ARMv7 <code>.aab</code> bundle with Firebase Analytics/Crashlytics/Remote Config and Google AdMob.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- AR -->
+    <section id="panel-ar" class="lang-panel" lang="ar" dir="rtl">
+      <article class="release-card">
+        <div class="release-head">
+          <span class="ver">v1.0.0 (versionCode 1)</span>
+          <span class="pill">اختبار داخلي · 29 ديسمبر 2026</span>
+        </div>
+        <p><strong>إصدار الاختبار الداخلي الأول:</strong> خمس ألعاب لوحية تراثية أصيلة في منصة واحدة برسوميات 2.5D URP + SSAO.</p>
+        <ul>
+          <li><strong>البرجيس / بيشيش / باتشيسي:</strong> لوحات الشام والمشرق وبيشيش وباتشيسي مع 6 ودعات ومكافأة الخال (+1).</li>
+          <li><strong>بولوك (المايا):</strong> لوحة بليز (9 خانات) وكيكشي (14 خانة) مع 4 حبات ذرة وأبراج الأسرى.</li>
+          <li><strong>يوت نوري الكورية:</strong> اللوحة الدائرية والمربعة و4 عصي خشبية وحركة باك-دو.</li>
+          <li><strong>أشتا تشاما وتشوكا بهارا:</strong> شبكة 5×5 و7×7 مع قلاع الأمان الداخلية.</li>
+          <li><strong>أواري / أيو أولوبون:</strong> استراتيجية نقية بلا نرد على ألواح خشب الماهوغاني الغاني وأيو اليوروبا.</li>
+          <li><strong>دعم اللغات الفوري (AR / TR / EN):</strong> أحرف عربية متصلة بالكامل من اليمين إلى اليسار.</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer>
+      <span>© 2026 CG Studio Home · <a href="https://cgstudiohome.com/">cgstudiohome.com</a></span>
+      <span><a href="/folk-games/">Folk Games</a> · <a href="/folk-games/version.json">version.json</a> · <a href="/folk-games/privacy-policy.html">Privacy</a> · <a href="/folk-games/account-deletion.html">Account Deletion</a></span>
+    </footer>
+  </main>
+
+  <script>
+    const titles = {
+      tr: 'Folk Games: World Board Hub — Sürüm Notları',
+      en: 'Folk Games: World Board Hub — Release Notes',
+      ar: 'Folk Games: World Board Hub — سجل التحديثات'
+    };
+    function setLang(lang, btn) {
+      document.querySelectorAll('.lang-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('panel-' + lang).classList.add('active');
+      btn.classList.add('active');
+      document.getElementById('page-title').textContent = titles[lang];
+      document.documentElement.lang = lang;
+    }
+    const q = new URLSearchParams(window.location.search).get('lang');
+    if (q === 'en' || q === 'ar' || q === 'tr') {
+      setLang(q, document.querySelectorAll('.tab-btn')[q === 'tr' ? 0 : q === 'en' ? 1 : 2]);
+    }
+  </script>
+</body>
+</html>
