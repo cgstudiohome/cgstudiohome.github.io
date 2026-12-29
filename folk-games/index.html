@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Folk Games: World Board Hub by CG Studio Home — Barjis / Peçiç / Pachisi, Maya Puluc, Korean Yut Nori, Ashta Chamma / Chowka Bhara, and Oware / Ayo in one 2.5D URP tabletop hub.">
+  <link rel="canonical" href="https://cgstudiohome.com/folk-games/">
+  <link rel="icon" type="image/png" href="/assets/cgstudiohome-favicon.png">
+  <title>Folk Games: World Board Hub — CG Studio Home</title>
+  <style>
+    :root {
+      --bg: #0f111c;
+      --card: #181b2c;
+      --card-inner: #20243a;
+      --accent: #e5b84b;
+      --teal: #34d399;
+      --text: #e8ecf4;
+      --muted: #9aa4bc;
+      --border: rgba(229, 184, 75, 0.30);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #23284a 0%, var(--bg) 68%);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 28px 14px 48px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .crumb {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .crumb a { color: var(--teal); text-decoration: none; font-weight: 700; }
+    .lang-tabs { display: flex; gap: 6px; }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #f3ce6f, #c9962c);
+      color: #16130a;
+      border-color: transparent;
+    }
+    .hero {
+      text-align: center;
+      padding: 18px 8px 26px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 32px;
+      color: var(--accent);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .subtitle {
+      font-size: 16px;
+      color: var(--text);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin: 26px 0;
+    }
+    .game-card {
+      background: var(--card-inner);
+      border: 1px solid rgba(229, 184, 75, 0.22);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .game-card .origin {
+      font-size: 11.5px;
+      color: var(--teal);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+    }
+    .game-card h3 {
+      font-size: 18px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .game-card p { font-size: 13.8px; color: var(--text); }
+    .legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .pill-link {
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .pill-link:hover {
+      background: rgba(229, 184, 75, 0.16);
+    }
+    .lang-panel { display: none; }
+    .lang-panel.active { display: block; }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer a { color: #67e8f9; text-decoration: none; }
+    @media (max-width: 600px) {
+      .container { padding: 24px 16px; }
+      h1 { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <div class="crumb"><a href="https://cgstudiohome.com/">CG Studio Home</a> &nbsp;/&nbsp; Folk Games: World Board Hub</div>
+      <div class="lang-tabs">
+        <button class="tab-btn active" onclick="setLang('tr', this)">TR</button>
+        <button class="tab-btn" onclick="setLang('en', this)">EN</button>
+        <button class="tab-btn" onclick="setLang('ar', this)">AR</button>
+      </div>
+    </div>
+
+    <!-- TR -->
+    <section id="panel-tr" class="lang-panel active" lang="tr" dir="ltr">
+      <div class="hero">
+        <div class="badge">2.5D URP · v1.0.0 · com.cgstudiohome.folkgames</div>
+        <h1>Folk Games: World Board Hub</h1>
+        <p class="subtitle">Dünyanın beş köklü geleneksel masa oyununu tek çatıda, yöresel tahta/kural varyantları ve canlı TR / EN / AR desteğiyle deneyimleyin.</p>
+      </div>
+      <div class="grid">
+        <article class="game-card"><div class="origin">Levant · Anadolu · Hindistan</div><h3>Barjis / Peçiç / Pachisi</h3><p>6 deniz kabuğu atışı, Hal (+1) bonusu, güvenli X kaleleri ve Şam/Levant/Peçiç yöresel matları.</p></article>
+        <article class="game-card"><div class="origin">Maya · Belize / Guatemala</div><h3>Puluc (Bul)</h3><p>Belize 9 ve Q'eqchi' 14 şeritli tahtalar; 4 mısır tanesi, esir kulesi ve ters yön kurtarma taktiği.</p></article>
+        <article class="game-card"><div class="origin">Kore</div><h3>Yut Nori</h3><p>Dairesel veya kare Hanji tahtası, 4 huş çubuğu, Back-Do hamlesi ve köşe kısayolları.</p></article>
+        <article class="game-card"><div class="origin">Güney Hindistan</div><h3>Ashta Chamma &amp; Chowka Bhara</h3><p>5×5 ve 7×7 ızgara seçenekleri, iç-halka güvenli kaleler ve merkeze spiral yarış.</p></article>
+        <article class="game-card"><div class="origin">Batı Afrika · Gana / Nijerya</div><h3>Oware / Ayo Olopon</h3><p>Zarsız saf taktik; Gana maun ve Yoruba oyulmuş ahşap tahtalarında tohum dağıtım stratejisi.</p></article>
+      </div>
+      <div class="legal-links">
+        <a class="pill-link" href="/folk-games/privacy-policy.html">Gizlilik Politikası</a>
+        <a class="pill-link" href="/folk-games/account-deletion.html">Hesap ve Veri Silme</a>
+        <a class="pill-link" href="/folk-games/terms.html">Kullanım Koşulları</a>
+      </div>
+    </section>
+
+    <!-- EN -->
+    <section id="panel-en" class="lang-panel" lang="en" dir="ltr">
+      <div class="hero">
+        <div class="badge">2.5D URP · v1.0.0 · com.cgstudiohome.folkgames</div>
+        <h1>Folk Games: World Board Hub</h1>
+        <p class="subtitle">Five authentic traditional world board games in one sunlit 2.5D URP tabletop salon with regional rules and live TR / EN / AR switching.</p>
+      </div>
+      <div class="grid">
+        <article class="game-card"><div class="origin">Levant · Anatolia · India</div><h3>Barjis / Peçiç / Pachisi</h3><p>6 cowry shells, Khal (+1) bonus, safe X castles, and authentic Damascus, Levant &amp; Peçiç boards.</p></article>
+        <article class="game-card"><div class="origin">Maya · Belize / Guatemala</div><h3>Puluc (Bul)</h3><p>Belize 9-slab and Q'eqchi' 14-slab boards with 4 corn kernels, prisoner towers, and rescue reversals.</p></article>
+        <article class="game-card"><div class="origin">Korea</div><h3>Yut Nori</h3><p>Circular and square Hanji boards, 4 birch yut sticks, Back-Do reversals, and corner shortcuts.</p></article>
+        <article class="game-card"><div class="origin">South India</div><h3>Ashta Chamma &amp; Chowka Bhara</h3><p>Switch between 5×5 and 7×7 grids featuring inner-ring safe castles and spiral center races.</p></article>
+        <article class="game-card"><div class="origin">West Africa · Ghana / Nigeria</div><h3>Oware / Ayo Olopon</h3><p>Pure no-dice sowing strategy on hand-carved Ghana mahogany and Yoruba Ayo boards.</p></article>
+      </div>
+      <div class="legal-links">
+        <a class="pill-link" href="/folk-games/privacy-policy.html?lang=en">Privacy Policy</a>
+        <a class="pill-link" href="/folk-games/account-deletion.html?lang=en">Account Deletion</a>
+        <a class="pill-link" href="/folk-games/terms.html?lang=en">Terms of Use</a>
+      </div>
+    </section>
+
+    <!-- AR -->
+    <section id="panel-ar" class="lang-panel" lang="ar" dir="rtl">
+      <div class="hero">
+        <div class="badge">2.5D URP · v1.0.0 · com.cgstudiohome.folkgames</div>
+        <h1>Folk Games: World Board Hub</h1>
+        <p class="subtitle">خمس ألعاب لوحية تراثية أصيلة في منصة واحدة برسوميات 2.5D URP وقواعد إقليمية ودعم فوري للغات العربية والتركية والإنجليزية.</p>
+      </div>
+      <div class="grid">
+        <article class="game-card"><div class="origin">الشام · الأناضول · الهند</div><h3>البرجيس / بيشيش / باتشيسي</h3><p>6 ودعات حقيقية، مكافأة الخال (+1)، مربعات الأمان X ولوحات الشام والمشرق وبيشيش.</p></article>
+        <article class="game-card"><div class="origin">المايا · بليز / غواتيمالا</div><h3>بولوك (Bul)</h3><p>لوحة بليز (9 خانات) وكيكشي (14 خانة)، 4 حبات ذرة وأبراج الأسرى.</p></article>
+        <article class="game-card"><div class="origin">كوريا</div><h3>يوت نوري</h3><p>اللوحة الدائرية والمربعة مع 4 عصي خشبية وحركة باك-دو وطرق الاختصار.</p></article>
+        <article class="game-card"><div class="origin">جنوب الهند</div><h3>أشتا تشاما وتشوكا بهارا</h3><p>شبكة 5×5 و7×7 مع قلاع الأمان الداخلية والسباق الحلزوني إلى المركز.</p></article>
+        <article class="game-card"><div class="origin">غرب أفريقيا · غانا / نيجيريا</div><h3>أواري / أيو أولوبون</h3><p>استراتيجية نقية بلا نرد على ألواح خشب الماهوغاني الغاني وأيو اليوروبا.</p></article>
+      </div>
+      <div class="legal-links">
+        <a class="pill-link" href="/folk-games/privacy-policy.html?lang=ar">سياسة الخصوصية</a>
+        <a class="pill-link" href="/folk-games/account-deletion.html?lang=ar">حذف الحساب والبيانات</a>
+        <a class="pill-link" href="/folk-games/terms.html?lang=ar">شروط الاستخدام</a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 <a href="https://cgstudiohome.com/">CG Studio Home</a> &nbsp;·&nbsp; Contact: <a href="mailto:info@erpdanisman.com">info@erpdanisman.com</a>
+    </footer>
+  </main>
+
+  <script>
+    function setLang(lang, btn) {
+      document.querySelectorAll('.lang-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('panel-' + lang).classList.add('active');
+      btn.classList.add('active');
+      document.documentElement.lang = lang;
+    }
+    const q = new URLSearchParams(window.location.search).get('lang');
+    if (q === 'en' || q === 'ar' || q === 'tr') {
+      setLang(q, document.querySelectorAll('.tab-btn')[q === 'tr' ? 0 : q === 'en' ? 1 : 2]);
+    }
+  </script>
+</body>
+</html>
