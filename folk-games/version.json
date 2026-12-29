@@ -1,20 +1,22 @@
 {
   "packageName": "com.cgstudiohome.folkgames",
-  "versionCode": 2,
-  "versionName": "1.1.0",
+  "versionCode": 3,
+  "versionName": "1.1.1",
   "channels": {
     "production": 0,
+    "beta": 0,
     "alpha": 0,
-    "internal": 2
+    "internal": 3
   },
   "channelNames": {
     "production": "",
+    "beta": "",
     "alpha": "",
-    "internal": "1.1.0"
+    "internal": "1.1.1"
   },
   "storeUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.folkgames",
   "internalTestUrl": "https://play.google.com/apps/internaltest/4701314548105683667",
-  "notes": "v1.1.0 Mobil Uyumluluk Güncellemesi: Dikey/Yatay/Katlanabilir tam otomatik 3B kamera sığdırma, siyah mum kutusu düzeltmesi, büyük dokunmatik HUD butonları, 4 maç modu (Bota Karşı, Rastgele Online, Yan Yana 2P, Karşılıklı Masa 2P 0°/180°), Oware çukur sayacı hizalama ve TR/EN/AR çeviri iyileştirmeleri!",
+  "notes": "v1.1.1 Kanal Bazlı Otomatik Güncelleme & Reklam Güvenliği: Açılışta ve dönüşte kanal bazlı sürüm kontrolü (production/beta/alpha/internal), tek dokunuşla Google Play Güncelle penceresi, ön-yayın AdMob test koruması ve canlı Remote Config desteği!",
   "remoteConfig": {
     "ga4MeasurementId": "G-7ER5HLQSNZ",
     "admobAppId": "ca-app-pub-1366538011855586~4125588317",
