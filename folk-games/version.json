@@ -1,22 +1,22 @@
 {
   "packageName": "com.cgstudiohome.folkgames",
-  "versionCode": 3,
-  "versionName": "1.1.1",
+  "versionCode": 4,
+  "versionName": "1.2.0",
   "channels": {
     "production": 0,
     "beta": 0,
     "alpha": 0,
-    "internal": 3
+    "internal": 4
   },
   "channelNames": {
     "production": "",
     "beta": "",
     "alpha": "",
-    "internal": "1.1.1"
+    "internal": "1.2.0"
   },
   "storeUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.folkgames",
   "internalTestUrl": "https://play.google.com/apps/internaltest/4701314548105683667",
-  "notes": "v1.1.1 Kanal Bazlı Otomatik Güncelleme & Reklam Güvenliği: Açılışta ve dönüşte kanal bazlı sürüm kontrolü (production/beta/alpha/internal), tek dokunuşla Google Play Güncelle penceresi, ön-yayın AdMob test koruması ve canlı Remote Config desteği!",
+  "notes": "v1.2.0 Kültürel Hikaye Kartları & Etkileşimli Oyun Anlatıcısı: 5 oyuna özel müze kalitesinde resimli tarihçe ve kural özeti, ilk maçlarda 3B ışıklı yön oku + yay animasyonlu etkileşimli rehber balonları ve tek dokunuşla aç/kapat desteği!",
   "remoteConfig": {
     "ga4MeasurementId": "G-7ER5HLQSNZ",
     "admobAppId": "ca-app-pub-1366538011855586~4125588317",
