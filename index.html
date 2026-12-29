@@ -67,6 +67,33 @@
       "inLanguage": ["tr", "en", "ko", "ja", "zh", "ru", "es", "fr", "it"]
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Folk Games: World Board Hub",
+      "url": "https://cgstudiohome.com/folk-games/",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.folkgames",
+      "softwareVersion": "1.0.0",
+      "image": "https://cgstudiohome.com/folk-games/assets/feature.jpg",
+      "publisher": {
+        "@type": "Organization",
+        "name": "CG Studio Home & Labs",
+        "logo": "https://cgstudiohome.com/assets/cgstudiohome-logo-512.png"
+      },
+      "gamePlatform": ["Android"],
+      "genre": ["Board", "Strategy", "Traditional"],
+      "operatingSystem": "Android 8.0+",
+      "applicationCategory": "Game",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "inLanguage": ["tr", "en", "ar"]
+    }
+    </script>
     <style>
         :root {
             --bg-dark: #050711;
@@ -1217,6 +1244,7 @@
 
             <div class="nav-links">
                 <a href="marinext2100/" data-i18n="navFlagship">Marinext 2100</a>
+                <a href="folk-games/" data-i18n="navFolkGames">Folk Games</a>
                 <a href="marinext2100/worlds/" data-i18n="navWorlds">Dünyalar</a>
                 <a href="marinext2100/heroes/" data-i18n="navHeroes">Kahramanlar</a>
                 <a href="devlog/" data-i18n="navDevlog">Geliştirici Günlüğü</a>
@@ -1448,6 +1476,34 @@
                         <a href="marinext2100/" class="btn btn-outline"><span data-i18n="btnGuideHub">📘 Oyun Rehberi</span></a>
                         <button class="btn btn-outline" onclick="openAlbum('marinext')"><span data-i18n="btnCardAlbum">🖼️ Albüm</span></button>
                         <button class="btn btn-crimson" onclick="openVideoModal('marinext')"><span data-i18n="btnCardVideo">🎬 Fragman İzle</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1b. New Studio Release: Folk Games: World Board Hub -->
+        <div class="game-card featured" style="margin-bottom: 34px; border-color: rgba(255, 209, 102, 0.42);">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); align-items: stretch;">
+                <a href="folk-games/" class="game-banner" style="height:auto; min-height:230px; background: linear-gradient(135deg, #1b172c, #3b2416); padding: 24px; text-decoration:none;">
+                    <img src="folk-games/assets/icon.png" alt="Folk Games: World Board Hub" style="width: 124px; height: 124px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.65); border: 2px solid rgba(255,209,102,0.5);">
+                    <span class="status-tag status-live" data-i18n="tagFolkStatus">🟡 v1.0.0 • DAHİLİ TEST</span>
+                    <span class="genre-tag" data-i18n="genreBoard">Masa Oyunu / Geleneksel</span>
+                </a>
+                <div class="game-body">
+                    <h3 class="game-title" style="font-size: 25px;">Folk Games: World Board Hub <span style="font-size:14px; color:var(--gold); font-weight:700;">(v1.0.0)</span></h3>
+                    <p class="game-desc" data-i18n="fgDesc">
+                        Dünyanın beş köklü geleneksel masa oyunu tek çatıda: Şam Barjis / Peçiç / Pachisi, Maya Puluc (Belize 9 &amp; Q'eqchi' 14), Kore Yut Nori (Dairesel &amp; Kare), Güney Hindistan Ashta Chamma (5×5 &amp; 7×7 Chowka Bhara) ve Oware / Ayo Olopon! Sıcak 2.5D URP salon atmosferi, yöresel kurallar, çevrimiçi 1v1, özel oda ve canlı TR / EN / AR dil desteği.
+                    </p>
+                    <div class="game-meta" data-i18n="fgChips">
+                        <span class="meta-chip">🎲 5 Geleneksel Oyun</span>
+                        <span class="meta-chip">🌍 Yöresel Mat &amp; Kurallar</span>
+                        <span class="meta-chip">🗣️ Canlı TR / EN / AR</span>
+                        <span class="meta-chip">✨ 2.5D URP + SSAO</span>
+                    </div>
+                    <div class="game-actions">
+                        <a href="folk-games/" class="btn btn-gold"><span data-i18n="btnFolkHub">🎲 Tanıtım &amp; Oyunlar</span></a>
+                        <a href="folk-games/privacy-policy.html" class="btn btn-outline"><span data-i18n="btnFolkPrivacy">🔒 Gizlilik Politikası</span></a>
+                        <a href="folk-games/account-deletion.html" class="btn btn-outline"><span data-i18n="btnFolkDelete">🗑️ Veri Silme</span></a>
                     </div>
                 </div>
             </div>
@@ -2230,6 +2286,14 @@
                 btnGuideHub: "📘 Oyun Rehberi",
                 btnCardAlbum: "🖼️ Albüm",
                 btnCardVideo: "🎬 Fragman İzle",
+                navFolkGames: "Folk Games",
+                tagFolkStatus: "🟡 v1.0.0 • DAHİLİ TEST",
+                genreBoard: "Masa Oyunu / Geleneksel",
+                fgDesc: "Dünyanın beş köklü geleneksel masa oyunu tek çatıda: Şam Barjis / Peçiç / Pachisi, Maya Puluc (Belize 9 & Q'eqchi' 14), Kore Yut Nori (Dairesel & Kare), Güney Hindistan Ashta Chamma (5×5 & 7×7 Chowka Bhara) ve Oware / Ayo Olopon! Sıcak 2.5D URP salon atmosferi, yöresel kurallar, çevrimiçi 1v1, özel oda ve canlı TR / EN / AR dil desteği.",
+                fgChips: '<span class="meta-chip">🎲 5 Geleneksel Oyun</span><span class="meta-chip">🌍 Yöresel Mat &amp; Kurallar</span><span class="meta-chip">🗣️ Canlı TR / EN / AR</span><span class="meta-chip">✨ 2.5D URP + SSAO</span>',
+                btnFolkHub: "🎲 Tanıtım & Oyunlar",
+                btnFolkPrivacy: "🔒 Gizlilik Politikası",
+                btnFolkDelete: "🗑️ Veri Silme",
 
                 // Games
                 g1Desc: "100 bölüm ana sefer + 50 Öte Evren bölümü, 50 bölüm Trol Modu, 15 aksiyon dünyası, 4 özel yetenek, 11 resmi Google Play Games Başarımı (1.000 XP), katlanabilir telefon (1:1 / 4:3 / 16:10), tablet, akıllı 4K Android TV, Telefon Oyun Kolu (cgstudiohome.com/kumanda) & Bluetooth Gamepad desteği, canlı Liderlik Tablosu ve 19 yetenekli kahraman!",
@@ -2383,6 +2447,14 @@
                 btnGuideHub: "📘 Game Guide",
                 btnCardAlbum: "🖼️ Album",
                 btnCardVideo: "🎬 Watch Trailer",
+                navFolkGames: "Folk Games",
+                tagFolkStatus: "🟡 v1.0.0 • INTERNAL TEST",
+                genreBoard: "Board Game / Traditional",
+                fgDesc: "Five authentic traditional world board games in one hub: Damascus Barjis / Peçiç / Pachisi, Maya Puluc (Belize 9 & Q'eqchi' 14), Korean Yut Nori (Circular & Square), South Indian Ashta Chamma (5×5 & 7×7 Chowka Bhara), and Oware / Ayo Olopon! Sunlit 2.5D URP tabletop salon with regional rules, online 1v1, private rooms, and live TR / EN / AR.",
+                fgChips: '<span class="meta-chip">🎲 5 Classic Games</span><span class="meta-chip">🌍 Regional Boards &amp; Rules</span><span class="meta-chip">🗣️ Live TR / EN / AR</span><span class="meta-chip">✨ 2.5D URP + SSAO</span>',
+                btnFolkHub: "🎲 Showcase & Games",
+                btnFolkPrivacy: "🔒 Privacy Policy",
+                btnFolkDelete: "🗑️ Data Deletion",
 
                 // Games
                 g1Desc: "100 campaign stages + 50 Beyondverse levels, 50 Troll Mode levels, 15 action worlds, 4 special powers, 11 official Google Play Games Achievements (1,000 XP), adaptive Foldable (1:1 / 4:3 / 16:10), Tablet, 4K Android TV, Phone Gamepad (cgstudiohome.com/kumanda) & Bluetooth controller support, live Leaderboards, and 19 heroes!",
