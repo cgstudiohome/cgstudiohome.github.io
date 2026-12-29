@@ -38,7 +38,7 @@
       "status": "internal_testing",
       "version": {
         "production": { "versionCode": 0, "versionName": "" },
-        "internal": { "versionCode": 1, "versionName": "1.0.0" }
+        "internal": { "versionCode": 2, "versionName": "1.1.0" }
       },
       "languages": ["tr", "en", "ar"],
       "admobAppId": "ca-app-pub-1366538011855586~4125588317",
