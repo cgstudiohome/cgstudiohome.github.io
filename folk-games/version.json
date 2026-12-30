@@ -16,7 +16,7 @@
   },
   "storeUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.folkgames",
   "internalTestUrl": "https://play.google.com/apps/internaltest/4701314548105683667",
-  "notes": "v1.2.1 Canlı Kültürel Sahne Arka Planları, Flama Piyon Numaraları & Atış Sonuç Patlaması: 5 oyunda müze kalitesinde avlu sahneleri canlı masayı çevreliyor; piyonlarda sallanan numaralı flamalar, zar tepsisi yanında canlı sonuç patlaması ve net altın yön oku eklendi!",
+  "notes": "v1.3.0: 13 küresel dil desteği ve özel Noto yazı tipleri, bayraklı ilk açılış dil seçimi, gizlilik onayı, sürüm yenilikleri penceresi ve 5 oyunun tamamında sıfır dil sızması.",
   "remoteConfig": {
     "ga4MeasurementId": "G-7ER5HLQSNZ",
     "admobAppId": "ca-app-pub-1366538011855586~4125588317",
