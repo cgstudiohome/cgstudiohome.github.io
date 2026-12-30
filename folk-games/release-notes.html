@@ -103,6 +103,7 @@
       margin-bottom: 10px;
     }
     .ver { font-size: 20px; font-weight: 800; color: var(--accent); }
+    .date { color: var(--muted); font-size: 13px; }
     .pill {
       display: inline-block;
       padding: 4px 12px;
@@ -133,7 +134,7 @@
 <body>
   <div class="container" id="docRoot">
     <div class="studio-bar">
-      <a href="/folk-games/">← Folk Games Portal</a>
+      <a href="/folk-games/" id="portalLink">← Folk Games Portal</a>
       <a href="/">CG Studio Home</a>
     </div>
     <h1 id="pageTitle">Folk Games: World Board Hub — Release Notes</h1>
@@ -146,42 +147,7 @@
       <a href="#v110">v1.1.0</a>
       <a href="#v100">v1.0.0</a>
     </div>
-    <div id="latestArea"></div>
-    <div class="version-card" id="v121">
-      <div class="version-head"><span class="ver">v1.2.1</span><span style="color:var(--muted);font-size:13px">2026-12-30</span></div>
-      <ul>
-        <li>Live cultural courtyard backdrops behind every game table.</li>
-        <li>Crisp golden guide pointer with pulsing ripple rings, replacing blocky 3D arrows.</li>
-        <li>Animated starburst callouts beside the tray after every cowry, stick, or corn throw.</li>
-        <li>Gently swaying numbered team pennants atop every active pawn.</li>
-      </ul>
-    </div>
-    <div class="version-card" id="v120">
-      <div class="version-head"><span class="ver">v1.2.0</span><span style="color:var(--muted);font-size:13px">2026-12-29</span></div>
-      <ul>
-        <li>Illustrated historical heritage intro modal for all 5 folk games.</li>
-        <li>Toggleable 4-step interactive coach guide with board previews.</li>
-      </ul>
-    </div>
-    <div class="version-card" id="v111">
-      <div class="version-head"><span class="ver">v1.1.1</span><span style="color:var(--muted);font-size:13px">2026-12-29</span></div>
-      <ul>
-        <li>Automatic channel-aware version tracking and one-tap Google Play update prompts.</li>
-      </ul>
-    </div>
-    <div class="version-card" id="v110">
-      <div class="version-head"><span class="ver">v1.1.0</span><span style="color:var(--muted);font-size:13px">2026-12-28</span></div>
-      <ul>
-        <li>Mobile-first adaptive layouts for Portrait, Landscape, and Foldable displays.</li>
-        <li>Four match modes: Smart Bot, Random Online, Pass &amp; Play, and Tabletop 2P.</li>
-      </ul>
-    </div>
-    <div class="version-card" id="v100">
-      <div class="version-head"><span class="ver">v1.0.0</span><span style="color:var(--muted);font-size:13px">2026-12-27</span></div>
-      <ul>
-        <li>Initial Google Play Internal Testing release with 5 authentic folk board games.</li>
-      </ul>
-    </div>
+    <div id="releasesArea"></div>
     <div class="footer">
       <span>© 2026 CG Studio Home · <code>com.cgstudiohome.folkgames</code></span>
       <span><a href="/folk-games/privacy-policy.html" id="privLink">Privacy</a> · <a href="/folk-games/terms.html" id="termsLink">Terms</a></span>
@@ -204,20 +170,458 @@
       { code: "de", flag: "🇩🇪", label: "DE", rtl: false }
     ];
 
-    const V130 = {
-      tr: { title: "Folk Games: World Board Hub — Sürüm Notları", badge: "EN YENİ · v1.3.0", items: ["13 küresel dil desteği ve her alfabeye özel kristal netliğinde yazı tipleri (Türkçe, İngilizce, Arapça, İspanyolca, Hintçe, Çince, Portekizce, Endonezce, Fransızca, Rusça, Korece, Japonca, Almanca).", "Bayraklı ilk açılış dil seçimi ekranı (cihaz dili otomatik algılanır, liste dışındaysa İngilizce seçili gelir).", "Gizlilik politikası onay ekranı ve her sürümde yenilikleri özetleyen karşılama penceresi.", "5 oyunun tamamında bildirimler, kutlamalar, ipuçları ve skor göstergelerinde sıfır dil sızması."], links: ["Gizlilik", "Şartlar"] },
-      en: { title: "Folk Games: World Board Hub — Release Notes", badge: "LATEST · v1.3.0", items: ["Full support for 13 global languages with crisp dedicated fonts (Latin, Cyrillic, Arabic, Devanagari, Korean, Simplified Chinese, and Japanese).", "Guided first-run language picker with crisp country flags and automatic device-language detection (English fallback).", "Clear privacy & terms consent step plus an in-app What's New showcase after every update.", "Zero language leakage across all 5 games: every banner, hint, score badge, and move notice follows your chosen language."], links: ["Privacy", "Terms"] },
-      ar: { title: "ألعاب الشعوب — سجل التحديثات", badge: "الأحدث · v1.3.0", items: ["دعم كامل لـ 13 لغة عالمية مع خطوط واضحة لكل نظام كتابة.", "شاشة اختيار لغة بأعلام الدول مع كشف تلقائي للغة الجهاز.", "شاشة موافقة الخصوصية وملخص التحديثات داخل اللعبة.", "توافق لغوي كامل عبر جميع الألعاب الخمس دون أي نصوص متداخلة."], links: ["الخصوصية", "الشروط"] },
-      es: { title: "Folk Games: World Board Hub — Notas de versión", badge: "ÚLTIMA · v1.3.0", items: ["Soporte completo para 13 idiomas globales con fuentes nítidas dedicadas.", "Selector de idioma inicial con banderas y detección automática del dispositivo.", "Pantalla de consentimiento de privacidad y resumen de novedades tras cada actualización.", "Cero fugas de idioma en los 5 juegos: todos los avisos, pistas y marcadores siguen tu idioma."], links: ["Privacidad", "Términos"] },
-      hi: { title: "Folk Games: World Board Hub — रिलीज़ नोट्स", badge: "नवीनतम · v1.3.0", items: ["13 वैश्विक भाषाओं के लिए समर्पित स्पष्ट फ़ॉन्ट सहित पूर्ण समर्थन।", "देश के ध्वजों और ऑटो डिवाइस भाषा पहचान के साथ पहला भाषा चयन।", "स्पष्ट गोपनीयता सहमति और हर अपडेट के बाद नई सुविधाओं का सारांश।", "सभी 5 खेलों में 100% सटीक भाषा संगति।"], links: ["गोपनीयता", "शर्तें"] },
-      zh: { title: "Folk Games: World Board Hub — 更新日志", badge: "最新 · v1.3.0", items: ["全面支持 13 种全球语言及专属清晰字体。", "带有国旗图标与自动设备语言检测的首次启动语言选择。", "透明的隐私政策确认页以及每次更新后的新内容速览。", "全部 5 款游戏实现零语言混杂，提示、横幅与比分完全同步。"], links: ["隐私", "条款"] },
-      pt: { title: "Folk Games: World Board Hub — Notas da versão", badge: "MAIS RECENTE · v1.3.0", items: ["Suporte completo a 13 idiomas globais com fontes nítidas dedicadas.", "Seletor de idioma inicial com bandeiras e detecção automática do dispositivo.", "Etapa clara de consentimento de privacidade e resumo das novidades.", "Zero vazamento de idioma nos 5 jogos."], links: ["Privacidade", "Termos"] },
-      id: { title: "Folk Games: World Board Hub — Catatan Rilis", badge: "TERBARU · v1.3.0", items: ["Dukungan penuh 13 bahasa global dengan font jernih khusus.", "Pemilih bahasa awal dengan bendera negara dan deteksi otomatis perangkat.", "Persetujuan privasi yang jelas serta ringkasan fitur baru.", "Nol kebocoran bahasa di seluruh 5 permainan."], links: ["Privasi", "Ketentuan"] },
-      fr: { title: "Folk Games: World Board Hub — Notes de version", badge: "DERNIÈRE · v1.3.0", items: ["Prise en charge complète de 13 langues mondiales avec polices dédiées nettes.", "Sélecteur de langue initial avec drapeaux et détection automatique.", "Validation transparente de la confidentialité et aperçu des nouveautés.", "Zéro mélange de langues dans les 5 jeux."], links: ["Confidentialité", "Conditions"] },
-      ru: { title: "Folk Games: World Board Hub — Примечания к выпуску", badge: "НОВЫЙ · v1.3.0", items: ["Полная поддержка 13 мировых языков с чёткими фирменными шрифтами.", "Экран выбора языка с флагами и автоопределением языка устройства.", "Понятный экран согласия с политикой конфиденциальности и обзор новинок.", "Никакого смешения языков во всех 5 играх."], links: ["Конфиденциальность", "Условия"] },
-      ko: { title: "Folk Games: World Board Hub — 업데이트 노트", badge: "최신 · v1.3.0", items: ["13개 글로벌 언어와 전용 선명한 폰트 완벽 지원.", "국기 아이콘과 기기 언어 자동 감지가 포함된 첫 실행 언어 선택 화면.", "투명한 개인정보 동의 및 업데이트 새 소식 안내 모달.", "5개 게임 전체에서 언어 혼재 완벽 제거."], links: ["개인정보", "약관"] },
-      ja: { title: "Folk Games: World Board Hub — リリースノート", badge: "最新 · v1.3.0", items: ["13言語と各文字体系専用の高精細フォントに完全対応。", "国旗付き・端末言語自動検出の初回言語選択画面。", "分かりやすいプライバシー同意画面とアップデート新機能紹介。", "全5ゲームで通知・ヒント・スコアの言語混在をゼロ化。"], links: ["プライバシー", "規約"] },
-      de: { title: "Folk Games: World Board Hub — Versionshinweise", badge: "AKTUELL · v1.3.0", items: ["Volle Unterstützung für 13 Weltsprachen mit gestochen scharfen Schriften.", "Ersteinrichtungs-Sprachauswahl mit Flaggen und automatischer Geräteerkennung.", "Klare Datenschutz-Zustimmung und Übersicht aller Neuerungen nach jedem Update.", "Keine Sprachvermischung mehr in allen 5 Spielen."], links: ["Datenschutz", "AGB"] }
+    const VERSIONS = [
+      { id: "v130", label: "v1.3.0", date: "2026-12-30", latest: true },
+      { id: "v121", label: "v1.2.1", date: "2026-12-30", latest: false },
+      { id: "v120", label: "v1.2.0", date: "2026-12-29", latest: false },
+      { id: "v111", label: "v1.1.1", date: "2026-12-29", latest: false },
+      { id: "v110", label: "v1.1.0", date: "2026-12-28", latest: false },
+      { id: "v100", label: "v1.0.0", date: "2026-12-27", latest: false }
+    ];
+
+    const DATA = {
+      tr: {
+        portal: "← Folk Games Portalı",
+        title: "Folk Games: World Board Hub — Sürüm Notları",
+        badge: "EN YENİ · v1.3.0",
+        links: ["Gizlilik", "Şartlar"],
+        releases: {
+          v130: [
+            "13 küresel dil desteği ve her alfabeye özel kristal netliğinde yazı tipleri (Türkçe, İngilizce, Arapça, İspanyolca, Hintçe, Çince, Portekizce, Endonezce, Fransızca, Rusça, Korece, Japonca, Almanca).",
+            "Bayraklı ilk açılış dil seçimi ekranı (cihaz dili otomatik algılanır, liste dışındaysa İngilizce seçili gelir).",
+            "Gizlilik politikası onay ekranı ve her sürümde yenilikleri özetleyen karşılama penceresi.",
+            "5 oyunun tamamında bildirimler, kutlamalar, ipuçları ve skor göstergelerinde sıfır dil sızması."
+          ],
+          v121: [
+            "Her oyun masasının arkasında canlı kültürel avlu sahneleri.",
+            "Kaba 3B okların yerini alan, halkalarla nabız gibi atan net altın yön oku.",
+            "Her deniz kabuğu, çubuk veya mısır atışından sonra tepsinin yanında canlı patlamalı sonuç gösterimi.",
+            "Aktif her piyonun üzerinde hafifçe sallanan numaralı takım flamaları."
+          ],
+          v120: [
+            "5 halk oyununun tamamı için resimli tarihsel miras giriş ekranı.",
+            "İstendiğinde kapatılıp açılabilen, tahta önizlemeli 4 adımlı etkileşimli oyun rehberi."
+          ],
+          v111: [
+            "Dağıtım kanalına göre otomatik sürüm takibi ve tek dokunuşla Google Play güncelleme uyarısı."
+          ],
+          v110: [
+            "Dikey, yatay ve katlanabilir ekranlara otomatik uyum sağlayan mobil öncelikli arayüz.",
+            "Dört oyun modu: Akıllı Bot, Rastgele Online, Yan Yana (Pass & Play) ve Karşılıklı Masa (2P)."
+          ],
+          v100: [
+            "5 özgün halk masa oyunuyla ilk Google Play Dahili Test sürümü."
+          ]
+        }
+      },
+      en: {
+        portal: "← Folk Games Portal",
+        title: "Folk Games: World Board Hub — Release Notes",
+        badge: "LATEST · v1.3.0",
+        links: ["Privacy", "Terms"],
+        releases: {
+          v130: [
+            "Full support for 13 global languages with crisp dedicated fonts (Latin, Cyrillic, Arabic, Devanagari, Korean, Simplified Chinese, and Japanese).",
+            "Guided first-run language picker with crisp country flags and automatic device-language detection (English fallback).",
+            "Clear privacy & terms consent step plus an in-app What's New showcase after every update.",
+            "Zero language leakage across all 5 games: every banner, hint, score badge, and move notice follows your chosen language."
+          ],
+          v121: [
+            "Live cultural courtyard backdrops behind every game table.",
+            "Crisp golden guide pointer with pulsing ripple rings, replacing blocky 3D arrows.",
+            "Animated starburst callouts beside the tray after every cowry, stick, or corn throw.",
+            "Gently swaying numbered team pennants atop every active pawn."
+          ],
+          v120: [
+            "Illustrated historical heritage intro modal for all 5 folk games.",
+            "Toggleable 4-step interactive coach guide with board previews."
+          ],
+          v111: [
+            "Automatic channel-aware version tracking and one-tap Google Play update prompts."
+          ],
+          v110: [
+            "Mobile-first adaptive layouts for Portrait, Landscape, and Foldable displays.",
+            "Four match modes: Smart Bot, Random Online, Pass & Play, and Tabletop 2P."
+          ],
+          v100: [
+            "Initial Google Play Internal Testing release with 5 authentic folk board games."
+          ]
+        }
+      },
+      ar: {
+        portal: "→ بوابة ألعاب الشعوب",
+        title: "ألعاب الشعوب — سجل التحديثات",
+        badge: "الأحدث · v1.3.0",
+        links: ["الخصوصية", "الشروط"],
+        releases: {
+          v130: [
+            "دعم كامل لـ 13 لغة عالمية مع خطوط واضحة لكل نظام كتابة.",
+            "شاشة اختيار لغة بأعلام الدول مع كشف تلقائي للغة الجهاز (الإنجليزية كخيار احتياطي).",
+            "شاشة موافقة الخصوصية وملخص التحديثات داخل اللعبة بعد كل إصدار.",
+            "توافق لغوي كامل عبر جميع الألعاب الخمس دون أي نصوص متداخلة."
+          ],
+          v121: [
+            "خلفيات أفنية ثقافية حية تحيط بكل طاولة لعب.",
+            "مؤشر توجيه ذهبي واضح مع حلقات متموجة بدلاً من الأسهم ثلاثية الأبعاد الضخمة.",
+            "تأثير انفجار نجمي متحرك بجانب الصينية بعد كل رمية ودع أو عصا أو ذرة.",
+            "رايات فرق مرقّمة تتمايل بلطف فوق كل قطعة نشطة."
+          ],
+          v120: [
+            "نافذة تعريف مصوّرة بالتراث التاريخي لجميع الألعاب الشعبية الخمس.",
+            "مرشد تفاعلي من 4 خطوات مع معاينات على اللوحة ويمكن إيقافه أو تشغيله."
+          ],
+          v111: [
+            "تتبع تلقائي للإصدارات حسب القناة مع تنبيه تحديث بلمسة واحدة من Google Play."
+          ],
+          v110: [
+            "واجهة متجاوبة للجوال تدعم الوضع العمودي والأفقي والأجهزة القابلة للطي.",
+            "أربعة أنماط لعب: الروبوت الذكي، أونلاين عشوائي، تمرير الجهاز، وطاولة لاعبين."
+          ],
+          v100: [
+            "الإصدار الأول للاختبار الداخلي على Google Play مع 5 ألعاب لوحية تراثية أصيلة."
+          ]
+        }
+      },
+      es: {
+        portal: "← Portal de Folk Games",
+        title: "Folk Games: World Board Hub — Notas de versión",
+        badge: "ÚLTIMA · v1.3.0",
+        links: ["Privacidad", "Términos"],
+        releases: {
+          v130: [
+            "Soporte completo para 13 idiomas globales con fuentes nítidas dedicadas.",
+            "Selector de idioma inicial con banderas y detección automática del dispositivo (inglés por defecto).",
+            "Pantalla de consentimiento de privacidad y resumen de novedades tras cada actualización.",
+            "Cero fugas de idioma en los 5 juegos: avisos, pistas y marcadores siguen tu idioma."
+          ],
+          v121: [
+            "Fondos vivos de patios culturales detrás de cada mesa de juego.",
+            "Puntero guía dorado nítido con ondas pulsantes en lugar de flechas 3D rígidas.",
+            "Efecto estelar animado junto a la bandeja tras cada tirada de conchas, palos o maíz.",
+            "Banderines numerados por equipo ondeando suavemente sobre cada ficha activa."
+          ],
+          v120: [
+            "Ventana ilustrada de historia y patrimonio cultural para los 5 juegos tradicionales.",
+            "Guía interactiva de 4 pasos activable con vistas previas del tablero."
+          ],
+          v111: [
+            "Seguimiento automático de versiones por canal y aviso de actualización con un toque en Google Play."
+          ],
+          v110: [
+            "Diseño móvil adaptable para pantallas verticales, horizontales y plegables.",
+            "Cuatro modos de partida: Bot inteligente, Online aleatorio, Pasa y juega y Mesa 2J."
+          ],
+          v100: [
+            "Lanzamiento inicial en pruebas internas de Google Play con 5 juegos de mesa tradicionales."
+          ]
+        }
+      },
+      hi: {
+        portal: "← Folk Games पोर्टल",
+        title: "Folk Games: World Board Hub — रिलीज़ नोट्स",
+        badge: "नवीनतम · v1.3.0",
+        links: ["गोपनीयता", "शर्तें"],
+        releases: {
+          v130: [
+            "13 वैश्विक भाषाओं के लिए समर्पित स्पष्ट फ़ॉन्ट सहित पूर्ण समर्थन।",
+            "देश के ध्वजों और ऑटो डिवाइस भाषा पहचान के साथ पहला भाषा चयन (अन्य भाषाओं पर अंग्रेज़ी)।",
+            "स्पष्ट गोपनीयता सहमति और हर अपडेट के बाद नई सुविधाओं का सारांश।",
+            "सभी 5 खेलों में 100% सटीक भाषा संगति—सूचनाएँ, संकेत और स्कोर चुनी भाषा में।"
+          ],
+          v121: [
+            "हर खेल मेज़ के पीछे जीवंत सांस्कृतिक आँगन की पृष्ठभूमि।",
+            "मोटे 3D तीरों के स्थान पर लहराते छल्लों वाला स्पष्ट सुनहरा मार्गदर्शक तीर।",
+            "हर कौड़ी, लकड़ी या मक्का फेंकने पर ट्रे के पास चमकदार परिणाम प्रभाव।",
+            "हर सक्रिय गोटी के ऊपर धीरे-धीरे लहराते क्रमांकित टीम ध्वज।"
+          ],
+          v120: [
+            "सभी 5 लोक खेलों के लिए सचित्र ऐतिहासिक विरासत परिचय स्क्रीन।",
+            "बोर्ड पूर्वावलोकन के साथ बंद/चालू किया जा सकने वाला 4-चरणीय इंटरैक्टिव गाइड।"
+          ],
+          v111: [
+            "चैनल के अनुसार स्वचालित संस्करण ट्रैकिंग और एक-टैप Google Play अपडेट सूचना।"
+          ],
+          v110: [
+            "पोर्ट्रेट, लैंडस्केप और फोल्डेबल स्क्रीन के लिए मोबाइल-प्रथम अनुकूल लेआउट।",
+            "चार गेम मोड: स्मार्ट बॉट, रैंडम ऑनलाइन, पास एंड प्ले और टेबलटॉप 2P।"
+          ],
+          v100: [
+            "5 प्रामाणिक पारंपरिक बोर्ड खेलों के साथ Google Play इंटरनल टेस्टिंग की पहली रिलीज़।"
+          ]
+        }
+      },
+      zh: {
+        portal: "← Folk Games 门户",
+        title: "Folk Games: World Board Hub — 更新日志",
+        badge: "最新 · v1.3.0",
+        links: ["隐私", "条款"],
+        releases: {
+          v130: [
+            "全面支持 13 种全球语言及专属清晰字体。",
+            "带有国旗图标与自动设备语言检测的首次启动语言选择（未支持时默认英文）。",
+            "透明的隐私政策确认页以及每次更新后的新内容速览。",
+            "全部 5 款游戏实现零语言混杂，提示、横幅与比分完全同步。"
+          ],
+          v121: [
+            "每张棋桌后方加入生动的文化庭院背景。",
+            "以带涟漪光环的精致金色指引箭头取代原本厚重的 3D 箭头。",
+            "每次投掷贝壳、木棍或玉米粒后，托盘旁呈现星芒动画结果提示。",
+            "每枚棋子顶部新增轻轻飘动的队伍编号小旗。"
+          ],
+          v120: [
+            "为全部 5 款传统游戏新增图文并茂的文化历史介绍弹窗。",
+            "可随时开关的 4 步交互式教学向导，含棋盘预览。"
+          ],
+          v111: [
+            "按发布渠道自动检测版本，并提供一键前往 Google Play 更新的提示。"
+          ],
+          v110: [
+            "移动优先自适应布局，完美适配竖屏、横屏与折叠屏设备。",
+            "四种对战模式：智能机器人、随机联机、同机轮流与双人对面桌面模式。"
+          ],
+          v100: [
+            "首个 Google Play 内部测试版本上线，收录 5 款经典传统桌游。"
+          ]
+        }
+      },
+      pt: {
+        portal: "← Portal Folk Games",
+        title: "Folk Games: World Board Hub — Notas da versão",
+        badge: "MAIS RECENTE · v1.3.0",
+        links: ["Privacidade", "Termos"],
+        releases: {
+          v130: [
+            "Suporte completo a 13 idiomas globais com fontes nítidas dedicadas.",
+            "Seletor de idioma inicial com bandeiras e detecção automática do dispositivo (inglês como padrão).",
+            "Etapa clara de consentimento de privacidade e resumo das novidades após cada atualização.",
+            "Zero vazamento de idioma nos 5 jogos: avisos, dicas e placares seguem o idioma escolhido."
+          ],
+          v121: [
+            "Cenários vivos de pátios culturais atrás de cada mesa de jogo.",
+            "Ponteiro guia dourado nítido com anéis pulsantes no lugar das setas 3D pesadas.",
+            "Destaque estrelado animado ao lado da bandeja após cada arremesso de búzios, varetas ou milho.",
+            "Bandeirolas numeradas de cada equipe balançando suavemente sobre as peças ativas."
+          ],
+          v120: [
+            "Janela ilustrada sobre a história e herança cultural dos 5 jogos populares.",
+            "Guia interativo de 4 etapas com prévia no tabuleiro, que pode ser ativado ou ocultado."
+          ],
+          v111: [
+            "Controle automático de versão por canal com aviso de atualização em um toque no Google Play."
+          ],
+          v110: [
+            "Layout móvel adaptável para telas verticais, horizontais e dobráveis.",
+            "Quatro modos de jogo: Bot inteligente, Online aleatório, Passe e jogue e Mesa 2J."
+          ],
+          v100: [
+            "Lançamento inicial no teste interno do Google Play com 5 jogos de tabuleiro tradicionais."
+          ]
+        }
+      },
+      id: {
+        portal: "← Portal Folk Games",
+        title: "Folk Games: World Board Hub — Catatan Rilis",
+        badge: "TERBARU · v1.3.0",
+        links: ["Privasi", "Ketentuan"],
+        releases: {
+          v130: [
+            "Dukungan penuh 13 bahasa global dengan font jernih khusus.",
+            "Pemilih bahasa awal dengan bendera negara dan deteksi otomatis perangkat (cadangan Bahasa Inggris).",
+            "Persetujuan privasi yang jelas serta ringkasan fitur baru setiap pembaruan.",
+            "Nol kebocoran bahasa di seluruh 5 permainan: spanduk, petunjuk, dan skor mengikuti bahasa pilihan."
+          ],
+          v121: [
+            "Latar halaman budaya yang hidup di belakang setiap meja permainan.",
+            "Penunjuk emas tajam dengan cincin berdenyut menggantikan panah 3D kaku.",
+            "Efek bintang hasil lemparan di samping baki setiap melempar kerang, batang, atau jagung.",
+            "Panji tim bernomor yang berkibar lembut di atas setiap bidak aktif."
+          ],
+          v120: [
+            "Pengantar sejarah budaya bergambar untuk seluruh 5 permainan rakyat.",
+            "Panduan interaktif 4 langkah dengan pratinjau papan yang bisa diaktifkan atau dimatikan."
+          ],
+          v111: [
+            "Pelacakan versi otomatis per kanal dan pemberitahuan pembaruan sekali ketuk ke Google Play."
+          ],
+          v110: [
+            "Tata letak adaptif mobile untuk layar potret, lanskap, dan lipat.",
+            "Empat mode bermain: Bot Cerdas, Online Acak, Pass & Play, dan Meja 2P."
+          ],
+          v100: [
+            "Rilis uji internal Google Play perdana dengan 5 permainan papan tradisional autentik."
+          ]
+        }
+      },
+      fr: {
+        portal: "← Portail Folk Games",
+        title: "Folk Games: World Board Hub — Notes de version",
+        badge: "DERNIÈRE · v1.3.0",
+        links: ["Confidentialité", "Conditions"],
+        releases: {
+          v130: [
+            "Prise en charge complète de 13 langues mondiales avec polices dédiées nettes.",
+            "Sélecteur de langue initial avec drapeaux et détection automatique (anglais par défaut).",
+            "Validation transparente de la confidentialité et aperçu des nouveautés après chaque mise à jour.",
+            "Zéro mélange de langues dans les 5 jeux : bandeaux, indices et scores suivent votre langue."
+          ],
+          v121: [
+            "Décors vivants de cours culturelles derrière chaque table de jeu.",
+            "Pointeur doré net avec anneaux ondulants remplaçant les flèches 3D massives.",
+            "Effet étoilé animé près du plateau après chaque lancer de cauris, bâtons ou maïs.",
+            "Fanions numérotés d'équipe flottant doucement au-dessus de chaque pion actif."
+          ],
+          v120: [
+            "Écran d'introduction illustré sur l'histoire et le patrimoine des 5 jeux traditionnels.",
+            "Coach interactif en 4 étapes désactivable avec aperçus directement sur le plateau."
+          ],
+          v111: [
+            "Suivi automatique des versions par canal et alerte de mise à jour Google Play en un geste."
+          ],
+          v110: [
+            "Interface mobile adaptative pour formats portrait, paysage et pliables.",
+            "Quatre modes : Bot intelligent, En ligne aléatoire, Passe et joue et Table 2J."
+          ],
+          v100: [
+            "Première version de test interne Google Play avec 5 jeux de société traditionnels."
+          ]
+        }
+      },
+      ru: {
+        portal: "← Портал Folk Games",
+        title: "Folk Games: World Board Hub — Примечания к выпуску",
+        badge: "НОВЫЙ · v1.3.0",
+        links: ["Конфиденциальность", "Условия"],
+        releases: {
+          v130: [
+            "Полная поддержка 13 мировых языков с чёткими фирменными шрифтами.",
+            "Экран выбора языка с флагами и автоопределением языка устройства (английский по умолчанию).",
+            "Понятный экран согласия с политикой конфиденциальности и обзор новинок после каждого обновления.",
+            "Никакого смешения языков во всех 5 играх: баннеры, подсказки и счёт полностью переведены."
+          ],
+          v121: [
+            "Живые культурные дворики позади каждого игрового стола.",
+            "Чёткий золотой указатель с пульсирующими кольцами вместо громоздких 3D-стрелок.",
+            "Анимированная вспышка результата рядом с лотком после каждого броска ракушек, палочек или зёрен.",
+            "Плавно покачивающиеся номерные флажки команд над каждой активной фишкой."
+          ],
+          v120: [
+            "Иллюстрированное окно исторического наследия для всех 5 народных игр.",
+            "Отключаемый интерактивный гид из 4 шагов с подсказками прямо на доске."
+          ],
+          v111: [
+            "Автоматическое отслеживание версий по каналу и обновление в Google Play одним нажатием."
+          ],
+          v110: [
+            "Адаптивный мобильный интерфейс для портретного, альбомного и складного режимов.",
+            "Четыре режима игры: Умный бот, Случайный онлайн, На одном экране и Настольный 2И."
+          ],
+          v100: [
+            "Первый релиз внутреннего тестирования Google Play с 5 традиционными настольными играми."
+          ]
+        }
+      },
+      ko: {
+        portal: "← Folk Games 포털",
+        title: "Folk Games: World Board Hub — 업데이트 노트",
+        badge: "최신 · v1.3.0",
+        links: ["개인정보", "약관"],
+        releases: {
+          v130: [
+            "13개 글로벌 언어와 전용 선명한 폰트 완벽 지원.",
+            "국기 아이콘과 기기 언어 자동 감지가 포함된 첫 실행 언어 선택 화면(미지원 시 영어 기본값).",
+            "투명한 개인정보 동의 및 업데이트 후 새 소식 안내 모달.",
+            "5개 게임 전체에서 배너, 힌트, 점수, 알림의 언어 혼재 완벽 제거."
+          ],
+          v121: [
+            "모든 게임 테이블 뒤로 살아 있는 전통 마당 배경을 적용했습니다.",
+            "투박한 3D 화살표 대신 파동 고리가 퍼지는 선명한 황금 안내 화살표를 추가했습니다.",
+            "조개껍데기, 윷가락, 옥수수 투척마다 트레이 옆에 생동감 있는 별빛 결과 표시가 나타납니다.",
+            "활성화된 모든 말 위에 부드럽게 흔들리는 팀 번호 깃발을 표시합니다."
+          ],
+          v120: [
+            "5개 전통 민속 게임 모두에 일러스트 역사·문화 소개 창을 추가했습니다.",
+            "보드 미리보기가 포함된 4단계 인터랙티브 코치 가이드를 켜고 끌 수 있습니다."
+          ],
+          v111: [
+            "배포 채널별 자동 버전 추적 및 원탭 Google Play 업데이트 알림을 지원합니다."
+          ],
+          v110: [
+            "세로·가로·폴더블 화면에 자동 대응하는 모바일 우선 반응형 레이아웃.",
+            "4가지 대전 모드: 스마트 봇, 랜덤 온라인, 패스 앤 플레이, 마주 보는 2인 테이블."
+          ],
+          v100: [
+            "5가지 정통 민속 보드게임과 함께 첫 Google Play 내부 테스트 버전 출시."
+          ]
+        }
+      },
+      ja: {
+        portal: "← Folk Games ポータル",
+        title: "Folk Games: World Board Hub — リリースノート",
+        badge: "最新 · v1.3.0",
+        links: ["プライバシー", "規約"],
+        releases: {
+          v130: [
+            "13言語と各文字体系専用の高精細フォントに完全対応。",
+            "国旗付き・端末言語自動検出の初回言語選択画面（非対応言語は英語を既定選択）。",
+            "分かりやすいプライバシー同意画面とアップデート後の新機能紹介。",
+            "全5ゲームで通知・ヒント・スコア・バナーの言語混在をゼロ化。"
+          ],
+          v121: [
+            "すべてのゲームテーブルの背景に生き生きとした伝統的な中庭シーンを配置。",
+            "無骨な3D矢印を廃止し、波紋リングが広がる洗練された黄金ガイド矢印に変更。",
+            "貝殻・棒・トウモロコシを投げるたびにトレイ横へスターバースト結果演出を表示。",
+            "各アクティブな駒の上にやさしく揺れる番号入りチームフラッグを追加。"
+          ],
+          v120: [
+            "全5種類の伝統ボードゲームにイラスト付き歴史・文化紹介モーダルを実装。",
+            "盤面プレビュー付きでオン・オフ可能な4ステップ対話型コーチガイド。"
+          ],
+          v111: [
+            "配信チャネル別の自動バージョン確認とワンタップの Google Play 更新案内。"
+          ],
+          v110: [
+            "縦画面・横画面・折りたたみ端末に最適化されたモバイルファーストUI。",
+            "4つの対戦モード：スマートボット、ランダムオンライン、パス＆プレイ、対面2Pテーブル。"
+          ],
+          v100: [
+            "5つの本格伝統ボードゲームを収録した Google Play 内部テスト初回リリース。"
+          ]
+        }
+      },
+      de: {
+        portal: "← Folk Games Portal",
+        title: "Folk Games: World Board Hub — Versionshinweise",
+        badge: "AKTUELL · v1.3.0",
+        links: ["Datenschutz", "AGB"],
+        releases: {
+          v130: [
+            "Volle Unterstützung für 13 Weltsprachen mit gestochen scharfen Schriften.",
+            "Ersteinrichtungs-Sprachauswahl mit Flaggen und automatischer Geräteerkennung (Englisch als Standard).",
+            "Klare Datenschutz-Zustimmung und Übersicht aller Neuerungen nach jedem Update.",
+            "Keine Sprachvermischung in allen 5 Spielen: Banner, Hinweise und Punktestände folgen Ihrer Sprache."
+          ],
+          v121: [
+            "Lebendige kulturelle Innenhof-Hintergründe hinter jedem Spieltisch.",
+            "Gestochen scharfer goldener Hinweis-Zeiger mit pulsierenden Ringen statt klobiger 3D-Pfeile.",
+            "Animierte Stern-Einblendung neben der Schale nach jedem Muschel-, Stab- oder Maiswurf.",
+            "Sanft wehende nummerierte Team-Wimpel über jeder aktiven Spielfigur."
+          ],
+          v120: [
+            "Illustriertes Kultur- und Geschichtsfenster für alle 5 traditionellen Spiele.",
+            "Umschaltbare interaktive 4-Schritte-Anleitung mit Vorschau direkt auf dem Spielfeld."
+          ],
+          v111: [
+            "Automatische kanalspezifische Versionsprüfung und Google-Play-Update per Fingertipp."
+          ],
+          v110: [
+            "Mobiles, anpassungsfähiges Layout für Hochformat, Querformat und faltbare Bildschirme.",
+            "Vier Spielmodi: Smarter Bot, Zufälliges Online-Match, Pass & Play und Tischmodus 2P."
+          ],
+          v100: [
+            "Erste interne Testversion bei Google Play mit 5 authentischen traditionellen Brettspielen."
+          ]
+        }
+      }
     };
 
     const tabsEl = document.getElementById("langTabs");
@@ -225,16 +629,24 @@
 
     function render(code) {
       const meta = LANGS.find(l => l.code === code) || LANGS[1];
-      const d = V130[meta.code] || V130.en;
+      const d = DATA[meta.code] || DATA.en;
       document.documentElement.lang = meta.code;
       document.documentElement.dir = meta.rtl ? "rtl" : "ltr";
       rootEl.dir = meta.rtl ? "rtl" : "ltr";
+      document.getElementById("portalLink").textContent = d.portal;
       document.getElementById("pageTitle").textContent = d.title;
-      document.getElementById("latestArea").innerHTML = `
-        <div class="version-card latest" id="v130">
-          <div class="version-head"><span class="ver">v1.3.0</span><span class="pill">${d.badge}</span></div>
-          <ul>${d.items.map(x => `<li>${x}</li>`).join("")}</ul>
+
+      document.getElementById("releasesArea").innerHTML = VERSIONS.map(v => {
+        const items = (d.releases[v.id] || DATA.en.releases[v.id]).map(x => `<li>${x}</li>`).join("");
+        const right = v.latest
+          ? `<span class="pill">${d.badge}</span>`
+          : `<span class="date">${v.date}</span>`;
+        return `<div class="version-card${v.latest ? " latest" : ""}" id="${v.id}">
+          <div class="version-head"><span class="ver">${v.label}</span>${right}</div>
+          <ul>${items}</ul>
         </div>`;
+      }).join("");
+
       document.getElementById("privLink").textContent = d.links[0];
       document.getElementById("privLink").href = `/folk-games/privacy-policy.html?lang=${meta.code}`;
       document.getElementById("termsLink").textContent = d.links[1];
