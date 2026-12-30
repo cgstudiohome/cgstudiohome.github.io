@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Folk Games: World Board Hub (com.cgstudiohome.folkgames) Official Release Notes / Sürüm Notları / سجل التحديثات — CG Studio Home.">
+  <meta name="description" content="Folk Games: World Board Hub (com.cgstudiohome.folkgames) Official Release Notes in 13 languages — CG Studio Home.">
   <meta name="google-adsense-account" content="ca-pub-1366538011855586">
   <link rel="canonical" href="https://cgstudiohome.com/folk-games/release-notes.html">
   <link rel="icon" type="image/png" href="/folk-games/assets/icon.png">
-  <title>Folk Games: World Board Hub — Sürüm Notları | Release Notes</title>
+  <title>Folk Games: World Board Hub — Release Notes</title>
   <!-- Unified GA4 Tag (cgstudiohome.com) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-7ER5HLQSNZ"></script>
   <script>
@@ -18,369 +18,249 @@
   </script>
   <style>
     :root {
-      --bg: #0c0e18;
-      --card: #16192a;
-      --entry: #1e2238;
+      --bg: #0c0a08;
+      --card: #18130e;
+      --entry: #211a13;
       --accent: #e5b84b;
-      --teal: #34d399;
-      --text: #edf1f8;
-      --muted: #9aa4bc;
+      --emerald: #10b981;
+      --text: #f3ede2;
+      --muted: #b5a792;
       --border: rgba(229, 184, 75, 0.28);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', Tahoma, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #222748 0%, var(--bg) 68%);
+      font-family: 'Noto Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #2d2114 0%, var(--bg) 68%);
       color: var(--text);
       line-height: 1.7;
       padding: 28px 14px 48px;
     }
     .container {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 34px 30px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62);
     }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding-bottom: 18px;
-      margin-bottom: 22px;
-    }
-    .brand {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1.6px;
-      color: var(--teal);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    h1 { font-size: 25px; color: var(--accent); line-height: 1.25; }
-    .lang-tabs { display: flex; gap: 6px; }
-    .tab-btn {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .tab-btn.active {
-      background: linear-gradient(135deg, #f3ce6f, #c9962c);
-      color: #16130a;
-      border-color: transparent;
-    }
-    .release-card {
-      background: var(--entry);
-      border: 1px solid rgba(229, 184, 75, 0.25);
-      border-radius: 14px;
-      padding: 20px 22px;
-      margin-bottom: 18px;
-    }
-    .release-head {
+    .studio-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+    .studio-bar a { color: var(--emerald); font-weight: 700; text-decoration: none; }
+    .studio-bar a:hover { text-decoration: underline; }
+    h1 { font-size: 26px; color: var(--accent); margin-bottom: 14px; line-height: 1.25; }
+    .lang-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #f3ce6f, #c9962c);
+      color: #161108;
+      border-color: transparent;
+    }
+    .quick-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .quick-nav a {
+      background: rgba(229, 184, 75, 0.12);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .version-card {
+      background: var(--entry);
+      border: 1px solid rgba(229, 184, 75, 0.24);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .version-card.latest {
+      border: 1.5px solid var(--emerald);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.18);
+    }
+    .version-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
     }
     .ver { font-size: 20px; font-weight: 800; color: var(--accent); }
     .pill {
       display: inline-block;
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(52, 211, 153, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: var(--teal);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
     }
-    p, li { font-size: 14.5px; margin-bottom: 8px; }
-    ul { padding-left: 22px; }
-    [dir="rtl"] ul { padding-left: 0; padding-right: 22px; }
-    a { color: #67e8f9; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    code {
-      background: rgba(255, 255, 255, 0.08);
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-size: 13px;
-    }
-    .lang-panel { display: none; }
-    .lang-panel.active { display: block; }
-    footer {
+    ul { padding-inline-start: 20px; }
+    li { margin-bottom: 7px; font-size: 14.5px; }
+    .footer {
       margin-top: 26px;
       padding-top: 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--muted);
       font-size: 13px;
+      color: var(--muted);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
     }
+    .footer a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 600px) { .container { padding: 22px 18px; } h1 { font-size: 22px; } }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header class="header">
-      <div>
-        <div class="brand">CG Studio Home · Folk Games Changelog</div>
-        <h1 id="page-title">Folk Games: World Board Hub — Sürüm Notları</h1>
-      </div>
-      <div class="lang-tabs">
-        <button class="tab-btn active" onclick="setLang('tr', this)">TR</button>
-        <button class="tab-btn" onclick="setLang('en', this)">EN</button>
-        <button class="tab-btn" onclick="setLang('ar', this)">AR</button>
-      </div>
-    </header>
-
-    <!-- TR -->
-    <section id="panel-tr" class="lang-panel active" lang="tr" dir="ltr">
-      <article class="release-card">
-        <div class="release-head">
-          <span class="ver">v1.2.1 (versionCode 5)</span>
-          <span class="pill">Dahili Test · 30 Aralık 2026</span>
-        </div>
-        <p><strong>Canlı Kültürel Avlu Sahneleri, Numaralı Piyon Flamaları &amp; Atış Sonuç Patlaması:</strong> Rehberde beğenilen müze illüstrasyonları artık canlı oyun masasını çevreliyor!</p>
-        <ul>
-          <li><strong>Canlı Kültürel Arka Plan Sahneleri:</strong> Her oyun kendi avlusunda (Şam avlusu, Maya tapınağı, Kore Hanok bahçesi, Jaipur sarayı, Batı Afrika avlusu) kesilmeden ve gerilmeden oynanır.</li>
-          <li><strong>Sallanan Numaralı Piyon Flamaları:</strong> Barjis/Peçiç, Puluc, Yut Nori ve Ashta Chamma taşlarının üzerinde rüzgârda hafifçe sallanan takım renkli numaralı (<code>1..4</code> / <code>1..5</code>) flamalar yer alır.</li>
-          <li><strong>Canlı Atış Sonuç Patlaması:</strong> Deniz kabuğu, mısır tanesi veya yut çubuğu düştüğünde tepsinin hemen yanında dönen altın ışın patlaması ve sonuç kartı (ör. <code>+2 · 2/6 Açık</code>) canlı belirip yumuşakça kaybolur.</li>
-          <li><strong>Keskin Altın Yön Oku &amp; Dalga Halkası:</strong> Eski küp ok yerine koyu kenarlı net altın aşağı yön oku ve çift genişleyen altın halka eklendi.</li>
-        </ul>
-      </article>
-      <article class="release-card">
-        <div class="release-head">
-          <span class="ver">v1.2.0 (versionCode 4)</span>
-          <span class="pill">Dahili Test · 29 Aralık 2026</span>
-        </div>
-        <p><strong>Kültürel Hikaye Kartları &amp; Etkileşimli Oyun Anlatıcısı:</strong> 5 geleneksel oyunun tamamına müze kalitesinde resimli tarihçe ve canlı yönlendirici eklendi.</p>
-        <ul>
-          <li><strong>5 Oyuna Özel Resimli Tarihçe &amp; Kural Kartı:</strong> Her oyuna ilk girişte (ve üstteki <code>?</code> butonundan) yöresi, tarihçesi, <strong>OYUNUN AMACI</strong> özeti ve 3 temel kural özel 16:9 illüstrasyonlarla sunulur.</li>
-          <li><strong>3B &amp; 2B Animasyonlu Etkileşimli Rehber:</strong> İlk maçlarda her oyuna özel anlatıcı balonu (<code>REHBER · 1/4</code>), tahta üzerinde parlayan 3B yön oku + hedef halka + akan yay animasyonu ve buton üstünde zıplayan 2B altın ok yol gösterir.</li>
-          <li><strong>Tam Kullanıcı Kontrolü:</strong> İstediğiniz an anlatıcıyı <strong>✕ Kapat</strong> ile gizleyebilir veya <strong>İlk girişte otomatik göster</strong> ayarını değiştirebilirsiniz.</li>
-          <li><strong>TR / EN / AR Yerelleştirme Genişletmesi:</strong> Tüm kültürel anlatılar ve rehber mesajlarıyla toplam 307 senkronize dil anahtarı.</li>
-        </ul>
-      </article>
-      <article class="release-card">
-        <div class="release-head">
-          <span class="ver">v1.1.1 (versionCode 3)</span>
-          <span class="pill">Dahili Test · 29 Aralık 2026</span>
-        </div>
-        <p><strong>Kanal Bazlı Otomatik Güncelleme &amp; Reklam Güvenliği:</strong> Marinext 2100 mimarisiyle birebir uyumlu kanal takibi ve tek dokunuşla Google Play güncelleme deneyimi eklendi.</p>
-        <ul>
-          <li><strong>Otomatik Kanal Bazlı Sürüm Kontrolü:</strong> Uygulama açılışında ve arka plandan dönüşte gerçek Android <code>versionCode</code> okunarak yalnızca kullanıcının bulunduğu kanal (<code>production</code> / <code>beta</code> / <code>alpha</code> / <code>internal</code>) kontrol edilir.</li>
-          <li><strong>Tek Dokunuşla Güncelleme Penceresi:</strong> Yeni sürüm bulunduğunda TR/EN/AR <strong>Yeni Güncelleme Hazır</strong> penceresi açılır; <strong>Şimdi Güncelle</strong> butonu doğrudan Google Play Store uygulamasını açar.</li>
-          <li><strong>Ön-Yayın AdMob Koruması &amp; Remote Config:</strong> Test kanallarında otomatik Google test reklamları kullanılır; reklam sıklığı, bekleme süresi ve duyuru şeridi uzaktan yönetilir.</li>
-          <li><strong>Test Kanal Değiştirici:</strong> Alt sürüm yazısına 3 saniyede 5 kez dokunarak kanallar arasında hızlı geçiş yapılabilir (<code>OTO / INTERNAL / ALPHA / PRODUCTION</code>).</li>
-        </ul>
-      </article>
-      <article class="release-card">
-        <div class="release-head">
-          <span class="ver">v1.1.0 (versionCode 2)</span>
-          <span class="pill">Dahili Test · 29 Aralık 2026</span>
-        </div>
-        <p><strong>Mobil Uyumluluk, 3B Otomatik Kamera &amp; Karşılıklı Masa 2P Güncellemesi:</strong> Samsung Galaxy Note 20 Ultra (`21.5:9`) gerçek cihaz testi sonrası tüm yerleşim ve görseller yenilendi.</p>
-        <ul>
-          <li><strong>Otomatik 3B Kamera &amp; Dikey/Yatay Uyum:</strong> Her tahta dikey, yatay ve katlanabilir ekranlarda HUD'lar arasında kırpmadan tam sığdırılıyor; dikeyde zar tepsisi tahtanın altına alınıyor, pinch-zoom ve <code>Ortala</code> butonu eklendi.</li>
-          <li><strong>4 Maç Başlatma Modu:</strong> Bota Karşı, Rastgele Online (anında bot yedeğiyle), Yan Yana 2P (isteğe bağlı 180° döndürme) ve <strong>Karşılıklı Masa 2P</strong> (alt 0° + üst 180° oyuncu paneli).</li>
-          <li><strong>Android Görsel &amp; Metin Düzeltmeleri:</strong> Siyah mum alevi kutuları tamamen kaldırıldı; <code>hud_oware_prompt</code> eklendi; mobil butonlardan <code>(Space)</code> metni temizlendi; Oware çukur sayıları tam merkezine kilitlendi.</li>
-          <li><strong>Uygulama İçi Portal Bağlantıları:</strong> Gizlilik Politikası, Veri Silme ve otomatik <code>version.json</code> güncelleme kontrolü eklendi.</li>
-        </ul>
-      </article>
-      <article class="release-card">
-        <div class="release-head">
-          <span class="ver">v1.0.0 (versionCode 1)</span>
-          <span class="pill">Dahili Test · 29 Aralık 2026</span>
-        </div>
-        <p><strong>İlk Resmi Dahili Test Sürümü:</strong> Beş köklü geleneksel masa oyununu tek çatıda, sıcak 2.5D URP + SSAO masa salonu atmosferiyle Android'e taşıdık.</p>
-        <ul>
-          <li><strong>Barjis / Peçiç / Pachisi:</strong> Şam, Levant, Peçiç ve klasik Pachisi yöresel matları, 6 deniz kabuğu fiziği, Hal (+1) bonusu ve güvenli X kaleleri.</li>
-          <li><strong>Maya Puluc (Bul):</strong> Belize 9 ve Q'eqchi' 14 şeritli tahtalar, 4 mısır tanesi, esir kulesi kurma ve ters yön kurtarma mekaniği.</li>
-          <li><strong>Kore Yut Nori:</strong> Dairesel ve kare Hanji tahtaları, 4 huş çubuğu, Back-Do hamlesi ve köşe kısayolları.</li>
-          <li><strong>Ashta Chamma &amp; Chowka Bhara:</strong> 5×5 ve 7×7 ızgara seçenekleri, iç-halka güvenli kaleler ve spiral yarış.</li>
-          <li><strong>Oware / Ayo Olopon:</strong> Gana maun ve Yoruba oyulmuş ahşap tahtalarında zarsız saf tohum dağıtım stratejisi.</li>
-          <li><strong>Canlı Dil Desteği (TR / EN / AR):</strong> Bağlı sağdan sola Arapça metin işleyici dahil anında dil değiştirme (216 anahtar).</li>
-          <li><strong>Altyapı &amp; Uyum:</strong> İmzalı IL2CPP ARM64+ARMv7 <code>.aab</code> paketi, Firebase Analytics/Crashlytics/Remote Config ve Google AdMob entegrasyonu.</li>
-        </ul>
-      </article>
-    </section>
-
-    <!-- EN -->
-    <section id="panel-en" class="lang-panel" lang="en" dir="ltr">
-      <article class="release-card">
-        <div class="release-head">
-          <span class="ver">v1.2.1 (versionCode 5)</span>
-          <span class="pill">Internal Testing · December 30, 2026</span>
-        </div>
-        <p><strong>Live Cultural Courtyard Backdrops, Numbered Pawn Pennants &amp; Throw Starburst:</strong> The beloved heritage scenes now frame every live tabletop match!</p>
-        <ul>
-          <li><strong>Live Heritage Courtyards:</strong> Each fitted wooden game table now sits inside its matching sunlit courtyard artwork with zero stretching across Portrait, Foldable, and Landscape.</li>
-          <li><strong>Gently Swaying Numbered Pennants:</strong> Team-colored swallowtail flags numbered <code>1..4</code> / <code>1..5</code> (and stack counts) sway above active pawns across Barjis, Puluc, Yut Nori, and Ashta Chamma.</li>
-          <li><strong>Explosive Throw Result Burst:</strong> Spinning golden/emerald radial starburst callouts pop right beside the throw tray with sparkle particles and clear face counts (e.g. <code>+2 · 2/6 Open</code>).</li>
-          <li><strong>Crisp Golden Pointer Arrow &amp; Ripple Rings:</strong> Replaced the blocky 3D cube pointer with a sharp dark-outlined golden arrow and twin expanding ripple rings.</li>
-        </ul>
-      </article>
-      <article class="release-card">
-        <div class="release-head">
-          <span class="ver">v1.2.0 (versionCode 4)</span>
-          <span class="pill">Internal Testing · December 29, 2026</span>
-        </div>
-        <p><strong>Illustrated Cultural Heritage Cards &amp; Interactive Animated Coach:</strong> Every game now opens with bespoke storybook heritage art and a live visual guide.</p>
-        <ul>
-          <li><strong>5 Bespoke Illustrated Origin &amp; Rules Modals:</strong> Opens on first visit (and anytime via the <code>?</code> button) with custom 16:9 art, era/region badge, concise story, highlighted objective, and 3 core rules.</li>
-          <li><strong>Animated 3D/2D Interactive Coach:</strong> Game-specific narrator bubble (<code>COACH · 1/4</code>), glowing 3D floating arrow + source/target halos + flowing arc beads on the board, and a bouncing 2D pointer over the recommended button.</li>
-          <li><strong>Toggleable Anytime:</strong> Dismiss the narrator with <strong>✕ Hide</strong> or switch auto-show on/off directly inside the heritage card.</li>
-          <li><strong>Expanded TR / EN / AR Localization:</strong> 307 synchronized localization keys covering all cultural stories and coach tips.</li>
-        </ul>
-      </article>
-      <article class="release-card">
-        <div class="release-head">
-          <span class="ver">v1.1.1 (versionCode 3)</span>
-          <span class="pill">Internal Testing · December 29, 2026</span>
-        </div>
-        <p><strong>Channel-Aware Auto-Update Prompt &amp; Pre-Release Ad Safety:</strong> Full Marinext 2100-parity channel tracking with native one-tap Google Play Store updates.</p>
-        <ul>
-          <li><strong>Automated Channel Version Check:</strong> Reads real Android <code>versionCode</code> on startup and foreground resume and checks only the player's active track (<code>production</code> / <code>beta</code> / <code>alpha</code> / <code>internal</code>).</li>
-          <li><strong>One-Tap Native Play Store Update Modal:</strong> Displays a localized TR/EN/AR <strong>Update Available</strong> modal whose <strong>Update Now</strong> button launches Google Play Store directly (<code>market://</code>).</li>
-          <li><strong>Pre-Release AdMob Guard &amp; Live Remote Config:</strong> Automatically enforces Google test ad units on non-production tracks and applies live ad-pacing and announcement settings.</li>
-          <li><strong>QA Track Switcher:</strong> Tap the footer version label 5 times within 3 seconds to cycle channels (<code>AUTO / INTERNAL / ALPHA / PRODUCTION</code>).</li>
-        </ul>
-      </article>
-      <article class="release-card">
-        <div class="release-head">
-          <span class="ver">v1.1.0 (versionCode 2)</span>
-          <span class="pill">Internal Testing · December 29, 2026</span>
-        </div>
-        <p><strong>Mobile-First Adaptive UI, Auto-Fit Camera &amp; Tabletop 2P Update:</strong> Built directly from real Samsung Galaxy Note 20 Ultra (`21.5:9`) field testing.</p>
-        <ul>
-          <li><strong>Auto-Fit 3D Camera &amp; Orientation Reflow:</strong> Every board fits cleanly between top/bottom SafeArea HUD bars in Portrait, Foldable, and Landscape; ThrowTray moves below square boards in Portrait; pinch-zoom and <code>Center</code> button added.</li>
-          <li><strong>4 Match Start Modes:</strong> vs Bot, Random Online (with instant Bot fallback), Pass &amp; Play (optional 180° flip), and <strong>Face-to-Face Tabletop 2P</strong> (bottom 0° + top 180° split docks).</li>
-          <li><strong>Android Visual &amp; Localization Fixes:</strong> Eliminated black candle-flame boxes; fixed missing <code>hud_oware_prompt</code>; removed desktop <code>(Space)</code> hints; locked Oware pit counters directly onto each pit.</li>
-          <li><strong>In-App Portal Integration:</strong> Added Privacy Policy, Data Deletion links, and live <code>version.json</code> update check.</li>
-        </ul>
-      </article>
-      <article class="release-card">
-        <div class="release-head">
-          <span class="ver">v1.0.0 (versionCode 1)</span>
-          <span class="pill">Internal Testing · December 29, 2026</span>
-        </div>
-        <p><strong>Initial Internal Testing Release:</strong> Five authentic traditional world board games brought together in one sunlit 2.5D URP + SSAO Android salon.</p>
-        <ul>
-          <li><strong>Barjis / Peçiç / Pachisi:</strong> Damascus, Levant, Peçiç, and classic Pachisi boards with 6 cowry shells, Khal (+1), and safe X castles.</li>
-          <li><strong>Maya Puluc (Bul):</strong> Belize 9-slab and Q'eqchi' 14-slab boards, 4 corn kernels, prisoner stacking towers, and rescue reversals.</li>
-          <li><strong>Korean Yut Nori:</strong> Circular and square Hanji boards, 4 birch sticks, Back-Do reversals, and corner shortcuts.</li>
-          <li><strong>Ashta Chamma &amp; Chowka Bhara:</strong> Switchable 5×5 and 7×7 grids with inner-ring safe castles and spiral races.</li>
-          <li><strong>Oware / Ayo Olopon:</strong> Pure no-dice sowing strategy on Ghana mahogany and Yoruba boards.</li>
-          <li><strong>Live Localization (TR / EN / AR):</strong> Instant switching including shaped right-to-left Arabic rendering (216 keys).</li>
-          <li><strong>Release Platform:</strong> Signed IL2CPP ARM64+ARMv7 <code>.aab</code> bundle with Firebase Analytics/Crashlytics/Remote Config and Google AdMob.</li>
-        </ul>
-      </article>
-    </section>
-
-    <!-- AR -->
-    <section id="panel-ar" class="lang-panel" lang="ar" dir="rtl">
-      <article class="release-card">
-        <div class="release-head">
-          <span class="ver">v1.2.1 (versionCode 5)</span>
-          <span class="pill">اختبار داخلي · 30 ديسمبر 2026</span>
-        </div>
-        <p><strong>خلفيات تراثية حية وأعلام مرقمة للقطع وانفجار نتيجة الرمي:</strong> مشاهد التراث الفنية تحيط الآن بطاولة اللعب المباشرة في جميع الألعاب الخمس!</p>
-        <ul>
-          <li><strong>خلفيات ساحات تراثية حية:</strong> كل طاولة لعب تظهر داخل فناء ثقافي مضاء بالشمس بدون أي تشويه في الوضع العمودي والأفقي.</li>
-          <li><strong>أعلام مرقمة تتمايل بلطف:</strong> تظهر أعلام مرقمة (<code>1..4</code> / <code>1..5</code>) بألوان الفريق فوق كل قطعة نشطة.</li>
-          <li><strong>انفجار نتيجة الرمي:</strong> بطاقة دائرية متوهجة تدور بجانب صينية الرمي وتعرض النتيجة بوضوح ثم تتلاشى بسلاسة.</li>
-          <li><strong>سهم ذهبي واضح وحلقات متموجة:</strong> استبدال السهم القديم بسهم ذهبي واضح بإطار داكن وحلقتين متسعتين.</li>
-        </ul>
-      </article>
-      <article class="release-card">
-        <div class="release-head">
-          <span class="ver">v1.2.0 (versionCode 4)</span>
-          <span class="pill">اختبار داخلي · 29 ديسمبر 2026</span>
-        </div>
-        <p><strong>بطاقات التراث المصورة والمرشد التفاعلي المتحرك:</strong> جميع الألعاب الخمس تضم الآن قصة تاريخية مصورة ومرشداً تفاعلياً حياً.</p>
-        <ul>
-          <li><strong>5 لوحات تراثية فنية مخصصة:</strong> تظهر عند أول دخول (أو عبر زر <code>?</code>) مع المنطقة والحقبة وهدف اللعبة و3 قواعد أساسية.</li>
-          <li><strong>مرشد تفاعلي متحرك ثلاثي وثنائي الأبعاد:</strong> فقاعة إرشاد مخصصة لكل لعبة مع سهم ذهبي ثلاثي الأبعاد وقوس مضيء وسهم يرتد فوق الزر المقترح.</li>
-          <li><strong>تحكم كامل للمستخدم:</strong> يمكنك إخفاء المرشد بزر <strong>إخفاء ✕</strong> أو التحكم في العرض التلقائي في أي وقت.</li>
-        </ul>
-      </article>
-      <article class="release-card">
-        <div class="release-head">
-          <span class="ver">v1.1.1 (versionCode 3)</span>
-          <span class="pill">اختبار داخلي · 29 ديسمبر 2026</span>
-        </div>
-        <p><strong>التحديث التلقائي حسب القناة وحماية الإعلانات:</strong> تتبع متكامل للإصدارات حسب القناة مع فتح متجر Google Play بلمسة واحدة.</p>
-        <ul>
-          <li><strong>فحص تلقائي حسب القناة:</strong> يقرأ رقم الإصدار الفعلي على أندرويد عند الفتح والعودة للواجهة ويتحقق من قناة المستخدم فقط (<code>production</code> / <code>beta</code> / <code>alpha</code> / <code>internal</code>).</li>
-          <li><strong>نافذة التحديث المباشر:</strong> تعرض نافذة <strong>تحديث جديد متاح</strong> ويفتح زر <strong>تحديث الآن</strong> متجر Google Play مباشرة.</li>
-          <li><strong>حماية AdMob قبل الإطلاق:</strong> يستخدم إعلانات Google التجريبية تلقائياً في قنوات الاختبار مع دعم الإعدادات عن بُعد.</li>
-        </ul>
-      </article>
-      <article class="release-card">
-        <div class="release-head">
-          <span class="ver">v1.1.0 (versionCode 2)</span>
-          <span class="pill">اختبار داخلي · 29 ديسمبر 2026</span>
-        </div>
-        <p><strong>تحديث التوافق مع الهواتف ووضع الطاولة 2P:</strong> تحسينات شاملة استناداً لاختبار جهاز Samsung Galaxy Note 20 Ultra.</p>
-        <ul>
-          <li><strong>ملاءمة الكاميرا ثلاثية الأبعاد تلقائياً:</strong> تظهر كل لوحة كاملة بدون قص في الوضع العمودي والأفقي مع دعم التكبير باللمس وزر التوسيط.</li>
-          <li><strong>4 أنماط بدء للمباراة:</strong> ضد الروبوت، أونلاين عشوائي، لعب متناوب، و<strong>مواجهة الطاولة وجهاً لوجه 2P</strong> (لوحة سفلية 0° وعلوية 180°).</li>
-          <li><strong>إصلاحات الرسوميات والترجمة:</strong> إزالة المربعات السوداء حول الشموع وإصلاح نصوص أواري ومحاذاة عدادات الحفر.</li>
-        </ul>
-      </article>
-      <article class="release-card">
-        <div class="release-head">
-          <span class="ver">v1.0.0 (versionCode 1)</span>
-          <span class="pill">اختبار داخلي · 29 ديسمبر 2026</span>
-        </div>
-        <p><strong>إصدار الاختبار الداخلي الأول:</strong> خمس ألعاب لوحية تراثية أصيلة في منصة واحدة برسوميات 2.5D URP + SSAO.</p>
-        <ul>
-          <li><strong>البرجيس / بيشيش / باتشيسي:</strong> لوحات الشام والمشرق وبيشيش وباتشيسي مع 6 ودعات ومكافأة الخال (+1).</li>
-          <li><strong>بولوك (المايا):</strong> لوحة بليز (9 خانات) وكيكشي (14 خانة) مع 4 حبات ذرة وأبراج الأسرى.</li>
-          <li><strong>يوت نوري الكورية:</strong> اللوحة الدائرية والمربعة و4 عصي خشبية وحركة باك-دو.</li>
-          <li><strong>أشتا تشاما وتشوكا بهارا:</strong> شبكة 5×5 و7×7 مع قلاع الأمان الداخلية.</li>
-          <li><strong>أواري / أيو أولوبون:</strong> استراتيجية نقية بلا نرد على ألواح خشب الماهوغاني الغاني وأيو اليوروبا.</li>
-          <li><strong>دعم اللغات الفوري (AR / TR / EN):</strong> أحرف عربية متصلة بالكامل من اليمين إلى اليسار.</li>
-        </ul>
-      </article>
-    </section>
-
-    <footer>
-      <span>© 2026 CG Studio Home · <a href="https://cgstudiohome.com/">cgstudiohome.com</a></span>
-      <span><a href="/folk-games/">Folk Games</a> · <a href="/folk-games/version.json">version.json</a> · <a href="/folk-games/privacy-policy.html">Privacy</a> · <a href="/folk-games/account-deletion.html">Account Deletion</a></span>
-    </footer>
-  </main>
-
+  <div class="container" id="docRoot">
+    <div class="studio-bar">
+      <a href="/folk-games/">← Folk Games Portal</a>
+      <a href="/">CG Studio Home</a>
+    </div>
+    <h1 id="pageTitle">Folk Games: World Board Hub — Release Notes</h1>
+    <div class="lang-tabs" id="langTabs"></div>
+    <div class="quick-nav">
+      <a href="#v130">v1.3.0</a>
+      <a href="#v121">v1.2.1</a>
+      <a href="#v120">v1.2.0</a>
+      <a href="#v111">v1.1.1</a>
+      <a href="#v110">v1.1.0</a>
+      <a href="#v100">v1.0.0</a>
+    </div>
+    <div id="latestArea"></div>
+    <div class="version-card" id="v121">
+      <div class="version-head"><span class="ver">v1.2.1</span><span style="color:var(--muted);font-size:13px">2026-12-30</span></div>
+      <ul>
+        <li>Live cultural courtyard backdrops behind every game table.</li>
+        <li>Crisp golden guide pointer with pulsing ripple rings, replacing blocky 3D arrows.</li>
+        <li>Animated starburst callouts beside the tray after every cowry, stick, or corn throw.</li>
+        <li>Gently swaying numbered team pennants atop every active pawn.</li>
+      </ul>
+    </div>
+    <div class="version-card" id="v120">
+      <div class="version-head"><span class="ver">v1.2.0</span><span style="color:var(--muted);font-size:13px">2026-12-29</span></div>
+      <ul>
+        <li>Illustrated historical heritage intro modal for all 5 folk games.</li>
+        <li>Toggleable 4-step interactive coach guide with board previews.</li>
+      </ul>
+    </div>
+    <div class="version-card" id="v111">
+      <div class="version-head"><span class="ver">v1.1.1</span><span style="color:var(--muted);font-size:13px">2026-12-29</span></div>
+      <ul>
+        <li>Automatic channel-aware version tracking and one-tap Google Play update prompts.</li>
+      </ul>
+    </div>
+    <div class="version-card" id="v110">
+      <div class="version-head"><span class="ver">v1.1.0</span><span style="color:var(--muted);font-size:13px">2026-12-28</span></div>
+      <ul>
+        <li>Mobile-first adaptive layouts for Portrait, Landscape, and Foldable displays.</li>
+        <li>Four match modes: Smart Bot, Random Online, Pass &amp; Play, and Tabletop 2P.</li>
+      </ul>
+    </div>
+    <div class="version-card" id="v100">
+      <div class="version-head"><span class="ver">v1.0.0</span><span style="color:var(--muted);font-size:13px">2026-12-27</span></div>
+      <ul>
+        <li>Initial Google Play Internal Testing release with 5 authentic folk board games.</li>
+      </ul>
+    </div>
+    <div class="footer">
+      <span>© 2026 CG Studio Home · <code>com.cgstudiohome.folkgames</code></span>
+      <span><a href="/folk-games/privacy-policy.html" id="privLink">Privacy</a> · <a href="/folk-games/terms.html" id="termsLink">Terms</a></span>
+    </div>
+  </div>
   <script>
-    const titles = {
-      tr: 'Folk Games: World Board Hub — Sürüm Notları',
-      en: 'Folk Games: World Board Hub — Release Notes',
-      ar: 'Folk Games: World Board Hub — سجل التحديثات'
+    const LANGS = [
+      { code: "tr", flag: "🇹🇷", label: "TR", rtl: false },
+      { code: "en", flag: "🇬🇧", label: "EN", rtl: false },
+      { code: "ar", flag: "🇸🇦", label: "AR", rtl: true },
+      { code: "es", flag: "🇪🇸", label: "ES", rtl: false },
+      { code: "hi", flag: "🇮🇳", label: "HI", rtl: false },
+      { code: "zh", flag: "🇨🇳", label: "ZH", rtl: false },
+      { code: "pt", flag: "🇧🇷", label: "PT", rtl: false },
+      { code: "id", flag: "🇮🇩", label: "ID", rtl: false },
+      { code: "fr", flag: "🇫🇷", label: "FR", rtl: false },
+      { code: "ru", flag: "🇷🇺", label: "RU", rtl: false },
+      { code: "ko", flag: "🇰🇷", label: "KO", rtl: false },
+      { code: "ja", flag: "🇯🇵", label: "JA", rtl: false },
+      { code: "de", flag: "🇩🇪", label: "DE", rtl: false }
+    ];
+
+    const V130 = {
+      tr: { title: "Folk Games: World Board Hub — Sürüm Notları", badge: "EN YENİ · v1.3.0", items: ["13 küresel dil desteği ve her alfabeye özel kristal netliğinde yazı tipleri (Türkçe, İngilizce, Arapça, İspanyolca, Hintçe, Çince, Portekizce, Endonezce, Fransızca, Rusça, Korece, Japonca, Almanca).", "Bayraklı ilk açılış dil seçimi ekranı (cihaz dili otomatik algılanır, liste dışındaysa İngilizce seçili gelir).", "Gizlilik politikası onay ekranı ve her sürümde yenilikleri özetleyen karşılama penceresi.", "5 oyunun tamamında bildirimler, kutlamalar, ipuçları ve skor göstergelerinde sıfır dil sızması."], links: ["Gizlilik", "Şartlar"] },
+      en: { title: "Folk Games: World Board Hub — Release Notes", badge: "LATEST · v1.3.0", items: ["Full support for 13 global languages with crisp dedicated fonts (Latin, Cyrillic, Arabic, Devanagari, Korean, Simplified Chinese, and Japanese).", "Guided first-run language picker with crisp country flags and automatic device-language detection (English fallback).", "Clear privacy & terms consent step plus an in-app What's New showcase after every update.", "Zero language leakage across all 5 games: every banner, hint, score badge, and move notice follows your chosen language."], links: ["Privacy", "Terms"] },
+      ar: { title: "ألعاب الشعوب — سجل التحديثات", badge: "الأحدث · v1.3.0", items: ["دعم كامل لـ 13 لغة عالمية مع خطوط واضحة لكل نظام كتابة.", "شاشة اختيار لغة بأعلام الدول مع كشف تلقائي للغة الجهاز.", "شاشة موافقة الخصوصية وملخص التحديثات داخل اللعبة.", "توافق لغوي كامل عبر جميع الألعاب الخمس دون أي نصوص متداخلة."], links: ["الخصوصية", "الشروط"] },
+      es: { title: "Folk Games: World Board Hub — Notas de versión", badge: "ÚLTIMA · v1.3.0", items: ["Soporte completo para 13 idiomas globales con fuentes nítidas dedicadas.", "Selector de idioma inicial con banderas y detección automática del dispositivo.", "Pantalla de consentimiento de privacidad y resumen de novedades tras cada actualización.", "Cero fugas de idioma en los 5 juegos: todos los avisos, pistas y marcadores siguen tu idioma."], links: ["Privacidad", "Términos"] },
+      hi: { title: "Folk Games: World Board Hub — रिलीज़ नोट्स", badge: "नवीनतम · v1.3.0", items: ["13 वैश्विक भाषाओं के लिए समर्पित स्पष्ट फ़ॉन्ट सहित पूर्ण समर्थन।", "देश के ध्वजों और ऑटो डिवाइस भाषा पहचान के साथ पहला भाषा चयन।", "स्पष्ट गोपनीयता सहमति और हर अपडेट के बाद नई सुविधाओं का सारांश।", "सभी 5 खेलों में 100% सटीक भाषा संगति।"], links: ["गोपनीयता", "शर्तें"] },
+      zh: { title: "Folk Games: World Board Hub — 更新日志", badge: "最新 · v1.3.0", items: ["全面支持 13 种全球语言及专属清晰字体。", "带有国旗图标与自动设备语言检测的首次启动语言选择。", "透明的隐私政策确认页以及每次更新后的新内容速览。", "全部 5 款游戏实现零语言混杂，提示、横幅与比分完全同步。"], links: ["隐私", "条款"] },
+      pt: { title: "Folk Games: World Board Hub — Notas da versão", badge: "MAIS RECENTE · v1.3.0", items: ["Suporte completo a 13 idiomas globais com fontes nítidas dedicadas.", "Seletor de idioma inicial com bandeiras e detecção automática do dispositivo.", "Etapa clara de consentimento de privacidade e resumo das novidades.", "Zero vazamento de idioma nos 5 jogos."], links: ["Privacidade", "Termos"] },
+      id: { title: "Folk Games: World Board Hub — Catatan Rilis", badge: "TERBARU · v1.3.0", items: ["Dukungan penuh 13 bahasa global dengan font jernih khusus.", "Pemilih bahasa awal dengan bendera negara dan deteksi otomatis perangkat.", "Persetujuan privasi yang jelas serta ringkasan fitur baru.", "Nol kebocoran bahasa di seluruh 5 permainan."], links: ["Privasi", "Ketentuan"] },
+      fr: { title: "Folk Games: World Board Hub — Notes de version", badge: "DERNIÈRE · v1.3.0", items: ["Prise en charge complète de 13 langues mondiales avec polices dédiées nettes.", "Sélecteur de langue initial avec drapeaux et détection automatique.", "Validation transparente de la confidentialité et aperçu des nouveautés.", "Zéro mélange de langues dans les 5 jeux."], links: ["Confidentialité", "Conditions"] },
+      ru: { title: "Folk Games: World Board Hub — Примечания к выпуску", badge: "НОВЫЙ · v1.3.0", items: ["Полная поддержка 13 мировых языков с чёткими фирменными шрифтами.", "Экран выбора языка с флагами и автоопределением языка устройства.", "Понятный экран согласия с политикой конфиденциальности и обзор новинок.", "Никакого смешения языков во всех 5 играх."], links: ["Конфиденциальность", "Условия"] },
+      ko: { title: "Folk Games: World Board Hub — 업데이트 노트", badge: "최신 · v1.3.0", items: ["13개 글로벌 언어와 전용 선명한 폰트 완벽 지원.", "국기 아이콘과 기기 언어 자동 감지가 포함된 첫 실행 언어 선택 화면.", "투명한 개인정보 동의 및 업데이트 새 소식 안내 모달.", "5개 게임 전체에서 언어 혼재 완벽 제거."], links: ["개인정보", "약관"] },
+      ja: { title: "Folk Games: World Board Hub — リリースノート", badge: "最新 · v1.3.0", items: ["13言語と各文字体系専用の高精細フォントに完全対応。", "国旗付き・端末言語自動検出の初回言語選択画面。", "分かりやすいプライバシー同意画面とアップデート新機能紹介。", "全5ゲームで通知・ヒント・スコアの言語混在をゼロ化。"], links: ["プライバシー", "規約"] },
+      de: { title: "Folk Games: World Board Hub — Versionshinweise", badge: "AKTUELL · v1.3.0", items: ["Volle Unterstützung für 13 Weltsprachen mit gestochen scharfen Schriften.", "Ersteinrichtungs-Sprachauswahl mit Flaggen und automatischer Geräteerkennung.", "Klare Datenschutz-Zustimmung und Übersicht aller Neuerungen nach jedem Update.", "Keine Sprachvermischung mehr in allen 5 Spielen."], links: ["Datenschutz", "AGB"] }
     };
-    function setLang(lang, btn) {
-      document.querySelectorAll('.lang-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('panel-' + lang).classList.add('active');
-      btn.classList.add('active');
-      document.getElementById('page-title').textContent = titles[lang];
-      document.documentElement.lang = lang;
+
+    const tabsEl = document.getElementById("langTabs");
+    const rootEl = document.getElementById("docRoot");
+
+    function render(code) {
+      const meta = LANGS.find(l => l.code === code) || LANGS[1];
+      const d = V130[meta.code] || V130.en;
+      document.documentElement.lang = meta.code;
+      document.documentElement.dir = meta.rtl ? "rtl" : "ltr";
+      rootEl.dir = meta.rtl ? "rtl" : "ltr";
+      document.getElementById("pageTitle").textContent = d.title;
+      document.getElementById("latestArea").innerHTML = `
+        <div class="version-card latest" id="v130">
+          <div class="version-head"><span class="ver">v1.3.0</span><span class="pill">${d.badge}</span></div>
+          <ul>${d.items.map(x => `<li>${x}</li>`).join("")}</ul>
+        </div>`;
+      document.getElementById("privLink").textContent = d.links[0];
+      document.getElementById("privLink").href = `/folk-games/privacy-policy.html?lang=${meta.code}`;
+      document.getElementById("termsLink").textContent = d.links[1];
+      document.getElementById("termsLink").href = `/folk-games/terms.html?lang=${meta.code}`;
+      tabsEl.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.code === meta.code);
+      });
     }
-    const q = new URLSearchParams(window.location.search).get('lang');
-    if (q === 'en' || q === 'ar' || q === 'tr') {
-      setLang(q, document.querySelectorAll('.tab-btn')[q === 'tr' ? 0 : q === 'en' ? 1 : 2]);
-    }
+
+    LANGS.forEach(l => {
+      const b = document.createElement("button");
+      b.className = "tab-btn";
+      b.dataset.code = l.code;
+      b.textContent = `${l.flag} ${l.label}`;
+      b.onclick = () => {
+        const u = new URL(location.href);
+        u.searchParams.set("lang", l.code);
+        history.replaceState(null, "", u);
+        render(l.code);
+      };
+      tabsEl.appendChild(b);
+    });
+
+    const q = (new URLSearchParams(location.search).get("lang") || "").toLowerCase().split(/[-_]/)[0];
+    const nav = ((navigator.language || "en").toLowerCase().split(/[-_]/)[0]).replace(/^in$/, "id");
+    render(LANGS.some(l => l.code === q) ? q : (LANGS.some(l => l.code === nav) ? nav : "en"));
   </script>
 </body>
 </html>
