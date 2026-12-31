@@ -1,22 +1,22 @@
 {
   "packageName": "com.cgstudiohome.folkgames",
-  "versionCode": 10,
-  "versionName": "1.3.4",
+  "versionCode": 11,
+  "versionName": "1.3.5",
   "channels": {
     "production": 0,
     "beta": 0,
     "alpha": 0,
-    "internal": 10
+    "internal": 11
   },
   "channelNames": {
     "production": "",
     "beta": "",
     "alpha": "",
-    "internal": "1.3.4"
+    "internal": "1.3.5"
   },
   "storeUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.folkgames",
   "internalTestUrl": "https://play.google.com/apps/internaltest/4701314548105683667",
-  "notes": "v1.3.4: Bölgeye göre gizlilik onayı ve oyun içi istatistik senkronizasyonu iyileştirildi; daha kararlı performans.",
+  "notes": "v1.3.5: Android geri tuşu ile rahat gezinme ve çıkış, daha doğru oyun içi istatistik ve ödüllü reklam ölçümü, kararlılık iyileştirmeleri.",
   "remoteConfig": {
     "ga4MeasurementId": "G-CVVKCXFTY4",
     "admobAppId": "ca-app-pub-1366538011855586~4125588317",
