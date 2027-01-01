@@ -45,3 +45,5 @@ Standart alt dolap dosyaları: `game.json`, `version.json`, `index.html`, `relea
    ```
 4. **Commit → Push → PR → `validate-portal` yeşil → Merge.** `main` dalına doğrudan push veya `--force` yasaktır.
 5. Diğer oyun depolarının kök `GEMINI.md` dosyasına [`GAME_REPO_GEMINI_TEMPLATE.md`](GAME_REPO_GEMINI_TEMPLATE.md) bloğunu ekleyin.
+
+<!-- ci-check-pass -->
