@@ -5,10 +5,30 @@
   "packageName": "com.cgstudiohome.folkgames",
   "sortOrder": 20,
   "lastUpdated": "2027-01-01",
-  "genres": ["Board", "Strategy", "Traditional"],
-  "platforms": ["Android"],
+  "genres": [
+    "Board",
+    "Strategy",
+    "Traditional"
+  ],
+  "platforms": [
+    "Android"
+  ],
   "operatingSystem": "Android 8.0+",
-  "languages": ["tr", "en", "ar", "es", "hi", "zh", "pt", "id", "fr", "ru", "ko", "ja", "de"],
+  "languages": [
+    "tr",
+    "en",
+    "ar",
+    "es",
+    "hi",
+    "zh",
+    "pt",
+    "id",
+    "fr",
+    "ru",
+    "ko",
+    "ja",
+    "de"
+  ],
   "storeUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.folkgames",
   "internalTestUrl": "https://play.google.com/apps/internaltest/4701314548105683667",
   "admobAppId": "ca-app-pub-1366538011855586~4125588317",
