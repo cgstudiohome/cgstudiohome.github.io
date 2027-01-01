@@ -18,8 +18,8 @@
       "status": "live",
       "version": {
         "production": {
-          "versionCode": 101,
-          "versionName": "1.8.24"
+          "versionCode": 105,
+          "versionName": "1.8.28"
         },
         "internal": {
           "versionCode": 105,
