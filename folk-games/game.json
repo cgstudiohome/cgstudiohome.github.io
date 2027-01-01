@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "slug": "folk-games",
+  "name": "Folk Games: World Board Hub",
+  "packageName": "com.cgstudiohome.folkgames",
+  "sortOrder": 20,
+  "lastUpdated": "2027-01-01",
+  "genres": ["Board", "Strategy", "Traditional"],
+  "platforms": ["Android"],
+  "operatingSystem": "Android 8.0+",
+  "languages": ["tr", "en", "ar", "es", "hi", "zh", "pt", "id", "fr", "ru", "ko", "ja", "de"],
+  "storeUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.folkgames",
+  "internalTestUrl": "https://play.google.com/apps/internaltest/4701314548105683667",
+  "admobAppId": "ca-app-pub-1366538011855586~4125588317",
+  "media": {
+    "icon": "/folk-games/assets/icon.png",
+    "feature": "/folk-games/assets/feature.jpg"
+  },
+  "endpoints": {
+    "home": "/folk-games/",
+    "versionJson": "/folk-games/version.json",
+    "releaseNotes": "/folk-games/release-notes.html",
+    "privacyPolicy": "/folk-games/privacy-policy.html",
+    "accountDeletion": "/folk-games/account-deletion.html",
+    "terms": "/folk-games/terms.html"
+  },
+  "excludeSitemapEndpoints": [],
+  "extraSitemapUrls": [],
+  "card": {
+    "tr": {
+      "summary": "Dünyanın beş köklü geleneksel masa oyunu tek çatıda: Şam Barjis / Peçiç / Pachisi, Maya Puluc, Kore Yut Nori, Güney Hindistan Ashta Chamma ve Oware / Ayo Olopon. 2.5D URP salon atmosferi, yöresel kurallar, çevrimiçi 1v1, özel oda ve 13 küresel dil desteği."
+    },
+    "en": {
+      "summary": "Five traditional world board games in one hub: Damascus Barjis / Peçiç / Pachisi, Maya Puluc, Korean Yut Nori, South Indian Ashta Chamma, and Oware / Ayo Olopon. 2.5D URP tabletop salon with regional rules, online 1v1, private rooms, and 13 global languages."
+    }
+  }
+}

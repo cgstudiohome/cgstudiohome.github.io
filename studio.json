@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "name": "CG Studio Home & Labs",
+  "domain": "https://cgstudiohome.com/",
+  "contactEmail": "info@erpdanisman.com",
+  "admobPublisherId": "pub-1366538011855586",
+  "admobAdSenseClient": "ca-pub-1366538011855586",
+  "appAdsTxtUrl": "https://cgstudiohome.com/app-ads.txt",
+  "adsTxtUrl": "https://cgstudiohome.com/ads.txt",
+  "ga4MeasurementId": "G-7ER5HLQSNZ",
+  "staticSitemapUrls": [
+    { "loc": "/", "lastmod": "2026-12-02", "changefreq": "weekly", "priority": "1.0" },
+    { "loc": "/devlog/", "lastmod": "2026-12-02", "changefreq": "weekly", "priority": "0.85" },
+    { "loc": "/devlog/family-game-studio-story.html", "lastmod": "2026-12-02", "changefreq": "monthly", "priority": "0.8" },
+    { "loc": "/devlog/120fps-html5-canvas-engine.html", "lastmod": "2026-12-02", "changefreq": "monthly", "priority": "0.8" },
+    { "loc": "/devlog/designing-50-troll-levels.html", "lastmod": "2026-12-02", "changefreq": "monthly", "priority": "0.8" },
+    { "loc": "/devlog/global-localization-and-play-games.html", "lastmod": "2026-12-02", "changefreq": "monthly", "priority": "0.8" },
+    { "loc": "/faq/", "lastmod": "2026-12-02", "changefreq": "monthly", "priority": "0.8" },
+    { "loc": "/about/", "lastmod": "2026-12-02", "changefreq": "monthly", "priority": "0.75" },
+    { "loc": "/contact/", "lastmod": "2026-12-02", "changefreq": "monthly", "priority": "0.75" },
+    { "loc": "/privacy-policy.html", "lastmod": "2026-12-02", "changefreq": "monthly", "priority": "0.6" },
+    { "loc": "/terms.html", "lastmod": "2026-12-02", "changefreq": "monthly", "priority": "0.6" }
+  ]
+}
