@@ -1,22 +1,22 @@
 {
   "packageName": "com.cgstudiohome.folkgames",
-  "versionCode": 11,
-  "versionName": "1.3.5",
+  "versionCode": 12,
+  "versionName": "1.4.0",
   "channels": {
     "production": 0,
     "beta": 0,
     "alpha": 0,
-    "internal": 11
+    "internal": 12
   },
   "channelNames": {
     "production": "",
     "beta": "",
     "alpha": "",
-    "internal": "1.3.5"
+    "internal": "1.4.0"
   },
   "storeUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.folkgames",
   "internalTestUrl": "https://play.google.com/apps/internaltest/4701314548105683667",
-  "notes": "v1.3.5: Android geri tuşu ile rahat gezinme ve çıkış, daha doğru oyun içi istatistik ve ödüllü reklam ölçümü, kararlılık iyileştirmeleri.",
+  "notes": "v1.4.0: 30 geleneksel dünya oyunu tek merkezde, yeni yöresel varyantlar (Türk Tavlası, Plakoto, Tablut 9×9, Brandubh 7×7, Sungka, Dakon, Bay Khom, 6/12 Taş, 6 taşlı Kalah), bölge filtresi, Kültür Pasaportu, her oyuna özel gerçek 3B tahta kartları ve net kenar/taş rozetleri.",
   "remoteConfig": {
     "ga4MeasurementId": "G-CVVKCXFTY4",
     "admobAppId": "ca-app-pub-1366538011855586~4125588317",
