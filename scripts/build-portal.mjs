@@ -156,6 +156,122 @@ function statusBadgeMeta(status) {
   }
 }
 
+function renderHeroShowcaseHtml(games, basePath) {
+  if (!games.length) return '';
+
+  const tabsHtml = games.map((g, idx) => {
+    const isActive = idx === 0 ? ' active' : '';
+    const shortName = g.slug === 'folk-games' ? 'Folk Games' : g.name;
+    const verHtml = g.softwareVersion
+      ? `<span class="spotlight-tab-ver">v${escapeHtml(g.softwareVersion)}</span>`
+      : '';
+    return `                        <button type="button" class="spotlight-tab${isActive}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" data-spotlight-slug="${escapeHtml(g.slug)}" onclick="switchHeroSpotlight('${escapeHtml(g.slug)}')">${escapeHtml(shortName)} ${verHtml}</button>`;
+  }).join('\n');
+
+  const panelsHtml = games.map((g, idx) => {
+    const isActive = idx === 0 ? ' active' : '';
+    const badge = statusBadgeMeta(g.status);
+    const statusTr = g.slug === 'folk-games' && g.softwareVersion ? `🟡 v${escapeHtml(g.softwareVersion)} • DAHİLİ TEST` : badge.tr;
+    const statusEn = g.slug === 'folk-games' && g.softwareVersion ? `🟡 v${escapeHtml(g.softwareVersion)} • INTERNAL TEST` : badge.en;
+    const verText = g.softwareVersion ? `v${escapeHtml(g.softwareVersion)}` : '';
+    const homeHref = escapeHtml(g.endpoints.home.replace(/^\//, ''));
+    const summaryTr = g.card?.tr?.summary || `${g.genres.join(', ')} — ${g.platforms.join(', ')}.`;
+    const summaryEn = g.card?.en?.summary || `${g.genres.join(', ')} — ${g.platforms.join(', ')}.`;
+
+    let mediaHtml;
+    let actionsHtml;
+    if (g.slug === 'marinext2100') {
+      const promoSrc = basePath === '/' ? 'assets/promo/marinext-promo-tr.png' : `${basePath}/assets/promo/marinext-promo-tr.png`;
+      const fallbackSrc = basePath === '/' ? 'assets/feature-graphic-1024x500.jpg' : `${basePath}/assets/feature-graphic-1024x500.jpg`;
+      mediaHtml = `                        <div class="spotlight-media" onclick="openAlbum('marinext')" role="button" tabindex="0" aria-label="Marinext 2100 Albümü">` +
+        `<img id="hero-promo-img" src="${escapeHtml(promoSrc)}" alt="Marinext 2100 Resmi Tanıtım Afişi" onerror="this.src='${escapeHtml(fallbackSrc)}'">` +
+        `<span class="spotlight-status-chip ${badge.css}" data-tr="${statusTr}" data-en="${statusEn}">${statusTr}</span>` +
+        `<span class="spotlight-media-badge" data-tr="🔍 Albümü İncele" data-en="🔍 Explore Album">🔍 Albümü İncele</span>` +
+        `</div>`;
+      actionsHtml = `<a href="${escapeHtml(g.storeUrl)}" target="_blank" rel="noopener" class="btn btn-emerald btn-sm" data-tr="📱 Google Play" data-en="📱 Google Play">📱 Google Play</a>` +
+        `<button type="button" class="btn btn-primary btn-sm" onclick="openGameModal()" data-tr="🎮 Hemen Oyna" data-en="🎮 Play Now">🎮 Hemen Oyna</button>` +
+        `<a href="play/" target="_blank" rel="noopener" class="btn btn-gold btn-sm" data-tr="🚀 Tam Ekran" data-en="🚀 Fullscreen">🚀 Tam Ekran</a>` +
+        `<button type="button" class="btn btn-crimson btn-sm" onclick="openVideoModal('marinext')" data-tr="🎬 Fragman" data-en="🎬 Trailer">🎬 Fragman</button>`;
+    } else if (g.slug === 'folk-games') {
+      const featSrc = (g.media?.feature || 'folk-games/assets/feature.jpg').replace(/^\//, '');
+      const featAttr = basePath === '/' ? featSrc : `${basePath}/${featSrc}`;
+      mediaHtml = `                        <div class="spotlight-media" onclick="openAlbum('folkgames')" role="button" tabindex="0" aria-label="Folk Games Ekran Görüntüleri">` +
+        `<img src="${escapeHtml(featAttr)}" alt="Folk Games: World Board Hub Tanıtım Görseli">` +
+        `<span class="spotlight-status-chip ${badge.css}" data-tr="${statusTr}" data-en="${statusEn}">${statusTr}</span>` +
+        `<span class="spotlight-media-badge" data-tr="🖼️ Galeriyi Aç" data-en="🖼️ View Gallery">🖼️ Galeriyi Aç</span>` +
+        `</div>`;
+      actionsHtml = `<a href="${homeHref}" class="btn btn-gold btn-sm" data-tr="🎲 Oyunları Keşfet" data-en="🎲 Explore Games">🎲 Oyunları Keşfet</a>` +
+        `<button type="button" class="btn btn-outline btn-sm" onclick="openAlbum('folkgames')" data-tr="🖼️ Ekran Görüntüleri" data-en="🖼️ Screenshots">🖼️ Ekran Görüntüleri</button>` +
+        `<a href="folk-games/release-notes.html" class="btn btn-outline btn-sm" data-tr="📋 Sürüm Notları" data-en="📋 Release Notes">📋 Sürüm Notları</a>`;
+    } else {
+      const imgRel = (g.media?.feature || g.media?.icon || '').replace(/^\//, '');
+      const imgAttr = imgRel.startsWith('http') ? imgRel : (basePath === '/' ? imgRel : `${basePath}/${imgRel}`);
+      mediaHtml = `                        <a href="${homeHref}" class="spotlight-media">` +
+        (imgRel ? `<img src="${escapeHtml(imgAttr)}" alt="${escapeHtml(g.name)}">` : '') +
+        `<span class="spotlight-status-chip ${badge.css}" data-tr="${statusTr}" data-en="${statusEn}">${statusTr}</span>` +
+        `<span class="spotlight-media-badge" data-tr="🎮 İncele →" data-en="🎮 Explore →">🎮 İncele →</span>` +
+        `</a>`;
+      actionsHtml = `<a href="${homeHref}" class="btn btn-gold btn-sm" data-tr="🎮 İncele" data-en="🎮 Explore">🎮 İncele</a>` +
+        (g.endpoints.releaseNotes ? `<a href="${escapeHtml(g.endpoints.releaseNotes.replace(/^\//, ''))}" class="btn btn-outline btn-sm" data-tr="📋 Sürüm Notları" data-en="📋 Release Notes">📋 Sürüm Notları</a>` : '');
+    }
+
+    return `                    <div class="spotlight-panel${isActive}" role="tabpanel" data-spotlight-panel="${escapeHtml(g.slug)}">
+${mediaHtml}
+                        <div class="spotlight-meta">
+                            <div class="spotlight-title-row">
+                                <span class="spotlight-title">${escapeHtml(g.name)}</span>
+                                ${verText ? `<span class="spotlight-ver-pill">${verText}</span>` : ''}
+                            </div>
+                            <p class="spotlight-summary" data-tr="${escapeHtml(summaryTr)}" data-en="${escapeHtml(summaryEn)}">${escapeHtml(summaryTr)}</p>
+                        </div>
+                        <div class="spotlight-actions">
+                            ${actionsHtml}
+                        </div>
+                    </div>`;
+  }).join('\n');
+
+  return `                <div class="hero-spotlight" aria-label="Öne Çıkan Oyunlar">
+                    <div class="spotlight-tabs" role="tablist">
+${tabsHtml}
+                    </div>
+${panelsHtml}
+                </div>`;
+}
+
+function renderStudioKpisHtml(games) {
+  const gamesCount = games.length;
+  const maxLangs = games.reduce((mx, g) => Math.max(mx, Array.isArray(g.languages) ? g.languages.length : 0), 0);
+  const platformSet = new Set();
+  for (const g of games) {
+    for (const p of g.platforms || []) {
+      const low = String(p).toLowerCase();
+      if (low.includes('tv')) platformSet.add('TV');
+      else if (low.includes('web')) platformSet.add('Web');
+      else if (low.includes('android')) platformSet.add('Android');
+    }
+  }
+  const platformsSummary = ['Android', 'TV', 'Web'].filter((p) => platformSet.has(p)).join(' · ') || 'Android';
+
+  return `                <div class="hero-kpi-strip">
+                    <div class="kpi-item">
+                        <span class="kpi-num" data-tr="${gamesCount} Oyun" data-en="${gamesCount} Games">${gamesCount} Oyun</span>
+                        <span class="kpi-label" data-tr="Aktif Çatı Kataloğu" data-en="Active Studio Titles">Aktif Çatı Kataloğu</span>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-num" data-tr="${maxLangs} Dil" data-en="${maxLangs} Langs">${maxLangs} Dil</span>
+                        <span class="kpi-label" data-tr="Küresel Yerelleştirme" data-en="Global Localization">Küresel Yerelleştirme</span>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-num">${escapeHtml(platformsSummary)}</span>
+                        <span class="kpi-label" data-tr="Çoklu Platform" data-en="Cross-Platform">Çoklu Platform</span>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-num" data-tr="4 Kişi" data-en="4-Member">4 Kişi</span>
+                        <span class="kpi-label" data-tr="Çekirdek Aile Ekibi" data-en="Family Indie Team">Çekirdek Aile Ekibi</span>
+                    </div>
+                </div>`;
+}
+
 function renderCardHtml(g, studioOrigin, basePath) {
   const badge = statusBadgeMeta(g.status);
   const genreTr = g.slug === 'marinext2100' ? 'Aksiyon / 2D Platform'
@@ -170,15 +286,15 @@ function renderCardHtml(g, studioOrigin, basePath) {
     ? 'assets/icon-192.png'
     : (g.media?.icon || g.media?.feature || '').replace(/^\//, '');
   const imgSrcAttr = imgSrc.startsWith('http') ? imgSrc : (basePath === '/' ? imgSrc : `${basePath}/${imgSrc}`);
-  const verBadge = g.softwareVersion ? ` (v${escapeHtml(g.softwareVersion)})` : '';
+  const verPillHtml = g.softwareVersion ? `<span class="game-version-pill">v${escapeHtml(g.softwareVersion)}</span>` : '';
   const homeHref = escapeHtml(g.endpoints.home.replace(/^\//, ''));
 
-  const extraBannerStyle = g.slug === 'folk-games'
-    ? 'background: linear-gradient(135deg, #1b172c, #3b2416);'
-    : 'background: linear-gradient(135deg, #090d26, #1e1b4b);';
-  const cardBorderStyle = g.slug === 'folk-games'
-    ? 'margin-bottom: 34px; border-color: rgba(255, 209, 102, 0.42);'
-    : 'margin-bottom: 34px;';
+  const bannerModClass = g.slug === 'folk-games'
+    ? 'game-banner--folkgames'
+    : g.slug === 'marinext2100'
+      ? 'game-banner--marinext'
+      : 'game-banner--default';
+  const cardModClass = g.slug === 'folk-games' ? ' featured--folk' : '';
 
   let chipsHtml;
   if (g.slug === 'marinext2100') {
@@ -199,17 +315,23 @@ function renderCardHtml(g, studioOrigin, basePath) {
 
   let actionsHtml;
   if (g.slug === 'marinext2100') {
-    actionsHtml = `<button class="btn btn-primary" onclick="openGameModal()"><span data-i18n="btnPlayNow">🎮 Sayfa İçinde Oyna</span></button>` +
-      `<a href="play/" target="_blank" class="btn btn-gold"><span data-i18n="btnCardFull">🚀 Tam Ekran Oyna</span></a>` +
+    actionsHtml = `<a href="${escapeHtml(g.storeUrl)}" target="_blank" rel="noopener" class="btn btn-emerald"><span data-tr="📱 Google Play Store" data-en="📱 Google Play Store">📱 Google Play Store</span></a>` +
+      `<button type="button" class="btn btn-primary" onclick="openGameModal()"><span data-i18n="btnPlayNow">🎮 Sayfa İçinde Oyna</span></button>` +
+      `<a href="play/" target="_blank" rel="noopener" class="btn btn-gold"><span data-i18n="btnCardFull">🚀 Tam Ekran Oyna</span></a>` +
       `<a href="marinext2100/" class="btn btn-outline"><span data-i18n="btnGuideHub">📘 Oyun Rehberi</span></a>` +
-      `<button class="btn btn-outline" onclick="openAlbum('marinext')"><span data-i18n="btnCardAlbum">🖼️ Albüm</span></button>` +
-      `<button class="btn btn-crimson" onclick="openVideoModal('marinext')"><span data-i18n="btnCardVideo">🎬 Fragman İzle</span></button>`;
+      `<button type="button" class="btn btn-outline" onclick="openAlbum('marinext')"><span data-i18n="btnCardAlbum">🖼️ Albüm</span></button>` +
+      `<button type="button" class="btn btn-crimson" onclick="openVideoModal('marinext')"><span data-i18n="btnCardVideo">🎬 Fragman İzle</span></button>`;
   } else if (g.slug === 'folk-games') {
     actionsHtml = `<a href="folk-games/" class="btn btn-gold"><span data-i18n="btnFolkHub">🎲 Tanıtım &amp; Oyunlar</span></a>` +
+      `<button type="button" class="btn btn-outline" onclick="openAlbum('folkgames')"><span data-tr="🖼️ Ekran Görüntüleri" data-en="🖼️ Screenshots">🖼️ Ekran Görüntüleri</span></button>` +
+      `<a href="folk-games/release-notes.html" class="btn btn-outline"><span data-tr="📋 Sürüm Notları" data-en="📋 Release Notes">📋 Sürüm Notları</span></a>` +
       `<a href="folk-games/privacy-policy.html" class="btn btn-outline"><span data-i18n="btnFolkPrivacy">🔒 Gizlilik Politikası</span></a>` +
       `<a href="folk-games/account-deletion.html" class="btn btn-outline"><span data-i18n="btnFolkDelete">🗑️ Veri Silme</span></a>`;
   } else {
     const parts = [`<a href="${homeHref}" class="btn btn-gold"><span data-tr="🎮 İncele" data-en="🎮 Explore">🎮 İncele</span></a>`];
+    if (g.endpoints.releaseNotes) {
+      parts.push(`<a href="${escapeHtml(g.endpoints.releaseNotes.replace(/^\//, ''))}" class="btn btn-outline"><span data-tr="📋 Sürüm Notları" data-en="📋 Release Notes">📋 Sürüm Notları</span></a>`);
+    }
     if (g.endpoints.privacyPolicy) {
       parts.push(`<a href="${escapeHtml(g.endpoints.privacyPolicy.replace(/^\//, ''))}" class="btn btn-outline"><span data-tr="🔒 Gizlilik Politikası" data-en="🔒 Privacy Policy">🔒 Gizlilik Politikası</span></a>`);
     }
@@ -220,23 +342,25 @@ function renderCardHtml(g, studioOrigin, basePath) {
   }
 
   const bannerOpen = g.slug === 'marinext2100'
-    ? `<div class="game-banner" style="height:auto; min-height:230px; ${extraBannerStyle} padding: 24px;" onclick="openAlbum('marinext')">`
-    : `<a href="${homeHref}" class="game-banner" style="height:auto; min-height:230px; ${extraBannerStyle} padding: 24px; text-decoration:none;">`;
-  const bannerClose = g.slug === 'marinext2100' ? '</div>' : '</a>';
+    ? `<div class="game-banner ${bannerModClass}" onclick="openAlbum('marinext')" role="button" tabindex="0" aria-label="Marinext 2100 Albümü">`
+    : g.slug === 'folk-games'
+      ? `<div class="game-banner ${bannerModClass}" onclick="openAlbum('folkgames')" role="button" tabindex="0" aria-label="Folk Games Ekran Görüntüleri">`
+      : `<a href="${homeHref}" class="game-banner ${bannerModClass}">`;
+  const bannerClose = (g.slug === 'marinext2100' || g.slug === 'folk-games') ? '</div>' : '</a>';
   const imgFallback = g.slug === 'marinext2100' ? ` onerror="this.src='assets/icon-512.png'"` : '';
   const statusTagTextTr = g.slug === 'folk-games' && g.softwareVersion ? `🟡 v${escapeHtml(g.softwareVersion)} • DAHİLİ TEST` : badge.tr;
   const statusTagTextEn = g.slug === 'folk-games' && g.softwareVersion ? `🟡 v${escapeHtml(g.softwareVersion)} • INTERNAL TEST` : badge.en;
 
   return `        <!-- Game Card: ${escapeHtml(g.name)} -->
-        <div class="game-card featured" style="${cardBorderStyle}">
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); align-items: stretch;">
+        <article class="game-card featured${cardModClass}">
+            <div class="game-card-layout">
                 ${bannerOpen}
-                    <img src="${escapeHtml(imgSrcAttr)}" alt="${escapeHtml(g.name)}" style="width: 124px; height: 124px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.65); border: 2px solid rgba(255,209,102,0.45);"${imgFallback}>
+                    <img src="${escapeHtml(imgSrcAttr)}" alt="${escapeHtml(g.name)}" class="game-icon-frame"${imgFallback}>
                     <span class="status-tag ${badge.css}" data-tr="${statusTagTextTr}" data-en="${statusTagTextEn}">${statusTagTextTr}</span>
                     <span class="genre-tag" data-tr="${escapeHtml(genreTr)}" data-en="${escapeHtml(genreEn)}">${escapeHtml(genreTr)}</span>
                 ${bannerClose}
                 <div class="game-body">
-                    <h3 class="game-title" style="font-size: 25px;">${escapeHtml(g.name)} <span style="font-size:14px; color:var(--gold); font-weight:700;">${verBadge}</span></h3>
+                    <h3 class="game-title">${escapeHtml(g.name)} ${verPillHtml}</h3>
                     <p class="game-desc" data-tr="${escapeHtml(summaryTr)}" data-en="${escapeHtml(summaryEn)}">${escapeHtml(summaryTr)}</p>
                     <div class="game-meta">
                         ${chipsHtml}
@@ -246,7 +370,7 @@ function renderCardHtml(g, studioOrigin, basePath) {
                     </div>
                 </div>
             </div>
-        </div>`;
+        </article>`;
 }
 
 export function buildPortal({ portalDir = '.', outDir = '_site', basePath = '/' } = {}) {
@@ -466,6 +590,12 @@ export function buildPortal({ portalDir = '.', outDir = '_site', basePath = '/' 
 
   html = html.replace('<!-- PORTAL:GAMES_JSONLD -->', jsonLdBlocks);
   html = html.replace('<!-- PORTAL:GAME_CARDS -->', cardsHtml);
+  if (html.includes('<!-- PORTAL:HERO_SHOWCASE -->')) {
+    html = html.replace('<!-- PORTAL:HERO_SHOWCASE -->', renderHeroShowcaseHtml(games, normBase));
+  }
+  if (html.includes('<!-- PORTAL:STUDIO_KPIS -->')) {
+    html = html.replace('<!-- PORTAL:STUDIO_KPIS -->', renderStudioKpisHtml(games));
+  }
   fs.writeFileSync(path.join(absOut, 'index.html'), html, 'utf8');
 
   // 4. Denylist safety assertion

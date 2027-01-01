@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" data-portal-lang="tr">
+<html lang="tr" data-portal-lang="tr" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,6 +18,12 @@
         gtag('js', new Date());
         gtag('config', 'G-7ER5HLQSNZ', { send_page_view: true });
     </script>
+    <script>
+        (function(){try{var t=localStorage.getItem('cg_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/assets/portal.css">
 </head>
 <body>
@@ -32,15 +38,21 @@
             </a>
             <div class="nav-links">
                 <a href="/" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a>
-                <a href="/marinext2100/" data-tr="Oyun Rehberi" data-en="Game Guide">Oyun Rehberi</a>
-                <a href="/devlog/" class="active" data-tr="Geliştirici Günlüğü" data-en="Devlog">Geliştirici Günlüğü</a>
+                <a href="/#catalog" data-tr="Oyunlar" data-en="Games">Oyunlar</a>
+                <a href="/marinext2100/" data-tr="Marinext 2100" data-en="Marinext 2100">Marinext 2100</a>
+                <a href="/folk-games/" data-tr="Folk Games" data-en="Folk Games">Folk Games</a>
+                <a href="/devlog/" class="active" data-tr="Devlog" data-en="Devlog">Devlog</a>
                 <a href="/faq/" data-tr="SSS" data-en="FAQ">SSS</a>
                 <a href="/about/" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
                 <a href="/contact/" data-tr="İletişim" data-en="Contact">İletişim</a>
+            </div>
+            <div class="nav-controls">
+                <button type="button" class="theme-toggle-btn" onclick="togglePortalTheme()" aria-label="Açık temaya geç" title="Açık temaya geç" aria-pressed="false">☀️</button>
                 <div class="lang-switch">
-                    <button id="lang-tr" class="lang-btn active" onclick="setPortalLang('tr', true)">TR</button>
-                    <button id="lang-en" class="lang-btn" onclick="setPortalLang('en', true)">EN</button>
+                    <button type="button" id="lang-tr" class="lang-btn active" onclick="setPortalLang('tr', true)">TR</button>
+                    <button type="button" id="lang-en" class="lang-btn" onclick="setPortalLang('en', true)">EN</button>
                 </div>
+                <button type="button" class="nav-menu-toggle" onclick="toggleMobileNav()" aria-label="Menüyü aç/kapat" aria-expanded="false">☰</button>
             </div>
         </div>
     </nav>
@@ -55,7 +67,7 @@
         <div data-lang-view="tr">
             <article class="content-card">
                 <span class="hero-kicker">Mühendislik Vaka Analizi • Kasım 2026</span>
-                <h1 style="font-size:32px; color:#fff; margin-bottom:14px;">HTML5 Canvas ile Web ve Mobilde 120 FPS Platform Motoru Nasıl Geliştirdik?</h1>
+                <h1>HTML5 Canvas ile Web ve Mobilde 120 FPS Platform Motoru Nasıl Geliştirdik?</h1>
                 <p>
                     Bir 2D platform oyunu geliştirirken akla gelen ilk soru hangi oyun motorunun seçileceğidir. Marinext 2100 için ağır üçüncü parti motorlar yerine doğrudan standart <strong>HTML5 2D Canvas + Capacitor Android</strong> mimarisini seçtik. Bunun arkasında üç net neden vardı: anında açılan web sürümüyle tam uyumluluk, Android paket boyutunu düşük tutmak ve her pikselin çalışma zamanı davranışına doğrudan hakim olmak.
                 </p>
@@ -94,7 +106,7 @@
         <div data-lang-view="en">
             <article class="content-card">
                 <span class="hero-kicker">Engineering Deep Dive • November 2026</span>
-                <h1 style="font-size:32px; color:#fff; margin-bottom:14px;">Building a 120 FPS Platformer Engine on HTML5 Canvas for Web &amp; Mobile</h1>
+                <h1>Building a 120 FPS Platformer Engine on HTML5 Canvas for Web &amp; Mobile</h1>
                 <p>
                     When building a 2D action platformer, choosing the right foundation comes first. Instead of shipping heavy third-party runtimes for Marinext 2100, we built directly on <strong>HTML5 2D Canvas + Capacitor Android</strong> for three decisive reasons: instant zero-install browser playability, lightweight Android AAB packages, and total pixel-level control over frame timing.
                 </p>
@@ -133,11 +145,12 @@
 
     <footer>
         <div class="footer-inner">
-            <div><strong style="color:#fff;">CG Studio Home &amp; Labs</strong><p style="color:var(--text-muted); font-size:13px; margin-top:4px;">© 2026 CG Studio Home &amp; Labs • <a href="mailto:info@erpdanisman.com">info@erpdanisman.com</a></p></div>
+            <div><strong class="footer-brand-title">CG Studio Home &amp; Labs</strong><p style="color:var(--text-muted); font-size:13px; margin-top:4px;">© 2026 CG Studio Home &amp; Labs • <a href="mailto:info@erpdanisman.com">info@erpdanisman.com</a></p></div>
             <div class="footer-links">
                 <a href="/" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a>
+                <a href="/marinext2100/">Marinext 2100</a>
+                <a href="/folk-games/">Folk Games</a>
                 <a href="/devlog/" data-tr="Geliştirici Günlüğü" data-en="Devlog">Geliştirici Günlüğü</a>
-                <a href="/marinext2100/" data-tr="Oyun Rehberi" data-en="Game Guide">Oyun Rehberi</a>
                 <a href="/faq/" data-tr="SSS" data-en="FAQ">SSS</a>
                 <a href="/about/" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
                 <a href="/contact/" data-tr="İletişim" data-en="Contact">İletişim</a>

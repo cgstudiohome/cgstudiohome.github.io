@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta id="meta-description" name="description" content="CG Studio Home & Labs — Aile yapımı bağımsız oyunlar ve yeni nesil mobil/web projeleri geliştirici portalı.">
-    <meta name="theme-color" content="#060814">
+    <meta name="theme-color" content="#070a14">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CG Studio Home & Labs">
     <meta property="og:title" content="CG Studio Home & Labs | Aile Yapımı Oyunlar & Teknoloji Portalı">
-    <meta property="og:description" content="10 yaşındaki oğlumuzun fikrinden Google Play'e: Cevat, Gönül, Yavuz Selim ve İsranur aile ekibimizin resmi geliştirici portalı.">
+    <meta property="og:description" content="Marinext 2100 ve Folk Games: World Board Hub — Cevat, Gönül, Yavuz Selim ve İsranur aile stüdyomuzun resmi çoklu oyun portalı.">
     <meta property="og:url" content="https://cgstudiohome.com/">
     <link rel="canonical" href="https://cgstudiohome.com/">
     <meta property="og:image" content="https://cgstudiohome.com/assets/family/cg-studio-family-team.jpg">
@@ -16,6 +16,20 @@
     <meta name="twitter:image" content="https://cgstudiohome.com/assets/family/cg-studio-family-team.jpg">
     <meta name="google-adsense-account" content="ca-pub-1366538011855586">
     <title id="page-title" data-i18n="pageTitle">CG Studio Home &amp; Labs | Aile Yapımı Oyunlar &amp; Teknoloji Portalı</title>
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('cg_theme');
+                if (t === 'light' || t === 'dark') {
+                    document.documentElement.setAttribute('data-theme', t);
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/portal.css">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1366538011855586" crossorigin="anonymous"></script>
     <!-- Google tag (gtag.js) - GA4 Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7ER5HLQSNZ"></script>
@@ -40,1160 +54,10 @@
     }
     </script>
 <!-- PORTAL:GAMES_JSONLD -->
-    <style>
-        :root {
-            --bg-dark: #050711;
-            --bg-card: #0e1226;
-            --bg-card-hover: #141a38;
-            --cyan: #00f2fe;
-            --emerald: #06d6a0;
-            --gold: #ffd166;
-            --crimson: #ff2a85;
-            --purple: #a855f7;
-            --text-main: #f1f5f9;
-            --text-muted: #94a3b8;
-            --border-glow: rgba(0, 242, 254, 0.22);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-dark);
-            background-image:
-                radial-gradient(circle at 15% 15%, rgba(0, 242, 254, 0.09) 0%, transparent 40%),
-                radial-gradient(circle at 85% 25%, rgba(255, 42, 133, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 50% 80%, rgba(6, 214, 160, 0.07) 0%, transparent 50%);
-            color: var(--text-main);
-            line-height: 1.65;
-            overflow-x: hidden;
-        }
-
-        /* Top Navbar */
-        .navbar {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(5, 7, 17, 0.94);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border-glow);
-            padding: 14px 28px;
-        }
-
-        .nav-container {
-            max-width: 1280px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: var(--text-main);
-        }
-
-        .brand-logo {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.96);
-            padding: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            font-size: 20px;
-            color: #050711;
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.45);
-            overflow: hidden;
-        }
-
-        .brand-logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .brand-text {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .brand-title {
-            font-size: 19px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            background: linear-gradient(90deg, #ffffff, var(--cyan));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .brand-sub {
-            font-size: 11.5px;
-            color: var(--gold);
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 14px;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: var(--cyan);
-        }
-
-        .lang-switch {
-            display: flex;
-            gap: 4px;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 3px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .lang-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            padding: 5px 11px;
-            border-radius: 7px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 12px;
-            transition: all 0.2s;
-        }
-
-        .lang-btn.active {
-            background: var(--cyan);
-            color: #050711;
-        }
-
-        /* Hero Flagship Banner */
-        .hero-section {
-            max-width: 1280px;
-            margin: 36px auto;
-            padding: 0 24px;
-        }
-
-        .hero-card {
-            position: relative;
-            background: linear-gradient(135deg, rgba(16, 22, 54, 0.95) 0%, rgba(10, 12, 30, 0.98) 100%);
-            border: 1px solid rgba(255, 209, 102, 0.35);
-            border-radius: 26px;
-            padding: 44px;
-            display: grid;
-            grid-template-columns: 1.25fr 0.75fr;
-            gap: 36px;
-            align-items: center;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(0, 242, 254, 0.1);
-            overflow: hidden;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(6, 214, 160, 0.15);
-            border: 1px solid var(--emerald);
-            color: var(--emerald);
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 0.6px;
-            margin-bottom: 16px;
-        }
-
-        .hero-title {
-            font-size: 42px;
-            font-weight: 900;
-            line-height: 1.15;
-            margin-bottom: 16px;
-            color: #ffffff;
-        }
-
-        .hero-title span {
-            background: linear-gradient(90deg, var(--gold), var(--cyan));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-desc {
-            color: #cbd5e1;
-            font-size: 16px;
-            margin-bottom: 24px;
-            max-width: 680px;
-        }
-
-        .hero-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 28px;
-        }
-
-        .stat-pill {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            padding: 7px 14px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--gold);
-        }
-
-        .cta-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 12px 20px;
-            border-radius: 13px;
-            font-weight: 800;
-            font-size: 14px;
-            text-decoration: none;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-            border: none;
-            white-space: nowrap;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #00f2fe, #06d6a0);
-            color: #040711;
-            box-shadow: 0 8px 25px rgba(0, 242, 254, 0.4);
-        }
-
-        .btn-gold {
-            background: linear-gradient(135deg, #ffd166, #f59e0b);
-            color: #050711;
-            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.35);
-        }
-
-        .btn-crimson {
-            background: linear-gradient(135deg, #ff2a85, #e11d48);
-            color: #ffffff;
-            box-shadow: 0 8px 25px rgba(255, 42, 133, 0.4);
-        }
-
-        .btn-purple {
-            background: linear-gradient(135deg, #a855f7, #6366f1);
-            color: #ffffff;
-            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.4);
-        }
-
-        .btn-outline {
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--text-main);
-            border: 1px solid rgba(0, 242, 254, 0.45);
-        }
-
-        .btn-outline:hover {
-            background: rgba(0, 242, 254, 0.15);
-            border-color: var(--cyan);
-        }
-
-        .hero-visual {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 14px;
-            position: relative;
-        }
-
-        .hero-visual-wrapper {
-            position: relative;
-            cursor: pointer;
-            border-radius: 18px;
-            overflow: hidden;
-            border: 2px solid rgba(255, 209, 102, 0.6);
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
-            transition: transform 0.25s, box-shadow 0.25s;
-        }
-
-        .hero-visual-wrapper:hover {
-            transform: scale(1.02);
-            box-shadow: 0 22px 50px rgba(0, 242, 254, 0.35);
-        }
-
-        .hero-visual-wrapper img {
-            width: 100%;
-            max-width: 440px;
-            display: block;
-        }
-
-        .hero-visual-badge {
-            position: absolute;
-            bottom: 12px;
-            right: 12px;
-            background: rgba(5, 7, 17, 0.85);
-            backdrop-filter: blur(8px);
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 11.5px;
-            color: var(--gold);
-            font-weight: 700;
-            border: 1px solid rgba(255, 209, 102, 0.4);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        /* Studio Stats Strip */
-        .stats-strip {
-            max-width: 1280px;
-            margin: 0 auto 48px;
-            padding: 0 24px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 18px;
-        }
-
-        .stat-card {
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 18px;
-            padding: 22px;
-            text-align: center;
-        }
-
-        .stat-num {
-            font-size: 32px;
-            font-weight: 900;
-            color: var(--cyan);
-            display: block;
-        }
-
-        .stat-label {
-            font-size: 13.5px;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        /* ==============================================================
-           FAMILY STORY & TEAM SECTION (CG Studio Home / Labs)
-           ============================================================== */
-        .family-section {
-            max-width: 1280px;
-            margin: 0 auto 64px;
-            padding: 0 24px;
-        }
-
-        .family-card-main {
-            background: linear-gradient(135deg, rgba(14, 18, 38, 0.95) 0%, rgba(8, 10, 24, 0.98) 100%);
-            border: 1.5px solid rgba(0, 242, 254, 0.35);
-            border-radius: 26px;
-            padding: 40px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(168, 85, 247, 0.15);
-        }
-
-        .family-header {
-            text-align: center;
-            max-width: 860px;
-            margin: 0 auto 36px;
-        }
-
-        .family-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(168, 85, 247, 0.18);
-            border: 1px solid var(--purple);
-            color: #d8b4fe;
-            padding: 6px 16px;
-            border-radius: 999px;
-            font-size: 12.5px;
-            font-weight: 800;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            margin-bottom: 14px;
-        }
-
-        .family-title {
-            font-size: 36px;
-            font-weight: 900;
-            color: #ffffff;
-            line-height: 1.2;
-            margin-bottom: 12px;
-        }
-
-        .family-title span {
-            background: linear-gradient(90deg, var(--gold), var(--crimson));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .family-desc {
-            color: #cbd5e1;
-            font-size: 16px;
-            line-height: 1.7;
-        }
-
-        /* Family Grid: Real Photos Showcase + Member Cards */
-        .family-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 32px;
-            align-items: center;
-            margin-bottom: 36px;
-        }
-
-        .family-photo-box {
-            position: relative;
-            background: rgba(5, 7, 17, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 22px;
-            overflow: hidden;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .family-main-img-wrap {
-            position: relative;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 2px solid rgba(255, 209, 102, 0.45);
-            background: radial-gradient(circle at center, rgba(16, 24, 48, 0.96), rgba(5, 7, 17, 0.99));
-            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
-            cursor: pointer;
-        }
-
-        .family-main-img-wrap img {
-            width: 100%;
-            max-height: 600px;
-            height: auto;
-            object-fit: contain;
-            display: block;
-            margin: 0 auto;
-            transition: transform 0.3s ease;
-        }
-
-        .family-main-img-wrap:hover img {
-            transform: scale(1.03);
-        }
-
-        .family-photo-tag {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            background: rgba(5, 7, 17, 0.94);
-            padding: 10px 14px;
-            font-size: 12.5px;
-            color: var(--gold);
-            font-weight: 700;
-            border-top: 1px solid rgba(255, 209, 102, 0.28);
-        }
-
-        .family-thumbs-row {
-            display: flex;
-            gap: 12px;
-        }
-
-        .family-thumb-item {
-            flex: 1;
-            height: 80px;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 2px solid transparent;
-            cursor: pointer;
-            opacity: 0.65;
-            transition: all 0.2s;
-        }
-
-        .family-thumb-item.active, .family-thumb-item:hover {
-            opacity: 1;
-            border-color: var(--cyan);
-            transform: scale(1.04);
-        }
-
-        .family-thumb-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 20%;
-            display: block;
-        }
-
-        .family-quote {
-            font-size: 13.5px;
-            color: var(--text-muted);
-            font-style: italic;
-            text-align: center;
-            padding: 6px 12px;
-        }
-
-        /* 4 Family Member Roles */
-        .family-members-list {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
-        .member-card {
-            background: rgba(5, 7, 17, 0.8);
-            border-radius: 18px;
-            padding: 18px;
-            border: 1.5px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .member-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
-        }
-
-        .member-card.cevat {
-            border-color: rgba(0, 242, 254, 0.4);
-        }
-        .member-card.gonul {
-            border-color: rgba(255, 209, 102, 0.4);
-        }
-        .member-card.yavuz {
-            border-color: rgba(255, 42, 133, 0.45);
-        }
-        .member-card.isranur {
-            border-color: rgba(168, 85, 247, 0.45);
-        }
-
-        .member-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .member-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            font-weight: 800;
-        }
-
-        .member-card.cevat .member-icon { background: rgba(0, 242, 254, 0.15); color: var(--cyan); }
-        .member-card.gonul .member-icon { background: rgba(255, 209, 102, 0.15); color: var(--gold); }
-        .member-card.yavuz .member-icon { background: rgba(255, 42, 133, 0.15); color: var(--crimson); }
-        .member-card.isranur .member-icon { background: rgba(168, 85, 247, 0.15); color: var(--purple); }
-
-        .member-name {
-            font-size: 16px;
-            font-weight: 800;
-            color: #fff;
-        }
-
-        .member-role {
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .member-card.cevat .member-role { color: var(--cyan); }
-        .member-card.gonul .member-role { color: var(--gold); }
-        .member-card.yavuz .member-role { color: var(--crimson); }
-        .member-card.isranur .member-role { color: var(--purple); }
-
-        .member-desc {
-            font-size: 12.5px;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-
-        /* Full Infographic Banner Strip */
-        .family-infographic-wrap {
-            margin-top: 24px;
-            border-radius: 18px;
-            overflow: hidden;
-            border: 2px solid rgba(255, 209, 102, 0.4);
-            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
-            cursor: pointer;
-            transition: transform 0.25s, box-shadow 0.25s;
-        }
-
-        .family-infographic-wrap:hover {
-            transform: scale(1.015);
-            box-shadow: 0 20px 48px rgba(0, 242, 254, 0.3);
-        }
-
-        .family-infographic-wrap img {
-            width: 100%;
-            display: block;
-        }
-
-        /* Games Catalog Section */
-        .section {
-            max-width: 1280px;
-            margin: 0 auto 64px;
-            padding: 0 24px;
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 28px;
-        }
-
-        .section-title {
-            font-size: 30px;
-            font-weight: 900;
-            color: #ffffff;
-        }
-
-        .section-sub {
-            color: var(--text-muted);
-            font-size: 15px;
-        }
-
-        .filter-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .filter-btn {
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: var(--text-muted);
-            padding: 8px 16px;
-            border-radius: 999px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 13px;
-            transition: all 0.2s;
-        }
-
-        .filter-btn.active, .filter-btn:hover {
-            background: linear-gradient(135deg, var(--cyan), #3b82f6);
-            color: #050711;
-            border-color: transparent;
-        }
-
-        .games-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-            gap: 24px;
-        }
-
-        .game-card {
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-        }
-
-        .game-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--cyan);
-            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
-        }
-
-        .game-card.featured {
-            border: 2px solid var(--gold);
-            box-shadow: 0 0 30px rgba(255, 209, 102, 0.15);
-        }
-
-        .game-banner {
-            height: 195px;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            cursor: pointer;
-        }
-
-        .game-banner-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.4s;
-        }
-
-        .game-banner:hover .game-banner-img {
-            transform: scale(1.06);
-        }
-
-        .game-banner-icon {
-            font-size: 64px;
-            filter: drop-shadow(0 8px 18px rgba(0,0,0,0.6));
-        }
-
-        .status-tag {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            padding: 5px 12px;
-            border-radius: 999px;
-            font-size: 11.5px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            z-index: 2;
-        }
-
-        .status-live {
-            background: rgba(6, 214, 160, 0.25);
-            border: 1px solid var(--emerald);
-            color: var(--emerald);
-            backdrop-filter: blur(8px);
-        }
-
-        .status-dev {
-            background: rgba(255, 209, 102, 0.2);
-            border: 1px solid var(--gold);
-            color: var(--gold);
-            backdrop-filter: blur(8px);
-        }
-
-        .status-beta {
-            background: rgba(56, 189, 248, 0.16);
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.45);
-        }
-
-        .status-testing {
-            background: rgba(255, 209, 102, 0.16);
-            color: var(--gold);
-            border: 1px solid rgba(255, 209, 102, 0.45);
-        }
-
-        .status-soon {
-            background: rgba(148, 163, 184, 0.16);
-            color: var(--text-muted);
-            border: 1px solid rgba(148, 163, 184, 0.4);
-        }
-
-        .genre-tag {
-            position: absolute;
-            bottom: 12px;
-            left: 14px;
-            background: rgba(5, 7, 17, 0.85);
-            backdrop-filter: blur(8px);
-            padding: 4px 10px;
-            border-radius: 8px;
-            font-size: 11.5px;
-            font-weight: 700;
-            color: var(--cyan);
-            border: 1px solid rgba(0, 242, 254, 0.3);
-            z-index: 2;
-        }
-
-        .game-body {
-            padding: 22px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        .game-title {
-            font-size: 21px;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 8px;
-        }
-
-        .game-desc {
-            color: var(--text-muted);
-            font-size: 14px;
-            margin-bottom: 16px;
-            flex: 1;
-        }
-
-        .game-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 18px;
-        }
-
-        .meta-chip {
-            font-size: 11.5px;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 4px 9px;
-            border-radius: 6px;
-            color: #cbd5e1;
-            font-weight: 600;
-        }
-
-        .game-actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .game-actions .btn {
-            flex: 0 1 auto;
-            white-space: nowrap;
-            padding: 10px 16px;
-            font-size: 13px;
-        }
-
-        /* Lightbox Image Album Modal */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 99999;
-            background: rgba(3, 5, 14, 0.96);
-            backdrop-filter: blur(12px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .modal-overlay.open {
-            display: flex;
-        }
-
-        .album-container {
-            max-width: 1080px;
-            width: 100%;
-            background: var(--bg-card);
-            border: 1px solid var(--border-glow);
-            border-radius: 22px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
-            animation: modalFadeIn 0.25s ease-out;
-        }
-
-        @keyframes modalFadeIn {
-            from { opacity: 0; transform: scale(0.96); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .album-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 24px;
-            background: rgba(5, 7, 17, 0.85);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .album-header-title {
-            font-size: 17px;
-            font-weight: 800;
-            color: var(--gold);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .album-close-btn {
-            background: transparent;
-            border: 1px solid rgba(255, 42, 133, 0.4);
-            color: var(--crimson);
-            border-radius: 10px;
-            padding: 6px 14px;
-            font-weight: 800;
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .album-close-btn:hover {
-            background: var(--crimson);
-            color: #fff;
-        }
-
-        .album-body {
-            position: relative;
-            background: #020308;
-            min-height: 440px;
-            max-height: 65vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .album-body img {
-            max-width: 100%;
-            max-height: 65vh;
-            object-fit: contain;
-            display: block;
-            border-radius: 8px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-            transition: opacity 0.2s ease-in-out;
-        }
-
-        .album-nav-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(14, 18, 38, 0.8);
-            color: #fff;
-            border: 1px solid var(--border-glow);
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            cursor: pointer;
-            transition: all 0.2s;
-            z-index: 10;
-        }
-
-        .album-nav-btn:hover {
-            background: var(--cyan);
-            color: #050711;
-        }
-
-        .album-prev-btn { left: 16px; }
-        .album-next-btn { right: 16px; }
-
-        .album-footer {
-            padding: 16px 24px;
-            background: rgba(5, 7, 17, 0.85);
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .album-caption-title {
-            font-size: 15px;
-            font-weight: 800;
-            color: #fff;
-        }
-
-        .album-caption-desc {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .album-thumbnails {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            padding-bottom: 4px;
-        }
-
-        .album-thumb {
-            width: 80px;
-            height: 48px;
-            border-radius: 8px;
-            border: 2px solid transparent;
-            cursor: pointer;
-            object-fit: cover;
-            opacity: 0.6;
-            transition: all 0.2s;
-            flex-shrink: 0;
-        }
-
-        .album-thumb:hover, .album-thumb.active {
-            opacity: 1;
-            border-color: var(--cyan);
-            transform: scale(1.05);
-        }
-
-        /* Video Player Modal */
-        .video-container {
-            max-width: 900px;
-            width: 100%;
-            background: var(--bg-card);
-            border: 1px solid var(--border-glow);
-            border-radius: 22px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
-            animation: modalFadeIn 0.25s ease-out;
-        }
-
-        .video-wrapper {
-            position: relative;
-            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-            height: 0;
-            background: #000;
-        }
-
-        .video-wrapper iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        /* Embedded Game Modal */
-        .game-modal {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            background: rgba(3, 5, 14, 0.94);
-            display: none;
-            flex-direction: column;
-            padding: 16px;
-        }
-
-        .game-modal.open {
-            display: flex;
-        }
-
-        .game-modal-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 18px;
-            background: #0e1226;
-            border: 1px solid var(--cyan);
-            border-radius: 12px 12px 0 0;
-        }
-
-        .game-modal-frame {
-            flex: 1;
-            width: 100%;
-            border: 1px solid var(--cyan);
-            border-top: none;
-            border-radius: 0 0 12px 12px;
-            background: #000;
-        }
-
-        /* Features & Studio Info */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 20px;
-        }
-
-        .feature-box {
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 18px;
-            padding: 24px;
-        }
-
-        .feature-icon {
-            font-size: 32px;
-            margin-bottom: 12px;
-        }
-
-        .feature-box h3 {
-            font-size: 18px;
-            color: var(--gold);
-            margin-bottom: 8px;
-        }
-
-        .feature-box p {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        /* Footer */
-        footer {
-            background: #03040a;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 44px 24px;
-            margin-top: 60px;
-        }
-
-        .footer-inner {
-            max-width: 1280px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .footer-links a:hover {
-            color: var(--cyan);
-        }
-
-        @media (max-width: 950px) {
-            .hero-card {
-                grid-template-columns: 1fr;
-                padding: 28px;
-            }
-            .hero-title {
-                font-size: 32px;
-            }
-            .family-grid {
-                grid-template-columns: 1fr;
-            }
-            .family-members-list {
-                grid-template-columns: 1fr;
-            }
-            .album-body {
-                min-height: 280px;
-            }
-        }
-    </style>
 </head>
 <body>
 
-    <!-- Top Navigation -->
+    <!-- Unified Multi-Game Studio Navbar -->
     <nav class="navbar">
         <div class="nav-container">
             <a href="#" class="brand">
@@ -1207,103 +71,133 @@
             </a>
 
             <div class="nav-links">
+                <a href="#catalog" data-i18n="navGames">Oyunlar</a>
                 <a href="marinext2100/" data-i18n="navFlagship">Marinext 2100</a>
                 <a href="folk-games/" data-i18n="navFolkGames">Folk Games</a>
-                <a href="marinext2100/worlds/" data-i18n="navWorlds">Dünyalar</a>
-                <a href="marinext2100/heroes/" data-i18n="navHeroes">Kahramanlar</a>
-                <a href="devlog/" data-i18n="navDevlog">Geliştirici Günlüğü</a>
+                <a href="devlog/" data-i18n="navDevlog">Devlog</a>
                 <a href="faq/" data-i18n="navFaq">SSS</a>
                 <a href="about/" data-i18n="navAbout">Hakkımızda</a>
                 <a href="contact/" data-i18n="navContact">İletişim</a>
-                <a href="release-notes.html" data-i18n="navChangelog">Sürüm Notları</a>
+            </div>
+
+            <div class="nav-controls">
+                <button type="button" class="theme-toggle-btn" onclick="togglePortalTheme()" aria-label="Açık temaya geç" title="Açık temaya geç" aria-pressed="false">☀️</button>
                 <div class="lang-switch">
-                    <button id="lang-tr" class="lang-btn active" onclick="switchLang('tr', true)">TR</button>
-                    <button id="lang-en" class="lang-btn" onclick="switchLang('en', true)">EN</button>
+                    <button type="button" id="lang-tr" class="lang-btn active" onclick="switchLang('tr', true)">TR</button>
+                    <button type="button" id="lang-en" class="lang-btn" onclick="switchLang('en', true)">EN</button>
                 </div>
+                <button type="button" class="nav-menu-toggle" onclick="toggleMobileNav()" aria-label="Menüyü aç/kapat" aria-expanded="false">☰</button>
             </div>
         </div>
     </nav>
 
-    <!-- Flagship Game Hero: Marinext 2100 -->
-    <section id="flagship" class="hero-section">
-        <div class="hero-card">
-            <div>
-                <span class="hero-badge" data-i18n="heroBadge">🔥 RESMİ GOOGLE PLAY LANSMANI • 10 YAŞINDAKİ OĞLUMUZUN HAYALİYLE BAŞLADI</span>
-                <h1 class="hero-title" data-i18n="heroTitle"><span>Marinext 2100</span> — Siber Gelecek &amp; Tarihi Kahramanlar</h1>
-                <p class="hero-desc" data-i18n="heroDesc">
-                    10 yaşındaki oğlumuz Yavuz Selim'in hayal ettiği, tüm ailemizin birlikte test ettiği ve Google Play tarafından onaylanan 2D Retro Platform Macerası! Fatih Sultan Mehmet, Yavuz Sultan Selim, Kanuni Sultan Süleyman ve siber savaşçılarla 100 kampanya zindanı, 50 Öte Evren etabı (15 dünya), 4 özel yetenek, 50 trol etabı ve 120 FPS ultra akıcı motor.
-                </p>
-
-                <div class="hero-pills">
-                    <span class="stat-pill" data-i18n="pillStages">⚔️ 150 Kampanya &amp; Öte Evren + 50 Trol</span>
-                    <span class="stat-pill" data-i18n="pillHeroes">👑 19 Kahraman (15 Ücretsiz + 4 VIP Efsane)</span>
-                    <span class="stat-pill" data-i18n="pillFps">⚡ 120 FPS Ultra Akıcı Motor</span>
-                    <span class="stat-pill" data-i18n="pillLangs">🌍 9 Dilde Tam Yerelleştirme</span>
-                </div>
-
-                <div class="cta-group">
-                    <a href="https://play.google.com/store/apps/details?id=com.cgstudiohome.marinext2100" target="_blank" class="btn btn-emerald" style="background: linear-gradient(135deg, #06d6a0, #00b4d8); color: #050711; font-weight: 700; box-shadow: 0 0 20px rgba(6, 214, 160, 0.4);">
-                        <span data-i18n="btnGooglePlay">📱 Google Play Store'dan İndir</span>
-                    </a>
-                    <button class="btn btn-primary" onclick="openGameModal()">
-                        <span data-i18n="btnPlayInline">🎮 Sayfa İçinde Hemen Oyna</span>
-                    </button>
-                    <a href="play/" target="_blank" class="btn btn-gold">
-                        <span data-i18n="btnPlayFull">🚀 Web'de Tam Ekran Oyna</span>
-                    </a>
-                    <a href="#family" class="btn btn-purple">
-                        <span data-i18n="btnFamilyStory">👨‍👩‍👧‍👦 Aile Hikayemiz &amp; Ekip</span>
-                    </a>
-                    <button class="btn btn-outline" onclick="openAlbum('marinext')">
-                        <span data-i18n="btnAlbum">🖼️ Resim Galerisi &amp; Albüm</span>
-                    </button>
-                    <button class="btn btn-crimson" onclick="openVideoModal('marinext')">
-                        <span data-i18n="btnVideo">🎬 Video &amp; Fragman İzle</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="hero-visual">
-                <div class="hero-visual-wrapper" onclick="openAlbum('marinext')" id="hero-visual-wrap" title="Ekran görüntülerini ve albümü incelemek için tıklayın">
-                    <img id="hero-promo-img" src="assets/promo/marinext-promo-tr.png" alt="Marinext 2100 Promo Banner" onerror="this.src='assets/feature-graphic-1024x500.jpg'">
-                    <div class="hero-visual-badge">
-                        🔍 <span data-i18n="heroInspectBadge">Albümü İncele</span>
+    <!-- Hybrid Dark Studio Hero + Dynamic Multi-Game Flagship Switcher -->
+    <section id="studio-hero" class="studio-hero-wrap">
+        <div class="studio-hero">
+            <div class="studio-hero-grid">
+                <div>
+                    <span class="hero-badge" data-i18n="heroBadge">★ BAĞIMSIZ AİLE OYUN &amp; TEKNOLOJİ STÜDYOSU</span>
+                    <h1 data-i18n="heroTitle">Hayal Gücünü <span class="accent">Küresel Oyunlara</span> Dönüştüren Aile Stüdyosu</h1>
+                    <p class="hero-desc" data-i18n="heroDesc">
+                        Siber gelecekte 120 FPS platform macerası <strong>Marinext 2100</strong>'den, dünyanın köklü geleneksel masa oyunlarını tek salonda buluşturan <strong>Folk Games: World Board Hub</strong>'a kadar tüm projelerimizi aynı çatı altında geliştiriyor ve tüm ailemizle test ediyoruz.
+                    </p>
+                    <div class="hero-cta-row">
+                        <a href="#catalog" class="btn btn-primary" data-i18n="btnExploreGames">🎮 Oyunlarımızı Keşfet</a>
+                        <a href="#family" class="btn btn-outline" data-i18n="btnFamilyStory">👨‍👩‍👧‍👦 Aile Hikayemiz</a>
+                        <a href="devlog/" class="btn btn-outline" data-i18n="btnReadDevlog">📝 Geliştirici Günlüğü</a>
                     </div>
+<!-- PORTAL:STUDIO_KPIS -->
                 </div>
-                <small id="hero-package-info" style="color: var(--text-muted); font-size: 12.5px;" data-i18n="heroPackageInfo">Paket Kimliği: <code>com.cgstudiohome.marinext2100</code> • Google Play Store Onaylı • Android 7.0 - 16 (API 36)</small>
+
+<!-- PORTAL:HERO_SHOWCASE -->
             </div>
         </div>
     </section>
 
-    <!-- Studio Metrics Strip -->
-    <div class="stats-strip">
-        <div class="stat-card">
-            <span class="stat-num" data-i18n="statTeamNum">4 Kişilik</span>
-            <span class="stat-label" data-i18n="statTeamLabel">Tutkulu Aile Geliştirici Ekibi</span>
+    <!-- Official Multi-Game Catalog (Auto-Discovered Sub-Cabinets) -->
+    <section id="catalog" class="section">
+        <div class="section-header">
+            <div>
+                <span class="section-kicker" data-i18n="catalogKicker">RESMİ STÜDYO KATALOĞU</span>
+                <h2 class="section-title" data-i18n="catalogTitle">🎮 Yayınlarımız &amp; Aktif Oyunlarımız</h2>
+                <p class="section-sub" data-i18n="catalogSub">Her oyun kendi bağımsız vitrini, sürüm takip uç noktası ve gizlilik merkeziyle otomatik olarak bu portalda yer alır.</p>
+            </div>
         </div>
-        <div class="stat-card">
-            <span class="stat-num" data-i18n="statLevelsNum">200</span>
-            <span class="stat-label" data-i18n="statLevelsLabel">Özel Tasarım Bölüm (Marinext 2100)</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-num" data-i18n="statFpsNum">120 FPS</span>
-            <span class="stat-label" data-i18n="statFpsLabel">Ultra Akıcı Oyun Motoru</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-num" data-i18n="statLangsNum">9 Dil</span>
-            <span class="stat-label" data-i18n="statLangsLabel">Global Otomatik Dil Desteği</span>
-        </div>
-    </div>
 
-    <!-- ==============================================================
-         FAMILY STORY & TEAM SECTION: CG Studio Home / Labs
-         ============================================================== -->
-    <section id="family" class="family-section">
+        <div class="catalog-stack">
+<!-- PORTAL:GAME_CARDS -->
+        </div>
+    </section>
+
+    <!-- Guides, Release Notes & Knowledge Hub (Both Games + Studio) -->
+    <section id="guides" class="section">
+        <div class="section-header">
+            <div>
+                <span class="section-kicker" data-i18n="guidesKicker">BİLGİ MERKEZİ</span>
+                <h2 class="section-title" data-i18n="guidesTitle">📘 Oyun Rehberleri, Sürüm Notları &amp; Devlog</h2>
+                <p class="section-sub" data-i18n="guidesSub">Marinext 2100 ve Folk Games oyuncuları için rehberler, yama notları, mühendislik yazıları ve yardım merkezi.</p>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <a href="marinext2100/" class="feature-box feature-box--cyan">
+                <div class="feature-icon">🎮</div>
+                <h3 data-i18n="gd1Title">Marinext 2100 Rehberi &amp; Kontroller</h3>
+                <p data-i18n="gd1Desc">Klavye ve dokunmatik kontroller, 4 özel Öte Evren yeteneği, ekonomi sistemi ve 11 Play Games başarımı (1.000 XP).</p>
+                <span class="feature-tag">Marinext 2100</span>
+            </a>
+            <a href="marinext2100/worlds/" class="feature-box feature-box--emerald">
+                <div class="feature-icon">🗺️</div>
+                <h3 data-i18n="gd2Title">15 Dünya, 25 Boss &amp; 50 Trol Modu</h3>
+                <p data-i18n="gd2Desc">Kristal Mağaralar'dan Omega Galaksi'ye 10 Kampanya Dünyası, Biyolüminesans Atlantis dahil 5 Öte Evren diyarı.</p>
+                <span class="feature-tag">Marinext 2100</span>
+            </a>
+            <a href="marinext2100/heroes/" class="feature-box feature-box--gold">
+                <div class="feature-icon">👑</div>
+                <h3 data-i18n="gd3Title">19 Kahraman &amp; Atölye Ansiklopedisi</h3>
+                <p data-i18n="gd3Desc">Fatih Sultan Mehmet, Yavuz Sultan Selim, Mete Han, 15 ana kahraman, 4 VIP efsane ve 66+ ekipmanın pasif bonusları.</p>
+                <span class="feature-tag">Marinext 2100</span>
+            </a>
+            <a href="folk-games/" class="feature-box feature-box--gold">
+                <div class="feature-icon">🎲</div>
+                <h3 data-i18n="gdFolkTitle">Folk Games: 5 Dünya Masa Oyunu</h3>
+                <p data-i18n="gdFolkDesc">Şam Barjis, Maya Puluc, Kore Yut Nori, Ashta Chamma ve Oware kuralları, 2.5D URP salon ve 13 küresel dil.</p>
+                <span class="feature-tag">Folk Games</span>
+            </a>
+            <a href="folk-games/release-notes.html" class="feature-box feature-box--emerald">
+                <div class="feature-icon">🌍</div>
+                <h3 data-i18n="gdFolkNotesTitle">Folk Games Sürüm Notları (13 Dil)</h3>
+                <p data-i18n="gdFolkNotesDesc">En güncel dahili test sürüm yenilikleri, çoklu dil geliştirmeleri ve oyuncu dostu güncelleme günlüğü.</p>
+                <span class="feature-tag">Folk Games</span>
+            </a>
+            <a href="devlog/" class="feature-box feature-box--violet">
+                <div class="feature-icon">📝</div>
+                <h3 data-i18n="gd4Title">Geliştirici Günlüğü (Devlog)</h3>
+                <p data-i18n="gd4Desc">120 FPS HTML5 Canvas motoru, 50 Trol Etabı seviye tasarımı ve 4 kişilik aile stüdyosu hikayemiz üzerine makaleler.</p>
+                <span class="feature-tag">CG Studio Home</span>
+            </a>
+            <a href="faq/" class="feature-box feature-box--cyan">
+                <div class="feature-icon">❓</div>
+                <h3 data-i18n="gd5Title">Sık Sorulan Sorular (SSS)</h3>
+                <p data-i18n="gd5Desc">Çevrimdışı oynama, bulut kayıt transferi, portal kilidi çözümü, performans ve oyuncu dostu reklam politikamız.</p>
+                <span class="feature-tag">CG Studio Home</span>
+            </a>
+            <a href="release-notes.html" class="feature-box feature-box--rose">
+                <div class="feature-icon">📋</div>
+                <h3 data-i18n="gd6Title">Marinext 2100 Sürüm Notları</h3>
+                <p data-i18n="gd6Desc">v1.0 lansmanından en güncel canlı sürüme kadar tüm yeniliklerin ve iyileştirmelerin kronolojisi.</p>
+                <span class="feature-tag">Marinext 2100</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Family Story & Core Team Section -->
+    <section id="family" class="section family-section">
         <div class="family-card-main">
             <div class="family-header">
                 <span class="family-badge" data-i18n="famBadge">★ BİR AİLE İÇİ GİRİŞİMCİLİK VE TEKNOLOJİ VAKASI</span>
                 <h2 class="family-title">
-                    <span data-i18n="famTitleHighlight">CG STUDIO HOME / LABS:</span> <span data-i18n="famTitle">10 Yaşında Bir Çocuğun Fikrinden Google Play Mağazasına</span>
+                    <span class="highlight" data-i18n="famTitleHighlight">CG STUDIO HOME / LABS:</span> <span data-i18n="famTitle">10 Yaşında Bir Çocuğun Fikrinden Küresel Mağazaya</span>
                 </h2>
                 <p class="family-desc" data-i18n="famDesc">
                     Biz bir aileyiz: <strong>Cevat (Baba), Gönül (Anne), Yavuz Selim (10 Yaş) ve İsranur (6 Yaş)</strong>. Çocuklarımızın sınırsız hayal gücünü yapay zeka ve profesyonel yazılım mühendisliğiyle harmanlayarak, tüm ailenin birlikte ürettiği, oynadığı ve test ettiği küresel projeler geliştiriyoruz.
@@ -1311,13 +205,12 @@
             </div>
 
             <div class="family-grid">
-                <!-- Sol Panel: Gerçek Aile & Çocuk Test Fotoğrafları Galerisi -->
                 <div class="family-photo-box">
                     <div class="family-main-img-wrap" onclick="openFamilyFeaturedInAlbum()" id="family-main-img-wrap" title="Büyütmek ve tüm test fotoğraflarını görmek için tıklayın">
                         <img id="family-featured-photo" src="assets/family/cg-studio-family-team.jpg" alt="CG Studio Home / Labs Çekirdek Aile Ekibi Stüdyoda">
                         <div class="family-photo-tag">
                             <span>📸 <span id="family-photo-tag-text" data-i18n="famPhotoTag">CG Studio Home / Labs — Çekirdek Aile Ekibimiz Stüdyoda Bir Arada</span></span>
-                            <span style="color: var(--cyan); font-size: 11.5px; white-space: nowrap;" data-i18n="famPhotoZoomHint">🔍 Tam Boyut</span>
+                            <span class="family-photo-zoom" data-i18n="famPhotoZoomHint">🔍 Tam Boyut</span>
                         </div>
                     </div>
                     <div class="family-thumbs-row">
@@ -1339,9 +232,7 @@
                     </p>
                 </div>
 
-                <!-- Sağ Panel: 4 Aile Bireyinin Yetki ve Görev Dağılımı -->
                 <div class="family-members-list">
-                    <!-- Cevat -->
                     <div class="member-card cevat">
                         <div class="member-header">
                             <div class="member-icon">💻</div>
@@ -1355,7 +246,6 @@
                         </p>
                     </div>
 
-                    <!-- Gönül -->
                     <div class="member-card gonul">
                         <div class="member-header">
                             <div class="member-icon">🛡️</div>
@@ -1369,7 +259,6 @@
                         </p>
                     </div>
 
-                    <!-- Yavuz Selim -->
                     <div class="member-card yavuz">
                         <div class="member-header">
                             <div class="member-icon">🎮</div>
@@ -1379,11 +268,10 @@
                             </div>
                         </div>
                         <p class="member-desc" data-i18n="descYavuz">
-                            Oyunun fikir babası, 100 siber zindan kurgusu, 50 akıl almaz trol etabı, tarihi sultan vizyonu ve ses efektleri konsepti.
+                            Marinext 2100'ün fikir babası, 100 siber zindan kurgusu, 50 akıl almaz trol etabı, tarihi sultan vizyonu ve ses efektleri konsepti.
                         </p>
                     </div>
 
-                    <!-- İsranur -->
                     <div class="member-card isranur">
                         <div class="member-header">
                             <div class="member-icon">⭐</div>
@@ -1399,84 +287,32 @@
                 </div>
             </div>
 
-            <!-- Tıklanabilir Tam Boyut Aile İnfografiği -->
             <div class="family-infographic-wrap" onclick="openAlbum('marinext', 3)" id="family-infographic-wrap" title="Aile İnfografiğini Tam Boyutta İncelemek İçin Tıklayın">
                 <img id="family-team-infographic" src="assets/family/family-team-tr.png" alt="CG Studio Home Aile Ekibi İnfografiği" onerror="this.src='assets/family/family-kids-couch-3.jpg'">
             </div>
         </div>
     </section>
 
-    <!-- Resmi Yayın, Oyun Rehberleri & CG Labs Yol Haritası -->
-    <section id="catalog" class="section">
+    <!-- CG Labs — R&D & Future Concept Roadmap -->
+    <section id="labs" class="section">
         <div class="section-header">
             <div>
-                <h2 class="section-title" data-i18n="catalogTitle">🎮 Resmi Oyunumuz, Rehber Hub &amp; CG Labs</h2>
-                <p class="section-sub" data-i18n="catalogSub">Yayındaki amiral gemimiz Marinext 2100, kapsamlı oynanış ansiklopedimiz, geliştirici günlüğümüz ve CG Labs Ar-Ge kavramları.</p>
-            </div>
-        </div>
-
-<!-- PORTAL:GAME_CARDS -->
-
-        <!-- 2. Marinext 2100 Bilgi, Rehber & Geliştirici Günlüğü -->
-        <div class="section-header" style="margin-top: 12px; margin-bottom: 18px;">
-            <div>
-                <h2 class="section-title" style="font-size: 24px;" data-i18n="guidesTitle">📘 Marinext 2100 Bilgi Merkezi &amp; Geliştirici Günlüğü</h2>
-                <p class="section-sub" data-i18n="guidesSub">Yeni başlayanlar ve ustalaşmak isteyenler için kontroller, dünyalar, kahramanlar, mühendislik yazıları ve yardım merkezi.</p>
-            </div>
-        </div>
-
-        <div class="features-grid" style="margin-bottom: 42px;">
-            <a href="marinext2100/" class="feature-box" style="text-decoration:none; display:block; border-color: rgba(0,242,254,0.28);">
-                <div class="feature-icon">🎮</div>
-                <h3 data-i18n="gd1Title">Resmi Oynanış Rehberi &amp; Kontroller</h3>
-                <p data-i18n="gd1Desc">Klavye ve dokunmatik kontroller, 4 özel Öte Evren yeteneği, ekonomi sistemi ve 11 Play Games başarımı (1.000 XP) rehberi.</p>
-            </a>
-            <a href="marinext2100/worlds/" class="feature-box" style="text-decoration:none; display:block; border-color: rgba(6,214,160,0.28);">
-                <div class="feature-icon">🗺️</div>
-                <h3 data-i18n="gd2Title">15 Dünya, 25 Boss &amp; 50 Trol Modu</h3>
-                <p data-i18n="gd2Desc">Kristal Mağaralar'dan Omega Galaksi'ye 10 Kampanya Dünyası, Biyolüminesans Atlantis dahil 5 Öte Evren diyarı ve Trol hayatta kalma taktikleri.</p>
-            </a>
-            <a href="marinext2100/heroes/" class="feature-box" style="text-decoration:none; display:block; border-color: rgba(255,209,102,0.28);">
-                <div class="feature-icon">👑</div>
-                <h3 data-i18n="gd3Title">19 Kahraman &amp; Atölye Ansiklopedisi</h3>
-                <p data-i18n="gd3Desc">Fatih Sultan Mehmet, Yavuz Sultan Selim, Mete Han, 15 ana kahraman, 4 VIP efsane ve 66+ ekipmanın detaylı pasif bonusları.</p>
-            </a>
-            <a href="devlog/" class="feature-box" style="text-decoration:none; display:block; border-color: rgba(168,85,247,0.3);">
-                <div class="feature-icon">📝</div>
-                <h3 data-i18n="gd4Title">Geliştirici Günlüğü (Devlog)</h3>
-                <p data-i18n="gd4Desc">120 FPS HTML5 Canvas motoru, 50 Trol Etabı seviye tasarımı ve 4 kişilik aile stüdyosu hikayemiz üzerine derin teknik makaleler.</p>
-            </a>
-            <a href="faq/" class="feature-box" style="text-decoration:none; display:block; border-color: rgba(0,242,254,0.22);">
-                <div class="feature-icon">❓</div>
-                <h3 data-i18n="gd5Title">Sık Sorulan Sorular (SSS)</h3>
-                <p data-i18n="gd5Desc">Çevrimdışı oynama, Google Drive bulut kayıt transferi, portal kilidi çözümü, performans ve oyuncu dostu reklam politikamız.</p>
-            </a>
-            <a href="release-notes.html" class="feature-box" style="text-decoration:none; display:block; border-color: rgba(255,42,133,0.28);">
-                <div class="feature-icon">📋</div>
-                <h3 data-i18n="gd6Title">Resmi Sürüm Notları (Changelog)</h3>
-                <p data-i18n="gd6Desc">v1.0 lansmanından en güncel sürüme kadar tüm yeniliklerin ve iyileştirmelerin oyuncu odaklı kronolojisi.</p>
-            </a>
-        </div>
-
-        <!-- 3. CG Labs — Ar-Ge & Gelecek Yol Haritası -->
-        <div class="section-header" style="margin-bottom: 20px;">
-            <div>
-                <h2 class="section-title" style="font-size: 24px;" data-i18n="labsTitle">🧪 CG Labs — Ar-Ge &amp; Gelecek Konsept Yol Haritası</h2>
+                <span class="section-kicker" data-i18n="labsKicker">AR-GE &amp; GELECEK</span>
+                <h2 class="section-title" data-i18n="labsTitle">🧪 CG Labs — Gelecek Konsept Yol Haritası</h2>
                 <p class="section-sub" data-i18n="labsSub">Stüdyomuzda fikir ve erken prototip aşamasında değerlendirilen yeni tür deneyimleri (henüz indirmeye açık değildir).</p>
             </div>
             <div class="filter-bar">
-                <button class="filter-btn active" onclick="filterGames('all', this)" data-i18n="filterAll">Tümü (5)</button>
-                <button class="filter-btn" onclick="filterGames('strategy', this)" data-i18n="filterStrategy">Strateji &amp; Tarih</button>
-                <button class="filter-btn" onclick="filterGames('racing', this)" data-i18n="filterRacing">Yarış &amp; Arcade</button>
-                <button class="filter-btn" onclick="filterGames('puzzle', this)" data-i18n="filterPuzzle">Bulmaca &amp; RPG</button>
-                <button class="filter-btn" onclick="filterGames('action', this)" data-i18n="filterSpaceCat">Uzay &amp; Aksiyon</button>
+                <button type="button" class="filter-btn active" onclick="filterGames('all', this)" data-i18n="filterAll">Tümü (5)</button>
+                <button type="button" class="filter-btn" onclick="filterGames('strategy', this)" data-i18n="filterStrategy">Strateji &amp; Tarih</button>
+                <button type="button" class="filter-btn" onclick="filterGames('racing', this)" data-i18n="filterRacing">Yarış &amp; Arcade</button>
+                <button type="button" class="filter-btn" onclick="filterGames('puzzle', this)" data-i18n="filterPuzzle">Bulmaca &amp; RPG</button>
+                <button type="button" class="filter-btn" onclick="filterGames('action', this)" data-i18n="filterSpaceCat">Uzay &amp; Aksiyon</button>
             </div>
         </div>
 
         <div class="games-grid" id="games-grid">
-            <!-- R&D 1: Ottoman Conquest 1517 -->
             <div class="game-card" data-genre="strategy">
-                <div class="game-banner" style="height: 150px; cursor: default; background: linear-gradient(135deg, #2a0a18, #451a03);">
+                <div class="game-banner game-banner--lab game-banner--lab-ottoman">
                     <div class="game-banner-icon">⚔️</div>
                     <span class="status-tag status-dev" data-i18n="tagSoon">🧪 AR-GE / KONSEPT</span>
                     <span class="genre-tag" data-i18n="genreStrategy">Tarihi Strateji / RTS</span>
@@ -1493,9 +329,8 @@
                 </div>
             </div>
 
-            <!-- R&D 2: Neon Drift 2100 -->
             <div class="game-card" data-genre="racing">
-                <div class="game-banner" style="height: 150px; cursor: default; background: linear-gradient(135deg, #042f2e, #0f172a);">
+                <div class="game-banner game-banner--lab game-banner--lab-drift">
                     <div class="game-banner-icon">🏎️</div>
                     <span class="status-tag status-dev" data-i18n="tagSoon">🧪 AR-GE / KONSEPT</span>
                     <span class="genre-tag" data-i18n="genreRacing">Siber Yarış / Arcade</span>
@@ -1512,9 +347,8 @@
                 </div>
             </div>
 
-            <!-- R&D 3: Shadow Dungeon -->
             <div class="game-card" data-genre="puzzle">
-                <div class="game-banner" style="height: 150px; cursor: default; background: linear-gradient(135deg, #064e3b, #1e1b4b);">
+                <div class="game-banner game-banner--lab game-banner--lab-dungeon">
                     <div class="game-banner-icon">❖</div>
                     <span class="status-tag status-dev" data-i18n="tagSoon">🧪 AR-GE / KONSEPT</span>
                     <span class="genre-tag" data-i18n="genreDungeon">Zindan RPG / Roguelike</span>
@@ -1531,9 +365,8 @@
                 </div>
             </div>
 
-            <!-- R&D 4: Quantum Blocks -->
             <div class="game-card" data-genre="puzzle">
-                <div class="game-banner" style="height: 150px; cursor: default; background: linear-gradient(135deg, #311042, #0f172a);">
+                <div class="game-banner game-banner--lab game-banner--lab-quantum">
                     <div class="game-banner-icon">🧩</div>
                     <span class="status-tag status-dev" data-i18n="tagSoon">🧪 AR-GE / KONSEPT</span>
                     <span class="genre-tag" data-i18n="genrePuzzle">Zeka &amp; Fizik Bulmacası</span>
@@ -1550,9 +383,8 @@
                 </div>
             </div>
 
-            <!-- R&D 5: Galactic Armada -->
             <div class="game-card" data-genre="action">
-                <div class="game-banner" style="height: 150px; cursor: default; background: linear-gradient(135deg, #172554, #090d16);">
+                <div class="game-banner game-banner--lab game-banner--lab-armada">
                     <div class="game-banner-icon">🛸</div>
                     <span class="status-tag status-dev" data-i18n="tagSoon">🧪 AR-GE / KONSEPT</span>
                     <span class="genre-tag" data-i18n="genreSpace">Uzay Aksiyon / Shoot 'em up</span>
@@ -1575,31 +407,32 @@
     <section id="tech" class="section">
         <div class="section-header">
             <div>
+                <span class="section-kicker" data-i18n="techKicker">TEKNOLOJİ &amp; İLKELER</span>
                 <h2 class="section-title" data-i18n="techTitle">⚡ Stüdyo Teknolojimiz ve Yaklaşımımız</h2>
-                <p class="section-sub" data-i18n="techSub">Oyuncu dostu tasarım, yüksek kare hızı ve küresel erişilebilirlik standartlarımız.</p>
+                <p class="section-sub" data-i18n="techSub">Çoklu motor mimarisi, küresel erişilebilirlik ve oyuncu dostu yayın standartlarımız.</p>
             </div>
         </div>
 
         <div class="features-grid">
-            <div class="feature-box">
+            <div class="feature-box feature-box--cyan">
                 <div class="feature-icon">🚀</div>
-                <h3 data-i18n="f1Title">120 FPS Özel Oyun Motoru</h3>
-                <p data-i18n="f1Desc">Hem mobil cihazlarda hem de web tarayıcılarında sıfır gecikmeyle çalışan, donanım hızlandırmalı yüksek performanslı 2D/Canvas mimarisi.</p>
+                <h3 data-i18n="f1Title">Çoklu Oyun Motoru Mimarisi</h3>
+                <p data-i18n="f1Desc">Marinext 2100'de 120 FPS donanım hızlandırmalı HTML5 Canvas + Capacitor, Folk Games'te 2.5D Unity URP + SSAO mimarisi.</p>
             </div>
-            <div class="feature-box">
+            <div class="feature-box feature-box--emerald">
                 <div class="feature-icon">🌍</div>
-                <h3 data-i18n="f2Title">9 Dilde Otomatik Algılama</h3>
-                <p data-i18n="f2Desc">Oyuncunun telefon dilini (TR, EN, RU, IT, ES, FR, KO, ZH, JA) otomatik tanıyan akıllı yerelleştirme altyapısı.</p>
+                <h3 data-i18n="f2Title">13+ Dilde Otomatik Yerelleştirme</h3>
+                <p data-i18n="f2Desc">Arapça RTL, Hintçe, CJK ve Latin alfabelerinde sıfır taşma ve cihaz diline göre otomatik ilk açılış seçimi.</p>
             </div>
-            <div class="feature-box">
+            <div class="feature-box feature-box--gold">
                 <div class="feature-icon">🤝</div>
                 <h3 data-i18n="f3Title">Kullanıcı Dostu Deneyim</h3>
-                <p data-i18n="f3Desc">Tamamen ücretsiz oynanışa ek olarak isteyen oyuncular için baskısız, esnek Reklamsız (VIP Pass: 4 Özel Efsane Kahraman, 4 Zirve Kahramanda Erken Erişim, 12 Atölye Ekipmanı, 3 İsteğe Bağlı VIP Güç Modülü, Sv.2 VIP MK-II Güçlendirmeler &amp; Ömür Boyu Seçenekleri) sunan saygılı oyun ekonomisi.</p>
+                <p data-i18n="f3Desc">Aktif oynanış ortasında zorunlu tam ekran reklam yok. Tüm temel içerikler ücretsiz oynanışla erişilebilir; isteğe bağlı VIP destekli model.</p>
             </div>
-            <div class="feature-box">
+            <div class="feature-box feature-box--violet">
                 <div class="feature-icon">🛡️</div>
-                <h3 data-i18n="f4Title">Gizlilik ve Güvenlik Önceliği</h3>
-                <p data-i18n="f4Desc">Google Play Store ve AdMob politikalarına tam uyumlu, kişisel verileri harici sunucularda toplamayan güvenli yerel kayıt sistemi.</p>
+                <h3 data-i18n="f4Title">Gizlilik ve İzole Portal Yapısı</h3>
+                <p data-i18n="f4Desc">Google Play &amp; AdMob uyumlu, her oyunun kendi sürüm takip ve gizlilik sayfasını izole biçimde sunduğu çoklu-PC güvenli mimari.</p>
             </div>
         </div>
     </section>
@@ -1607,13 +440,13 @@
     <!-- Embedded Live Game Modal -->
     <div id="game-modal" class="game-modal">
         <div class="game-modal-bar">
-            <div style="display:flex; align-items:center; gap:12px;">
-                <strong style="color: var(--gold); font-size: 16px;" data-i18n="gameModalTitle">🎮 Marinext 2100 — Canlı Oyun Ekranı</strong>
-                <span style="color: var(--text-muted); font-size: 13px;" data-i18n="gameModalSub">(Tam ekran için sağdaki butonu kullanabilirsiniz)</span>
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <strong class="game-modal-title" data-i18n="gameModalTitle">🎮 Marinext 2100 — Canlı Oyun Ekranı</strong>
+                <span class="game-modal-sub" data-i18n="gameModalSub">(Tam ekran için sağdaki butonu kullanabilirsiniz)</span>
             </div>
             <div style="display:flex; gap:10px;">
-                <a href="play/" target="_blank" class="btn btn-gold" style="padding: 6px 14px; font-size: 13px;" data-i18n="btnNewTab">🚀 Yeni Sekmede Tam Ekran Aç</a>
-                <button class="btn btn-outline" style="padding: 6px 14px; font-size: 13px; border-color: var(--crimson); color: var(--crimson);" onclick="closeGameModal()" data-i18n="btnClose">✕ Kapat</button>
+                <a href="play/" target="_blank" rel="noopener" class="btn btn-gold btn-sm" data-i18n="btnNewTab">🚀 Yeni Sekmede Tam Ekran Aç</a>
+                <button type="button" class="btn btn-outline btn-sm" style="border-color: var(--accent-rose); color: #fda4af;" onclick="closeGameModal()" data-i18n="btnClose">✕ Kapat</button>
             </div>
         </div>
         <iframe id="game-iframe" class="game-modal-frame" src="" allow="autoplay; fullscreen"></iframe>
@@ -1625,14 +458,14 @@
             <div class="album-header">
                 <div class="album-header-title">
                     <span id="album-title" data-i18n="defaultAlbumTitle">🖼️ Marinext 2100 Albümü</span>
-                    <span id="album-counter" style="color:var(--cyan); font-size:13px; font-weight:700;">(1 / 10)</span>
+                    <span id="album-counter" class="album-counter">(1 / 10)</span>
                 </div>
-                <button class="album-close-btn" onclick="closeAlbumModal()" data-i18n="btnClose">✕ Kapat</button>
+                <button type="button" class="album-close-btn" onclick="closeAlbumModal()" data-i18n="btnClose">✕ Kapat</button>
             </div>
             <div class="album-body">
-                <button class="album-nav-btn album-prev-btn" onclick="navigateAlbum(-1)">‹</button>
+                <button type="button" class="album-nav-btn album-prev-btn" onclick="navigateAlbum(-1)" aria-label="Önceki görsel">‹</button>
                 <img id="album-current-img" src="" alt="Album Image">
-                <button class="album-nav-btn album-next-btn" onclick="navigateAlbum(1)">›</button>
+                <button type="button" class="album-nav-btn album-next-btn" onclick="navigateAlbum(1)" aria-label="Sonraki görsel">›</button>
             </div>
             <div class="album-footer">
                 <div>
@@ -1652,55 +485,90 @@
                     <span id="video-modal-title" data-i18n="videoModalTitle">🎬 Tanıtım &amp; Oynanış Videosu</span>
                 </div>
                 <div style="display:flex; gap:8px;">
-                    <a id="video-external-btn" href="#" target="_blank" class="btn btn-gold" style="padding:5px 12px; font-size:12px;" data-i18n="btnOpenYoutube">YouTube'da Aç ↗</a>
-                    <button class="album-close-btn" onclick="closeVideoModal()" data-i18n="btnClose">✕ Kapat</button>
+                    <a id="video-external-btn" href="#" target="_blank" rel="noopener" class="btn btn-gold btn-sm" data-i18n="btnOpenYoutube">YouTube'da Aç ↗</a>
+                    <button type="button" class="album-close-btn" onclick="closeVideoModal()" data-i18n="btnClose">✕ Kapat</button>
                 </div>
             </div>
             <div class="video-wrapper">
                 <iframe id="video-iframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                 <div id="video-coming-soon" style="position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:32px; gap:14px; background: radial-gradient(circle at center, #141a38 0%, #050711 100%);">
                     <div style="font-size:48px;">🎬</div>
-                    <h3 id="video-cs-title" style="color:var(--gold); font-size:20px; font-weight:700;"></h3>
-                    <p id="video-cs-desc" style="color:var(--text-muted); max-width:520px; font-size:14.5px; line-height:1.6;"></p>
+                    <h3 id="video-cs-title" style="color:#f5c451; font-size:20px; font-weight:700;"></h3>
+                    <p id="video-cs-desc" style="color:#cbd5e1; max-width:520px; font-size:14.5px; line-height:1.6;"></p>
                     <a id="video-cs-btn" href="https://www.youtube.com/@CGStudioHome" target="_blank" rel="noopener" class="btn btn-crimson" style="margin-top:6px;"></a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Footer -->
+    <!-- Multi-Column Umbrella Studio Footer -->
     <footer>
-        <div class="footer-inner">
+        <div class="footer-grid">
             <div>
-                <strong style="color: #fff; font-size: 16px;">CG Studio Home &amp; Labs</strong>
-                <p style="color: var(--text-muted); font-size: 13px; margin-top: 4px;">
-                    <span data-i18n="footerRights">© 2026 CG Studio Home &amp; Labs. Tüm hakları saklıdır. Bir Aile İçi Teknoloji ve Girişimcilik Projesidir. | İletişim:</span> <a href="mailto:info@erpdanisman.com" style="color: var(--cyan);">info@erpdanisman.com</a>
+                <div class="footer-brand-title">CG Studio Home &amp; Labs</div>
+                <p class="footer-copy" data-i18n="footerTagline">
+                    4 kişilik çekirdek aile ekibimizle web, mobil ve TV için oyuncu dostu, çok dilli bağımsız oyunlar geliştiriyoruz.
+                </p>
+                <p class="footer-copy">
+                    <a href="mailto:info@erpdanisman.com">info@erpdanisman.com</a>
                 </p>
             </div>
-            <div class="footer-links">
-                <a href="marinext2100/" data-i18n="footGuide">Oyun Rehberi</a>
-                <a href="marinext2100/worlds/" data-i18n="footWorlds">15 Dünya</a>
-                <a href="marinext2100/heroes/" data-i18n="footHeroes">19 Kahraman</a>
-                <a href="devlog/" data-i18n="footDevlog">Geliştirici Günlüğü</a>
-                <a href="faq/" data-i18n="footFaq">SSS</a>
-                <a href="about/" data-i18n="footAbout">Hakkımızda</a>
-                <a href="contact/" data-i18n="footContact">İletişim</a>
-                <a href="https://play.google.com/store/apps/details?id=com.cgstudiohome.marinext2100" target="_blank" rel="noopener" data-i18n="footPlayStore">Google Play Store</a>
-                <a href="https://www.youtube.com/@CGStudioHome" target="_blank" rel="noopener">YouTube</a>
-                <a href="play/" data-i18n="footPlay">Web'de Oyna</a>
-                <a href="release-notes.html" data-i18n="footChangelog">Sürüm Notları</a>
-                <a href="privacy-policy.html" data-i18n="footPrivacy">Gizlilik Politikası</a>
-                <a href="terms.html" data-i18n="footTerms">Hizmet Şartları</a>
-                <a href="ads.txt" target="_blank">ads.txt</a>
-                <a href="app-ads.txt" target="_blank">app-ads.txt</a>
+            <div class="footer-col">
+                <h4 data-i18n="footColGames">Oyunlarımız</h4>
+                <ul>
+                    <li><a href="marinext2100/">Marinext 2100</a></li>
+                    <li><a href="folk-games/">Folk Games: World Board Hub</a></li>
+                    <li><a href="play/" data-i18n="footPlay">Web'de Oyna (Marinext)</a></li>
+                    <li><a href="release-notes.html" data-i18n="footChangelog">Marinext Sürüm Notları</a></li>
+                    <li><a href="folk-games/release-notes.html" data-i18n="footFolkChangelog">Folk Games Sürüm Notları</a></li>
+                </ul>
             </div>
+            <div class="footer-col">
+                <h4 data-i18n="footColStudio">Stüdyo</h4>
+                <ul>
+                    <li><a href="devlog/" data-i18n="footDevlog">Geliştirici Günlüğü</a></li>
+                    <li><a href="faq/" data-i18n="footFaq">SSS</a></li>
+                    <li><a href="about/" data-i18n="footAbout">Hakkımızda</a></li>
+                    <li><a href="contact/" data-i18n="footContact">İletişim</a></li>
+                    <li><a href="https://www.youtube.com/@CGStudioHome" target="_blank" rel="noopener">YouTube</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footColLegal">Yasal &amp; Doğrulama</h4>
+                <ul>
+                    <li><a href="privacy-policy.html" data-i18n="footPrivacy">Gizlilik Politikası</a></li>
+                    <li><a href="terms.html" data-i18n="footTerms">Hizmet Şartları</a></li>
+                    <li><a href="folk-games/privacy-policy.html" data-i18n="footFolkPrivacy">Folk Games Gizlilik</a></li>
+                    <li><a href="folk-games/account-deletion.html" data-i18n="footFolkDelete">Folk Games Veri Silme</a></li>
+                    <li><a href="ads.txt" target="_blank">ads.txt</a> · <a href="app-ads.txt" target="_blank">app-ads.txt</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-i18n="footerRights">© 2026 CG Studio Home &amp; Labs. Tüm hakları saklıdır. Bir Aile İçi Teknoloji ve Girişimcilik Projesidir.</span>
+            <span><a href="https://play.google.com/store/apps/details?id=com.cgstudiohome.marinext2100" target="_blank" rel="noopener" data-i18n="footPlayStore">Google Play Store</a></span>
         </div>
     </footer>
 
     <script>
         let currentLang = 'tr';
 
-        // ALBUMS DATA (Zenginleştirilmiş Hikaye, Aile ve Oyun İçi Görseller)
+        // HERO MULTI-GAME SPOTLIGHT SWITCHER
+        function switchHeroSpotlight(slug) {
+            document.querySelectorAll('.spotlight-tab').forEach(function (tab) {
+                const isActive = tab.getAttribute('data-spotlight-slug') === slug;
+                tab.classList.toggle('active', isActive);
+                tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+            document.querySelectorAll('.spotlight-panel').forEach(function (panel) {
+                panel.classList.toggle('active', panel.getAttribute('data-spotlight-panel') === slug);
+            });
+            if (typeof gtag === 'function') {
+                gtag('event', 'select_hero_spotlight', { game: slug });
+            }
+        }
+
+        // ALBUMS DATA (Marinext 2100 + Folk Games + CG Labs)
         const ALBUMS = {
             marinext: {
                 title: { tr: "Marinext 2100 — Tam Tanıtım, Aile Hikayesi & Ekran Görüntüleri Albümü", en: "Marinext 2100 — Full Showcase, Family Journey & Gameplay Album" },
@@ -1797,53 +665,43 @@
                     }
                 ]
             },
-            ottoman: {
-                title: { tr: "Ottoman Conquest: 1517 — Konsept Galerisi", en: "Ottoman Conquest: 1517 — Concept Gallery" },
+            folkgames: {
+                title: { tr: "Folk Games: World Board Hub — Ekran Görüntüleri Galerisi", en: "Folk Games: World Board Hub — Screenshots Gallery" },
                 images: [
                     {
-                        src: { tr: "assets/screenshots/marinext-2-tr.png", en: "assets/screenshots/marinext-2-en.png" },
-                        title: { tr: "Yavuz Sultan Selim Han & Ridaniye Seferi", en: "Sultan Selim I & The Ridaniya Campaign" },
-                        desc: { tr: "Tarihi meydan muharebeleri, yeniçeri taburları ve sahra toplarıyla taktiksel ordu yönetimi.", en: "Historical battlefield command, Janissary battalions, and tactical field artillery sieges." }
-                    }
-                ]
-            },
-            neondrift: {
-                title: { tr: "Neon Drift 2100 — Konsept Galerisi", en: "Neon Drift 2100 — Concept Gallery" },
-                images: [
+                        src: "folk-games/assets/feature.jpg",
+                        title: { tr: "Folk Games: World Board Hub — Resmi Tanıtım Afişi", en: "Folk Games: World Board Hub — Official Feature Banner" },
+                        desc: { tr: "5 köklü dünya masa oyunu, 2.5D URP salon atmosferi ve 13 küresel dil desteği tek çatı altında.", en: "Five classic world board games, a 2.5D URP salon tabletop, and 13 global languages in one hub." }
+                    },
                     {
-                        src: { tr: "assets/feature-graphic-1024x500.jpg", en: "assets/feature-graphic-1024x500.jpg" },
-                        title: { tr: "2100 Siber Otoyollarında Yerçekimsiz Drift", en: "Zero-G Drifting on 2100 Cyber Highways" },
-                        desc: { tr: "120 FPS fizik motoru, neon pistler, özel araç modifiye garajı ve zamana karşı yarış.", en: "120 FPS physics, neon-lit tracks, deep vehicle modification garage, and time-attack trials." }
-                    }
-                ]
-            },
-            shadowdungeon: {
-                title: { tr: "Shadow Dungeon — Konsept Galerisi", en: "Shadow Dungeon — Concept Gallery" },
-                images: [
+                        src: "folk-games/assets/shot_hub.jpg",
+                        title: { tr: "Ana Salon & Oyun Seçim Merkezi", en: "Main Salon & Game Hub" },
+                        desc: { tr: "Tüm yöresel oyunlara, çevrimiçi eşleşmeye ve özel odalara tek dokunuşla erişim.", en: "One-tap access to regional rules, online matchmaking, and private rooms." }
+                    },
                     {
-                        src: { tr: "assets/screenshots/marinext-3-tr.png", en: "assets/screenshots/marinext-3-en.png" },
-                        title: { tr: "Karanlık Zindan Muhafızları & Zümrüt Kalıntılar", en: "Dark Dungeon Guardians & Emerald Relics" },
-                        desc: { tr: "Prosedürel zindanlar, antik kalıntılar ve zengin ekipman yükseltme sistemleri.", en: "Procedural dungeons, ancient relics, and deep loot crafting mechanics." }
-                    }
-                ]
-            },
-            quantum: {
-                title: { tr: "Quantum Blocks: Gravity Lab — Konsept Galerisi", en: "Quantum Blocks: Gravity Lab — Concept Gallery" },
-                images: [
+                        src: "folk-games/assets/shot_barjis.jpg",
+                        title: { tr: "Şam Barjis / Peçiç / Pachisi", en: "Damascus Barjis / Peçiç / Pachisi" },
+                        desc: { tr: "Kumaş örtülü haç tahtada 6 deniz kabuğu (wada) ile klasik strateji ve şans yarışı.", en: "Classic cross-board race played with six cowrie shells on an authentic cloth mat." }
+                    },
                     {
-                        src: { tr: "assets/screenshots/marinext-1-tr.png", en: "assets/screenshots/marinext-1-en.png" },
-                        title: { tr: "Solucan Delikleri & Yerçekimi Bulmacaları", en: "Wormholes & Gravity Puzzles" },
-                        desc: { tr: "Lazer kırılmaları ve kuantum labirentleriyle zihni zorlayan 100'den fazla bölüm.", en: "Laser refraction and quantum lab mazes spanning over 100 mind-bending levels." }
-                    }
-                ]
-            },
-            armada: {
-                title: { tr: "Galactic Armada — Konsept Galerisi", en: "Galactic Armada — Concept Gallery" },
-                images: [
+                        src: "folk-games/assets/shot_puluc.jpg",
+                        title: { tr: "Maya Puluc", en: "Maya Puluc" },
+                        desc: { tr: "Mezoamerika'nın kadim esir alma ve geri dönüş hattı oyunu.", en: "Ancient Mesoamerican capture-and-return board duel." }
+                    },
                     {
-                        src: { tr: "assets/feature-graphic-1024x500.jpg", en: "assets/feature-graphic-1024x500.jpg" },
-                        title: { tr: "Yıldızlararası Uzay Cephesi & Ana Gemiler", en: "Interstellar Space Front & Boss Motherships" },
-                        desc: { tr: "Plazma kalkanları, filo yükseltmeleri ve galaktik istilacılara karşı sonsuz dalga savunması.", en: "Plasma shields, fleet upgrades, and endless wave survival against colossal alien motherships." }
+                        src: "folk-games/assets/shot_yut.jpg",
+                        title: { tr: "Kore Yut Nori", en: "Korean Yut Nori" },
+                        desc: { tr: "Dört ahşap çubuk (yut) ile kestirme yolları kullanan heyecanlı takım yarışı.", en: "Fast-paced shortcut race thrown with four traditional wooden yut sticks." }
+                    },
+                    {
+                        src: "folk-games/assets/shot_ashta.jpg",
+                        title: { tr: "Güney Hindistan Ashta Chamma", en: "South Indian Ashta Chamma" },
+                        desc: { tr: "5x5 ve 7x7 karelerinde merkeze ilerleyen klasik Hint masa oyunu.", en: "Traditional Indian race toward the center safe square." }
+                    },
+                    {
+                        src: "folk-games/assets/shot_oware.jpg",
+                        title: { tr: "Oware / Ayo Olopon (Mancala)", en: "Oware / Ayo Olopon (Mancala)" },
+                        desc: { tr: "Batı Afrika'nın derin hesap gerektiren kadim tohum ekme ve hasat stratejisi.", en: "Deep counting and seed-harvesting strategy from West Africa." }
                     }
                 ]
             }
@@ -1856,46 +714,15 @@
                 embedUrl: "https://www.youtube-nocookie.com/embed/duqH-Esyflk?autoplay=1",
                 watchUrl: "https://www.youtube.com/watch?v=duqH-Esyflk",
                 comingSoon: false
-            },
-            ottoman: {
-                title: { tr: "Ottoman Conquest: 1517 — Fragman Hazırlanıyor", en: "Ottoman Conquest: 1517 — Trailer Coming Soon" },
-                embedUrl: "",
-                watchUrl: "https://www.youtube.com/@CGStudioHome",
-                comingSoon: true
-            },
-            neondrift: {
-                title: { tr: "Neon Drift 2100 — Fragman Hazırlanıyor", en: "Neon Drift 2100 — Trailer Coming Soon" },
-                embedUrl: "",
-                watchUrl: "https://www.youtube.com/@CGStudioHome",
-                comingSoon: true
-            },
-            shadowdungeon: {
-                title: { tr: "Shadow Dungeon — Fragman Hazırlanıyor", en: "Shadow Dungeon — Trailer Coming Soon" },
-                embedUrl: "",
-                watchUrl: "https://www.youtube.com/@CGStudioHome",
-                comingSoon: true
-            },
-            quantum: {
-                title: { tr: "Quantum Blocks — Fragman Hazırlanıyor", en: "Quantum Blocks — Trailer Coming Soon" },
-                embedUrl: "",
-                watchUrl: "https://www.youtube.com/@CGStudioHome",
-                comingSoon: true
-            },
-            armada: {
-                title: { tr: "Galactic Armada — Fragman Hazırlanıyor", en: "Galactic Armada — Trailer Coming Soon" },
-                embedUrl: "",
-                watchUrl: "https://www.youtube.com/@CGStudioHome",
-                comingSoon: true
             }
         };
 
-        // ALBUM STATE
         let activeAlbumKey = 'marinext';
         let activeImageIndex = 0;
 
-        function openAlbum(albumKey, initialIndex = 0) {
+        function openAlbum(albumKey, initialIndex) {
             activeAlbumKey = albumKey || 'marinext';
-            activeImageIndex = initialIndex;
+            activeImageIndex = typeof initialIndex === 'number' ? initialIndex : 0;
             const album = ALBUMS[activeAlbumKey];
             if (!album) return;
 
@@ -1925,17 +752,16 @@
             const imgSrc = (typeof item.src === 'object') ? (item.src[currentLang] || item.src.tr) : item.src;
             const imgEl = document.getElementById('album-current-img');
             imgEl.style.opacity = '0.3';
-            setTimeout(() => {
+            setTimeout(function () {
                 imgEl.src = imgSrc;
                 imgEl.style.opacity = '1';
-            }, 100);
+            }, 90);
 
-            document.getElementById('album-counter').textContent = `(${activeImageIndex + 1} / ${album.images.length})`;
+            document.getElementById('album-counter').textContent = '(' + (activeImageIndex + 1) + ' / ' + album.images.length + ')';
             document.getElementById('album-caption-title').textContent = item.title[currentLang] || item.title.tr;
             document.getElementById('album-caption-desc').textContent = item.desc[currentLang] || item.desc.tr;
 
-            // Highlight thumbnail
-            document.querySelectorAll('.album-thumb').forEach((thumb, idx) => {
+            document.querySelectorAll('.album-thumb').forEach(function (thumb, idx) {
                 thumb.classList.toggle('active', idx === activeImageIndex);
             });
         }
@@ -1944,12 +770,12 @@
             const album = ALBUMS[activeAlbumKey];
             const thumbsContainer = document.getElementById('album-thumbnails');
             thumbsContainer.innerHTML = '';
-            album.images.forEach((item, idx) => {
+            album.images.forEach(function (item, idx) {
                 const thumb = document.createElement('img');
                 thumb.className = 'album-thumb' + (idx === activeImageIndex ? ' active' : '');
                 thumb.src = (typeof item.src === 'object') ? (item.src[currentLang] || item.src.tr) : item.src;
                 thumb.alt = 'Thumbnail ' + (idx + 1);
-                thumb.onclick = () => {
+                thumb.onclick = function () {
                     activeImageIndex = idx;
                     renderAlbumSlide();
                 };
@@ -1962,19 +788,21 @@
             renderAlbumSlide();
         }
 
-        // FAMILY PHOTO SWITCHER IN MAIN PAGE
+        // FAMILY PHOTO SWITCHER
         let activeFamilyAlbumIndex = 1;
         let activeFamilyTagKey = 'famPhotoTag';
 
         function setFamilyMainPhoto(src, thumbEl, albumIdx, tagKey) {
             const featuredEl = document.getElementById('family-featured-photo');
             if (featuredEl) featuredEl.src = src;
-            document.querySelectorAll('.family-thumb-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.family-thumb-item').forEach(function (el) {
+                el.classList.remove('active');
+            });
             if (thumbEl) thumbEl.classList.add('active');
             if (typeof albumIdx === 'number') activeFamilyAlbumIndex = albumIdx;
             if (tagKey) {
                 activeFamilyTagKey = tagKey;
-                const dict = (typeof I18N !== 'undefined' && (I18N[currentLang] || I18N.tr)) || {};
+                const dict = (I18N[currentLang] || I18N.tr);
                 const tagTextEl = document.getElementById('family-photo-tag-text');
                 if (tagTextEl && dict[tagKey]) {
                     tagTextEl.textContent = dict[tagKey];
@@ -2001,17 +829,6 @@
                 iframe.src = '';
                 iframe.style.display = 'none';
                 comingSoonEl.style.display = 'flex';
-                const isEn = (currentLang === 'en');
-                document.getElementById('video-cs-title').textContent = isEn
-                    ? 'Official trailer for this project is in production!'
-                    : 'Bu projenin tanıtım fragmanı hazırlanıyor!';
-                document.getElementById('video-cs-desc').textContent = isEn
-                    ? 'Subscribe to our official CGStudioHome YouTube channel for upcoming gameplay reveals and trailers.'
-                    : 'Yeni videolar ve oynanış fragmanları için resmi CGStudioHome YouTube kanalımıza abone olabilirsiniz.';
-                document.getElementById('video-cs-btn').textContent = isEn
-                    ? 'Visit Our YouTube Channel (@CGStudioHome) ↗'
-                    : 'YouTube Kanalımıza Git (@CGStudioHome) ↗';
-                extBtn.textContent = isEn ? 'Our YouTube Channel ↗' : 'YouTube Kanalımız ↗';
             } else {
                 comingSoonEl.style.display = 'none';
                 iframe.style.display = 'block';
@@ -2040,8 +857,7 @@
             }
         }
 
-        // KEYBOARD SHORTCUTS
-        document.addEventListener('keydown', (e) => {
+        document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
                 closeAlbumModal();
                 closeVideoModal();
@@ -2075,9 +891,11 @@
         }
 
         function filterGames(genre, btn) {
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.filter-btn').forEach(function (b) {
+                b.classList.remove('active');
+            });
             btn.classList.add('active');
-            document.querySelectorAll('#games-grid .game-card').forEach(card => {
+            document.querySelectorAll('#games-grid .game-card').forEach(function (card) {
                 if (genre === 'all' || card.getAttribute('data-genre') === genre) {
                     card.style.display = 'flex';
                 } else {
@@ -2086,55 +904,54 @@
             });
         }
 
-        // ==============================================================
-        // COMPLETE 100% I18N DICTIONARY (TR & EN)
-        // ==============================================================
+        // COMPLETE TR & EN I18N DICTIONARY
         const I18N = {
             tr: {
                 pageTitle: "CG Studio Home & Labs | Aile Yapımı Oyunlar & Teknoloji Portalı",
-                metaDesc: "CG Studio Home & Labs — Aile yapımı bağımsız oyunlar ve yeni nesil mobil/web projeleri geliştirici portalı.",
+                metaDesc: "CG Studio Home & Labs — Marinext 2100 ve Folk Games aile yapımı bağımsız oyunlar geliştirici portalı.",
                 studioSub: "AİLE OYUN & TEKNOLOJİ STÜDYOSU",
+                navGames: "Oyunlar",
                 navFlagship: "Marinext 2100",
-                navWorlds: "Dünyalar",
-                navHeroes: "Kahramanlar",
-                navDevlog: "Geliştirici Günlüğü",
+                navFolkGames: "Folk Games",
+                navDevlog: "Devlog",
                 navFaq: "SSS",
                 navAbout: "Hakkımızda",
                 navContact: "İletişim",
-                navChangelog: "Sürüm Notları",
 
-                // Flagship Hero
-                heroBadge: "🔥 RESMİ GOOGLE PLAY LANSMANI • 10 YAŞINDAKİ OĞLUMUZUN HAYALİYLE BAŞLADI",
-                heroTitle: "<span>Marinext 2100</span> — Siber Gelecek & Tarihi Kahramanlar",
-                heroDesc: "10 yaşındaki oğlumuz Yavuz Selim'in hayal ettiği, tüm ailemizin birlikte test ettiği ve Google Play tarafından onaylanan 2D Retro Platform Macerası! Fatih Sultan Mehmet, Yavuz Sultan Selim, Kanuni Sultan Süleyman ve siber savaşçılarla 100 kampanya zindanı, 50 Öte Evren etabı (15 dünya), 4 özel yetenek, 50 trol etabı ve 120 FPS ultra akıcı motor.",
-                pillStages: "⚔️ 150 Kampanya & Öte Evren + 50 Trol",
-                pillHeroes: "👑 19 Kahraman (15 Ücretsiz + 4 VIP Efsane)",
-                pillFps: "⚡ 120 FPS Ultra Akıcı Motor",
-                pillLangs: "🌍 9 Dilde Tam Yerelleştirme",
-                btnGooglePlay: "📱 Google Play Store'dan İndir",
-                btnPlayInline: "🎮 Sayfa İçinde Hemen Oyna",
-                btnPlayFull: "🚀 Web'de Tam Ekran Oyna",
-                btnFamilyStory: "👨‍👩‍👧‍👦 Aile Hikayemiz & Ekip",
-                btnAlbum: "🖼️ Resim Galerisi & Albüm",
-                btnVideo: "🎬 Video & Fragman İzle",
-                heroInspectBadge: "Albümü İncele",
-                heroPackageInfo: "Paket Kimliği: <code>com.cgstudiohome.marinext2100</code> • Google Play Store Onaylı • Android 7.0 - 16 (API 36)",
-                heroVisualTitle: "Ekran görüntülerini ve albümü incelemek için tıklayın",
+                heroBadge: "★ BAĞIMSIZ AİLE OYUN & TEKNOLOJİ STÜDYOSU",
+                heroTitle: "Hayal Gücünü <span class=\"accent\">Küresel Oyunlara</span> Dönüştüren Aile Stüdyosu",
+                heroDesc: "Siber gelecekte 120 FPS platform macerası <strong>Marinext 2100</strong>'den, dünyanın köklü geleneksel masa oyunlarını tek salonda buluşturan <strong>Folk Games: World Board Hub</strong>'a kadar tüm projelerimizi aynı çatı altında geliştiriyor ve tüm ailemizle test ediyoruz.",
+                btnExploreGames: "🎮 Oyunlarımızı Keşfet",
+                btnFamilyStory: "👨‍👩‍👧‍👦 Aile Hikayemiz",
+                btnReadDevlog: "📝 Geliştirici Günlüğü",
 
-                // Metrics Strip
-                statTeamNum: "4 Kişilik",
-                statTeamLabel: "Tutkulu Aile Geliştirici Ekibi",
-                statLevelsNum: "200",
-                statLevelsLabel: "Özel Tasarım Bölüm (Marinext 2100)",
-                statFpsNum: "120 FPS",
-                statFpsLabel: "Ultra Akıcı Oyun Motoru",
-                statLangsNum: "9 Dil",
-                statLangsLabel: "Global Otomatik Dil Desteği",
+                catalogKicker: "RESMİ STÜDYO KATALOĞU",
+                catalogTitle: "🎮 Yayınlarımız & Aktif Oyunlarımız",
+                catalogSub: "Her oyun kendi bağımsız vitrini, sürüm takip uç noktası ve gizlilik merkeziyle otomatik olarak bu portalda yer alır.",
 
-                // Family Story Section
+                guidesKicker: "BİLGİ MERKEZİ",
+                guidesTitle: "📘 Oyun Rehberleri, Sürüm Notları & Devlog",
+                guidesSub: "Marinext 2100 ve Folk Games oyuncuları için rehberler, yama notları, mühendislik yazıları ve yardım merkezi.",
+                gd1Title: "Marinext 2100 Rehberi & Kontroller",
+                gd1Desc: "Klavye ve dokunmatik kontroller, 4 özel Öte Evren yeteneği, ekonomi sistemi ve 11 Play Games başarımı (1.000 XP).",
+                gd2Title: "15 Dünya, 25 Boss & 50 Trol Modu",
+                gd2Desc: "Kristal Mağaralar'dan Omega Galaksi'ye 10 Kampanya Dünyası, Biyolüminesans Atlantis dahil 5 Öte Evren diyarı.",
+                gd3Title: "19 Kahraman & Atölye Ansiklopedisi",
+                gd3Desc: "Fatih Sultan Mehmet, Yavuz Sultan Selim, Mete Han, 15 ana kahraman, 4 VIP efsane ve 66+ ekipmanın pasif bonusları.",
+                gdFolkTitle: "Folk Games: 5 Dünya Masa Oyunu",
+                gdFolkDesc: "Şam Barjis, Maya Puluc, Kore Yut Nori, Ashta Chamma ve Oware kuralları, 2.5D URP salon ve 13 küresel dil.",
+                gdFolkNotesTitle: "Folk Games Sürüm Notları (13 Dil)",
+                gdFolkNotesDesc: "En güncel dahili test sürüm yenilikleri, çoklu dil geliştirmeleri ve oyuncu dostu güncelleme günlüğü.",
+                gd4Title: "Geliştirici Günlüğü (Devlog)",
+                gd4Desc: "120 FPS HTML5 Canvas motoru, 50 Trol Etabı seviye tasarımı ve 4 kişilik aile stüdyosu hikayemiz üzerine makaleler.",
+                gd5Title: "Sık Sorulan Sorular (SSS)",
+                gd5Desc: "Çevrimdışı oynama, bulut kayıt transferi, portal kilidi çözümü, performans ve oyuncu dostu reklam politikamız.",
+                gd6Title: "Marinext 2100 Sürüm Notları",
+                gd6Desc: "v1.0 lansmanından en güncel canlı sürüme kadar tüm yeniliklerin ve iyileştirmelerin kronolojisi.",
+
                 famBadge: "★ BİR AİLE İÇİ GİRİŞİMCİLİK VE TEKNOLOJİ VAKASI",
                 famTitleHighlight: "CG STUDIO HOME / LABS:",
-                famTitle: "10 Yaşında Bir Çocuğun Fikrinden Google Play Mağazasına",
+                famTitle: "10 Yaşında Bir Çocuğun Fikrinden Küresel Mağazaya",
                 famDesc: "Biz bir aileyiz: <strong>Cevat (Baba), Gönül (Anne), Yavuz Selim (10 Yaş) ve İsranur (6 Yaş)</strong>. Çocuklarımızın sınırsız hayal gücünü yapay zeka ve profesyonel yazılım mühendisliğiyle harmanlayarak, tüm ailenin birlikte ürettiği, oynadığı ve test ettiği küresel projeler geliştiriyoruz.",
                 famPhotoTag: "CG Studio Home / Labs — Çekirdek Aile Ekibimiz Stüdyoda Bir Arada",
                 famPhotoTagKidsCouch: "Yavuz Selim & İsranur Test Koltuğunda",
@@ -2151,39 +968,21 @@
                 descGonul: "Bölüm testleri, hata tespiti, çapraz jenerasyon ergonomi analizi ve veli/okul doğrudan çevre iletişim koordinasyonu.",
                 nameYavuz: "Yavuz Selim (10 Yaş)",
                 roleYavuz: "Baş Oyun Tasarımcısı",
-                descYavuz: "Oyunun fikir babası, 100 siber zindan kurgusu, 50 akıl almaz trol etabı, tarihi sultan vizyonu ve ses efektleri konsepti.",
+                descYavuz: "Marinext 2100'ün fikir babası, 100 siber zindan kurgusu, 50 akıl almaz trol etabı, tarihi sultan vizyonu ve ses efektleri konsepti.",
                 nameIsranur: "İsranur (6 Yaş)",
                 roleIsranur: "Junior Testçi & Deneyim",
                 descIsranur: "Küçük yaş grubu oynanabilirlik testleri, sezgisel dokunmatik kontroller, zorluk dengelemesi ve doğal çocuk tepkileri.",
                 familyInfographicTitle: "Aile İnfografiğini Tam Boyutta İncelemek İçin Tıklayın",
 
-                // Catalog, Guides & R&D Labs Section
-                catalogTitle: "🎮 Resmi Oyunumuz, Rehber Hub & CG Labs",
-                catalogSub: "Yayındaki amiral gemimiz Marinext 2100, kapsamlı oynanış ansiklopedimiz, geliştirici günlüğümüz ve CG Labs Ar-Ge kavramları.",
-                guidesTitle: "📘 Marinext 2100 Bilgi Merkezi & Geliştirici Günlüğü",
-                guidesSub: "Yeni başlayanlar ve ustalaşmak isteyenler için kontroller, dünyalar, kahramanlar, mühendislik yazıları ve yardım merkezi.",
-                gd1Title: "Resmi Oynanış Rehberi & Kontroller",
-                gd1Desc: "Klavye ve dokunmatik kontroller, 4 özel Öte Evren yeteneği, ekonomi sistemi ve 11 Play Games başarımı (1.000 XP) rehberi.",
-                gd2Title: "15 Dünya, 25 Boss & 50 Trol Modu",
-                gd2Desc: "Kristal Mağaralar'dan Omega Galaksi'ye 10 Kampanya Dünyası, Biyolüminesans Atlantis dahil 5 Öte Evren diyarı ve Trol hayatta kalma taktikleri.",
-                gd3Title: "19 Kahraman & Atölye Ansiklopedisi",
-                gd3Desc: "Fatih Sultan Mehmet, Yavuz Sultan Selim, Mete Han, 15 ana kahraman, 4 VIP efsane ve 66+ ekipmanın detaylı pasif bonusları.",
-                gd4Title: "Geliştirici Günlüğü (Devlog)",
-                gd4Desc: "120 FPS HTML5 Canvas motoru, 50 Trol Etabı seviye tasarımı ve 4 kişilik aile stüdyosu hikayemiz üzerine derin teknik makaleler.",
-                gd5Title: "Sık Sorulan Sorular (SSS)",
-                gd5Desc: "Çevrimdışı oynama, Google Drive bulut kayıt transferi, portal kilidi çözümü, performans ve oyuncu dostu reklam politikamız.",
-                gd6Title: "Resmi Sürüm Notları (Changelog)",
-                gd6Desc: "v1.0 lansmanından en güncel sürüme kadar tüm yeniliklerin ve iyileştirmelerin oyuncu odaklı kronolojisi.",
-                labsTitle: "🧪 CG Labs — Ar-Ge & Gelecek Konsept Yol Haritası",
+                labsKicker: "AR-GE & GELECEK",
+                labsTitle: "🧪 CG Labs — Gelecek Konsept Yol Haritası",
                 labsSub: "Stüdyomuzda fikir ve erken prototip aşamasında değerlendirilen yeni tür deneyimleri (henüz indirmeye açık değildir).",
                 filterAll: "Tümü (5)",
                 filterStrategy: "Strateji & Tarih",
                 filterRacing: "Yarış & Arcade",
                 filterPuzzle: "Bulmaca & RPG",
                 filterSpaceCat: "Uzay & Aksiyon",
-                tagLive: "🟢 YAYINDA • OYNANABİLİR",
                 tagSoon: "🧪 AR-GE / KONSEPT",
-                genreAction: "Aksiyon / 2D Platform",
                 genreStrategy: "Tarihi Strateji / RTS",
                 genreRacing: "Siber Yarış / Arcade",
                 genreDungeon: "Zindan RPG / Roguelike",
@@ -2194,15 +993,10 @@
                 btnGuideHub: "📘 Oyun Rehberi",
                 btnCardAlbum: "🖼️ Albüm",
                 btnCardVideo: "🎬 Fragman İzle",
-                navFolkGames: "Folk Games",
-                genreBoard: "Masa Oyunu / Geleneksel",
                 btnFolkHub: "🎲 Tanıtım & Oyunlar",
                 btnFolkPrivacy: "🔒 Gizlilik Politikası",
                 btnFolkDelete: "🗑️ Veri Silme",
 
-                // Games
-                g1Desc: "100 bölüm ana sefer + 50 Öte Evren bölümü, 50 bölüm Trol Modu, 15 aksiyon dünyası, 4 özel yetenek, 11 resmi Google Play Games Başarımı (1.000 XP), katlanabilir telefon (1:1 / 4:3 / 16:10), tablet, akıllı 4K Android TV, Telefon Oyun Kolu (cgstudiohome.com/kumanda) & Bluetooth Gamepad desteği, canlı Liderlik Tablosu ve 19 yetenekli kahraman!",
-                g1Chips: '<span class="meta-chip">📱 Katlanabilir, Tablet, TV &amp; Web</span><span class="meta-chip">⚡ 120 FPS</span><span class="meta-chip">🎮 Gamepad &amp; Telefon Kolu</span><span class="meta-chip">🏆 11 Play Games Başarımı</span>',
                 g2Desc: "Yavuz Sultan Selim Han ve Osmanlı ordularıyla Ridaniye ve Mercidabık meydan muharebelerini yönettiğiniz gerçek zamanlı taktik ve kuşatma strateji konsepti.",
                 g2Chips: '<span class="meta-chip">🧪 Konsept Tasarımı</span><span class="meta-chip">🏰 Taktik &amp; Ordu Yönetimi</span>',
                 g3Desc: "2100 yılının neon otoyollarında yerçekimine meydan okuyan siber araçlarla yüksek hızlı drift ve zamana karşı yarış deneyimi hedefleyen Ar-Ge projesi.",
@@ -2214,19 +1008,18 @@
                 g6Desc: "Yıldızlararası filoyu yükselterek galaktik istilacıların dev ana gemilerine karşı uzay cephesini savunma üzerine klasik arcade konsepti.",
                 g6Chips: '<span class="meta-chip">🧪 Konsept Tasarımı</span><span class="meta-chip">🔥 Dalga Savunma Fikri</span>',
 
-                // Tech Section
+                techKicker: "TEKNOLOJİ & İLKELER",
                 techTitle: "⚡ Stüdyo Teknolojimiz ve Yaklaşımımız",
-                techSub: "Oyuncu dostu tasarım, yüksek kare hızı ve küresel erişilebilirlik standartlarımız.",
-                f1Title: "120 FPS Özel Oyun Motoru",
-                f1Desc: "Hem mobil cihazlarda hem de web tarayıcılarında sıfır gecikmeyle çalışan, donanım hızlandırmalı yüksek performanslı 2D/Canvas mimarisi.",
-                f2Title: "9 Dilde Otomatik Algılama",
-                f2Desc: "Oyuncunun telefon dilini (TR, EN, RU, IT, ES, FR, KO, ZH, JA) otomatik tanıyan akıllı yerelleştirme altyapısı.",
+                techSub: "Çoklu motor mimarisi, küresel erişilebilirlik ve oyuncu dostu yayın standartlarımız.",
+                f1Title: "Çoklu Oyun Motoru Mimarisi",
+                f1Desc: "Marinext 2100'de 120 FPS donanım hızlandırmalı HTML5 Canvas + Capacitor, Folk Games'te 2.5D Unity URP + SSAO mimarisi.",
+                f2Title: "13+ Dilde Otomatik Yerelleştirme",
+                f2Desc: "Arapça RTL, Hintçe, CJK ve Latin alfabelerinde sıfır taşma ve cihaz diline göre otomatik ilk açılış seçimi.",
                 f3Title: "Kullanıcı Dostu Deneyim",
-                f3Desc: "Tamamen ücretsiz oynanışa ek olarak isteyen oyuncular için baskısız, esnek Reklamsız (VIP Pass: 4 Özel Efsane Kahraman, 4 Zirve Kahramanda Erken Erişim, 12 Atölye Ekipmanı, 3 İsteğe Bağlı VIP Güç Modülü, Sv.2 VIP MK-II Güçlendirmeler & Ömür Boyu Seçenekleri) sunan saygılı oyun ekonomisi.",
-                f4Title: "Gizlilik ve Güvenlik Önceliği",
-                f4Desc: "Google Play Store ve AdMob politikalarına tam uyumlu, kişisel verileri harici sunucularda toplamayan güvenli yerel kayıt sistemi.",
+                f3Desc: "Aktif oynanış ortasında zorunlu tam ekran reklam yok. Tüm temel içerikler ücretsiz oynanışla erişilebilir; isteğe bağlı VIP destekli model.",
+                f4Title: "Gizlilik ve İzole Portal Yapısı",
+                f4Desc: "Google Play & AdMob uyumlu, her oyunun kendi sürüm takip ve gizlilik sayfasını izole biçimde sunduğu çoklu-PC güvenli mimari.",
 
-                // Modals & Footer
                 defaultAlbumTitle: "🖼️ Marinext 2100 Albümü",
                 gameModalTitle: "🎮 Marinext 2100 — Canlı Oyun Ekranı",
                 gameModalSub: "(Tam ekran için sağdaki butonu kullanabilirsiniz)",
@@ -2234,66 +1027,72 @@
                 btnClose: "✕ Kapat",
                 videoModalTitle: "🎬 Tanıtım & Oynanış Videosu",
                 btnOpenYoutube: "YouTube'da Aç ↗",
-                footerRights: "© 2026 CG Studio Home & Labs. Tüm hakları saklıdır. Bir Aile İçi Teknoloji ve Girişimcilik Projesidir. | İletişim:",
-                footGuide: "Oyun Rehberi",
-                footWorlds: "15 Dünya",
-                footHeroes: "19 Kahraman",
+
+                footerTagline: "4 kişilik çekirdek aile ekibimizle web, mobil ve TV için oyuncu dostu, çok dilli bağımsız oyunlar geliştiriyoruz.",
+                footerRights: "© 2026 CG Studio Home & Labs. Tüm hakları saklıdır. Bir Aile İçi Teknoloji ve Girişimcilik Projesidir.",
+                footColGames: "Oyunlarımız",
+                footColStudio: "Stüdyo",
+                footColLegal: "Yasal & Doğrulama",
+                footPlay: "Web'de Oyna (Marinext)",
+                footChangelog: "Marinext Sürüm Notları",
+                footFolkChangelog: "Folk Games Sürüm Notları",
                 footDevlog: "Geliştirici Günlüğü",
                 footFaq: "SSS",
                 footAbout: "Hakkımızda",
                 footContact: "İletişim",
-                footPlayStore: "Google Play Store",
-                footPlay: "Web'de Oyna",
-                footChangelog: "Sürüm Notları",
                 footPrivacy: "Gizlilik Politikası",
-                footTerms: "Hizmet Şartları"
+                footTerms: "Hizmet Şartları",
+                footFolkPrivacy: "Folk Games Gizlilik",
+                footFolkDelete: "Folk Games Veri Silme",
+                footPlayStore: "Google Play Store"
             },
             en: {
                 pageTitle: "CG Studio Home & Labs | Family-Crafted Games & Tech Portal",
-                metaDesc: "CG Studio Home & Labs — Family-crafted indie games and next-generation mobile & web development portal.",
+                metaDesc: "CG Studio Home & Labs — Official multi-game studio portal for Marinext 2100 and Folk Games: World Board Hub.",
                 studioSub: "FAMILY GAME & TECH STUDIO",
+                navGames: "Games",
                 navFlagship: "Marinext 2100",
-                navWorlds: "Worlds",
-                navHeroes: "Heroes",
+                navFolkGames: "Folk Games",
                 navDevlog: "Devlog",
                 navFaq: "FAQ",
                 navAbout: "About",
                 navContact: "Contact",
-                navChangelog: "Changelog",
 
-                // Flagship Hero
-                heroBadge: "🔥 OFFICIAL GOOGLE PLAY LAUNCH • INSPIRED BY OUR 10-YEAR-OLD SON",
-                heroTitle: "<span>Marinext 2100</span> — Cyber Future & Historical Legends",
-                heroDesc: "Conceived by our 10-year-old son Yavuz Selim, playtested by our entire family, and approved on Google Play! A 2D Retro Cyberpunk Platformer featuring Sultan Mehmed II, Sultan Selim I, Sultan Suleiman, and cyber warriors across 100 campaign dungeons, 50 Beyondverse stages (15 worlds), 4 special abilities, 50 troll levels, and 120 FPS smoothness.",
-                pillStages: "⚔️ 150 Campaign & Beyondverse + 50 Troll",
-                pillHeroes: "👑 19 Heroes (15 Free + 4 VIP Legends)",
-                pillFps: "⚡ 120 FPS Ultra-Fluid Engine",
-                pillLangs: "🌍 9 Languages Full Localization",
-                btnGooglePlay: "📱 Download on Google Play",
-                btnPlayInline: "🎮 Play Instant Web Preview",
-                btnPlayFull: "🚀 Play Fullscreen on Web",
-                btnFamilyStory: "👨‍👩‍👧‍👦 Our Family Story & Team",
-                btnAlbum: "🖼️ Screenshots & Album",
-                btnVideo: "🎬 Watch Trailer & Video",
-                heroInspectBadge: "Explore Album",
-                heroPackageInfo: "Package ID: <code>com.cgstudiohome.marinext2100</code> • Google Play Approved • Android 7.0 - 16 (API 36)",
-                heroVisualTitle: "Click to explore screenshots and the full gallery",
+                heroBadge: "★ INDEPENDENT FAMILY GAME & TECH STUDIO",
+                heroTitle: "A Family Studio Turning Imagination into <span class=\"accent\">Global Games</span>",
+                heroDesc: "From the 120 FPS cyber platformer <strong>Marinext 2100</strong> to the 2.5D tabletop hub <strong>Folk Games: World Board Hub</strong>, we engineer and playtest every title together under one unified studio roof.",
+                btnExploreGames: "🎮 Explore Our Games",
+                btnFamilyStory: "👨‍👩‍👧‍👦 Our Family Story",
+                btnReadDevlog: "📝 Developer Log",
 
-                // Metrics Strip
-                statTeamNum: "4-Member",
-                statTeamLabel: "Passionate Family Indie Team",
-                statLevelsNum: "200",
-                statLevelsLabel: "Handcrafted Stages (Marinext 2100)",
-                statFpsNum: "120 FPS",
-                statFpsLabel: "Ultra-Smooth Gaming Engine",
-                statLangsNum: "9 Languages",
-                statLangsLabel: "Global Auto-Language Detection",
+                catalogKicker: "OFFICIAL STUDIO CATALOG",
+                catalogTitle: "🎮 Released & Active Games",
+                catalogSub: "Every title lives in its own isolated sub-cabinet with dedicated version manifests, release notes, and privacy pages.",
 
-                // Family Story Section
+                guidesKicker: "KNOWLEDGE BASE",
+                guidesTitle: "📘 Game Guides, Release Notes & Devlog",
+                guidesSub: "Player guides, patch chronicles, engineering deep dives, and support resources for Marinext 2100 and Folk Games.",
+                gd1Title: "Marinext 2100 Guide & Controls",
+                gd1Desc: "Keyboard & touch controls, 4 Beyondverse special powers, economy items, and 11 Play Games Achievements (1,000 XP).",
+                gd2Title: "15 Worlds, 25 Bosses & 50 Troll Levels",
+                gd2Desc: "From Crystal Caverns to Omega Galaxy, including all 5 Beyondverse realms and Bioluminescent Atlantis.",
+                gd3Title: "19 Heroes & Workshop Encyclopedia",
+                gd3Desc: "Stats and passive perks for Sultan Mehmed II, Selim I, Mete Han, 15 roster heroes, 4 VIP legends, and 66+ items.",
+                gdFolkTitle: "Folk Games: 5 World Board Games",
+                gdFolkDesc: "Rules for Barjis, Maya Puluc, Korean Yut Nori, Ashta Chamma, and Oware in a 2.5D URP salon with 13 languages.",
+                gdFolkNotesTitle: "Folk Games Release Notes (13 Langs)",
+                gdFolkNotesDesc: "Latest internal test changelog, multilingual refinements, and player-focused patch updates.",
+                gd4Title: "Developer Log (Devlog)",
+                gd4Desc: "Deep-dive stories on our 120 FPS HTML5 Canvas engine, 50 Troll level design rules, and family indie publishing.",
+                gd5Title: "Frequently Asked Questions (FAQ)",
+                gd5Desc: "Offline playability, cloud save migration, portal quota locks, performance, and our player-first ad promise.",
+                gd6Title: "Marinext 2100 Release Notes",
+                gd6Desc: "Complete player-focused update chronicle from v1.0 launch to the latest live release.",
+
                 famBadge: "★ AN INDIE FAMILY VENTURE & TECH SUCCESS",
                 famTitleHighlight: "CG STUDIO HOME / LABS:",
-                famTitle: "From a 10-Year-Old's Dream to the Google Play Store",
-                famDesc: "We are a family team: <strong>Cevat (Father), Gönül (Mother), Yavuz Selim (10-Year-Old Son), and İsranur (6-Year-Old Daughter)</strong>. We combine children's boundless imagination with modern AI workflows and software engineering to craft global digital projects created and tested together by the whole family.",
+                famTitle: "From a 10-Year-Old's Dream to Global Stores",
+                famDesc: "We are a family team: <strong>Cevat (Father), Gönül (Mother), Yavuz Selim (10-Year-Old Son), and İsranur (6-Year-Old Daughter)</strong>. We combine children's boundless imagination with modern AI workflows and software engineering to craft global digital projects tested together by the whole family.",
                 famPhotoTag: "CG Studio Home / Labs — Our Core Family Studio Together",
                 famPhotoTagKidsCouch: "Yavuz Selim & İsranur Playtesting on the Couch",
                 famPhotoTagTablet1: "Yavuz Selim & İsranur Live Tablet Testing",
@@ -2303,45 +1102,27 @@
                 famQuote: "\"A game is more than just code; it is the spark in a child's eyes and the shared passion of an entire family.\"",
                 nameCevat: "Cevat",
                 roleCevat: "Tech & AI Lead (Father / Coordinator)",
-                descCevat: "Antigravity 2.0 AI workflows, Play Console administration, ASO roadmap, build engineering, and global launch distribution.",
+                descCevat: "Google Antigravity AI workflows, Play Console administration, ASO roadmap, build engineering, and global launch distribution.",
                 nameGonul: "Gönül",
                 roleGonul: "QA & Outreach Lead (Mother / Quality Tester)",
                 descGonul: "Gameplay stability testing, cross-generational ergonomics, bug triaging, and family/school community outreach.",
                 nameYavuz: "Yavuz Selim (Age 10)",
                 roleYavuz: "Lead Game Designer (Son / Creator)",
-                descYavuz: "Game architect, 100 cyber dungeon stages, 50 deceptive troll puzzle mechanics, Ottoman hero lore, and audio concepts.",
+                descYavuz: "Original creator of Marinext 2100: 100 cyber dungeon stages, 50 deceptive troll mechanics, Ottoman hero lore, and audio concepts.",
                 nameIsranur: "İsranur (Age 6)",
                 roleIsranur: "Junior Playtester (Daughter / Tester)",
                 descIsranur: "Early-age usability validation, intuitive touch controls, difficulty tuning, sound effects, and genuine child feedback.",
                 familyInfographicTitle: "Click to inspect the full team infographic",
 
-                // Catalog, Guides & R&D Labs Section
-                catalogTitle: "🎮 Flagship Game, Guide Hub & CG Labs",
-                catalogSub: "Our flagship live release Marinext 2100, comprehensive player guides, engineering devlog, and CG Labs R&D concepts.",
-                guidesTitle: "📘 Marinext 2100 Knowledge Base & Devlog",
-                guidesSub: "Controls, all 15 worlds & boss guides, 19-hero encyclopedia, engineering devlog articles, and help center.",
-                gd1Title: "Official Gameplay Guide & Controls",
-                gd1Desc: "Keyboard & touch controls, 4 Beyondverse special powers, economy items, and all 11 Play Games Achievements (1,000 XP).",
-                gd2Title: "15 Worlds, 25 Bosses & 50 Troll Levels",
-                gd2Desc: "From Crystal Caverns to Omega Galaxy, all 5 Beyondverse worlds including Atlantis, and Troll Mode survival tips.",
-                gd3Title: "19 Heroes & Workshop Encyclopedia",
-                gd3Desc: "Full stats and passive perks for Sultan Mehmed II, Sultan Selim I, Mete Han, 15 roster heroes, 4 VIP legends, and 66+ items.",
-                gd4Title: "Developer Log (Devlog)",
-                gd4Desc: "Deep-dive stories on our 120 FPS HTML5 Canvas engine, 50 Troll level design rules, and building games together as a family.",
-                gd5Title: "Frequently Asked Questions (FAQ)",
-                gd5Desc: "Offline playability, Google Drive cloud save migration, portal quota locks, 120 Hz physics, and our player-first ad promise.",
-                gd6Title: "Official Release Notes (Changelog)",
-                gd6Desc: "Complete player-focused update chronicle from v1.0 launch to the latest release.",
-                labsTitle: "🧪 CG Labs — R&D & Future Concept Roadmap",
+                labsKicker: "R&D & ROADMAP",
+                labsTitle: "🧪 CG Labs — Future Concept Roadmap",
                 labsSub: "Early genre experiments and prototypes explored inside our lab (concept-stage only, not yet open for download).",
                 filterAll: "All (5)",
                 filterStrategy: "Strategy & History",
                 filterRacing: "Racing & Arcade",
                 filterPuzzle: "Puzzle & RPG",
                 filterSpaceCat: "Space & Action",
-                tagLive: "🟢 LIVE • PLAYABLE",
                 tagSoon: "🧪 R&D CONCEPT",
-                genreAction: "Action / 2D Platform",
                 genreStrategy: "Historical Strategy / RTS",
                 genreRacing: "Cyber Racing / Arcade",
                 genreDungeon: "Dungeon RPG / Roguelike",
@@ -2352,15 +1133,10 @@
                 btnGuideHub: "📘 Game Guide",
                 btnCardAlbum: "🖼️ Album",
                 btnCardVideo: "🎬 Watch Trailer",
-                navFolkGames: "Folk Games",
-                genreBoard: "Board Game / Traditional",
                 btnFolkHub: "🎲 Showcase & Games",
                 btnFolkPrivacy: "🔒 Privacy Policy",
                 btnFolkDelete: "🗑️ Data Deletion",
 
-                // Games
-                g1Desc: "100 campaign stages + 50 Beyondverse levels, 50 Troll Mode levels, 15 action worlds, 4 special powers, 11 official Google Play Games Achievements (1,000 XP), adaptive Foldable (1:1 / 4:3 / 16:10), Tablet, 4K Android TV, Phone Gamepad (cgstudiohome.com/kumanda) & Bluetooth controller support, live Leaderboards, and 19 heroes!",
-                g1Chips: '<span class="meta-chip">📱 Foldable, Tablet, TV &amp; Web</span><span class="meta-chip">⚡ 120 FPS</span><span class="meta-chip">🎮 Gamepad &amp; Phone Pad</span><span class="meta-chip">🏆 11 Play Games Achievements</span>',
                 g2Desc: "Early tactical siege strategy concept exploring real-time historical battlefield formations under Sultan Selim I.",
                 g2Chips: '<span class="meta-chip">🧪 Concept Design</span><span class="meta-chip">🏰 Tactical Formations</span>',
                 g3Desc: "Experimental R&D racing prototype exploring zero-gravity cyber drifting and 120 FPS arcade physics.",
@@ -2372,19 +1148,18 @@
                 g6Desc: "Classic arcade space-defense concept pitting upgradable fleet shields against interstellar wave bosses.",
                 g6Chips: '<span class="meta-chip">🧪 Concept Design</span><span class="meta-chip">🔥 Wave Defense Idea</span>',
 
-                // Tech Section
+                techKicker: "TECH & PRINCIPLES",
                 techTitle: "⚡ Studio Technology & Philosophy",
-                techSub: "Built on player-first design, ultra-high frame rates, and global accessibility.",
-                f1Title: "120 FPS Proprietary Engine",
-                f1Desc: "Hardware-accelerated 2D Canvas architecture running with zero lag across both mobile devices and desktop browsers.",
-                f2Title: "9 Languages Auto-Detected",
-                f2Desc: "Seamless localization adapting automatically to the player's device language (TR, EN, RU, IT, ES, FR, KO, ZH, JA).",
+                techSub: "Multi-engine engineering, global accessibility, and player-first publishing principles.",
+                f1Title: "Multi-Engine Architecture",
+                f1Desc: "Hardware-accelerated 120 FPS HTML5 Canvas + Capacitor for Marinext 2100, and 2.5D Unity URP + SSAO for Folk Games.",
+                f2Title: "13+ Languages Auto-Detected",
+                f2Desc: "Zero-overflow typography across Arabic RTL, Hindi, CJK, and Latin scripts with automatic first-launch device detection.",
                 f3Title: "Player-First Experience",
-                f3Desc: "100% playable free with optional, pressure-free Ad-Free Lifetime and VIP Pass plans (4 Exclusive VIP Legends, 4 Peak Hero Early Access, 12 Workshop Prestige Gear, 3 Toggleable VIP Power Modules, Lv.2 VIP MK-II Upgrade Tiers & zero forced ads).",
-                f4Title: "Privacy & Security Assured",
-                f4Desc: "Fully compliant with Google Play Store & AdMob standards. Safe local storage without tracking personal data.",
+                f3Desc: "Zero forced fullscreen ads mid-stage. Core content stays unlockable free through play with optional VIP support.",
+                f4Title: "Privacy & Isolated Portal Ops",
+                f4Desc: "Google Play & AdMob compliant multi-PC architecture where each game keeps its own version manifest and privacy pages.",
 
-                // Modals & Footer
                 defaultAlbumTitle: "🖼️ Marinext 2100 Showcase Album",
                 gameModalTitle: "🎮 Marinext 2100 — Live Game Screen",
                 gameModalSub: "(Use the button on the right for full screen)",
@@ -2392,23 +1167,28 @@
                 btnClose: "✕ Close",
                 videoModalTitle: "🎬 Gameplay & Trailer Video",
                 btnOpenYoutube: "Open in YouTube ↗",
-                footerRights: "© 2026 CG Studio Home & Labs. All rights reserved. A Family Technology & Indie Venture. | Contact:",
-                footGuide: "Game Guide",
-                footWorlds: "15 Worlds",
-                footHeroes: "19 Heroes",
+
+                footerTagline: "Building player-first, multilingual indie games for web, mobile, and TV together as a 4-member family studio.",
+                footerRights: "© 2026 CG Studio Home & Labs. All rights reserved. A Family Technology & Indie Venture.",
+                footColGames: "Our Games",
+                footColStudio: "Studio",
+                footColLegal: "Legal & Verification",
+                footPlay: "Play on Web (Marinext)",
+                footChangelog: "Marinext Release Notes",
+                footFolkChangelog: "Folk Games Release Notes",
                 footDevlog: "Devlog",
                 footFaq: "FAQ",
                 footAbout: "About Us",
                 footContact: "Contact",
-                footPlayStore: "Google Play Store",
-                footPlay: "Play on Web",
-                footChangelog: "Changelog",
                 footPrivacy: "Privacy Policy",
-                footTerms: "Terms of Service"
+                footTerms: "Terms of Service",
+                footFolkPrivacy: "Folk Games Privacy",
+                footFolkDelete: "Folk Games Data Deletion",
+                footPlayStore: "Google Play Store"
             }
         };
 
-        function switchLang(lang, persist = false) {
+        function switchLang(lang, persist) {
             currentLang = (lang === 'en') ? 'en' : 'tr';
             if (persist) {
                 try { localStorage.setItem('cg_lang', currentLang); } catch (e) {}
@@ -2417,22 +1197,19 @@
                 }
             }
             document.documentElement.lang = currentLang;
+            document.documentElement.setAttribute('data-portal-lang', currentLang);
 
             const dict = I18N[currentLang];
-
-            // Page title & meta description
             if (dict.pageTitle) document.title = dict.pageTitle;
             const metaEl = document.getElementById('meta-description');
             if (metaEl && dict.metaDesc) metaEl.setAttribute('content', dict.metaDesc);
 
-            // Toggle language buttons
             const btnTr = document.getElementById('lang-tr');
             const btnEn = document.getElementById('lang-en');
             if (btnTr) btnTr.classList.toggle('active', currentLang === 'tr');
             if (btnEn) btnEn.classList.toggle('active', currentLang === 'en');
 
-            // Replace all data-i18n elements
-            document.querySelectorAll('[data-i18n]').forEach(el => {
+            document.querySelectorAll('[data-i18n]').forEach(function (el) {
                 const k = el.getAttribute('data-i18n');
                 if (dict[k] !== undefined) {
                     if (dict[k].includes('<') && dict[k].includes('>')) {
@@ -2443,28 +1220,20 @@
                 }
             });
 
-            // Sync build-time injected game cards without overwriting versions/languages
-            document.querySelectorAll('[data-tr][data-en]').forEach(el => {
+            document.querySelectorAll('[data-tr][data-en]').forEach(function (el) {
                 el.textContent = el.getAttribute(currentLang === 'en' ? 'data-en' : 'data-tr');
             });
 
-            // Preserve selected family photo caption in active language
             const famTagTextEl = document.getElementById('family-photo-tag-text');
             if (famTagTextEl && dict[activeFamilyTagKey]) {
                 famTagTextEl.textContent = dict[activeFamilyTagKey];
             }
 
-            // Update tooltips / title attributes
-            const heroWrap = document.getElementById('hero-visual-wrap');
-            if (heroWrap && dict.heroVisualTitle) heroWrap.setAttribute('title', dict.heroVisualTitle);
-
             const famPhotoWrap = document.getElementById('family-main-img-wrap');
             if (famPhotoWrap && dict.famPhotoWrapTitle) famPhotoWrap.setAttribute('title', dict.famPhotoWrapTitle);
-
             const famInfogWrap = document.getElementById('family-infographic-wrap');
             if (famInfogWrap && dict.familyInfographicTitle) famInfogWrap.setAttribute('title', dict.familyInfographicTitle);
 
-            // Switch dynamic images & localized alt texts
             const isEnLang = (currentLang === 'en');
             const promoImg = document.getElementById('hero-promo-img');
             if (promoImg) {
@@ -2483,11 +1252,14 @@
             const thumbAlts = isEnLang
                 ? ['CG Studio Home & Labs Family Studio Team', 'Playtesting Session 1', 'Playtesting Session 2', 'Playtesting Session 3']
                 : ['CG Studio Home / Labs Aile Stüdyo Ekibi', 'Test Anı 1', 'Test Anı 2', 'Test Anı 3'];
-            document.querySelectorAll('.family-thumb-item img').forEach((img, idx) => {
+            document.querySelectorAll('.family-thumb-item img').forEach(function (img, idx) {
                 if (thumbAlts[idx]) img.alt = thumbAlts[idx];
             });
 
-            // Update open album if currently open
+            if (typeof window.setPortalTheme === 'function') {
+                window.setPortalTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark', false);
+            }
+
             if (document.getElementById('album-modal').classList.contains('open')) {
                 const album = ALBUMS[activeAlbumKey];
                 if (album) {
@@ -2497,11 +1269,6 @@
             }
         }
 
-        // STRICT AUTO-DETECTION:
-        // 1. If user previously manually selected a language, use it.
-        // 2. If NO manual selection, check browser language:
-        //    - If language starts with 'tr' (Turkish), use Turkish.
-        //    - IF ANYTHING ELSE (English, French, German, Spanish, etc.), AUTOMATICALLY DEFAULT TO ENGLISH!
         (function initLanguage() {
             const urlParams = new URLSearchParams(window.location.search);
             const qLang = (urlParams.get('lang') || '').toLowerCase();
@@ -2509,31 +1276,24 @@
                 switchLang(qLang, false);
                 return;
             }
-
             let saved = null;
             try { saved = localStorage.getItem('cg_lang'); } catch (e) {}
-
             if (saved === 'tr' || saved === 'en') {
                 switchLang(saved, false);
                 return;
             }
-
             const navLangs = navigator.languages || [navigator.language || ''];
             let isTurkish = false;
-            for (const l of navLangs) {
+            for (let i = 0; i < navLangs.length; i++) {
+                const l = navLangs[i];
                 if (l && l.toLowerCase().startsWith('tr')) {
                     isTurkish = true;
                     break;
                 }
             }
-
-            if (isTurkish) {
-                switchLang('tr', false);
-            } else {
-                // All non-Turkish visitors get English 100% automatically!
-                switchLang('en', false);
-            }
+            switchLang(isTurkish ? 'tr' : 'en', false);
         })();
     </script>
+    <script src="assets/portal.js"></script>
 </body>
 </html>
