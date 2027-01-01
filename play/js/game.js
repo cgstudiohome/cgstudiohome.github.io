@@ -4262,8 +4262,7 @@ class Game {
             if (!remote) {
                 const versionEndpoints = [
                     "https://cgstudiohome.com/marinext2100/version.json?t=" + Date.now(),
-                    "https://raw.githubusercontent.com/cgstudiohome/cgstudiohome.github.io/main/marinext2100/version.json?t=" + Date.now(),
-                    "https://cevatturk.github.io/marinext2100/version.json?t=" + Date.now()
+                    "https://raw.githubusercontent.com/cgstudiohome/cgstudiohome.github.io/main/marinext2100/version.json?t=" + Date.now()
                 ];
                 for (const endpoint of versionEndpoints) {
                     let timerId = null;
