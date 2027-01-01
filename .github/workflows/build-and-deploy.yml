@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 env:
-  VALIDATION_MODE: warn
+  VALIDATION_MODE: enforce
 
 jobs:
   validate-portal:
