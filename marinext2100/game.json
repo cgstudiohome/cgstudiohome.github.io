@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "slug": "marinext2100",
+  "name": "Marinext 2100",
+  "packageName": "com.cgstudiohome.marinext2100",
+  "sortOrder": 10,
+  "lastUpdated": "2027-01-01",
+  "genres": ["Action", "2D Platformer", "Arcade"],
+  "platforms": ["Android", "Android Foldable", "Android Tablet", "Android TV", "Web Browser"],
+  "operatingSystem": "Android 7.0 - 16, HTML5 Web",
+  "languages": ["tr", "en", "ko", "ja", "zh", "ru", "es", "fr", "it"],
+  "storeUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.marinext2100",
+  "downloadUrl": "https://cgstudiohome.com/indir/",
+  "media": {
+    "feature": "/assets/promo/marinext-promo-tr.png"
+  },
+  "endpoints": {
+    "home": "/marinext2100/",
+    "versionJson": "/marinext2100/version.json",
+    "legacyRootVersionJson": "/version.json",
+    "releaseNotes": "/marinext2100/release-notes.html",
+    "privacyPolicy": "/marinext2100/privacy-policy.html",
+    "terms": "/marinext2100/terms.html"
+  },
+  "excludeSitemapEndpoints": ["releaseNotes"],
+  "extraSitemapUrls": [
+    { "loc": "/play/", "lastmod": "2026-12-02", "changefreq": "weekly", "priority": "0.9" },
+    { "loc": "/marinext2100/worlds/", "lastmod": "2026-12-02", "changefreq": "weekly", "priority": "0.9" },
+    { "loc": "/marinext2100/heroes/", "lastmod": "2026-12-02", "changefreq": "weekly", "priority": "0.9" },
+    { "loc": "/indir/", "lastmod": "2026-12-02", "changefreq": "weekly", "priority": "0.85" },
+    { "loc": "/download/", "lastmod": "2026-12-02", "changefreq": "weekly", "priority": "0.85" },
+    { "loc": "/release-notes.html", "lastmod": "2026-12-02", "changefreq": "weekly", "priority": "0.8" }
+  ],
+  "card": {
+    "tr": {
+      "summary": "100 bölüm ana sefer + 50 Öte Evren bölümü, 50 bölüm Trol Modu, 15 aksiyon dünyası, 4 özel yetenek, 11 resmi Google Play Games Başarımı (1.000 XP), katlanabilir telefon, tablet, 4K Android TV & Telefon Oyun Kolu (cgstudiohome.com/kumanda) + Bluetooth Gamepad desteği, canlı Liderlik Tablosu ve 19 kahraman!"
+    },
+    "en": {
+      "summary": "100 campaign stages + 50 Beyondverse levels, 50 Troll Mode levels, 15 action worlds, 4 special powers, 11 official Google Play Games Achievements (1,000 XP), adaptive Foldable, Tablet, 4K Android TV, Phone Gamepad (cgstudiohome.com/kumanda) & Bluetooth controller support, live Leaderboards, and 19 heroes!"
+    }
+  }
+}

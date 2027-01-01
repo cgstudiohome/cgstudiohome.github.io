@@ -1,0 +1,215 @@
+name: Build and Deploy Portal
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  VALIDATION_MODE: warn
+
+jobs:
+  validate-portal:
+    name: validate-portal
+    runs-on: ubuntu-latest
+    concurrency:
+      group: validate-${{ github.ref }}
+      cancel-in-progress: true
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Resolve base path
+        id: cfg
+        shell: bash
+        run: |
+          if [ "${{ github.repository }}" = "cgstudiohome/portal-staging" ]; then
+            echo "base_path=/portal-staging" >> "$GITHUB_OUTPUT"
+          else
+            echo "base_path=/" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate portal contract and cabinets
+        run: node scripts/validate-portal.mjs --event=${{ github.event_name }} --mode=${{ env.VALIDATION_MODE }}
+
+      - name: Run validator unit tests
+        run: node --test scripts/validate-portal.test.mjs
+
+      - name: Build portal artifact
+        run: node scripts/build-portal.mjs --out-dir=_site --base-path="${{ steps.cfg.outputs.base_path }}"
+
+      - name: Check built _site local links
+        run: node scripts/validate-portal.mjs --event=local --check-built=_site --base-path="${{ steps.cfg.outputs.base_path }}"
+
+  deploy:
+    name: deploy
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    needs: [validate-portal]
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Resolve base path
+        id: cfg
+        shell: bash
+        run: |
+          if [ "${{ github.repository }}" = "cgstudiohome/portal-staging" ]; then
+            echo "base_path=/portal-staging" >> "$GITHUB_OUTPUT"
+          else
+            echo "base_path=/" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build portal artifact
+        run: node scripts/build-portal.mjs --out-dir=_site --base-path="${{ steps.cfg.outputs.base_path }}"
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  smoke-check:
+    name: smoke-check
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    needs: [deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify live endpoints over HTTP
+        shell: bash
+        env:
+          REPO_NAME: ${{ github.repository }}
+        run: |
+          if [ "$REPO_NAME" = "cgstudiohome/portal-staging" ]; then
+            SMOKE_BASE="https://cgstudiohome.github.io/portal-staging"
+          else
+            SMOKE_BASE="https://cgstudiohome.com"
+          fi
+          SMOKE_BASE="$SMOKE_BASE" node - <<'NODE'
+          const base = process.env.SMOKE_BASE.replace(/\/+$/, '');
+          const maxAttempts = 6;
+          const delayMs = 15000;
+
+          async function fetchWithRetry(url) {
+            let lastErr;
+            for (let i = 1; i <= maxAttempts; i++) {
+              try {
+                const res = await fetch(url, { redirect: 'follow' });
+                if (res.ok) return res;
+                lastErr = new Error(`HTTP ${res.status} for ${url}`);
+              } catch (err) {
+                lastErr = err;
+              }
+              if (i < maxAttempts) await new Promise((r) => setTimeout(r, delayMs));
+            }
+            throw lastErr;
+          }
+
+          function assert(cond, msg) {
+            if (!cond) throw new Error(msg);
+          }
+
+          (async () => {
+            const sitemapRes = await fetchWithRetry(`${base}/sitemap.xml`);
+            const smCt = (sitemapRes.headers.get('content-type') || '').toLowerCase();
+            assert(smCt.startsWith('application/xml') || smCt.startsWith('text/xml'), `Unexpected sitemap content-type: ${smCt}`);
+            const sitemapXml = await sitemapRes.text();
+            const locs = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].trim());
+            assert(locs.length >= 20, `Too few sitemap URLs: ${locs.length}`);
+
+            const extraPaths = [
+              '/version.json',
+              '/marinext2100/version.json',
+              '/marinext2100/release-notes.html',
+              '/folk-games/version.json',
+              '/app-ads.txt',
+              '/ads.txt',
+              '/robots.txt',
+              '/data/games.json',
+              '/kumanda/'
+            ];
+            const urls = [...new Set([...locs, ...extraPaths.map((p) => `${base}${p}`)])];
+
+            const gamesRes = await fetchWithRetry(`${base}/data/games.json`);
+            const gamesCt = (gamesRes.headers.get('content-type') || '').toLowerCase();
+            assert(gamesCt.startsWith('application/json'), `Unexpected games.json content-type: ${gamesCt}`);
+            const gamesData = await gamesRes.json();
+            assert(gamesData.schemaVersion === 1, 'games.json schemaVersion must be 1');
+            assert(typeof gamesData.studio?.updatedAt === 'string', 'games.json studio.updatedAt missing');
+            assert(Array.isArray(gamesData.games) && gamesData.games.length >= 2, 'games.json games array invalid');
+            for (const g of gamesData.games) {
+              assert(g.version && 'production' in g.version && 'beta' in g.version && 'alpha' in g.version && 'internal' in g.version, `4 channels missing for ${g.slug}`);
+            }
+
+            const homeRes = await fetchWithRetry(`${base}/`);
+            const homeCt = (homeRes.headers.get('content-type') || '').toLowerCase();
+            assert(homeCt.startsWith('text/html'), `Unexpected / content-type: ${homeCt}`);
+            const homeHtml = await homeRes.text();
+            assert(homeHtml.includes('G-7ER5HLQSNZ'), 'GA4 tag missing on /');
+            assert(homeHtml.includes('ca-pub-1366538011855586'), 'AdSense tag missing on /');
+            const ldBlocks = [...homeHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+            const orgCount = ldBlocks.filter((b) => b['@type'] === 'Organization').length;
+            const vgCount = ldBlocks.filter((b) => b['@type'] === 'VideoGame').length;
+            assert(orgCount === 1, `Expected 1 Organization JSON-LD, got ${orgCount}`);
+            assert(vgCount === gamesData.games.length && vgCount >= 2, `Expected ${gamesData.games.length} VideoGame JSON-LD, got ${vgCount}`);
+
+            for (const vPath of ['/version.json', '/marinext2100/version.json', '/folk-games/version.json']) {
+              const r = await fetchWithRetry(`${base}${vPath}`);
+              const ct = (r.headers.get('content-type') || '').toLowerCase();
+              assert(ct.startsWith('application/json'), `Unexpected ${vPath} content-type: ${ct}`);
+              const j = await r.json();
+              assert(j.channels && typeof j.channels.production === 'number' && typeof j.channels.internal === 'number', `Missing channels in ${vPath}`);
+            }
+
+            const appAds = await (await fetchWithRetry(`${base}/app-ads.txt`)).text();
+            assert(appAds.includes('pub-1366538011855586'), 'pub-1366538011855586 missing in app-ads.txt');
+
+            for (const u of urls) {
+              const r = await fetchWithRetry(u);
+              assert(r.status === 200, `Expected 200 for ${u}, got ${r.status}`);
+            }
+            console.log(`SMOKE_CHECK_OK base=${base} urls=${urls.length} games=${gamesData.games.length}`);
+          })().catch((err) => {
+            console.error('SMOKE_CHECK_FAILED:', err.message);
+            process.exit(1);
+          });
+          NODE

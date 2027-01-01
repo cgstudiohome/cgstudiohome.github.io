@@ -1,0 +1,108 @@
+{
+  "contractVersion": "2.1.0",
+  "portalRepo": "cgstudiohome/cgstudiohome.github.io",
+  "branchPatterns": {
+    "game": "^game/([a-z0-9-]+)/[a-z0-9._-]+$",
+    "portal": "^portal/[a-z0-9._-]+$"
+  },
+  "reservedSlugs": [
+    "assets",
+    "about",
+    "contact",
+    "devlog",
+    "faq",
+    "play",
+    "kumanda",
+    "indir",
+    "download",
+    "data",
+    "portal-src",
+    "scripts",
+    "_site",
+    ".github"
+  ],
+  "requiredGameFiles": [
+    "game.json",
+    "index.html",
+    "version.json",
+    "release-notes.html",
+    "privacy-policy.html",
+    "account-deletion.html",
+    "terms.html"
+  ],
+  "requiredGameDirs": [
+    "assets"
+  ],
+  "legacyGameOverrides": {
+    "marinext2100": {
+      "optionalFiles": ["account-deletion.html"],
+      "allowMissingAssetsDir": true,
+      "allowMissingVersionFields": ["packageName", "channels.beta"]
+    }
+  },
+  "immutableRootPaths": [
+    "app-ads.txt",
+    "ads.txt",
+    "CNAME",
+    ".nojekyll"
+  ],
+  "legacyMarinextPaths": [
+    "version.json",
+    "release-notes.html",
+    "play/**",
+    "kumanda/**",
+    "indir/**",
+    "download/**"
+  ],
+  "portalOnlyPaths": [
+    "portal-contract.json",
+    ".github/**",
+    "robots.txt",
+    "studio.json",
+    "privacy-policy.html",
+    "terms.html",
+    "assets/**",
+    "about/**",
+    "contact/**",
+    "devlog/**",
+    "faq/**",
+    "portal-src/**",
+    "scripts/**",
+    "GEMINI.md",
+    "PORTAL_WORKFLOW.md",
+    "GAME_REPO_GEMINI_TEMPLATE.md",
+    ".gitignore"
+  ],
+  "generatedPaths": [
+    "index.html",
+    "data/games.json",
+    "sitemap.xml"
+  ],
+  "forbiddenFilePatterns": [
+    "*.keystore",
+    "*.jks",
+    "*.p12",
+    "*.p8",
+    "*.pem",
+    "*.key",
+    "*.pfx",
+    "*.cer",
+    "*.crt",
+    "*.mobileprovision",
+    "*.ipa",
+    "*.aab",
+    "*.apk",
+    "id_rsa",
+    "id_ed25519",
+    ".env",
+    ".env.*",
+    "google-services.json",
+    "GoogleService-Info.plist",
+    "service-account*.json",
+    "service_account*.json",
+    "*-service-account*.json",
+    "firebase-adminsdk-*.json",
+    "client_secret*.json",
+    "credentials.json"
+  ]
+}
