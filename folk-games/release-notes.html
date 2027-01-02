@@ -140,6 +140,7 @@
     <h1 id="pageTitle">Folk Games: World Board Hub — Release Notes</h1>
     <div class="lang-tabs" id="langTabs"></div>
     <div class="quick-nav">
+      <a href="#v151">v1.5.1</a>
       <a href="#v150">v1.5.0</a>
       <a href="#v140">v1.4.0</a>
       <a href="#v135">v1.3.5</a>
@@ -178,9 +179,10 @@
     ];
 
     const VERSIONS = [
-      { id: "v150", label: "v1.5.0", date: "2027-01-02", latest: true },
-      { id: "v140", label: "v1.5.0", date: "2027-01-01", latest: false },
-      { id: "v135", label: "v1.5.0", date: "2026-12-31", latest: false },
+      { id: "v151", label: "v1.5.1", date: "2027-01-02", latest: true },
+      { id: "v150", label: "v1.5.0", date: "2027-01-02", latest: false },
+      { id: "v140", label: "v1.4.0", date: "2027-01-01", latest: false },
+      { id: "v135", label: "v1.3.5", date: "2026-12-31", latest: false },
       { id: "v134", label: "v1.3.4", date: "2026-12-31", latest: false },
       { id: "v133", label: "v1.3.3", date: "2026-12-31", latest: false },
       { id: "v132", label: "v1.3.2", date: "2026-12-30", latest: false },
@@ -197,9 +199,16 @@
       tr: {
         portal: "← Folk Games Portalı",
         title: "Folk Games: World Board Hub — Sürüm Notları",
-        badge: "EN YENİ · v1.5.0",
+        badge: "EN YENİ · v1.5.1",
         links: ["Gizlilik", "Şartlar"],
         releases: {
+          v151: [
+            "Etkileşimli Satranç piyon terfisi: son sıraya ulaştığınızda Vezir, Kale, Fil veya At seçebilirsiniz.",
+            "Japon Shogi'de isteğe bağlı terfi penceresi: terfi bölgesine girerken terfi etmeyi veya etmemeyi seçin; zorunlu sıralar otomatik terfi eder.",
+            "Tüm oyunlarda akıcı hareketler: Mancala'da uçan altın tohum yayları, taşlarda yumuşak kayma/zıplama ve yakalama efektleri.",
+            "Okunabilir klasik hamle etiketleri: Satranç (e2→e4, O-O), Shogi (7g→7f), Tavla (24→21 (3), Kırık→22 (3)), Bagh-Chal (+ B5) ve Dokuz Taş (+ A7).",
+            "Daha doğru Tavla zar sonucu göstergesi (çiftlerde 4× vurgusu), zarif altın kıvılcımlar ve 22 yenilenmiş geniş açılı oyun kartı."
+          ],
           v150: [
             "Heykelsi 3B Satranç taşları: Piyon, Kale, At, Fil, Vezir ve Şah artık oymalı akçaağaç-ceviz tahta üzerinde gerçek Staunton formlarıyla kolayca ayırt ediliyor.",
             "Otantik Türk Tavlası: Sedef kakmalı üçgen haneler, kündekâri yıldızlar, gerçek 3B 6 yüzlü zarlar, ekran üstü zar göstergeleri ve resmi en yüksek zar / Mars kuralları.",
@@ -267,9 +276,16 @@
       en: {
         portal: "← Folk Games Portal",
         title: "Folk Games: World Board Hub — Release Notes",
-        badge: "LATEST · v1.5.0",
+        badge: "LATEST · v1.5.1",
         links: ["Privacy", "Terms"],
         releases: {
+          v151: [
+            "Interactive Chess pawn promotion: choose Queen, Rook, Bishop, or Knight when reaching the final rank.",
+            "Optional Shogi promotion dialog: choose whether to promote when entering the promotion zone (mandatory dead ranks auto-promote).",
+            "Smoother animations across all games: flying golden Mancala seed arcs, piece slides/hops with landing bounce, capture bursts, and gentle drops.",
+            "Readable traditional move labels: Chess (e2→e4, O-O), Shogi (7g→7f), Backgammon (24→21 (3), Bar→22 (3)), Bagh-Chal (+ B5), and Morris (+ A7).",
+            "Improved Backgammon dice burst display (doubles highlighted as 4×), refined golden sparks, and 22 refreshed wide-angle game cards."
+          ],
           v150: [
             "Sculpted 3D Staunton Chess pieces: Pawn, Rook, Knight, Bishop, Queen, and King are now unmistakably crafted on an inlaid maple & walnut board.",
             "Authentic Turkish Tavla & Backgammon: Mother-of-pearl inlaid triangular points, real 3D 6-sided spotted dice, matching HUD pip tiles, and official max-dice / higher-die & Mars rules.",
@@ -337,9 +353,16 @@
       ar: {
         portal: "→ بوابة ألعاب الشعوب",
         title: "ألعاب الشعوب — سجل التحديثات",
-        badge: "الأحدث · v1.5.0",
+        badge: "الأحدث · v1.5.1",
         links: ["الخصوصية", "الشروط"],
         releases: {
+          v151: [
+            "ترقية بيدق الشطرنج التفاعلية: اختر وزيرًا أو رخًا أو فيلًا أو حصانًا عند الوصول إلى الصف الأخير.",
+            "نافذة ترقية اختيارية في الشوغي مع الترقية التلقائية عند الصفوف الإلزامية.",
+            "رسوم متحركة أكثر سلاسة في جميع الألعاب: أقواس بذور ذهبية في المنقلة، وانزلاق وقفز القطع وتأثيرات الأسر.",
+            "تسميات حركات واضحة وتقليدية للشطرنج والشوغي والطاولة وباغ-تشال وموريس.",
+            "عرض أوضح لنتائج نرد الطاولة و22 بطاقة معاينة بزاوية عريضة."
+          ],
           v150: [
             "قطع شطرنج ستونتون ثلاثية الأبعاد منحوتة (بيدق، قلعة، حصان، فيل، وزير، ملك) على رقعة من خشب القيقب والجوز.",
             "طاولة تركية ودولية أصيلة بمثلثات مطعّمة بالصدف ونرد حقيقي ثلاثي الأبعاد بستة أوجه وقواعد النرد الأعلى والمارس الرسمية.",
@@ -407,9 +430,16 @@
       es: {
         portal: "← Portal de Folk Games",
         title: "Folk Games: World Board Hub — Notas de versión",
-        badge: "ÚLTIMA · v1.5.0",
+        badge: "ÚLTIMA · v1.5.1",
         links: ["Privacidad", "Términos"],
         releases: {
+          v151: [
+            "Coronación interactiva en Ajedrez: elige Dama, Torre, Alfil o Caballo al llegar a la última fila.",
+            "Diálogo opcional de promoción en Shogi (las filas obligatorias promocionan automáticamente).",
+            "Animaciones fluidas en todos los juegos: semillas doradas voladoras en Mancala, deslizamientos y saltos con efectos de captura.",
+            "Etiquetas de jugada legibles y tradicionales en Ajedrez, Shogi, Backgammon, Bagh-Chal y Molino.",
+            "Mejor aviso de dados en Backgammon (dobles destacados 4×) y 22 tarjetas de vista panorámica renovadas."
+          ],
           v150: [
             "Piezas de ajedrez Staunton esculpidas en 3D (Peón, Torre, Caballo, Alfil, Dama y Rey) sobre tablero de arce y nogal.",
             "Tavla turca y Backgammon auténticos: triángulos con incrustaciones de nácar, dados 3D reales de 6 caras, puntos en pantalla y reglas oficiales de dado mayor y Mars.",
@@ -477,9 +507,16 @@
       hi: {
         portal: "← Folk Games पोर्टल",
         title: "Folk Games: World Board Hub — रिलीज़ नोट्स",
-        badge: "नवीनतम · v1.5.0",
+        badge: "नवीनतम · v1.5.1",
         links: ["गोपनीयता", "शर्तें"],
         releases: {
+          v151: [
+            "इंटरैक्टिव शतरंज प्यादा पदोन्नति: अंतिम पंक्ति पर पहुँचने पर वज़ीर, हाथी, ऊँट या घोड़ा चुनें।",
+            "शोगी में वैकल्पिक पदोन्नति विंडो (अनिवार्य पंक्तियाँ स्वतः पदोन्नत होती हैं)।",
+            "सभी खेलों में सहज एनीमेशन: मैनकाला में उड़ते सुनहरे बीज, मोहरों की फिसलन/छलांग और कैप्चर प्रभाव।",
+            "शतरंज, शोगी, बैकगैमौन, बाघ-चाल और मॉरिस के लिए स्पष्ट पारंपरिक चाल लेबल।",
+            "बैकगैमौन पासा परिणाम का बेहतर प्रदर्शन और 22 नए वाइड-एंगल गेम कार्ड।"
+          ],
           v150: [
             "3D में तराशे गए स्टॉन्टन शतरंज मोहरे (प्यादा, हाथी, घोड़ा, ऊँट, वज़ीर और राजा) मेपल और अखरोट की बिसात पर।",
             "प्रामाणिक तुर्की तवला और बैकगैमौन: मोती-जड़े त्रिकोणीय घर, असली 3D छह-फलकीय पासे और आधिकारिक अधिकतम-पासा व मार्स नियम।",
@@ -547,9 +584,16 @@
       zh: {
         portal: "← Folk Games 门户",
         title: "Folk Games: World Board Hub — 更新日志",
-        badge: "最新 · v1.5.0",
+        badge: "最新 · v1.5.1",
         links: ["隐私", "条款"],
         releases: {
+          v151: [
+            "国际象棋互动升变：兵抵达底线时可自由选择后、车、象或马。",
+            "日本将棋可选升变弹窗（必升变格子将自动升变）。",
+            "全游戏丝滑动画升级：播棋金色种子飞弧、棋子滑动/跳跃与吃子特效。",
+            "清晰的传统着法标签：覆盖国际象棋、将棋、双陆棋、虎羊棋与九子棋。",
+            "优化双陆棋骰子结果提示（对子显示 4×）并更新 22 张广角游戏预览卡。"
+          ],
           v150: [
             "全新3D雕刻国际象棋棋子（兵、车、马、象、后、王），搭配胡桃木与枫木镶嵌棋盘。",
             "正宗土耳其双陆棋与国际双陆棋：贝母镶嵌三角尖格、真实3D六面骰子、界面点数指示及大骰子/完胜规则。",
@@ -617,9 +661,16 @@
       pt: {
         portal: "← Portal Folk Games",
         title: "Folk Games: World Board Hub — Notas da versão",
-        badge: "MAIS RECENTE · v1.5.0",
+        badge: "MAIS RECENTE · v1.5.1",
         links: ["Privacidade", "Termos"],
         releases: {
+          v151: [
+            "Promoção interativa de peão no Xadrez: escolha Dama, Torre, Bispo ou Cavalo ao chegar à última fileira.",
+            "Diálogo opcional de promoção no Shogi (fileiras obrigatórias promovem automaticamente).",
+            "Animações fluidas em todos os jogos: sementes douradas voadoras na Mancala, deslizamentos, saltos e efeitos de captura.",
+            "Rótulos de lance tradicionais e claros em Xadrez, Shogi, Gamão, Bagh-Chal e Moinho.",
+            "Exibição aprimorada dos dados no Gamão (duplas em destaque 4×) e 22 novos cartões panorâmicos."
+          ],
           v150: [
             "Peças de xadrez Staunton esculpidas em 3D (Peão, Torre, Cavalo, Bispo, Rainha e Rei) em tabuleiro de bordo e nogueira.",
             "Tavla turca e Gamão autênticos: pontos triangulares em madrepérola, dados 3D reais de 6 lados e regras oficiais de dado maior e Mars.",
@@ -687,9 +738,16 @@
       id: {
         portal: "← Portal Folk Games",
         title: "Folk Games: World Board Hub — Catatan Rilis",
-        badge: "TERBARU · v1.5.0",
+        badge: "TERBARU · v1.5.1",
         links: ["Privasi", "Ketentuan"],
         releases: {
+          v151: [
+            "Promosi pion Catur interaktif: pilih Menteri, Benteng, Gajah, atau Kuda di baris akhir.",
+            "Dialog promosi opsional di Shogi (baris wajib otomatis promosi).",
+            "Animasi lebih halus di semua permainan: busur biji emas Mancala, geseran/lompatan bidak, dan efek tangkapan.",
+            "Label langkah tradisional yang mudah dibaca untuk Catur, Shogi, Backgammon, Bagh-Chal, dan Morris.",
+            "Tampilan hasil dadu Backgammon lebih jelas (kembar ditandai 4×) dan 22 kartu pratinjau sudut lebar baru."
+          ],
           v150: [
             "Bidak Catur Staunton 3D terpahat (Pion, Benteng, Kuda, Gajah, Menteri, Raja) di papan maple & kenari.",
             "Tavla Turki & Backgammon autentik: titik segitiga bertatah mutiara, dadu 3D 6-sisi asli, serta aturan dadu tertinggi & Mars resmi.",
@@ -757,9 +815,16 @@
       fr: {
         portal: "← Portail Folk Games",
         title: "Folk Games: World Board Hub — Notes de version",
-        badge: "DERNIÈRE · v1.5.0",
+        badge: "DERNIÈRE · v1.5.1",
         links: ["Confidentialité", "Conditions"],
         releases: {
+          v151: [
+            "Promotion interactive aux Échecs : choisissez Dame, Tour, Fou ou Cavalier sur la dernière rangée.",
+            "Fenêtre de promotion facultative au Shogi (promotion automatique sur les rangées obligatoires).",
+            "Animations fluides dans tous les jeux : graines dorées volantes au Mancala, glissades, sauts et effets de capture.",
+            "Étiquettes de coups classiques lisibles pour Échecs, Shogi, Backgammon, Bagh-Chal et Moulin.",
+            "Affichage amélioré des dés au Backgammon (doubles indiqués 4×) et 22 nouvelles cartes grand-angle."
+          ],
           v150: [
             "Pièces d'échecs Staunton sculptées en 3D (Pion, Tour, Cavalier, Fou, Dame, Roi) sur un plateau en érable et noyer.",
             "Tavla turque et Backgammon authentiques : flèches marquetées de nacre, vrais dés 3D à 6 faces et règles officielles du dé supérieur et du Mars.",
@@ -827,9 +892,16 @@
       ru: {
         portal: "← Портал Folk Games",
         title: "Folk Games: World Board Hub — Примечания к выпуску",
-        badge: "НОВЫЙ · v1.5.0",
+        badge: "НОВЫЙ · v1.5.1",
         links: ["Конфиденциальность", "Условия"],
         releases: {
+          v151: [
+            "Интерактивное превращение пешки в шахматах: выберите ферзя, ладью, слона или коня на последней горизонтали.",
+            "Окно добровольного превращения в сёги (на обязательных рядах превращение происходит автоматически).",
+            "Плавные анимации во всех играх: золотые семена в манкале, скольжение/прыжки фигур и эффекты взятия.",
+            "Понятные классические обозначения ходов для шахмат, сёги, нард, баг-чала и мельницы.",
+            "Улучшенное отображение бросков костей в нардах (дубли 4×) и 22 обновлённые широкоугольные карточки."
+          ],
           v150: [
             "Скульптурные 3D-фигуры шахмат Стаунтон (пешка, ладья, конь, слон, ферзь, король) на доске из клёна и ореха.",
             "Подлинные турецкие нарды (тавла) и бэкгэммон: треугольные лунки с перламутром, настоящие 3D-кубики D6 и официальные правила большего кубика и Марса.",
@@ -897,9 +969,16 @@
       ko: {
         portal: "← Folk Games 포털",
         title: "Folk Games: World Board Hub — 업데이트 노트",
-        badge: "최신 · v1.5.0",
+        badge: "최신 · v1.5.1",
         links: ["개인정보", "약관"],
         releases: {
+          v151: [
+            "체스 폰 승급 선택 창: 끝 줄 도달 시 퀸·룩·비숍·나이트를 직접 선택할 수 있습니다.",
+            "쇼기 선택형 승급 창: 승급 구역 진입 시 승급 여부를 선택합니다(필수 칸은 자동 승급).",
+            "모든 게임의 부드러운 애니메이션: 만칼라 황금 씨앗 호, 말 이동/점프 및 잡기 효과.",
+            "체스, 쇼기, 백개먼, 바그찰, 모리스의 직관적인 전통 수 표기 버튼.",
+            "백개먼 주사위 결과 표시 개선(더블 4× 강조) 및 광각 게임 카드 22종 리뉴얼."
+          ],
           v150: [
             "단풍나무·호두나무 보드 위에 정교하게 조각된 3D 스턴턴 체스 말(폰, 룩, 나이트, 비숍, 퀸, 킹).",
             "전통 터키 타블라 및 백개먼: 자개 상감 삼각 포인트, 실제 3D 6면 주사위, 화면 눈금 표시 및 공식 최대 주사위/마르스 규칙.",
@@ -967,9 +1046,16 @@
       ja: {
         portal: "← Folk Games ポータル",
         title: "Folk Games: World Board Hub — リリースノート",
-        badge: "最新 · v1.5.0",
+        badge: "最新 · v1.5.1",
         links: ["プライバシー", "規約"],
         releases: {
+          v151: [
+            "チェスのポーン昇格ダイアログ：最終段でクイーン・ルーク・ビショップ・ナイトを選択できます。",
+            "将棋の任意成りダイアログ：敵陣進入時に成る／成らないを選択（必須段は自動成り）。",
+            "全ゲームの滑らかなアニメーション：マンカラの金の種アーク、駒のスライド／ジャンプ、駒取り演出。",
+            "チェス・将棋・バックギャモン・バグチャル・モリスで見やすい伝統的な指し手ラベル。",
+            "バックギャモンのサイコロ表示改善（ゾロ目 4× 強調）と広角ゲームカード22枚を刷新。"
+          ],
           v150: [
             "メイプル＆ウォールナット盤上に彫刻された本格3Dスタントン・チェス駒（ポーン、ルーク、ナイト、ビショップ、クイーン、キング）。",
             "本格トルコ・タヴラ＆バックギャモン：螺鈿風の三角ポイント、本物の3D六面ダイス、HUD出目表示、公式の高目優先・マルス規則。",
@@ -1037,9 +1123,16 @@
       de: {
         portal: "← Folk Games Portal",
         title: "Folk Games: World Board Hub — Versionshinweise",
-        badge: "AKTUELL · v1.5.0",
+        badge: "AKTUELL · v1.5.1",
         links: ["Datenschutz", "AGB"],
         releases: {
+          v151: [
+            "Interaktive Bauernumwandlung im Schach: Wähle Dame, Turm, Läufer oder Springer auf der letzten Reihe.",
+            "Optionale Umwandlung im Shogi (Pflichtreihen werden automatisch umgewandelt).",
+            "Geschmeidige Animationen in allen Spielen: fliegende goldene Mancala-Samen, gleitende/hüpfende Figuren und Schlageffekte.",
+            "Gut lesbare traditionelle Zugbeschriftungen für Schach, Shogi, Backgammon, Bagh-Chal und Mühle.",
+            "Verbesserte Würfelanzeige im Backgammon (Pasch 4× hervorgehoben) und 22 erneuerte Weitwinkel-Karten."
+          ],
           v150: [
             "Plastische 3D-Staunton-Schachfiguren (Bauer, Turm, Springer, Läufer, Dame, König) auf einem Ahorn-Walnuss-Brett.",
             "Authentisches türkisches Tavla & Backgammon: Perlmutt-Dreiecksfelder, echte 3D-Sechsseiter-Würfel und offizielle Maximalwürfel- & Mars-Regeln.",
