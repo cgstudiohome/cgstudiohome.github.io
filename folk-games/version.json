@@ -1,22 +1,22 @@
 {
   "packageName": "com.cgstudiohome.folkgames",
-  "versionCode": 13,
-  "versionName": "1.5.0",
+  "versionCode": 14,
+  "versionName": "1.5.1",
   "channels": {
     "production": 0,
     "beta": 0,
     "alpha": 0,
-    "internal": 13
+    "internal": 14
   },
   "channelNames": {
     "production": "",
     "beta": "",
     "alpha": "",
-    "internal": "1.5.0"
+    "internal": "1.5.1"
   },
   "storeUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.folkgames",
   "internalTestUrl": "https://play.google.com/apps/internaltest/4701314548105683667",
-  "notes": "v1.5.0: Müze kalitesinde 2.5B tahtalar, 3B heykelsi Satranç/Shogi/Xiangqi/Janggi/Viking/Bagh-Chal/Senet taşları, sedef kakmalı Türk Tavlası matı + gerçek 6 yüzlü zarlar, Ur piramit zarları, Mısır atış çubukları, gerçekçi tohumlu yöresel Mancala tahtaları ve 36 yenilenmiş oyun kartı.",
+  "notes": "v1.5.1: Etkileşimli Satranç piyon terfisi (Vezir/Kale/Fil/At) ve Shogi terfi seçimi, tüm oyunlarda akıcı taş/tohum animasyonları, cebirsel/geleneksel hamle butonları, geliştirilmiş Tavla zar göstergesi ve 22 geniş açılı oyun kartı.",
   "remoteConfig": {
     "ga4MeasurementId": "G-CVVKCXFTY4",
     "admobAppId": "ca-app-pub-1366538011855586~4125588317",
