@@ -1,22 +1,22 @@
 {
   "packageName": "com.cgstudiohome.folkgames",
-  "versionCode": 14,
-  "versionName": "1.5.1",
+  "versionCode": 15,
+  "versionName": "1.5.2",
   "channels": {
     "production": 0,
     "beta": 0,
     "alpha": 0,
-    "internal": 14
+    "internal": 15
   },
   "channelNames": {
     "production": "",
     "beta": "",
     "alpha": "",
-    "internal": "1.5.1"
+    "internal": "1.5.2"
   },
   "storeUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.folkgames",
   "internalTestUrl": "https://play.google.com/apps/internaltest/4701314548105683667",
-  "notes": "v1.5.1: Etkileşimli Satranç piyon terfisi (Vezir/Kale/Fil/At) ve Shogi terfi seçimi, tüm oyunlarda akıcı taş/tohum animasyonları, cebirsel/geleneksel hamle butonları, geliştirilmiş Tavla zar göstergesi ve 22 geniş açılı oyun kartı.",
+  "notes": "v1.5.2: Tüm 30 oyunda doğrudan tahtaya dokunarak oynama, 47 yöresel varyant için birbirinden tamamen ayrılmış tarihçe ve kurallar, adım adım rehber koç, oyuna özel zar/kabuk/çubuk/piramit atış butonları, yöresel kuyu adları ve 13 dilde eksiksiz oyun içi metinler.",
   "remoteConfig": {
     "ga4MeasurementId": "G-CVVKCXFTY4",
     "admobAppId": "ca-app-pub-1366538011855586~4125588317",
