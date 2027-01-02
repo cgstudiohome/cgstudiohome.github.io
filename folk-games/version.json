@@ -1,22 +1,22 @@
 {
   "packageName": "com.cgstudiohome.folkgames",
-  "versionCode": 15,
-  "versionName": "1.5.2",
+  "versionCode": 16,
+  "versionName": "1.5.3",
   "channels": {
     "production": 0,
     "beta": 0,
     "alpha": 0,
-    "internal": 15
+    "internal": 16
   },
   "channelNames": {
     "production": "",
     "beta": "",
     "alpha": "",
-    "internal": "1.5.2"
+    "internal": "1.5.3"
   },
   "storeUrl": "https://play.google.com/store/apps/details?id=com.cgstudiohome.folkgames",
   "internalTestUrl": "https://play.google.com/apps/internaltest/4701314548105683667",
-  "notes": "v1.5.2: Tüm 30 oyunda doğrudan tahtaya dokunarak oynama, 47 yöresel varyant için birbirinden tamamen ayrılmış tarihçe ve kurallar, adım adım rehber koç, oyuna özel zar/kabuk/çubuk/piramit atış butonları, yöresel kuyu adları ve 13 dilde eksiksiz oyun içi metinler.",
+  "notes": "v1.5.3: Tablet ve katlanabilir ekranlarda (4:3, 3:2, 16:10, 1:1) dil seçim ekranı, oyun kartları ve mod seçici artık ekran boyutuna otomatik uyum sağlıyor; sağ kenar kesilmeleri tamamen giderildi.",
   "remoteConfig": {
     "ga4MeasurementId": "G-CVVKCXFTY4",
     "admobAppId": "ca-app-pub-1366538011855586~4125588317",
